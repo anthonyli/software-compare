@@ -1,21 +1,20 @@
 ---
 // SPDX-License-Identifier: Apache-2.0
+import CompareMark from "./CompareMark.astro";
 import sources from "../lib/product-logo-sources.json";
 import originalPng from "../lib/product-logo-original-png.json";
 
 interface Props {
   id: string;
-  name: string;
   size?: 24 | 28 | 44;
 }
 
-const { id, name, size = 24 } = Astro.props;
+const { id, size = 24 } = Astro.props;
 const src = /^[a-z0-9-]+$/.test(id) && Object.hasOwn(sources, id)
   ? `/product-logos/${id}.${Object.hasOwn(originalPng, id) ? "png" : "webp"}`
   : null;
 const verifiedSizes = { 24: 32, 28: 40, 44: 64 } as const;
 const displaySize = src ? verifiedSizes[size] : size;
-const initial = Array.from(name.trim())[0]?.toLocaleUpperCase("en") ?? "·";
 ---
 <span
   class="product-logo"
@@ -25,7 +24,7 @@ const initial = Array.from(name.trim())[0]?.toLocaleUpperCase("en") ?? "·";
 >
   {src
     ? <img src={src} alt="" width={displaySize} height={displaySize} loading={size === 44 ? "eager" : "lazy"} decoding="async" />
-    : <span>{initial}</span>}
+    : <CompareMark class="product-logo-mark" />}
 </span>
 
 <style>
@@ -38,13 +37,14 @@ const initial = Array.from(name.trim())[0]?.toLocaleUpperCase("en") ?? "·";
     border: 1px solid var(--color-line);
     border-radius: 24%;
     background: #fff;
-    color: var(--color-ink-soft);
-    font-size: calc(var(--product-logo-size) * .48);
-    font-weight: 700;
-    letter-spacing: normal;
-    line-height: 1;
     vertical-align: middle;
     overflow: hidden;
+  }
+  .product-logo :global(.product-logo-mark) {
+    display: block;
+    width: 66%;
+    height: 66%;
+    color: var(--color-muted);
   }
   img {
     display: block;
