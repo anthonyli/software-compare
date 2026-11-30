@@ -18,6 +18,7 @@ test('Albert is source-available rather than open source in both languages and w
    await expect(limits).toContainText(lang==='en'?'does not grant redistribution of modified versions':'不授予修改版再分发权');
    await expect(limits).toContainText(lang==='en'?'not a ban on personal macOS use':'不等于禁止 macOS 个人使用');
    if(lang==='en')await expect(limits).not.toHaveText(/[\u4e00-\u9fff]/);
+   await expect(page.locator('.feature-list '+active).filter({hasText:lang==='en'?'copies plain-text snippets':'复制纯文本片段'})).toBeVisible();
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   }
  }
