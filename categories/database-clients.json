@@ -646,6 +646,53 @@
         "https://github.com/vrana/adminer/blob/main/LICENSE",
         "https://www.adminer.org/en/plugins/"
       ]
+    },
+    {
+      "id": "navicat-premium-lite",
+      "name": "Navicat Premium Lite",
+      "official_url": "https://www.navicat.com/en/products/navicat-premium-lite",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费（组织限额）",
+      "collected_at": "2026-11-30",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "桌面数据库客户端，适合在一个界面查询、编辑 SQL 数据库及 MongoDB、Redis。",
+      "price_summary": "Lite 版可免费用于商业和非商业场景；每个组织最多 5 个免费用户账户。",
+      "free_tier_limits": "5 个账户是组织用户限额，不是数据库连接数。结构同步、数据同步和跨服务器数据传输工具不包含在 Lite 版。",
+      "prices": [],
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": "内置 SQL 编辑器，可编写和运行查询。"
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": "有关系数据库表格编辑，以及 MongoDB 和 Redis 的专用数据编辑器。"
+        },
+        "multi_engine": {
+          "value": "yes",
+          "note": "官网列出 MySQL、MariaDB、PostgreSQL、SQL Server、Oracle、Snowflake，以及 MongoDB、Redis。"
+        },
+        "import_export": {
+          "value": "yes",
+          "note": "支持 TXT、CSV、XML 和 JSON；功能矩阵未将 Excel 导入或导出列入 Lite。"
+        }
+      },
+      "sources": [
+        "https://www.navicat.com/en/products/navicat-premium-lite",
+        "https://help.navicat.com/hc/en-us/articles/34528864643609-Is-Navicat-Premium-Lite-can-be-used-in-commercial",
+        "https://www.navicat.com/en/products/navicat-premium-feature-matrix",
+        "https://www.navicat.com/en/download/navicat-premium-lite"
+      ]
     }
   ]
 }
