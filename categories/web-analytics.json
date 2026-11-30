@@ -950,6 +950,162 @@
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": "未知"
+    },
+    {
+      "id": "simple-analytics",
+      "name": "Simple Analytics",
+      "official_url": "https://www.simpleanalytics.com/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "summary": "欧盟托管的网站流量统计，提供来源、UTM 和事件报表；官方文档称不写访客 Cookie、不保留访客 IP。",
+      "price_summary": "个人兴趣站有长期免费版。官方欧元定价示例：估算每月 10 万 PV 时，自助版按月 €20，含 1 个用户；付费随流量档位与席位变化。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "0",
+          "currency": "EUR",
+          "period": "月",
+          "note": "最多 5 个站点、1 个用户，保留最近 30 天；需展示官方徽章。"
+        },
+        {
+          "plan": "Self-serve",
+          "price": "20",
+          "currency": "EUR",
+          "period": "月",
+          "note": "参考档位为每月 10 万 PV 的估算值，不是免费版上限。"
+        }
+      ],
+      "free_tier_limits": "个人兴趣站免费使用，不用绑卡；最多 5 站、1 个用户、30 天历史，需展示徽章。官方不设固定免费 PV 上限，但有公平使用政策；超过时会邮件联系，未公布明确阈值。缺徽章宽限 14 天后会锁该站数据访问，仍继续采集。",
+      "features": {
+        "traffic": {
+          "value": "yes",
+          "note": "聚合查看浏览量、页面与访问来源。"
+        },
+        "utm": {
+          "value": "yes",
+          "note": "官方说明保留 UTM 推广参数用于来源分析。"
+        },
+        "custom_events": {
+          "value": "yes",
+          "note": "支持页面交互的自定义事件，也支持独立的自动事件脚本。"
+        },
+        "behavior_funnel": {
+          "value": "partial",
+          "note": "带 Goals 的套餐可组合多步目标；每步独立计数，不要求访客依次完成。"
+        },
+        "web_vitals": {
+          "value": "unknown",
+          "note": "未核实内置 Core Web Vitals 报表。"
+        },
+        "self_host": {
+          "value": "unknown",
+          "note": "官方公开方案为欧盟托管；未核实可安装整套服务。"
+        },
+        "heatmaps": {
+          "value": "unknown",
+          "note": "未核实原生热力图。"
+        },
+        "session_replay": {
+          "value": "unknown",
+          "note": "未核实访客画面回放。"
+        }
+      },
+      "sources": [
+        "https://www.simpleanalytics.com/pricing",
+        "https://docs.simpleanalytics.com/free-plan-badge",
+        "https://docs.simpleanalytics.com/events",
+        "https://docs.simpleanalytics.com/tools",
+        "https://docs.simpleanalytics.com/privacy"
+      ],
+      "collected_at": "2026-11-30",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知"
+    },
+    {
+      "id": "pirsch",
+      "name": "Pirsch",
+      "official_url": "https://pirsch.io/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "付费订阅",
+      "summary": "无访客 Cookie 的网站统计，支持来源、事件、转化与会话分析。官方文档描述以每日、站点独立的哈希计算访客。",
+      "price_summary": "以每月 1 万计量额度为例，Standard 每月 $6，Plus 每月 $12，税另计；Enterprise 私有化另询。",
+      "prices": [
+        {
+          "plan": "Standard",
+          "price": "6",
+          "currency": "USD",
+          "period": "月",
+          "note": "50 个站点。PV、自定义事件及 10% 的会话续期请求共用额度。"
+        },
+        {
+          "plan": "Plus",
+          "price": "12",
+          "currency": "USD",
+          "period": "月",
+          "note": "不限站点数，含有序多步漏斗；起步额度同为每月 1 万。"
+        }
+      ],
+      "free_tier_limits": "无长期免费托管版。无卡试用最多 30 天或 10 万 PV（先到为准），到期不订阅则停止采集。付费超额后后台只可查看截至达限日的数据，继续采集 5 天后停止，需升级以免断档。",
+      "features": {
+        "traffic": {
+          "value": "yes",
+          "note": "提供页面、入口、退出页及来源等统计。"
+        },
+        "utm": {
+          "value": "yes",
+          "note": "提供 UTM 来源、媒介、活动、内容和关键词面板。"
+        },
+        "custom_events": {
+          "value": "yes",
+          "note": "Standard 及以上支持带自定义属性的事件与目标，事件计入流量额度。"
+        },
+        "behavior_funnel": {
+          "value": "partial",
+          "note": "Plus 和 Enterprise 支持按顺序转化的多步漏斗，最多 8 步；Standard 的单步目标不等同漏斗。"
+        },
+        "web_vitals": {
+          "value": "unknown",
+          "note": "未核实原生 Core Web Vitals 监控。"
+        },
+        "self_host": {
+          "value": "partial",
+          "note": "整套产品私有化需 Enterprise 许可证，公开的 Go 库不含完整托管产品。"
+        },
+        "heatmaps": {
+          "value": "unknown",
+          "note": "未核实原生点击热力图。"
+        },
+        "session_replay": {
+          "value": "unknown",
+          "note": "会话分析展示访问序列等信息；未核实可回放录制的画面。"
+        }
+      },
+      "sources": [
+        "https://pirsch.io/pricing",
+        "https://docs.pirsch.io/billing",
+        "https://docs.pirsch.io/faq",
+        "https://docs.pirsch.io/advanced/funnels",
+        "https://docs.pirsch.io/get-started/statistics",
+        "https://docs.pirsch.io/privacy",
+        "https://github.com/pirsch-analytics/pirsch"
+      ],
+      "collected_at": "2026-11-30",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知"
     }
   ]
 }
