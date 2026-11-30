@@ -1,4 +1,12 @@
 {
+  "面向 Node.js 的命令行框架，适合把多级命令、参数校验、帮助和 Shell 补全放在同一套定义中。": "A Node.js CLI framework for defining nested commands, argument validation, help, and shell completion.",
+  "MIT 许可，可免费安装和分发，无功能付费墙。": "Free to install and distribute under the MIT license, with no paid feature tier.",
+  "v18 优先使用 ESM。官方声明的 Node.js 范围为 ^20.19.0、^22.12.0 或 >=23，不包含 Node.js 21。迁移旧 CLI 时需检查运行环境和导入方式。": "Version 18 is ESM-first. Its declared Node.js range is ^20.19.0, ^22.12.0, or >=23, and excludes Node.js 21. Check the runtime and imports when upgrading an older CLI.",
+  "支持位置参数、长短选项、类型转换与必填、可选值校验。": "Supports positional arguments, short and long options, type coercion, required options, and permitted values.",
+  "可为子命令注册各自的参数与处理函数，并在子命令里继续注册下一层。": "Subcommands can define their own arguments and handlers and register a further level of commands.",
+  "按命令和选项定义生成 --help，支持描述与示例。": "Generates --help from commands and options, including descriptions and examples.",
+  "可生成 Bash 和 Zsh 补全脚本；18.2 新增 Fish，需要开发者启用补全。": "Generates Bash and Zsh completion scripts. Version 18.2 adds Fish; the application must enable completion.",
+  "参数缺失时可报错，但不自带问答或确认提示；需要应用另外实现。": "Can reject missing arguments, but does not provide an interactive questionnaire or confirmation prompt. The application must implement those separately.",
   "Windows 单文件音频编辑器，适合修复旧录音、批量应用效果或转换音频。7.09 需要 64 位 Windows 10 或更新版本及支持 AVX2 的处理器；跨平台的 GoldWave Infinity 是另一版本。": "A Windows audio editor for restoring old recordings, applying effects in bulk, or converting audio files. Version 7.09 requires 64-bit Windows 10 or later and an AVX2-capable CPU. The cross-platform GoldWave Infinity is a separate edition.",
   "官网常规标价：一年授权 19 美元，不自动续费；终身授权 59 美元，含后续升级。活动价和地区价格以实际结账为准。": "Regular website list prices: $19 for one year with no automatic renewal, or $59 for a lifetime license with future upgrades. Check checkout for promotions and regional prices.",
   "一年期授权（不自动续费）": "One-year license (no automatic renewal)",
