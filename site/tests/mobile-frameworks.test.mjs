@@ -1,9 +1,9 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));const c=read('categories/mobile-frameworks.json'),en={...read('site/src/i18n/content-en.json'),...read('site/src/i18n/public-content-en.json')};
 test('Mobile frameworks preserve core vs ecosystem and local toolchain boundaries',()=>{
- const [f,r]=c.products;assert.deepEqual(c.products.map(p=>p.id),['flutter','react-native','compose-multiplatform','dotnet-maui','tauri','capacitor','nativescript','ionic-framework','expo']);assert.equal(f.license,'BSD-3-Clause');assert.equal(r.license,'MIT');assert.equal(r.github_url,'https://github.com/react/react-native');
+ const [f,r]=c.products;assert.deepEqual(c.products.map(p=>p.id),['flutter','react-native','compose-multiplatform','dotnet-maui','tauri','capacitor','nativescript','ionic-framework','expo','uni-app-x']);assert.equal(f.license,'BSD-3-Clause');assert.equal(r.license,'MIT');assert.equal(r.github_url,'https://github.com/react/react-native');
  assert.equal(f.features.web_target.value,'yes');assert.equal(r.features.web_target.value,'partial');assert.equal(r.features.desktop_target.value,'partial');assert.match(r.free_tier_limits,/树外项目/);assert.match(r.free_tier_limits,/Xcode\/macOS/);assert.match(f.free_tier_limits,/不是向已发布应用/);assert.match(c.notes,/开发宿主/);
- for(const p of c.products){assert.equal(p.open_source,true);assert.deepEqual(Object.keys(p.features),c.features.map(f=>f.key));assert(p.sources.length>=4);assert(!p.platforms.includes('iOS'));for(const k of ['github_stars','latest_release','latest_release_date','maintenance_status'])assert.equal(p[k],null);}
+ for(const p of c.products){assert.equal(p.open_source,p.id!=='uni-app-x');assert.deepEqual(Object.keys(p.features),c.features.map(f=>f.key));assert(p.sources.length>=4);assert(!p.platforms.includes('iOS'));for(const k of ['github_stars','latest_release','latest_release_date','maintenance_status'])assert.equal(p[k],null);}
 });
 test('Mobile framework Chinese strings have English translations',()=>{const strings=v=>typeof v==='string'?[v]:v&&typeof v==='object'?Object.values(v).flatMap(strings):[];for(const s of strings(c).filter(s=>/[\u4e00-\u9fff]/.test(s)))assert(en[s],s);});
 test('Compose Multiplatform separates stable UI targets, web beta and desktop-only hot reload',()=>{
@@ -91,4 +91,17 @@ test('Expo separates the MIT framework, Expo Go, custom builds and optional EAS'
  assert.match(en[p.free_tier_limits],/cannot load native code not bundled with it.*Local iOS builds require macOS and Xcode/);
  assert.match(en[p.features.native_api.note],/Swift or Kotlin.*development build/);
  assert.match(en[p.features.web_target.note],/standalone web app.*each native module/);
+});
+
+test('uni-app x distinguishes the published code license and platform-specific rendering',()=>{
+ const p=c.products.find(p=>p.id==='uni-app-x');
+ assert.equal(p.open_source,false);
+ assert.equal(p.source_availability,'partial');
+ assert.equal(p.source_repo_url,'https://github.com/dcloudio/uni-app/tree/uni-app-x');
+ assert.match(en[p.license],/Apache-2[.]0.*published repository code only/);
+ assert.deepEqual(Object.values(p.features).map(f=>f.value),['yes','yes','yes','yes','no']);
+ assert.match(en[p.features.mobile_targets.note],/HarmonyOS.*Vapor.*WeChat and Alipay/);
+ assert.match(en[p.features.web_target.note],/still runs in VDOM/);
+ assert.match(en[p.features.live_refresh.note],/Native module and permission changes require rebuilding/);
+ assert.match(en[p.free_tier_limits],/Linux CI.*separate limits and billing.*macOS and Xcode/);
 });

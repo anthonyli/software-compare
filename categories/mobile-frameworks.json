@@ -500,6 +500,63 @@
         "https://docs.expo.dev/workflow/web/",
         "https://docs.expo.dev/modules/overview/"
       ]
+    },
+    {
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-30",
+      "open_source": false,
+      "pricing_model": "免费增值",
+      "id": "uni-app-x",
+      "source_availability": "partial",
+      "source_repo_url": "https://github.com/dcloudio/uni-app/tree/uni-app-x",
+      "name": "uni-app x",
+      "official_url": "https://doc.dcloud.net.cn/uni-app-x/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "Apache-2.0（仅公开仓库部分）",
+      "summary": "DCloud 的 Vue 系跨平台框架，目标覆盖 Android、iOS、鸿蒙、Web、微信小程序与支付宝小程序。具体组件和 API 兼容性按平台及渲染模式核对。",
+      "price_summary": "支持本地开发。公开仓库部分按 Apache-2.0 发布，官方仍有未开源部分；IDE、云打包和第三方插件不随仓库许可证授权。",
+      "free_tier_limits": "Windows 和 macOS 可用开发工具，Linux 可用官方 CLI 做 CI。Android/iOS 云打包需联网和 DCloud 账号，免费额度与超额规则另计，未核实具体次数和绑卡要求；本地 iOS 构建需 macOS 与 Xcode。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "Android、iOS 和鸿蒙 App 可用原生渲染的蒸汽模式；微信与支付宝小程序是独立目标，不等同 App 蒸汽渲染。"
+        },
+        "live_refresh": {
+          "value": "yes",
+          "note": "开发基座可热刷代码和资源；原生模块和权限变更需要重编译打包。"
+        },
+        "native_api": {
+          "value": "yes",
+          "note": "App 端可用 UTS 插件扩展平台 API；原生组件插件不能假定与旧 uni-app 兼容。"
+        },
+        "web_target": {
+          "value": "yes",
+          "note": "可独立发布到浏览器；按官方蒸汽模式文档，当前编译到 Web 仍运行在 VDOM 模式。"
+        },
+        "desktop_target": {
+          "value": "no",
+          "note": "官方目标列表未列出原生桌面应用；开发宿主系统不等同发布目标。"
+        }
+      },
+      "sources": [
+        "https://doc.dcloud.net.cn/uni-app-x/",
+        "https://github.com/dcloudio/uni-app/blob/uni-app-x/LICENSE",
+        "https://doc.dcloud.net.cn/uni-app-x/tutorial/compatibility.html",
+        "https://doc.dcloud.net.cn/uni-app-x/app-vapor.html",
+        "https://doc.dcloud.net.cn/uni-app-x/mp/",
+        "https://doc.dcloud.net.cn/uni-app-x/project",
+        "https://uniapp.dcloud.net.cn/tutorial/run/run-app",
+        "https://doc.dcloud.net.cn/hbuilderv/cli/pack.html"
+      ]
     }
   ]
 }

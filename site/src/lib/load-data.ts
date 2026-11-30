@@ -26,6 +26,7 @@ export type Product = {
   source_host_note: string | null;
   platforms: string[];
   open_source: boolean;
+  source_availability?: "partial";
   license: string | null;
   pricing_model: string;
   price_summary: string;
@@ -143,6 +144,7 @@ function normalizeProduct(
       ? raw.platforms.map((x) => String(x))
       : [],
     open_source: Boolean(raw.open_source),
+    source_availability: raw.source_availability === "partial" ? "partial" : undefined,
     license: asStrOrNull(raw.license),
     pricing_model: asStr(raw.pricing_model, "未知"),
     price_summary: asStr(raw.price_summary),
