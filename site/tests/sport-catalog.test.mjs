@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const category = slug => JSON.parse(fs.readFileSync(new URL(`../../categories/${slug}.json`,import.meta.url),'utf8'));
 test('sport expansion has six sourced, fully compared products and English text',()=>{
  const expected={'fitness-training':['feeel','liftosaur'],'cycling-tools':['fittrackee','zwift'],'outdoor-navigation':['qmapshack','alltrails']};
- const en=JSON.parse(fs.readFileSync(new URL('../src/i18n/content-en.json',import.meta.url),'utf8'));
+ const en={...JSON.parse(fs.readFileSync(new URL('../src/i18n/content-en.json',import.meta.url),'utf8')),...JSON.parse(fs.readFileSync(new URL('../src/i18n/public-content-en.json',import.meta.url),'utf8'))};
  for(const [slug,ids] of Object.entries(expected)) for(const id of ids){
   const c=category(slug), matches=c.products.filter(p=>p.id===id); assert.equal(matches.length,1,id);
   const p=matches[0]; assert(p.sources.length>=2); assert(p.free_tier_limits); assert(p.license);
