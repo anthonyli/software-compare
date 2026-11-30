@@ -294,22 +294,25 @@
       ],
       "free_tier_limits": "许可允许个人使用及修改，但不授予修改版再分发权。未修改版再分发须保留声明；二进制再分发不得面向 Microsoft 或 Apple 平台。这不等于禁止 macOS 个人使用。",
       "github_stars": 8008,
-      "latest_release": null,
-      "latest_release_date": null,
-      "latest_release_date_note": "本轮未拉取 GitHub Release 标签",
+      "latest_release": "v35.2.0",
+      "latest_release_date": "2026-10-26",
+      "latest_release_date_note": "以项目官方稳定版公告日期为准。",
       "summary": "源码可见的插件式键盘启动器，支持 Linux 与 macOS；采用限制用途与再分发的自定义许可。",
       "features": {
         "app_launch": {
           "value": "yes"
         },
         "file_search": {
-          "value": "unknown"
+          "value": "partial",
+          "note": "官方 Files 插件可搜索文件；需启用插件，未核实各平台的打包与索引范围。"
         },
         "clipboard_history": {
-          "value": "unknown"
+          "value": "partial",
+          "note": "官方 Clipboard 插件提供剪贴板历史；需启用插件，未核实各平台的支持范围。"
         },
         "calculator": {
-          "value": "unknown"
+          "value": "partial",
+          "note": "官方 Calculator 插件可计算数学表达式；未核实各安装包是否随附。"
         },
         "plugins": {
           "value": "yes",
@@ -325,10 +328,12 @@
           "value": "yes"
         },
         "snippets": {
-          "value": "unknown"
+          "value": "partial",
+          "note": "官方 Snippets 插件可从启动器复制纯文本片段；平台支持时也可贴入当前窗口，不等同于输入缩写自动展开。"
         },
         "web_search": {
-          "value": "unknown"
+          "value": "partial",
+          "note": "官方 WebSearch 插件用于打开在线搜索引擎；需启用插件。"
         },
         "ai_features": {
           "value": "no"
@@ -339,12 +344,20 @@
         "https://github.com/albertlauncher/albert",
         "https://github.com/albertlauncher/albert/blob/c703546832dd8e7c961b74895d43b8d0cdadf7c8/LICENSE.md",
         "https://albertlauncher.github.io/installation/macos/",
-        "https://albertlauncher.github.io/installation/linux/"
+        "https://albertlauncher.github.io/installation/linux/",
+        "https://albertlauncher.github.io/2026/10/26/albert-v35.2.0-released/",
+        "https://github.com/albertlauncher/albert/releases/tag/v35.2.0",
+        "https://albertlauncher.github.io/basics/",
+        "https://github.com/albertlauncher/albert-plugin-files",
+        "https://github.com/albertlauncher/albert-plugin-clipboard",
+        "https://github.com/albertlauncher/albert-plugin-calculator-qalculate",
+        "https://github.com/albertlauncher/albert-plugin-websearch",
+        "https://github.com/albertlauncher/albert-plugin-snippets/blob/5b27a9137db3c84b802bdb3bbae140dc99625391/src/plugin.cpp#L64"
       ],
       "archived": false,
       "last_push_at": null,
       "maintenance_status": "活跃",
-      "collected_at": "2026-11-17"
+      "collected_at": "2026-11-30"
     },
     {
       "id": "wox",
