@@ -7,7 +7,7 @@ const category = read('../../categories/web-analytics.json');
 const [umami, cloudflare] = category.products;
 
 test('analytics compares Umami self-hosting, measured cloud limits, and Cloudflare events', () => {
-  assert.deepEqual(category.products.map((p) => p.id), ['umami', 'cloudflare-web-analytics', 'baidu-tongji', 'microsoft-clarity', 'google-analytics-4', 'matomo', 'plausible']);
+  assert.deepEqual(category.products.map((p) => p.id), ['umami', 'cloudflare-web-analytics', 'baidu-tongji', 'microsoft-clarity', 'google-analytics-4', 'matomo', 'plausible', 'fathom-analytics']);
   assert.deepEqual(umami.prices.map((p) => p.price), ['0', '20', '0']);
   assert.match(umami.free_tier_limits, /1 个网站.*10 万事件.*6 个月/);
   assert.equal(umami.license, 'MIT');
@@ -51,4 +51,15 @@ test('Plausible separates free self-hosting from the paid cloud trial and funnel
   assert.match(en[p.features.web_vitals.note], /custom events.*billable usage/);
   assert.equal(p.features.heatmaps.value, 'no');
   assert.equal(p.features.session_replay.value, 'no');
+});
+
+test('Fathom Analytics compares hosted pricing without conflating it with Fathom Lite', () => {
+  const f = category.products.find(({ id }) => id === 'fathom-analytics');
+  const en = read('../src/i18n/public-content-en.json');
+  assert.equal(f.github_url, null);
+  assert.equal(f.open_source, false);
+  assert.equal(f.features.self_host.value, 'no');
+  assert.match(en[f.features.self_host.note], /hosted only.*Fathom Lite is self-hostable/);
+  assert.match(en[f.free_tier_limits], /7-day trial requires a card and bills automatically unless cancelled/);
+  assert.match(en[f.price_summary], /15\/month for 50 sites.*100,000 pageviews and custom events/);
 });
