@@ -18,11 +18,15 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.6.0",
-    "astro": "^5.16.0"
+    "@modelcontextprotocol/server": "2.4.0",
+    "astro": "^5.16.0",
+    "zod": "4.3.6"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
     "@playwright/test": "^1.65.0",
     "@tailwindcss/vite": "^4.1.16",
+    "esbuild": "0.27.7",
     "tailwindcss": "^4.1.16",
     "wrangler": "^4.161.0"
   }

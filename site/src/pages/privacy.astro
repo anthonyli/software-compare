@@ -20,6 +20,10 @@ const sections = [
       {
         "zh": "当前站点没有注册、登录、支付或用户文件上传功能。搜索加载同站 search-index.json 后在浏览器内匹配，当前搜索组件不将输入词提交到搜索服务。这不代表访问网站没有网络元数据。",
         "en": "The current site has no registration, login, payment or user-file upload feature. Search loads the same-site search-index.json and matches entries in the browser; the current search component does not submit search terms to a search service. This does not mean website visits produce no network metadata."
+      },
+      {
+        "zh": "通过 AI Agent 的 MCP 接口搜索时，客户端会把查询词发送到 Compare。接口只读取公开目录，不在应用数据库中保存查询、不设置 Cookie，也不把查询转发给第三方搜索服务。请不要输入私有信息；客户端本身的数据处理以其说明为准。",
+        "en": "When searching via the AI agent MCP endpoint, the client sends search terms to Compare. The endpoint reads only the public catalog, does not store terms in the application database or set cookies, and does not forward queries to third-party search services. Do not submit private information; refer to your client’s own data notice."
       }
     ]
   },

@@ -1082,6 +1082,20 @@ html[data-compare-view="cards"] [data-card-list] { display: flex; }
 .vote-status { margin-top: .75rem; font-size: .85rem; color: var(--color-warn); }
 .vote-status button { margin-left: .5rem; cursor: pointer; }
 .vote-status[hidden] { display: none; }
+.header-agent {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 36px; padding-inline: .55rem; border-radius: 8px;
+  color: var(--color-ink-soft); font-size: .8rem; font-weight: 650;
+  white-space: nowrap; text-decoration: none;
+}
+.header-agent:hover, .header-agent[aria-current="page"] { background: var(--color-paper-deep); color: var(--color-ink); }
+.header-agent:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.header-agent-short { display: none; }
+@media (max-width: 639px) {
+  .header-agent-wide { display: none; }
+  .header-agent-short { display: inline; }
+  .header-agent { padding-inline: .32rem; }
+}
 .header-github { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; }
 .header-github:hover { background: var(--color-paper-deep); }
 @media (max-width: 639px) {

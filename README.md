@@ -12,6 +12,10 @@ Compare（软件对比）是一个静态对照站，用来比较桌面、手机�
 
 本仓库用 Astro 在构建时读取数据，生成静态页面；匿名点赞与社区人气排名由 Cloudflare Pages Functions 和 D1 提供。GitHub 数据每日通过 GitHub Actions 更新，官网资料暂不自动更新。源代码与数据发布在 [GitHub 仓库](https://github.com/anthonyli/software-compare)。
 
+## AI Agent 接入
+
+想在 Agent 对话里查本站软件？打开[接入指南](https://compare.sangmu.me/ai-agent/)，复制 MCP 地址。只读工具 `search_software` 搜索本站公开目录，无需账号或 API Key。
+
 ## 本地运行
 
 需要 Node.js 22 和 npm。
