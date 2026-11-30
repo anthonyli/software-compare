@@ -84,7 +84,7 @@
       "pricing_model": "开源免费",
       "price_summary": "软件可免费使用；可选支持、捐赠和外部服务另计。",
       "prices": [],
-      "free_tier_limits": "当前 master 为预发布代码；DWG 输入输出需要启用 DWGSUPPORT 的构建，须核对所选发行版。文件兼容与网络行为本轮未实测。",
+      "free_tier_limits": "免费开源。稳定版 2.2.1.6 可有限导入 DWG，但不能直接保存为 DWG。需要继续编辑时可另存 DXF；交付必须是 DWG 时，不要把开发版当成稳定方案。",
       "github_stars": null,
       "latest_release": null,
       "latest_release_date": null,
@@ -100,18 +100,21 @@
         },
         "dwg": {
           "value": "partial",
-          "note": "取决于所用构建是否启用 DWGSUPPORT；不假定所有稳定版都具有相同能力。"
+          "note": "稳定版 2.2.1.6 仅有限导入，不支持直接写回 DWG。2.2.2 alpha 开发版支持直接读写，不保证无损往返。"
         },
         "vector_export": {
           "value": "yes",
-          "note": "官方文档列出该能力；本轮未安装实测。"
+          "note": "支持 PDF 和 SVG 导出；可继续编辑的二维图纸优先保存为 DXF。"
         }
       },
       "sources": [
         "https://librecad.org/",
-        "https://github.com/LibreCAD/LibreCAD/blob/master/README.md"
+        "https://github.com/LibreCAD/LibreCAD/releases/tag/v2.2.1.6",
+        "https://github.com/LibreCAD/LibreCAD/blob/29179cdc09fbec439a1cb0931d92e67f4c0f6622/librecad/src/lib/fileio/rs_fileio.cpp",
+        "https://github.com/LibreCAD/LibreCAD/blob/29179cdc09fbec439a1cb0931d92e67f4c0f6622/librecad/src/lib/filters/rs_filterdxfrw.cpp#L1459",
+        "https://docs.librecad.org/en/latest/about/"
       ],
-      "collected_at": "2026-11-14"
+      "collected_at": "2026-12-01"
     },
     {
       "id": "qcad-ce",
