@@ -34,6 +34,9 @@ test('analytics distinguishes heatmaps, replay, and paid features', () => {
   assert.match(ga4.free_tier_limits, /2 或 14 个月/);
   assert.equal(matomo.features.self_host.value, 'yes');
   assert.equal(matomo.features.session_replay.value, 'partial');
-  assert.match(umami.features.heatmaps.note, /Business 或 Enterprise.*Hobby 和 Pro 不含/);
+  assert.match(umami.features.heatmaps.note, /v3\.2.*Business.*200 美元.*Enterprise.*Hobby 和 Pro 不含/);
+  assert.match(umami.features.session_replay.note, /v3\.1.*单独的录制脚本.*30 天/);
+  assert.match(umami.features.behavior_funnel.note, /Hobby.*无需启用会话录制/);
+  assert.match(baidu.features.heatmaps.note, /3 张.*通配符/);
   assert.equal(cloudflare.features.session_replay.value, 'no');
 });

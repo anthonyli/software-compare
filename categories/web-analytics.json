@@ -90,7 +90,7 @@
         },
         "behavior_funnel": {
           "value": "yes",
-          "note": "可用页面浏览或已埋点的事件构建漏斗。"
+          "note": "可用页面浏览或已埋点的事件构建漏斗；Cloud Hobby 即包含，无需启用会话录制。"
         },
         "web_vitals": {
           "value": "yes",
@@ -102,11 +102,11 @@
         },
         "heatmaps": {
           "value": "partial",
-          "note": "支持页面点击与滚动热图；Cloud 需要 Business 或 Enterprise，Hobby 和 Pro 不含。"
+          "note": "支持页面点击与滚动热图；自建版 v3.2 起包含，需启用功能并添加单独的录制脚本。Cloud 仅 Business（200 美元/月起）或 Enterprise，Hobby 和 Pro 不含。"
         },
         "session_replay": {
           "value": "partial",
-          "note": "会话回放需另加录制脚本；Cloud 需要 Business 或 Enterprise，Hobby 和 Pro 不含。"
+          "note": "自建版 v3.1 起包含会话回放，需启用功能并添加单独的录制脚本。Cloud 仅 Business 或 Enterprise，Hobby 和 Pro 不含；官方录制文档列出 30 天回放保留。"
         }
       },
       "sources": [
@@ -245,7 +245,7 @@
         },
         "heatmaps": {
           "value": "yes",
-          "note": "网站版有页面点击热图，不等于录屏。"
+          "note": "网站版有页面点击热图；帮助文档列出最多配置 3 张，不能用通配符覆盖全站。热图不等于录屏。"
         },
         "session_replay": {
           "value": "unknown",
