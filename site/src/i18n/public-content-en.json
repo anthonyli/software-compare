@@ -202,5 +202,19 @@
   "Core Web Vitals 由独立的 Vercel Speed Insights 提供，不算 Web Analytics 功能。": "Core Web Vitals come from the separate Vercel Speed Insights product, not Web Analytics.",
   "官方接入要求 Vercel 项目；不提供自建统计服务。": "The official setup requires a Vercel project; the analytics service is not self-hosted.",
   "官方功能说明未列原生热力图。": "Official feature documentation does not confirm native heatmaps.",
-  "官方功能说明未列原生会话回放。": "Official feature documentation does not confirm native session replay."
+  "官方功能说明未列原生会话回放。": "Official feature documentation does not confirm native session replay.",
+  "修改版 EUPL-1.2（服务端）；ISC（采集脚本）": "Modified EUPL-1.2 (server); ISC (tracking script)",
+  "轻量网站统计，提供访客来源、推广活动和事件计数；可用捐助支持的托管服务，也可自行部署。": "Lightweight website analytics for referrers, campaigns, and event counts, available as donation-supported hosting or a self-hosted app.",
+  "官方托管对合理用量免费，捐助自愿；自建软件免费，服务器自行承担。": "Official hosting is free within reasonable usage, with optional donations. Self-hosted software is free; you provide the server.",
+  "支持个人站点及中小企业；不面向每天数百万浏览量的网站。": "Supports personal and small-to-medium business sites, not sites sending millions of pageviews per day.",
+  "自备服务器，可使用 SQLite 或 PostgreSQL。": "Bring your own server and use SQLite or PostgreSQL.",
+  "托管受合理使用约束，官网未列固定月度事件额度或超额单价，高流量应先确认。自建没有 GoatCounter.com 的托管额度，仍受自身服务器容量限制。": "Hosted use is subject to reasonable usage. There is no published monthly event allowance or overage price; confirm suitability for high traffic. Self-hosted capacity depends on your infrastructure.",
+  "统计页面访问、访问来源、浏览器与地区等汇总数据。": "Reports aggregate page visits, referrers, browsers, and regions.",
+  "按 utm_campaign 或 campaign 参数归入推广活动。": "Groups visits into campaigns using utm_campaign or campaign parameters.",
+  "可记录按钮点击、下载等自定义事件。": "Tracks custom events such as button clicks and downloads.",
+  "活动和自定义事件计数已核实；未核实原生多步骤漏斗。": "Campaign and custom event counts are documented; a native multi-step funnel was not verified.",
+  "未核实原生网页性能报表。": "No native web performance report was verified.",
+  "可用发布版二进制或 Docker，支持 SQLite 和 PostgreSQL。": "Self-host using release binaries or Docker with SQLite or PostgreSQL.",
+  "自定义点击计数不等于热力图；未核实原生热力图。": "Custom click counts are not heatmaps; native heatmaps were not verified.",
+  "采集与呈现汇总统计，不保存可回放的访客会话。": "Collects and reports aggregate statistics rather than replayable visitor sessions."
 }

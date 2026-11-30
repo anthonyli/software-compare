@@ -7,7 +7,7 @@ const category = read('../../categories/web-analytics.json');
 const [umami, cloudflare] = category.products;
 
 test('analytics compares Umami self-hosting, measured cloud limits, and Cloudflare events', () => {
-  assert.deepEqual(category.products.map((p) => p.id), ['umami', 'cloudflare-web-analytics', 'baidu-tongji', 'microsoft-clarity', 'google-analytics-4', 'matomo', 'plausible', 'fathom-analytics', 'posthog', 'vercel-web-analytics']);
+  assert.deepEqual(category.products.map((p) => p.id), ['umami', 'cloudflare-web-analytics', 'baidu-tongji', 'microsoft-clarity', 'google-analytics-4', 'matomo', 'plausible', 'fathom-analytics', 'posthog', 'vercel-web-analytics', 'goatcounter']);
   assert.deepEqual(umami.prices.map((p) => p.price), ['0', '20', '0']);
   assert.match(umami.free_tier_limits, /1 个网站.*10 万事件.*6 个月/);
   assert.equal(umami.license, 'MIT');
@@ -84,4 +84,14 @@ test('Vercel Web Analytics distinguishes Hobby limits, Pro events, and Plus UTM 
   assert.match(en[p.features.utm.note], /Plus or Enterprise, not base Pro/);
   assert.equal(p.features.web_vitals.value, 'no');
   assert.match(en[p.features.web_vitals.note], /separate Vercel Speed Insights/);
+});
+
+test('GoatCounter distinguishes hosted usage and licenses from self-hosting', () => {
+  const p = category.products.find(({ id }) => id === 'goatcounter');
+  const en = read('../src/i18n/public-content-en.json');
+  assert.match(en[p.license], /Modified EUPL-1[.]2.*ISC/);
+  assert.match(en[p.free_tier_limits], /reasonable usage.*no published monthly event allowance/);
+  assert.match(en[p.features.self_host.note], /SQLite or PostgreSQL/);
+  assert.equal(p.features.utm.value, 'yes');
+  assert.equal(p.features.session_replay.value, 'no');
 });
