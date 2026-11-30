@@ -12,6 +12,7 @@ export const GET: APIRoute = () => {
       const summary = cleanPublicText(p.summary) || p.category_name;
       const names = catPair(c.slug, p.category_name);
       return {
+        id: p.id,
         name: p.name,
         name_en: tr(p.name),
         // Retain the full description even if public-display cleanup removes a sentence.
