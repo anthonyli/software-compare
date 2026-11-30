@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
 const category=read('categories/mobile-app-ui-testing.json');
-const en=read('site/src/i18n/content-en.json');
+const en={...read('site/src/i18n/content-en.json'),...read('site/src/i18n/public-content-en.json')};
 const [appium,maestro]=category.products;
 
 test('Mobile UI testing covers local Android and iOS targets without conflating drivers',()=>{
-  assert.deepEqual(category.products.map(p=>p.id),['appium','maestro-cli','detox']);
+  assert.deepEqual(category.products.map(p=>p.id),['appium','maestro-cli','detox','patrol']);
   for(const p of category.products){
     assert.equal(p.open_source,true);
     assert.equal(p.license,p.id==='detox'?'MIT':'Apache-2.0');
