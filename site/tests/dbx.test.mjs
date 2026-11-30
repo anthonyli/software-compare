@@ -11,3 +11,9 @@ test('DBX records desktop release and locally scoped table defaults',()=>{
   assert.match(en[p.features.data_edit.note], /when reopened.*current client.*explicit filters/);
   assert(p.sources.includes('https://github.com/t8y2/dbx/pull/15772'));
 });
+
+test('DBX separates MongoDB document tools from relational import and export', () => {
+  assert.match(en[p.features.multi_engine.note], /dedicated MongoDB workspace.*legacy driver may offer fewer/);
+  assert.match(en[p.features.import_export.note], /import CSV, JSON, NDJSON and BSON.*not JSON arrays.*indexes/);
+  assert(p.sources.includes('https://dbxio.com/en/docs/mongodb'));
+});

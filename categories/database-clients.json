@@ -530,10 +530,12 @@
           "note": "桌面版 v0.6.76 可把已应用的筛选和排序保存为该表的默认值，普通重开自动应用，也可清除。默认值保存在当前客户端，按连接和表隔离；带显式条件的跳转优先。"
         },
         "multi_engine": {
-          "value": "yes"
+          "value": "yes",
+          "note": "除了 SQL 数据库，还提供独立的 MongoDB 工作区，按集合与文档组织，支持表格和完整 JSON 查看及编辑；旧版驱动的管理和写入能力可能较少。"
         },
         "import_export": {
-          "value": "yes"
+          "value": "yes",
+          "note": "MongoDB 集合支持 CSV、JSON、NDJSON 和 BSON 导入，导出为 CSV、NDJSON 或 BSON，不支持 JSON 数组导出。集合级 BSON 不包含索引等元数据。"
         }
       },
       "sources": [
@@ -546,7 +548,8 @@
         "https://dbxio.com/en/docs/database-export",
         "https://dbxio.com/en/docs/ai-assistant",
         "https://github.com/t8y2/dbx/releases/tag/v0.6.76",
-        "https://github.com/t8y2/dbx/pull/15772"
+        "https://github.com/t8y2/dbx/pull/15772",
+        "https://dbxio.com/en/docs/mongodb"
       ],
       "collected_at": "2026-11-30",
       "latest_release_date_note": "GitHub 桌面版发行页日期，不代表 Web 镜像或工具包版本。"
