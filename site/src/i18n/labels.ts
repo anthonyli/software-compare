@@ -366,6 +366,7 @@ export const maintenanceStatuses: Record<string, string> = {
   活跃: "Active",
   未知: "Unknown",
   停更: "Discontinued",
+  停止新注册: "Closed to new sign-ups",
   已归档: "Archived",
   停滞: "Stalled",
   暂停维护: "Paused",
