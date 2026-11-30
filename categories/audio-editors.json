@@ -1493,6 +1493,93 @@
         "https://www.nch.com.au/wavepad/tutorial.html",
         "https://secure.nch.com.au/register/wavepad.html?software=wavepad"
       ]
+    },
+    {
+      "id": "goldwave",
+      "name": "GoldWave",
+      "official_url": "https://www.goldwave.com/goldwave.php",
+      "github_url": null,
+      "platforms": [
+        "Windows"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "付费",
+      "github_stars": null,
+      "latest_release": "7.09",
+      "latest_release_date": "2026-09-29",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-01",
+      "summary": "Windows 单文件音频编辑器，适合修复旧录音、批量应用效果或转换音频。7.09 需要 64 位 Windows 10 或更新版本及支持 AVX2 的处理器；跨平台的 GoldWave Infinity 是另一版本。",
+      "price_summary": "官网常规标价：一年授权 19 美元，不自动续费；终身授权 59 美元，含后续升级。活动价和地区价格以实际结账为准。",
+      "prices": [
+        {
+          "plan": "一年期授权（不自动续费）",
+          "price": 19,
+          "currency": "USD",
+          "period": "year",
+          "note": "期满恢复到试用模式。"
+        },
+        {
+          "plan": "终身授权（含后续升级）",
+          "price": 59,
+          "currency": "USD",
+          "period": "one-time"
+        }
+      ],
+      "free_tier_limits": "没有永久免费版。Windows 手册注明试用每次启动 200 条命令、累计 2500 条；单次用尽后弹出提醒，达到总量上限后停止运行。",
+      "features": {
+        "waveform": {
+          "value": "yes",
+          "note": "可裁剪和拼接波形，并可放大到样本级手工修复局部杂音。"
+        },
+        "multitrack": {
+          "value": "partial",
+          "note": "Mix 可把剪贴板音频叠加到当前文件，不是独立多轨时间线；同厂的 VideoMeld 才是多轨编辑器。"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "内置效果可叠加，支持 DirectX 效果插件；官网将 VST 效果标为测试阶段。"
+        },
+        "noise_reduce": {
+          "value": "yes",
+          "note": "可削弱持续底噪，并提供爆音和咔嗒声修复滤镜。"
+        },
+        "spectral": {
+          "value": "partial",
+          "note": "提供频谱图和频谱滤镜；这不等于可在频谱图上框选任意时频区域直接修补。"
+        },
+        "record": {
+          "value": "yes",
+          "note": "支持麦克风录音，也可使用兼容设备的回环输入。"
+        },
+        "batch": {
+          "value": "yes",
+          "note": "可对文件夹批量转换格式、套用效果或裁除首尾静音，也提供命令行批处理入口。"
+        },
+        "midi": {
+          "value": "unknown"
+        },
+        "podcast": {
+          "value": "partial",
+          "note": "可录制采访、剪辑口播并加背景音乐；不据此视为多人分轨录制或节目托管。"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "支持保存或转换为 WAV、MP3、FLAC 等音频格式。"
+        }
+      },
+      "sources": [
+        "https://www.goldwave.com/goldwave.php",
+        "https://www.goldwave.com/release.php",
+        "https://www.goldwave.com/gwbuy.php",
+        "https://goldwave.com/help/desktop/Introduction.html",
+        "https://goldwave.com/help/desktop/EditingOverview.html",
+        "https://goldwave.com/help/desktop/ControlVisualProperties.html",
+        "https://goldwave.com/help/desktop/FileBatch.html",
+        "https://www.goldwave.com/faq.php",
+        "https://www.goldwave.com/about.php"
+      ]
     }
   ]
 }
