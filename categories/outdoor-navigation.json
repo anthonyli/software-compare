@@ -611,6 +611,59 @@
         "https://support.ridewithgps.com/hc/en-us/articles/4419030783643-Privacy-Zones",
         "https://support.ridewithgps.com/hc/en-us/articles/4431569889435-Privacy-Settings"
       ]
+    },
+    {
+      "id": "oruxmaps-gp",
+      "name": "OruxMaps GP",
+      "official_url": "https://oruxmaps.com/wp/",
+      "github_url": null,
+      "platforms": [
+        "Android"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "付费下载，可选订阅",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-30",
+      "summary": "Android 户外导航工具，支持自备离线图源、步行与骑行规划及 GPS 记录。本条仅比较 Google Play 的 GP 版。",
+      "price_summary": "核对时 Google Play 显示 US$4.49 买断下载，按地区可能不同；商店标注内购，订阅价格未核实。",
+      "prices": [
+        {
+          "plan": "Google Play",
+          "price": "4.49",
+          "currency": "USD",
+          "period": "one-time"
+        }
+      ],
+      "free_tier_limits": "官网旧版 7.4.28 标为已弃用，不是现行 GP 免费档。可不注册 OruxMaps 账号使用；部分 3D 地形功能需要订阅或本地 DEM 数据。",
+      "features": {
+        "offline_maps": {
+          "value": "yes",
+          "note": "可加载 Mapsforge、MBTiles、GeoPDF 等离线文件；不是所有在线图源都可下载。"
+        },
+        "walking_routes": {
+          "value": "yes",
+          "note": "支援步行规划；离线 BRouter 需准备路网数据，底图本身不等于可离线算路。"
+        },
+        "cycling_routes": {
+          "value": "yes",
+          "note": "有骑行模式，结果依路线引擎和地图数据。"
+        },
+        "track_recording": {
+          "value": "yes",
+          "note": "可记录 GPS 轨迹和附照片等资料的兴趣点；未实测耗电或精度。"
+        }
+      },
+      "sources": [
+        "https://oruxmaps.com/wp/",
+        "https://play.google.com/store/apps/details?id=com.orux.oruxmapsDonate",
+        "https://www.oruxmaps.com/cs/en/more/downloads",
+        "https://oruxmaps.com/OruxMapsManual10.x.pdf",
+        "https://www.oruxmaps.com/OruxMapsManual-9.0_en.pdf"
+      ]
     }
   ]
 }
