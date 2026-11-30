@@ -295,5 +295,12 @@
   "React 的 H5 开发模式支持 Fast Refresh；小程序可用监听构建，预览依赖平台工具。": "React H5 development supports Fast Refresh. Mini-programs support watch builds, with preview handled by the platform tools.",
   "Taro API 的支持范围按端区分；React Native 可接入原生依赖，不保证同个模块能在小程序或 Web 运行。": "Taro API support varies by target. React Native can include native dependencies, which need not work in mini-programs or the browser.",
   "H5 可编译为独立站点；发布前应核对 Web 端组件与 API 差异。": "H5 builds can run as standalone sites. Check web-specific component and API differences before publishing.",
-  "官方目标不含原生桌面安装包。": "Native desktop installers are not an official target."
+  "官方目标不含原生桌面安装包。": "Native desktop installers are not an official target.",
+  "支持 SQL 和 NoSQL 的数据库客户端，可用桌面版，也可用 Docker 或 npm 自建 Web 版。": "A SQL and NoSQL database client available as a desktop app or as a self-hosted web app through Docker or npm.",
+  "Community 免费开源，可用于商业场景；Premium 和 Team Premium 是独立付费版。": "Community is free and open source, including for commercial use. Premium and Team Premium are separate paid editions.",
+  "社区版可选的 DbGate Cloud 同步最多保存 5 个连接或文件。此额度属于云同步，不是本地连接上限。高级批量导入导出、编辑查询结果及部分云引擎属于付费版。": "Optional DbGate Cloud sync in Community allows up to five stored connections or files. This is a cloud-sync allowance, not a cap on local connections. Advanced batch import and export, editable query results and some cloud database engines require paid editions.",
+  "可在受支持的 SQL 引擎中执行查询；图形查询设计器属于付费版。": "Run queries against supported SQL engines. The visual query designer is a paid feature.",
+  "社区版可编辑表数据；直接编辑任意查询结果属于付费功能。": "Community can edit table data. Editing query results directly is a paid feature.",
+  "支持 PostgreSQL、MySQL、SQLite、MongoDB 和 Redis 等；不把 Premium 的额外引擎算入社区版。": "Supported engines include PostgreSQL, MySQL, SQLite, MongoDB and Redis. Extra Premium engines are not counted.",
+  "支持基础导入导出；高级配置和批量能力依版本区分。": "Basic import and export are available; advanced and batch workflows vary by edition."
 }
