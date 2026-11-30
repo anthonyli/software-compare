@@ -18,6 +18,9 @@ test('MiaoYan, Helium, and Tinycast render in both layouts and languages',async(
     if(id==='miaoyan'){
      await expect(page.locator('body')).toContainText(lang==='en'?'Videos play in preview and PPT':'视频可在预览与 PPT 播放',{useInnerText:true});
     }
+    if(id==='tinycast'){
+     await expect(page.locator('body')).toContainText(lang==='en'?'copied-file entries remain local':'复制文件的记录留在本机',{useInnerText:true});
+    }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
    }
   }

@@ -67,3 +67,12 @@ test('MiaoYan documents local attachments without claiming full-page clipping or
  assert.match(en[p.features.web_clipper.note], /iPhone and iPad.*web page or text.*does not establish a browser clipping extension or offline full-page archiving/);
  assert(p.sources.includes('https://github.com/tw93/MiaoYan/releases/tag/V4.12.0'));
 });
+
+test('Tinycast separates optional cross-Mac clipboard sync from local history and files', () => {
+ const [,,p] = rows;
+ assert.equal(p.latest_release, 'v0.17.0');
+ assert.match(en[p.free_tier_limits], /iCloud sync is off by default.*settings and hotkeys.*same account/);
+ assert.match(en[p.features.clipboard_history.note], /text and images are separate iCloud opt-ins.*copied-file entries remain local.*Clearing synced history affects other Macs/);
+ assert.match(en[p.features.file_search.note], /Off by default.*Full Disk Access/);
+ assert(p.sources.includes('https://github.com/abue-ammar/tinycast/pull/1978'));
+});
