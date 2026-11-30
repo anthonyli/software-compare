@@ -337,5 +337,13 @@
   "可直接编辑实体与曲面。Indie 含 STEP 双向交换；Studio 增加 IGES、ACIS 和进阶曲面工具，xNURBS 仅 Windows / macOS。": "Direct solid and surface editing. Indie includes STEP import and export; Studio adds IGES, ACIS and advanced surfacing, with xNURBS on Windows and macOS only.",
   "官方工作流在 Blender 中对桥接的网格做绑定，不将其算作 Plasticity 内置功能。": "The documented bridge workflow rigs the transferred mesh in Blender, not inside Plasticity.",
   "桥接可把模型交给 Blender 制作动画，不能当作 Plasticity 自带动画时间轴。": "The bridge transfers the model to Blender for animation; it is not a built-in Plasticity animation timeline.",
-  "Render Mode 是 HDRI 视口预览；官方桥接流程可到 Blender 用 Cycles / Eevee 渲染成片。": "Render Mode is an HDRI viewport preview. The documented bridge workflow uses Cycles or Eevee in Blender for final renders."
+  "Render Mode 是 HDRI 视口预览；官方桥接流程可到 Blender 用 Cycles / Eevee 渲染成片。": "Render Mode is an HDRI viewport preview. The documented bridge workflow uses Cycles or Eevee in Blender for final renders.",
+  "免费，源码可查看": "Free, source available",
+  "MongoDB 官方桌面客户端，支持文档浏览与编辑、聚合管道和可视化查询计划。可连接本地 MongoDB 或 Atlas。": "MongoDB’s desktop client for browsing and editing documents, building aggregation pipelines and inspecting visual query plans. It connects to local MongoDB or Atlas.",
+  "客户端免费，源码采用 SSPL v1，不属于 OSI 认可的开源许可。数据库托管另计，不因客户端免费而免费。": "The client is free and its source is available under SSPL v1, which is not an OSI-approved open-source license. Database hosting is separate.",
+  "Isolated 版保留文档编辑、聚合和内置 shell，不含 AI、错误报告和使用统计或自动更新。只读界面选项不限制 shell 权限；需用数据库的 read 角色落实只读。": "The Isolated edition retains document editing, aggregation and the embedded shell, without AI, error reporting or usage collection, or automatic updates. The read-only UI option does not constrain shell privileges; use the database read role to enforce read-only access.",
+  "使用 MongoDB 查询条件和聚合管道，不提供通用 SQL 编辑器。": "Uses MongoDB query filters and aggregation pipelines, not a general SQL editor.",
+  "可插入、编辑及删除文档，实际能否写入取决于数据库用户权限。": "Insert, edit and delete documents subject to the database user’s permissions.",
+  "只比较 MongoDB 本地或 Atlas 部署，不支持多种数据库引擎。": "Supports MongoDB deployments, local or Atlas, not multiple database engines.",
+  "支持集合级 CSV 和 JSON 导入导出；官方明确说不能代替数据库备份。": "Supports CSV and JSON collection import and export; the vendor explicitly says it is not a database backup."
 }
