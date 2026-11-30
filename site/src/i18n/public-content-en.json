@@ -216,5 +216,13 @@
   "未核实原生网页性能报表。": "No native web performance report was verified.",
   "可用发布版二进制或 Docker，支持 SQLite 和 PostgreSQL。": "Self-host using release binaries or Docker with SQLite or PostgreSQL.",
   "自定义点击计数不等于热力图；未核实原生热力图。": "Custom click counts are not heatmaps; native heatmaps were not verified.",
-  "采集与呈现汇总统计，不保存可回放的访客会话。": "Collects and reports aggregate statistics rather than replayable visitor sessions."
+  "采集与呈现汇总统计，不保存可回放的访客会话。": "Collects and reports aggregate statistics rather than replayable visitor sessions.",
+  "用 JavaScript 或 TypeScript 构建 Android/iOS 原生界面，可在 JavaScript 运行时直接调用原生平台 API。": "Build native Android and iOS interfaces in JavaScript or TypeScript, with direct native API access from the JavaScript runtime.",
+  "核心框架按 MIT 免费开源；商店开发者账号、第三方插件和服务可能另收费。": "The MIT-licensed core framework is free; developer accounts, third-party plugins and services may cost extra.",
+  "Android 开发可用 Windows、macOS 或 Linux；iOS 本地构建需 macOS 与 Xcode。Web 需要独立构建目标；Vite 热更新是开发能力，不是给已发布 App 更新代码。": "Windows, macOS and Linux are Android development hosts. Local iOS builds require macOS and Xcode. Web needs a separate build target. Vite hot updates are for development, not updating published apps.",
+  "面向 Android 和 iOS，使用目标系统的原生 UI。": "Targets Android and iOS with native UI for each platform.",
+  "9.1 的 Vite 8 开发工作流可在设备上热替换模块，无需重启进程。": "The 9.1 Vite 8 development workflow can replace modules on-device without restarting the process.",
+  "JavaScript/TypeScript 可直接访问平台 API，调用仍需区分 Android 和 iOS。": "JavaScript and TypeScript can call platform APIs directly; Android and iOS APIs still differ.",
+  "可共享业务代码，但浏览器应用要走独立的 Web 构建流程，不能直接运行原生 UI。": "Business logic can be shared, but browsers need a separate web build and do not run the native UI directly.",
+  "9.1 的 NativeWindow 面向 iOS/iPadOS 与 Android 等运行环境的多窗口，不等同于原生桌面安装包。": "The 9.1 NativeWindow API adds multiple windows to runtimes such as iOS, iPadOS and Android. It does not create desktop-native installers."
 }
