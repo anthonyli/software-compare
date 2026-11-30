@@ -287,5 +287,13 @@
   "开发基座可热刷代码和资源；原生模块和权限变更需要重编译打包。": "The development app can hot-refresh code and resources. Native module and permission changes require rebuilding the app.",
   "App 端可用 UTS 插件扩展平台 API；原生组件插件不能假定与旧 uni-app 兼容。": "UTS plugins can extend platform APIs in apps. Do not assume native component plugins from legacy uni-app are compatible.",
   "可独立发布到浏览器；按官方蒸汽模式文档，当前编译到 Web 仍运行在 VDOM 模式。": "Web builds can be published independently. According to the Vapor guide, current web output still runs in VDOM mode.",
-  "官方目标列表未列出原生桌面应用；开发宿主系统不等同发布目标。": "The official target list does not include native desktop apps. A development host is not a deployment target."
+  "官方目标列表未列出原生桌面应用；开发宿主系统不等同发布目标。": "The official target list does not include native desktop apps. A development host is not a deployment target.",
+  "支持 React、Vue 等前端框架的跨端开发工具，主打微信、支付宝、抖音等小程序以及 H5。React 项目还可经适配走 React Native 应用路线。": "A cross-platform toolkit for frameworks including React and Vue, with targets such as WeChat, Alipay and Douyin mini programs and the web. Adapted React projects can also target React Native apps.",
+  "Taro 核心按 MIT 免费开源；各平台的开发者账号、商店发布与第三方服务费用不属于框架。": "Taro core is free and open source under MIT. Platform accounts, store distribution and third-party services are separate.",
+  "各小程序平台需自己的开发工具或发布流程。React Native 目标需要原生工具链，iOS 本地构建需 macOS 与 Xcode；不能假定 Vue 项目也能直接走该路线。": "Mini-program platforms have their own developer tools or publishing flows. React Native targets need native tooling, with macOS and Xcode required for local iOS builds. Do not assume a Vue project can use the same route.",
+  "Android 与 iOS 经适配后的 React Native 构建；鸿蒙有单独的 React Native 方案，组件和 API 覆盖需按目标核对。": "Android and iOS builds use an adapted React Native workflow. HarmonyOS has a separate React Native path with its own component and API coverage.",
+  "React 的 H5 开发模式支持 Fast Refresh；小程序可用监听构建，预览依赖平台工具。": "React H5 development supports Fast Refresh. Mini-programs support watch builds, with preview handled by the platform tools.",
+  "Taro API 的支持范围按端区分；React Native 可接入原生依赖，不保证同个模块能在小程序或 Web 运行。": "Taro API support varies by target. React Native can include native dependencies, which need not work in mini-programs or the browser.",
+  "H5 可编译为独立站点；发布前应核对 Web 端组件与 API 差异。": "H5 builds can run as standalone sites. Check web-specific component and API differences before publishing.",
+  "官方目标不含原生桌面安装包。": "Native desktop installers are not an official target."
 }

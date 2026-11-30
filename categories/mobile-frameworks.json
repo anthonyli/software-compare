@@ -557,6 +557,59 @@
         "https://uniapp.dcloud.net.cn/tutorial/run/run-app",
         "https://doc.dcloud.net.cn/hbuilderv/cli/pack.html"
       ]
+    },
+    {
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-30",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "id": "taro",
+      "name": "Taro",
+      "official_url": "https://docs.taro.zone/",
+      "github_url": "https://github.com/NervJS/taro",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "summary": "支持 React、Vue 等前端框架的跨端开发工具，主打微信、支付宝、抖音等小程序以及 H5。React 项目还可经适配走 React Native 应用路线。",
+      "price_summary": "Taro 核心按 MIT 免费开源；各平台的开发者账号、商店发布与第三方服务费用不属于框架。",
+      "free_tier_limits": "各小程序平台需自己的开发工具或发布流程。React Native 目标需要原生工具链，iOS 本地构建需 macOS 与 Xcode；不能假定 Vue 项目也能直接走该路线。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "Android 与 iOS 经适配后的 React Native 构建；鸿蒙有单独的 React Native 方案，组件和 API 覆盖需按目标核对。"
+        },
+        "live_refresh": {
+          "value": "yes",
+          "note": "React 的 H5 开发模式支持 Fast Refresh；小程序可用监听构建，预览依赖平台工具。"
+        },
+        "native_api": {
+          "value": "yes",
+          "note": "Taro API 的支持范围按端区分；React Native 可接入原生依赖，不保证同个模块能在小程序或 Web 运行。"
+        },
+        "web_target": {
+          "value": "yes",
+          "note": "H5 可编译为独立站点；发布前应核对 Web 端组件与 API 差异。"
+        },
+        "desktop_target": {
+          "value": "no",
+          "note": "官方目标不含原生桌面安装包。"
+        }
+      },
+      "sources": [
+        "https://docs.taro.zone/docs/",
+        "https://github.com/NervJS/taro/blob/main/LICENSE",
+        "https://docs.taro.zone/docs/GETTING-STARTED",
+        "https://docs.taro.zone/docs/react-native",
+        "https://docs.taro.zone/docs/react-native-harmony",
+        "https://docs.taro.zone/docs/h5"
+      ]
     }
   ]
 }
