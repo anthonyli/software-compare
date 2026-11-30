@@ -550,6 +550,55 @@
       ],
       "collected_at": "2026-11-30",
       "latest_release_date_note": "GitHub 桌面版发行页日期，不代表 Web 镜像或工具包版本。"
+    },
+    {
+      "id": "dbgate-community",
+      "name": "DbGate Community",
+      "official_url": "https://www.dbgate.io/download-community/",
+      "github_url": "https://github.com/dbgate/dbgate",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "collected_at": "2026-11-30",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "支持 SQL 和 NoSQL 的数据库客户端，可用桌面版，也可用 Docker 或 npm 自建 Web 版。",
+      "price_summary": "Community 免费开源，可用于商业场景；Premium 和 Team Premium 是独立付费版。",
+      "prices": [],
+      "free_tier_limits": "社区版可选的 DbGate Cloud 同步最多保存 5 个连接或文件。此额度属于云同步，不是本地连接上限。高级批量导入导出、编辑查询结果及部分云引擎属于付费版。",
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": "可在受支持的 SQL 引擎中执行查询；图形查询设计器属于付费版。"
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": "社区版可编辑表数据；直接编辑任意查询结果属于付费功能。"
+        },
+        "multi_engine": {
+          "value": "yes",
+          "note": "支持 PostgreSQL、MySQL、SQLite、MongoDB 和 Redis 等；不把 Premium 的额外引擎算入社区版。"
+        },
+        "import_export": {
+          "value": "yes",
+          "note": "支持基础导入导出；高级配置和批量能力依版本区分。"
+        }
+      },
+      "sources": [
+        "https://docs.dbgate.io/dbgate/",
+        "https://github.com/dbgate/dbgate/blob/master/LICENSE",
+        "https://github.com/dbgate/dbgate/blob/master/README.md",
+        "https://docs.dbgate.io/dbgate/working-with-data/export-import/index.html",
+        "https://www.dbgate.io/compare/"
+      ]
     }
   ]
 }
