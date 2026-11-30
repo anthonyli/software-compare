@@ -40,6 +40,8 @@ test('terminal emulators render distinct, bilingual rows and details on desktop 
       await page.goto('/p/terminal-emulators/kaku/');
       await page.locator(`[data-lang="${lang}"]`).click();
       await expect(page.getByText(kakuNote, { exact: false }).filter({ visible: true })).toBeVisible();
+      await expect(page.getByText(lang === 'en' ? 'uploads it to the connected remote host' : '上传到所连接的远程主机', { exact: false }).filter({ visible: true })).toBeVisible();
+      await expect(page.locator('.feature-row').first().getByText(lang === 'en' ? 'does not restart those processes' : '恢复历史不会恢复这些进程', { exact: false }).filter({ visible: true })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     }
   }

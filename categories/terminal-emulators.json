@@ -36,17 +36,17 @@
       "pricing_model": "免费开源",
       "prices": [],
       "github_stars": null,
-      "latest_release": "V0.30.0",
-      "latest_release_date": "2026-11-16",
+      "latest_release": "V0.31.0",
+      "latest_release_date": "2026-11-27",
       "maintenance_status": null,
-      "collected_at": "2026-11-24",
+      "collected_at": "2026-11-30",
       "summary": "基于 WezTerm 的 macOS 终端，预配字体、主题、Shell 集成和 Mac 快捷键，保留 Lua 自定义。",
       "price_summary": "终端本体免费开源。",
-      "free_tier_limits": "正式版发布脚本默认构建 Apple Silicon 和 Intel 通用包。内置 AI 对话可选，可能将所选终端上下文发给配置的服务，服务费用另计；浏览器远程配对仍依赖运行 Kaku 的 Mac。",
+      "free_tier_limits": "正式版发布脚本默认构建 Apple Silicon 和 Intel 通用包。内置 AI 对话可选，可能将所选终端上下文发给配置的服务，服务费用另计。浏览器远程配对仍依赖运行 Kaku 的 Mac；这是独立于 SSH 的功能。在受支持的前台 SSH 会话粘贴图片，会将图片上传到所连接的远程主机并插入远程路径。",
       "features": {
         "terminal_tabs_splits": {
           "value": "yes",
-          "note": "支持标签页和窗格；重启后可恢复窗口布局。"
+          "note": "支持标签页和窗格；可恢复窗口布局和滚动历史，更新会停止正在运行的任务，恢复历史不会恢复这些进程。"
         },
         "terminal_fonts_themes": {
           "value": "yes",
@@ -62,12 +62,14 @@
         }
       },
       "sources": [
-        "https://github.com/tw93/Kaku/releases/tag/V0.30.0",
-        "https://github.com/tw93/Kaku/blob/V0.30.0/LICENSE.md",
-        "https://github.com/tw93/Kaku/blob/V0.30.0/scripts/release.sh",
-        "https://github.com/tw93/Kaku/blob/V0.30.0/scripts/build.sh",
-        "https://github.com/tw93/Kaku/blob/V0.30.0/docs/features.md",
-        "https://kaku.fun/"
+        "https://github.com/tw93/Kaku/releases/tag/V0.31.0",
+        "https://github.com/tw93/Kaku/blob/V0.31.0/LICENSE.md",
+        "https://github.com/tw93/Kaku/blob/V0.31.0/scripts/release.sh",
+        "https://github.com/tw93/Kaku/blob/V0.31.0/scripts/build.sh",
+        "https://github.com/tw93/Kaku/blob/V0.31.0/docs/features.md",
+        "https://kaku.fun/",
+        "https://github.com/tw93/Kaku/commit/c77552412d73c25a4214646e86e43718a5e06039",
+        "https://github.com/tw93/Kaku/blob/V0.31.0/docs/configuration.md#updates"
       ]
     },
     {

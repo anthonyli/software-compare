@@ -4,7 +4,7 @@ import fs from 'node:fs';
 
 const read = path => fs.readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
 const data = JSON.parse(read('categories/terminal-emulators.json'));
-const en = JSON.parse(read('site/src/i18n/content-en.json'));
+const en = {...JSON.parse(read('site/src/i18n/content-en.json')), ...JSON.parse(read('site/src/i18n/public-content-en.json'))};
 const features = ['terminal_tabs_splits', 'terminal_fonts_themes', 'terminal_gpu', 'terminal_lua'];
 
 test('terminal emulators compare desktop apps, not libraries, AI agents, or frameworks', () => {
@@ -13,7 +13,7 @@ test('terminal emulators compare desktop apps, not libraries, AI agents, or fram
   assert.match(data.notes, /不代表跨工具的速度或内存排名/);
   assert.deepEqual(data.features.map(({ key }) => key), features);
   const expected = [
-    ['kaku', ['macOS'], 'V0.30.0', '2026-11-16', 'yes'],
+    ['kaku', ['macOS'], 'V0.31.0', '2026-11-27', 'yes'],
     ['ghostty', ['macOS', 'Linux', 'FreeBSD'], '1.4.0', '2026-10-27', 'no'],
     ['wezterm', ['macOS', 'Linux', 'Windows', 'FreeBSD', 'NetBSD'], '20240203-110809-5046fc22', '2024-02-04', 'yes'],
     ['iterm2', ['macOS'], '3.7.9', null, 'no'],
@@ -58,4 +58,12 @@ test('Alacritty distinguishes native macOS tabs from split panes and uses the ap
   assert.match(p.features.terminal_tabs_splits.note, /macOS.*Command\+T.*没有内置分屏.*tmux/);
   assert.match(p.features.terminal_lua.note, /TOML.*不是 Lua/);
   assert(p.sources.includes('https://github.com/alacritty/alacritty/blob/v0.17.0/alacritty/Cargo.toml#L1-L10'));
+});
+
+test('Kaku separates SSH image transfer, browser pairing and scrollback from process restoration', () => {
+  const kaku=data.products.find(p=>p.id==='kaku');
+  assert.match(en[kaku.free_tier_limits], /Browser pairing.*separate from SSH.*supported foreground SSH sessions.*uploads it.*remote host.*remote path/);
+  assert.match(en[kaku.features.terminal_tabs_splits.note], /layout and scrollback.*Applying an update stops running tasks.*does not restart those processes/);
+  assert(kaku.sources.includes('https://github.com/tw93/Kaku/releases/tag/V0.31.0'));
+  assert(kaku.sources.includes('https://github.com/tw93/Kaku/blob/V0.31.0/docs/configuration.md#updates'));
 });
