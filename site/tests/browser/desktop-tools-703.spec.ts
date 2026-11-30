@@ -15,6 +15,9 @@ test('MiaoYan, Helium, and Tinycast render in both layouts and languages',async(
    for(const [lang,copy] of [['zh-CN',zh],['en',en]]){
     await page.locator(`[data-lang="${lang}"]`).click();
     await expect(page.locator('body')).toContainText(copy,{useInnerText:true});
+    if(id==='miaoyan'){
+     await expect(page.locator('body')).toContainText(lang==='en'?'Videos play in preview and PPT':'视频可在预览与 PPT 播放',{useInnerText:true});
+    }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
    }
   }
