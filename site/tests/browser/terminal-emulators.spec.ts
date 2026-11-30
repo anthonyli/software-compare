@@ -13,7 +13,7 @@ test('terminal emulators render distinct, bilingual rows and details on desktop 
       await page.locator(`[data-lang="${lang}"]`).click();
       await expect(page.locator('h1')).toContainText(title);
       const products = page.locator(width === 1280 ? '#matrix' : '#card-list');
-      for (const id of ['kaku', 'ghostty', 'wezterm', 'iterm2']) {
+      for (const id of ['kaku', 'ghostty', 'wezterm', 'iterm2', 'alacritty']) {
         await expect(products.locator(`[data-product-id="${id}"]`)).toBeVisible();
       }
       await expect(products.locator('[data-product-id="ratatui"]')).toHaveCount(0);
@@ -30,6 +30,12 @@ test('terminal emulators render distinct, bilingual rows and details on desktop 
       await page.locator(`[data-lang="${lang}"]`).click();
       await expect(page.getByText(lang==='en'?'combined distribution effectively uses GPL v3':'组合发行实际按 GPL v3',{exact:false}).filter({visible:true}).first()).toBeVisible();
       await expect(page.locator('.feature-row').nth(3).getByText('Python API',{exact:false}).filter({visible:true})).toBeVisible();
+
+      await page.goto('/p/terminal-emulators/alacritty/');
+      await page.locator(`[data-lang="${lang}"]`).click();
+      await expect(page.locator('h1')).toContainText('Alacritty');
+      await expect(page.locator('.detail-hero [data-product-logo="placeholder"]')).toBeVisible();
+      await expect(page.locator('.feature-row').first().getByText(lang === 'en' ? 'no built-in split panes' : '没有内置分屏', { exact: false }).filter({ visible: true })).toBeVisible();
 
       await page.goto('/p/terminal-emulators/kaku/');
       await page.locator(`[data-lang="${lang}"]`).click();
