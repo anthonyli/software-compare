@@ -994,7 +994,7 @@
     {
       "id": "4k-video-downloader",
       "name": "4K Video Downloader",
-      "official_url": "https://www.4kdownload.com/products/product-videodownloader",
+      "official_url": "https://www.4kdownload.com/downloads/34",
       "github_url": null,
       "platforms": [
         "Windows",
@@ -1004,30 +1004,15 @@
       "open_source": false,
       "license": "专有软件",
       "pricing_model": "免费增值",
-      "price_summary": "视频网站下载工具，有免费额度和付费版。本次未打开定价页，价格与免费限制未知。",
-      "prices": [
-        {
-          "plan": "免费档",
-          "price": "免费",
-          "currency": null,
-          "period": null,
-          "note": "有限制的免费使用，精确额度未核实"
-        },
-        {
-          "plan": "付费许可",
-          "price": "未知",
-          "currency": null,
-          "period": null,
-          "note": "请以 4kdownload.com 为准"
-        }
-      ],
-      "free_tier_limits": "未知。",
+      "price_summary": "此条目仅指已停更的经典版。未核实其历史免费额度、付费价格或目前是否仍可购买；Plus 的定价不适用。",
+      "prices": [],
+      "free_tier_limits": "厂商仍列出经典版安装包，但不再提供更新和修复；第三方视频网站目前是否还兼容未实测。",
       "github_stars": null,
-      "latest_release": "未知",
-      "latest_release_date": "未知",
-      "latest_release_date_note": "未采集",
-      "maintenance_status": "活跃",
-      "summary": "界面友好的商业视频网站下载器，适合不想用命令行的用户，免费有限制，价格需看官网。",
+      "latest_release": "4.33.5.0172",
+      "latest_release_date": "2025-01-16",
+      "latest_release_date_note": "官方下载安装页的经典版栏目列出此日期，未提供具体时间或时区。",
+      "maintenance_status": "停更",
+      "summary": "经典桌面版，已于 2025 年 1 月停止支持；与仍在更新的 4K Video Downloader Plus 是不同产品。",
       "features": {
         "http_multi": {
           "value": "partial",
@@ -1042,12 +1027,12 @@
           "note": "无"
         },
         "stream_m3u8": {
-          "value": "yes",
-          "note": "处理视频流"
+          "value": "unknown",
+          "note": "视频网站下载不等于支持直接粘贴通用 M3U8 地址；经典版未核实。"
         },
         "video_site": {
           "value": "yes",
-          "note": "核心卖点"
+          "note": "为经典版原有用途，未验证当前站点兼容性。"
         },
         "schedule": {
           "value": "unknown",
@@ -1071,8 +1056,10 @@
         }
       },
       "sources": [
-        "https://www.4kdownload.com/products/product-videodownloader"
-      ]
+        "https://www.4kdownload.com/downloads/34",
+        "https://www.4kdownload.com/blog/2023/08/03/4k-video-downloader-vs-4k-video-downloader-plus/"
+      ],
+      "collected_at": "2026-11-30"
     },
     {
       "id": "persepolis",
