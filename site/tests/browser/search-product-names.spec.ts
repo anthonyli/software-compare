@@ -1,0 +1,23 @@
+import { expect, test } from '@playwright/test';
+
+test('product search finds familiar short names and separator variants', async ({ page }) => {
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto('/');
+    await page.locator(width === 1280 ? '[data-lang="zh-CN"]' : '[data-lang="en"]').click();
+    const input = page.locator('#site-search-hero');
+    const results = input.locator('../..').locator('[data-search-results]');
+    for (const [query, href] of [
+      ['gpxstudio', '/p/outdoor-navigation/gpx-studio/'],
+      ['jetbrainsrider', '/p/mobile-development-ides/jetbrains-rider/'],
+      ['obsstudio', '/p/audio-recorders/obs-studio/'],
+      ['VS Code', '/p/code-editors/vscode/'],
+    ] as const) {
+      await input.fill(query);
+      await expect(results.locator(`a[href="${href}"]`)).toBeVisible();
+    }
+    await expect(results.locator('a').first()).toHaveAttribute('href', '/p/code-editors/vscode/');
+    await input.press('Enter');
+    await expect(page).toHaveURL(/\/p\/code-editors\/vscode\/$/);
+  }
+});
