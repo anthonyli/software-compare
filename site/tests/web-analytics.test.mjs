@@ -7,7 +7,7 @@ const category = read('../../categories/web-analytics.json');
 const [umami, cloudflare] = category.products;
 
 test('analytics compares Umami self-hosting, measured cloud limits, and Cloudflare events', () => {
-  assert.deepEqual(category.products.map((p) => p.id), ['umami', 'cloudflare-web-analytics', 'baidu-tongji', 'microsoft-clarity', 'google-analytics-4', 'matomo', 'plausible', 'fathom-analytics', 'posthog', 'vercel-web-analytics', 'goatcounter', '51la-v6']);
+  assert.deepEqual(category.products.map((p) => p.id), ['umami', 'cloudflare-web-analytics', 'baidu-tongji', 'microsoft-clarity', 'google-analytics-4', 'matomo', 'plausible', 'fathom-analytics', 'posthog', 'vercel-web-analytics', 'goatcounter', '51la-v6', 'simple-analytics', 'pirsch']);
   assert.deepEqual(umami.prices.map((p) => p.price), ['0', '20', '0']);
   assert.match(umami.free_tier_limits, /1 个网站.*10 万事件.*6 个月/);
   assert.equal(umami.license, 'MIT');
@@ -104,4 +104,20 @@ test('51.LA V6 separates account pageviews, tracked events, detailed logs, and p
   assert.match(en[p.features.heatmaps.note], /metered separately/);
   assert.equal(p.features.utm.value, 'yes');
   assert.equal(p.features.session_replay.value, 'unknown');
+});
+
+test('Simple Analytics and Pirsch separate free hosting, funnel semantics and licensed self-hosting', () => {
+  const en = read('../src/i18n/public-content-en.json');
+  const [simple, pirsch] = category.products.slice(-2);
+  assert.deepEqual(simple.prices.map(p => p.price), ['0', '20']);
+  assert.match(en[simple.free_tier_limits], /five sites, one user and 30 days of history.*required badge.*fair-use/);
+  assert.match(en[simple.features.behavior_funnel.note], /counted independently/);
+  assert.deepEqual(pirsch.prices.map(p => p.price), ['6', '12']);
+  assert.match(en[pirsch.free_tier_limits], /30 days or 100,000 pageviews.*five more days/);
+  assert.match(en[pirsch.features.behavior_funnel.note], /ordered funnels of up to eight steps/);
+  assert.match(en[pirsch.features.self_host.note], /Enterprise license.*public Go library/);
+  for (const product of [simple, pirsch]) {
+    assert.equal(product.open_source, false);
+    for (const phrase of [product.summary, product.free_tier_limits, product.price_summary, ...product.prices.map(x=>x.note), ...Object.values(product.features).map(x=>x.note)]) assert(en[phrase], phrase);
+  }
 });
