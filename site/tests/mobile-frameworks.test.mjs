@@ -1,7 +1,7 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));const c=read('categories/mobile-frameworks.json'),en={...read('site/src/i18n/content-en.json'),...read('site/src/i18n/public-content-en.json')};
 test('Mobile frameworks preserve core vs ecosystem and local toolchain boundaries',()=>{
- const [f,r]=c.products;assert.deepEqual(c.products.map(p=>p.id),['flutter','react-native','compose-multiplatform','dotnet-maui','tauri','capacitor','nativescript','ionic-framework','expo','uni-app-x','taro','dioxus']);assert.equal(f.license,'BSD-3-Clause');assert.equal(r.license,'MIT');assert.equal(r.github_url,'https://github.com/react/react-native');
+ const [f,r]=c.products;assert.deepEqual(c.products.map(p=>p.id),['flutter','react-native','compose-multiplatform','dotnet-maui','tauri','capacitor','nativescript','ionic-framework','expo','uni-app-x','taro','dioxus','flet']);assert.equal(f.license,'BSD-3-Clause');assert.equal(r.license,'MIT');assert.equal(r.github_url,'https://github.com/react/react-native');
  assert.equal(f.features.web_target.value,'yes');assert.equal(r.features.web_target.value,'partial');assert.equal(r.features.desktop_target.value,'partial');assert.match(r.free_tier_limits,/树外项目/);assert.match(r.free_tier_limits,/Xcode\/macOS/);assert.match(f.free_tier_limits,/不是向已发布应用/);assert.match(c.notes,/开发宿主/);
  for(const p of c.products){assert.equal(p.open_source,p.id!=='uni-app-x');assert.deepEqual(Object.keys(p.features),c.features.map(f=>f.key));assert(p.sources.length>=4);assert(!p.platforms.includes('iOS'));for(const k of ['github_stars','latest_release','latest_release_date','maintenance_status'])assert.equal(p[k],null);}
 });
@@ -124,4 +124,15 @@ test('Dioxus distinguishes natively compiled Rust from WebView and experimental 
  assert.match(en[p.features.live_refresh.note],/RSX UI supports hot reload.*Rust hot-patching in 0[.]7 is experimental/);
  assert.match(en[p.features.native_api.note],/Android JNI or iOS objc2.*per platform/);
  assert.match(en[p.features.web_target.note],/WebAssembly compatibility/);
+});
+
+test('Flet separates development reload, bundle rebuilding and web Python runtimes',()=>{
+ const p=c.products.find(p=>p.id==='flet');
+ assert.equal(p.license,'Apache-2.0');
+ assert.deepEqual(p.platforms,['Windows','macOS','Linux']);
+ assert.match(en[p.summary],/Python.*Flutter client/);
+ assert.match(en[p.free_tier_limits],/Flutter SDK.*macOS and Xcode.*not every PyPI package/);
+ assert.match(en[p.features.live_refresh.note],/reloads Python changes.*packaged app require rebuilding/);
+ assert.match(en[p.features.native_api.note],/Dart and Flutter extensions/);
+ assert.match(en[p.features.web_target.note],/Pyodide.*separately hosted server/);
 });

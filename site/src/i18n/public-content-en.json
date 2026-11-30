@@ -1,4 +1,12 @@
 {
+  "用 Python 编写应用逻辑，由 Flutter 客户端渲染界面，可面向移动、Web 和桌面发布。": "Write application logic in Python and render the UI with a Flutter client, targeting mobile, web and desktop.",
+  "Flet 框架和命令行工具免费开源；应用商店账号、服务器与第三方组件另计。": "The Flet framework and CLI are free and open source. App store accounts, hosting and third-party components are separate.",
+  "发布构建需要 Flutter SDK，本地打包 iOS 需要 macOS 和 Xcode。含原生代码的 Python 依赖需有目标平台兼容版本，不能假定所有 PyPI 包都可以直接打包。": "Release builds require the Flutter SDK; local iOS packaging requires macOS and Xcode. Python dependencies with native code need target-compatible builds; not every PyPI package can be bundled.",
+  "可产出 Android APK 或 AAB、iOS IPA 或模拟器包；商店发布仍需签名和审核。": "Build Android APK or AAB, and iOS IPA or simulator bundles; store distribution still requires signing and review.",
+  "开发运行可热重载 Python 修改；更改 Flutter 扩展或将修改带入已打包应用时需要重新构建。": "The development runner reloads Python changes; Flutter extension changes or updates to an already packaged app require rebuilding.",
+  "用 Dart 和 Flutter 扩展封装平台 API 或控件，再从 Python 调用；插件需核对各目标平台。": "Expose platform APIs or controls through Dart and Flutter extensions, then call them from Python. Check plugin support for each target.",
+  "静态版用 Pyodide 在浏览器运行 Python，依赖有限制；动态版在服务器运行 Python，需要单独托管。": "Static builds run Python in the browser with Pyodide and dependency constraints. Dynamic builds run Python on a separately hosted server.",
+  "支持 Windows、macOS 和 Linux 桌面打包；需符合官方构建宿主矩阵。": "Packages for Windows, macOS and Linux are supported, subject to the documented build-host matrix.",
   "用 Rust 与 RSX 编写跨平台应用。移动端编译 Rust 代码，界面通常由系统 WebView 渲染，不等同于原生控件。": "Build cross-platform apps with Rust and RSX. Mobile Rust code is compiled natively, while the UI usually renders in the system WebView rather than using native widgets.",
   "框架与命令行工具免费开源；商店账号、托管后端和第三方服务不包含在内。": "The framework and CLI are free and open source. Store accounts, hosted backends and third-party services are not included.",
   "本地构建 iOS 需 macOS、Xcode 和 iOS 工具链，Android 需 SDK 与 NDK。WGPU 渲染器仍属实验功能，不能当作默认移动渲染方案。": "Local iOS builds need macOS, Xcode and the iOS toolchain; Android needs the SDK and NDK. The WGPU renderer is experimental, not the default mobile renderer.",

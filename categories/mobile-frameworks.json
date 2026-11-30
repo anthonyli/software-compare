@@ -663,6 +663,59 @@
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": null
+    },
+    {
+      "id": "flet",
+      "name": "Flet",
+      "official_url": "https://flet.dev/",
+      "github_url": "https://github.com/flet-dev/flet",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "summary": "用 Python 编写应用逻辑，由 Flutter 客户端渲染界面，可面向移动、Web 和桌面发布。",
+      "price_summary": "Flet 框架和命令行工具免费开源；应用商店账号、服务器与第三方组件另计。",
+      "free_tier_limits": "发布构建需要 Flutter SDK，本地打包 iOS 需要 macOS 和 Xcode。含原生代码的 Python 依赖需有目标平台兼容版本，不能假定所有 PyPI 包都可以直接打包。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "可产出 Android APK 或 AAB、iOS IPA 或模拟器包；商店发布仍需签名和审核。"
+        },
+        "live_refresh": {
+          "value": "yes",
+          "note": "开发运行可热重载 Python 修改；更改 Flutter 扩展或将修改带入已打包应用时需要重新构建。"
+        },
+        "native_api": {
+          "value": "yes",
+          "note": "用 Dart 和 Flutter 扩展封装平台 API 或控件，再从 Python 调用；插件需核对各目标平台。"
+        },
+        "web_target": {
+          "value": "yes",
+          "note": "静态版用 Pyodide 在浏览器运行 Python，依赖有限制；动态版在服务器运行 Python，需要单独托管。"
+        },
+        "desktop_target": {
+          "value": "yes",
+          "note": "支持 Windows、macOS 和 Linux 桌面打包；需符合官方构建宿主矩阵。"
+        }
+      },
+      "sources": [
+        "https://github.com/flet-dev/flet/blob/main/LICENSE",
+        "https://flet.dev/docs/publish/",
+        "https://flet.dev/docs/getting-started/running-app/",
+        "https://flet.dev/docs/extend/user-extensions/",
+        "https://flet.dev/docs/publish/web/",
+        "https://flet.dev/docs/publish/web/static-website/"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
     }
   ]
 }
