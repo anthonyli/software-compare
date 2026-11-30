@@ -552,6 +552,68 @@
         "https://cloud.needle.tools//pricing",
         "https://cloud.needle.tools/eula"
       ]
+    },
+    {
+      "id": "plasticity",
+      "name": "Plasticity",
+      "official_url": "https://www.plasticity.xyz/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "一次性付费",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-30",
+      "summary": "偏硬表面与产品造型的直接建模器，可创建和编辑 NURBS 曲面与实体，不是完整动画套件。",
+      "price_summary": "Indie 一次性 US$175，Studio US$299，另计当地税。两档都可商用，买断使用权含 12 个月更新；Indie 限一人两台设备，Studio 限一人四台。超过 10 名员工的公司须选 Studio 或 Enterprise。",
+      "prices": [
+        {
+          "plan": "Indie",
+          "price": "175",
+          "currency": "USD",
+          "period": "one-time",
+          "note": "个人许可，最多 2 台设备，含 12 个月更新。"
+        },
+        {
+          "plan": "Studio",
+          "price": "299",
+          "currency": "USD",
+          "period": "one-time",
+          "note": "个人许可，最多 4 台设备，含 12 个月更新。"
+        }
+      ],
+      "free_tier_limits": "普通试用 30 天，不可商用；仅 STEP 导入和低分辨率 OBJ / STL 导出。官方另列可申请的非商用 Indie 学术许可，不是普通永久免费档。",
+      "features": {
+        "modeling_3d": {
+          "value": "yes",
+          "note": "可直接编辑实体与曲面。Indie 含 STEP 双向交换；Studio 增加 IGES、ACIS 和进阶曲面工具，xNURBS 仅 Windows / macOS。"
+        },
+        "rigging_3d": {
+          "value": "no",
+          "note": "官方工作流在 Blender 中对桥接的网格做绑定，不将其算作 Plasticity 内置功能。"
+        },
+        "animation_3d": {
+          "value": "no",
+          "note": "桥接可把模型交给 Blender 制作动画，不能当作 Plasticity 自带动画时间轴。"
+        },
+        "rendering_3d": {
+          "value": "no",
+          "note": "Render Mode 是 HDRI 视口预览；官方桥接流程可到 Blender 用 Cycles / Eevee 渲染成片。"
+        }
+      },
+      "sources": [
+        "https://www.plasticity.xyz/",
+        "https://doc.plasticity.xyz/getting-started/license-types-and-features",
+        "https://doc.plasticity.xyz/plasticity-essentials/render-mode",
+        "https://doc.plasticity.xyz/blender/introduction-blender-bridge"
+      ]
     }
   ]
 }
