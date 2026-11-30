@@ -371,5 +371,12 @@
   "可加载 Mapsforge、MBTiles、GeoPDF 等离线文件；不是所有在线图源都可下载。": "Use offline files including Mapsforge, MBTiles and GeoPDF. Not all online maps can be downloaded.",
   "支援步行规划；离线 BRouter 需准备路网数据，底图本身不等于可离线算路。": "Supports walking routes. Offline BRouter needs routing data; an offline basemap is not enough.",
   "有骑行模式，结果依路线引擎和地图数据。": "Includes a bicycle mode; results depend on the route engine and map data.",
-  "可记录 GPS 轨迹和附照片等资料的兴趣点；未实测耗电或精度。": "Records GPS tracks and points of interest with attachments such as photos. Battery use and accuracy were not tested."
+  "可记录 GPS 轨迹和附照片等资料的兴趣点；未实测耗电或精度。": "Records GPS tracks and points of interest with attachments such as photos. Battery use and accuracy were not tested.",
+  "免费开源的桌面 GPS 轨迹编辑器。可裁剪、合并或压缩轨迹，查看高程曲线并导出 GPX、KML 或 KMZ。": "A free, open-source desktop GPS track editor. Trim, merge or simplify tracks, view elevation profiles and export GPX, KML or KMZ.",
+  "官网可免费下载软件，无账号、付费功能或试用期。另售的电子指南不是使用软件的前提。": "The official downloads are free, with no account, paid features or trial period. The separately sold digital guide is optional.",
+  "标准 JAR 需带 Swing 的 Java 21 或以上，另有 Java 8 版。GPX 文件可在本机处理；开启在线底图时会向所选图源请求瓦片。": "The standard JAR requires Java 21 or later with Swing; a Java 8 build is also available. Edit local GPX files on your computer; enabling online basemaps requests tiles from the selected provider.",
+  "可离线查看已经写入磁盘缓存的地图瓦片，不是可整区下载的离线地图。": "View map tiles already in the disk cache offline; this is not a downloadable region map.",
+  "可手工编辑步行轨迹。插补点按直线计算，不等同于道路或步道自动算路。": "Edit walking tracks manually. Interpolated points follow a straight line, not an automatically calculated route along streets or trails.",
+  "可编辑骑行 GPX，非按车型和路网自动规划的骑行导航。": "Edit cycling GPX files; this is not a bike navigator that automatically routes by bike type and road network.",
+  "处理已有轨迹文件或通过 GPSBabel 从设备导入，不是在手机上现场记轨的应用。": "Work with existing tracks or import from a device via GPSBabel; this is not an app for live phone-based track recording."
 }
