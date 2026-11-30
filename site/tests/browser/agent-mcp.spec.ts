@@ -43,11 +43,16 @@ test('MCP rejects foreign origins and oversized requests', async ({ request }) =
 
 test('website offers a bilingual, copyable AI Agent setup on desktop and mobile', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  for (const width of [1280, 390]) {
+  for (const width of [1280, 390, 320]) {
     await page.setViewportSize({ width, height: 850 });
     await page.goto('/');
     await page.getByRole('button', { name: '中文', exact: true }).click();
-    await page.locator('main').getByRole('link', { name: 'AI Agent 接入' }).click();
+    await expect(page.locator('main a[href="/ai-agent/"]')).toHaveCount(0);
+    const nav = page.locator('header').getByRole('link', { name: 'Agent 接入' });
+    await expect(nav).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await nav.click();
+    await expect(nav).toHaveAttribute('aria-current', 'page');
     await expect(page).toHaveURL(/\/ai-agent\/$/);
     await expect(page.getByRole('heading', { name: 'AI Agent 接入', exact: true })).toBeVisible();
     await expect(page.locator('#compare-mcp-url')).toHaveText(/\/api\/mcp$/);
