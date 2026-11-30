@@ -93,7 +93,7 @@
         },
         "alipay": {
           "value": "unknown",
-          "note": "官方列出 AlipayHK，不能等同大陆支付宝；大陆钱包支持尚待确认。钱包费率须另核，不自动套用现有卡支付基准。"
+          "note": "官方列出 Alipay HK（结账显示 AlipayHK），仅限香港账单地址、港币（HKD）单次付款，最低 HKD 4，需启用 Adaptive Currency。不能等同大陆支付宝，大陆钱包支持尚待确认；钱包费率须另核。"
         },
         "wechat_pay": {
           "value": "partial",
@@ -166,7 +166,7 @@
         },
         "alipay": {
           "value": "partial",
-          "note": "官方 Creem 2.0 公告宣布支持 Alipay；具体商户地区、买家地区、币种及订阅续费适用性尚待确认，不代表大陆卖家获准开户。"
+          "note": "官方将标准支付宝列为全球单次付款方式，不支持订阅付款或续费；另列香港 Alipay HK。是否显示取决于买家及交易条件，不保证每笔可用，也不代表大陆卖家获准开户。"
         },
         "wechat_pay": {
           "value": "unknown",
@@ -180,7 +180,8 @@
         "https://docs.creem.io/merchant-of-record/finance/payout-accounts",
         "https://docs.creem.io/merchant-of-record/account-reviews/account-reviews",
         "https://docs.lemonsqueezy.com/help/payments/sales-tax-vat",
-        "https://www.creem.io/blog/introducing-creem-2-0"
+        "https://www.creem.io/blog/introducing-creem-2-0",
+        "https://docs.creem.io/merchant-of-record/finance/payment-methods#currently-supported-payment-methods"
       ]
     },
     {
