@@ -338,6 +338,61 @@
         "https://github.com/ionic-team/capacitor/releases/tag/8.6.2",
         "https://github.com/ionic-team/capacitor/blob/8.6.2/LICENSE"
       ]
+    },
+    {
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-30",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "id": "nativescript",
+      "name": "NativeScript",
+      "official_url": "https://nativescript.org/",
+      "github_url": "https://github.com/NativeScript/NativeScript",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "summary": "用 JavaScript 或 TypeScript 构建 Android/iOS 原生界面，可在 JavaScript 运行时直接调用原生平台 API。",
+      "price_summary": "核心框架按 MIT 免费开源；商店开发者账号、第三方插件和服务可能另收费。",
+      "free_tier_limits": "Android 开发可用 Windows、macOS 或 Linux；iOS 本地构建需 macOS 与 Xcode。Web 需要独立构建目标；Vite 热更新是开发能力，不是给已发布 App 更新代码。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "面向 Android 和 iOS，使用目标系统的原生 UI。"
+        },
+        "live_refresh": {
+          "value": "yes",
+          "note": "9.1 的 Vite 8 开发工作流可在设备上热替换模块，无需重启进程。"
+        },
+        "native_api": {
+          "value": "yes",
+          "note": "JavaScript/TypeScript 可直接访问平台 API，调用仍需区分 Android 和 iOS。"
+        },
+        "web_target": {
+          "value": "partial",
+          "note": "可共享业务代码，但浏览器应用要走独立的 Web 构建流程，不能直接运行原生 UI。"
+        },
+        "desktop_target": {
+          "value": "no",
+          "note": "9.1 的 NativeWindow 面向 iOS/iPadOS 与 Android 等运行环境的多窗口，不等同于原生桌面安装包。"
+        }
+      },
+      "sources": [
+        "https://docs.nativescript.org/",
+        "https://github.com/NativeScript/NativeScript/blob/main/LICENSE",
+        "https://blog.nativescript.org/nativescript-9-1-announcement/",
+        "https://docs.nativescript.org/setup/macos",
+        "https://docs.nativescript.org/setup/windows",
+        "https://docs.nativescript.org/setup/linux",
+        "https://docs.nativescript.org/guide/code-sharing",
+        "https://docs.nativescript.org/guide/multi-window"
+      ]
     }
   ]
 }
