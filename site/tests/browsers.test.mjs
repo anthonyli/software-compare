@@ -6,9 +6,9 @@ const c=read('../../categories/browsers.json');
 const en={...read('../src/i18n/content-en.json'),...read('../src/i18n/public-content-en.json')};
 const by=id=>c.products.find(p=>p.id===id);
 test('browsers keep human browsers separate from agent tools and retired products',()=>{
- assert.deepEqual(c.products.map(p=>p.id),['chrome','firefox','safari','edge','brave','comet','dia','ego-lite','helium','vivaldi']);
- assert.equal(c.products.length,10);
- for(const p of c.products){assert(p.sources.length>=2);if(p.id==='vivaldi')assert.equal(p.collected_at,'2026-12-01');else if(p.id==='helium')assert.equal(p.collected_at,'2026-11-24');else assert.match(p.collected_at,/^2026-11-(17|18)$/);assert.deepEqual(Object.keys(p.features),c.features.map(f=>f.key));}
+ assert.deepEqual(c.products.map(p=>p.id),['chrome','firefox','safari','edge','brave','comet','dia','ego-lite','helium','vivaldi','zen-browser']);
+ assert.equal(c.products.length,11);
+ for(const p of c.products){assert(p.sources.length>=2);if(['vivaldi','zen-browser'].includes(p.id))assert.equal(p.collected_at,'2026-12-01');else if(p.id==='helium')assert.equal(p.collected_at,'2026-11-24');else assert.match(p.collected_at,/^2026-11-(17|18)$/);assert.deepEqual(Object.keys(p.features),c.features.map(f=>f.key));}
 });
 test('browser pricing and data boundaries remain explicit',()=>{
  assert.match(by('dia').price_summary,/免费但无 AI/);assert.match(by('dia').free_tier_limits,/14 天/);assert.match(by('dia').free_tier_limits,/可选自动充值/);assert.match(by('dia').notes,/30 天/);assert.deepEqual(by('dia').platforms,['macOS','Windows']);
@@ -30,4 +30,16 @@ test('Vivaldi separates manual tab organization, license scope and usage statist
  assert.equal(p.features.multi_tab.value,'unknown');
  assert.match(en[p.features.multi_tab.note],/do not establish cross-tab AI context/);
  assert(!read('../../categories/agent-browser-tools.json').products.some(x=>x.id===p.id));
+});
+
+test('Zen Browser separates desktop DRM, opening previews and optional Sync',()=>{
+ const p=by('zen-browser');
+ assert.equal(p.open_source,true);
+ assert.equal(p.license,'MPL-2.0');
+ assert.deepEqual(p.platforms,['Windows','macOS','Linux']);
+ assert.match(en[p.free_tier_limits],/Widevine DRM warning to Windows and macOS/);
+ assert.match(en[p.notes],/Firefox Sync is optional/);
+ assert.equal(p.features.page_ai.value,'unknown');
+ assert.match(en[p.features.page_ai.note],/not AI summarization/);
+ assert.equal(p.features.multi_tab.value,'unknown');
 });
