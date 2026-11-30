@@ -244,5 +244,13 @@
   "未核实 V6 原生 Core Web Vitals 报表；不把独立性能产品算入。": "Native Core Web Vitals reporting was not verified in V6; the separate performance product is not counted.",
   "官网有 SaaS 和 PaaS 定制版，未核实可部署到自己的服务器。": "The product lists SaaS and custom PaaS; installation on your own server was not verified.",
   "支持点击热力图；基础版另按热力采集量付费，不计入免费 PV 或自定义事件额度。": "Click heatmaps are supported and are metered separately from the free pageview and custom event allowances.",
-  "访问明细和点击热力图不等于会话回放，未核实回放功能。": "Visit logs and click heatmaps are not session replay; replay was not verified."
+  "访问明细和点击热力图不等于会话回放，未核实回放功能。": "Visit logs and click heatmaps are not session replay; replay was not verified.",
+  "基于 React Native 的开源框架与工具链，提供 Expo SDK、路由和本地开发工具，可面向 Android、iOS 和 Web。": "An open-source React Native framework and toolchain with the Expo SDK, routing, and local development tools for Android, iOS, and web.",
+  "Expo 框架按 MIT 免费开源；EAS 云服务另计，使用框架不要求购买 EAS。": "The Expo framework is free and open source under MIT. EAS cloud services are separate, and using the framework does not require buying EAS.",
+  "Expo Go 适合快速试做，不能加载未内置的原生代码；需要自定义原生模块时应使用开发构建。iOS 本地构建需 macOS 与 Xcode；应用商店账号与签名要求另计。": "Expo Go is for quick prototyping and cannot load native code not bundled with it. Use a development build for custom native modules. Local iOS builds require macOS and Xcode; app store accounts and signing have separate requirements.",
+  "通过 React Native 构建 Android 与 iOS 应用；Expo Go 和开发构建是不同的开发运行方式。": "Build Android and iOS apps with React Native. Expo Go and development builds are different ways to run the app during development.",
+  "开发时由 Metro 提供 JS 代码和即时刷新；新增或更改原生代码后需要重新构建。": "Metro serves JavaScript and refreshes changes during development. Adding or changing native code requires a rebuild.",
+  "可用 Expo SDK 调用平台能力；自定义原生模块可用 Swift 或 Kotlin 编写，需放进自己的开发构建。": "The Expo SDK exposes platform capabilities. Custom native modules written in Swift or Kotlin must be included in your own development build.",
+  "支持独立构建与部署 Web 应用；原生模块是否有浏览器实现需逐项确认。": "Build and deploy a standalone web app. Browser support must be checked for each native module.",
+  "Expo 官方目标是 Android、iOS 和 Web；独立原生桌面安装包不属于框架目标。": "Expo officially targets Android, iOS, and web, not standalone native desktop installers."
 }

@@ -446,6 +446,60 @@
         "https://ionicframework.com/docs/publishing/progressive-web-app",
         "https://capacitorjs.com/docs/getting-started/environment-setup"
       ]
+    },
+    {
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-30",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "id": "expo",
+      "name": "Expo",
+      "official_url": "https://expo.dev/",
+      "github_url": "https://github.com/expo/expo",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "summary": "基于 React Native 的开源框架与工具链，提供 Expo SDK、路由和本地开发工具，可面向 Android、iOS 和 Web。",
+      "price_summary": "Expo 框架按 MIT 免费开源；EAS 云服务另计，使用框架不要求购买 EAS。",
+      "free_tier_limits": "Expo Go 适合快速试做，不能加载未内置的原生代码；需要自定义原生模块时应使用开发构建。iOS 本地构建需 macOS 与 Xcode；应用商店账号与签名要求另计。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "通过 React Native 构建 Android 与 iOS 应用；Expo Go 和开发构建是不同的开发运行方式。"
+        },
+        "live_refresh": {
+          "value": "yes",
+          "note": "开发时由 Metro 提供 JS 代码和即时刷新；新增或更改原生代码后需要重新构建。"
+        },
+        "native_api": {
+          "value": "yes",
+          "note": "可用 Expo SDK 调用平台能力；自定义原生模块可用 Swift 或 Kotlin 编写，需放进自己的开发构建。"
+        },
+        "web_target": {
+          "value": "yes",
+          "note": "支持独立构建与部署 Web 应用；原生模块是否有浏览器实现需逐项确认。"
+        },
+        "desktop_target": {
+          "value": "no",
+          "note": "Expo 官方目标是 Android、iOS 和 Web；独立原生桌面安装包不属于框架目标。"
+        }
+      },
+      "sources": [
+        "https://github.com/expo/expo/blob/main/LICENSE",
+        "https://docs.expo.dev/faq/",
+        "https://docs.expo.dev/workflow/overview/",
+        "https://docs.expo.dev/develop/development-builds/faq/",
+        "https://docs.expo.dev/guides/local-app-development/",
+        "https://docs.expo.dev/workflow/web/",
+        "https://docs.expo.dev/modules/overview/"
+      ]
     }
   ]
 }
