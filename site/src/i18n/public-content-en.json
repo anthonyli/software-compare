@@ -424,5 +424,13 @@
   "可以定义多层嵌套子命令。": "Define subcommands at multiple nesting levels.",
   "自动为命令生成帮助选项，帮助内容可自定义。": "Automatically adds a help option to commands, with customizable help text.",
   "可生成 Bash、Zsh 和 Fish 的补全脚本，需加载到 Shell。Fish 不支持所有高级补全规则。": "Generates completion scripts for Bash, Zsh and Fish, which must be loaded in the shell. Fish lacks some advanced completion features.",
-  "标准 Clikt 提供输入提示与确认，依赖其终端输入输出组件。": "Standard Clikt provides prompts and confirmations through its terminal input and output integration."
+  "标准 Clikt 提供输入提示与确认，依赖其终端输入输出组件。": "Standard Clikt provides prompts and confirmations through its terminal input and output integration.",
+  "支持位置参数、可选标志、类型转换及允许值校验。": "Supports positional arguments, optional flags, type conversion, and validation against allowed values.",
+  "可在子解析器上继续添加子命令，构建多层命令。": "Add subparsers to a child parser to build nested commands.",
+  "默认生成 -h 和 --help，并为无效参数输出用法和错误。": "Generates -h and --help by default and prints usage and errors for invalid arguments.",
+  "标准库不内置 Tab 补全，可另行接入 argcomplete。Python 3.14 新增的拼写建议只出现在错误信息中，不是 Shell 补全。": "Tab completion is not built in. Integrate argcomplete separately. Typo suggestions added in Python 3.14 appear in errors and are not shell completion.",
+  "不会在缺少参数时提示用户输入或确认；需要在应用中另行实现。": "Does not prompt for missing arguments or confirmation; implement that in the application separately.",
+  "Python 标准库自带的命令行解析器，适合不引入额外依赖的脚本和工具。": "Python's standard-library command-line parser, suited to scripts and tools that need no extra dependencies.",
+  "随 Python 免费提供，无需单独安装。": "Included with Python at no cost; no separate installation is required.",
+  "可选择从文件读取参数列表，但这不等于解析 TOML 或自动读取业务环境变量；结构化配置和环境变量映射需由应用处理。": "Can read a list of arguments from a file, but does not parse TOML or automatically read application environment variables. The application handles structured configuration and environment-variable mapping."
 }
