@@ -224,5 +224,13 @@
   "9.1 的 Vite 8 开发工作流可在设备上热替换模块，无需重启进程。": "The 9.1 Vite 8 development workflow can replace modules on-device without restarting the process.",
   "JavaScript/TypeScript 可直接访问平台 API，调用仍需区分 Android 和 iOS。": "JavaScript and TypeScript can call platform APIs directly; Android and iOS APIs still differ.",
   "可共享业务代码，但浏览器应用要走独立的 Web 构建流程，不能直接运行原生 UI。": "Business logic can be shared, but browsers need a separate web build and do not run the native UI directly.",
-  "9.1 的 NativeWindow 面向 iOS/iPadOS 与 Android 等运行环境的多窗口，不等同于原生桌面安装包。": "The 9.1 NativeWindow API adds multiple windows to runtimes such as iOS, iPadOS and Android. It does not create desktop-native installers."
+  "9.1 的 NativeWindow 面向 iOS/iPadOS 与 Android 等运行环境的多窗口，不等同于原生桌面安装包。": "The 9.1 NativeWindow API adds multiple windows to runtimes such as iOS, iPadOS and Android. It does not create desktop-native installers.",
+  "基于 Web Components 的移动 UI 工具包。可用 Web 技术构建浏览器/PWA 界面，也可借 Capacitor 打包成 Android 和 iOS 应用。": "A mobile UI toolkit based on Web Components. Build browser or PWA interfaces with web technology and package them for Android and iOS with Capacitor.",
+  "Ionic Framework 核心按 MIT 免费开源，可用于商业项目；Appflow 之类云服务、第三方插件与商店账号不属于框架。": "The MIT-licensed Ionic Framework is free for commercial use. Cloud services such as Appflow, third-party plugins and store accounts are separate.",
+  "原生打包需 Capacitor 等运行时和各平台工具链，iOS 本地构建需 macOS 与 Xcode。Web 可独立部署，原生插件能力不能默认在浏览器使用。": "Native packaging requires a runtime such as Capacitor and platform tooling. Local iOS builds require macOS and Xcode. The web app can deploy independently, but native plugins may not work in a browser.",
+  "通过 Capacitor 打包 Android 与 iOS；Ionic 的组件由 WebView 渲染，不是原生控件映射。": "Package Android and iOS apps through Capacitor. Ionic components render in a WebView rather than mapping to native widgets.",
+  "开发时可在浏览器预览；Ionic CLI 的 Live Reload 可让设备 WebView 连接开发服务器，不是发布后更新。": "Preview in the browser during development. Ionic CLI Live Reload connects a device WebView to the dev server; it does not update published apps.",
+  "借 Capacitor 插件桥接相机等平台 API，具体能力取决于插件。": "Capacitor plugins bridge to platform APIs such as the camera; capabilities depend on the plugin.",
+  "可以作为独立浏览器应用部署，也可按各 Web 框架配置为 PWA。": "Deploy as a standalone browser app or configure it as a PWA using the chosen web framework.",
+  "框架的官方目标是移动应用和 Web；原生桌面打包不属于 Ionic Framework 核心。": "The framework targets mobile and web. Native desktop packaging is not part of Ionic Framework core."
 }
