@@ -602,6 +602,58 @@
         "https://cli.urfave.org/v3/examples/completions/shell-completions/",
         "https://github.com/urfave/cli-altsrc"
       ]
+    },
+    {
+      "id": "clikt",
+      "name": "Clikt",
+      "official_url": "https://ajalt.github.io/clikt/",
+      "github_url": "https://github.com/ajalt/clikt",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费开源",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "summary": "用于构建命令行应用的 Kotlin 多平台库，支持类型化参数、嵌套命令和生成帮助。",
+      "price_summary": "Clikt 使用 Apache-2.0 许可证，可免费使用。",
+      "prices": [],
+      "free_tier_limits": "标准包可面向 JVM、Node.js 或支持的原生桌面目标。精简 clikt-core 是独立模块；交互提示以标准包功能为准。",
+      "features": {
+        "argument_parsing": {
+          "value": "yes",
+          "note": "选项与参数可以声明类型、转换和校验。"
+        },
+        "subcommands": {
+          "value": "yes",
+          "note": "可以定义多层嵌套子命令。"
+        },
+        "automatic_help": {
+          "value": "yes",
+          "note": "自动为命令生成帮助选项，帮助内容可自定义。"
+        },
+        "shell_completion": {
+          "value": "yes",
+          "note": "可生成 Bash、Zsh 和 Fish 的补全脚本，需加载到 Shell。Fish 不支持所有高级补全规则。"
+        },
+        "interactive_prompts": {
+          "value": "yes",
+          "note": "标准 Clikt 提供输入提示与确认，依赖其终端输入输出组件。"
+        }
+      },
+      "sources": [
+        "https://ajalt.github.io/clikt/",
+        "https://github.com/ajalt/clikt",
+        "https://ajalt.github.io/clikt/documenting/",
+        "https://ajalt.github.io/clikt/autocomplete/",
+        "https://ajalt.github.io/clikt/changelog/"
+      ]
     }
   ]
 }
