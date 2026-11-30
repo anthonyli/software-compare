@@ -20,6 +20,10 @@
     {
       "key": "track_recording",
       "label": "轨迹记录"
+    },
+    {
+      "key": "gpx_export",
+      "label": "GPX 文件导出"
     }
   ],
   "products": [
@@ -50,6 +54,10 @@
         "track_recording": {
           "value": "yes",
           "note": ""
+        },
+        "gpx_export": {
+          "value": "yes",
+          "note": "收藏列表可把书签与轨迹导出为 GPX。"
         }
       },
       "id": "organic-maps",
@@ -63,7 +71,8 @@
       "summary": "用于徒步和骑行的手机离线地图，支持路线规划及轨迹记录；官方声明无广告和跟踪。",
       "sources": [
         "https://organicmaps.app/",
-        "https://github.com/organicmaps/organicmaps"
+        "https://github.com/organicmaps/organicmaps",
+        "https://organicmaps.app/faq/bookmarks/how-to-export/"
       ],
       "collected_at": "2026-11-13"
     },
@@ -94,6 +103,10 @@
         "track_recording": {
           "value": "yes",
           "note": ""
+        },
+        "gpx_export": {
+          "value": "yes",
+          "note": "Android 和 iOS 可用系统分享菜单导出所选轨迹为 GPX。"
         }
       },
       "id": "osmand",
@@ -109,7 +122,8 @@
         "https://github.com/osmandapp/OsmAnd",
         "https://github.com/osmandapp/OsmAnd/blob/master/LICENSE",
         "https://osmand.net/docs/user/purchases/",
-        "https://osmand.net/docs/user/plugins/trip-recording/"
+        "https://osmand.net/docs/user/plugins/trip-recording/",
+        "https://osmand.net/docs/user/personal/tracks/manage-tracks/"
       ],
       "collected_at": "2026-11-13"
     },
@@ -149,11 +163,16 @@
         "track_recording": {
           "value": "unknown",
           "note": "本轮官方资料未确认，未知不等于不支持。"
+        },
+        "gpx_export": {
+          "value": "yes",
+          "note": "桌面端可将项目数据另存为 GPX；可选不带扩展的 GPX 1.1。"
         }
       },
       "sources": [
         "https://github.com/Maproom/qmapshack",
-        "https://github.com/Maproom/qmapshack/wiki/DocMain"
+        "https://github.com/Maproom/qmapshack/wiki/DocMain",
+        "https://github.com/Maproom/qmapshack/issues/708"
       ],
       "collected_at": "2026-11-14"
     },
@@ -193,12 +212,17 @@
         "track_recording": {
           "value": "yes",
           "note": "Navigate 可记录活动；分享前检查可见性与轨迹起终点。"
+        },
+        "gpx_export": {
+          "value": "partial",
+          "note": "免费账户可导出自己的活动和自建路线；导出官方核实路线需 Plus 或 Peak。"
         }
       },
       "sources": [
         "https://support.alltrails.com/hc/en-us/articles/37213318235028-How-to-download-maps-to-your-phone-for-offline-use",
         "https://support.alltrails.com/hc/en-us/articles/37270479773204-How-to-create-custom-routes",
-        "https://support.alltrails.com/hc/en-us/articles/37228358315668-Using-the-Navigate-feature"
+        "https://support.alltrails.com/hc/en-us/articles/37228358315668-Using-the-Navigate-feature",
+        "https://support.alltrails.com/hc/en-gb/articles/37230403315476-Downloading-files-from-AllTrails"
       ],
       "collected_at": "2026-11-14"
     },
@@ -237,13 +261,18 @@
         "track_recording": {
           "value": "partial",
           "note": "手机应用记录，起点区域需解锁；首个免费区域可用。"
+        },
+        "gpx_export": {
+          "value": "partial",
+          "note": "可导出路线和已完成活动；出发点所在地区必须已解锁。"
         }
       },
       "sources": [
         "https://support.komoot.com/hc/en-us/articles/10163258809626-komoot-plans-Maps-and-Premium",
         "https://support.komoot.com/hc/en-us/articles/10356476920986-Download-routes-and-maps-for-offline-use",
         "https://support.komoot.com/hc/en-us/articles/10207928747546-Record-an-activity",
-        "https://support.komoot.com/hc/en-us/articles/10194701438234-Get-started-with-komoot"
+        "https://support.komoot.com/hc/en-us/articles/10194701438234-Get-started-with-komoot",
+        "https://support.komoot.com/hc/en-us/articles/10115477099674-Export-and-import-Routes-and-Activities"
       ]
     },
     {
@@ -283,13 +312,18 @@
         "track_recording": {
           "value": "yes",
           "note": "手机 Tracker 记录 GPS 行程，可保存到 My Mapy。"
+        },
+        "gpx_export": {
+          "value": "yes",
+          "note": "规划工具可导出 GPX，导出的数据类型按出行方式而异。移动端记录的活动也可导出。"
         }
       },
       "sources": [
         "https://help.mapy.com/offline-maps/",
         "https://help.mapy.com/tracker/",
         "https://help.mapy.com/premium/",
-        "https://help.mapy.com/route-planning/"
+        "https://help.mapy.com/route-planning/",
+        "https://help.mapy.com/route-planning/tools/"
       ]
     },
     {
@@ -328,13 +362,20 @@
         },
         "track_recording": {
           "value": "yes"
+        },
+        "gpx_export": {
+          "value": "yes",
+          "note": "网页、iOS 和 Android 可导出自己的轨迹、路线与航点。"
         }
       },
       "sources": [
         "https://help.gaiagps.com/hc/en-us/articles/115003524547-Membership-Options-Free-Premium-and-Premium-with-Outside",
         "https://help.gaiagps.com/hc/en-us/articles/9067661557399-How-to-Use-Gaia-GPS",
         "https://help.gaiagps.com/hc/en-us/articles/4403979404311-Privacy-and-Data-controls",
-        "https://help.gaiagps.com/hc/en-us/articles/115003640568-Create-and-Measure-Routes-on-gaiagps-com"
+        "https://help.gaiagps.com/hc/en-us/articles/115003640568-Create-and-Measure-Routes-on-gaiagps-com",
+        "https://help.gaiagps.com/hc/en-us/articles/115003524687-Export-Data-as-GPX-KML-or-GeoJSON-from-gaiagps-com",
+        "https://help.gaiagps.com/hc/en-us/articles/115003640508-Export-Data-as-GPX-or-KML-from-the-Android-app",
+        "https://help.gaiagps.com/hc/en-us/articles/115003639728-Export-Data-as-GPX-or-KML-from-the-iOS-app"
       ]
     },
     {
@@ -373,6 +414,10 @@
         },
         "track_recording": {
           "value": "yes"
+        },
+        "gpx_export": {
+          "value": "yes",
+          "note": "网页可下载路线的 GPX 文件，可选原始点数或简化。下载文件不等于在应用内导航。"
         }
       },
       "sources": [
@@ -380,7 +425,9 @@
         "https://www.wikiloc.com/premiumweb",
         "https://help.wikiloc.com/article/582-free-app-what-can-do",
         "https://help.wikiloc.com/article/905-route-planner-wikiloc",
-        "https://www.wikiloc.com/wikiloc/terms_en.html"
+        "https://www.wikiloc.com/wikiloc/terms_en.html",
+        "https://help.wikiloc.com/article/520-how-to-download-trails-from-the-web",
+        "https://help.wikiloc.com/article/473-navigate-trail-app"
       ]
     },
     {
@@ -413,6 +460,10 @@
         },
         "track_recording": {
           "value": "yes"
+        },
+        "gpx_export": {
+          "value": "yes",
+          "note": "收藏列表可将地点与轨迹导出为 GPX 或 KMZ。"
         }
       },
       "github_stars": null,
@@ -424,7 +475,9 @@
         "https://www.comaps.app/terms/",
         "https://www.comaps.app/privacy/",
         "https://www.comaps.app/support/does-the-app-support-tracking-routes/",
-        "https://www.comaps.app/support/how-to-import-a-gpx-kml-track/"
+        "https://www.comaps.app/support/how-to-import-a-gpx-kml-track/",
+        "https://www.comaps.app/support/what-would-happen-with-my-favorite-places-bookmarks-and-tracks-after-uninstalling-the-app/",
+        "https://github.com/comaps/comaps/blob/c868fa733bd77a99cb3b72659ac90cbaa3214b65/data/faq.html#L1390"
       ],
       "collected_at": "2026-11-15"
     },
@@ -461,6 +514,10 @@
         "track_recording": {
           "value": "yes",
           "note": "Android 和 iOS Lite 均可用手机 GPS 记录轨迹；Web Planner 用于规划和查看，不用于手机 GPS 记录。"
+        },
+        "gpx_export": {
+          "value": "yes",
+          "note": "Android 可导出轨迹为 GPX 等格式；iOS Lite 官方文档列出 GPX 导出。"
         }
       },
       "github_stars": null,
@@ -480,7 +537,9 @@
         "https://www.locusmap.app/privacy/",
         "https://docs.locusmap.app/doku.php/manual:about:eula",
         "https://apps.apple.com/us/app/locus-map-lite/id6443446295",
-        "https://apps.apple.com/be/app/locus-map-lite/id6443446295"
+        "https://apps.apple.com/be/app/locus-map-lite/id6443446295",
+        "https://docs.locusmap.app/doku.php?id=manual:user_guide:tracks:export",
+        "https://docs.locusmap.app/doku.php?id=manual:ios:my_lib"
       ],
       "collected_at": "2026-11-22"
     },
@@ -531,6 +590,10 @@
         "track_recording": {
           "value": "yes",
           "note": "可用手机 GPS 记录轨迹并保存为地图要素；离线定位依赖设备定位硬件和权限。"
+        },
+        "gpx_export": {
+          "value": "yes",
+          "note": "GPX 支持点、线和轨迹，不含面状区域，也不包含底图。"
         }
       },
       "github_stars": null,
@@ -546,7 +609,8 @@
         "https://support.avenzamaps.com/hc/en-us/articles/4961518859540-Record-GPS-Tracks-Tool",
         "https://support.avenzamaps.com/hc/en-us/articles/360035193292-Compatibility-Information",
         "https://support.avenzamaps.com/hc/en-us/articles/360035184332-Moving-subscriptions-between-devices",
-        "https://support.avenzamaps.com/hc/en-us/articles/5050512925076-Locating-with-GPS-and-Compass"
+        "https://support.avenzamaps.com/hc/en-us/articles/5050512925076-Locating-with-GPS-and-Compass",
+        "https://support.avenzamaps.com/hc/en-us/articles/4961670100116-Exporting-and-sharing-map-features"
       ],
       "collected_at": "2026-11-30"
     },
@@ -594,6 +658,10 @@
         "track_recording": {
           "value": "yes",
           "note": "Starter 支持用手机记录骑行，并可与兼容的 Garmin、Wahoo 和其他支持设备同步；按所用设备核对连接及支持范围。"
+        },
+        "gpx_export": {
+          "value": "yes",
+          "note": "网页可导出骑行和路线为 GPX；手机端即使已下载路线，导出仍需联网。"
         }
       },
       "sources": [
@@ -609,7 +677,8 @@
         "https://support.ridewithgps.com/hc/en-us/articles/19380757798171-Welcome-to-Your-New-Club-Account-Let-s-get-started",
         "https://support.ridewithgps.com/hc/en-us/articles/13542984123931-Event-Participants",
         "https://support.ridewithgps.com/hc/en-us/articles/4419030783643-Privacy-Zones",
-        "https://support.ridewithgps.com/hc/en-us/articles/4431569889435-Privacy-Settings"
+        "https://support.ridewithgps.com/hc/en-us/articles/4431569889435-Privacy-Settings",
+        "https://support.ridewithgps.com/hc/en-us/articles/4419007646235-Export-File-Formats"
       ]
     },
     {
@@ -655,6 +724,10 @@
         "track_recording": {
           "value": "yes",
           "note": "可记录 GPS 轨迹和附照片等资料的兴趣点；未实测耗电或精度。"
+        },
+        "gpx_export": {
+          "value": "yes",
+          "note": "Android 轨迹列表支持保存为 GPX、KML 或 KMZ；媒体附件可选 KMZ。"
         }
       },
       "sources": [
@@ -703,6 +776,10 @@
         "track_recording": {
           "value": "no",
           "note": "处理已有轨迹文件或通过 GPSBabel 从设备导入，不是在手机上现场记轨的应用。"
+        },
+        "gpx_export": {
+          "value": "yes",
+          "note": "在桌面端编辑本地轨迹后，可导出 GPX，也可选 KML 或 KMZ。"
         }
       },
       "sources": [
@@ -750,6 +827,10 @@
         "track_recording": {
           "value": "no",
           "note": "可打开、编辑和导出 GPX；规划路线与编辑历史轨迹不等于实时记录新轨迹。"
+        },
+        "gpx_export": {
+          "value": "yes",
+          "note": "在浏览器中编辑后可导出本地 GPX 文件，可选择导出的轨迹数据。"
         }
       },
       "sources": [

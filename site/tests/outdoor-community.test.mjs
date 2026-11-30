@@ -6,7 +6,7 @@ test('Locus Map separates offline map allowance, Gold routing, and the Lite plan
  const p=cat.products.find(p=>p.id==='locus-map');assert(p);
  assert.equal(p.open_source,false);assert.equal(p.license,'Proprietary');
  assert.deepEqual(p.platforms,['Android','iOS','Web']);
- assert.deepEqual(Object.values(p.features).map(f=>f.value),['partial','yes','yes','yes']);
+ assert.deepEqual(['offline_maps','walking_routes','cycling_routes','track_recording'].map(key=>p.features[key].value),['partial','yes','yes','yes']);
  assert.match(p.free_tier_limits,/3 张离线 LoMaps.*Gold.*全部离线 LoMaps 和更新/);
  assert.match(p.free_tier_limits,/可选 Gold 云同步.*Firebase Analytics.*主动开启公开组 Live Tracking.*公开用户名和实时位置/);
  assert.match(p.features.offline_maps.note,/Android 内置 LoRouter 离线算路须用 Gold 并另下载算路数据.*另装免费的 BRouter/);
@@ -25,7 +25,7 @@ test('Avenza Maps separates downloaded maps, paid imports and manual guidance',(
  const p=cat.products.find(p=>p.id==='avenza-maps');assert(p);
  assert.equal(p.open_source,false);assert.equal(p.license,'Proprietary');
  assert.deepEqual(p.platforms,['Android','iOS']);
- assert.deepEqual(Object.values(p.features).map(f=>f.value),['yes','partial','partial','yes']);
+ assert.deepEqual(['offline_maps','walking_routes','cycling_routes','track_recording'].map(key=>p.features[key].value),['yes','partial','partial','yes']);
  assert.match(p.free_tier_limits,/部分地图另收费且不计入自带地图额度.*免费档不再支持自带地图.*Plus 最多 20 张.*Pro 订阅不限数量/);
  assert.match(p.free_tier_limits,/iOS 应用内购买的订阅不能转到 Android.*GPS 位置不在应用外明确存储或记录.*Google Analytics.*可在设置关闭/);
  assert.match(p.features.walking_routes.note,/手动画线.*未核实自动步行算路/);

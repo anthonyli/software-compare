@@ -107,6 +107,7 @@ export const groupNames: Record<string, { zh: string; en: string }> = {
 
 /** Feature column labels keyed by "slug:key". */
 export const featureColumns: Record<string, { zh: string; en: string }> = {
+  "outdoor-navigation:gpx_export": { zh: "GPX 文件导出", en: "GPX file export" },
   "web-analytics:traffic": { zh: "流量与来源", en: "Traffic and referrers" },
   "web-analytics:utm": { zh: "UTM 推广归因", en: "UTM campaign attribution" },
   "web-analytics:custom_events": { zh: "自定义事件", en: "Custom events" },
