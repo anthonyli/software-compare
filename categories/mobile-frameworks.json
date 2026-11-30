@@ -610,6 +610,59 @@
         "https://docs.taro.zone/docs/react-native-harmony",
         "https://docs.taro.zone/docs/h5"
       ]
+    },
+    {
+      "id": "dioxus",
+      "name": "Dioxus",
+      "official_url": "https://dioxuslabs.com/",
+      "github_url": "https://github.com/DioxusLabs/dioxus",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT OR Apache-2.0",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "summary": "用 Rust 与 RSX 编写跨平台应用。移动端编译 Rust 代码，界面通常由系统 WebView 渲染，不等同于原生控件。",
+      "price_summary": "框架与命令行工具免费开源；商店账号、托管后端和第三方服务不包含在内。",
+      "free_tier_limits": "本地构建 iOS 需 macOS、Xcode 和 iOS 工具链，Android 需 SDK 与 NDK。WGPU 渲染器仍属实验功能，不能当作默认移动渲染方案。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "官方支持 Android 和 iOS 开发与打包；系统 WebView 是常规渲染方式。"
+        },
+        "live_refresh": {
+          "value": "yes",
+          "note": "RSX 界面可热重载；一般 Rust 逻辑改动可能需要重编译，0.7 的 Rust 热补丁仍属实验功能。"
+        },
+        "native_api": {
+          "value": "yes",
+          "note": "可使用 Android JNI 或 iOS objc2 等 Rust 绑定调用平台 API；需按平台实现，不是现成的统一插件 API。"
+        },
+        "web_target": {
+          "value": "yes",
+          "note": "可构建 Web 应用；依赖系统调用的 Rust 库需要核对 WebAssembly 兼容性。"
+        },
+        "desktop_target": {
+          "value": "yes",
+          "note": "支持 Windows、macOS、Linux 桌面目标，通常由系统 WebView 渲染。"
+        }
+      },
+      "sources": [
+        "https://github.com/DioxusLabs/dioxus",
+        "https://dioxuslabs.com/learn/0.7/",
+        "https://dioxuslabs.com/learn/0.7/guides/platforms/mobile/",
+        "https://dioxuslabs.com/learn/0.7/essentials/ui/hotreload/",
+        "https://dioxuslabs.com/learn/0.7/beyond/project_structure/",
+        "https://dioxuslabs.com/learn/0.7/guides/platforms/web/"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
     }
   ]
 }
