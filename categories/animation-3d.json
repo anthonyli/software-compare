@@ -665,6 +665,73 @@
         "https://help.maxon.net/zbr/en-us/Content/html/user-guide/movies/timeline/timeline.html",
         "https://help.maxon.net/zbp/en-us/Content/html/2_installation-and-activation_Free-vs-subscription.html"
       ]
+    },
+    {
+      "id": "nomad-sculpt",
+      "name": "Nomad Sculpt",
+      "official_url": "https://nomadsculpt.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "iOS",
+        "iPadOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "一次性付费",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "summary": "以数位笔和触控为重点的 3D 雕刻与绘制工具，也有 Windows 和 macOS 桌面版。",
+      "price_summary": "桌面官网参考价约 US$35，一把密钥可激活两台电脑；美国 App Store 的 iPhone 和 iPad 版为 US$19.99，另有内购。桌面与移动商店授权不互通。",
+      "prices": [
+        {
+          "plan": "桌面版",
+          "price": "35",
+          "currency": "USD",
+          "period": "one-time",
+          "note": "官网约价，支持两台电脑；实际金额以结账为准。"
+        },
+        {
+          "plan": "iPhone / iPad",
+          "price": "19.99",
+          "currency": "USD",
+          "period": "one-time",
+          "note": "美国 App Store 报价，不含另购的 Quad Remesher。"
+        }
+      ],
+      "free_tier_limits": "桌面可免账号下载试用；Android 可免费体验，但不能保存项目。iPhone 和 iPad 版须先购买。",
+      "features": {
+        "modeling_3d": {
+          "value": "yes",
+          "note": "支持多分辨率雕刻、体素重网格和动态拓扑；可导出 GLB、OBJ、STL 等网格格式，具体能力随格式而异。"
+        },
+        "rigging_3d": {
+          "value": "no",
+          "note": "可设置对象父子关系和枢轴来简单摆姿，但不支持骨骼绑定或蒙皮。"
+        },
+        "animation_3d": {
+          "value": "no",
+          "note": "可导出 GIF 转台展示；它不是关键帧或角色动画工具。"
+        },
+        "rendering_3d": {
+          "value": "yes",
+          "note": "可使用 PBR 材质、灯光与后期效果渲染静帧并导出 PNG。"
+        }
+      },
+      "sources": [
+        "https://nomadsculpt.com/",
+        "https://nomadsculpt.com/manual/faq",
+        "https://nomadsculpt.com/manual/files",
+        "https://nomadsculpt.com/manual/interface",
+        "https://nomadsculpt.com/manual/topology",
+        "https://apps.apple.com/us/app/nomad-sculpt/id1519508653",
+        "https://play.google.com/store/apps/details?id=com.stephaneginier.nomad"
+      ]
     }
   ]
 }
