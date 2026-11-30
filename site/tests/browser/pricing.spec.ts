@@ -40,9 +40,11 @@ test('UU Remote keeps freemium and displays scoped mainland China iOS subscripti
   await expect(main).toContainText('中国大陆 iOS App Store');
   await expect(main.getByRole('row').filter({ hasText: 'VIP（中国大陆 iOS，自动续费）' }).filter({ hasText: '¥24' })).toHaveCount(1);
   await expect(main.getByRole('row').filter({ hasText: 'SVIP（中国大陆 iOS，自动续费）' })).toContainText('¥88');
+  await expect(main.getByRole('row').filter({ hasText: 'SVIP 7 天差旅包' })).toContainText('¥30');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await expect(main).toContainText('Freemium');
-  await expect(main).toContainText('Mainland China iOS App Store: VIP ¥24/month and SVIP ¥88/month');
+  await expect(main).toContainText('mainland China iOS App Store lists auto-renewing VIP at CNY 24/month and SVIP at CNY 88/month');
   await expect(main.getByRole('row').filter({ hasText: 'VIP (mainland China iOS, auto-renewing)' }).filter({ hasText: '¥24' })).toHaveCount(1);
   await expect(main.getByRole('row').filter({ hasText: 'SVIP (mainland China iOS, auto-renewing)' })).toContainText('¥88');
+  await expect(main.getByRole('row').filter({ hasText: 'SVIP 7-day travel pack' })).toContainText('¥30');
 });
