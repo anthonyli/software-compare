@@ -378,5 +378,12 @@
   "可离线查看已经写入磁盘缓存的地图瓦片，不是可整区下载的离线地图。": "View map tiles already in the disk cache offline; this is not a downloadable region map.",
   "可手工编辑步行轨迹。插补点按直线计算，不等同于道路或步道自动算路。": "Edit walking tracks manually. Interpolated points follow a straight line, not an automatically calculated route along streets or trails.",
   "可编辑骑行 GPX，非按车型和路网自动规划的骑行导航。": "Edit cycling GPX files; this is not a bike navigator that automatically routes by bike type and road network.",
-  "处理已有轨迹文件或通过 GPSBabel 从设备导入，不是在手机上现场记轨的应用。": "Work with existing tracks or import from a device via GPSBabel; this is not an app for live phone-based track recording."
+  "处理已有轨迹文件或通过 GPSBabel 从设备导入，不是在手机上现场记轨的应用。": "Work with existing tracks or import from a device via GPSBabel; this is not an app for live phone-based track recording.",
+  "网页版 GPX 编辑器，可拖动锚点规划路线、裁剪或合并轨迹、查看海拔剖面，再导出 GPX。": "A browser-based GPX editor for planning routes with draggable anchors, cropping or merging tracks, viewing elevation profiles and exporting GPX.",
+  "官方网页版免费、无广告，依靠捐赠维护。本条不比较桌面版。": "The official web app is free and ad-free, supported by donations. This entry does not compare the desktop edition.",
+  "本地 GPX 文件在浏览器处理；开启在线算路时，锚点坐标会发给算路服务。自行部署如需加载地图，项目文档要求配置自己的 MapTiler 密钥。": "Local GPX files are processed in the browser. Online routing sends anchor coordinates to the routing service. The project docs require your own MapTiler key to load maps on a self-hosted instance.",
+  "网页版地图和自动算路依赖网络，不能代替预下载地图的野外导航工具。": "Web maps and automatic routing require a network connection; use a different tool for field navigation with predownloaded maps.",
+  "提供步行模式，沿 OpenStreetMap 路网连接锚点；关闭算路后用直线连接。": "Walking mode connects anchors along the OpenStreetMap network. Disable routing to draw straight segments instead.",
+  "可选普通骑行、公路车、砾石车和山地车；结果取决于路网数据。": "Includes general cycling, road bike, gravel bike and mountain bike profiles; results depend on road network data.",
+  "可打开、编辑和导出 GPX；规划路线与编辑历史轨迹不等于实时记录新轨迹。": "Open, edit and export GPX; planning or editing an existing track is not live GPS recording."
 }

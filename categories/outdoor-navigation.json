@@ -713,6 +713,52 @@
         "https://www.activityworkshop.net/software/gpsprune/userguide.html",
         "https://activityworkshop.net/software/gpsprune/gpsprune_userguide_preview_26.pdf"
       ]
+    },
+    {
+      "id": "gpx-studio",
+      "name": "gpx.studio",
+      "official_url": "https://gpx.studio/",
+      "github_url": "https://github.com/gpxstudio/gpx.studio",
+      "platforms": [
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "summary": "网页版 GPX 编辑器，可拖动锚点规划路线、裁剪或合并轨迹、查看海拔剖面，再导出 GPX。",
+      "price_summary": "官方网页版免费、无广告，依靠捐赠维护。本条不比较桌面版。",
+      "prices": [],
+      "free_tier_limits": "本地 GPX 文件在浏览器处理；开启在线算路时，锚点坐标会发给算路服务。自行部署如需加载地图，项目文档要求配置自己的 MapTiler 密钥。",
+      "features": {
+        "offline_maps": {
+          "value": "no",
+          "note": "网页版地图和自动算路依赖网络，不能代替预下载地图的野外导航工具。"
+        },
+        "walking_routes": {
+          "value": "yes",
+          "note": "提供步行模式，沿 OpenStreetMap 路网连接锚点；关闭算路后用直线连接。"
+        },
+        "cycling_routes": {
+          "value": "yes",
+          "note": "可选普通骑行、公路车、砾石车和山地车；结果取决于路网数据。"
+        },
+        "track_recording": {
+          "value": "no",
+          "note": "可打开、编辑和导出 GPX；规划路线与编辑历史轨迹不等于实时记录新轨迹。"
+        }
+      },
+      "sources": [
+        "https://gpx.studio/",
+        "https://gpx.studio/help/toolbar/routing",
+        "https://gpx.studio/help/menu/file",
+        "https://github.com/gpxstudio/gpx.studio",
+        "https://github.com/gpxstudio/gpx.studio/blob/12a8e4183a46eb811cb4cf63e72d35bebfd50c65/website/src/lib/components/toolbar/tools/routing/routing.ts"
+      ]
     }
   ]
 }
