@@ -802,6 +802,85 @@
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": "未知"
+    },
+    {
+      "id": "goatcounter",
+      "name": "GoatCounter",
+      "official_url": "https://www.goatcounter.com/",
+      "github_url": "https://github.com/arp242/goatcounter",
+      "platforms": [
+        "Web"
+      ],
+      "open_source": true,
+      "license": "修改版 EUPL-1.2（服务端）；ISC（采集脚本）",
+      "pricing_model": "完全免费",
+      "summary": "轻量网站统计，提供访客来源、推广活动和事件计数；可用捐助支持的托管服务，也可自行部署。",
+      "price_summary": "官方托管对合理用量免费，捐助自愿；自建软件免费，服务器自行承担。",
+      "prices": [
+        {
+          "plan": "GoatCounter.com",
+          "price": "0",
+          "currency": "USD",
+          "period": null,
+          "note": "支持个人站点及中小企业；不面向每天数百万浏览量的网站。"
+        },
+        {
+          "plan": "自建版",
+          "price": "0",
+          "currency": "USD",
+          "period": null,
+          "note": "自备服务器，可使用 SQLite 或 PostgreSQL。"
+        }
+      ],
+      "free_tier_limits": "托管受合理使用约束，官网未列固定月度事件额度或超额单价，高流量应先确认。自建没有 GoatCounter.com 的托管额度，仍受自身服务器容量限制。",
+      "features": {
+        "traffic": {
+          "value": "yes",
+          "note": "统计页面访问、访问来源、浏览器与地区等汇总数据。"
+        },
+        "utm": {
+          "value": "yes",
+          "note": "按 utm_campaign 或 campaign 参数归入推广活动。"
+        },
+        "custom_events": {
+          "value": "yes",
+          "note": "可记录按钮点击、下载等自定义事件。"
+        },
+        "behavior_funnel": {
+          "value": "unknown",
+          "note": "活动和自定义事件计数已核实；未核实原生多步骤漏斗。"
+        },
+        "web_vitals": {
+          "value": "unknown",
+          "note": "未核实原生网页性能报表。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "可用发布版二进制或 Docker，支持 SQLite 和 PostgreSQL。"
+        },
+        "heatmaps": {
+          "value": "unknown",
+          "note": "自定义点击计数不等于热力图；未核实原生热力图。"
+        },
+        "session_replay": {
+          "value": "no",
+          "note": "采集与呈现汇总统计，不保存可回放的访客会话。"
+        }
+      },
+      "sources": [
+        "https://www.goatcounter.com/",
+        "https://www.goatcounter.com/help/terms",
+        "https://www.goatcounter.com/help/privacy",
+        "https://www.goatcounter.com/help/events",
+        "https://www.goatcounter.com/help/campaigns",
+        "https://github.com/arp242/goatcounter/blob/main/LICENSE",
+        "https://github.com/arp242/goatcounter/blob/main/README.md"
+      ],
+      "collected_at": "2026-11-30",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知"
     }
   ]
 }
