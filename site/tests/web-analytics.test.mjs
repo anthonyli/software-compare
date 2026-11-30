@@ -7,7 +7,7 @@ const category = read('../../categories/web-analytics.json');
 const [umami, cloudflare] = category.products;
 
 test('analytics compares Umami self-hosting, measured cloud limits, and Cloudflare events', () => {
-  assert.deepEqual(category.products.map((p) => p.id), ['umami', 'cloudflare-web-analytics', 'baidu-tongji', 'microsoft-clarity', 'google-analytics-4', 'matomo']);
+  assert.deepEqual(category.products.map((p) => p.id), ['umami', 'cloudflare-web-analytics', 'baidu-tongji', 'microsoft-clarity', 'google-analytics-4', 'matomo', 'plausible']);
   assert.deepEqual(umami.prices.map((p) => p.price), ['0', '20', '0']);
   assert.match(umami.free_tier_limits, /1 个网站.*10 万事件.*6 个月/);
   assert.equal(umami.license, 'MIT');
@@ -39,4 +39,16 @@ test('analytics distinguishes heatmaps, replay, and paid features', () => {
   assert.match(umami.features.behavior_funnel.note, /Hobby.*无需启用会话录制/);
   assert.match(baidu.features.heatmaps.note, /3 张.*通配符/);
   assert.equal(cloudflare.features.session_replay.value, 'no');
+});
+
+test('Plausible separates free self-hosting from the paid cloud trial and funnels', () => {
+  const p = category.products.find(({ id }) => id === 'plausible');
+  const en = read('../src/i18n/public-content-en.json');
+  assert.equal(p.license, 'AGPL-3.0');
+  assert.deepEqual(p.prices.map(({ price }) => price), ['0', '9', '19']);
+  assert.match(en[p.free_tier_limits], /30-day trial with no credit card.*custom events.*two consecutive months/);
+  assert.match(en[p.features.behavior_funnel.note], /Cloud Business or Enterprise.*not included in self-hosted CE/);
+  assert.match(en[p.features.web_vitals.note], /custom events.*billable usage/);
+  assert.equal(p.features.heatmaps.value, 'no');
+  assert.equal(p.features.session_replay.value, 'no');
 });
