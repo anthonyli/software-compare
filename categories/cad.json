@@ -383,6 +383,72 @@
         "https://github.com/openscad/openscad/blob/41f58fe57c03457a3a8b4dc541ef5654ec3e8c78/src/export_svg.cc"
       ],
       "collected_at": "2026-11-15"
+    },
+    {
+      "id": "onshape",
+      "name": "Onshape",
+      "official_url": "https://www.onshape.com/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "collected_at": "2026-12-01",
+      "summary": "云端参数化 CAD，集中管理零件、装配、二维工程图和版本，支持多人实时协作。",
+      "price_summary": "Free 仅供非商业使用，所有文档公开。美国官网列 Standard 每用户每年 1500 美元，Professional 每用户每年 2500 美元；Enterprise 询价。",
+      "free_tier_limits": "免费版不是私有试用空间，勿放保密图纸。私有文档和商业使用从 Standard 起。网页版及移动应用依赖云服务；不承诺离线编辑。免费版绑卡要求未核实。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": 0,
+          "currency": "USD",
+          "period": null
+        },
+        {
+          "plan": "Standard",
+          "price": 1500,
+          "currency": "USD",
+          "period": "year",
+          "note": "按用户计费。"
+        },
+        {
+          "plan": "Professional",
+          "price": 2500,
+          "currency": "USD",
+          "period": "year",
+          "note": "按用户计费。"
+        }
+      ],
+      "features": {
+        "drafting_2d": {
+          "value": "yes",
+          "note": "可从零件或装配创建二维工程图，并导出工程图。"
+        },
+        "dxf": {
+          "value": "yes",
+          "note": "支持 DXF 导入与输出，也可导出草图和实体平面；注意格式版本和几何范围。"
+        },
+        "dwg": {
+          "value": "yes",
+          "note": "支持 DWG 导入和工程图导出，不保证与其他 CAD 无损往返。"
+        },
+        "vector_export": {
+          "value": "partial",
+          "note": "官方列出工程图 PDF 导出，未列 SVG；不能把这两种格式视为都支持。"
+        }
+      },
+      "sources": [
+        "https://www.onshape.com/en/pricing/",
+        "https://cad.onshape.com/help/Content/File/supported_file_formats.htm",
+        "https://cad.onshape.com/help/Content/File/exporting_files.htm"
+      ]
     }
   ]
 }
