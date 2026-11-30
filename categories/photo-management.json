@@ -518,6 +518,58 @@
         "https://github.com/aurelienpierreeng/ansel/blob/master/LICENSE"
       ],
       "collected_at": "2026-11-15"
+    },
+    {
+      "id": "xnview-mp",
+      "name": "XnView MP",
+      "official_url": "https://www.xnview.com/en/xnview-mp/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "个人免费，商用付费",
+      "prices": [
+        {
+          "plan": "公司使用（单份许可）",
+          "price": 29,
+          "currency": "EUR",
+          "period": null,
+          "note": "官网列出按购买数量递减的单价。"
+        }
+      ],
+      "summary": "跨平台本地照片浏览与整理工具。可为选定文件夹建立目录并按评级、关键词或相机信息查找图片，适合大量照片的日常筛选。",
+      "price_summary": "个人、教育、公共机构及非营利用途免费，公司使用须购买许可；官网单份标价 29 欧元。",
+      "free_tier_limits": "本条只比较 XnView MP。免费使用不等于开源或免费商用；个人免费范围以官方许可为准。官方 FAQ 说明本地目录用 SQLite 索引所选文件夹，不应由此推断应用完全不联网。",
+      "github_stars": null,
+      "latest_release": "1.12.3",
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "features": {
+        "raw": {
+          "value": "partial",
+          "note": "可浏览相机 RAW，但不是 RAW 显影器；不会把 Lightroom 的曝光调整、裁切和蒙版应用到预览。"
+        },
+        "catalog": {
+          "value": "yes",
+          "note": "内建 SQLite 目录与评级、标签和查询，可读写 XMP 边车文件交换评级和关键词。"
+        },
+        "non_destructive": {
+          "value": "unknown",
+          "note": "XMP 评级与关键词可以交换，但不等于有独立的非破坏编辑配方。"
+        },
+        "tethering": {
+          "value": "unknown"
+        }
+      },
+      "sources": [
+        "https://www.xnview.com/en/xnview-mp/",
+        "https://www.xnview.com/en/faq/"
+      ]
     }
   ]
 }
