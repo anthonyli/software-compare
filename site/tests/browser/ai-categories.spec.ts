@@ -68,3 +68,15 @@ test('AI comparison tables include expanded tools and readable conditions', asyn
  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
  await expect(page.locator('#card-list [data-product-id="recraft"]')).toContainText('Recraft');
 });
+
+test('TRAE explains the Linux edition and China product split in both languages', async ({ page }) => {
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto('/p/ai-coding/trae/');
+    await page.getByRole('button', { name: '中文', exact: true }).click();
+    await expect(page.locator('main')).toContainText('TraeCode 提供 Linux 下载');
+    await page.getByRole('button', { name: 'EN', exact: true }).click();
+    await expect(page.locator('main')).toContainText('a Linux download for TraeCode');
+    await expect(page.locator('main')).toContainText('with Agent and IDE modes');
+  }
+});
