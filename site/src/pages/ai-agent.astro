@@ -1,0 +1,72 @@
+---
+// SPDX-License-Identifier: Apache-2.0
+import Layout from "../layouts/Layout.astro";
+import T from "../components/T.astro";
+import { siteConfig } from "../config";
+
+const endpoint = new URL("/api/mcp", siteConfig.siteUrl).href;
+const command = `codex mcp add compare --url ${endpoint}`;
+---
+<Layout title="AI Agent 接入 · Compare" titleEn="Connect an AI Agent · Compare"
+  description="通过只读 MCP 在 AI Agent 里搜索 Compare 软件目录。"
+  descriptionEn="Search the public Compare software catalog from an AI agent over read-only MCP."
+  canonicalPath="/ai-agent/">
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+    <div class="agent-intro">
+    <p class="agent-kicker"><T zh="软件对比 · MCP" en="Software Compare · MCP" /></p>
+    <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl"><T zh="AI Agent 接入" en="Connect an AI Agent" /></h1>
+    <p class="mt-4 leading-relaxed text-ink-soft"><T zh="在 Agent 对话里直接查 Compare 软件目录。搜索会返回候选软件、分类、价格类型、摘要和对比链接，无需注册或 API Key。"
+      en="Search the Compare catalog from your agent conversation. Results include software, categories, pricing models, summaries, and Compare links. No account or API key is required." /></p>
+    </div>
+
+    <section class="agent-step">
+      <h2 class="text-xl font-bold"><T zh="1. 添加 MCP 地址" en="1. Add the MCP URL" /></h2>
+      <p class="mt-2 text-sm leading-relaxed text-ink-soft"><T zh="在支持远程 MCP 的客户端添加服务，传输方式选 Streamable HTTP，认证选无。"
+        en="Add a server in a client that supports remote MCP. Choose Streamable HTTP and no authentication." /></p>
+      <div class="agent-address">
+        <code id="compare-mcp-url" class="min-w-0 break-all text-sm">{endpoint}</code>
+        <button type="button" data-copy-mcp class="agent-copy"><T zh="复制地址" en="Copy URL" /></button>
+      </div>
+      <p class="mt-2 min-h-5 text-sm text-muted" data-copy-status role="status"></p>
+      <h3 class="mt-5 font-bold"><T zh="Codex CLI 示例" en="Codex CLI example" /></h3>
+      <pre class="agent-command"><code>{command}</code></pre>
+    </section>
+
+    <section class="agent-step">
+      <h2 class="text-xl font-bold"><T zh="2. 在对话里搜索" en="2. Search from a conversation" /></h2>
+      <p class="agent-example"><T zh="用 Compare 搜索「网站统计」，给我 5 个候选，附对比链接。" en="Use Compare to search for website analytics. Give me five candidates with their Compare links." /></p>
+      <p class="mt-3 text-sm leading-relaxed text-ink-soft"><T zh="工具名：search_software。支持中英文关键词。它只查本站收录的公开数据，不搜全网、不安装软件；实际价格请到产品官网复核。"
+        en="Tool: search_software. It accepts Chinese and English keywords and searches only this public catalog. It does not search the web or install software. Confirm current prices on the vendor’s website." /></p>
+      <p class="mt-3 text-sm leading-relaxed text-ink-soft"><T zh="查询词会发送给 Compare 用于匹配，请勿输入密钥或私有信息。" en="Search terms are sent to Compare for matching. Do not include secrets or private information." />
+        <a href="/privacy/" class="underline underline-offset-4"><T zh="隐私说明" en="Privacy notice" /></a>
+      </p>
+    </section>
+  </article>
+</Layout>
+<script>
+  const button = document.querySelector('[data-copy-mcp]');
+  const endpoint = document.querySelector('#compare-mcp-url');
+  const status = document.querySelector('[data-copy-status]');
+  button?.addEventListener('click', async () => {
+    if (!endpoint?.textContent || !status) return;
+    const en = document.documentElement.lang === 'en';
+    try {
+      await navigator.clipboard.writeText(endpoint.textContent);
+      status.textContent = en ? 'Address copied.' : '地址已复制。';
+    } catch {
+      status.textContent = en ? 'Select and copy the address above.' : '请手动选中并复制上方地址。';
+    }
+  });
+</script>
+
+<style>
+  .agent-intro { max-width: 42rem; padding-bottom: 2rem; }
+  .agent-kicker { color: var(--color-muted); font-size: .75rem; font-weight: 700; letter-spacing: .1em; }
+  .agent-step { margin-top: 1rem; padding: clamp(1rem, 3.5vw, 1.75rem); border: 1px solid var(--color-line); border-radius: 18px; background: #fff; }
+  .agent-address { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.65rem; margin-top:1rem; padding:.65rem .8rem; border-radius:11px; background:var(--color-paper-deep); }
+  .agent-copy { min-height: 40px; padding:.35rem .75rem; border: 1px solid var(--color-line); border-radius:8px; background:#fff; font-size:.85rem; font-weight:700; }
+  .agent-copy:hover { border-color:var(--color-muted); }
+  .agent-copy:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+  .agent-command { margin-top:.5rem; padding:.75rem; border:1px solid var(--color-line); border-radius:10px; overflow-x:auto; font-size:.85rem; }
+  .agent-example { margin-top:.75rem; padding:.7rem .9rem; border-radius:10px; background:var(--color-paper-deep); }
+</style>

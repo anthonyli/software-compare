@@ -12,6 +12,10 @@ Compare (软件对比) is a static site for comparing desktop, mobile and web to
 
 The site is generated at build time with Astro. Anonymous likes and community ranking use Cloudflare Pages Functions and D1. GitHub Actions refreshes GitHub metadata daily; official-site facts are not automatically updated. Source code and data are available in the [GitHub repository](https://github.com/anthonyli/software-compare).
 
+## AI agent access
+
+To search the catalog from your agent, open the [setup guide](https://compare.sangmu.me/ai-agent/) and copy the MCP URL. The read-only `search_software` tool searches this public catalog without an account or API key.
+
 ## Running locally
 
 Requires Node.js 22 and npm.

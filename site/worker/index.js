@@ -1,3 +1,5 @@
+import { compareMcp } from './compare-mcp.mjs';
+
 // Anonymous votes are browser identities, not verified people.
 const COOKIE = 'compare_voter';
 const YEAR = 365 * 24 * 60 * 60;
@@ -109,6 +111,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+    if (url.pathname === '/api/mcp') return compareMcp(request, env.ASSETS, url);
     if (url.pathname === '/api/ai-visits') return recordAiVisit(request, env, url);
     if (url.pathname !== '/api/votes') return json({error:'not_found'},404);
     if (!['GET','PUT'].includes(request.method)) return json({error:'method_not_allowed'},405,{Allow:'GET, PUT'});
