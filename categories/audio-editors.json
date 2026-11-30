@@ -1418,6 +1418,81 @@
         "https://hindenburg.com/products/radio-podcast/perpetual/",
         "https://hindenburg.com/academy/trial/"
       ]
+    },
+    {
+      "id": "wavepad",
+      "name": "WavePad",
+      "official_url": "https://www.nch.com.au/wavepad/index.html",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "iOS",
+        "iPadOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "summary": "用于剪辑、降噪、频谱修整和批量转换的音频编辑器，适合处理单个录音或素材文件。",
+      "price_summary": "桌面提供非商用免费版，也有 Standard 和 Master’s 付费版。具体价格和付款周期以官方商店为准，移动版另看应用商店。",
+      "prices": [],
+      "free_tier_limits": "NCH 明确标注免费版仅供非商用。不要把免费版当作商用许可，桌面和移动端功能也不一定相同。",
+      "features": {
+        "waveform": {
+          "value": "yes",
+          "note": "支持选择波形区段并裁剪、分割或应用效果。"
+        },
+        "multitrack": {
+          "value": "partial",
+          "note": "Paste Mix 可以把另一个文件叠加进当前文件；独立多轨录制和混音属于另一个产品 MixPad。"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "Windows 手册记录了 VST DLL 效果插件；不据此推断移动端兼容。"
+        },
+        "noise_reduce": {
+          "value": "yes",
+          "note": "可对录音应用背景噪声减弱。"
+        },
+        "spectral": {
+          "value": "yes",
+          "note": "Windows 频谱图可选中指定时间和频率区段，进行剪切、删除或应用效果，不只是 FFT 分析。"
+        },
+        "record": {
+          "value": "yes",
+          "note": "可以单独录制语音文件，再将它混入现有素材。"
+        },
+        "batch": {
+          "value": "yes",
+          "note": "批量转换器用于多文件处理和格式转换。"
+        },
+        "midi": {
+          "value": "unknown"
+        },
+        "podcast": {
+          "value": "partial",
+          "note": "可剪采访和口播，并做降噪；这不等同于播客托管或发布平台。"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "支持 WAV、MP3、FLAC 等常见音频格式；具体编码选项因平台而异。"
+        }
+      },
+      "sources": [
+        "https://www.nch.com.au/wavepad/index.html",
+        "https://www.nch.com.au/wavepad/free-version.html",
+        "https://www.nch.com.au/wavepad/kb/977.html",
+        "https://help.nchsoftware.com/help/en/wavepad/win/spectrogram.html",
+        "https://help.nchsoftware.com/help/en/wavepad/windowsstore/vst.html",
+        "https://www.nch.com.au/wavepad/tutorial.html",
+        "https://secure.nch.com.au/register/wavepad.html?software=wavepad"
+      ]
     }
   ]
 }
