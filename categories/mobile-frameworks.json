@@ -393,6 +393,59 @@
         "https://docs.nativescript.org/guide/code-sharing",
         "https://docs.nativescript.org/guide/multi-window"
       ]
+    },
+    {
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-30",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "id": "ionic-framework",
+      "name": "Ionic Framework",
+      "official_url": "https://ionicframework.com/",
+      "github_url": "https://github.com/ionic-team/ionic-framework",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "summary": "基于 Web Components 的移动 UI 工具包。可用 Web 技术构建浏览器/PWA 界面，也可借 Capacitor 打包成 Android 和 iOS 应用。",
+      "price_summary": "Ionic Framework 核心按 MIT 免费开源，可用于商业项目；Appflow 之类云服务、第三方插件与商店账号不属于框架。",
+      "free_tier_limits": "原生打包需 Capacitor 等运行时和各平台工具链，iOS 本地构建需 macOS 与 Xcode。Web 可独立部署，原生插件能力不能默认在浏览器使用。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "通过 Capacitor 打包 Android 与 iOS；Ionic 的组件由 WebView 渲染，不是原生控件映射。"
+        },
+        "live_refresh": {
+          "value": "yes",
+          "note": "开发时可在浏览器预览；Ionic CLI 的 Live Reload 可让设备 WebView 连接开发服务器，不是发布后更新。"
+        },
+        "native_api": {
+          "value": "yes",
+          "note": "借 Capacitor 插件桥接相机等平台 API，具体能力取决于插件。"
+        },
+        "web_target": {
+          "value": "yes",
+          "note": "可以作为独立浏览器应用部署，也可按各 Web 框架配置为 PWA。"
+        },
+        "desktop_target": {
+          "value": "no",
+          "note": "框架的官方目标是移动应用和 Web；原生桌面打包不属于 Ionic Framework 核心。"
+        }
+      },
+      "sources": [
+        "https://ionicframework.com/docs",
+        "https://github.com/ionic-team/ionic-framework",
+        "https://ionicframework.com/docs/core-concepts/webview",
+        "https://ionicframework.com/docs/cli/livereload",
+        "https://ionicframework.com/docs/publishing/progressive-web-app",
+        "https://capacitorjs.com/docs/getting-started/environment-setup"
+      ]
     }
   ]
 }
