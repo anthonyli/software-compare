@@ -7,7 +7,7 @@ const category = read('../../categories/web-analytics.json');
 const [umami, cloudflare] = category.products;
 
 test('analytics compares Umami self-hosting, measured cloud limits, and Cloudflare events', () => {
-  assert.deepEqual(category.products.map((p) => p.id), ['umami', 'cloudflare-web-analytics', 'baidu-tongji', 'microsoft-clarity', 'google-analytics-4', 'matomo', 'plausible', 'fathom-analytics', 'posthog', 'vercel-web-analytics', 'goatcounter', '51la-v6', 'simple-analytics', 'pirsch']);
+  assert.deepEqual(category.products.map((p) => p.id), ['umami', 'cloudflare-web-analytics', 'baidu-tongji', 'microsoft-clarity', 'google-analytics-4', 'matomo', 'plausible', 'fathom-analytics', 'posthog', 'vercel-web-analytics', 'goatcounter', '51la-v6', 'simple-analytics', 'pirsch', 'koko-analytics']);
   assert.deepEqual(umami.prices.map((p) => p.price), ['0', '20', '0']);
   assert.match(umami.free_tier_limits, /1 个网站.*10 万事件.*6 个月/);
   assert.equal(umami.license, 'MIT');
@@ -108,7 +108,8 @@ test('51.LA V6 separates account pageviews, tracked events, detailed logs, and p
 
 test('Simple Analytics and Pirsch separate free hosting, funnel semantics and licensed self-hosting', () => {
   const en = read('../src/i18n/public-content-en.json');
-  const [simple, pirsch] = category.products.slice(-2);
+  const simple = category.products.find(({ id }) => id === 'simple-analytics');
+  const pirsch = category.products.find(({ id }) => id === 'pirsch');
   assert.deepEqual(simple.prices.map(p => p.price), ['0', '20']);
   assert.match(en[simple.free_tier_limits], /five sites, one user and 30 days of history.*required badge.*fair-use/);
   assert.match(en[simple.features.behavior_funnel.note], /counted independently/);
@@ -120,4 +121,20 @@ test('Simple Analytics and Pirsch separate free hosting, funnel semantics and li
     assert.equal(product.open_source, false);
     for (const phrase of [product.summary, product.free_tier_limits, product.price_summary, ...product.prices.map(x=>x.note), ...Object.values(product.features).map(x=>x.note)]) assert(en[phrase], phrase);
   }
+});
+
+test('Koko limits free self-hosted analytics to WordPress and gates UTM and events', () => {
+  const p = category.products.find(({ id }) => id === 'koko-analytics');
+  const en = read('../src/i18n/public-content-en.json');
+  assert.deepEqual(p.platforms, ['WordPress']);
+  assert.equal(p.license, 'GPL-3.0-or-later');
+  assert.deepEqual(p.prices.map(({ price, currency, period }) => [price, currency, period]),
+    [['0', 'EUR', null], ['59', 'EUR', '年'], ['99', 'EUR', '年'], ['249', 'EUR', '年']]);
+  assert.match(en[p.free_tier_limits], /No account or card.*UTM, events and email reports require Pro/);
+  assert.match(en[p.features.traffic.note], /default is a cookie.*hash cleared daily/);
+  assert.equal(p.features.self_host.value, 'yes');
+  assert.equal(p.features.utm.value, 'partial');
+  assert.equal(p.features.custom_events.value, 'partial');
+  assert.equal(p.features.session_replay.value, 'unknown');
+  for (const phrase of [p.summary, p.price_summary, p.free_tier_limits, ...Object.values(p.features).map(f => f.note)]) assert(en[phrase], phrase);
 });
