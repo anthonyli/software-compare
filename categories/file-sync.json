@@ -514,13 +514,13 @@
           "note": "请以 owncloud.com 为准"
         }
       ],
-      "free_tier_limits": "自建社区版可用。企业功能与托管价格未知。",
+      "free_tier_limits": "社区版软件可自建，服务器和运维自备。原生安装的 Classic 10 升到 Classic 11 需要迁移至 Docker，不是原地替换软件包。Infinite Scale 是另一套产品，其标准迁移不包括日历和通讯录。未安装或实测迁移。",
       "github_stars": 8849,
       "latest_release": "11.1.0",
       "latest_release_date": "2026-11-03 17:51",
       "latest_release_date_note": "GitHub 标签 v11.1.0，已转换为 Asia/Shanghai。stargazers_count=8849。注意 ownCloud Infinite Scale 等新产品线可能不在 core 仓库发版。",
       "maintenance_status": "活跃",
-      "summary": "Nextcloud 的前身项目，仍提供开源自建网盘和企业产品，商业价格这次没抓到。",
+      "summary": "此条目对比开源自建的 ownCloud Classic。Classic 10 支持至 2026 年 12 月 31 日；仍在维护的 Classic 11 只支持 Docker 部署。",
       "features": {
         "realtime": {
           "value": "partial",
@@ -548,7 +548,7 @@
         },
         "self_host": {
           "value": "yes",
-          "note": "可自建"
+          "note": "Classic 11 服务端仅支持 Docker 部署；不影响客户端平台列表。"
         },
         "mobile": {
           "value": "yes",
@@ -569,8 +569,12 @@
       "sources": [
         "https://owncloud.com/",
         "https://github.com/owncloud/core",
-        "https://doc.owncloud.com/desktop/7.1/using.html"
-      ]
+        "https://doc.owncloud.com/desktop/7.1/using.html",
+        "https://owncloud.com/blogs/oc-classic-10-reaches-end-of-support-on-31-december-2026-your-two-paths-forward/",
+        "https://doc.owncloud.com/server/11.1/admin_manual/installation/installing_with_docker.html",
+        "https://doc.owncloud.com/server/11.1/admin_manual/maintenance/migrate_owncloud/migrating.html"
+      ],
+      "collected_at": "2026-11-30"
     },
     {
       "id": "dropbox",
