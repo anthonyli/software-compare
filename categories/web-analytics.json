@@ -485,6 +485,93 @@
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": "未知"
+    },
+    {
+      "id": "plausible",
+      "name": "Plausible Analytics",
+      "official_url": "https://plausible.io/",
+      "github_url": "https://github.com/plausible/analytics",
+      "platforms": [
+        "Web"
+      ],
+      "open_source": true,
+      "license": "AGPL-3.0",
+      "pricing_model": "免费增值",
+      "summary": "无需 Cookie 的网站统计工具，关注流量来源、推广归因和转化；提供开源自建版与付费托管版。",
+      "price_summary": "Community Edition 软件免费，服务器和运维自备。Cloud Starter 在每月 1 万次计费用量档为 9 美元/月；云版无长期免费档。",
+      "prices": [
+        {
+          "plan": "Community Edition",
+          "price": "0",
+          "currency": "USD",
+          "period": null,
+          "note": "开源自建软件免费；自行承担服务器、备份与维护。"
+        },
+        {
+          "plan": "Cloud Starter",
+          "price": "9",
+          "currency": "USD",
+          "period": "月",
+          "note": "每月 1 万次计费用量档，含 1 个网站；流量上升可换档。"
+        },
+        {
+          "plan": "Cloud Business",
+          "price": "19",
+          "currency": "USD",
+          "period": "月",
+          "note": "每月 1 万次计费用量档，含转化漏斗和用户路径。"
+        }
+      ],
+      "free_tier_limits": "自建 CE 软件免费；Cloud 仅提供 30 天免绑卡试用。页面浏览和自定义事件合计计费；单月超档不强制升级，连续两个月超档会收到升级通知。",
+      "features": {
+        "traffic": {
+          "value": "yes",
+          "note": "提供页面浏览、访问来源和引荐网站统计。"
+        },
+        "utm": {
+          "value": "yes",
+          "note": "Campaigns 可按 UTM 来源、媒介、活动等查看流量。"
+        },
+        "custom_events": {
+          "value": "yes",
+          "note": "支持自定义事件和转化目标；Cloud 事件计入付费档位用量。"
+        },
+        "behavior_funnel": {
+          "value": "partial",
+          "note": "漏斗仅 Cloud Business 或 Enterprise 提供；自建 CE 不含漏斗。"
+        },
+        "web_vitals": {
+          "value": "partial",
+          "note": "可手动将 Core Web Vitals 作为自定义事件发送；Cloud 每个事件计入用量。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "可用 Docker Compose 部署 Community Edition；自己维护数据库、升级和备份。"
+        },
+        "heatmaps": {
+          "value": "no",
+          "note": "不提供点击或滚动热力图。"
+        },
+        "session_replay": {
+          "value": "no",
+          "note": "不录制个别访客的会话，不提供回放。"
+        }
+      },
+      "sources": [
+        "https://plausible.io/#pricing",
+        "https://plausible.io/docs/subscription-plans",
+        "https://plausible.io/self-hosted-web-analytics",
+        "https://github.com/plausible/analytics",
+        "https://github.com/plausible/community-edition",
+        "https://plausible.io/docs/top-referrers",
+        "https://plausible.io/docs/core-web-vitals",
+        "https://plausible.io/when-not-to-use-plausible"
+      ],
+      "collected_at": "2026-11-30",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知"
     }
   ]
 }
