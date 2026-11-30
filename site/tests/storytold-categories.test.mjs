@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const root=new URL('../../',import.meta.url);
 const slugs=['word-processors','spreadsheets','presentation-tools','cad','texture-materials'];
 const categories=slugs.map(s=>JSON.parse(fs.readFileSync(new URL(`categories/${s}.json`,root))));
-const en=JSON.parse(fs.readFileSync(new URL('site/src/i18n/content-en.json',root)));
+const en={...JSON.parse(fs.readFileSync(new URL('site/src/i18n/content-en.json',root))),...JSON.parse(fs.readFileSync(new URL('site/src/i18n/public-content-en.json',root)))};
 const config=fs.readFileSync(new URL('site/src/config.ts',root),'utf8');
 const strings=v=>typeof v==='string'?[v]:v&&typeof v==='object'?Object.values(v).flatMap(strings):[];
 test('Storytold second batch has five navigable categories and eleven sourced comparison rows',()=>{
