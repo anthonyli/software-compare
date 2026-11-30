@@ -317,5 +317,15 @@
   "内置 SQL 编辑器，可编写和运行查询。": "Includes a SQL editor for writing and executing queries.",
   "有关系数据库表格编辑，以及 MongoDB 和 Redis 的专用数据编辑器。": "Includes a grid editor for relational databases and dedicated editors for MongoDB and Redis.",
   "官网列出 MySQL、MariaDB、PostgreSQL、SQL Server、Oracle、Snowflake，以及 MongoDB、Redis。": "The official product page lists MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, Snowflake, MongoDB and Redis.",
-  "支持 TXT、CSV、XML 和 JSON；功能矩阵未将 Excel 导入或导出列入 Lite。": "Supports TXT, CSV, XML and JSON. The feature matrix excludes Excel import and export from Lite."
+  "支持 TXT、CSV、XML 和 JSON；功能矩阵未将 Excel 导入或导出列入 Lite。": "Supports TXT, CSV, XML and JSON. The feature matrix excludes Excel import and export from Lite.",
+  "面向 Flutter 的本地端到端 UI 测试，用 Dart 操作应用控件与系统权限弹窗等原生界面。": "Local end-to-end UI testing for Flutter, using Dart to interact with widgets and native UI such as system permission dialogs.",
+  "测试包和 CLI 均以 Apache 2.0 免费开源；不包含托管真机或商业支持。": "The test package and CLI are free and open source under Apache 2.0; hosted devices and commercial support are not included.",
+  "本条目以 macOS 本地测试宿主为资料基线，仅比较 Flutter 移动端，不把 Flutter Web 或 macOS 应用测试算入。": "This entry uses macOS as the documented local host baseline and covers mobile Flutter, not Flutter Web or macOS app tests.",
+  "需要接入 Flutter 项目、编写 Dart 测试并通过 Patrol CLI 构建及运行，不是只提供安装包的黑盒测试工具。": "Integrate the test package into the Flutter project, write Dart tests and build and run them with Patrol CLI. It is not a black-box runner for an existing app package.",
+  "支持 Android 模拟器，需要 Android SDK 和配置好的模拟器。": "Supports Android emulators using the Android SDK and a configured emulator.",
+  "支持 Android 真机，设备需可被 Android 调试工具识别。": "Supports physical Android devices recognized by the Android debugging tools.",
+  "支持 iOS 模拟器，需 macOS 和与目标系统兼容的 Xcode。": "Supports iOS simulators using macOS and Xcode compatible with the target system.",
+  "支持 iOS 真机；按官方指南为应用与 UI 测试目标配置签名与描述文件。": "Supports physical iOS devices; configure signing and provisioning for the app and UI test targets.",
+  "官方矩阵列出 iOS WebView 交互支持，Android 标为有限；Flutter Web 是另一套测试路径。": "The official matrix lists iOS WebView interaction as supported and flags Android as limited. Flutter Web uses a separate test path.",
+  "Flutter 控件和原生系统界面使用各自的定位器，不能把两种标识当成通用。": "Flutter widgets and native system UI use separate selectors; their identifiers are not interchangeable."
 }

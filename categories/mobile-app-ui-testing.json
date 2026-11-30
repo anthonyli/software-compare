@@ -225,6 +225,66 @@
         "https://wix.github.io/Detox/docs/api/matchers/",
         "https://wix.github.io/Detox/docs/guide/android-dev-env/"
       ]
+    },
+    {
+      "id": "patrol",
+      "name": "Patrol",
+      "official_url": "https://patrol.leancode.co/",
+      "github_url": "https://github.com/leancodepl/patrol",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-30",
+      "summary": "面向 Flutter 的本地端到端 UI 测试，用 Dart 操作应用控件与系统权限弹窗等原生界面。",
+      "price_summary": "测试包和 CLI 均以 Apache 2.0 免费开源；不包含托管真机或商业支持。",
+      "free_tier_limits": "本条目以 macOS 本地测试宿主为资料基线，仅比较 Flutter 移动端，不把 Flutter Web 或 macOS 应用测试算入。",
+      "features": {
+        "local_workflow": {
+          "value": "yes",
+          "note": "需要接入 Flutter 项目、编写 Dart 测试并通过 Patrol CLI 构建及运行，不是只提供安装包的黑盒测试工具。"
+        },
+        "android_emulator": {
+          "value": "yes",
+          "note": "支持 Android 模拟器，需要 Android SDK 和配置好的模拟器。"
+        },
+        "android_device": {
+          "value": "yes",
+          "note": "支持 Android 真机，设备需可被 Android 调试工具识别。"
+        },
+        "ios_simulator": {
+          "value": "yes",
+          "note": "支持 iOS 模拟器，需 macOS 和与目标系统兼容的 Xcode。"
+        },
+        "ios_device": {
+          "value": "yes",
+          "note": "支持 iOS 真机；按官方指南为应用与 UI 测试目标配置签名与描述文件。"
+        },
+        "hybrid_webview": {
+          "value": "partial",
+          "note": "官方矩阵列出 iOS WebView 交互支持，Android 标为有限；Flutter Web 是另一套测试路径。"
+        },
+        "element_locators": {
+          "value": "yes",
+          "note": "Flutter 控件和原生系统界面使用各自的定位器，不能把两种标识当成通用。"
+        }
+      },
+      "sources": [
+        "https://patrol.leancode.co/documentation",
+        "https://patrol.leancode.co/documentation/write-your-first-test",
+        "https://patrol.leancode.co/documentation/supported-platforms",
+        "https://patrol.leancode.co/documentation/native/feature-parity",
+        "https://patrol.leancode.co/documentation/physical-ios-devices-setup",
+        "https://pub.dev/packages/patrol/license",
+        "https://pub.dev/packages/patrol_cli/license"
+      ]
     }
   ]
 }
