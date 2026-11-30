@@ -1349,6 +1349,75 @@
         "https://docs.helio.fm/getting-started.html"
       ],
       "collected_at": "2026-11-15"
+    },
+    {
+      "id": "hindenburg-pro",
+      "name": "Hindenburg PRO 2",
+      "official_url": "https://hindenburg.com/products/radio-podcast/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "订阅/买断",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "summary": "面向采访、广播与播客的多轨音频编辑器，侧重人声剪辑、自动响度和发布。",
+      "price_summary": "个人订阅分 Standard、Plus、Premium，按月或年付。Plus 和 Premium 分别含每月 20、50 小时转录；Standard 不含额度。另有第 2 版一次性许可，附首月 30 小时转录，不是永久转录额度。当地价格以官方商店为准。",
+      "prices": [],
+      "free_tier_limits": "30 天试用含 30 小时转录。需创建账号，无需绑卡，到期自动结束。",
+      "features": {
+        "waveform": {
+          "value": "yes",
+          "note": "支持非破坏性波形剪辑，可在稿件与音频之间定位。"
+        },
+        "multitrack": {
+          "value": "yes",
+          "note": "可在多轨编辑采访、人声、环境声与配乐。"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "第三方插件在 Windows 上使用 VST3，在 macOS 上使用 AU。"
+        },
+        "noise_reduce": {
+          "value": "yes",
+          "note": "提供降噪、语音配置、EQ 与压缩等处理。"
+        },
+        "spectral": {
+          "value": "unknown"
+        },
+        "record": {
+          "value": "yes",
+          "note": "可录制多轨访谈与圆桌谈话。"
+        },
+        "batch": {
+          "value": "partial",
+          "note": "可以一次向多个发布目标输出同一项目，不等同于多文件批量编辑。"
+        },
+        "midi": {
+          "value": "unknown"
+        },
+        "podcast": {
+          "value": "yes",
+          "note": "提供按稿剪辑、响度规格和播客发布工作流；转录额度按方案计算。"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "支持 WAV、MP3、AIFF、FLAC、Opus 等音频格式。"
+        }
+      },
+      "sources": [
+        "https://hindenburg.com/products/radio-podcast/",
+        "https://hindenburg.com/products/radio-podcast/features/",
+        "https://hindenburg.com/products/radio-podcast/specs/",
+        "https://hindenburg.com/products/radio-podcast/perpetual/",
+        "https://hindenburg.com/academy/trial/"
+      ]
     }
   ]
 }
