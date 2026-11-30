@@ -596,6 +596,99 @@
         "https://support.wahoofitness.com/hc/en-us/articles/20645966920082-Compatible-Trainers-SYSTM",
         "https://support.wahoofitness.com/hc/en-us/articles/4406391775122-Offline-use-of-SYSTM-on-iOS-and-Android"
       ]
+    },
+    {
+      "id": "rouvy",
+      "name": "ROUVY",
+      "official_url": "https://rouvy.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "iOS",
+        "Android",
+        "tvOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "付费订阅",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-30",
+      "summary": "室内骑行应用，结合实景路线视频、虚拟骑手和结构化训练，可配合兼容骑行台。",
+      "price_summary": "美国未税：Single 1 人 US$19.99/月或 US$179.99/年，Duo 2 人 US$29.99/月或 US$249.99/年，Group 最多 5 人 US$59.99/月或 US$499.99/年。币种和税费按地区。",
+      "prices": [
+        {
+          "plan": "Single",
+          "price": "19.99",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Single",
+          "price": "179.99",
+          "currency": "USD",
+          "period": "year"
+        },
+        {
+          "plan": "Duo",
+          "price": "29.99",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Duo",
+          "price": "249.99",
+          "currency": "USD",
+          "period": "year"
+        },
+        {
+          "plan": "Group",
+          "price": "59.99",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Group",
+          "price": "499.99",
+          "currency": "USD",
+          "period": "year"
+        }
+      ],
+      "free_tier_limits": "新用户试用 7 天，需填信用卡，未取消会按所选周期扣费。试用可访问 AR 路线与活动，不含非 AR 路线和户外活动导入。",
+      "features": {
+        "activity_import": {
+          "value": "partial",
+          "note": "付费后可从部分已连接的应用导入户外骑行，未核实任意 FIT 文件导入。"
+        },
+        "power_analysis": {
+          "value": "yes",
+          "note": "支持 FTP 测试和基于 FTP 设置训练功率目标，不等同于专业功率曲线分析。"
+        },
+        "training_calendar": {
+          "value": "yes",
+          "note": "结构化计划的训练会出现在日历中，结束计划可移除尚未完成的训练。"
+        },
+        "indoor_trainer": {
+          "value": "yes",
+          "note": "可连接多款智能骑行台，也支持部分传统骑行台方案，具体控制能力依设备。"
+        },
+        "cloud_sync": {
+          "value": "yes",
+          "note": "参与的室内与已导入户外活动可集中查看；只有支持的第三方渠道可同步。"
+        }
+      },
+      "sources": [
+        "https://rouvy.com/ride-with-rouvy",
+        "https://rouvy.com/pricing",
+        "https://support.rouvy.com/hc/en-us/articles/35894370548369-ROUVY-Pricing",
+        "https://support.rouvy.com/hc/en-us/articles/360018471698-Free-Trial-Period",
+        "https://support.rouvy.com/hc/en-us/articles/10925864348817-Outdoor-Activities",
+        "https://support.rouvy.com/hc/en-us/articles/33778948627857-Training-Plans",
+        "https://support.rouvy.com/hc/en-us/articles/360020119778-FTP"
+      ]
     }
   ]
 }
