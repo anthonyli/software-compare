@@ -7,7 +7,7 @@ const category = read('../../categories/web-analytics.json');
 const [umami, cloudflare] = category.products;
 
 test('analytics compares Umami self-hosting, measured cloud limits, and Cloudflare events', () => {
-  assert.deepEqual(category.products.map((p) => p.id), ['umami', 'cloudflare-web-analytics', 'baidu-tongji', 'microsoft-clarity', 'google-analytics-4', 'matomo', 'plausible', 'fathom-analytics']);
+  assert.deepEqual(category.products.map((p) => p.id), ['umami', 'cloudflare-web-analytics', 'baidu-tongji', 'microsoft-clarity', 'google-analytics-4', 'matomo', 'plausible', 'fathom-analytics', 'posthog']);
   assert.deepEqual(umami.prices.map((p) => p.price), ['0', '20', '0']);
   assert.match(umami.free_tier_limits, /1 个网站.*10 万事件.*6 个月/);
   assert.equal(umami.license, 'MIT');
@@ -62,4 +62,14 @@ test('Fathom Analytics compares hosted pricing without conflating it with Fathom
   assert.match(en[f.features.self_host.note], /hosted only.*Fathom Lite is self-hostable/);
   assert.match(en[f.free_tier_limits], /7-day trial requires a card and bills automatically unless cancelled/);
   assert.match(en[f.price_summary], /15\/month for 50 sites.*100,000 pageviews and custom events/);
+});
+
+test('PostHog separates free cloud ingestion quotas, heatmap cap, and Hobby self-hosting', () => {
+  const p = category.products.find(({ id }) => id === 'posthog');
+  const en = read('../src/i18n/public-content-en.json');
+  assert.match(en[p.license], /MIT.*Enterprise has a separate license/);
+  assert.match(en[p.free_tier_limits], /not a trial and does not require a card.*1 million analytics events and 5,000 session recordings per month.*one month/);
+  assert.match(en[p.features.heatmaps.note], /three selected pages.*adding a card/);
+  assert.match(en[p.features.self_host.note], /official support and paid Cloud features are not included/);
+  assert.equal(p.features.session_replay.value, 'yes');
 });

@@ -642,6 +642,87 @@
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": "未知"
+    },
+    {
+      "id": "posthog",
+      "name": "PostHog",
+      "official_url": "https://posthog.com/",
+      "github_url": "https://github.com/PostHog/posthog",
+      "platforms": [
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT（开源部分）；企业版另有许可",
+      "pricing_model": "免费增值",
+      "summary": "网站与产品分析平台，适合把流量来源、转化漏斗、性能和会话回放对照起来看。",
+      "price_summary": "Cloud 每月前 100 万分析事件和 5,000 条会话录制免费，分别计量；付费按量计费。Hobby 自建软件免费，基础设施和运维自备。",
+      "prices": [
+        {
+          "plan": "Cloud Free",
+          "price": "0",
+          "currency": "USD",
+          "period": "月",
+          "note": "每月重置，免绑卡；超额后额外事件可能被丢弃，付费档超额按量计费。"
+        },
+        {
+          "plan": "Hobby",
+          "price": "0",
+          "currency": "USD",
+          "period": null,
+          "note": "仅自建软件免费，官方不提供支持，付费功能只在 Cloud 提供。"
+        }
+      ],
+      "free_tier_limits": "Cloud 免费档不是限时试用，无需绑卡；每月 100 万分析事件、5,000 条会话录制，免费录制保留 1 个月。免费档超额事件不会补录；加卡转按量付费后，超出免费额度的用量收费。",
+      "features": {
+        "traffic": {
+          "value": "yes",
+          "note": "Web Analytics 显示页面浏览、会话与访问渠道。"
+        },
+        "utm": {
+          "value": "yes",
+          "note": "按会话入口的引荐来源及 UTM 参数归因。"
+        },
+        "custom_events": {
+          "value": "yes",
+          "note": "可采集自定义事件并用于产品分析；计入事件额度。"
+        },
+        "behavior_funnel": {
+          "value": "yes",
+          "note": "可按事件配置多步骤漏斗，查看各步转化与流失。"
+        },
+        "web_vitals": {
+          "value": "yes",
+          "note": "Web Analytics 提供 Web Vitals 报表，可配置浏览器端采集。"
+        },
+        "self_host": {
+          "value": "partial",
+          "note": "Docker Compose 可自建 Hobby；自行扩容、维护，不含官方支持或 Cloud 付费功能。"
+        },
+        "heatmaps": {
+          "value": "partial",
+          "note": "免费档最多采集手选 3 页；更多页面或在工具栏查看需绑卡转按量计费。"
+        },
+        "session_replay": {
+          "value": "yes",
+          "note": "可独立启用会话回放；上线前应检查输入、页面文本和 URL 中敏感信息的遮罩。"
+        }
+      },
+      "sources": [
+        "https://posthog.com/pricing",
+        "https://posthog.com/docs/web-analytics",
+        "https://posthog.com/docs/web-analytics/web-vitals",
+        "https://posthog.com/docs/product-analytics/funnels",
+        "https://posthog.com/docs/toolbar/heatmaps",
+        "https://posthog.com/docs/session-replay/privacy",
+        "https://posthog.com/docs/self-host",
+        "https://github.com/PostHog/posthog/blob/master/LICENSE",
+        "https://github.com/PostHog/posthog/blob/master/ee/LICENSE"
+      ],
+      "collected_at": "2026-11-30",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知"
     }
   ]
 }
