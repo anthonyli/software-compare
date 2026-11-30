@@ -261,6 +261,58 @@
         "https://www.telerik.com/fiddler/fiddler-everywhere/documentation/introduction",
         "https://www.telerik.com/fiddler/fiddler-everywhere/documentation/modify-and-filter-traffic/mocking-traffic-with-rules"
       ]
+    },
+    {
+      "id": "reqable",
+      "name": "Reqable",
+      "official_url": "https://reqable.com/zh-CN/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "summary": "跨平台 HTTP 调试与 API 测试工具；有 Windows、macOS、Linux 桌面版和 Android、iOS 移动版。GitHub 仓库用于反馈，并未开放应用源码。",
+      "price_summary": "官网提供免费社区版与付费专业版；本轮未核实各区价格和付费周期。",
+      "prices": [],
+      "free_tier_limits": "官方帮助列明免费版提供一组搜索条件，付费版最多三组。未登录时 API 集合存于本机，跨设备云同步需账号。",
+      "features": {
+        "https_inspect": {
+          "value": "yes",
+          "note": "桌面和移动端均可检查所支持的 HTTPS 流量；只用于自己有权调试的应用与设备。"
+        },
+        "manual_edit": {
+          "value": "partial",
+          "note": "桌面端提供断点；独立移动端不提供断点、重写或脚本。未核实断点套餐限制。"
+        },
+        "request_replay": {
+          "value": "partial",
+          "note": "桌面文档列出捕获请求的重放；本轮未核实独立移动端支持范围。"
+        },
+        "response_mock": {
+          "value": "partial",
+          "note": "桌面规则可替换响应；独立移动端不提供重写。未核实规则数量限制。"
+        }
+      },
+      "sources": [
+        "https://reqable.com/zh-CN/",
+        "https://reqable.com/en-US/docs/introduction/",
+        "https://reqable.com/en-US/docs/capture/search",
+        "https://reqable.com/en-US/docs/capture/breakpoint/",
+        "https://reqable.com/en-US/docs/capture/repeat/",
+        "https://reqable.com/en-US/docs/capture/rewrite/",
+        "https://github.com/reqable/reqable-app"
+      ]
     }
   ]
 }
