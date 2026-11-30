@@ -416,5 +416,13 @@
   "使用命令树定义嵌套子命令，可设置别名。": "Define nested subcommands in a command tree and assign aliases.",
   "提供命令和选项的自动帮助；可以定制。": "Generates command and flag help and allows customization.",
   "支持 Bash、Zsh、Fish 和 PowerShell 的动态补全。应用需启用补全，用户还需加载对应的脚本。": "Dynamic completion supports Bash, Zsh, Fish and PowerShell. The app must enable completion and the user must load the shell-specific script.",
-  "核心库是否提供内置交互式问答未确认；Shell 补全不等于问答表单。": "Built-in interactive prompts in the core library were not verified; shell completion is not an interactive questionnaire."
+  "核心库是否提供内置交互式问答未确认；Shell 补全不等于问答表单。": "Built-in interactive prompts in the core library were not verified; shell completion is not an interactive questionnaire.",
+  "用于构建命令行应用的 Kotlin 多平台库，支持类型化参数、嵌套命令和生成帮助。": "A Kotlin multiplatform library for building command-line apps with typed parameters, nested commands and generated help.",
+  "Clikt 使用 Apache-2.0 许可证，可免费使用。": "Clikt is free to use under the Apache-2.0 license.",
+  "标准包可面向 JVM、Node.js 或支持的原生桌面目标。精简 clikt-core 是独立模块；交互提示以标准包功能为准。": "The standard package targets JVM, Node.js or supported native desktop targets. The slim clikt-core is a separate module; the interactive prompt rating refers to the standard package.",
+  "选项与参数可以声明类型、转换和校验。": "Declare types, conversions and validation for options and arguments.",
+  "可以定义多层嵌套子命令。": "Define subcommands at multiple nesting levels.",
+  "自动为命令生成帮助选项，帮助内容可自定义。": "Automatically adds a help option to commands, with customizable help text.",
+  "可生成 Bash、Zsh 和 Fish 的补全脚本，需加载到 Shell。Fish 不支持所有高级补全规则。": "Generates completion scripts for Bash, Zsh and Fish, which must be loaded in the shell. Fish lacks some advanced completion features.",
+  "标准 Clikt 提供输入提示与确认，依赖其终端输入输出组件。": "Standard Clikt provides prompts and confirmations through its terminal input and output integration."
 }
