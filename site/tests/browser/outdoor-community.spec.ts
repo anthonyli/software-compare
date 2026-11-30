@@ -36,6 +36,7 @@ test('Avenza Maps renders offline maps and manual routing in both layouts and la
    await expect(rows.nth(1).locator(`p .t-${active}`)).toContainText(lang==='en'?'Automatic walking routing was not verified':'未核实自动步行算路');
    await expect(rows.nth(2).locator('.feat')).toHaveAttribute('title',partial);
    await expect(page.locator('body')).toContainText(lang==='en'?'free tier no longer supports custom-map imports':'免费档不再支持自带地图',{useInnerText:true});
+   await expect(rows.nth(0).locator(`p .t-${active}`)).toContainText(lang==='en'?'Avenza Maps app will continue':'Avenza Maps 应用会继续');
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   }
  }

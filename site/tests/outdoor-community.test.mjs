@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
-const cat=JSON.parse(fs.readFileSync(new URL('../../categories/outdoor-navigation.json',import.meta.url)));const en=JSON.parse(fs.readFileSync(new URL('../src/i18n/content-en.json',import.meta.url)));
+const cat=JSON.parse(fs.readFileSync(new URL('../../categories/outdoor-navigation.json',import.meta.url)));const en={...JSON.parse(fs.readFileSync(new URL('../src/i18n/content-en.json',import.meta.url))),...JSON.parse(fs.readFileSync(new URL('../src/i18n/public-content-en.json',import.meta.url)))};
 test('outdoor tools distinguish free offline maps and paid navigation',()=>{for(const id of ['gaia-gps','wikiloc']){const p=cat.products.find(p=>p.id===id);assert(p);assert.equal(p.open_source,false);for(const s of [p.summary,p.price_summary,p.free_tier_limits,p.pricing_model,...Object.values(p.features).map(f=>f.note||'')])if(/[\u4e00-\u9fff]/.test(s))assert(en[s]);}const g=cat.products.find(p=>p.id==='gaia-gps');assert.equal(g.features.offline_maps.value,'paid');assert.match(g.free_tier_limits,/新轨迹默认公开/);const w=cat.products.find(p=>p.id==='wikiloc');assert.equal(w.features.offline_maps.value,'yes');assert.equal(w.features.walking_routes.value,'paid');assert.match(w.free_tier_limits,/ORG/);});
 
 test('Locus Map separates offline map allowance, Gold routing, and the Lite planner',()=>{
@@ -39,4 +39,12 @@ test('Avenza Maps separates downloaded maps, paid imports and manual guidance',(
  const fn=source.slice(source.indexOf('export function cleanPublicText'),source.indexOf('export function parseCurrency')).replace('export function','function').replace('(input: string | null | undefined): string','(input)');
  const clean=new Function(leak+fn+';return cleanPublicText;')();
  for(const raw of [p.summary,p.price_summary,p.free_tier_limits,...p.prices.map(r=>r.note),...Object.values(p.features).map(f=>f.note)]){const key=clean(raw);assert(key);assert(en[key],key);assert.doesNotMatch(en[key],/[\u4e00-\u9fff]/);}
+});
+
+test('Avenza Maps separates free custom-map inactivation and store publisher limits from app availability', () => {
+ const p=cat.products.find(p=>p.id==='avenza-maps');
+ const note=en[p.features.offline_maps.note];
+ assert.match(note,/previously imported custom maps are inactive on the free tier/);
+ assert.match(note,/not accepting new publishers or maps.*Existing maps are still accessible.*No closing date.*app will continue/);
+ assert(p.sources.includes('https://store.avenza.com/pages/avenza-map-store-publisher-faq'));
 });
