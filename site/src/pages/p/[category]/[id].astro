@@ -67,7 +67,8 @@ const showLicense = licenseText && !isUnknownish(licenseText);
 const showStatus = product.maintenance_status && !isUnknownish(product.maintenance_status);
 const showStars = product.github_stars != null;
 const showRelease = !isUnknownish(product.latest_release) || !isUnknownish(product.latest_release_date);
-const hasMeta = product.open_source || showLicense || showStatus || showStars || showRelease;
+const partialSource = product.source_availability === "partial";
+const hasMeta = product.open_source || partialSource || showLicense || showStatus || showStars || showRelease;
 
 const sourceLinks = (product.sources || []).filter(Boolean);
 const hostNoteZh = cleanPublicText(product.source_host_note);
@@ -219,7 +220,7 @@ const hostNoteZh = cleanPublicText(product.source_host_note);
         <h2 class="section-title"><T zh={ui.zh.overview} en={ui.en.overview} /></h2>
         <dl class="meta-list">
           <dt><T zh={ui.zh.openSource} en={ui.en.openSource} /></dt>
-          <dd><T zh={product.open_source ? ui.zh.yes : ui.zh.no} en={product.open_source ? ui.en.yes : ui.en.no} /></dd>
+          <dd><T zh={partialSource ? "部分开源" : product.open_source ? ui.zh.yes : ui.zh.no} en={partialSource ? "Partially open source" : product.open_source ? ui.en.yes : ui.en.no} /></dd>
           {showLicense && (
             <>
               <dt><T zh={ui.zh.license} en={ui.en.license} /></dt>
