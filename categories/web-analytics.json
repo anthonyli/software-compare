@@ -1106,6 +1106,92 @@
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": "未知"
+    },
+    {
+      "id": "koko-analytics",
+      "name": "Koko Analytics",
+      "official_url": "https://www.kokoanalytics.com/",
+      "github_url": "https://github.com/ibericode/koko-analytics",
+      "platforms": [
+        "WordPress"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0-or-later",
+      "pricing_model": "免费增值",
+      "summary": "在 WordPress 后台看访问量、热门页面和来源，统计数据留在自有站点；免费核心插件可选 Cookie、无 Cookie 或仅计页面浏览量。",
+      "price_summary": "基础插件免费；Pro 按年付费：1 站 €59、最多 5 站 €99、最多 25 站 €249。WordPress 多站点网络按一次激活计算。",
+      "prices": [
+        {
+          "plan": "基础插件",
+          "price": "0",
+          "currency": "EUR",
+          "period": null
+        },
+        {
+          "plan": "Single",
+          "price": "59",
+          "currency": "EUR",
+          "period": "年"
+        },
+        {
+          "plan": "Multi",
+          "price": "99",
+          "currency": "EUR",
+          "period": "年"
+        },
+        {
+          "plan": "Agency",
+          "price": "249",
+          "currency": "EUR",
+          "period": "年"
+        }
+      ],
+      "free_tier_limits": "免费版无需账号或绑卡，提供基础流量和来源；官方未列月流量上限，仍占用自己的 WordPress 服务器资源。UTM、事件与邮件报告需要 Pro。",
+      "features": {
+        "traffic": {
+          "value": "yes",
+          "note": "基础访问量与来源免费。默认使用最长 24 小时的 Cookie；可切换为每日清除的服务器端去重哈希，或不统计独立访客、只计浏览量。"
+        },
+        "utm": {
+          "value": "partial",
+          "note": "UTM 推广归因需要 Pro，不等同免费版的来源网站统计。"
+        },
+        "custom_events": {
+          "value": "partial",
+          "note": "Pro 支持自定义事件，例如外链点击和表单提交。"
+        },
+        "behavior_funnel": {
+          "value": "unknown",
+          "note": "官方列出事件计数，未确认可按步骤查看有序转化漏斗。"
+        },
+        "web_vitals": {
+          "value": "unknown",
+          "note": "未核实内置 Core Web Vitals 报表。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "安装在自己的 WordPress 中，不是独立部署后服务任意站点的统计平台。"
+        },
+        "heatmaps": {
+          "value": "unknown",
+          "note": "官方功能表未列出点击热力图。"
+        },
+        "session_replay": {
+          "value": "unknown",
+          "note": "官方功能表未列出录屏式会话回放。"
+        }
+      },
+      "sources": [
+        "https://www.kokoanalytics.com/features/",
+        "https://www.kokoanalytics.com/pricing/",
+        "https://www.kokoanalytics.com/docs/tracking/cookie-vs-cookieless-tracking-methods/",
+        "https://wordpress.org/plugins/koko-analytics/",
+        "https://github.com/ibericode/koko-analytics/blob/main/koko-analytics.php"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null
     }
   ]
 }
