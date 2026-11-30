@@ -881,6 +881,75 @@
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": "未知"
+    },
+    {
+      "id": "51la-v6",
+      "name": "51.LA V6",
+      "official_url": "https://v6.51.la/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "summary": "中文托管网站统计，提供流量来源、UTM、事件和访问明细；点击热力图单独计量。",
+      "price_summary": "SaaS 基础版免费；可购买增量包，点击热力图按采集量收费。PaaS 定制版需询价。",
+      "prices": [
+        {
+          "plan": "SaaS Basic",
+          "price": "0",
+          "currency": "CNY",
+          "period": "月",
+          "note": "单账号每月 300 万 PV；另含每月 1 万事件统计量和 100 次 API 请求。"
+        }
+      ],
+      "free_tier_limits": "基础版按账号共享每月 300 万 PV，另有每月 1 万事件统计量和最多 30 个事件定义。访问明细可查近 15 天，不代表所有汇总报表只保留 15 天。超额可购买扩容包；未核实支付卡要求。",
+      "features": {
+        "traffic": {
+          "value": "yes",
+          "note": "提供流量来源、实时访客和访问明细等统计。"
+        },
+        "utm": {
+          "value": "yes",
+          "note": "推广分析可用链接中的 UTM 参数区分渠道。"
+        },
+        "custom_events": {
+          "value": "yes",
+          "note": "支持自定义事件；可定义的事件数量和每月采集量分别计量。"
+        },
+        "behavior_funnel": {
+          "value": "unknown",
+          "note": "官方描述有访问路径分析，未核实原生有序多步骤漏斗。"
+        },
+        "web_vitals": {
+          "value": "unknown",
+          "note": "未核实 V6 原生 Core Web Vitals 报表；不把独立性能产品算入。"
+        },
+        "self_host": {
+          "value": "unknown",
+          "note": "官网有 SaaS 和 PaaS 定制版，未核实可部署到自己的服务器。"
+        },
+        "heatmaps": {
+          "value": "partial",
+          "note": "支持点击热力图；基础版另按热力采集量付费，不计入免费 PV 或自定义事件额度。"
+        },
+        "session_replay": {
+          "value": "unknown",
+          "note": "访问明细和点击热力图不等于会话回放，未核实回放功能。"
+        }
+      },
+      "sources": [
+        "https://v6.51.la/",
+        "https://www.51.la/topic/51la_prod_dynamic/AgomOQ1655199412/",
+        "https://v6.51.la/help-doc/",
+        "https://v6.51.la/report/visit_detail?comId=0"
+      ],
+      "collected_at": "2026-11-30",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知"
     }
   ]
 }

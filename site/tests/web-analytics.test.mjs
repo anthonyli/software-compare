@@ -7,7 +7,7 @@ const category = read('../../categories/web-analytics.json');
 const [umami, cloudflare] = category.products;
 
 test('analytics compares Umami self-hosting, measured cloud limits, and Cloudflare events', () => {
-  assert.deepEqual(category.products.map((p) => p.id), ['umami', 'cloudflare-web-analytics', 'baidu-tongji', 'microsoft-clarity', 'google-analytics-4', 'matomo', 'plausible', 'fathom-analytics', 'posthog', 'vercel-web-analytics', 'goatcounter']);
+  assert.deepEqual(category.products.map((p) => p.id), ['umami', 'cloudflare-web-analytics', 'baidu-tongji', 'microsoft-clarity', 'google-analytics-4', 'matomo', 'plausible', 'fathom-analytics', 'posthog', 'vercel-web-analytics', 'goatcounter', '51la-v6']);
   assert.deepEqual(umami.prices.map((p) => p.price), ['0', '20', '0']);
   assert.match(umami.free_tier_limits, /1 个网站.*10 万事件.*6 个月/);
   assert.equal(umami.license, 'MIT');
@@ -94,4 +94,14 @@ test('GoatCounter distinguishes hosted usage and licenses from self-hosting', ()
   assert.match(en[p.features.self_host.note], /SQLite or PostgreSQL/);
   assert.equal(p.features.utm.value, 'yes');
   assert.equal(p.features.session_replay.value, 'no');
+});
+
+test('51.LA V6 separates account pageviews, tracked events, detailed logs, and paid heatmaps', () => {
+  const p = category.products.find(({ id }) => id === '51la-v6');
+  const en = read('../src/i18n/public-content-en.json');
+  assert.match(en[p.free_tier_limits], /3 million monthly pageviews across an account.*10,000 tracked events per month.*30 event definitions/);
+  assert.match(en[p.free_tier_limits], /last 15 days, not all aggregate reports/);
+  assert.match(en[p.features.heatmaps.note], /metered separately/);
+  assert.equal(p.features.utm.value, 'yes');
+  assert.equal(p.features.session_replay.value, 'unknown');
 });
