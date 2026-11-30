@@ -517,8 +517,8 @@
       "prices": [],
       "free_tier_limits": "各引擎与驱动能力不同，数据编辑取决于可识别行和数据库权限；Web 文件路径属于服务器。启用 AI 或 MCP 前核对目标、权限及传出的上下文，不把开源等同完全离线或自动只读。",
       "github_stars": null,
-      "latest_release": null,
-      "latest_release_date": null,
+      "latest_release": "v0.6.76",
+      "latest_release_date": "2026-11-28",
       "maintenance_status": null,
       "summary": "跨平台数据库客户端，提供 SQL 查询、数据网格、结构查看及导入导出，可选择桌面或自托管 Web。",
       "features": {
@@ -526,7 +526,8 @@
           "value": "yes"
         },
         "data_edit": {
-          "value": "yes"
+          "value": "yes",
+          "note": "桌面版 v0.6.76 可把已应用的筛选和排序保存为该表的默认值，普通重开自动应用，也可清除。默认值保存在当前客户端，按连接和表隔离；带显式条件的跳转优先。"
         },
         "multi_engine": {
           "value": "yes"
@@ -543,9 +544,12 @@
         "https://dbxio.com/en/docs/data-grid",
         "https://dbxio.com/en/docs/table-import",
         "https://dbxio.com/en/docs/database-export",
-        "https://dbxio.com/en/docs/ai-assistant"
+        "https://dbxio.com/en/docs/ai-assistant",
+        "https://github.com/t8y2/dbx/releases/tag/v0.6.76",
+        "https://github.com/t8y2/dbx/pull/15772"
       ],
-      "collected_at": "2026-11-19"
+      "collected_at": "2026-11-30",
+      "latest_release_date_note": "GitHub 桌面版发行页日期，不代表 Web 镜像或工具包版本。"
     }
   ]
 }
