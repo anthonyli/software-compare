@@ -56,3 +56,14 @@ test('Tinycast distinguishes Raycast import from separately enabled file search'
   assert(tinycast.sources.includes('https://tinycast.dev/docs/reference/import-from-raycast/'));
   assert(tinycast.sources.includes('https://tinycast.dev/docs/features/file-search/'));
 });
+
+test('MiaoYan documents local attachments without claiming full-page clipping or export packaging', () => {
+ const [p] = rows;
+ assert.equal(p.latest_release, 'V4.12.0');
+ assert.equal(p.latest_release_date, '2026-11-25');
+ assert.equal(p.features.attachments.value, 'yes');
+ assert.equal(p.features.web_clipper.value, 'unknown');
+ assert.match(en[p.features.attachments.note], /Videos play in preview and PPT.*links open other files.*Attachments move with the note.*not verified/);
+ assert.match(en[p.features.web_clipper.note], /iPhone and iPad.*web page or text.*does not establish a browser clipping extension or offline full-page archiving/);
+ assert(p.sources.includes('https://github.com/tw93/MiaoYan/releases/tag/V4.12.0'));
+});

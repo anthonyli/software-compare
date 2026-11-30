@@ -1931,17 +1931,17 @@
       ],
       "free_tier_limits": "Mac 需 macOS 12 或更高版本；App Store 移动版需 iOS 18 或 iPadOS 18 及以上。官方 FAQ 说明 iPhone 和 iPad 版未开源，具体商店分发条款未单独核实。Mac、iPhone 和 iPad 可通过 iCloud Drive 打开同一笔记文件夹；坚果云等其他同步客户端只核实了 Mac 用法。",
       "github_stars": null,
-      "latest_release": "V4.11.0",
-      "latest_release_date": "2026-11-20",
+      "latest_release": "V4.12.0",
+      "latest_release_date": "2026-11-25",
       "summary": "原生 Markdown 笔记，使用自选文件夹保存普通 Markdown 文件，按文件夹浏览，支持双向链接和分栏预览。",
       "sources": [
         "https://miaoyan.app/",
-        "https://github.com/tw93/MiaoYan/blob/V4.11.0/README.md",
-        "https://github.com/tw93/MiaoYan/blob/V4.11.0/LICENSE",
-        "https://github.com/tw93/MiaoYan/releases/tag/V4.11.0",
+        "https://github.com/tw93/MiaoYan/blob/V4.12.0/README.md",
+        "https://github.com/tw93/MiaoYan/blob/V4.12.0/LICENSE",
+        "https://github.com/tw93/MiaoYan/releases/tag/V4.12.0",
         "https://apps.apple.com/us/app/miaoyan/id6759252269"
       ],
-      "collected_at": "2026-11-24",
+      "collected_at": "2026-11-30",
       "features": {
         "markdown": {
           "value": "yes"
@@ -1958,7 +1958,7 @@
         },
         "web_clipper": {
           "value": "unknown",
-          "note": "支持粘贴内容转 Markdown，不等同于浏览器剪藏扩展。"
+          "note": "iPhone 和 iPad 可将其他应用的网页或文字分享为笔记，不等同于浏览器剪藏扩展，也未核实离线整页归档。"
         },
         "sync": {
           "value": "partial",
@@ -1971,8 +1971,8 @@
           "value": "unknown"
         },
         "attachments": {
-          "value": "partial",
-          "note": "已核实笔记内图片，不外推任意文件类型的附件管理。"
+          "value": "yes",
+          "note": "V4.12.0 支持图片、视频和普通文件。视频可在预览与 PPT 播放，其他普通文件以链接用系统应用打开。Mac 可拖入；iPhone 和 iPad 可从相册、相机或文件选择；移动笔记时附件随行。未核实各导出格式能否一并携带附件。"
         },
         "plugins": {
           "value": "no"
