@@ -113,6 +113,8 @@ export const featureColumns: Record<string, { zh: string; en: string }> = {
   "web-analytics:behavior_funnel": { zh: "行为漏斗", en: "Behavior funnels" },
   "web-analytics:web_vitals": { zh: "网页性能指标", en: "Web performance metrics" },
   "web-analytics:self_host": { zh: "可自建统计", en: "Self-hosted analytics" },
+  "web-analytics:heatmaps": { zh: "热力图", en: "Heatmaps" },
+  "web-analytics:session_replay": { zh: "会话回放", en: "Session replay" },
   "backend-as-a-service:free_quota": { zh: "免费额度与范围", en: "Free quotas and scope" },
   "backend-as-a-service:overage": { zh: "超额与费用控制", en: "Overages and cost controls" },
   "backend-as-a-service:always_on": { zh: "免费项目持续运行", en: "Always-on free projects" },
