@@ -723,6 +723,85 @@
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": "未知"
+    },
+    {
+      "id": "vercel-web-analytics",
+      "name": "Vercel Web Analytics",
+      "official_url": "https://vercel.com/docs/analytics",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "summary": "Vercel 项目内置的访问量、来源与页面统计，不使用跟踪 Cookie；网页性能由独立的 Speed Insights 提供。",
+      "price_summary": "Hobby 每月含 5 万事件；Pro 按每 1,000 事件 0.03 美元计量，适用 Pro 用量抵扣。Analytics Plus 是每团队每月另加 10 美元的升级项。",
+      "prices": [
+        {
+          "plan": "Hobby",
+          "price": "0",
+          "currency": "USD",
+          "period": "月",
+          "note": "个人非商业用；团队内所有项目共享每月 5 万事件，报表窗口 1 个月。"
+        },
+        {
+          "plan": "Web Analytics Plus",
+          "price": "10",
+          "currency": "USD",
+          "period": "月",
+          "note": "在 Pro 基础上每团队另付；事件仍计量，含 UTM，报表窗口 24 个月。"
+        }
+      ],
+      "free_tier_limits": "Hobby 仅限个人非商业用途，各项目共享每月 5 万次事件，包含页面浏览；不含自定义事件。超额不能购买补量，采集会暂停。报表窗口 1 个月。",
+      "features": {
+        "traffic": {
+          "value": "yes",
+          "note": "提供页面浏览、访客和引荐来源等统计；需要 Vercel 项目。"
+        },
+        "utm": {
+          "value": "partial",
+          "note": "UTM 报表仅限 Web Analytics Plus 或 Enterprise，基础 Pro 不含。"
+        },
+        "custom_events": {
+          "value": "partial",
+          "note": "自定义事件从 Pro 起；基础 Pro 报表窗口 12 个月，事件按量计费。"
+        },
+        "behavior_funnel": {
+          "value": "unknown",
+          "note": "官方文档列出事件与维度，未核实原生多步骤漏斗。"
+        },
+        "web_vitals": {
+          "value": "no",
+          "note": "Core Web Vitals 由独立的 Vercel Speed Insights 提供，不算 Web Analytics 功能。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "官方接入要求 Vercel 项目；不提供自建统计服务。"
+        },
+        "heatmaps": {
+          "value": "unknown",
+          "note": "官方功能说明未列原生热力图。"
+        },
+        "session_replay": {
+          "value": "unknown",
+          "note": "官方功能说明未列原生会话回放。"
+        }
+      },
+      "sources": [
+        "https://vercel.com/docs/analytics",
+        "https://vercel.com/docs/analytics/quickstart",
+        "https://vercel.com/docs/analytics/limits-and-pricing",
+        "https://vercel.com/docs/analytics/using-web-analytics",
+        "https://vercel.com/docs/analytics/privacy-policy",
+        "https://vercel.com/docs/plans/hobby",
+        "https://vercel.com/docs/speed-insights"
+      ],
+      "collected_at": "2026-11-30",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知"
     }
   ]
 }
