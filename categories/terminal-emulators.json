@@ -210,6 +210,57 @@
         "https://iterm2.com/documentation-preferences-general.html",
         "https://iterm2.com/python-api/"
       ]
+    },
+    {
+      "id": "alacritty",
+      "name": "Alacritty",
+      "official_url": "https://alacritty.org/",
+      "github_url": "https://github.com/alacritty/alacritty",
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows",
+        "BSD"
+      ],
+      "license": "Apache-2.0",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "v0.17.0",
+      "latest_release_date": "2026-04-07",
+      "maintenance_status": null,
+      "collected_at": "2026-11-30",
+      "summary": "支持 macOS、Linux、Windows 和 BSD 的 GPU 加速终端，使用 TOML 配置。",
+      "price_summary": "终端本体免费开源。",
+      "free_tier_limits": "终端本体免费开源，官方项目仍标为 beta；安装方式和系统要求因平台而异。",
+      "features": {
+        "terminal_tabs_splits": {
+          "value": "partial",
+          "note": "macOS 可使用系统窗口标签：保留窗口装饰时，默认快捷键为 Command+T。没有内置分屏，可搭配 tmux 等多路复用器。"
+        },
+        "terminal_fonts_themes": {
+          "value": "yes",
+          "note": "可用 TOML 配置字体、字号和颜色。"
+        },
+        "terminal_gpu": {
+          "value": "yes",
+          "note": "使用 OpenGL 渲染；未与其他终端做性能实测。"
+        },
+        "terminal_lua": {
+          "value": "no",
+          "note": "使用 TOML，不是 Lua 配置。"
+        }
+      },
+      "sources": [
+        "https://github.com/alacritty/alacritty/releases/tag/v0.17.0",
+        "https://github.com/alacritty/alacritty/blob/v0.17.0/LICENSE-APACHE",
+        "https://github.com/alacritty/alacritty/blob/v0.17.0/alacritty/Cargo.toml#L1-L10",
+        "https://github.com/alacritty/alacritty/blob/v0.17.0/README.md",
+        "https://github.com/alacritty/alacritty/blob/v0.17.0/extra/man/alacritty-bindings.5.scd#L526-L534",
+        "https://alacritty.org/config-alacritty.html",
+        "https://alacritty.org/config-alacritty-bindings.html"
+      ]
     }
   ]
 }

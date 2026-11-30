@@ -4223,5 +4223,11 @@
   "可在终端读取本机缓存中的文章，刷新或打开未缓存的原页仍需网络。": "Read locally cached articles in the terminal. Refreshing feeds or opening uncached original pages still requires a network connection.",
   "可配置 Miniflux 同步，支持 API 令牌；默认本机订阅不会自动跨设备。": "Can synchronize with Miniflux using an API token. Default local subscriptions do not sync across devices automatically.",
   "内置 HTML 渲染器显示订阅源提供的内容；原页可用外部浏览器打开，基础阅读流程不会自动提取原页正文。": "The built-in HTML renderer displays feed-provided content. An external browser can open the original page; the basic reader does not automatically extract its full text.",
-  "可连接自托管 Miniflux 实例；Newsboat 本身不是聚合服务器。": "Can connect to a self-hosted Miniflux instance. Newsboat is not itself an aggregation server."
+  "可连接自托管 Miniflux 实例；Newsboat 本身不是聚合服务器。": "Can connect to a self-hosted Miniflux instance. Newsboat is not itself an aggregation server.",
+  "支持 macOS、Linux、Windows 和 BSD 的 GPU 加速终端，使用 TOML 配置。": "A GPU-accelerated terminal for macOS, Linux, Windows, and BSD, configured with TOML.",
+  "终端本体免费开源，官方项目仍标为 beta；安装方式和系统要求因平台而异。": "The terminal is free and open source. The project is still marked beta; installation methods and system requirements vary by platform.",
+  "macOS 可使用系统窗口标签：保留窗口装饰时，默认快捷键为 Command+T。没有内置分屏，可搭配 tmux 等多路复用器。": "On macOS, Command+T opens a native window tab when window decorations remain enabled. There are no built-in split panes; use a multiplexer such as tmux.",
+  "可用 TOML 配置字体、字号和颜色。": "Configure fonts, font size, and colors in TOML.",
+  "使用 OpenGL 渲染；未与其他终端做性能实测。": "Uses OpenGL rendering; comparative performance was not tested.",
+  "使用 TOML，不是 Lua 配置。": "Uses TOML rather than Lua for configuration."
 }
