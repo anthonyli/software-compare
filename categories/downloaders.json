@@ -462,11 +462,11 @@
           "note": "GPL-3.0 开源"
         }
       ],
-      "free_tier_limits": "无。",
+      "free_tier_limits": "免费使用。从 XDM 8 升级至 XDM 9 不会迁移旧设置和下载列表；已下载的文件不等于下载列表。",
       "github_stars": 8433,
-      "latest_release": "9.0.9",
-      "latest_release_date": "2026-11-01 15:29",
-      "latest_release_date_note": "GitHub 标签 v9.0.9，已转换为 Asia/Shanghai",
+      "latest_release": "9.0.12",
+      "latest_release_date": "2026-11-22",
+      "latest_release_date_note": "GitHub 的 9.0.12 稳定版发布日。",
       "maintenance_status": "活跃",
       "summary": "开源下载管理器，强调浏览器接管和视频下载，是 IDM 的常见免费替代。",
       "features": {
@@ -475,8 +475,8 @@
           "note": "多线程下载管理器"
         },
         "bittorrent": {
-          "value": "unknown",
-          "note": "未打开功能页确认"
+          "value": "yes",
+          "note": "桌面版 9.0.12 支持 .torrent 文件和磁力链接，可选择文件，并按分享率或时长限制做种。"
         },
         "ed2k": {
           "value": "no",
@@ -513,7 +513,10 @@
         "https://xtremedownloadmanager.com/",
         "https://github.com/subhra74/xdm",
         "https://xtremedownloadmanager.com/guide/schedule-downloads/",
-        "https://xtremedownloadmanager.com/help/slow-downloads/"
+        "https://xtremedownloadmanager.com/help/slow-downloads/",
+        "https://github.com/subhra74/xdm/releases/tag/9.0.12",
+        "https://github.com/subhra74/xdm/blob/9.0.12/README.md",
+        "https://xtremedownloadmanager.com/guide/update-and-migrate/"
       ]
     },
     {
