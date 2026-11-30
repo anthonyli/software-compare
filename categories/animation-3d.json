@@ -614,6 +614,57 @@
         "https://doc.plasticity.xyz/plasticity-essentials/render-mode",
         "https://doc.plasticity.xyz/blender/introduction-blender-bridge"
       ]
+    },
+    {
+      "id": "zbrush",
+      "name": "ZBrush",
+      "official_url": "https://www.maxon.net/en/zbrush",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "iPadOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "summary": "Maxon 的数字雕刻、网格建模与表面绘制工具，侧重制作角色和道具资产，而不是完整动画制作。",
+      "price_summary": "桌面版按月或年订阅；ZBrush 或 Maxon One 订阅包含 iPad 付费功能。iPad 可单独订阅，也有免费档。实际价格见当地商店。",
+      "prices": [],
+      "free_tier_limits": "iPad 免费档有基础雕刻和本地项目保存，但不支持导出 OBJ、STL 等常用网格格式。桌面版可通过 Maxon One 试用 14 天，试用不等于永久免费。",
+      "features": {
+        "modeling_3d": {
+          "value": "yes",
+          "note": "支持高模雕刻、重拓扑和多边形建模；iPad 免费档限制部分笔刷和工具。"
+        },
+        "rigging_3d": {
+          "value": "partial",
+          "note": "桌面版可用 ZSphere 结构绑定网格并摆姿，不等同于完整的制作级角色绑定流程。"
+        },
+        "animation_3d": {
+          "value": "partial",
+          "note": "桌面时间轴可为相机和 3D 图层设关键帧并制作转台预览；复杂角色动画可把模型交给专用动画软件。"
+        },
+        "rendering_3d": {
+          "value": "yes",
+          "note": "桌面版提供 BPR 渲染及渲染通道，订阅包括 ZBrush 内的 Redshift 渲染；iPad 版是基础 BPR。"
+        }
+      },
+      "sources": [
+        "https://www.maxon.net/en/zbrush",
+        "https://www.maxon.net/en/zbrush-plan-options",
+        "https://www.maxon.net/en/buy",
+        "https://www.maxon.net/en/try",
+        "https://support.maxon.net/hc/en-us/articles/4716058124444-How-do-I-subscribe-to-ZBrush",
+        "https://help.maxon.net/zbr/en-us/Content/html/user-guide/3d-modeling/posing-your-model/rigging/rigging.html",
+        "https://help.maxon.net/zbr/en-us/Content/html/user-guide/movies/timeline/timeline.html",
+        "https://help.maxon.net/zbp/en-us/Content/html/2_installation-and-activation_Free-vs-subscription.html"
+      ]
     }
   ]
 }
