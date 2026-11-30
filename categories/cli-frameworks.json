@@ -654,6 +654,56 @@
         "https://ajalt.github.io/clikt/autocomplete/",
         "https://ajalt.github.io/clikt/changelog/"
       ]
+    },
+    {
+      "id": "argparse",
+      "name": "argparse",
+      "official_url": "https://docs.python.org/3.14/library/argparse.html",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "PSF-2.0",
+      "pricing_model": "免费开源",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "summary": "Python 标准库自带的命令行解析器，适合不引入额外依赖的脚本和工具。",
+      "price_summary": "随 Python 免费提供，无需单独安装。",
+      "prices": [],
+      "free_tier_limits": "可选择从文件读取参数列表，但这不等于解析 TOML 或自动读取业务环境变量；结构化配置和环境变量映射需由应用处理。",
+      "features": {
+        "argument_parsing": {
+          "value": "yes",
+          "note": "支持位置参数、可选标志、类型转换及允许值校验。"
+        },
+        "subcommands": {
+          "value": "yes",
+          "note": "可在子解析器上继续添加子命令，构建多层命令。"
+        },
+        "automatic_help": {
+          "value": "yes",
+          "note": "默认生成 -h 和 --help，并为无效参数输出用法和错误。"
+        },
+        "shell_completion": {
+          "value": "partial",
+          "note": "标准库不内置 Tab 补全，可另行接入 argcomplete。Python 3.14 新增的拼写建议只出现在错误信息中，不是 Shell 补全。"
+        },
+        "interactive_prompts": {
+          "value": "no",
+          "note": "不会在缺少参数时提示用户输入或确认；需要在应用中另行实现。"
+        }
+      },
+      "sources": [
+        "https://docs.python.org/3.14/library/argparse.html",
+        "https://docs.python.org/3.14/license.html",
+        "https://github.com/python/cpython/blob/3.14/Lib/argparse.py",
+        "https://kislyuk.github.io/argcomplete/"
+      ]
     }
   ]
 }
