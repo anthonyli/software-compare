@@ -664,6 +664,55 @@
         "https://oruxmaps.com/OruxMapsManual10.x.pdf",
         "https://www.oruxmaps.com/OruxMapsManual-9.0_en.pdf"
       ]
+    },
+    {
+      "id": "gpsprune",
+      "name": "GpsPrune",
+      "official_url": "https://www.activityworkshop.net/software/gpsprune/index.html",
+      "github_url": "https://github.com/activityworkshop/GpsPrune",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0-only",
+      "pricing_model": "完全免费",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "summary": "免费开源的桌面 GPS 轨迹编辑器。可裁剪、合并或压缩轨迹，查看高程曲线并导出 GPX、KML 或 KMZ。",
+      "price_summary": "官网可免费下载软件，无账号、付费功能或试用期。另售的电子指南不是使用软件的前提。",
+      "prices": [],
+      "free_tier_limits": "标准 JAR 需带 Swing 的 Java 21 或以上，另有 Java 8 版。GPX 文件可在本机处理；开启在线底图时会向所选图源请求瓦片。",
+      "features": {
+        "offline_maps": {
+          "value": "partial",
+          "note": "可离线查看已经写入磁盘缓存的地图瓦片，不是可整区下载的离线地图。"
+        },
+        "walking_routes": {
+          "value": "partial",
+          "note": "可手工编辑步行轨迹。插补点按直线计算，不等同于道路或步道自动算路。"
+        },
+        "cycling_routes": {
+          "value": "partial",
+          "note": "可编辑骑行 GPX，非按车型和路网自动规划的骑行导航。"
+        },
+        "track_recording": {
+          "value": "no",
+          "note": "处理已有轨迹文件或通过 GPSBabel 从设备导入，不是在手机上现场记轨的应用。"
+        }
+      },
+      "sources": [
+        "https://www.activityworkshop.net/software/gpsprune/index.html",
+        "https://github.com/activityworkshop/GpsPrune",
+        "https://www.activityworkshop.net/software/gpsprune/download.html",
+        "https://www.activityworkshop.net/software/gpsprune/how-tos.html",
+        "https://www.activityworkshop.net/software/gpsprune/userguide.html",
+        "https://activityworkshop.net/software/gpsprune/gpsprune_userguide_preview_26.pdf"
+      ]
     }
   ]
 }
