@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url)));
 const c=read('../../categories/browsers.json');
-const en=read('../src/i18n/content-en.json');
+const en={...read('../src/i18n/content-en.json'),...read('../src/i18n/public-content-en.json')};
 const by=id=>c.products.find(p=>p.id===id);
 test('browsers keep human browsers separate from agent tools and retired products',()=>{
- assert.deepEqual(c.products.map(p=>p.id),['chrome','firefox','safari','edge','brave','comet','dia','ego-lite','helium']);
- assert.equal(c.products.length,9);
- for(const p of c.products){assert(p.sources.length>=2);if(p.id==='helium')assert.equal(p.collected_at,'2026-11-24');else assert.match(p.collected_at,/^2026-11-(17|18)$/);assert.deepEqual(Object.keys(p.features),c.features.map(f=>f.key));}
+ assert.deepEqual(c.products.map(p=>p.id),['chrome','firefox','safari','edge','brave','comet','dia','ego-lite','helium','vivaldi']);
+ assert.equal(c.products.length,10);
+ for(const p of c.products){assert(p.sources.length>=2);if(p.id==='vivaldi')assert.equal(p.collected_at,'2026-12-01');else if(p.id==='helium')assert.equal(p.collected_at,'2026-11-24');else assert.match(p.collected_at,/^2026-11-(17|18)$/);assert.deepEqual(Object.keys(p.features),c.features.map(f=>f.key));}
 });
 test('browser pricing and data boundaries remain explicit',()=>{
  assert.match(by('dia').price_summary,/免费但无 AI/);assert.match(by('dia').free_tier_limits,/14 天/);assert.match(by('dia').free_tier_limits,/可选自动充值/);assert.match(by('dia').notes,/30 天/);assert.deepEqual(by('dia').platforms,['macOS','Windows']);
@@ -19,4 +19,15 @@ test('browser pricing and data boundaries remain explicit',()=>{
 test('all browser category Chinese strings have English translations',()=>{
  const strings=x=>typeof x==='string'?[x]:x&&typeof x==='object'?Object.values(x).flatMap(strings):[];
  for(const s of strings(c).filter(s=>/[\u4e00-\u9fff]/.test(s)))assert(en[s],s);
+});
+
+test('Vivaldi separates manual tab organization, license scope and usage statistics',()=>{
+ const p=by('vivaldi');
+ assert.equal(p.open_source,false);
+ assert.deepEqual(p.platforms,['Windows','macOS','Linux','Android','iOS']);
+ assert.match(en[p.free_tier_limits],/not fully open source.*BSD/);
+ assert.match(en[p.notes],/installation identifier.*once every 24 hours/);
+ assert.equal(p.features.multi_tab.value,'unknown');
+ assert.match(en[p.features.multi_tab.note],/do not establish cross-tab AI context/);
+ assert(!read('../../categories/agent-browser-tools.json').products.some(x=>x.id===p.id));
 });
