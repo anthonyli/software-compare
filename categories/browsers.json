@@ -462,6 +462,54 @@
           "value": "unknown"
         }
       }
+    },
+    {
+      "id": "vivaldi",
+      "name": "Vivaldi",
+      "official_url": "https://vivaldi.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "完全免费",
+      "prices": [],
+      "summary": "基于 Chromium 的浏览器，适合同时打开很多网页的用户。桌面版可用工作区按任务分组、叠放两层标签，并在同一窗口并排查看网页。",
+      "price_summary": "个人版浏览器免费下载使用；企业管理方案不计入个人版。",
+      "free_tier_limits": "浏览器并非整体开源：对 Chromium 的相关修改以 BSD 许可发布。工作区和同窗平铺以桌面版为准，不从桌面功能推断移动端。",
+      "notes": "官方隐私政策说明：浏览器约每 24 小时向 Vivaldi 发送安装标识和版本等信息，用于估算活跃用户及地理分布；不能把隐私功能理解为零统计。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "collected_at": "2026-12-01",
+      "features": {
+        "page_ai": {
+          "value": "unknown",
+          "note": "页面内置 AI 问答或摘要未核实；网页搜索或第三方扩展不算内置能力。"
+        },
+        "multi_tab": {
+          "value": "unknown",
+          "note": "工作区、标签组与分屏用于手动整理和浏览，不等于让 AI 跨标签读取内容。"
+        },
+        "actions": {
+          "value": "unknown"
+        },
+        "local_model": {
+          "value": "unknown"
+        }
+      },
+      "sources": [
+        "https://vivaldi.com/desktop/",
+        "https://vivaldi.com/download/",
+        "https://help.vivaldi.com/desktop/privacy/is-vivaldi-open-source/",
+        "https://vivaldi.com/privacy/browser/",
+        "https://vivaldi.com/blog/vivaldi-on-desktop-7-8/"
+      ]
     }
   ]
 }
