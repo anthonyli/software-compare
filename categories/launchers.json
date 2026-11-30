@@ -1029,10 +1029,10 @@
       "pricing_model": "免费开源",
       "price_summary": "应用免费开源，无需注册；自选第三方 AI 服务可能按其方案计费。",
       "prices": [],
-      "free_tier_limits": "需 macOS 26 或更高版本；Intel Mac 使用官方单独安装渠道。开发者称无遥测，剪贴板和笔记默认在本地；AI、扩展和片段需主动开启，向云模型发送内容受所选提供商政策约束。",
+      "free_tier_limits": "需 macOS 26 或更高版本；Intel Mac 使用官方单独安装渠道。开发者称无遥测。iCloud 同步默认关闭，可在使用同一 iCloud 账户的 Mac 间同步设置与快捷键。AI、扩展和片段需主动开启，向云模型发送内容受所选提供商政策约束。",
       "github_stars": null,
-      "latest_release": "v0.12.15",
-      "latest_release_date": "2026-11-14",
+      "latest_release": "v0.17.0",
+      "latest_release_date": "2026-11-27",
       "summary": "原生 Mac 效率启动器，支持应用启动、全局热键、剪贴板、文件索引、计算器和可选扩展。",
       "sources": [
         "https://tinycast.dev/",
@@ -1046,10 +1046,13 @@
         "https://tinycast.dev/docs/reference/import-from-raycast/",
         "https://tinycast.dev/docs/launcher/quicklinks/",
         "https://tinycast.dev/docs/ai/",
-        "https://github.com/abue-ammar/tinycast/blob/v0.12.15/LICENSE",
-        "https://github.com/abue-ammar/homebrew-tinycast"
+        "https://github.com/abue-ammar/tinycast/blob/v0.17.0/LICENSE",
+        "https://github.com/abue-ammar/homebrew-tinycast",
+        "https://github.com/abue-ammar/tinycast/releases/tag/v0.17.0",
+        "https://github.com/abue-ammar/tinycast/pull/1940",
+        "https://github.com/abue-ammar/tinycast/pull/1978"
       ],
-      "collected_at": "2026-11-24",
+      "collected_at": "2026-11-30",
       "features": {
         "app_launch": {
           "value": "yes"
@@ -1060,7 +1063,7 @@
         },
         "clipboard_history": {
           "value": "yes",
-          "note": "默认开启，本地保留 3 个月；置顶不受自动清理影响，默认排除钥匙串访问和密码应用。可从 Raycast 2.0 及以上版本的加密 .rayconfig 导入剪贴板历史；图片文件必须仍在执行导入的 Mac 上。"
+          "note": "历史默认开启，本地保留 3 个月；置顶不受自动清理影响，默认排除钥匙串访问和密码应用。iCloud 同步中的文字和图片须分别开启，复制文件的记录留在本机；清除已同步的历史会影响其他参与同步的 Mac。可从 Raycast 2.0 及以上版本的加密 .rayconfig 导入历史；图片文件必须仍在执行导入的 Mac 上。"
         },
         "calculator": {
           "value": "yes"
