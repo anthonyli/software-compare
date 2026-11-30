@@ -527,6 +527,75 @@
         "https://github.com/OpenTracksApp/OpenTracks"
       ],
       "collected_at": "2026-11-15"
+    },
+    {
+      "id": "wahoo-systm",
+      "name": "Wahoo SYSTM",
+      "official_url": "https://support.wahoofitness.com/hc/en-us/articles/4406004549010-What-do-I-need-to-use-the-SYSTM-app",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "iOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "付费订阅",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-30",
+      "summary": "侧重结构化骑行训练，有室内骑行台连接、4DP 功率评估和训练日历。",
+      "price_summary": "SYSTM 正式使用包含在 Wahoo PRO：官网 US$17.99/月或 US$179.99/年，另计税。较便宜的 CORE 正式订阅不含 SYSTM。",
+      "prices": [
+        {
+          "plan": "Wahoo PRO",
+          "price": "17.99",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Wahoo PRO",
+          "price": "179.99",
+          "currency": "USD",
+          "period": "year"
+        }
+      ],
+      "free_tier_limits": "新用户可试用 14 天；CORE 试用时可用 SYSTM，不代表订阅后仍可用。通过 iOS 或 Android 应用内订阅试用需提供付款信息，试用到期后按订阅计费，需在应用商店取消才能避免扣款。",
+      "features": {
+        "activity_import": {
+          "value": "partial",
+          "note": "可授权 Zwift 将已完成活动同步到 SYSTM 历史；未核实任意 FIT/TCX 文件可直接批量导入。"
+        },
+        "power_analysis": {
+          "value": "yes",
+          "note": "Full Frontal 提供 4DP 功率画像，用于调整训练目标，不等于原始功率分析软件。"
+        },
+        "training_calendar": {
+          "value": "yes",
+          "note": "可将训练计划和单项训练放到日历，并查看已完成训练。"
+        },
+        "indoor_trainer": {
+          "value": "yes",
+          "note": "可连接兼容骑行台，实际可用的控制和传感器功能按设备兼容表为准。"
+        },
+        "cloud_sync": {
+          "value": "yes",
+          "note": "移动端可提前下载训练；离线完成后本机暂存，恢复联网才同步服务器并显示统计。"
+        }
+      },
+      "sources": [
+        "https://support.wahoofitness.com/hc/en-us/articles/4406004549010-What-do-I-need-to-use-the-SYSTM-app",
+        "https://support.wahoofitness.com/hc/en-us/articles/4406573965842-Wahoo-Subscription-FAQs",
+        "https://support.wahoofitness.com/hc/en-us/articles/4402790357266-The-14-Day-Free-Trial-How-it-works",
+        "https://support.wahoofitness.com/hc/en-us/articles/14786230137874-Auto-upload-completed-Zwift-activities-to-Wahoo-app-SYSTM-history",
+        "https://support.wahoofitness.com/hc/en-us/articles/4403358637586-Fitness-Assessments-in-the-SYSTM-app",
+        "https://support.wahoofitness.com/hc/en-us/articles/4407010453138-How-to-Add-a-Workout-to-Your-Calendar",
+        "https://support.wahoofitness.com/hc/en-us/articles/20645966920082-Compatible-Trainers-SYSTM",
+        "https://support.wahoofitness.com/hc/en-us/articles/4406391775122-Offline-use-of-SYSTM-on-iOS-and-Android"
+      ]
     }
   ]
 }
