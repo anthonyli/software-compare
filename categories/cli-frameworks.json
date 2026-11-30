@@ -550,6 +550,58 @@
         "https://spectreconsole.net/cli/reference/built-in-command-behaviors/",
         "https://spectreconsole.net/console/how-to/prompting-for-user-input/"
       ]
+    },
+    {
+      "id": "urfave-cli",
+      "name": "urfave/cli v3",
+      "official_url": "https://cli.urfave.org/",
+      "github_url": "https://github.com/urfave/cli",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "summary": "Go 命令行开发库，可声明命令树和类型化选项，生成帮助及动态 Shell 补全。这里比较 v3。",
+      "price_summary": "核心库使用 MIT 许可证，可免费使用；扩展与其他依赖遵循各自许可。",
+      "prices": [],
+      "free_tier_limits": "v3.14.0 的模块声明 Go 1.22。核心库可从环境变量或纯文本读取选项值；读取 JSON、YAML 或 TOML 配置需要另加 cli-altsrc 扩展。",
+      "features": {
+        "argument_parsing": {
+          "value": "yes",
+          "note": "支持类型化参数和选项，以及组合短选项。"
+        },
+        "subcommands": {
+          "value": "yes",
+          "note": "使用命令树定义嵌套子命令，可设置别名。"
+        },
+        "automatic_help": {
+          "value": "yes",
+          "note": "提供命令和选项的自动帮助；可以定制。"
+        },
+        "shell_completion": {
+          "value": "yes",
+          "note": "支持 Bash、Zsh、Fish 和 PowerShell 的动态补全。应用需启用补全，用户还需加载对应的脚本。"
+        },
+        "interactive_prompts": {
+          "value": "unknown",
+          "note": "核心库是否提供内置交互式问答未确认；Shell 补全不等于问答表单。"
+        }
+      },
+      "sources": [
+        "https://cli.urfave.org/",
+        "https://github.com/urfave/cli/blob/v3.14.0/LICENSE",
+        "https://github.com/urfave/cli/blob/v3.14.0/go.mod",
+        "https://cli.urfave.org/v3/examples/completions/shell-completions/",
+        "https://github.com/urfave/cli-altsrc"
+      ]
     }
   ]
 }

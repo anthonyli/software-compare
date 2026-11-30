@@ -408,5 +408,13 @@
   "桌面和移动端均可检查所支持的 HTTPS 流量；只用于自己有权调试的应用与设备。": "Desktop and mobile inspect supported HTTPS traffic. Use it only with apps and devices you are authorized to debug.",
   "桌面端提供断点；独立移动端不提供断点、重写或脚本。未核实断点套餐限制。": "Desktop supports breakpoints. The standalone mobile app does not offer breakpoints, rewrite rules or scripts. Plan limits for breakpoints were not verified.",
   "桌面端可重放已捕获的请求。独立移动端支持范围尚不明确。": "Desktop documentation lists captured-request replay. Standalone mobile support was not verified.",
-  "桌面规则可替换响应；独立移动端不提供重写。未核实规则数量限制。": "Desktop rules can replace a response. The standalone mobile app does not provide rewrite rules. Rule quotas were not verified."
+  "桌面规则可替换响应；独立移动端不提供重写。未核实规则数量限制。": "Desktop rules can replace a response. The standalone mobile app does not provide rewrite rules. Rule quotas were not verified.",
+  "Go 命令行开发库，可声明命令树和类型化选项，生成帮助及动态 Shell 补全。这里比较 v3。": "A Go CLI library with declarative command trees, typed flags, generated help and dynamic shell completion. This entry covers v3.",
+  "核心库使用 MIT 许可证，可免费使用；扩展与其他依赖遵循各自许可。": "The core library is free under the MIT license. Extensions and other dependencies have their own licenses.",
+  "v3.14.0 的模块声明 Go 1.22。核心库可从环境变量或纯文本读取选项值；读取 JSON、YAML 或 TOML 配置需要另加 cli-altsrc 扩展。": "The v3.14.0 module declares Go 1.22. The core library reads flag values from environment variables or plain text files; JSON, YAML and TOML require the separate cli-altsrc extension.",
+  "支持类型化参数和选项，以及组合短选项。": "Supports typed arguments and flags, including grouped short options.",
+  "使用命令树定义嵌套子命令，可设置别名。": "Define nested subcommands in a command tree and assign aliases.",
+  "提供命令和选项的自动帮助；可以定制。": "Generates command and flag help and allows customization.",
+  "支持 Bash、Zsh、Fish 和 PowerShell 的动态补全。应用需启用补全，用户还需加载对应的脚本。": "Dynamic completion supports Bash, Zsh, Fish and PowerShell. The app must enable completion and the user must load the shell-specific script.",
+  "核心库是否提供内置交互式问答未确认；Shell 补全不等于问答表单。": "Built-in interactive prompts in the core library were not verified; shell completion is not an interactive questionnaire."
 }
