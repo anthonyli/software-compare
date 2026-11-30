@@ -1,7 +1,7 @@
 {
   "category_slug": "web-analytics",
   "category_name_zh": "网站统计",
-  "collected_at": "2026-11-26",
+  "collected_at": "2026-11-30",
   "collected_at_timezone": "Asia/Shanghai",
   "features": [
     {
@@ -27,6 +27,14 @@
     {
       "key": "self_host",
       "label": "可自建统计"
+    },
+    {
+      "key": "heatmaps",
+      "label": "热力图"
+    },
+    {
+      "key": "session_replay",
+      "label": "会话回放"
     }
   ],
   "products": [
@@ -91,6 +99,14 @@
         "self_host": {
           "value": "yes",
           "note": "可自行部署，需要 PostgreSQL。"
+        },
+        "heatmaps": {
+          "value": "partial",
+          "note": "支持页面点击与滚动热图；Cloud 需要 Business 或 Enterprise，Hobby 和 Pro 不含。"
+        },
+        "session_replay": {
+          "value": "partial",
+          "note": "会话回放需另加录制脚本；Cloud 需要 Business 或 Enterprise，Hobby 和 Pro 不含。"
         }
       },
       "sources": [
@@ -101,7 +117,9 @@
         "https://umami.is/product-analytics",
         "https://docs.umami.is/docs/track-events",
         "https://docs.umami.is/docs/funnel",
-        "https://docs.umami.is/docs/performance"
+        "https://docs.umami.is/docs/performance",
+        "https://docs.umami.is/docs/replays",
+        "https://umami.is/blog/umami-v3.2"
       ],
       "collected_at": "2026-11-26",
       "github_stars": null,
@@ -156,6 +174,14 @@
         "self_host": {
           "value": "no",
           "note": "这是 Cloudflare 托管服务，非可下载的自建软件。"
+        },
+        "heatmaps": {
+          "value": "no",
+          "note": "Web Analytics 提供汇总统计和性能指标，不提供页面热图。"
+        },
+        "session_replay": {
+          "value": "no",
+          "note": "Web Analytics 不提供逐次访问的会话回放。"
         }
       },
       "sources": [
@@ -164,6 +190,297 @@
         "https://developers.cloudflare.com/web-analytics/get-started/"
       ],
       "collected_at": "2026-11-26",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知"
+    },
+    {
+      "id": "baidu-tongji",
+      "name": "百度统计（Baidu Tongji）",
+      "official_url": "https://tongji.baidu.com/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "summary": "中文网站流量、来源和转化分析，可查看百度自然搜索与百度推广来源及页面点击热图。",
+      "price_summary": "站长版基础网站统计免费；分析云另有试用，正式价格未核实。",
+      "prices": [
+        {
+          "plan": "站长版基础统计",
+          "price": "0",
+          "currency": "CNY",
+          "period": "月",
+          "note": "分析云不包含在此价格内。"
+        }
+      ],
+      "free_tier_limits": "需注册或登录并部署统计脚本；帮助文档列出点击热图最近 30 天查询，不代表所有报表均只保留 30 天。站点及流量上限、超额规则和绑卡要求未核实。",
+      "features": {
+        "traffic": {
+          "value": "yes",
+          "note": "支持流量报告，区分百度自然搜索和百度付费流量。"
+        },
+        "utm": {
+          "value": "yes",
+          "note": "支持 UTM 推广标记，也有百度自有 hm 参数。"
+        },
+        "custom_events": {
+          "value": "yes",
+          "note": "可用 TrackEvent 统计自定义事件，并可将事件设为转化。"
+        },
+        "behavior_funnel": {
+          "value": "yes",
+          "note": "转化路径报告可查看各步骤及流失。"
+        },
+        "web_vitals": {
+          "value": "unknown",
+          "note": "未确认站长版提供 Core Web Vitals 报表。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "百度托管的统计服务，帮助文档提供关闭数据采集的方法。"
+        },
+        "heatmaps": {
+          "value": "yes",
+          "note": "网站版有页面点击热图，不等于录屏。"
+        },
+        "session_replay": {
+          "value": "unknown",
+          "note": "公开网站版文档未确认逐次会话回放。"
+        }
+      },
+      "sources": [
+        "https://tongji.baidu.com/holmes/Tongji/%E6%96%B0%E6%89%8B%E5%85%A5%E9%97%A8/%E4%BD%BF%E7%94%A8%E5%85%A5%E9%97%A8",
+        "https://tongji.baidu.com/web/welcome/products",
+        "https://tongji.baidu.com/web/help/article?id=143&type=0",
+        "https://tongji.baidu.com/web/help/article?id=262&type=0",
+        "https://tongji.baidu.com/web/help/article?id=250&type=0",
+        "https://tongji.baidu.com/web/help/article?id=230&type=0",
+        "https://tongji.baidu.com/web/help/article?id=350&type=0",
+        "https://tongji.baidu.com/web/help/article?id=330&type=0",
+        "https://tongji.baidu.com/analytics-manual/involve/web.html"
+      ],
+      "collected_at": "2026-11-30",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知"
+    },
+    {
+      "id": "microsoft-clarity",
+      "name": "Microsoft Clarity",
+      "official_url": "https://clarity.microsoft.com/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "完全免费",
+      "summary": "微软的免费网站行为分析，重点是点击与滚动热图、会话回放和发现体验障碍。",
+      "price_summary": "网站版免费，微软称没有流量上限，不需要升级付费。",
+      "prices": [
+        {
+          "plan": "Clarity",
+          "price": "0",
+          "currency": "USD",
+          "period": "月",
+          "note": "微软 FAQ 说明无需绑卡。"
+        }
+      ],
+      "free_tier_limits": "常规回放保留 30 天，已标记或收藏的会话与热力图保留 9 个月。在需要同意的地区，未获同意会限制回放与漏斗等功能；未实测地区可用性。",
+      "features": {
+        "traffic": {
+          "value": "yes",
+          "note": "仪表板可按页面、设备和流量来源等分析会话。"
+        },
+        "utm": {
+          "value": "yes",
+          "note": "可按 UTM 标记的推广活动筛选，不能等同于广告归因模型。"
+        },
+        "custom_events": {
+          "value": "yes",
+          "note": "支持通过 API 添加自定义 Smart Events。"
+        },
+        "behavior_funnel": {
+          "value": "yes",
+          "note": "可用网站上的行为事件组成漏斗步骤。"
+        },
+        "web_vitals": {
+          "value": "yes",
+          "note": "性能组件按真实访客展示 LCP、INP 和 CLS。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "此条目是微软托管的网站服务，不代表公开客户端可以自建统计后台。"
+        },
+        "heatmaps": {
+          "value": "yes",
+          "note": "提供点击及滚动等页面热图。"
+        },
+        "session_replay": {
+          "value": "yes",
+          "note": "通过已采集的页面交互重放会话；应核对遮罩和同意设置。"
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/clarity/about-clarity",
+        "https://learn.microsoft.com/en-us/clarity/faq",
+        "https://learn.microsoft.com/en-us/clarity/setup-and-installation/data-retention",
+        "https://learn.microsoft.com/en-us/clarity/consent-management",
+        "https://learn.microsoft.com/en-us/clarity/setup-and-installation/smart-events",
+        "https://learn.microsoft.com/en-us/clarity/setup-and-installation/funnels",
+        "https://learn.microsoft.com/en-us/clarity/filters/clarity-filters",
+        "https://learn.microsoft.com/en-us/clarity/insights/performance-widget"
+      ],
+      "collected_at": "2026-11-30",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知"
+    },
+    {
+      "id": "google-analytics-4",
+      "name": "Google Analytics 4",
+      "official_url": "https://marketingplatform.google.com/about/analytics/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "summary": "谷歌以事件为基础的网站与应用分析，适合渠道归因、关键事件和转化漏斗。",
+      "price_summary": "GA4 标准版免费；Analytics 360 是独立的付费升级，本条不套用其额度。",
+      "prices": [
+        {
+          "plan": "GA4 Standard",
+          "price": "0",
+          "currency": "USD",
+          "period": "月",
+          "note": "标准版，不含 Analytics 360。"
+        }
+      ],
+      "free_tier_limits": "标准版的用户级与事件级数据通常可选保留 2 或 14 个月，聚合报表不受同一保留规则限制。高数据量的探索查询可能抽样；未核实绑卡要求或中国大陆访问表现。",
+      "features": {
+        "traffic": {
+          "value": "yes",
+          "note": "流量获取报告包含来源和媒介等维度。"
+        },
+        "utm": {
+          "value": "yes",
+          "note": "识别 UTM 参数用于来源、媒介和推广活动分析。"
+        },
+        "custom_events": {
+          "value": "yes",
+          "note": "可配置自定义事件；事件与参数仍有配置及采集限制。"
+        },
+        "behavior_funnel": {
+          "value": "yes",
+          "note": "探索功能可按事件定义漏斗步骤、观察流失。"
+        },
+        "web_vitals": {
+          "value": "partial",
+          "note": "可自行采集网页性能并作为事件上报；不等于 GA4 自动提供 Core Web Vitals 仪表板。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "Google 托管的分析后台，并非自建软件。"
+        },
+        "heatmaps": {
+          "value": "unknown",
+          "note": "官方标准版功能清单未核实有原生页面热图。"
+        },
+        "session_replay": {
+          "value": "unknown",
+          "note": "官方标准版功能清单未核实有原生会话回放。"
+        }
+      },
+      "sources": [
+        "https://marketingplatform.google.com/about/analytics/features/",
+        "https://support.google.com/analytics/answer/7667196",
+        "https://support.google.com/analytics/answer/9826983",
+        "https://support.google.com/analytics/answer/13331292",
+        "https://support.google.com/analytics/answer/10917952",
+        "https://support.google.com/analytics/answer/12229021",
+        "https://support.google.com/analytics/answer/9327974"
+      ],
+      "collected_at": "2026-11-30",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知"
+    },
+    {
+      "id": "matomo",
+      "name": "Matomo",
+      "official_url": "https://matomo.org/",
+      "github_url": "https://github.com/matomo-org/matomo",
+      "platforms": [
+        "Web"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0（核心）；高级插件单独许可",
+      "pricing_model": "免费增值",
+      "summary": "可自建的开源网站分析，基础流量和事件免费，高级行为分析与托管另计。",
+      "price_summary": "自建核心软件免费，基础设施自备；Matomo Cloud 按用量付费，自建的热力图、回放及漏斗属于付费插件。",
+      "prices": [
+        {
+          "plan": "自建核心",
+          "price": "0",
+          "currency": "USD",
+          "period": null,
+          "note": "仅软件免费，不含云托管和付费插件。"
+        }
+      ],
+      "free_tier_limits": "免费自建核心不是官方免费托管，服务器成本自理。数据留存由部署配置决定；云端热力图与回放保留 3 个月，不等于所有数据的保留期。",
+      "features": {
+        "traffic": {
+          "value": "yes",
+          "note": "核心版提供流量来源、访问及页面报表。"
+        },
+        "utm": {
+          "value": "yes",
+          "note": "支持 UTM 参数，也有 Matomo 自己的 MTM 参数。"
+        },
+        "custom_events": {
+          "value": "yes",
+          "note": "自建核心包含事件追踪。"
+        },
+        "behavior_funnel": {
+          "value": "partial",
+          "note": "有漏斗分析；自建需付费插件，云版按套餐看。"
+        },
+        "web_vitals": {
+          "value": "partial",
+          "note": "有页面加载速度相关报表；未核实提供完整 Core Web Vitals。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "核心可自行部署，高级插件使用单独许可。"
+        },
+        "heatmaps": {
+          "value": "partial",
+          "note": "自建需热力图与会话回放付费插件；云版按套餐和额度。"
+        },
+        "session_replay": {
+          "value": "partial",
+          "note": "和热力图属于同一高级功能，免费自建核心不含回放。"
+        }
+      },
+      "sources": [
+        "https://matomo.org/pricing/",
+        "https://matomo.org/free-software/",
+        "https://matomo.org/faq/general/matomo-analytics-licences-for-core-tracker-and-plugins/",
+        "https://matomo.org/faq/general/faq_119/",
+        "https://matomo.org/faq/funnels/faq_22789/",
+        "https://matomo.org/faq/heatmap-session-recording/faq_24205/",
+        "https://matomo.org/faq/heatmap-session-recording/how-long-can-i-keep-heatmaps-and-session-recordings/"
+      ],
+      "collected_at": "2026-11-30",
       "github_stars": null,
       "latest_release": null,
       "latest_release_date": null,

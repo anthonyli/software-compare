@@ -7,7 +7,7 @@ const category = read('../../categories/web-analytics.json');
 const [umami, cloudflare] = category.products;
 
 test('analytics compares Umami self-hosting, measured cloud limits, and Cloudflare events', () => {
-  assert.deepEqual(category.products.map((p) => p.id), ['umami', 'cloudflare-web-analytics']);
+  assert.deepEqual(category.products.map((p) => p.id), ['umami', 'cloudflare-web-analytics', 'baidu-tongji', 'microsoft-clarity', 'google-analytics-4', 'matomo']);
   assert.deepEqual(umami.prices.map((p) => p.price), ['0', '20', '0']);
   assert.match(umami.free_tier_limits, /1 个网站.*10 万事件.*6 个月/);
   assert.equal(umami.license, 'MIT');
@@ -18,4 +18,22 @@ test('analytics compares Umami self-hosting, measured cloud limits, and Cloudfla
     assert.deepEqual(Object.keys(product.features), category.features.map(({ key }) => key));
     assert.ok(product.sources.length >= 3);
   }
+});
+
+test('analytics distinguishes heatmaps, replay, and paid features', () => {
+  const products = new Map(category.products.map((product) => [product.id, product]));
+  const baidu = products.get('baidu-tongji');
+  const clarity = products.get('microsoft-clarity');
+  const ga4 = products.get('google-analytics-4');
+  const matomo = products.get('matomo');
+  assert.equal(baidu.features.heatmaps.value, 'yes');
+  assert.equal(baidu.features.session_replay.value, 'unknown');
+  assert.equal(clarity.prices[0].price, '0');
+  assert.equal(clarity.features.session_replay.value, 'yes');
+  assert.match(clarity.free_tier_limits, /30 天.*9 个月/);
+  assert.match(ga4.free_tier_limits, /2 或 14 个月/);
+  assert.equal(matomo.features.self_host.value, 'yes');
+  assert.equal(matomo.features.session_replay.value, 'partial');
+  assert.match(umami.features.heatmaps.note, /Business 或 Enterprise.*Hobby 和 Pro 不含/);
+  assert.equal(cloudflare.features.session_replay.value, 'no');
 });
