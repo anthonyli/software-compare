@@ -4,7 +4,7 @@ import fs from 'node:fs';
 
 const read = path => fs.readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
 const data = JSON.parse(read('categories/website-to-desktop.json'));
-const en = JSON.parse(read('site/src/i18n/content-en.json'));
+const en = {...JSON.parse(read('site/src/i18n/content-en.json')), ...JSON.parse(read('site/src/i18n/public-content-en.json'))};
 const keys = ['webwrap_visual_creation', 'webwrap_cli_creation', 'webwrap_custom_url', 'webwrap_appearance', 'webwrap_standalone_installer', 'webwrap_transfer'];
 
 test('website wrappers distinguish local app windows from distributable installers and signing', () => {
@@ -14,7 +14,7 @@ test('website wrappers distinguish local app windows from distributable installe
   assert.deepEqual(data.products.map(({ id }) => id), ['pake-cli', 'pake-app', 'webcatalog-desktop', 'unite-pro']);
   assert.deepEqual(data.products.map(p => keys.map(k => p.features[k].value)), [
     ['no','yes','yes','yes','yes','yes'],
-    ['yes','no','yes','yes','unknown','yes'],
+    ['yes','no','yes','yes','partial','yes'],
     ['yes','unknown','paid','partial','unknown','partial'],
     ['yes','unknown','yes','yes','no','paid'],
   ]);
@@ -24,7 +24,9 @@ test('website wrappers distinguish local app windows from distributable installe
   }
   const [cli, app, webcatalog, unite] = data.products;
   assert.match(cli.features.webwrap_standalone_installer.note, /DMG.*MSI.*GPL 例外.*签名和公证需要另核/);
-  assert.match(app.features.webwrap_standalone_installer.note, /独立于 Pake.*导出是设置，不是独立安装包/);
+  assert.match(app.features.webwrap_standalone_installer.note, /Mac.*导出 DMG.*首次打开.*未核实签名、公证或 Windows\/Linux/);
+  assert.match(en[app.features.webwrap_transfer.note], /[.]pake.*settings file.*not a standalone installer/);
+  assert(app.sources.includes('https://pake.run/docs/app/manage'));
   assert.match(app.features.webwrap_transfer.note, /不含 Cookie、登录、许可或本机路径.*消耗应用额度/);
   assert.match(webcatalog.features.webwrap_standalone_installer.note, /已装应用可独立于管理器.*未确认.*交给他人安装的包/);
   assert.match(unite.features.webwrap_standalone_installer.note, /独立应用.*不允许分享给未授权用户/);
@@ -35,7 +37,7 @@ test('Pake distribution channels retain separate release, licensing, and pricing
   const [cli, app, webcatalog, unite] = data.products;
   assert.deepEqual(data.products.map(p => [p.open_source,p.license,p.latest_release,p.latest_release_date]), [
     [true,'GPL-3.0-or-later','V3.21.0','2026-11-23'],
-    [false,'专有许可','1.11.0','2026-11-23'],
+    [false,'专有许可','1.12.0','2026-11-27'],
     [false,'专有许可',null,null],
     [false,'专有许可','1.8.2','2026-11-17'],
   ]);

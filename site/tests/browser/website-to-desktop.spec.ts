@@ -6,8 +6,8 @@ test('wrapper comparison keeps CLI, GUI and licensed distribution separate in bo
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 900 });
     for (const [lang, title, cli, app, webcatalog, unite] of [
-      ['zh-CN', '网页封装桌面应用', '标准构建输出有 GPL 例外', '不是独立安装包', '2 个目录应用当作 2 个任意网站', '不允许分享给未授权用户'],
-      ['en', 'Website-to-desktop apps', 'standard output exception', 'settings, not a standalone installer', 'not two arbitrary websites', 'does not permit sharing it with unlicensed users'],
+      ['zh-CN', '网页封装桌面应用', '标准构建输出有 GPL 例外', '导出 DMG', '2 个目录应用当作 2 个任意网站', '不允许分享给未授权用户'],
+      ['en', 'Website-to-desktop apps', 'standard output exception', 'export a DMG', 'not two arbitrary websites', 'does not permit sharing it with unlicensed users'],
     ] as const) {
       const locale = `[data-lang="${lang}"]`;
       await page.goto('/c/website-to-desktop/');
@@ -24,6 +24,7 @@ test('wrapper comparison keeps CLI, GUI and licensed distribution separate in bo
         await page.goto(`/p/website-to-desktop/${id}/`);
         await page.locator(locale).click();
         await expect(page.getByText(note, { exact: false }).filter({ visible: true })).toBeVisible();
+        if (id === 'pake-app') await expect(page.getByText(lang === 'en' ? 'not a standalone installer' : '不是独立安装包', { exact: false }).filter({ visible: true })).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       }
     }

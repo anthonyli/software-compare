@@ -113,10 +113,10 @@
         }
       ],
       "github_stars": null,
-      "latest_release": "1.11.0",
-      "latest_release_date": "2026-11-23",
+      "latest_release": "1.12.0",
+      "latest_release_date": "2026-11-27",
       "maintenance_status": null,
-      "collected_at": "2026-11-24",
+      "collected_at": "2026-11-30",
       "summary": "图形化的网站桌面应用制作工具，无需 Node.js、Rust 或编译器；生成的应用拥有独立窗口和系统启动入口。",
       "price_summary": "图形应用可免费制作 2 个应用；一次性许可官网标价 US$19，覆盖合计 3 台 Mac、Windows 或 Linux 设备，优惠和税费以结账为准。",
       "free_tier_limits": "macOS 14+、Windows 10 2004+、受支持的 x86_64 Linux。7 天是购买退款窗口，不是免费的时间上限；免费额度按制作应用数计。",
@@ -138,12 +138,12 @@
           "note": "支持名称、图标和窗口设置，部分选项随系统变化。"
         },
         "webwrap_standalone_installer": {
-          "value": "unknown",
-          "note": "生成应用可独立于 Pake 启动；已验证的导出是设置，不是独立安装包。未确认 GUI 有签名、公证的对外分发安装包流水线。"
+          "value": "partial",
+          "note": "Mac 可在「我的应用」中导出 DMG，与其他 Mac 用户分享；官方提示首次打开可能需在系统设置确认。未核实签名、公证或 Windows/Linux 有同等导出。"
         },
         "webwrap_transfer": {
           "value": "yes",
-          "note": "可导出设置并在另一台装有 Pake 的电脑重新创建；不含 Cookie、登录、许可或本机路径，导入会消耗应用额度。"
+          "note": ".pake 是可在 Mac、Windows 和 Linux 导入的设置文件，用于在装有 Pake 的电脑重新创建，不是独立安装包；不含 Cookie、登录、许可或本机路径，导入会消耗应用额度。"
         }
       },
       "sources": [
@@ -151,6 +151,7 @@
         "https://pake.run/docs/app",
         "https://pake.run/docs/app/install",
         "https://pake.run/docs/app/settings-files",
+        "https://pake.run/docs/app/manage",
         "https://pake.run/docs/app/faq",
         "https://pake.run/terms",
         "https://pake.run/docs/app/license"
