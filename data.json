@@ -3427,7 +3427,7 @@
           "open_source": true,
           "license": "GPL-3.0（开源部分为 CLI；付费图形版为独立产品）",
           "pricing_model": "免费增值",
-          "price_summary": "GitHub 上的 mo CLI 按 GPL-3.0 完全免费。官网 Mole Mac 应用为 $19 买断（2 台 Mac）；Mole for Windows 另售 $19 买断（2 台，采集时有促销价）。Mac 与 Windows 许可不通用。",
+          "price_summary": "mo CLI 按 GPL-3.0 免费。Mole for Mac 和 Mole for Windows 的图形版各为 19 美元买断，各支持本平台 2 台设备；许可证不通用。",
           "prices": [
             {
               "plan": "Mole CLI（开源）",
@@ -3448,10 +3448,10 @@
               "price": "19",
               "currency": "USD",
               "period": "lifetime",
-              "note": "2 台 PC；官网曾列截至 2026-11-11 的 $15.20 促销"
+              "note": "2 台 Windows PC，免费更新，14 天退款；Mac 许可证不通用"
             }
           ],
-          "free_tier_limits": "CLI 无收费限制。图形版扫描免费，Clean/Uninstall/Optimize/Analyze 等付费工具各可免费用两次，之后需许可。",
+          "free_tier_limits": "CLI 免费且无使用次数限制。图形版扫描和查看 Analyze（磁盘分析）、Status（系统状态）免费；各付费工具可免费实际执行两次，之后需许可。免费查看不等于可无限执行删除。",
           "github_stars": 74745,
           "latest_release": "1.71.0",
           "latest_release_date": "2026-11-10 22:03",
@@ -3470,8 +3470,8 @@
               "note": "可清系统缓存、日志、旧安装包等 System Data 分类"
             },
             "registry": {
-              "value": "na",
-              "note": "macOS 无注册表；Windows 版是否清注册表未在本轮核到"
+              "value": "partial",
+              "note": "Windows 图形版可在卸载后处理对应应用的残留注册表项，删除前先备份；不是通用注册表清理工具。"
             },
             "duplicate_files": {
               "value": "unknown",
@@ -3479,7 +3479,7 @@
             },
             "uninstall_leftovers": {
               "value": "yes",
-              "note": "图形版/文档强调完整卸载与残留清理；CLI 亦有 uninstall"
+              "note": "图形版支持应用卸载及残留清理；Windows 版先调用应用自身的卸载程序，再列出残留，个人数据默认不选中。CLI 也提供卸载命令。"
             },
             "startup_manager": {
               "value": "yes",
@@ -3501,7 +3501,8 @@
           "sources": [
             "https://mole.fit",
             "https://github.com/tw93/Mole",
-            "https://mole.fit/pricing.md"
+            "https://mole.fit/pricing.md",
+            "https://mole.fit/windows"
           ],
           "source_repo_url": "https://github.com/tw93/Mole",
           "source_repo_label": "GitHub"
