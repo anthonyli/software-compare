@@ -44,3 +44,22 @@ test('LiftLog distinguishes offline logging, remote backups, and hosted AI', () 
     assert(en[copy], `LiftLog English copy is missing for: ${copy}`);
   }
 });
+
+test('Nike Training Club and Caliber keep training, nutrition and region boundaries distinct', () => {
+  const extra = JSON.parse(fs.readFileSync(new URL('../src/i18n/public-content-en.json', import.meta.url)));
+  const nike = cat.products.find(p => p.id === 'nike-training-club');
+  const caliber = cat.products.find(p => p.id === 'caliber');
+  for (const p of [nike, caliber]) {
+    assert.deepEqual(p.platforms, ['Android', 'iOS']);
+    assert.equal(p.features.cloud_sync.value, 'partial');
+    assert.equal(p.features.self_host.value, 'unknown');
+    assert.equal(p.prices[0].price, '免费');
+    for (const s of [p.summary,p.price_summary,p.free_tier_limits,p.prices[0].plan,...Object.values(p.features).map(f=>f.note)]) assert(extra[s], s);
+  }
+  assert.match(nike.price_summary, /会员免费.*需账号/);
+  assert.match(nike.free_tier_limits, /微信小程序.*随地区变化/);
+  assert.equal(nike.features.nutrition_log.value, 'unknown');
+  assert.match(caliber.price_summary, /不限次数.*Plus.*Premium Coaching/);
+  assert.equal(caliber.features.nutrition_log.value, 'partial');
+  assert.match(caliber.features.nutrition_log.note, /导入营养数据.*未核实可逐餐手动录入/);
+});

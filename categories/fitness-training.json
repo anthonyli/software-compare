@@ -546,6 +546,122 @@
         "https://apps.apple.com/us/app/liftlog/id6467372581"
       ],
       "collected_at": "2026-11-22"
+    },
+    {
+      "id": "nike-training-club",
+      "name": "Nike Training Club",
+      "official_url": "https://www.nike.com/ntc-app",
+      "github_url": null,
+      "platforms": [
+        "Android",
+        "iOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "完全免费",
+      "price_summary": "已核实的课程与计划向 Nike 会员免费开放，需账号。",
+      "prices": [
+        {
+          "plan": "Nike 会员课程",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "free_tier_limits": "国际版提供 iOS 和 Android 应用；中国官网推广微信小程序。课程和功能随地区变化，不视为两种入口完全一致。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "Nike 面向居家与健身房的跟练应用，有教练视频、多周训练计划和训练完成记录。",
+      "features": {
+        "workout_routines": {
+          "value": "yes",
+          "note": "可跟随教练视频和多周课程，并查看已完成的训练；以按课程跟练为主。"
+        },
+        "body_tracking": {
+          "value": "unknown",
+          "note": "iOS 可连接 Apple 健康查看训练数据；未核实应用内有独立的体重或体围趋势。"
+        },
+        "nutrition_log": {
+          "value": "unknown",
+          "note": "提供营养建议，未核实可逐餐填写食物日记。"
+        },
+        "self_host": {
+          "value": "unknown",
+          "note": "未核实官方提供可部署的 NTC 服务端。"
+        },
+        "cloud_sync": {
+          "value": "partial",
+          "note": "官方支持在多个设备上跟练和查看进度；未核实国际应用与中国小程序之间的记录互通。"
+        }
+      },
+      "sources": [
+        "https://www.nike.com/ntc-app",
+        "https://www.nike.com/gb/ntc-app",
+        "https://www.nike.com.cn/ntc-app",
+        "https://apps.apple.com/us/app/nike-training-club/id301521403",
+        "https://www.nike.com/help/a/connect-nrc-health-app/app",
+        "https://www.nike.com/help/a/ntc-info/app"
+      ],
+      "collected_at": "2026-12-01"
+    },
+    {
+      "id": "caliber",
+      "name": "Caliber",
+      "official_url": "https://caliberstrong.com/workout-app/",
+      "github_url": null,
+      "platforms": [
+        "Android",
+        "iOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "price_summary": "免费档可创建并记录不限次数的训练；Caliber Plus 提供教练设计的计划和营养目标，另有付费的一对一 Premium Coaching。",
+      "prices": [
+        {
+          "plan": "基础训练记录",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "free_tier_limits": "免费档可用基础记录及健康数据导入；进度照片和自定义动作属于 Plus。健康数据导入需授权，分享给训练群或连接 AI 并非记录所必需。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "力量训练日志，可自建并记录训练，查看动作与身体指标趋势；另有付费课程和一对一教练。",
+      "features": {
+        "workout_routines": {
+          "value": "yes",
+          "note": "可免费自建与记录不限次数的训练；教练预设计划和自定义动作属于 Plus。"
+        },
+        "body_tracking": {
+          "value": "yes",
+          "note": "支持体重等身体指标的进度图表。iOS 可从 Apple 健康导入，Android 可从 Health Connect 导入。"
+        },
+        "nutrition_log": {
+          "value": "partial",
+          "note": "可从 Apple 健康或 Health Connect 导入营养数据并查看趋势；个性化目标属 Plus，未核实可逐餐手动录入食物。"
+        },
+        "self_host": {
+          "value": "unknown",
+          "note": "未核实官方提供可部署的 Caliber 服务端。"
+        },
+        "cloud_sync": {
+          "value": "partial",
+          "note": "账号保留历史，支持训练群及教练协作；对应设备的健康数据导入不等于完整的 iOS 与 Android 双向训练同步。"
+        }
+      },
+      "sources": [
+        "https://caliberstrong.com/workout-app/",
+        "https://apps.apple.com/us/app/caliber-strength-training/id1482405410",
+        "https://play.google.com/store/apps/details?id=com.caliberfitness.app",
+        "https://feedback.caliberstrong.com/announcements/caliber-5130-progress-section-revamp-1",
+        "https://caliberstrong.com/privacy-policy/",
+        "https://caliberstrong.com/terms-of-service/"
+      ],
+      "collected_at": "2026-12-01"
     }
   ]
 }
