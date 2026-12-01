@@ -7,7 +7,7 @@ const read = path => JSON.parse(raw(path));
 test('3D slicers compare local export, printer compatibility and optional networking separately', () => {
   const cat = read('../../categories/3d-print-slicers.json');
   const products = Object.fromEntries(cat.products.map(x=>[x.id,x]));
-  assert.deepEqual(Object.keys(products),['orcaslicer','prusaslicer','ultimaker-cura','bambu-studio','superslicer','creality-print']);
+  assert.deepEqual(Object.keys(products),['orcaslicer','prusaslicer','ultimaker-cura','bambu-studio','superslicer','creality-print','ideamaker']);
   assert.equal(products['ultimaker-cura'].license,'LGPL-3.0');
   assert.match(products['ultimaker-cura'].features.support_control.note,/支撑阻挡块.*不同于.*画笔/);
   assert.match(products['bambu-studio'].price_summary,/网络插件.*非自由库/);
@@ -29,4 +29,14 @@ test('3D slicers compare local export, printer compatibility and optional networ
   }
   assert.match(raw('../src/config.ts'),/id: "creative"[^\n]+"3d-print-slicers"/);
   assert.equal(read('../../docs/design/category-cover-spec.json').categories['3d-print-slicers'].background,'#E9F2FC');
+});
+
+test('ideaMaker separates local export, same-network upload and cloud', () => {
+  const p = read('../../categories/3d-print-slicers.json').products.find(p => p.id === 'ideamaker');
+  assert.equal(p.open_source, false);
+  assert.equal(p.prices[0].price, 0);
+  assert.equal(p.features.lan_transfer.value, 'yes');
+  assert.match(p.features.local_export.note, /本机.*U 盘.*不必先上传云端/);
+  assert.match(p.features.lan_transfer.note, /同一网络.*兼容 Raise3D.*OctoPrint.*RaiseCloud.*单独/);
+  assert.match(p.features.third_party_profiles.note, /不代表任意打印机/);
 });
