@@ -79,7 +79,7 @@ test('Safari web apps are macOS-local and do not keep sharing Safari cookies', (
   assert.deepEqual(p.platforms, ['macOS']);
   assert.match(en[p.price_summary], /macOS Sonoma 14 and later at no extra cost/);
   assert.match(en[p.free_tier_limits], /copy the site’s current Safari cookies.*does not continue sharing history, cookies/);
-  assert.match(en[p.features.webwrap_custom_url.note], /without requiring a manifest or service worker/);
+  assert.match(en[p.features.webwrap_custom_url.note], /without requiring a web app manifest/);
   assert.equal(p.features.webwrap_standalone_installer.value, 'no');
   assert.equal(p.features.webwrap_transfer.value, 'unknown');
 });
