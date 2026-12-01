@@ -502,3 +502,20 @@ NormCap 使用[上游 Flatpak 打包应用图标](https://github.com/dynobo/norm
 - [pandoc](https://raw.githubusercontent.com/jgm/pandoc-website/24ff41ada4d42221d79153110c48d7222d5b0fcf/pandoc-icon.svg)（[品牌资料](https://pandoc.org/)）：Pandoc Icon by Albert Krewinkel, CC BY-SA 4.0. Converted to 96 px lossless WebP with embedded credit and no redraw; original SVG and readable license notice included.
 - [flashback-express](https://framerusercontent.com/images/wmWnK5IWdd06jd8ajpxsdqR4hg.png?width=1254&height=1254)（[品牌资料](https://www.flashbackrecorder.com/download)）：Standalone blue camera from the Flashback Express download card, distinct from the family header mark and Camigo. Full transparent square resized without cropping.
 - [crowdsec](https://raw.githubusercontent.com/crowdsecurity/crowdsec/22836c25df4c2425d33a1b91decd00316d64e67e/build/windows/installer/crowdsec_icon.ico)（[品牌资料](https://github.com/crowdsecurity/crowdsec/blob/22836c25df4c2425d33a1b91decd00316d64e67e/build/windows/installer/WixUI_HK.wxs)）：Exact 32 px Security Engine MSI Programs icon, registered as ARPPRODUCTICON. Lossless conversion; not the website brand or Console. MIT notice included.
+
+### 开发、录音与桌面工具 Logo 批次
+
+- [adminer](https://github.com/vrana/adminer/blob/5ead5e2234e1f28b538362f18605a1ef226b1604/adminer/static/logo.svg)：原稿、使用依据、许可及比例转换说明见同站 `/licenses/product-logos/adminer.txt`。
+- [alacritty](https://github.com/alacritty/alacritty/blob/791efff6d74c66bee390c259e322626ca93aadb6/extra/logo/alacritty-term.svg)：原稿、使用依据、许可及比例转换说明见同站 `/licenses/product-logos/alacritty.txt`。
+- [dbgate-community](https://github.com/dbgate/dbgate/blob/4b5d1d1327867066cfcd0608e36d04c79397ff31/app/icon.png)：原稿、使用依据、许可及比例转换说明见同站 `/licenses/product-logos/dbgate-community.txt`。
+- [dimowner-audio-recorder](https://github.com/Dimowner/AudioRecorder/blob/28ef142524f38f66a3793f9a4d2f796c981a5067/app/src/releaseConfig/res/mipmap-xxxhdpi/audio_recorder_logo.png)：原稿、使用依据、许可及比例转换说明见同站 `/licenses/product-logos/dimowner-audio-recorder.txt`。
+- [fossify-voice-recorder](https://github.com/FossifyOrg/Voice-Recorder/blob/f6e3a8688b0251e61951544fe90add2deb9c9099/fastlane/metadata/android/en-US/images/icon.png)：原稿、使用依据、许可及比例转换说明见同站 `/licenses/product-logos/fossify-voice-recorder.txt`。
+- [gitbutler](https://github.com/gitbutlerapp/gitbutler-brand-assets/blob/507d4a8667a9ac37203890f910c8aade77c85b4a/logos/mark/on-light-mark.svg)：原稿、使用依据、许可及比例转换说明见同站 `/licenses/product-logos/gitbutler.txt`。
+- [gpsprune](https://github.com/activityworkshop/GpsPrune/blob/b61334bcf04f29d3c14f465a22fdc15fa505ae97/src/tim/prune/gui/images/window_icon_96.png)：原稿、使用依据、许可及比例转换说明见同站 `/licenses/product-logos/gpsprune.txt`。
+- [koko-analytics](https://github.com/ibericode/koko-analytics/blob/562202f69fe05b3e4096ee56e1ea08806c3987c0/assets/img/icon.svg)：原稿、使用依据、许可及比例转换说明见同站 `/licenses/product-logos/koko-analytics.txt`。
+- [linux-mint-webapp-manager](https://github.com/linuxmint/webapp-manager/blob/6cf104c638b3bbbf28275d003a9a0a74e4bab624/usr/share/icons/hicolor/scalable/apps/webapp-manager.svg)：原稿、使用依据、许可及比例转换说明见同站 `/licenses/product-logos/linux-mint-webapp-manager.txt`。
+- [nativescript](https://github.com/NativeScript/artwork/blob/841a9c11e928bfe3d4f3dfd1f4a3833ca9cdae23/logo/export/NativeScript_Logo_Dark_Transparent.png)：原稿、使用依据、许可及比例转换说明见同站 `/licenses/product-logos/nativescript.txt`。
+- [posthog](https://brand.posthog.com/logo/posthog-logomark-square.svg)：原稿、使用依据、许可及比例转换说明见同站 `/licenses/product-logos/posthog.txt`。
+- [superslicer](https://github.com/supermerill/SuperSlicer/blob/e9ac1f4d81a98cbc771228e86c56191c4fbc6dd0/resources/icons/SuperSlicer_128px.png)：原稿、使用依据、许可及比例转换说明见同站 `/licenses/product-logos/superslicer.txt`。
+
+只替换已有 12 个产品的站标占位，不修改卡片布局、尺寸、分类或产品信息。
