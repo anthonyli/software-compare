@@ -811,5 +811,18 @@
   "可记录体重和身体围度，并查看随时间的变化。": "Log body weight and measurements and review changes over time.",
   "官方说明应用不追踪食物热量和宏量营养素；计算器不是逐餐饮食记录。": "The vendor says the app does not track food calories or macros. Calculators are not a meal diary.",
   "未核实官方提供可自托管的服务端。": "No vendor-provided self-hosted server was verified.",
-  "联网后可将训练记录备份到账号。主动连接 AI 后，按请求读取的训练资料及身体测量值会传给所选 AI 服务，不是只在本机处理。": "Workout logs can back up to the account when back online. If you connect an AI assistant, requested training data and body measurements go to the chosen AI service rather than being processed only on the device."
+  "联网后可将训练记录备份到账号。主动连接 AI 后，按请求读取的训练资料及身体测量值会传给所选 AI 服务，不是只在本机处理。": "Workout logs can back up to the account when back online. If you connect an AI assistant, requested training data and body measurements go to the chosen AI service rather than being processed only on the device.",
+  "可自建的网站和产品分析工具，支持流量来源、UTM、自定义事件、有序漏斗及按需启用的会话回放。": "Self-hostable web and product analytics with traffic sources, UTM attribution, custom events, ordered funnels, and opt-in session replay.",
+  "2.x 软件可免费自建，服务器自备。欧盟 Cloud 每月 5,000 事件，月付 2.50 美元或年付 25 美元；每月 10 万事件，月付 20 美元或年付 200 美元。": "Self-host the 2.x software for free on your own infrastructure. EU Cloud: 5,000 events per month at USD 2.50 billed monthly or USD 25 billed yearly; 100,000 events per month at USD 20 billed monthly or USD 200 billed yearly.",
+  "Cloud 试用 30 天、无需信用卡。付费档功能相同，按月事件数分档，达到上限后暂停接收新事件至下个周期，无超额费用。公开自建文档为 2.x，3.x 和新 CLI 是面向支持者的提前版本。": "Cloud has a 30-day trial with no credit card. Paid tiers have the same features and differ by monthly event volume. At the cap, new events are paused until the next period, without overage fees. Public self-hosting docs are for 2.x; 3.x and its new CLI are in early access for supporters.",
+  "开源自建版": "Open-source self-hosted",
+  "Cloud 每月 5,000 事件": "Cloud 5,000 events per month",
+  "Cloud 每月 10 万事件": "Cloud 100,000 events per month",
+  "提供浏览、会话、来源和入口页面统计。": "Reports page views, sessions, referrers, and entry pages.",
+  "可查看 UTM 来源、媒介和活动等维度。": "Break down traffic by UTM source, medium, campaign, and related dimensions.",
+  "可用 SDK 或 API 发送具名事件和属性。Cloud MCP 可用单项目只读凭据；组织级 root 凭据还可管理仪表盘，未核实 2.x 自建版的同等能力。": "The SDK or API can send named events with properties. Cloud MCP offers single-project read credentials; organization-level root credentials can also manage dashboards. Equivalent support in self-hosted 2.x was not verified.",
+  "可按事件顺序配置步骤，按用户或会话查看转化。": "Build an ordered sequence of events and view conversion per user or session.",
+  "公开 2.x 可通过 Docker Compose 自建，不需要 Cloud 订阅；容量和备份由部署方维护。": "Public 2.x supports Docker Compose self-hosting without a Cloud subscription. Capacity and backups are the operator's responsibility.",
+  "官方产品对比明确不提供原生热力图；会话回放不等于热力图。": "The vendor comparison shows no native heatmaps. Session replay is not a heatmap.",
+  "当前文档支持主动启用 DOM 回放，默认遮罩文本，回放保留 30 天；文档列自建脚本路径，公开 2.x 的功能版本需按部署核实。": "Current docs describe opt-in DOM replay with text masked by default and 30-day retention. A self-hosted script path is documented; check the exact replay feature set against the deployed public 2.x version."
 }

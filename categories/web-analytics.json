@@ -1192,6 +1192,104 @@
       "github_stars": null,
       "latest_release": null,
       "latest_release_date": null
+    },
+    {
+      "id": "openpanel-analytics",
+      "name": "OpenPanel Analytics",
+      "official_url": "https://openpanel.dev/",
+      "github_url": "https://github.com/Openpanel-dev/openpanel",
+      "platforms": [
+        "Web"
+      ],
+      "open_source": true,
+      "license": "AGPL-3.0",
+      "pricing_model": "免费增值",
+      "summary": "可自建的网站和产品分析工具，支持流量来源、UTM、自定义事件、有序漏斗及按需启用的会话回放。",
+      "price_summary": "2.x 软件可免费自建，服务器自备。欧盟 Cloud 每月 5,000 事件，月付 2.50 美元或年付 25 美元；每月 10 万事件，月付 20 美元或年付 200 美元。",
+      "prices": [
+        {
+          "plan": "开源自建版",
+          "price": 0,
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Cloud 每月 5,000 事件",
+          "price": 2.5,
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Cloud 每月 5,000 事件",
+          "price": 25,
+          "currency": "USD",
+          "period": "year"
+        },
+        {
+          "plan": "Cloud 每月 10 万事件",
+          "price": 20,
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Cloud 每月 10 万事件",
+          "price": 200,
+          "currency": "USD",
+          "period": "year"
+        }
+      ],
+      "free_tier_limits": "Cloud 试用 30 天、无需信用卡。付费档功能相同，按月事件数分档，达到上限后暂停接收新事件至下个周期，无超额费用。公开自建文档为 2.x，3.x 和新 CLI 是面向支持者的提前版本。",
+      "features": {
+        "traffic": {
+          "value": "yes",
+          "note": "提供浏览、会话、来源和入口页面统计。"
+        },
+        "utm": {
+          "value": "yes",
+          "note": "可查看 UTM 来源、媒介和活动等维度。"
+        },
+        "custom_events": {
+          "value": "yes",
+          "note": "可用 SDK 或 API 发送具名事件和属性。Cloud MCP 可用单项目只读凭据；组织级 root 凭据还可管理仪表盘，未核实 2.x 自建版的同等能力。"
+        },
+        "behavior_funnel": {
+          "value": "yes",
+          "note": "可按事件顺序配置步骤，按用户或会话查看转化。"
+        },
+        "web_vitals": {
+          "value": "unknown",
+          "note": "未核实内置 Core Web Vitals 报表。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "公开 2.x 可通过 Docker Compose 自建，不需要 Cloud 订阅；容量和备份由部署方维护。"
+        },
+        "heatmaps": {
+          "value": "no",
+          "note": "官方产品对比明确不提供原生热力图；会话回放不等于热力图。"
+        },
+        "session_replay": {
+          "value": "yes",
+          "note": "当前文档支持主动启用 DOM 回放，默认遮罩文本，回放保留 30 天；文档列自建脚本路径，公开 2.x 的功能版本需按部署核实。"
+        }
+      },
+      "sources": [
+        "https://github.com/Openpanel-dev/openpanel",
+        "https://openpanel.dev/pricing",
+        "https://openpanel.dev/docs/self-hosting/v2/get-started",
+        "https://openpanel.dev/docs/self-hosting/self-hosting",
+        "https://openpanel.dev/features/web-analytics",
+        "https://openpanel.dev/docs/api/insights",
+        "https://openpanel.dev/docs/get-started/track-events",
+        "https://openpanel.dev/features/funnels",
+        "https://openpanel.dev/docs/session-replay",
+        "https://openpanel.dev/compare/posthog-alternative",
+        "https://openpanel.dev/docs/mcp"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null
     }
   ]
 }
