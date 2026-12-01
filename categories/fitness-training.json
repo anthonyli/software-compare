@@ -662,6 +662,88 @@
         "https://caliberstrong.com/terms-of-service/"
       ],
       "collected_at": "2026-12-01"
+    },
+    {
+      "id": "strengthlog",
+      "name": "StrengthLog",
+      "official_url": "https://www.strengthlog.com/",
+      "github_url": null,
+      "platforms": [
+        "Android",
+        "iOS",
+        "iPadOS",
+        "Apple Watch",
+        "Wear OS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "price_summary": "免费档不限训练记录；自建计划和训练模板合计最多 5 个。中国大陆 iOS：Premium 38 元／月、88 元／3 个月、268 元／年。",
+      "prices": [
+        {
+          "plan": "基础免费档",
+          "price": 0,
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Premium",
+          "price": 38,
+          "currency": "CNY",
+          "period": "month",
+          "note": "中国大陆 iOS 商店标价，其他地区和平台不同。"
+        },
+        {
+          "plan": "Premium",
+          "price": 88,
+          "currency": "CNY",
+          "period": "3 months",
+          "note": "中国大陆 iOS 商店标价，其他地区和平台不同。"
+        },
+        {
+          "plan": "Premium",
+          "price": 268,
+          "currency": "CNY",
+          "period": "year",
+          "note": "中国大陆 iOS 商店标价，其他地区和平台不同。"
+        }
+      ],
+      "free_tier_limits": "Premium 去掉自建计划与模板上限，增加高级训练与报告。合资格新用户有 14 天试用；付款规则以当地商店为准。中国大陆 App Store 标注应用语言为英语。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "力量训练日志与计划工具，免费记录不限次数。Apple Watch 和 Wear OS 可跟练、改组数或重量，最终在手机审阅保存。",
+      "features": {
+        "workout_routines": {
+          "value": "yes",
+          "note": "可创建计划、记录训练组，免费档自建计划和模板共 5 个。Premium 有 MCP，默认只读；现行条款称另行授权后可创建计划训练、修改 AI 创建的计划训练，不能改训练日志或用户自建计划。未实测各客户端写入。"
+        },
+        "body_tracking": {
+          "value": "yes",
+          "note": "可记录体重和身体围度，并查看随时间的变化。"
+        },
+        "nutrition_log": {
+          "value": "no",
+          "note": "官方说明应用不追踪食物热量和宏量营养素；计算器不是逐餐饮食记录。"
+        },
+        "self_host": {
+          "value": "unknown",
+          "note": "未核实官方提供可自托管的服务端。"
+        },
+        "cloud_sync": {
+          "value": "yes",
+          "note": "联网后可将训练记录备份到账号。主动连接 AI 后，按请求读取的训练资料及身体测量值会传给所选 AI 服务，不是只在本机处理。"
+        }
+      },
+      "sources": [
+        "https://www.strengthlog.com/",
+        "https://www.strengthlog.com/strengthlog-bodybuilding-app/",
+        "https://help.strengthlog.com/help-article/body-weight-and-body-measurements/",
+        "https://apps.apple.com/cn/app/strengthlog-workout-tracker/id1434229662?platform=ipad",
+        "https://www.strengthlog.com/app-terms-privacy/",
+        "https://help.strengthlog.com/help-article/mcp-ai-assistant/"
+      ],
+      "collected_at": "2026-12-01"
     }
   ]
 }
