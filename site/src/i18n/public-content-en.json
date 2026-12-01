@@ -1,4 +1,13 @@
 {
+  "GPL-3.0 社区核心与专有 Pro 插件": "GPL-3.0 community core with proprietary Pro plugins",
+  "跨平台二维制图软件，比免费社区版多了多版本 DWG/DXF 读写、SVG 导出和批量转换工具。": "Cross-platform 2D drafting with multi-version DWG and DXF read/write, SVG export and batch converters beyond the free Community Edition.",
+  "官方美元商店显示 US$48 单人买断，包含一年更新。续更可选，地区与税费以结账为准。": "The US-dollar storefront lists a $48 perpetual single-user license with one year of updates. Renewal is optional; regional prices and taxes depend on checkout.",
+  "单人永久授权": "Perpetual single-user license",
+  "Pro 无长期免费版。免注册试用每次 15 分钟，可重启。购买一年后更新、支持和重新下载安装包的权限到期，已获版本可继续使用，建议备份安装包。": "No permanent free Pro plan. The trial runs for 15 minutes per session without registration and can be restarted. Update, support and installer re-download access expires after one year. Keep a backup; the licensed version remains usable.",
+  "面向二维工程制图。厂商另提供 Claude Desktop 接入：连接在本机，但 Claude 读取的图层名、文字和坐标等会进入对话，不适合不得外发的图纸。": "Designed for 2D drafting. The vendor also documents a Claude Desktop integration: the connection is local, but layer names, text, coordinates and other drawing data Claude reads are sent into the conversation. Avoid it for drawings that must stay local.",
+  "支持多代 DXF 读写；R2.5 和 R2.6 只读，不能假定复杂图元无损往返。": "Supports multiple DXF generations; R2.5 and R2.6 are read-only. Complex entities may not round-trip unchanged.",
+  "支持多代 DWG，包括官方表列 R32 对应的 2018–2026 版本；R9 和 R10 只读，不承诺所有图元都可无损交换。": "Supports multiple DWG generations including the listed R32 formats for 2018–2026; R9 and R10 are read-only. Lossless exchange of every entity is not guaranteed.",
+  "支持 PDF 与 SVG 导出，也提供批量转换命令。": "Exports PDF and SVG and provides batch conversion commands.",
   "用 Python 编写应用逻辑，由 Flutter 客户端渲染界面，可面向移动、Web 和桌面发布。": "Write application logic in Python and render the UI with a Flutter client, targeting mobile, web and desktop.",
   "Flet 框架和命令行工具免费开源；应用商店账号、服务器与第三方组件另计。": "The Flet framework and CLI are free and open source. App store accounts, hosting and third-party components are separate.",
   "发布构建需要 Flutter SDK，本地打包 iOS 需要 macOS 和 Xcode。含原生代码的 Python 依赖需有目标平台兼容版本，不能假定所有 PyPI 包都可以直接打包。": "Release builds require the Flutter SDK; local iOS packaging requires macOS and Xcode. Python dependencies with native code need target-compatible builds; not every PyPI package can be bundled.",
