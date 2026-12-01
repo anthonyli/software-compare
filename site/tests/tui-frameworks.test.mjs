@@ -4,7 +4,7 @@ import fs from 'node:fs';
 
 const read = path => JSON.parse(fs.readFileSync(new URL('../../' + path, import.meta.url), 'utf8'));
 const category = read('categories/tui-frameworks.json');
-const translations = read('site/src/i18n/content-en.json');
+const translations = { ...read('site/src/i18n/content-en.json'), ...read('site/src/i18n/public-content-en.json') };
 
 test('TUI list separates core support from companion packages and backends', () => {
   assert.equal(category.category_slug, 'tui-frameworks');
@@ -17,6 +17,7 @@ test('TUI list separates core support from companion packages and backends', () 
     ['textual', ['yes', 'yes', 'yes', 'yes', 'partial'], /Python \^3\.9/, /v8\.2\.8/],
     ['terminal-gui', ['yes', 'yes', 'yes', 'yes', 'unknown'], /\.NET 10/, /v2\.6\.0/],
     ['spectre-console', ['yes', 'yes', 'partial', 'yes', 'unknown'], /\.NET 8\.0.*\.NET Standard 2\.0/, /\/0\.57\.2\//],
+    ['ink', ['yes', 'partial', 'partial', 'yes', 'no'], /Node\.js 22.*React 19\.3/, /v8\.0\.0/],
   ];
   assert.equal(category.products.length, expected.length);
   for (const [i, [id, statuses, runtime, version]] of expected.entries()) {
@@ -27,7 +28,7 @@ test('TUI list separates core support from companion packages and backends', () 
     assert.equal(product.github_stars, null);
     assert.equal(product.latest_release, null);
     assert.match(product.free_tier_limits, runtime);
-    assert(product.sources.some(source => version.test(source) && /\/LICENSE(?:\.md)?$/.test(source)));
+    assert(product.sources.some(source => version.test(source) && /\/LICENSE(?:\.md)?$/i.test(source)));
     assert.deepEqual(Object.keys(product.features), cells);
     assert.deepEqual(cells.map(key => product.features[key].value), statuses);
   }
@@ -52,4 +53,13 @@ test('TUI feature labels, notes and product descriptions have English translatio
     assert.equal(typeof translations[key], 'string', key);
     assert.doesNotMatch(translations[key], /[\u4e00-\u9fff]/, key);
   }
+});
+
+test('Ink keeps keyboard, static rendering and browser support separate', () => {
+  const ink = category.products.find(p => p.id === 'ink');
+  assert.match(ink.summary, /React.*Yoga.*不替代命令行参数解析器/);
+  assert.match(ink.features.tui_widgets.note, /独立组件包/);
+  assert.match(ink.features.tui_input.note, /useInput.*鼠标报告/);
+  assert.match(ink.features.tui_testing.note, /renderToString.*独立的 ink-testing-library/);
+  assert.match(ink.features.tui_web.note, /不是 HTML 页面/);
 });

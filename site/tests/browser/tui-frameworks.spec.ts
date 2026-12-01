@@ -47,3 +47,25 @@ test('TUI category preserves capabilities and translations across screen sizes',
     }
   }
 });
+
+for (const width of [1280, 390]) {
+  test(`Ink distinguishes keyboard and static rendering from browser support at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/c/tui-frameworks/');
+    const list = page.locator(width === 1280 ? '#matrix' : '#card-list');
+    await expect(list.locator('[data-product-id="ink"]')).toBeVisible();
+    await list.locator('a[href="/p/tui-frameworks/ink/"]:visible').first().click();
+    for (const [lang, cls, partial, no, input] of [
+      ['zh-CN', 'zh', '部分支持', '不支持', '丢弃鼠标报告'],
+      ['en', 'en', 'Partial', 'No', 'drops mouse reports'],
+    ]) {
+      await page.locator(`[data-lang="${lang}"]`).click();
+      const rows = page.locator('.feature-row');
+      await expect(rows.nth(2).locator('.feat')).toHaveAttribute('title', partial);
+      await expect(rows.nth(2).locator(`p .t-${cls}`)).toContainText(input);
+      await expect(rows.nth(3).locator(`p .t-${cls}`)).toContainText('renderToString');
+      await expect(rows.nth(4).locator('.feat')).toHaveAttribute('title', no);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  });
+}

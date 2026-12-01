@@ -282,6 +282,56 @@
         "https://spectreconsole.net/console/how-to/testing-console-output/",
         "https://spectreconsole.net/cli/"
       ]
+    },
+    {
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "id": "ink",
+      "name": "Ink",
+      "official_url": "https://github.com/vadimdemedes/ink",
+      "github_url": "https://github.com/vadimdemedes/ink",
+      "platforms": [
+        "Node.js"
+      ],
+      "license": "MIT",
+      "summary": "用 React 组件开发交互式终端界面，以 Yoga 实现 Flexbox 布局；只负责终端 UI，不替代命令行参数解析器。",
+      "price_summary": "核心库免费开源，使用 MIT 许可，不需要订阅。",
+      "free_tier_limits": "Ink 8 要求 Node.js 22 或以上及 React 19.3 或以上；交互模式需要支持原始输入的终端。",
+      "features": {
+        "tui_layout": {
+          "value": "yes",
+          "note": "支持 Flexbox 布局、终端原地刷新；支持时可使用备用屏幕，退出后恢复原有终端内容。"
+        },
+        "tui_widgets": {
+          "value": "partial",
+          "note": "核心有 Box、Text 等基础组件；文本输入框和选择列表由独立组件包提供。"
+        },
+        "tui_input": {
+          "value": "partial",
+          "note": "useInput 处理键盘输入，useFocus 支持焦点；Ink 8 的 useInput 会丢弃鼠标报告，不把它当作键盘事件。"
+        },
+        "tui_testing": {
+          "value": "yes",
+          "note": "内置 renderToString 可断言静态输出；模拟输入和捕获最后一帧可用独立的 ink-testing-library。"
+        },
+        "tui_web": {
+          "value": "no",
+          "note": "Ink 8 面向 Node.js 终端流，不直接在浏览器运行。renderToString 生成终端文本，不是 HTML 页面。"
+        }
+      },
+      "sources": [
+        "https://github.com/vadimdemedes/ink/blob/v8.0.0/license",
+        "https://github.com/vadimdemedes/ink/blob/v8.0.0/package.json",
+        "https://github.com/vadimdemedes/ink/blob/v8.0.0/readme.md",
+        "https://github.com/vadimdemedes/ink/releases/tag/v8.0.0",
+        "https://github.com/vadimdemedes/ink-testing-library"
+      ]
     }
   ]
 }

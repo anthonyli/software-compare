@@ -1,4 +1,12 @@
 {
+  "用 React 组件开发交互式终端界面，以 Yoga 实现 Flexbox 布局；只负责终端 UI，不替代命令行参数解析器。": "Build interactive terminal interfaces with React components and Yoga Flexbox. Ink renders terminal UI; it does not replace a command-line argument parser.",
+  "核心库免费开源，使用 MIT 许可，不需要订阅。": "The core library is free under the MIT license, with no subscription required.",
+  "Ink 8 要求 Node.js 22 或以上及 React 19.3 或以上；交互模式需要支持原始输入的终端。": "Ink 8 requires Node.js 22+ and React 19.3+; interactive mode needs a terminal that supports raw input.",
+  "支持 Flexbox 布局、终端原地刷新；支持时可使用备用屏幕，退出后恢复原有终端内容。": "Supports Flexbox layout and in-place terminal updates. A compatible terminal can use an alternate screen and restore the previous screen on exit.",
+  "核心有 Box、Text 等基础组件；文本输入框和选择列表由独立组件包提供。": "Core includes primitives such as Box and Text; text fields and selection lists are available in separate component packages.",
+  "useInput 处理键盘输入，useFocus 支持焦点；Ink 8 的 useInput 会丢弃鼠标报告，不把它当作键盘事件。": "useInput handles keyboard input, and useFocus supports focus. Ink 8 drops mouse reports from useInput instead of treating them as keystrokes.",
+  "内置 renderToString 可断言静态输出；模拟输入和捕获最后一帧可用独立的 ink-testing-library。": "Built-in renderToString can assert static output; the separate ink-testing-library can simulate input and capture the last frame.",
+  "Ink 8 面向 Node.js 终端流，不直接在浏览器运行。renderToString 生成终端文本，不是 HTML 页面。": "Ink 8 targets Node.js terminal streams and does not run directly in the browser. renderToString generates terminal text, not HTML.",
   "Stripe 为合资格数字产品提供的 MoR 服务，与普通 Stripe Payments 分开。中国香港在卖家地区名单内，中国大陆不在列。": "Stripe’s merchant-of-record service for eligible digital products, separate from ordinary Stripe Payments. Hong Kong is on the seller-location list; mainland China is not.",
   "每笔成功交易按含适用间接税的总额收 3.5% MoR 费，另加对应支付处理费；订阅可能另收 Stripe Billing 费用。": "Each successful transaction incurs a 3.5% MoR fee on the total including applicable indirect tax, plus the applicable processing fee. Stripe Billing fees may apply to subscriptions.",
   "Managed Payments 标准费": "Managed Payments standard fee",
