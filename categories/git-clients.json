@@ -285,6 +285,126 @@
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": null
+    },
+    {
+      "id": "gitkraken-desktop",
+      "name": "GitKraken Desktop",
+      "official_url": "https://www.gitkraken.com/git-client",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "summary": "带提交图、片段暂存、可视化变基和内置合并工具的跨平台 Git 客户端。免费档与私有远端的授权不同。",
+      "price_summary": "Community 档免费，支持本地仓库与公开远端；访问私有远端需付费方案。高级试用不等于永久免费。",
+      "free_tier_limits": "免费档的 GitHub 集成只支持公开仓库。客户端可创建或查看拉取请求，某些审阅操作会转到 GitKraken.dev；是否能操作还取决于仓库权限。",
+      "prices": [
+        {
+          "plan": "Community（本地与公开远端）",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_branches": {
+          "value": "yes",
+          "note": "图形界面可以创建本地分支并暂存、提交和合并。"
+        },
+        "partial_staging": {
+          "value": "yes",
+          "note": "可从差异视图暂存或撤销暂存选定的片段。"
+        },
+        "interactive_rebase": {
+          "value": "yes",
+          "note": "可视化交互变基可编辑、重排、压缩或移除提交；不对合并提交提供这项交互。"
+        },
+        "merge_conflict_resolution": {
+          "value": "yes",
+          "note": "提供图形合并工具，可选择冲突两侧的内容；所用仓库仍受套餐访问范围限制。"
+        },
+        "pull_request_workflow": {
+          "value": "yes",
+          "note": "连接 GitHub 后可在桌面端创建和查看拉取请求，免费档只限公开仓库。"
+        }
+      },
+      "sources": [
+        "https://www.gitkraken.com/git-client",
+        "https://www.gitkraken.com/pricing",
+        "https://www.gitkraken.com/download",
+        "https://help.gitkraken.com/gitkraken-desktop/guide/",
+        "https://help.gitkraken.com/gitkraken-desktop/staging/",
+        "https://help.gitkraken.com/gitkraken-desktop/interactive-rebase/",
+        "https://help.gitkraken.com/gitkraken-desktop/branching-and-merging/",
+        "https://help.gitkraken.com/gitkraken-desktop/github-gitkraken-desktop/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "smartgit",
+      "name": "SmartGit",
+      "official_url": "https://www.smartgit.dev/",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "summary": "带暂存区编辑、交互变基和三栏冲突解决器的跨平台 Git 客户端。免费许可看使用资格，而不只看仓库是不是公开。",
+      "price_summary": "合资格非商业用途可注册免费许可。日常专业或商业使用有订阅及永久授权选项，不视为通用免费。",
+      "free_tier_limits": "Hobby 适用个人无偿非商业用途，需注册，不含自建托管平台的企业集成。教育许可需学校邮箱；开源及慈善免费许可需按用途核验资格。",
+      "prices": [
+        {
+          "plan": "合资格非商业许可",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_branches": {
+          "value": "yes",
+          "note": "可在工作树或提交历史界面创建和操作本地分支。"
+        },
+        "partial_staging": {
+          "value": "yes",
+          "note": "可暂存文件中的一个或多个差异片段，也可通过暂存区编辑器检查调整。"
+        },
+        "interactive_rebase": {
+          "value": "yes",
+          "note": "提供交互变基界面和提交重排；发生冲突时可解决后继续，也可中止。"
+        },
+        "merge_conflict_resolution": {
+          "value": "yes",
+          "note": "内置三栏 Conflict Solver，可检查和编写合并结果。"
+        },
+        "pull_request_workflow": {
+          "value": "partial",
+          "note": "托管平台集成提供创建入口和应用内评论、审阅；创建可在托管平台的网页完成，不等同于全程在客户端。"
+        }
+      },
+      "sources": [
+        "https://www.smartgit.dev/pricing/",
+        "https://www.smartgit.dev/download/",
+        "https://docs.smartgit.dev/latest/manual/gui/stage-unstage-index-editor",
+        "https://docs.smartgit.dev/latest/manual/gui/branch/rebase",
+        "https://docs.smartgit.dev/latest/manual/gui/branch/merge",
+        "https://docs.smartgit.dev/latest/how-tos/workflows/how-to-resolve-conflicts",
+        "https://docs.smartgit.dev/latest/manual/gui/reviews/pull-requests",
+        "https://docs.smartgit.dev/latest/manual/integrations/hosting/github"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
     }
   ]
 }

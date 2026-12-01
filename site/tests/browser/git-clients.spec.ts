@@ -11,6 +11,8 @@ for (const width of [1280, 390]) {
       ['git-cola', 'feature-list', '不是内置合并编辑器', 'rather than providing a built-in merge editor'],
       ['sourcetree', 'feature-list', '启动外部合并工具', 'launch an external merge tool'],
       ['gitbutler', 'price-panel', '公开满两年后才附加 MIT 授权', 'two years after each version is made available'],
+      ['gitkraken-desktop', 'price-panel', '访问私有远端需付费方案', 'Private remotes require a paid plan'],
+      ['smartgit', 'price-panel', 'Hobby 适用个人无偿非商业用途', 'Hobby is for unpaid personal non-commercial use'],
     ] as const;
     await page.goto('/');
     const input = page.locator('#site-search-hero');
@@ -18,7 +20,7 @@ for (const width of [1280, 390]) {
     await expect(input.locator('../..').locator('[data-search-results] a[href="/p/git-clients/github-desktop/"]')).toBeVisible();
 
     await page.goto('/c/git-clients/');
-    await expect(page.locator(width === 1280 ? '#matrix' : '#card-list').locator('[data-product-id]')).toHaveCount(5);
+    await expect(page.locator(width === 1280 ? '#matrix' : '#card-list').locator('[data-product-id]')).toHaveCount(7);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     for (const [id, panel, zh, en] of entries) {
       await page.goto('/c/git-clients/');
