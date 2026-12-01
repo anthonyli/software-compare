@@ -69,3 +69,24 @@ for (const width of [1280, 390]) {
     }
   });
 }
+
+for (const width of [1280, 390]) {
+  test(`tview shows scoped mouse support and simulated testing at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/c/tui-frameworks/');
+    const list = page.locator(width === 1280 ? '#matrix' : '#card-list');
+    await expect(list.locator('[data-product-id="tview"]')).toBeVisible();
+    await list.locator('a[href="/p/tui-frameworks/tview/"]:visible').first().click();
+    for (const [lang, cls, input, web] of [
+      ['zh-CN', 'zh', '鼠标默认关闭', '不是 Web 部署'],
+      ['en', 'en', 'Mouse support is off by default', 'not Web deployment'],
+    ]) {
+      await page.locator(`[data-lang="${lang}"]`).click();
+      const rows = page.locator('.feature-row');
+      await expect(rows.nth(2).locator(`p .t-${cls}`)).toContainText(input);
+      await expect(rows.nth(3).locator(`p .t-${cls}`)).toContainText('Application.SetScreen');
+      await expect(rows.nth(4).locator(`p .t-${cls}`)).toContainText(web);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  });
+}

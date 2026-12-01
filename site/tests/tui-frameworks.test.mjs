@@ -18,6 +18,7 @@ test('TUI list separates core support from companion packages and backends', () 
     ['terminal-gui', ['yes', 'yes', 'yes', 'yes', 'unknown'], /\.NET 10/, /v2\.6\.0/],
     ['spectre-console', ['yes', 'yes', 'partial', 'yes', 'unknown'], /\.NET 8\.0.*\.NET Standard 2\.0/, /\/0\.57\.2\//],
     ['ink', ['yes', 'partial', 'partial', 'yes', 'no'], /Node\.js 22.*React 19\.3/, /v8\.0\.0/],
+    ['tview', ['yes', 'yes', 'yes', 'yes', 'unknown'], /Go 1\.18.*tcell v2\.8\.1/, /v0\.42\.0/],
   ];
   assert.equal(category.products.length, expected.length);
   for (const [i, [id, statuses, runtime, version]] of expected.entries()) {
@@ -28,7 +29,7 @@ test('TUI list separates core support from companion packages and backends', () 
     assert.equal(product.github_stars, null);
     assert.equal(product.latest_release, null);
     assert.match(product.free_tier_limits, runtime);
-    assert(product.sources.some(source => version.test(source) && /\/LICENSE(?:\.md)?$/i.test(source)));
+    assert(product.sources.some(source => version.test(source) && /\/LICENSE(?:\.(?:md|txt))?$/i.test(source)));
     assert.deepEqual(Object.keys(product.features), cells);
     assert.deepEqual(cells.map(key => product.features[key].value), statuses);
   }
@@ -62,4 +63,12 @@ test('Ink keeps keyboard, static rendering and browser support separate', () => 
   assert.match(ink.features.tui_input.note, /useInput.*鼠标报告/);
   assert.match(ink.features.tui_testing.note, /renderToString.*独立的 ink-testing-library/);
   assert.match(ink.features.tui_web.note, /不是 HTML 页面/);
+});
+
+test('tview separates widgets and mouse setup from terminal-free tests', () => {
+  const p = category.products.find(product => product.id === 'tview');
+  assert.match(p.features.tui_widgets.note, /表单、表格、树、列表/);
+  assert.match(p.features.tui_input.note, /鼠标默认关闭.*EnableMouse.*终端支持/);
+  assert.match(p.features.tui_testing.note, /Application\.SetScreen.*tcell.*模拟屏幕/);
+  assert.equal(p.features.tui_web.value, 'unknown');
 });

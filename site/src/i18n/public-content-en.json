@@ -1,4 +1,12 @@
 {
+  "用 Go 开发终端界面，直接组合表单、表格和树等控件；与 Bubble Tea 的消息、更新、视图模式不同。": "Build Go terminal interfaces by composing ready-made forms, tables, trees and other widgets, rather than using Bubble Tea’s message, update and view model.",
+  "框架免费开源，采用 MIT 许可，无需订阅。": "The framework is free under the MIT license with no subscription required.",
+  "核对版本 v0.42.0 的模块声明为 Go 1.18，依赖 tcell v2.8.1；实际构建还需满足依赖的工具链要求。": "The v0.42.0 module declares Go 1.18 and depends on tcell v2.8.1. Actual builds must also meet dependency toolchain requirements.",
+  "内置 Flex、Grid 与 Pages，可以排布控件并切换页面；由 tcell 绘制终端单元格。": "Built-in Flex, Grid and Pages lay out widgets and switch views. tcell draws terminal cells.",
+  "内置表单、表格、树、列表和文本区，无需另外添加控件包。": "Includes forms, tables, trees, lists and text areas without a separate widget package.",
+  "处理键盘和鼠标事件；鼠标默认关闭，需调用 EnableMouse 且终端支持。": "Handles keyboard and mouse events. Mouse support is off by default and requires EnableMouse plus a compatible terminal.",
+  "通过 Application.SetScreen 接入 tcell 的模拟屏幕，可注入输入并检查绘制内容，不需要真实终端。": "Pass a tcell simulation screen to Application.SetScreen to inject input and inspect rendered cells without a real terminal.",
+  "官方包文档面向本地终端，没有确认浏览器运行目标；模拟屏幕是测试用，不是 Web 部署。": "The package documentation targets local terminals and does not establish browser support. A simulation screen is for testing, not Web deployment.",
   "用 React 组件开发交互式终端界面，以 Yoga 实现 Flexbox 布局；只负责终端 UI，不替代命令行参数解析器。": "Build interactive terminal interfaces with React components and Yoga Flexbox. Ink renders terminal UI; it does not replace a command-line argument parser.",
   "核心库免费开源，使用 MIT 许可，不需要订阅。": "The core library is free under the MIT license, with no subscription required.",
   "Ink 8 要求 Node.js 22 或以上及 React 19.3 或以上；交互模式需要支持原始输入的终端。": "Ink 8 requires Node.js 22+ and React 19.3+; interactive mode needs a terminal that supports raw input.",
