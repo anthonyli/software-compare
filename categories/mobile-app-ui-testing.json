@@ -285,6 +285,67 @@
         "https://pub.dev/packages/patrol/license",
         "https://pub.dev/packages/patrol_cli/license"
       ]
+    },
+    {
+      "id": "androidx-espresso",
+      "name": "AndroidX Espresso",
+      "official_url": "https://developer.android.com/training/testing/espresso",
+      "github_url": "https://github.com/android/android-test",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "summary": "AndroidX Test 的 Android 应用内 UI 测试框架，适合用 Kotlin 或 Java 为传统 View 界面写回归测试。",
+      "price_summary": "Espresso 框架免费开源；本地 Android SDK 和设备环境由开发者准备，云真机服务另计。",
+      "free_tier_limits": "仅测试 Android；通常与待测应用的 Android 插桩测试一起构建。Jetpack Compose 语义节点优先用 Compose 测试 API，跨应用或系统界面通常使用单独的 UI Automator。",
+      "features": {
+        "local_workflow": {
+          "value": "yes",
+          "note": "与 AndroidX Test Runner 配合。会等待可感知的界面空闲；不被框架自动跟踪的异步工作需注册 IdlingResource。"
+        },
+        "android_emulator": {
+          "value": "yes",
+          "note": "可在 Android 模拟器上运行插桩测试。"
+        },
+        "android_device": {
+          "value": "yes",
+          "note": "可在连接的 Android 真机上运行。"
+        },
+        "ios_simulator": {
+          "value": "no",
+          "note": "仅 Android，不支持 iOS 模拟器。"
+        },
+        "ios_device": {
+          "value": "no",
+          "note": "仅 Android，不支持 iOS 真机。"
+        },
+        "hybrid_webview": {
+          "value": "yes",
+          "note": "espresso-web 测试应用内 WebView 中的 DOM，不等同于通用浏览器自动化。"
+        },
+        "element_locators": {
+          "value": "yes",
+          "note": "用 View 匹配器按资源 ID、文字等定位；Compose 语义匹配属于独立测试 API。"
+        }
+      },
+      "sources": [
+        "https://developer.android.com/training/testing/espresso",
+        "https://developer.android.com/training/testing/espresso/setup",
+        "https://developer.android.com/training/testing/espresso/idling-resource",
+        "https://developer.android.com/training/testing/espresso/web",
+        "https://developer.android.com/develop/ui/compose/testing/synchronization",
+        "https://github.com/android/android-test/blob/main/espresso/LICENSE"
+      ]
     }
   ]
 }
