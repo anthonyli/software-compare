@@ -162,6 +162,62 @@
       "maintenance_status": null
     },
     {
+      "id": "qcad-professional",
+      "name": "QCAD Professional",
+      "official_url": "https://qcad.org/prestashop/en/qcad/20-qcad-professional.html",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "GPL-3.0 社区核心与专有 Pro 插件",
+      "pricing_model": "一次性付费",
+      "summary": "跨平台二维制图软件，比免费社区版多了多版本 DWG/DXF 读写、SVG 导出和批量转换工具。",
+      "price_summary": "官方美元商店显示 US$48 单人买断，包含一年更新。续更可选，地区与税费以结账为准。",
+      "prices": [
+        {
+          "plan": "单人永久授权",
+          "price": "48",
+          "currency": "USD",
+          "period": null
+        }
+      ],
+      "free_tier_limits": "Pro 无长期免费版。免注册试用每次 15 分钟，可重启。购买一年后更新、支持和重新下载安装包的权限到期，已获版本可继续使用，建议备份安装包。",
+      "features": {
+        "drafting_2d": {
+          "value": "yes",
+          "note": "面向二维工程制图。厂商另提供 Claude Desktop 接入：连接在本机，但 Claude 读取的图层名、文字和坐标等会进入对话，不适合不得外发的图纸。"
+        },
+        "dxf": {
+          "value": "yes",
+          "note": "支持多代 DXF 读写；R2.5 和 R2.6 只读，不能假定复杂图元无损往返。"
+        },
+        "dwg": {
+          "value": "yes",
+          "note": "支持多代 DWG，包括官方表列 R32 对应的 2018–2026 版本；R9 和 R10 只读，不承诺所有图元都可无损交换。"
+        },
+        "vector_export": {
+          "value": "yes",
+          "note": "支持 PDF 与 SVG 导出，也提供批量转换命令。"
+        }
+      },
+      "sources": [
+        "https://qcad.org/prestashop/en/qcad/20-qcad-professional.html",
+        "https://www.qcad.org/en/features/",
+        "https://www.qcad.org/en/license/",
+        "https://www.qcad.org/en/qcad-installer-recovery/",
+        "https://qcad.org/en/qcad-downloads-trial/",
+        "https://www.qcad.org/en/command-line-tools/",
+        "https://www.qcad.org/en/tutorials/mcp/claude_desktop/"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null
+    },
+    {
       "id": "autocad-lt",
       "name": "AutoCAD LT",
       "official_url": "https://www.autodesk.com/products/autocad-lt/overview",
