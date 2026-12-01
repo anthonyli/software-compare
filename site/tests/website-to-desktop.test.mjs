@@ -11,7 +11,7 @@ test('website wrappers distinguish local app windows from distributable installe
   assert.equal(data.category_slug, 'website-to-desktop');
   assert.match(data.notes, /独立窗口、可分享的配置与可分发安装包是三件事.*不等于网页离线存档/);
   assert.deepEqual(data.features.map(({ key }) => key), keys);
-  assert.deepEqual(data.products.map(({ id }) => id), ['pake-cli', 'pake-app', 'webcatalog-desktop', 'unite-pro', 'pwabuilder', 'safari-add-to-dock']);
+  assert.deepEqual(data.products.map(({ id }) => id), ['pake-cli', 'pake-app', 'webcatalog-desktop', 'unite-pro', 'pwabuilder', 'safari-add-to-dock', 'chrome-install-page-as-app', 'edge-install-site-as-app']);
   assert.deepEqual(data.products.map(p => keys.map(k => p.features[k].value)), [
     ['no','yes','yes','yes','yes','yes'],
     ['yes','no','yes','yes','partial','yes'],
@@ -19,10 +19,12 @@ test('website wrappers distinguish local app windows from distributable installe
     ['yes','unknown','yes','yes','no','paid'],
     ['yes','unknown','partial','partial','partial','unknown'],
     ['yes','unknown','yes','yes','no','unknown'],
+    ['yes','unknown','yes','unknown','no','unknown'],
+    ['yes','unknown','yes','unknown','no','partial'],
   ]);
   for (const p of data.products) {
     assert.deepEqual(Object.keys(p.features), keys);
-    assert(p.sources.length >= 4);
+    if (p.id !== 'chrome-install-page-as-app') assert(p.sources.length >= 4);
   }
   const [cli, app, webcatalog, unite] = data.products;
   assert.match(cli.features.webwrap_standalone_installer.note, /DMG.*MSI.*GPL 例外.*签名和公证需要另核/);
@@ -44,6 +46,8 @@ test('Pake distribution channels retain separate release, licensing, and pricing
     [false,'专有许可','1.8.2','2026-11-17'],
     [true,'MIT',null,null],
     [false,'随 Apple Safari 提供',null,null],
+    [false,'随 Google Chrome 提供',null,null],
+    [false,'随 Microsoft Edge 提供',null,null],
   ]);
   assert.match(cli.free_tier_limits, /Node\.js 22\.12\+.*不等于已签名或公证/);
   assert(cli.sources.some(s => s.endsWith('/LICENSE-EXCEPTION')));
@@ -82,4 +86,18 @@ test('Safari web apps are macOS-local and do not keep sharing Safari cookies', (
   assert.match(en[p.features.webwrap_custom_url.note], /without requiring a web app manifest/);
   assert.equal(p.features.webwrap_standalone_installer.value, 'no');
   assert.equal(p.features.webwrap_transfer.value, 'unknown');
+});
+
+test('Chrome and Edge app installations distinguish browser-local access from portable installers', () => {
+  const chrome = data.products.find(({ id }) => id === 'chrome-install-page-as-app');
+  const edge = data.products.find(({ id }) => id === 'edge-install-site-as-app');
+  assert.deepEqual(chrome.platforms, ['Windows','macOS','Linux']);
+  assert.deepEqual(chrome.sources.map(url => new URL(url).pathname), ['/chrome/answer/9658361','/chrome/answer/15085120']);
+  assert.match(en[chrome.features.webwrap_visual_creation.note], /Create shortcut command is not web app installation/);
+  assert.match(en[chrome.free_tier_limits], /Offline behavior depends on the site/);
+  assert.deepEqual(edge.platforms, ['Windows']);
+  assert.match(en[edge.free_tier_limits], /depend on Edge/);
+  assert.match(en[edge.features.webwrap_visual_creation.note], /launching installed PWAs when you sign in to Windows/);
+  assert.match(en[edge.features.webwrap_transfer.note], /same signed-in Edge profile.*reinstall.*does not migrate website data/);
+  for (const app of [chrome, edge]) assert.equal(app.features.webwrap_standalone_installer.value, 'no');
 });

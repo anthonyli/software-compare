@@ -14,8 +14,8 @@ test('wrapper comparison keeps CLI, GUI and licensed distribution separate in bo
       await page.locator(locale).click();
       await expect(page.locator('h1')).toContainText(title);
       const products = page.locator(width === 1280 ? '#matrix' : '#card-list');
-      await expect(products.locator('[data-product-id]')).toHaveCount(6);
-      for (const id of ['pake-cli','pake-app','webcatalog-desktop','unite-pro','pwabuilder','safari-add-to-dock']) {
+      await expect(products.locator('[data-product-id]')).toHaveCount(8);
+      for (const id of ['pake-cli','pake-app','webcatalog-desktop','unite-pro','pwabuilder','safari-add-to-dock','chrome-install-page-as-app','edge-install-site-as-app']) {
         await expect(products.locator(`[data-product-id="${id}"]`)).toBeVisible();
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -43,5 +43,25 @@ test('Safari Add to Dock shows local-only scope on desktop and mobile in both la
     await page.getByRole('button', { name: 'EN', exact: true }).click();
     await expect(page.locator('.price-panel .t-en').filter({ hasText: 'macOS Sonoma 14 and later' })).toBeVisible();
     await expect(page.locator('.feature-list .t-en').filter({ hasText: 'not a distributable installer' })).toBeVisible();
+  }
+});
+
+test('Chrome and Edge web app pages explain offline and migration scope in both languages', async ({ page }) => {
+  const entries = [
+    ['chrome-install-page-as-app', 'price-panel', '能否离线使用取决于网站', 'Offline behavior depends on the site'],
+    ['edge-install-site-as-app', 'feature-list', '不等于移植网站数据', 'does not migrate website data'],
+  ] as const;
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 850 });
+    for (const [id, panel, zh, en] of entries) {
+      const path = `/p/website-to-desktop/${id}/`;
+      await page.goto('/c/website-to-desktop/');
+      await page.locator(`a[href="${path}"]:visible`).first().click();
+      await expect(page).toHaveURL(url => url.pathname === path);
+      await page.getByRole('button', { name: '中文', exact: true }).click();
+      await expect(page.locator(`.${panel} .t-zh`).filter({ hasText: zh })).toBeVisible();
+      await page.getByRole('button', { name: 'EN', exact: true }).click();
+      await expect(page.locator(`.${panel} .t-en`).filter({ hasText: en })).toBeVisible();
+    }
   }
 });
