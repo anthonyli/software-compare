@@ -332,6 +332,58 @@
         "https://github.com/vadimdemedes/ink/releases/tag/v8.0.0",
         "https://github.com/vadimdemedes/ink-testing-library"
       ]
+    },
+    {
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "id": "tview",
+      "name": "tview",
+      "official_url": "https://github.com/rivo/tview",
+      "github_url": "https://github.com/rivo/tview",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "summary": "用 Go 开发终端界面，直接组合表单、表格和树等控件；与 Bubble Tea 的消息、更新、视图模式不同。",
+      "price_summary": "框架免费开源，采用 MIT 许可，无需订阅。",
+      "free_tier_limits": "核对版本 v0.42.0 的模块声明为 Go 1.18，依赖 tcell v2.8.1；实际构建还需满足依赖的工具链要求。",
+      "features": {
+        "tui_layout": {
+          "value": "yes",
+          "note": "内置 Flex、Grid 与 Pages，可以排布控件并切换页面；由 tcell 绘制终端单元格。"
+        },
+        "tui_widgets": {
+          "value": "yes",
+          "note": "内置表单、表格、树、列表和文本区，无需另外添加控件包。"
+        },
+        "tui_input": {
+          "value": "yes",
+          "note": "处理键盘和鼠标事件；鼠标默认关闭，需调用 EnableMouse 且终端支持。"
+        },
+        "tui_testing": {
+          "value": "yes",
+          "note": "通过 Application.SetScreen 接入 tcell 的模拟屏幕，可注入输入并检查绘制内容，不需要真实终端。"
+        },
+        "tui_web": {
+          "value": "unknown",
+          "note": "官方包文档面向本地终端，没有确认浏览器运行目标；模拟屏幕是测试用，不是 Web 部署。"
+        }
+      },
+      "sources": [
+        "https://github.com/rivo/tview/blob/v0.42.0/LICENSE.txt",
+        "https://github.com/rivo/tview/blob/v0.42.0/go.mod",
+        "https://github.com/rivo/tview/blob/v0.42.0/README.md",
+        "https://pkg.go.dev/github.com/rivo/tview@v0.42.0",
+        "https://pkg.go.dev/github.com/gdamore/tcell/v2@v2.8.1#NewSimulationScreen"
+      ]
     }
   ]
 }
