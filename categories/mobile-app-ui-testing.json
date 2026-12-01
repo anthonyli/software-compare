@@ -346,6 +346,66 @@
         "https://developer.android.com/develop/ui/compose/testing/synchronization",
         "https://github.com/android/android-test/blob/main/espresso/LICENSE"
       ]
+    },
+    {
+      "id": "xctest-ui-automation",
+      "name": "XCTest UI Testing (XCUIAutomation)",
+      "official_url": "https://developer.apple.com/documentation/xcuiautomation",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "随 Apple Xcode SDK 提供",
+      "pricing_model": "随 Xcode 免费",
+      "prices": [],
+      "summary": "Apple 的原生应用 UI 测试方案。用 XCTest 与 XCUIAutomation 操作界面、断言状态，可在 iOS 模拟器和已签名配置的 iPhone 上运行。",
+      "price_summary": "XCTest UI 测试随 Xcode 提供，不单独收费。免费 Apple 账户可通过 Personal Team 在自己的设备上开发测试，商店发布和云真机另计。",
+      "free_tier_limits": "本地需要兼容的 Mac、Xcode 与目标 iOS 运行环境。免费 Personal Team 的设备描述文件七天后到期，届时需重新构建并安装；另有设备和 App ID 数量限制。",
+      "features": {
+        "local_workflow": {
+          "value": "yes",
+          "note": "在 Xcode UI 测试目标中编写 XCTest 测试；Swift Testing 单元测试不能替代这套 UI 自动化 API。"
+        },
+        "android_emulator": {
+          "value": "no",
+          "note": "不支持 Android 模拟器。"
+        },
+        "android_device": {
+          "value": "no",
+          "note": "不支持 Android 真机。"
+        },
+        "ios_simulator": {
+          "value": "yes",
+          "note": "选择已安装兼容运行时的 iOS 模拟器作为测试目标。"
+        },
+        "ios_device": {
+          "value": "yes",
+          "note": "真机需与 Mac 配对并完成开发签名、描述文件配置；免费 Personal Team 的签名期限与分发限制仍适用。"
+        },
+        "hybrid_webview": {
+          "value": "partial",
+          "note": "webViews 可查询应用内 WebView，网页内容以系统暴露的可访问元素为限，不提供通用 DOM 或浏览器上下文。"
+        },
+        "element_locators": {
+          "value": "yes",
+          "note": "XCUIElementQuery 可按可访问性标识符、标签、元素类型等定位界面。"
+        }
+      },
+      "sources": [
+        "https://developer.apple.com/documentation/xcode/testing",
+        "https://developer.apple.com/documentation/xcode/adding-tests-to-your-xcode-project",
+        "https://developer.apple.com/documentation/xcuiautomation",
+        "https://developer.apple.com/documentation/xcuiautomation/xcuielementquery/element",
+        "https://developer.apple.com/documentation/xcuiautomation/xcuielementtypequeryprovider/webviews",
+        "https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices",
+        "https://developer.apple.com/help/account/basics/about-your-developer-account/"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
     }
   ]
 }
