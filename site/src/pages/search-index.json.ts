@@ -11,6 +11,8 @@ export const GET: APIRoute = () => {
     c.products.map((p) => {
       const summary = cleanPublicText(p.summary) || p.category_name;
       const names = catPair(c.slug, p.category_name);
+      const lan = c.slug === "3d-print-slicers" ? p.features.lan_transfer : undefined;
+      const lanNote = lan?.value === "yes" ? cleanPublicText(lan.note) : "";
       return {
         id: p.id,
         name: p.name,
@@ -31,6 +33,9 @@ export const GET: APIRoute = () => {
           : {}),
         ...(c.slug === "web-analytics" && p.features.self_host?.value === "yes"
           ? { web_analytics_self_hosted: true }
+          : {}),
+        ...(lan?.value === "yes"
+          ? { slicer_lan_transfer: true, slicer_lan_note: lanNote, slicer_lan_note_en: tr(lanNote) }
           : {}),
       };
     }),
