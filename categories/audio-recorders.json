@@ -467,6 +467,97 @@
         "https://github.com/sonosaurus/sonobus/blob/1.7.2/LICENSE",
         "https://github.com/sonosaurus/sonobus/blob/1.7.2/LICENSE_EXCEPTION"
       ]
+    },
+    {
+      "id": "apple-voice-memos",
+      "name": "Apple Voice Memos",
+      "official_url": "https://apps.apple.com/us/app/voice-memos/id1069512134",
+      "github_url": null,
+      "platforms": [
+        "macOS",
+        "iOS",
+        "iPadOS",
+        "watchOS"
+      ],
+      "open_source": false,
+      "license": "随 Apple 系统提供",
+      "pricing_model": "免费",
+      "price_summary": "语音备忘录本身免费；使用 iCloud 同步时受账户存储空间限制。",
+      "summary": "Apple 的麦克风录音工具，适合录语音、讲座或随手捕捉想法。可裁剪、替换片段和分享。",
+      "free_tier_limits": "同一 Apple 账户启用语音备忘录的 iCloud 同步后，录音会在支持设备上更新；其他设备录制的内容不会出现在 Apple Watch 上。Mac 可将录音拖到访达另存副本。",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "collected_at": "2026-12-01",
+      "features": {
+        "microphone": {
+          "value": "yes",
+          "note": "使用设备麦克风、兼容耳机或外接麦克风；Mac 录立体声需立体声输入。"
+        },
+        "app_audio": {
+          "value": "unknown",
+          "note": "官方录音指南以麦克风为输入，未确认可独立选择其他应用的音频。"
+        },
+        "system_audio": {
+          "value": "unknown",
+          "note": "未确认可直接录制全部系统声音；外接输入不是系统音频采集。"
+        },
+        "broadcast": {
+          "value": "no",
+          "note": "可分享已录制文件，不提供直播推流。"
+        }
+      },
+      "sources": [
+        "https://apps.apple.com/us/app/voice-memos/id1069512134",
+        "https://support.apple.com/en-euro/guide/voice-memos/vmaa4b813415/4.0/mac/27",
+        "https://support.apple.com/en-ie/guide/voice-memos/vmac7e39c22e/mac",
+        "https://support.apple.com/en-ie/guide/voice-memos/vma6cc4d0571/mac",
+        "https://support.apple.com/en-sg/108306"
+      ]
+    },
+    {
+      "id": "windows-sound-recorder",
+      "name": "Windows Sound Recorder",
+      "official_url": "https://support.microsoft.com/en-us/windows/apps/sound-recorder-app-for-windows-faq",
+      "github_url": null,
+      "platforms": [
+        "Windows"
+      ],
+      "open_source": false,
+      "license": "随 Microsoft Windows 提供",
+      "pricing_model": "免费",
+      "price_summary": "Microsoft Store 提供免费下载；录音应用不按时长订阅。",
+      "summary": "Windows 11 录音机，用于从麦克风录音、暂停、继续、重命名和分享。",
+      "free_tier_limits": "Microsoft 官方 FAQ 列明每个录音文件最多三小时；录音保存在应用中，卸载会删除录音。重要音频先分享或复制备份。",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "collected_at": "2026-12-01",
+      "features": {
+        "microphone": {
+          "value": "yes",
+          "note": "需要开启 Windows 的应用麦克风访问权限。"
+        },
+        "app_audio": {
+          "value": "unknown",
+          "note": "官方 FAQ 未确认按应用选择声音来源。"
+        },
+        "system_audio": {
+          "value": "unknown",
+          "note": "设备输入与全部系统声音不是一回事，未确认内置系统声音录制。"
+        },
+        "broadcast": {
+          "value": "no",
+          "note": "支持分享已有录音，不提供直播推流。"
+        }
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/windows/apps/sound-recorder-app-for-windows-faq",
+        "https://apps.microsoft.com/detail/9wzdncrfhwkn?gl=US&hl=en-US",
+        "https://support.microsoft.com/en-us/windows/hardware/drivers/fix-microphone-problems"
+      ]
     }
   ]
 }
