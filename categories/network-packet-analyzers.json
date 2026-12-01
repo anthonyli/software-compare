@@ -130,6 +130,117 @@
         "https://github.com/the-tcpdump-group/tcpdump/blob/master/LICENSE",
         "https://github.com/the-tcpdump-group/tcpdump/blob/master/tcpdump.1.in"
       ]
+    },
+    {
+      "id": "termshark",
+      "name": "Termshark",
+      "official_url": "https://termshark.io/",
+      "github_url": "https://github.com/gcla/termshark",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "FreeBSD",
+        "Android（Termux）"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "TShark 的交互式终端界面，可在没有桌面窗口时读捕获文件并做常规协议排障。",
+      "price_summary": "MIT 开源，软件免费；解析与实时采集依赖另装的 TShark。",
+      "free_tier_limits": "在自有或获授权的环境诊断。实时采集依赖 TShark 及系统捕获权限；安卓分发对应 Termux，不代表所有手机都能实时捕获。",
+      "prices": [],
+      "features": {
+        "live_capture": {
+          "value": "yes",
+          "note": "可在 TShark 获准采集的网络接口上查看实时数据。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "可离线打开本地 PCAP 文件。"
+        },
+        "capture_filter": {
+          "value": "yes",
+          "note": "实时采集前的捕获过滤与采集后查看的显示过滤分开，和 TShark 的处理方式一致。"
+        },
+        "protocols": {
+          "value": "yes",
+          "note": "借助 TShark 显示协议树和字节细节；不覆盖 TShark 全部功能。"
+        },
+        "gui": {
+          "value": "partial",
+          "note": "提供交互式终端界面，不是独立的桌面图形窗口。"
+        },
+        "cli": {
+          "value": "yes",
+          "note": "从终端启动，可传入捕获文件或接口；主要交互仍在终端界面。"
+        }
+      },
+      "sources": [
+        "https://termshark.io/",
+        "https://github.com/gcla/termshark",
+        "https://github.com/gcla/termshark/blob/master/docs/UserGuide.md",
+        "https://github.com/gcla/termshark/blob/master/LICENSE"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "windows-pktmon",
+      "name": "Windows Packet Monitor (Pktmon)",
+      "official_url": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/pktmon/pktmon",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "Windows Server"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "系统内置",
+      "summary": "Windows 自带的跨网络组件诊断工具，用于排查网络栈中的数据包路径和丢包。",
+      "price_summary": "兼容 Windows 系统已附带，无单独购买；不代表 Windows 系统许可免费。",
+      "free_tier_limits": "系统版本和可用能力以 Microsoft 文档为准。独立命令行与 Windows Admin Center 可选扩展分开。",
+      "prices": [],
+      "features": {
+        "live_capture": {
+          "value": "yes",
+          "note": "可在 Windows 网络栈的多个组件采集，适合排查本机或虚拟化网络中的丢包。"
+        },
+        "offline": {
+          "value": "partial",
+          "note": "可离线读取本工具的 ETL 日志并转换 PCAPNG；深入分析通常在其他工具中完成，转换可能丢弃原有元数据。"
+        },
+        "capture_filter": {
+          "value": "yes",
+          "note": "Microsoft 文档列出按地址、端口和协议筛选；限制以系统版本为准。"
+        },
+        "protocols": {
+          "value": "partial",
+          "note": "有网络栈组件和丢包上下文，不是 Wireshark 那样的通用交互协议解析器。"
+        },
+        "gui": {
+          "value": "partial",
+          "note": "本体是命令行；Windows Admin Center 另有可选浏览器界面扩展。"
+        },
+        "cli": {
+          "value": "yes",
+          "note": "系统附带独立命令行工具，用于诊断、记录统计和转换日志。"
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows-server/networking/technologies/pktmon/pktmon",
+        "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/pktmon",
+        "https://learn.microsoft.com/en-us/windows-server/networking/technologies/pktmon/pktmon-pcapng-support",
+        "https://learn.microsoft.com/en-us/windows-server/networking/technologies/pktmon/pktmon-wac-extension"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
     }
   ]
 }

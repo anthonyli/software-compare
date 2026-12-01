@@ -16,3 +16,22 @@ test('packet analyzer category and product boundaries in both languages and widt
   }
  }
 });
+
+for (const width of [1280, 390]) {
+ test(`terminal and built-in diagnostics keep their scope at ${width}px`, async ({page}) => {
+  await page.setViewportSize({width,height:900});
+  for(const [id, zh, en] of [
+   ['termshark','不是独立的桌面图形窗口','not a standalone desktop GUI window'],
+   ['windows-pktmon','另有可选浏览器界面扩展','separate optional browser-based extension'],
+  ]) {
+   await page.goto('/c/network-packet-analyzers/');
+   const list=page.locator(width===1280?'#matrix':'#card-list');
+   await list.locator(`a[href="/p/network-packet-analyzers/${id}/"]:visible`).first().click();
+   await page.locator('[data-lang="zh-CN"]').click();
+   await expect(page.locator('.feature-row').nth(4).locator('p .t-zh')).toContainText(zh);
+   await page.locator('[data-lang="en"]').click();
+   await expect(page.locator('.feature-row').nth(4).locator('p .t-en')).toContainText(en);
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  }
+ });
+}
