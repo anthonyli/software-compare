@@ -7,7 +7,7 @@ const category = read('categories/git-clients.json');
 
 test('Git client products preserve price, platform and workflow boundaries', () => {
   const [desktop, fork, cola] = category.products;
-  assert.deepEqual(category.products.map(product => product.id), ['github-desktop', 'fork-git-client', 'git-cola']);
+  assert.deepEqual(category.products.map(product => product.id), ['github-desktop', 'fork-git-client', 'git-cola', 'sourcetree', 'gitbutler']);
   assert.deepEqual(desktop.platforms, ['Windows', 'macOS']);
   assert.equal(desktop.license, 'MIT');
   assert.equal(desktop.features.interactive_rebase.value, 'partial');
@@ -37,4 +37,24 @@ test('Git client data has English translations for all public Chinese copy', () 
     : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : [];
   const { category_name_zh, ...translatable } = category;
   for (const label of strings(translatable).filter(value => /[\u4e00-\u9fff]/.test(value))) assert.ok(en[label], label);
+});
+
+test('Sourcetree and GitButler keep free downloads separate from open-source status', () => {
+  const byId = Object.fromEntries(category.products.map(product => [product.id, product]));
+  const sourcetree = byId.sourcetree;
+  assert.deepEqual(sourcetree.platforms, ['Windows', 'macOS']);
+  assert.equal(sourcetree.open_source, false);
+  assert.equal(sourcetree.pricing_model, '完全免费');
+  assert.equal(sourcetree.features.interactive_rebase.value, 'yes');
+  assert.equal(sourcetree.features.merge_conflict_resolution.value, 'partial');
+  const gitbutler = byId.gitbutler;
+  assert.equal(gitbutler.license, 'FSL-1.1-MIT');
+  assert.equal(gitbutler.open_source, false);
+  assert.equal(gitbutler.pricing_model, '完全免费');
+  assert.equal(gitbutler.features.partial_staging.value, 'partial');
+  assert.equal(gitbutler.features.interactive_rebase.value, 'partial');
+  assert.match(gitbutler.free_tier_limits, /公开满两年后才附加 MIT 授权/);
+  assert.match(gitbutler.features.local_branches.note, /不是多个独立工作树/);
+  assert.match(gitbutler.features.partial_staging.note, /CLI 和 TUI/);
+  assert.match(gitbutler.features.pull_request_workflow.note, /仍需远端授权/);
 });
