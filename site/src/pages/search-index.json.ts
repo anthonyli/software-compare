@@ -29,6 +29,9 @@ export const GET: APIRoute = () => {
         ...(c.slug === "screenshot-tools" && p.features.scrolling_capture?.value === "yes"
           ? { scrolling_capture: true }
           : {}),
+        ...(c.slug === "web-analytics" && p.features.self_host?.value === "yes"
+          ? { web_analytics_self_hosted: true }
+          : {}),
       };
     }),
   );

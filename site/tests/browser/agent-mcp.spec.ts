@@ -25,6 +25,18 @@ for (const protocolVersion of ['2026-07-28', '2025-11-25']) {
       expect(en.structuredContent).toMatchObject({ results: [{ category: 'Web analytics' }] });
       const chinese = await client.callTool({ name: 'search_software', arguments: { query: '网站统计', limit: 2 } });
       expect(chinese.structuredContent).toMatchObject({ results: [{ category: '网站统计' }, { category: '网站统计' }] });
+      for (const [query, lang, category] of [
+        ['找几个支持自建的网站统计工具', 'zh', '网站统计'],
+        ['Find some self-hosted web analytics tools', 'en', 'Web analytics'],
+      ]) {
+        const facet = await client.callTool({ name: 'search_software', arguments: { query, lang, limit: 8 } });
+        expect(facet.isError).not.toBe(true);
+        const output = facet.structuredContent as { results: Array<{ name: string; category: string }> };
+        expect(output.results.every(row => row.category === category)).toBe(true);
+        const names = output.results.map(row => row.name);
+        expect(names).toEqual(expect.arrayContaining(['Umami', 'Matomo', 'GoatCounter']));
+        expect(names).not.toContain('Cloudflare Web Analytics');
+      }
       const empty = await client.callTool({ name: 'search_software', arguments: { query: 'zzzwzzzznoresults' } });
       expect(empty.structuredContent).toEqual({ results: [] });
       const invalid = await client.callTool({ name: 'search_software', arguments: { query: 'Umami', limit: 99 } }).catch(() => ({ isError: true }));
