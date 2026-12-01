@@ -371,6 +371,68 @@
       "github_stars": null,
       "latest_release": null,
       "latest_release_date": null
+    },
+    {
+      "id": "ideamaker",
+      "name": "ideaMaker",
+      "official_url": "https://www.raise3d.com/ideamaker/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Raise3D 专有许可",
+      "pricing_model": "完全免费",
+      "summary": "Raise3D 的桌面切片器，可做本地 G-code、手工支撑和双挤出机切片，也可为第三方机型导入模板。",
+      "price_summary": "桌面切片器免费下载使用，整套软件受 Raise3D 专有许可约束；随附开源组件不代表整体开源。",
+      "free_tier_limits": "可导入 STL、OBJ、3MF 并导出 G-code；本地导出是独立流程，RaiseCloud 等在线服务不计入。",
+      "prices": [
+        {
+          "plan": "免费桌面版",
+          "price": 0,
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_export": {
+          "value": "yes",
+          "note": "桌面切片后可把 G-code 保存到本机，再通过 U 盘或 SD 卡交给打印机，不必先上传云端。"
+        },
+        "third_party_profiles": {
+          "value": "yes",
+          "note": "可添加第三方机型并导入对应打印模板；需要核对机型参数与 G-code 兼容性，不代表任意打印机都可用。"
+        },
+        "support_control": {
+          "value": "yes",
+          "note": "可手动添加、移除或调整支撑柱；不是只能依赖自动支撑。"
+        },
+        "multi_material": {
+          "value": "yes",
+          "note": "兼容双挤出机可为不同模型部分、支撑或底座指定挤出机；材料组合取决于硬件和耗材。"
+        },
+        "lan_transfer": {
+          "value": "yes",
+          "note": "可通过同一网络的 WLAN 上传到兼容 Raise3D 打印机；也可配置 OctoPrint 或 Repetier 主机。RaiseCloud 是单独的云端路径。"
+        }
+      },
+      "sources": [
+        "https://www.raise3d.com/download/",
+        "https://www.raise3d.com/legal/software-application-end-user-license-agreement/",
+        "https://support.raise3d.com/General-Question/what-are-the-file-types-in-ideamaker-14-397.html",
+        "https://support.raise3d.com/ideaMaker/8-2-add-duplicate-printer-15-2066.html",
+        "https://support.raise3d.com/ideaMaker/4-2-7-support-15-826.html",
+        "https://support.raise3d.com/ideaMaker/6-4-advanced-settings-15-465.html",
+        "https://support.raise3d.com/ideaMaker/3-4-overview-15-1929.html",
+        "https://support.raise3d.com/ideaMaker/3-4-2-1-upload-the-gcode-files-15-1932.html"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
     }
   ]
 }
