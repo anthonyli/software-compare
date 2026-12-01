@@ -409,6 +409,78 @@
       ]
     },
     {
+      "id": "stripe-managed-payments",
+      "name": "Stripe Managed Payments",
+      "official_url": "https://docs.stripe.com/payments/managed-payments",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "付费",
+      "summary": "Stripe 为合资格数字产品提供的 MoR 服务，与普通 Stripe Payments 分开。中国香港在卖家地区名单内，中国大陆不在列。",
+      "price_summary": "每笔成功交易按含适用间接税的总额收 3.5% MoR 费，另加对应支付处理费；订阅可能另收 Stripe Billing 费用。",
+      "prices": [
+        {
+          "plan": "Managed Payments 标准费",
+          "price": "3.5% + 支付处理费",
+          "currency": null,
+          "period": "成功交易",
+          "note": "3.5% 以含税总额计算；支付方式和商户地区决定处理费。适用时另有跨境及货币转换费用，不能把 3.5% 当作总费率。"
+        }
+      ],
+      "free_tier_limits": "买家可支付不代表卖家可开户；卖家的所得税仍需自行处理。Lemon Squeezy 计划于 2026 年 12 月 2 日向合资格店铺提供迁移工具。多数卡订阅可迁移，PayPal 订阅需重新购买；店铺、下载文件和授权密钥不会一并迁移。",
+      "features": {
+        "mor": {
+          "value": "yes",
+          "note": "仅对符合产品与交易条件的订单担任法定销售方，并处理适用的销售税等间接税。"
+        },
+        "cn_individual": {
+          "value": "no",
+          "note": "以中国大陆作为商家所在地不在当前名单内；买家的所在地并不是个人卖家的开户资格。"
+        },
+        "cn_business": {
+          "value": "no",
+          "note": "中国大陆商家所在地不在当前名单内；中国香港在列，但仍须符合资格并通过审核。"
+        },
+        "review": {
+          "value": "yes",
+          "note": "Stripe 审核商家所在地、业务类型和数字商品资格。仅限直接接入，不支持 Connect 平台、Express 或由平台控制的账号。"
+        },
+        "payouts": {
+          "value": "unknown",
+          "note": "不能从中国香港商家资格或普通 Stripe 提现规则推断此服务可结算到中国大陆银行；相关路径未核实。"
+        },
+        "recurring": {
+          "value": "yes",
+          "note": "合资格订阅使用 Stripe Billing，买家地区、币种和付款方式会影响可用性；PayPal 旧订阅不能直接迁移。"
+        },
+        "alipay": {
+          "value": "unknown",
+          "note": "Managed Payments 专用付款方式表未列支付宝；不能沿用普通 Stripe Payments 的钱包支持。"
+        },
+        "wechat_pay": {
+          "value": "unknown",
+          "note": "Stripe 的介绍举例提到微信支付，但该产品的专用付款方式表未列出，实际可用范围尚未核实。"
+        }
+      },
+      "sources": [
+        "https://docs.stripe.com/payments/managed-payments",
+        "https://docs.stripe.com/payments/managed-payments/eligibility",
+        "https://support.stripe.com/questions/stripe-managed-payments-pricing-and-payment-methods",
+        "https://docs.stripe.com/payments/managed-payments/how-it-works#payment-method-availability",
+        "https://docs.lemonsqueezy.com/migration",
+        "https://docs.lemonsqueezy.com/migration/faq",
+        "https://docs.lemonsqueezy.com/migration/comparison"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知"
+    },
+    {
       "id": "paypal-china",
       "name": "PayPal（中国大陆卖家）",
       "official_url": "https://www.paypal.cn/portal/landing/individual-seller-baidu",

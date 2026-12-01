@@ -18,3 +18,19 @@ test('payment eligibility, transaction fees and illustrations render bilingually
  await page.goto('/p/international-payments/dodo-payments/');await expect(page.locator('body')).toContainText('4% + USD 0.40');await expect(page.locator('body')).not.toContainText('$4%');await expect(page.locator('body')).toContainText('income-tax');
  await page.screenshot({path:'../docs/design/previews/payment-page-detail.png'});
 });
+
+for(const width of [1280,390]){
+ test(`Stripe MoR signup boundaries and extra fees at ${width}px`,async({page})=>{
+  await page.setViewportSize({width,height:900});
+  await page.goto('/c/international-payments/');
+  const list=page.locator(width===1280?'#matrix':'#card-list');
+  await expect(list.locator('[data-product-id="stripe-payments"]')).toBeVisible();
+  await list.locator('a[href="/p/international-payments/stripe-managed-payments/"]:visible').first().click();
+  for(const [lang, cls, note] of [['zh-CN','zh','中国香港在列'],['en','en','Hong Kong is listed']]){
+   await page.locator(`[data-lang="${lang}"]`).click();
+   await expect(page.locator('.feature-row').nth(2).locator(`p .t-${cls}`)).toContainText(note);
+   await expect(page.locator('body')).toContainText('3.5%');
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  }
+ });
+}
