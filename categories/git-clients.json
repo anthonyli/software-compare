@@ -405,6 +405,65 @@
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": null
+    },
+    {
+      "id": "tortoisegit",
+      "name": "TortoiseGit",
+      "official_url": "https://tortoisegit.org/",
+      "github_url": "https://github.com/TortoiseGit/TortoiseGit",
+      "platforms": [
+        "Windows"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0",
+      "pricing_model": "完全免费",
+      "summary": "把 Git 操作放进 Windows 资源管理器右键菜单的开源客户端，可直接查看文件状态、提交和管理分支。",
+      "price_summary": "完全免费，可用于个人和商业环境。",
+      "free_tier_limits": "仅支持 Windows 10 及以上，需另装 Git，官方推荐 Git for Windows。安装需要管理员权限和 Visual C++ 运行库。",
+      "prices": [
+        {
+          "plan": "个人与商用",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_branches": {
+          "value": "yes",
+          "note": "在资源管理器右键菜单打开相关对话框，可创建本地分支、切换、提交与合并。"
+        },
+        "partial_staging": {
+          "value": "partial",
+          "note": "片段暂存需开启实验功能，可按差异块或行选择，不是默认工作流。"
+        },
+        "interactive_rebase": {
+          "value": "yes",
+          "note": "交互式变基支持选取、跳过、编辑或压缩提交；保留合并提交时，重新排序受限。"
+        },
+        "merge_conflict_resolution": {
+          "value": "yes",
+          "note": "随附三栏 TortoiseGitMerge，可查看两边的变更并编辑解决冲突。"
+        },
+        "pull_request_workflow": {
+          "value": "unknown",
+          "note": "Request Pull 生成请求合入的文本摘要，不等于在 GitHub 等托管平台创建或审阅 PR。未核实应用内托管平台 PR 流程。"
+        }
+      },
+      "sources": [
+        "https://tortoisegit.org/about/",
+        "https://tortoisegit.org/docs/tortoisegit/tgit-intro-install.html",
+        "https://github.com/TortoiseGit/TortoiseGit",
+        "https://github.com/TortoiseGit/TortoiseGit/blob/master/src/Resources/TortoiseProcENG.rc",
+        "https://gitlab.com/tortoisegit/tortoisegit/-/blob/c0b22a9c3ab6d4337020e370de4074576457845a/Languages/Tortoise_sl.po",
+        "https://tortoisegit.org/docs/tortoisegit/tgit-dug-rebase.html",
+        "https://tortoisegit.org/docs/tortoisegitmerge/tmerge-dug-conflicts.html",
+        "https://tortoisegit.org/docs/tortoisegit/tgit-dug-patch.html#tgit-dug-patch-request-pull"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
     }
   ]
 }

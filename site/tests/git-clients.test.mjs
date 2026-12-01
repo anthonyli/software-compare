@@ -7,7 +7,7 @@ const category = read('categories/git-clients.json');
 
 test('Git client products preserve price, platform and workflow boundaries', () => {
   const [desktop, fork, cola] = category.products;
-  assert.deepEqual(category.products.map(product => product.id), ['github-desktop', 'fork-git-client', 'git-cola', 'sourcetree', 'gitbutler', 'gitkraken-desktop', 'smartgit']);
+  assert.deepEqual(category.products.map(product => product.id), ['github-desktop', 'fork-git-client', 'git-cola', 'sourcetree', 'gitbutler', 'gitkraken-desktop', 'smartgit', 'tortoisegit']);
   assert.deepEqual(desktop.platforms, ['Windows', 'macOS']);
   assert.equal(desktop.license, 'MIT');
   assert.equal(desktop.features.interactive_rebase.value, 'partial');
@@ -75,4 +75,21 @@ test('GitKraken and SmartGit distinguish repository scope from license eligibili
     assert.equal(product.prices.length, 1);
     assert.equal(product.prices[0].price, '免费');
   }
+});
+
+test('TortoiseGit distinguishes Explorer integration, experimental staging, and hosted pull requests', () => {
+  const product = category.products.find(product => product.id === 'tortoisegit');
+  assert.deepEqual(product.platforms, ['Windows']);
+  assert.equal(product.open_source, true);
+  assert.equal(product.license, 'GPL-2.0');
+  assert.equal(product.pricing_model, '完全免费');
+  assert.match(product.price_summary, /个人和商业环境/);
+  assert.match(product.free_tier_limits, /Windows 10.*另装 Git/);
+  assert.equal(product.features.partial_staging.value, 'partial');
+  assert.match(product.features.partial_staging.note, /实验功能/);
+  assert.equal(product.features.interactive_rebase.value, 'yes');
+  assert.match(product.features.merge_conflict_resolution.note, /三栏 TortoiseGitMerge/);
+  assert.equal(product.features.pull_request_workflow.value, 'unknown');
+  assert.match(product.features.pull_request_workflow.note, /文本摘要.*不等于/);
+  assert.equal(product.latest_release, null);
 });
