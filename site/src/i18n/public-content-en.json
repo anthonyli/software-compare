@@ -1,4 +1,12 @@
 {
+  "用 ReactLynx 等前端工具编写跨端界面，由 Lynx 引擎在目标应用内渲染。适合嵌入现有 App，也可搭配应用框架创建新项目。": "Build cross-platform interfaces with ReactLynx and related tools. The Lynx engine renders them in a host app; embed in an existing app or pair it with an app framework for new projects.",
+  "Lynx 引擎与 ReactLynx 工具链免费开源；应用商店账号和第三方服务另计。": "The Lynx engine and ReactLynx toolchain are free and open source. Store accounts and third-party services are separate.",
+  "Lynx Explorer 只用于开发预览，不是可直接发布的应用。正式发布需要自己的应用宿主；iOS 本地构建仍需要 macOS 和 Xcode。": "Lynx Explorer is for development previews, not a publishable app. Production requires your own app host. Local iOS builds still require macOS and Xcode.",
+  "在 Android、iOS 和 HarmonyOS 原生宿主中加载 Lynx bundle；单个 bundle 不是 APK 或 IPA。": "Load a Lynx bundle in a native Android, iOS, or HarmonyOS host. A bundle by itself is not an APK or IPA.",
+  "ReactLynx 支持 Fast Refresh；修改宿主原生代码仍需要按平台重新构建。": "ReactLynx supports Fast Refresh. Native host code changes still require a platform rebuild.",
+  "可注册平台专用的 Native Modules 和原生元素；所需模块得在各目标平台分别实现或接入。": "Register platform-specific Native Modules and native elements. Required modules must be implemented or integrated for each target.",
+  "Lynx for Web 可在浏览器页面渲染 Lynx bundle；移动端原生模块不会自动移植。": "Lynx for Web renders Lynx bundles in browser pages. Mobile native modules are not automatically ported.",
+  "桌面另走 Lynxtron 宿主；官方示例列出 macOS 和 Windows，不把 Linux 作为已验证的发布目标。": "Desktop uses a separate Lynxtron host. Official examples cover macOS and Windows; Linux is not listed here as a verified release target.",
   "可自建的网站统计，包含流量来源、UTM、事件漏斗和真实访问的页面耗时。自建会话回放需配置 S3 兼容存储。": "Self-hostable web analytics with traffic sources, UTM attribution, event funnels, and real-user page timings. Self-hosted session replay requires S3-compatible storage.",
   "AGPL 社区版可免费自建。Cloud 按每月事件量和档位计费，Standard 有基础统计、漏斗和性能，Plus 增加回放。月付和年付的实际价格以结算为准。": "The AGPL Community Edition is free to self-host. Cloud charges by monthly event volume and tier. Standard includes analytics, funnels, and performance; Plus adds replay. Check checkout for the actual monthly or annual bill.",
   "Cloud 试用 14 天，需要付款方式。浏览、自定义事件、验证码和错误事件均计入跨项目的月事件量；回放另有配额。自建版没有订阅或平台回放配额，服务器和存储由部署方承担。": "The 14-day Cloud trial requires a payment method. Pageviews, custom events, CAPTCHA events, and errors count toward the monthly limit shared across projects; replay has a separate quota. Community Edition has no subscription or vendor replay quota; operators supply servers and storage.",

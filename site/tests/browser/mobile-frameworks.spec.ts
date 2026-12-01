@@ -28,3 +28,18 @@ test('Framework target and ecosystem boundaries across languages and widths',asy
   }
  }
 });
+
+for (const width of [1280, 390]) {
+ test(`Lynx explains the host requirement at ${width}px`, async ({page}) => {
+  await page.setViewportSize({width, height: 900});
+  await page.goto('/c/mobile-frameworks/');
+  const list = page.locator(width === 1280 ? '#matrix' : '#card-list');
+  await expect(list.locator('[data-product-id="lynx"]')).toBeVisible();
+  await list.locator('a[href="/p/mobile-frameworks/lynx/"]:visible').first().click();
+  for (const [lang, cls, desc] of [['zh-CN', 'zh', '不是 APK 或 IPA'], ['en', 'en', 'is not an APK or IPA']]) {
+   await page.locator(`[data-lang="${lang}"]`).click();
+   await expect(page.locator('.feature-row').first().locator(`p .t-${cls}`)).toContainText(desc);
+   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+ });
+}
