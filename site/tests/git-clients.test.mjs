@@ -7,7 +7,7 @@ const category = read('categories/git-clients.json');
 
 test('Git client products preserve price, platform and workflow boundaries', () => {
   const [desktop, fork, cola] = category.products;
-  assert.deepEqual(category.products.map(product => product.id), ['github-desktop', 'fork-git-client', 'git-cola', 'sourcetree', 'gitbutler']);
+  assert.deepEqual(category.products.map(product => product.id), ['github-desktop', 'fork-git-client', 'git-cola', 'sourcetree', 'gitbutler', 'gitkraken-desktop', 'smartgit']);
   assert.deepEqual(desktop.platforms, ['Windows', 'macOS']);
   assert.equal(desktop.license, 'MIT');
   assert.equal(desktop.features.interactive_rebase.value, 'partial');
@@ -57,4 +57,22 @@ test('Sourcetree and GitButler keep free downloads separate from open-source sta
   assert.match(gitbutler.features.local_branches.note, /不是多个独立工作树/);
   assert.match(gitbutler.features.partial_staging.note, /CLI 和 TUI/);
   assert.match(gitbutler.features.pull_request_workflow.note, /仍需远端授权/);
+});
+
+test('GitKraken and SmartGit distinguish repository scope from license eligibility', () => {
+  const byId = Object.fromEntries(category.products.map(product => [product.id, product]));
+  const kraken = byId['gitkraken-desktop'];
+  assert.match(kraken.price_summary, /本地仓库与公开远端.*私有远端需付费/);
+  assert.match(kraken.features.interactive_rebase.note, /不对合并提交/);
+  assert.match(kraken.free_tier_limits, /GitKraken\.dev/);
+  const smart = byId.smartgit;
+  assert.match(smart.free_tier_limits, /个人无偿非商业.*企业集成.*教育许可.*用途核验/);
+  assert.equal(smart.features.pull_request_workflow.value, 'partial');
+  assert.match(smart.features.merge_conflict_resolution.note, /内置三栏/);
+  for (const product of [kraken, smart]) {
+    assert.equal(product.open_source, false);
+    assert.deepEqual(product.platforms, ['Windows', 'macOS', 'Linux']);
+    assert.equal(product.prices.length, 1);
+    assert.equal(product.prices[0].price, '免费');
+  }
 });
