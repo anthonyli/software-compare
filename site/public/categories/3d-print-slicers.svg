@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Original illustration for Compare / 软件对比. No third-party marks. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none" role="img" aria-hidden="true">
+  <rect width="480" height="260" fill="#E9F2FC"/>
+  <rect width="480" height="260" fill="url(#wash-3d-print-slicers)" opacity="0.85"/>
+  <defs>
+    <linearGradient id="wash-3d-print-slicers" x1="0" y1="0" x2="480" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9F2FC" stop-opacity="0"/>
+      <stop offset="1" stop-color="#C7D7E8" stop-opacity="0.35"/>
+    </linearGradient>
+    <filter id="soft-3d-print-slicers" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#111111" flood-opacity="0.1"/>
+    </filter>
+    <pattern id="dots-3d-print-slicers" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="translate(18,16)">
+      <circle cx="1.2" cy="1.2" r="1.05" fill="#111111" opacity="0.35"/>
+    </pattern>
+  </defs>
+  <ellipse cx="41" cy="43" rx="70" ry="49" fill="#FFFFFF" opacity="0.35"/>
+  <ellipse cx="436" cy="205" rx="81" ry="52" fill="#FFFFFF" opacity="0.4"/>
+  <rect width="480" height="260" fill="url(#dots-3d-print-slicers)" opacity="0.45"/>
+  <g filter="url(#soft-3d-print-slicers)">
+    <rect x="97" y="43" width="245" height="166" rx="22" fill="#FFFFFF"/>
+    <path d="M121 76h197" stroke="#D9E4F1" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="125" cy="60" r="3" fill="#111111"/>
+    <circle cx="136" cy="60" r="3" fill="#7692B0"/>
+    <circle cx="147" cy="60" r="3" fill="#B9CEE4"/>
+    <path d="m223 141 58 25-58 25-58-25 58-25Z" fill="#D9E7F8"/>
+    <path d="m223 120 58 25-58 25-58-25 58-25Z" fill="#BBD0E9"/>
+    <path d="m223 99 58 25-58 25-58-25 58-25Z" fill="#F1F7FE" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+    <path d="m190 123 33 14 33-14m-56-5 23 10 23-10" stroke="#7897B7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m166 145 57 25 57-25m-114 21 57 25 57-25" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="307" y="119" width="82" height="88" rx="15" fill="#FFFFFF"/>
+    <rect x="323" y="136" width="50" height="14" rx="6" fill="#C9DCF3"/>
+    <path d="M324 164h39m-39 11h46m-46 11h27" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,260 @@
+{
+  "category_slug": "3d-print-slicers",
+  "category_name_zh": "3D 打印切片",
+  "collected_at": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "notes": "面向熔融丝材打印，比较把模型变成打印机文件的桌面工具，不比较建模、树脂打印或机器本身。保存切片文件、局域网传输和联网云端不是一回事。",
+  "features": [
+    {
+      "key": "local_export",
+      "label": "本地切片导出"
+    },
+    {
+      "key": "third_party_profiles",
+      "label": "第三方机型配置"
+    },
+    {
+      "key": "support_control",
+      "label": "指定支撑区域"
+    },
+    {
+      "key": "multi_material",
+      "label": "多材料切片"
+    },
+    {
+      "key": "lan_transfer",
+      "label": "局域网传输"
+    }
+  ],
+  "products": [
+    {
+      "id": "orcaslicer",
+      "name": "OrcaSlicer",
+      "official_url": "https://orcaslicer.com/",
+      "github_url": "https://github.com/OrcaSlicer/OrcaSlicer",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "AGPL-3.0",
+      "pricing_model": "完全免费",
+      "summary": "面向多品牌熔融丝材打印机的桌面切片工具，带机型配置、支撑涂绘和多材料设置。",
+      "price_summary": "核心切片工具免费开源；连接打印机或使用厂商云服务是独立能力。",
+      "free_tier_limits": "核心切片工具免费开源；连接打印机或使用厂商云服务是独立能力。",
+      "prices": [
+        {
+          "plan": "免费核心",
+          "price": 0,
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_export": {
+          "value": "yes",
+          "note": "用桌面程序生成并保存 G-code；支持的文件细节取决于所选机型。"
+        },
+        "third_party_profiles": {
+          "value": "yes",
+          "note": "列有 Bambu、Prusa、Voron、Creality 等机型配置；不代表适配所有机型。"
+        },
+        "support_control": {
+          "value": "yes",
+          "note": "提供支撑涂绘，可在模型上指定或阻挡支撑区域。"
+        },
+        "multi_material": {
+          "value": "yes",
+          "note": "提供多材料设置，实际换料方式要看已配置的硬件。"
+        },
+        "lan_transfer": {
+          "value": "yes",
+          "note": "官方列出 Klipper、PrusaLink 和 OctoPrint 集成。Bambu 的连接条件单独核对，不视为所有机型通用。"
+        }
+      },
+      "sources": [
+        "https://github.com/OrcaSlicer/OrcaSlicer",
+        "https://github.com/OrcaSlicer/OrcaSlicer/releases",
+        "https://github.com/OrcaSlicer/OrcaSlicer/wiki/",
+        "https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/general_settings/import_export.md"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null
+    },
+    {
+      "id": "prusaslicer",
+      "name": "PrusaSlicer",
+      "official_url": "https://www.prusa3d.com/p/prusaslicer/",
+      "github_url": "https://github.com/prusa3d/PrusaSlicer",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "AGPL-3.0",
+      "pricing_model": "完全免费",
+      "summary": "Prusa 维护的桌面切片器，兼顾自家设备与第三方配置；支持涂绘支撑和多材料。",
+      "price_summary": "桌面切片软件免费开源；不把另行提供的 EasyPrint 云端流程算作本地切片。",
+      "free_tier_limits": "桌面切片软件免费开源；不把另行提供的 EasyPrint 云端流程算作本地切片。",
+      "prices": [
+        {
+          "plan": "免费核心",
+          "price": 0,
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_export": {
+          "value": "yes",
+          "note": "可把切片文件导出到本机、SD 卡或 U 盘，不需要先连打印机。"
+        },
+        "third_party_profiles": {
+          "value": "yes",
+          "note": "可选部分第三方预设，也能导入或保存自定义机型配置。"
+        },
+        "support_control": {
+          "value": "yes",
+          "note": "可在模型表面涂绘支撑区域，也提供树状有机支撑。"
+        },
+        "multi_material": {
+          "value": "yes",
+          "note": "支持按区域涂绘材料、MMU 和多挤出机；单挤出机也可按层设置换料。"
+        },
+        "lan_transfer": {
+          "value": "yes",
+          "note": "可经 PrusaLink、Klipper 或 OctoPrint 向兼容设备传输；Prusa Connect 是另一个云端途径。"
+        }
+      },
+      "sources": [
+        "https://github.com/prusa3d/PrusaSlicer",
+        "https://www.prusa3d.com/p/prusaslicer/",
+        "https://help.prusa3d.com/article/export-sd-usb-flash-drive_120549",
+        "https://help.prusa3d.com/article/how-to-import-and-export-custom-profiles-in-prusaslicer_382766"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null
+    },
+    {
+      "id": "ultimaker-cura",
+      "name": "UltiMaker Cura",
+      "official_url": "https://ultimaker.com/software/ultimaker-cura/",
+      "github_url": "https://github.com/Ultimaker/Cura",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "LGPL-3.0",
+      "pricing_model": "完全免费",
+      "summary": "面向熔融丝材打印机的免费桌面切片器，可自定义机型，提供双挤出和细粒度支撑设置。",
+      "price_summary": "Cura 核心切片免费开源；UltiMaker Digital Factory 不等同于 Cura 本地功能。",
+      "free_tier_limits": "Cura 核心切片免费开源；UltiMaker Digital Factory 不等同于 Cura 本地功能。",
+      "prices": [
+        {
+          "plan": "免费核心",
+          "price": 0,
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_export": {
+          "value": "yes",
+          "note": "切片后可保存到本机或 U 盘；导出格式和打印机兼容性需核对。"
+        },
+        "third_party_profiles": {
+          "value": "yes",
+          "note": "官方提供自定义 FFF 机型流程，第三方硬件参数和支持由使用者或厂商确认。"
+        },
+        "support_control": {
+          "value": "yes",
+          "note": "可用支撑阻挡块排除区域，并调整支撑参数；不同于模型表面画笔。"
+        },
+        "multi_material": {
+          "value": "yes",
+          "note": "兼容双挤出硬件可用多颜色或材料，还可为不同支撑部分选挤出机。"
+        },
+        "lan_transfer": {
+          "value": "partial",
+          "note": "适配的 UltiMaker 机型可经 LAN 发送，Digital Factory 为云端途径；第三方机型不假定可直传。"
+        }
+      },
+      "sources": [
+        "https://github.com/Ultimaker/Cura",
+        "https://ultimaker.com/software/ultimaker-cura/",
+        "https://support.ultimaker.com/s/article/1667411002602",
+        "https://support.ultimaker.com/articles/Knowledge/1667417606331",
+        "https://support.ultimaker.com/articles/Knowledge/1667411043980"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null
+    },
+    {
+      "id": "bambu-studio",
+      "name": "Bambu Studio",
+      "official_url": "https://github.com/bambulab/BambuStudio",
+      "github_url": "https://github.com/bambulab/BambuStudio",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "AGPL-3.0",
+      "pricing_model": "完全免费",
+      "summary": "Bambu Lab 维护的桌面切片器，支持多材料和涂绘工具，核心切片与可选网络组件分开。",
+      "price_summary": "核心免费开源，可选 Bambu 网络插件依赖非自由库，不把它算作 AGPL 核心。",
+      "free_tier_limits": "核心免费开源，可选 Bambu 网络插件依赖非自由库，不把它算作 AGPL 核心。",
+      "prices": [
+        {
+          "plan": "免费核心",
+          "price": 0,
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_export": {
+          "value": "yes",
+          "note": "官方仓库明确不装网络插件也能切片，再经 SD 卡使用切片文件。"
+        },
+        "third_party_profiles": {
+          "value": "partial",
+          "note": "项目定位包括 Bambu 与其他打印机；第三方机器的预设、传输和兼容性应按机型核对。"
+        },
+        "support_control": {
+          "value": "yes",
+          "note": "支持手动涂绘支撑区域，具体生成结果还受支撑模式与模型影响。"
+        },
+        "multi_material": {
+          "value": "yes",
+          "note": "提供材料涂绘和多材料切片，实际使用取决于打印机和供料设备。"
+        },
+        "lan_transfer": {
+          "value": "partial",
+          "note": "网络传输是可选插件能力，具体局域网模式、账号和固件限制按对应机型核对；本地文件不依赖它。"
+        }
+      },
+      "sources": [
+        "https://github.com/bambulab/BambuStudio",
+        "https://github.com/bambulab/BambuStudio/releases",
+        "https://wiki.bambulab.com/en/software/bambu-studio/support-painting",
+        "https://blog.bambulab.com/agpl-compliance-of-bambu-studio/"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null
+    }
+  ]
+}
