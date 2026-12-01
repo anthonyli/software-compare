@@ -558,6 +558,94 @@
         "https://apps.microsoft.com/detail/9wzdncrfhwkn?gl=US&hl=en-US",
         "https://support.microsoft.com/en-us/windows/hardware/drivers/fix-microphone-problems"
       ]
+    },
+    {
+      "id": "fossify-voice-recorder",
+      "name": "Fossify Voice Recorder",
+      "official_url": "https://github.com/FossifyOrg/Voice-Recorder",
+      "github_url": "https://github.com/FossifyOrg/Voice-Recorder",
+      "platforms": [
+        "Android"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "免费开源",
+      "summary": "轻量 Android 麦克风录音器，支持离线使用、文件命名和快速录音小组件。",
+      "price_summary": "源码和 F-Droid 版本免费；官方仓库说明可离线运行且无广告。",
+      "free_tier_limits": "F-Droid 1.7.5 需要 Android 8.0 或更新版本，该渠道标记为 Beta。不是系统声音采集工具。",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "1.7.5",
+      "latest_release_date": null,
+      "collected_at": "2026-12-01",
+      "features": {
+        "microphone": {
+          "value": "yes",
+          "note": "使用 Android 设备麦克风；可用桌面小组件开始录音。"
+        },
+        "app_audio": {
+          "value": "unknown",
+          "note": "未确认可单独选择其他应用的播放音频。"
+        },
+        "system_audio": {
+          "value": "unknown",
+          "note": "公开说明主要是麦克风录音，未确认内置系统播放音频采集。"
+        },
+        "broadcast": {
+          "value": "no",
+          "note": "侧重离线录音，不提供直播推流。"
+        }
+      },
+      "sources": [
+        "https://github.com/FossifyOrg/Voice-Recorder",
+        "https://github.com/FossifyOrg/Voice-Recorder/releases/tag/1.7.5",
+        "https://f-droid.org/packages/org.fossify.voicerecorder/"
+      ]
+    },
+    {
+      "id": "dimowner-audio-recorder",
+      "name": "Audio Recorder (Dimowner)",
+      "official_url": "https://github.com/Dimowner/AudioRecorder",
+      "github_url": "https://github.com/Dimowner/AudioRecorder",
+      "platforms": [
+        "Android"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费开源",
+      "summary": "Android 开源录音器，支持麦克风、M4A 和 WAV；开发者 v2.5.0 新增受 Android 限制的播放音频采集。",
+      "price_summary": "源码与 F-Droid 构建免费；不同分发渠道的版本和功能可能不同。",
+      "free_tier_limits": "上游 v2.5.0 已添加系统播放音频模式；F-Droid 当前推荐 2.5.0。旧版不应视作有相同功能，普通录音与播放音频采集的系统要求不同。",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "v2.5.0",
+      "latest_release_date": null,
+      "collected_at": "2026-12-01",
+      "features": {
+        "microphone": {
+          "value": "yes",
+          "note": "普通录音可用设备麦克风，可设采样率和单声道或立体声。"
+        },
+        "app_audio": {
+          "value": "unknown",
+          "note": "未核实可在应用界面单独选定某个播放应用。"
+        },
+        "system_audio": {
+          "value": "partial",
+          "note": "v2.5.0 通过 Android 播放采集机制录制允许捕捉的声音。该机制需要 Android 10 起的系统接口与用户同意，不能录所有应用或受保护音频。"
+        },
+        "broadcast": {
+          "value": "no",
+          "note": "保存和分享录音文件，不提供直播推送。"
+        }
+      },
+      "sources": [
+        "https://github.com/Dimowner/AudioRecorder",
+        "https://github.com/Dimowner/AudioRecorder/releases/tag/v2.5.0",
+        "https://github.com/Dimowner/AudioRecorder/blob/v2.5.0/app/src/main/AndroidManifest.xml",
+        "https://f-droid.org/packages/com.dimowner.audiorecorder/",
+        "https://developer.android.com/media/platform/av-capture"
+      ]
     }
   ]
 }
