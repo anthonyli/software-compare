@@ -7,7 +7,7 @@ const category = read('../../categories/web-analytics.json');
 const [umami, cloudflare] = category.products;
 
 test('analytics compares Umami self-hosting, measured cloud limits, and Cloudflare events', () => {
-  assert.deepEqual(category.products.map((p) => p.id), ['umami', 'cloudflare-web-analytics', 'baidu-tongji', 'microsoft-clarity', 'google-analytics-4', 'matomo', 'plausible', 'fathom-analytics', 'posthog', 'vercel-web-analytics', 'goatcounter', '51la-v6', 'simple-analytics', 'pirsch', 'koko-analytics', 'openpanel-analytics']);
+  assert.deepEqual(category.products.map((p) => p.id), ['umami', 'cloudflare-web-analytics', 'baidu-tongji', 'microsoft-clarity', 'google-analytics-4', 'matomo', 'plausible', 'fathom-analytics', 'posthog', 'vercel-web-analytics', 'goatcounter', '51la-v6', 'simple-analytics', 'pirsch', 'koko-analytics', 'openpanel-analytics', 'swetrix']);
   assert.deepEqual(umami.prices.map((p) => p.price), ['0', '20', '0']);
   assert.match(umami.free_tier_limits, /1 个网站.*10 万事件.*6 个月/);
   assert.equal(umami.license, 'MIT');
