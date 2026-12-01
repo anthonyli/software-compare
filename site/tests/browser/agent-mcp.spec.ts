@@ -76,3 +76,24 @@ test('website offers a bilingual, copyable AI Agent setup on desktop and mobile'
     await expect(page.locator('pre')).toContainText('codex mcp add compare --url ');
   }
 });
+
+test('MCP returns verified LAN slicers with compatible-host notes', async ({ baseURL }) => {
+  const client = new Client({ name: 'compare-slicer-agent-test', version: '1.0.0' });
+  try {
+    await client.connect(new StreamableHTTPClientTransport(new URL('/api/mcp', baseURL)));
+    for (const [query, lang] of [
+      ['找几个支持局域网传输的 3D 打印切片软件', 'zh'],
+      ['find 3D print slicers that support LAN transfer', 'en'],
+    ] as const) {
+      const result = await client.callTool({ name: 'search_software', arguments: { query, lang, limit: 8 } });
+      expect(result.isError).not.toBe(true);
+      const { results } = result.structuredContent as { results: { name: string; summary: string }[] };
+      expect(results.map(x => x.name)).toEqual(['OrcaSlicer', 'PrusaSlicer']);
+      expect(results[0].summary).toContain('OctoPrint');
+      expect(results[1].summary).toContain('PrusaLink');
+      expect(results[1].summary).toContain(lang === 'en' ? 'compatible' : '兼容');
+    }
+  } finally {
+    await client.close();
+  }
+});

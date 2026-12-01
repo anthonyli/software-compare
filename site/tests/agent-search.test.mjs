@@ -25,3 +25,27 @@ test('catalog fallback keeps names, typos, other keywords and extra constraints 
     assert.deepEqual(searchAgentCatalog(index, query, 8), searchCatalog(index, query, 8), query);
   }
 });
+
+const slicers = prepareSearchIndex([
+  {name:'OrcaSlicer',slicer_lan_transfer:true},
+  {name:'PrusaSlicer',slicer_lan_transfer:true},
+  {name:'UltiMaker Cura',summary:'LAN transfer through supported setups'},
+  {name:'Creality Print',summary:'部分机型支持局域网传输'},
+  {name:'Unknown slicer'},
+  {name:'Unrelated product',summary:'支持局域网传输'},
+]);
+test('Agent slicer LAN questions use only verified yes ratings', () => {
+  for (const query of [
+    '找几个支持局域网传输的 3D 打印切片软件',
+    '找几个支持局域网传输的3D打印切片软件',
+    '有没有支持局域网传输的 3D 打印切片器？',
+    'Find 3D print slicers that support LAN transfer.',
+    '3D printing slicers with LAN transfer',
+  ]) {
+    assert.deepEqual(searchAgentCatalog(slicers, query, 8).map(x=>x.name), ['OrcaSlicer','PrusaSlicer'], query);
+    assert.deepEqual(searchAgentCatalog(slicers, query, 1).map(x=>x.name), ['OrcaSlicer'], query);
+  }
+  for (const query of ['OrcaSlicer','不需要局域网传输的 3D 打印切片器','3D print slicers with LAN transfer and Linux','3D print slicers without LAN transfer']) {
+    assert.deepEqual(searchAgentCatalog(slicers, query, 8), searchCatalog(slicers, query, 8), query);
+  }
+});
