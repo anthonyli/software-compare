@@ -11,13 +11,14 @@ test('website wrappers distinguish local app windows from distributable installe
   assert.equal(data.category_slug, 'website-to-desktop');
   assert.match(data.notes, /独立窗口、可分享的配置与可分发安装包是三件事.*不等于网页离线存档/);
   assert.deepEqual(data.features.map(({ key }) => key), keys);
-  assert.deepEqual(data.products.map(({ id }) => id), ['pake-cli', 'pake-app', 'webcatalog-desktop', 'unite-pro', 'pwabuilder']);
+  assert.deepEqual(data.products.map(({ id }) => id), ['pake-cli', 'pake-app', 'webcatalog-desktop', 'unite-pro', 'pwabuilder', 'safari-add-to-dock']);
   assert.deepEqual(data.products.map(p => keys.map(k => p.features[k].value)), [
     ['no','yes','yes','yes','yes','yes'],
     ['yes','no','yes','yes','partial','yes'],
     ['yes','unknown','paid','partial','unknown','partial'],
     ['yes','unknown','yes','yes','no','paid'],
     ['yes','unknown','partial','partial','partial','unknown'],
+    ['yes','unknown','yes','yes','no','unknown'],
   ]);
   for (const p of data.products) {
     assert.deepEqual(Object.keys(p.features), keys);
@@ -42,6 +43,7 @@ test('Pake distribution channels retain separate release, licensing, and pricing
     [false,'专有许可',null,null],
     [false,'专有许可','1.8.2','2026-11-17'],
     [true,'MIT',null,null],
+    [false,'随 Apple Safari 提供',null,null],
   ]);
   assert.match(cli.free_tier_limits, /Node\.js 22\.12\+.*不等于已签名或公证/);
   assert(cli.sources.some(s => s.endsWith('/LICENSE-EXCEPTION')));
@@ -70,4 +72,14 @@ test('PWABuilder is a public HTTPS PWA packager, not an arbitrary URL wrapper', 
   assert.match(en[p.free_tier_limits],/public HTTPS URL and a complete web app manifest.*macOS and Linux installers are not confirmed/);
   assert.match(en[p.features.webwrap_standalone_installer.note],/MSIX or AppX bundles.*test package is not a store release.*Partner Center/);
   assert.equal(p.features.webwrap_cli_creation.value,'unknown');
+});
+
+test('Safari web apps are macOS-local and do not keep sharing Safari cookies', () => {
+  const p = data.products.find(({ id }) => id === 'safari-add-to-dock');
+  assert.deepEqual(p.platforms, ['macOS']);
+  assert.match(en[p.price_summary], /macOS Sonoma 14 and later at no extra cost/);
+  assert.match(en[p.free_tier_limits], /copy the site’s current Safari cookies.*does not continue sharing history, cookies/);
+  assert.match(en[p.features.webwrap_custom_url.note], /without requiring a web app manifest/);
+  assert.equal(p.features.webwrap_standalone_installer.value, 'no');
+  assert.equal(p.features.webwrap_transfer.value, 'unknown');
 });

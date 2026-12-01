@@ -14,8 +14,8 @@ test('wrapper comparison keeps CLI, GUI and licensed distribution separate in bo
       await page.locator(locale).click();
       await expect(page.locator('h1')).toContainText(title);
       const products = page.locator(width === 1280 ? '#matrix' : '#card-list');
-      await expect(products.locator('[data-product-id]')).toHaveCount(5);
-      for (const id of ['pake-cli','pake-app','webcatalog-desktop','unite-pro','pwabuilder']) {
+      await expect(products.locator('[data-product-id]')).toHaveCount(6);
+      for (const id of ['pake-cli','pake-app','webcatalog-desktop','unite-pro','pwabuilder','safari-add-to-dock']) {
         await expect(products.locator(`[data-product-id="${id}"]`)).toBeVisible();
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -28,5 +28,20 @@ test('wrapper comparison keeps CLI, GUI and licensed distribution separate in bo
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       }
     }
+  }
+});
+
+test('Safari Add to Dock shows local-only scope on desktop and mobile in both languages', async ({ page }) => {
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto('/c/website-to-desktop/');
+    await page.locator('a[href="/p/website-to-desktop/safari-add-to-dock/"]:visible').first().click();
+    await expect(page).toHaveURL(/safari-add-to-dock\/$/);
+    await page.getByRole('button', { name: '中文', exact: true }).click();
+    await expect(page.locator('.price-panel .t-zh').filter({ hasText: 'macOS Sonoma 14 或更新版本内置' })).toBeVisible();
+    await expect(page.locator('.feature-list .t-zh').filter({ hasText: '不是面向第三方分发的安装包' })).toBeVisible();
+    await page.getByRole('button', { name: 'EN', exact: true }).click();
+    await expect(page.locator('.price-panel .t-en').filter({ hasText: 'macOS Sonoma 14 and later' })).toBeVisible();
+    await expect(page.locator('.feature-list .t-en').filter({ hasText: 'not a distributable installer' })).toBeVisible();
   }
 });
