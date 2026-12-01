@@ -893,5 +893,19 @@
   "有网络栈组件和丢包上下文，不是 Wireshark 那样的通用交互协议解析器。": "Provides network stack component and drop context, not a general-purpose interactive protocol dissector like Wireshark.",
   "本体是命令行；Windows Admin Center 另有可选浏览器界面扩展。": "The base tool is a CLI. Windows Admin Center offers a separate optional browser-based extension.",
   "系统附带独立命令行工具，用于诊断、记录统计和转换日志。": "An included standalone command-line tool for diagnostics, counters, and log conversion.",
-  "Android（Termux）": "Android (Termux)"
+  "Android（Termux）": "Android (Termux)",
+  "基于 PrusaSlicer 的开源桌面切片器，面向多品牌丝材打印机，侧重校准和细调参数。": "An open-source PrusaSlicer-based desktop slicer for filament printers from multiple brands, with calibration and fine-grained tuning.",
+  "桌面切片核心免费；无需订阅即可导出 G-code。网络传输取决于打印主机配置。": "The desktop slicer is free; G-code export does not require a subscription. Network uploads depend on the print host configuration.",
+  "本地生成 FFF 打印的 G-code。本表不比较其树脂打印输出。": "Generate FFF G-code locally. This comparison does not cover its resin printing output.",
+  "项目列出 Prusa、Voron、Creality 等品牌；先核对具体机型与对应配置。": "The project names Prusa, Voron, and Creality. Check the individual printer model and matching profile.",
+  "官方列出支撑材料、底筏和裙边；当前版本指定支撑区域的具体方式尚未核实。": "The project lists support material, rafts, and skirts. Methods for specifying support regions in the current release were not verified.",
+  "官方明确支持多挤出机的多材料切片；不代表支持任意自动换料系统。": "Multiple-extruder material slicing is documented. This does not imply compatibility with every automatic material changer.",
+  "可向启用 OctoPrint 兼容接口的 Moonraker 打印主机上传；并非直连任意局域网打印机。": "Sliced jobs can be uploaded to a Moonraker host with OctoPrint compatibility enabled. This is not direct LAN support for arbitrary printers.",
+  "创想三维的桌面切片器，支持本地导出、支撑涂绘和兼容机型的多色流程。": "Creality’s desktop slicer supports local export, support painting, and multicolor workflows on compatible printers.",
+  "公开桌面切片核心为 AGPL-3.0，可免费使用。本地导出不要求使用 Creality Cloud；云端账号、模型及服务不计入。": "The published AGPL-3.0 desktop slicing core is free to use. Local export does not require Creality Cloud; cloud accounts, models, and services are separate.",
+  "桌面切片后可将 G-code 导出到本机或 U 盘，不必先传到打印机。": "Export sliced G-code to a local drive or USB storage without first sending it to a printer.",
+  "官方教程主要覆盖创想三维机型；未核实当前版本内置第三方预设的范围。": "Official guides mainly cover Creality printers. The scope of third-party presets included in the current release was not verified.",
+  "官方界面说明列出支撑涂绘，可在模型上指定支撑。": "The official interface guide lists support painting for specifying supports on the model.",
+  "支持颜色涂绘和生成多色 G-code；实际换料取决于机型与 CFS 或多喷嘴等配置，不代表任意材料可混打。": "Color painting produces multicolor G-code. Actual changes depend on the printer and hardware such as CFS or multiple nozzles, not arbitrary material combinations.",
+  "Ender-3 V4 等型号明确支持局域网控制；不要把 Creality Cloud 远程打印当成局域网能力。": "Selected models such as the Ender-3 V4 document LAN control. Creality Cloud remote printing is a separate path."
 }
