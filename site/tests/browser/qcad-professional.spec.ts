@@ -10,7 +10,7 @@ test('QCAD Professional distinguishes license duration and DWG limits in both la
     await expect(page.locator('.price-panel .t-zh').filter({ hasText: '包含一年更新' })).toBeVisible();
     await expect(page.locator('.feature-list .t-zh').filter({ hasText: 'R9 和 R10 只读' })).toBeVisible();
     await page.getByRole('button', { name: 'EN', exact: true }).click();
-    await expect(page.locator('.price-panel .t-en').filter({ hasText: 'perpetual single-user license' })).toBeVisible();
+    await expect(page.locator('.price-panel .t-en').filter({ hasText: 'perpetual single-user license with one year of updates' })).toBeVisible();
     await expect(page.locator('.feature-list .t-en').filter({ hasText: 'R9 and R10 are read-only' })).toBeVisible();
   }
 });
