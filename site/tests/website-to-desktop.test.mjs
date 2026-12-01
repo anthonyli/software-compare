@@ -11,12 +11,13 @@ test('website wrappers distinguish local app windows from distributable installe
   assert.equal(data.category_slug, 'website-to-desktop');
   assert.match(data.notes, /独立窗口、可分享的配置与可分发安装包是三件事.*不等于网页离线存档/);
   assert.deepEqual(data.features.map(({ key }) => key), keys);
-  assert.deepEqual(data.products.map(({ id }) => id), ['pake-cli', 'pake-app', 'webcatalog-desktop', 'unite-pro']);
+  assert.deepEqual(data.products.map(({ id }) => id), ['pake-cli', 'pake-app', 'webcatalog-desktop', 'unite-pro', 'pwabuilder']);
   assert.deepEqual(data.products.map(p => keys.map(k => p.features[k].value)), [
     ['no','yes','yes','yes','yes','yes'],
     ['yes','no','yes','yes','partial','yes'],
     ['yes','unknown','paid','partial','unknown','partial'],
     ['yes','unknown','yes','yes','no','paid'],
+    ['yes','unknown','partial','partial','partial','unknown'],
   ]);
   for (const p of data.products) {
     assert.deepEqual(Object.keys(p.features), keys);
@@ -40,6 +41,7 @@ test('Pake distribution channels retain separate release, licensing, and pricing
     [false,'专有许可','1.12.0','2026-11-27'],
     [false,'专有许可',null,null],
     [false,'专有许可','1.8.2','2026-11-17'],
+    [true,'MIT',null,null],
   ]);
   assert.match(cli.free_tier_limits, /Node\.js 22\.12\+.*不等于已签名或公证/);
   assert(cli.sources.some(s => s.endsWith('/LICENSE-EXCEPTION')));
@@ -60,4 +62,12 @@ test('wrapper route, comparative dimensions and cover are localized in the devel
   assert.match(read('site/src/config.ts'), /"desktop-virtual-machines", "website-to-desktop"/);
   assert.match(read('site/src/i18n/labels.ts'), /"website-to-desktop": \{ zh: "网页封装桌面应用", en: "Website-to-desktop apps" \}/);
   assert.match(read('site/public/categories/website-to-desktop.svg'), /viewBox="0 0 480 260"/);
+});
+
+test('PWABuilder is a public HTTPS PWA packager, not an arbitrary URL wrapper', () => {
+  const p = data.products.find(({ id }) => id === 'pwabuilder');
+  assert.deepEqual(p.platforms,['Web']);
+  assert.match(en[p.free_tier_limits],/public HTTPS URL and a complete web app manifest.*macOS and Linux installers are not confirmed/);
+  assert.match(en[p.features.webwrap_standalone_installer.note],/MSIX or AppX bundles.*test package is not a store release.*Partner Center/);
+  assert.equal(p.features.webwrap_cli_creation.value,'unknown');
 });

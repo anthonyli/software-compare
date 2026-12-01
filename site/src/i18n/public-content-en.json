@@ -1,4 +1,13 @@
 {
+  "在浏览器检查并打包已发布的 PWA，适合为 Windows 生成商店包，不是任意网页的通用桌面封装工具。": "Check and package an already published PWA in a browser. Generates Windows store packages rather than wrapping any website as a desktop app.",
+  "工具及源码免费；商店开发者账户、发行和自行托管网站不包含在内。": "The tool and its source are free. Store accounts, distribution and hosting your website are separate.",
+  "官方要求公开 HTTPS 网址和完整 Web App Manifest。桌面打包文档覆盖 Windows，未确认 macOS 或 Linux 安装包。另有 Android 与 iOS 路线，iOS 商店构建需要 Xcode。": "Requires a public HTTPS URL and a complete web app manifest. Documented desktop packaging is for Windows; macOS and Linux installers are not confirmed. Android and iOS are separate routes, with Xcode required for the iOS store build.",
+  "Web 界面可检查 PWA 并生成打包文件。": "The web interface checks the PWA and generates package files.",
+  "未核实与网页商店打包等价的命令行流程；生成 PWA 源码不是生成商店包。": "An equivalent command-line store-packaging workflow is not verified. Scaffolding PWA source is not the same as generating store packages.",
+  "由公开 HTTPS 地址开始，目标需满足 PWA 清单等要求，不是任意 URL 包装。": "Starts from a public HTTPS URL and requires a valid PWA manifest; it does not wrap arbitrary URLs.",
+  "可按清单生成安装图标；未核实通用的桌面窗口外观编辑。": "Generates installed app icons from the manifest; general desktop window appearance editing is not confirmed.",
+  "可生成 Windows MSIX 或 AppX 包。测试包不等于商店发布；正式提交通常要预留名称、填 Partner Center 标识并审核。": "Generates Windows MSIX or AppX bundles. A test package is not a store release; publishing requires reserving a name, Partner Center identifiers and store review.",
+  "可复用站点清单重新打包，未核实工具配置的专用迁移格式。": "Reuse the website manifest to rebuild; no dedicated configuration migration format was verified.",
   "随 Apple Xcode SDK 提供": "Distributed with the Apple Xcode SDK",
   "随 Xcode 免费": "Included with Xcode at no extra cost",
   "Apple 的原生应用 UI 测试方案。用 XCTest 与 XCUIAutomation 操作界面、断言状态，可在 iOS 模拟器和已签名配置的 iPhone 上运行。": "Apple’s native app UI testing stack. Use XCTest and XCUIAutomation to interact with the UI and assert state on iOS simulators and properly signed iPhones.",
