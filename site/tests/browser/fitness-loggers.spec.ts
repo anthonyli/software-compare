@@ -42,3 +42,24 @@ test('LiftLog renders self-hosting and backup boundaries in both languages', asy
     }
   }
 });
+
+for (const width of [1280, 390]) {
+  test(`Nike and Caliber show distinct nutrition scope at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/c/fitness-training/');
+    const list = page.locator(width === 1280 ? '#matrix' : '#card-list');
+    for (const [id, zh, en] of [
+      ['nike-training-club', '未核实可逐餐填写食物日记', 'meal-by-meal food logging is unverified'],
+      ['caliber', '可从 Apple 健康或 Health Connect 导入营养数据', 'Import nutrition data from Apple Health or Health Connect'],
+    ]) {
+      await expect(list.locator(`[data-product-id="${id}"]`)).toBeVisible();
+      await page.goto(`/p/fitness-training/${id}/`);
+      await page.locator('[data-lang="zh-CN"]').click();
+      await expect(page.locator('.feature-row').nth(2).locator('p .t-zh')).toContainText(zh);
+      await page.locator('[data-lang="en"]').click();
+      await expect(page.locator('.feature-row').nth(2).locator('p .t-en')).toContainText(en);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await page.goto('/c/fitness-training/');
+    }
+  });
+}
