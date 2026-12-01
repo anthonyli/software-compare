@@ -53,6 +53,7 @@ export const categoryNames: Record<string, { zh: string; en: string }> = {
   "ai-coding": { zh: "AI 编程工具", en: "AI coding tools" },
   "ai-image-workflows": { zh: "AI 图像工作流", en: "AI image workflows" },
   "animation-3d": { zh: "三维动画与建模", en: "3D animation & modeling" },
+  "3d-print-slicers": { zh: "3D 打印切片", en: "3D printing slicers" },
   "animation-2d": { zh: "二维动画", en: "2D animation" },
   "compositing": { zh: "节点合成与特效", en: "Node compositing & effects" },
   "database-clients": { zh: "数据库客户端", en: "Database clients" },
@@ -108,6 +109,11 @@ export const groupNames: Record<string, { zh: string; en: string }> = {
 
 /** Feature column labels keyed by "slug:key". */
 export const featureColumns: Record<string, { zh: string; en: string }> = {
+  "3d-print-slicers:local_export": { zh: "本地切片导出", en: "Local slicing and export" },
+  "3d-print-slicers:third_party_profiles": { zh: "第三方机型配置", en: "Third-party printer profiles" },
+  "3d-print-slicers:support_control": { zh: "指定支撑区域", en: "Support region controls" },
+  "3d-print-slicers:multi_material": { zh: "多材料切片", en: "Multi-material slicing" },
+  "3d-print-slicers:lan_transfer": { zh: "局域网传输", en: "LAN transfer" },
   "outdoor-navigation:gpx_export": { zh: "GPX 文件导出", en: "GPX file export" },
   "web-analytics:traffic": { zh: "流量与来源", en: "Traffic and referrers" },
   "web-analytics:utm": { zh: "UTM 推广归因", en: "UTM campaign attribution" },
