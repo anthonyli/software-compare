@@ -255,6 +255,122 @@
       "github_stars": null,
       "latest_release": null,
       "latest_release_date": null
+    },
+    {
+      "id": "superslicer",
+      "name": "SuperSlicer",
+      "official_url": "https://github.com/supermerill/SuperSlicer",
+      "github_url": "https://github.com/supermerill/SuperSlicer",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "AGPL-3.0",
+      "pricing_model": "完全免费",
+      "summary": "基于 PrusaSlicer 的开源桌面切片器，面向多品牌丝材打印机，侧重校准和细调参数。",
+      "price_summary": "桌面切片核心免费；无需订阅即可导出 G-code。网络传输取决于打印主机配置。",
+      "free_tier_limits": "桌面切片核心免费；无需订阅即可导出 G-code。网络传输取决于打印主机配置。",
+      "prices": [
+        {
+          "plan": "免费核心",
+          "price": 0,
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_export": {
+          "value": "yes",
+          "note": "本地生成 FFF 打印的 G-code。本表不比较其树脂打印输出。"
+        },
+        "third_party_profiles": {
+          "value": "yes",
+          "note": "项目列出 Prusa、Voron、Creality 等品牌；先核对具体机型与对应配置。"
+        },
+        "support_control": {
+          "value": "unknown",
+          "note": "官方列出支撑材料、底筏和裙边；本轮未核实当前版本指定支撑区域的具体方式。"
+        },
+        "multi_material": {
+          "value": "yes",
+          "note": "官方明确支持多挤出机的多材料切片；不代表支持任意自动换料系统。"
+        },
+        "lan_transfer": {
+          "value": "partial",
+          "note": "可向启用 OctoPrint 兼容接口的 Moonraker 打印主机上传；并非直连任意局域网打印机。"
+        }
+      },
+      "sources": [
+        "https://github.com/supermerill/SuperSlicer",
+        "https://github.com/supermerill/SuperSlicer/releases",
+        "https://github.com/Arksine/moonraker/blob/master/docs/moonraker.conf"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null
+    },
+    {
+      "id": "creality-print",
+      "name": "Creality Print",
+      "official_url": "https://www.creality.com/download",
+      "github_url": "https://github.com/CrealityOfficial/CrealityPrint",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "AGPL-3.0",
+      "pricing_model": "完全免费",
+      "summary": "创想三维的桌面切片器，支持本地导出、支撑涂绘和兼容机型的多色流程。",
+      "price_summary": "公开桌面切片核心为 AGPL-3.0，可免费使用。本地导出不要求使用 Creality Cloud；云端账号、模型及服务不计入。",
+      "free_tier_limits": "公开桌面切片核心为 AGPL-3.0，可免费使用。本地导出不要求使用 Creality Cloud；云端账号、模型及服务不计入。",
+      "prices": [
+        {
+          "plan": "免费核心",
+          "price": 0,
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_export": {
+          "value": "yes",
+          "note": "桌面切片后可将 G-code 导出到本机或 U 盘，不必先传到打印机。"
+        },
+        "third_party_profiles": {
+          "value": "unknown",
+          "note": "官方教程主要覆盖创想三维机型；未核实当前版本内置第三方预设的范围。"
+        },
+        "support_control": {
+          "value": "yes",
+          "note": "官方界面说明列出支撑涂绘，可在模型上指定支撑。"
+        },
+        "multi_material": {
+          "value": "yes",
+          "note": "支持颜色涂绘和生成多色 G-code；实际换料取决于机型与 CFS 或多喷嘴等配置，不代表任意材料可混打。"
+        },
+        "lan_transfer": {
+          "value": "partial",
+          "note": "Ender-3 V4 等型号明确支持局域网控制；不要把 Creality Cloud 远程打印当成局域网能力。"
+        }
+      },
+      "sources": [
+        "https://github.com/CrealityOfficial/CrealityPrint",
+        "https://github.com/CrealityOfficial/CrealityPrint/releases",
+        "https://www.creality.com/help/help-creality-print-quick-start-guide",
+        "https://www.creality.com/kr/help/help-interface-layout-introduction",
+        "https://www.creality.com/help/help-introduction-to-the-color-painting-feature",
+        "https://wiki.creality.com/en/software/6-0/release-notes-7-3-0",
+        "https://www.creality.com/products/ender-3-v4-3d-printer"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null
     }
   ]
 }
