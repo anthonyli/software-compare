@@ -519,3 +519,19 @@ NormCap 使用[上游 Flatpak 打包应用图标](https://github.com/dynobo/norm
 - [superslicer](https://github.com/supermerill/SuperSlicer/blob/e9ac1f4d81a98cbc771228e86c56191c4fbc6dd0/resources/icons/SuperSlicer_128px.png)：原稿、使用依据、许可及比例转换说明见同站 `/licenses/product-logos/superslicer.txt`。
 
 只替换已有 12 个产品的站标占位，不修改卡片布局、尺寸、分类或产品信息。
+
+### 开发框架、设计与网站统计 Logo 批次
+
+- [flet](https://github.com/flet-dev/flet/blob/a6e360c655df800e6333af925fd638ebf69bab2b/media/logo/flet-icon-1024.png)：原稿、使用依据、许可与转换说明见同站 `/licenses/product-logos/flet.txt`。
+- [gpx-studio](https://github.com/gpxstudio/gpx.studio/blob/12a8e4183a46eb811cb4cf63e72d35bebfd50c65/website/static/icon.svg)：原稿、使用依据、许可与转换说明见同站 `/licenses/product-logos/gpx-studio.txt`。
+- [kivy](https://github.com/kivy/kivy/blob/6b70fbbeeccf33ca5351597724016a4359a4d74e/kivy/data/logo/kivy-icon-128.png)：原稿、使用依据、许可与转换说明见同站 `/licenses/product-logos/kivy.txt`。
+- [lynx](https://github.com/lynx-family/lynx-website/blob/2f63d7409ccfb9a901d479e0b4b9020a6bfaa219/docs/public/assets/favicon.png)：原稿、使用依据、许可与转换说明见同站 `/licenses/product-logos/lynx.txt`。
+- [orcaslicer](https://github.com/OrcaSlicer/OrcaSlicer/blob/528f6c8f1a4ff949ca3cce6e7f9da8606f299edd/resources/images/OrcaSlicer.svg)：原稿、使用依据、许可与转换说明见同站 `/licenses/product-logos/orcaslicer.txt`。
+- [patrol](https://github.com/leancodepl/patrol/blob/049a478cb54de8b8110840cc4054a3f4831a357f/packages/patrol/screenshots/logo.png)：原稿、使用依据、许可与转换说明见同站 `/licenses/product-logos/patrol.txt`。
+- [qcad-professional](https://github.com/qcad/qcad/blob/af1d1fa6c70fc41cf981da0f2114814c2d2c1310/support/logo/qcad_icon.svg)：原稿、使用依据、许可与转换说明见同站 `/licenses/product-logos/qcad-professional.txt`。
+- [simple-analytics](https://assets.simpleanalytics.com/press/logo-ratio-1-1/rounded.svg)：原稿、使用依据、许可与转换说明见同站 `/licenses/product-logos/simple-analytics.txt`。
+- [softether](https://github.com/SoftEtherVPN/SoftEtherVPN/blob/22e5a22dfd2e1b62450999b00af688f244bd7e22/src/PenCore/SELOGO49x49.bmp)：原稿、使用依据、许可与转换说明见同站 `/licenses/product-logos/softether.txt`。
+- [taro](https://github.com/NervJS/taro-docs/blob/d911a8ec2bb2e36be69ff80d0602e4539f74f6e6/static/img/taro-logo_180.png)：原稿、使用依据、许可与转换说明见同站 `/licenses/product-logos/taro.txt`。
+- [yargs](https://github.com/yargs/yargs/blob/9588a764365c0fd9a6b5dd2f76f2e1be805c5426/yargs-logo.png)：原稿、使用依据、许可与转换说明见同站 `/licenses/product-logos/yargs.txt`。
+
+只替换既有产品占位，不修改卡片布局、尺寸、分类或产品数据。
