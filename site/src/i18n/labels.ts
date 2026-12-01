@@ -11,6 +11,7 @@ function contentFallback(text: string): string {
 export const categoryNames: Record<string, { zh: string; en: string }> = {
   "webpage-archiving": { zh: "网页离线存档", en: "Offline webpage archiving" },
   "mobile-app-ui-testing": { zh: "移动应用 UI 自动化测试", en: "Mobile app UI testing" },
+  "git-clients": { zh: "Git 图形客户端", en: "Graphical Git clients" },
   "cli-frameworks": { zh: "CLI 开发框架", en: "CLI development frameworks" },
   "tui-frameworks": { zh: "终端交互界面框架", en: "Terminal UI frameworks" },
   "terminal-emulators": { zh: "终端模拟器", en: "Terminal emulators" },

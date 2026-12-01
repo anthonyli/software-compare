@@ -47,7 +47,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "dev",
     name: "开发工具",
-    slugs: ["code-editors", "remote-desktop", "database-clients", "api-clients", "agent-browser-tools", "mobile-development-ides", "mobile-frameworks", "mobile-app-ui-testing", "cli-frameworks", "tui-frameworks", "terminal-emulators", "desktop-virtual-machines", "website-to-desktop"],
+    slugs: ["code-editors", "git-clients", "remote-desktop", "database-clients", "api-clients", "agent-browser-tools", "mobile-development-ides", "mobile-frameworks", "mobile-app-ui-testing", "cli-frameworks", "tui-frameworks", "terminal-emulators", "desktop-virtual-machines", "website-to-desktop"],
   },
 ];
 
@@ -71,6 +71,7 @@ export const featureLabelFull: Record<string, string> = {
 
 /** 首页与导航用的品类一字记号，纯展示，不改变数据。 */
 export const categoryMonograms: Record<string, string> = {
+  "git-clients": "支",
   "cli-frameworks": "令",
   "tui-frameworks": "端",
   "terminal-emulators": "窗",
@@ -150,6 +151,7 @@ export const categoryMonograms: Record<string, string> = {
 
 /** 首页卡片色块，仅用于展示，不代表产品官方品牌色。 */
 export const categoryTints: Record<string, string> = {
+  "git-clients": "#E7EEF8",
   "cli-frameworks": "#E6F2EB",
   "tui-frameworks": "#E8EFF8",
   "terminal-emulators": "#EEEAF7",

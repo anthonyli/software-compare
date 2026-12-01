@@ -1,0 +1,33 @@
+import { expect, test } from '@playwright/test';
+
+test.use({ extraHTTPHeaders: { 'CF-Connecting-IP': '198.51.100.230' } });
+
+for (const width of [1280, 390]) {
+  test(`Git category, details and search at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 });
+    const entries = [
+      ['github-desktop', 'feature-list', '默认浏览器填写并提交', 'submitting it in the default browser'],
+      ['fork-git-client', 'price-panel', '长期使用需买许可证', 'long-term use requires a license'],
+      ['git-cola', 'feature-list', '不是内置合并编辑器', 'rather than providing a built-in merge editor'],
+    ] as const;
+    await page.goto('/');
+    const input = page.locator('#site-search-hero');
+    await input.fill('GitHub Desktop');
+    await expect(input.locator('../..').locator('[data-search-results] a[href="/p/git-clients/github-desktop/"]')).toBeVisible();
+
+    await page.goto('/c/git-clients/');
+    await expect(page.locator(width === 1280 ? '#matrix' : '#card-list').locator('[data-product-id]')).toHaveCount(3);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    for (const [id, panel, zh, en] of entries) {
+      await page.goto('/c/git-clients/');
+      const href = `/p/git-clients/${id}/`;
+      await page.locator(`a[href="${href}"]:visible`).first().click();
+      await expect(page).toHaveURL(url => url.pathname === href);
+      await page.locator('[data-lang="zh-CN"]').click();
+      await expect(page.locator(`.${panel} .t-zh`).filter({ hasText: zh })).toBeVisible();
+      await page.locator('[data-lang="en"]').click();
+      await expect(page.locator(`.${panel} .t-en`).filter({ hasText: en })).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  });
+}
