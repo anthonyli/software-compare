@@ -19,13 +19,14 @@ test('TUI list separates core support from companion packages and backends', () 
     ['spectre-console', ['yes', 'yes', 'partial', 'yes', 'unknown'], /\.NET 8\.0.*\.NET Standard 2\.0/, /\/0\.57\.2\//],
     ['ink', ['yes', 'partial', 'partial', 'yes', 'no'], /Node\.js 22.*React 19\.3/, /v8\.0\.0/],
     ['tview', ['yes', 'yes', 'yes', 'yes', 'unknown'], /Go 1\.18.*tcell v2\.8\.1/, /v0\.42\.0/],
+    ['prompt-toolkit', ['yes', 'yes', 'yes', 'yes', 'unknown'], /Python 3\.10/, /3\.0\.53/, 'BSD-3-Clause'],
   ];
   assert.equal(category.products.length, expected.length);
-  for (const [i, [id, statuses, runtime, version]] of expected.entries()) {
+  for (const [i, [id, statuses, runtime, version, license = 'MIT']] of expected.entries()) {
     const product = category.products[i];
     assert.equal(product.id, id);
     assert.equal(product.open_source, true);
-    assert.equal(product.license, 'MIT');
+    assert.equal(product.license, license);
     assert.equal(product.github_stars, null);
     assert.equal(product.latest_release, null);
     assert.match(product.free_tier_limits, runtime);
@@ -70,5 +71,13 @@ test('tview separates widgets and mouse setup from terminal-free tests', () => {
   assert.match(p.features.tui_widgets.note, /表单、表格、树、列表/);
   assert.match(p.features.tui_input.note, /鼠标默认关闭.*EnableMouse.*终端支持/);
   assert.match(p.features.tui_testing.note, /Application\.SetScreen.*tcell.*模拟屏幕/);
+  assert.equal(p.features.tui_web.value, 'unknown');
+});
+
+test('prompt_toolkit distinguishes prompts, layouts and terminal-free input tests', () => {
+  const p = category.products.find(product => product.id === 'prompt-toolkit');
+  assert.match(p.summary, /历史与补全.*全屏界面.*不负责解析命令行参数/);
+  assert.match(p.features.tui_input.note, /鼠标须启用并由终端支持/);
+  assert.match(p.features.tui_testing.note, /create_pipe_input.*DummyOutput/);
   assert.equal(p.features.tui_web.value, 'unknown');
 });
