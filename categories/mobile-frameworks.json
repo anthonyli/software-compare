@@ -716,6 +716,60 @@
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": null
+    },
+    {
+      "id": "lynx",
+      "name": "Lynx",
+      "official_url": "https://lynxjs.org/",
+      "github_url": "https://github.com/lynx-family/lynx",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "summary": "用 ReactLynx 等前端工具编写跨端界面，由 Lynx 引擎在目标应用内渲染。适合嵌入现有 App，也可搭配应用框架创建新项目。",
+      "price_summary": "Lynx 引擎与 ReactLynx 工具链免费开源；应用商店账号和第三方服务另计。",
+      "free_tier_limits": "Lynx Explorer 只用于开发预览，不是可直接发布的应用。正式发布需要自己的应用宿主；iOS 本地构建仍需要 macOS 和 Xcode。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "在 Android、iOS 和 HarmonyOS 原生宿主中加载 Lynx bundle；单个 bundle 不是 APK 或 IPA。"
+        },
+        "live_refresh": {
+          "value": "yes",
+          "note": "ReactLynx 支持 Fast Refresh；修改宿主原生代码仍需要按平台重新构建。"
+        },
+        "native_api": {
+          "value": "yes",
+          "note": "可注册平台专用的 Native Modules 和原生元素；所需模块得在各目标平台分别实现或接入。"
+        },
+        "web_target": {
+          "value": "yes",
+          "note": "Lynx for Web 可在浏览器页面渲染 Lynx bundle；移动端原生模块不会自动移植。"
+        },
+        "desktop_target": {
+          "value": "partial",
+          "note": "桌面另走 Lynxtron 宿主；官方示例列出 macOS 和 Windows，不把 Linux 作为已验证的发布目标。"
+        }
+      },
+      "sources": [
+        "https://github.com/lynx-family/lynx",
+        "https://github.com/lynx-family/lynx-stack",
+        "https://lynxjs.org/guide/start/quick-start.html",
+        "https://lynxjs.org/guide/start/integrate-with-existing-apps?platform=web",
+        "https://lynxjs.org/react/",
+        "https://lynxjs.org/guide/use-native-modules",
+        "https://lynxjs.org/next/blog/lynxtron",
+        "https://lynxjs.org/guide/start/build-with-app-framework.html"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
     }
   ]
 }
