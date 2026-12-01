@@ -338,6 +338,59 @@
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": null
+    },
+    {
+      "id": "safari-add-to-dock",
+      "name": "Safari Add to Dock",
+      "official_url": "https://support.apple.com/en-sg/104996",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "随 Apple Safari 提供",
+      "pricing_model": "随 macOS 免费",
+      "prices": [],
+      "summary": "用 Safari 把网站保存为本机网页 App，可从程序坞、Spotlight 或个人应用程序文件夹打开独立窗口。",
+      "price_summary": "macOS Sonoma 14 或更新版本内置，不另收费；网站自身的订阅与访问权限不变。",
+      "free_tier_limits": "创建时可复制网站当前的 Safari Cookie；创建后不持续共享浏览历史、Cookie 或其他网站数据。它是本机入口，不是离线存档，也不承诺跨设备迁移。",
+      "features": {
+        "webwrap_visual_creation": {
+          "value": "yes",
+          "note": "通过 Safari 的添加到程序坞菜单创建。"
+        },
+        "webwrap_cli_creation": {
+          "value": "unknown",
+          "note": "官方指南描述图形界面，未核实官方命令行创建流程。"
+        },
+        "webwrap_custom_url": {
+          "value": "yes",
+          "note": "可添加普通网页，无须网站提供 Manifest 或 Service Worker。"
+        },
+        "webwrap_appearance": {
+          "value": "yes",
+          "note": "可调整名称、图标、导航按钮和标题栏颜色的显示。"
+        },
+        "webwrap_standalone_installer": {
+          "value": "no",
+          "note": "保存到本机用户的应用程序文件夹；不是面向第三方分发的安装包。"
+        },
+        "webwrap_transfer": {
+          "value": "unknown",
+          "note": "未核实官方配置导出或导入；可在另一台兼容 Mac 上手动创建。"
+        }
+      },
+      "sources": [
+        "https://support.apple.com/en-sg/104996",
+        "https://support.apple.com/en-gb/guide/safari/ibrwcb937bc5/mac",
+        "https://webkit.org/blog/14787/webkit-features-in-safari-17-2/",
+        "https://webkit.org/blog/15443/news-from-wwdc24-webkit-in-safari-18-beta/"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
     }
   ]
 }
