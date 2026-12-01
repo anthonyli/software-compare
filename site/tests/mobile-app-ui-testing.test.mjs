@@ -7,13 +7,14 @@ const en={...read('site/src/i18n/content-en.json'),...read('site/src/i18n/public
 const [appium,maestro]=category.products;
 
 test('Mobile UI testing covers local Android and iOS targets without conflating drivers',()=>{
-  assert.deepEqual(category.products.map(p=>p.id),['appium','maestro-cli','detox','patrol','androidx-espresso']);
+  assert.deepEqual(category.products.map(p=>p.id),['appium','maestro-cli','detox','patrol','androidx-espresso','xctest-ui-automation']);
   for(const p of category.products){
-    assert.equal(p.open_source,true);
-    assert.equal(p.license,p.id==='detox'?'MIT':'Apache-2.0');
+    const apple=p.id==='xctest-ui-automation';
+    assert.equal(p.open_source,!apple);
+    assert.equal(p.license,apple?'随 Apple Xcode SDK 提供':p.id==='detox'?'MIT':'Apache-2.0');
     assert.deepEqual(p.prices,[]);
     assert.deepEqual(Object.keys(p.features),category.features.map(f=>f.key));
-    for(const key of ['android_emulator','android_device']) assert.equal(p.features[key].value,'yes');
+    for(const key of ['android_emulator','android_device']) assert.equal(p.features[key].value,apple?'no':'yes');
     assert.equal(p.features.ios_simulator.value,p.id==='androidx-espresso'?'no':'yes');
   }
   assert.match(appium.features.local_workflow.note,/UiAutomator2 和 XCUITest/);
@@ -57,4 +58,14 @@ test('Espresso covers in-app Android Views without implying Compose, iOS or desk
   assert.match(en[p.features.element_locators.note],/Compose semantics use separate testing APIs/);
   assert.match(en[p.free_tier_limits],/separate UI Automator/);
   assert(p.sources.some(url=>url.endsWith('/espresso/LICENSE')));
+});
+
+test('Apple XCTest UI testing keeps device signing and accessible WebView scope explicit', () => {
+  const p = category.products.find(p => p.id === 'xctest-ui-automation');
+  assert.deepEqual(p.platforms,['macOS']);
+  assert.deepEqual(Object.values(p.features).map(f=>f.value),['yes','no','no','yes','yes','partial','yes']);
+  assert.match(en[p.free_tier_limits],/expire after seven days.*rebuild and reinstall/);
+  assert.match(en[p.features.local_workflow.note],/Swift Testing unit tests do not replace/);
+  assert.match(en[p.features.hybrid_webview.note],/accessibility elements, not a general DOM/);
+  assert.match(en[p.features.element_locators.note],/accessibility identifier, label, element type/);
 });
