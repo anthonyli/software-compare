@@ -31,7 +31,7 @@ async function progressScale(root:Locator) {
 }
 
 for (const trace of [false,true]) {
- for (let caseId=0;caseId<80;caseId++){
+ for (let caseId=0;caseId<(trace ? 200 : 30);caseId++){
   test(`deadline diagnostic ${trace ? 'capture' : 'control'} ${caseId+1}`, async ({page}) => {
    if(trace) await page.addInitScript(() => {
     (window as any).__deadlineTargets = [];
@@ -52,23 +52,21 @@ for (const trace of [false,true]) {
      });
     }, true);
    });
- const root=await clockPage(page);
- const initial = trace ? await root.locator('[data-dot][aria-pressed=true]').getAttribute('data-dot') : null;
- await selectScene(root,1);await page.clock.runFor(1600);
+ const root=await clockPage(page);await selectScene(root,1);await page.clock.runFor(1600);
  const before=await pose(root),start=await elapsed(root);
- const activeDot = () => root.locator('[data-dot][aria-pressed=true]').getAttribute('data-dot');
- const setup = trace ? { active: await activeDot(), start } : null;
  for(const language of ['en','zh-CN','en']) {
   await page.locator(`[data-lang=${language}]`).click({force:true});
-  const afterLanguage = trace ? { progress: await elapsed(root), active: await activeDot(), language: await page.locator('html').getAttribute('lang') } : null;
   await root.locator('[data-dot="1"]').click({force:true});
   const afterDot = await elapsed(root);
-  if (trace) {
-   const actual = await page.evaluate(() => (window as any).__deadlineTargets.slice(-6));
-   const dots = await activeDot();
-   if (dots !== '1' || Math.abs(afterDot - start) >= .0005 || setup?.active !== '1') {
-    console.log('COMPARE_DEADLINE_EVIDENCE '+JSON.stringify({ caseId, initial, setup, expectedLanguage: language, afterLanguage, afterDot, active: dots, actual }));
-   }
+  // The second click's capture record provides the post-language, pre-dot
+  // sample without adding a browser/driver round trip between the two clicks.
+  if (trace && Math.abs(afterDot - start) >= .0005) {
+   const snapshot = await page.evaluate(() => ({
+    actual: (window as any).__deadlineTargets,
+    active: document.querySelector('[data-dot][aria-pressed=true]')?.getAttribute('data-dot'),
+    locale: document.documentElement.lang,
+   }));
+   console.log('COMPARE_DEADLINE_EVIDENCE '+JSON.stringify({ caseId, start, expectedLanguage: language, afterDot, ...snapshot }));
   }
   expect(afterDot).toBeCloseTo(start,3);
  }
