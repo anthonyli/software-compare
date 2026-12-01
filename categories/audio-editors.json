@@ -1580,6 +1580,97 @@
         "https://www.goldwave.com/faq.php",
         "https://www.goldwave.com/about.php"
       ]
+    },
+    {
+      "id": "ferrite-recording-studio",
+      "name": "Ferrite Recording Studio",
+      "official_url": "https://www.wooji-juice.com/products/ferrite/index",
+      "github_url": null,
+      "platforms": [
+        "iOS",
+        "iPadOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "github_stars": null,
+      "latest_release": "3.3.2",
+      "latest_release_date": "2026-11-21",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-01",
+      "summary": "面向 iPhone 和 iPad 的采访、播客和口播剪辑工具。录到重点可以先加书签，剪辑时跳回该处；完稿可导出成品，也能交给桌面软件继续处理。",
+      "price_summary": "免费下载安装。Ferrite 3 Pro 一次性完整解锁：中国大陆 App Store ¥198，美国 App Store US$29.99。旧版 Pro 用户优惠升级另计。",
+      "prices": [
+        {
+          "plan": "基础版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "录音和剪辑工程均有时长限制，公开资料未列具体上限。"
+        },
+        {
+          "plan": "Ferrite 3 Pro（中国大陆 App Store）",
+          "price": 198,
+          "currency": "CNY",
+          "period": "one-time"
+        },
+        {
+          "plan": "Ferrite 3 Pro（美国 App Store）",
+          "price": 29.99,
+          "currency": "USD",
+          "period": "one-time"
+        }
+      ],
+      "free_tier_limits": "免费版的录音和剪辑工程有时长上限。两区 App Store 的当前版本要求 iOS/iPadOS 26.6 或更新版本，未列简体中文界面。App Store 显示开发者自报不收集数据；主动分享到第三方存储不在此承诺内。",
+      "features": {
+        "waveform": {
+          "value": "yes",
+          "note": "在波形时间线上裁剪、切分、淡入淡出和交叉淡化；不改动原始音频。"
+        },
+        "multitrack": {
+          "value": "yes",
+          "note": "多轨可以调音量、声像以及静音或独奏；Pro 最多 32 轨、单个剪辑工程最长 24 小时。"
+        },
+        "plugins": {
+          "value": "paid",
+          "note": "Pro 内置均衡器、噪声门和动态压缩；可使用设备上另行安装的 AUv3 效果。"
+        },
+        "noise_reduce": {
+          "value": "paid",
+          "note": "Pro 提供录音降噪和音量平衡。降噪不等于可以在频谱图上修补。"
+        },
+        "spectral": {
+          "value": "unknown",
+          "note": "官方指南描述波形时间线和降噪，未确认可在频谱上选区编辑。"
+        },
+        "record": {
+          "value": "yes",
+          "note": "可以用内置或外接麦克风边录边加书签；Pro 配合兼容音频接口最多录 8 个通道。"
+        },
+        "batch": {
+          "value": "unknown",
+          "note": "支持归档多个音频文件，未确认批量套用效果或批量转换。"
+        },
+        "midi": {
+          "value": "unknown",
+          "note": "已核实功能聚焦录音剪辑，未确认有 MIDI 音序。"
+        },
+        "podcast": {
+          "value": "yes",
+          "note": "录音书签带入剪辑时间线。Pro 支持章节和模板；章节文本或 JSON 不是语音转写。"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "官方完整功能页列出 M4A、MP3、WAV 和 CAF。分轨归档每轨一个音频文件，不是可编辑工程；免费版可用格式未逐项确认。"
+        }
+      },
+      "sources": [
+        "https://apps.apple.com/cn/app/ferrite-recording-studio/id1018780185",
+        "https://apps.apple.com/us/app/ferrite-recording-studio/id1018780185",
+        "https://www.wooji-juice.com/products/ferrite/index",
+        "https://www.wooji-juice.com/products/ferrite/in-depth.html",
+        "https://www.wooji-juice.com/products/compare-ferrite-hokusai"
+      ]
     }
   ]
 }
