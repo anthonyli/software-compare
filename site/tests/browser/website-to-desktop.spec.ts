@@ -14,8 +14,8 @@ test('wrapper comparison keeps CLI, GUI and licensed distribution separate in bo
       await page.locator(locale).click();
       await expect(page.locator('h1')).toContainText(title);
       const products = page.locator(width === 1280 ? '#matrix' : '#card-list');
-      await expect(products.locator('[data-product-id]')).toHaveCount(4);
-      for (const id of ['pake-cli','pake-app','webcatalog-desktop','unite-pro']) {
+      await expect(products.locator('[data-product-id]')).toHaveCount(5);
+      for (const id of ['pake-cli','pake-app','webcatalog-desktop','unite-pro','pwabuilder']) {
         await expect(products.locator(`[data-product-id="${id}"]`)).toBeVisible();
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
