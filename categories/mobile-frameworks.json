@@ -770,6 +770,59 @@
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": null
+    },
+    {
+      "id": "kivy",
+      "name": "Kivy",
+      "official_url": "https://kivy.org/",
+      "github_url": "https://github.com/kivy/kivy",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "summary": "以 Python 开发触控界面，使用 Kivy 自带控件与 OpenGL 绘制，而非 Flutter 或系统原生控件。",
+      "price_summary": "Kivy 框架采用 MIT 许可，免费使用；发行签名、商店账号和第三方服务另计。",
+      "free_tier_limits": "Android 可通过 python-for-android 或 Buildozer 打包；iOS 需要 kivy-ios 和 macOS 上的 Xcode。含原生代码的 Python 依赖需要核对目标平台的构建支持。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "Android 可构建 APK 或 AAB，iOS 工具链生成 Xcode 工程；应用商店发布还需平台签名。"
+        },
+        "live_refresh": {
+          "value": "unknown",
+          "note": "未核实核心框架内建可保留应用状态的热重载；使用 KV 声明界面不等于支持热重载。"
+        },
+        "native_api": {
+          "value": "yes",
+          "note": "可通过 Pyjnius 调用 Android Java API、通过 Pyobjus 对接 iOS，部分能力可用 Plyer 包装；兼容性取决于平台和 API。"
+        },
+        "web_target": {
+          "value": "no",
+          "note": "官方支持矩阵不含浏览器目标，桌面与移动打包不能直接输出独立 Web 应用。"
+        },
+        "desktop_target": {
+          "value": "yes",
+          "note": "官方列出 Windows、macOS 和 Linux，打包方式与依赖按目标系统选择。"
+        }
+      },
+      "sources": [
+        "https://kivy.org/",
+        "https://github.com/kivy/kivy",
+        "https://kivy.org/doc/stable/gettingstarted/installation.html",
+        "https://kivy.org/doc/stable/guide/packaging.html",
+        "https://kivy.org/doc/stable/guide/android.html",
+        "https://kivy.org/doc/stable/guide/architecture.html"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
     }
   ]
 }
