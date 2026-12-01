@@ -14,8 +14,8 @@ test('wrapper comparison keeps CLI, GUI and licensed distribution separate in bo
       await page.locator(locale).click();
       await expect(page.locator('h1')).toContainText(title);
       const products = page.locator(width === 1280 ? '#matrix' : '#card-list');
-      await expect(products.locator('[data-product-id]')).toHaveCount(8);
-      for (const id of ['pake-cli','pake-app','webcatalog-desktop','unite-pro','pwabuilder','safari-add-to-dock','chrome-install-page-as-app','edge-install-site-as-app']) {
+      await expect(products.locator('[data-product-id]')).toHaveCount(10);
+      for (const id of ['pake-cli','pake-app','webcatalog-desktop','unite-pro','pwabuilder','safari-add-to-dock','chrome-install-page-as-app','edge-install-site-as-app','firefox-web-apps','linux-mint-webapp-manager']) {
         await expect(products.locator(`[data-product-id="${id}"]`)).toBeVisible();
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -62,6 +62,26 @@ test('Chrome and Edge web app pages explain offline and migration scope in both 
       await expect(page.locator(`.${panel} .t-zh`).filter({ hasText: zh })).toBeVisible();
       await page.getByRole('button', { name: 'EN', exact: true }).click();
       await expect(page.locator(`.${panel} .t-en`).filter({ hasText: en })).toBeVisible();
+    }
+  }
+});
+
+test('Firefox profile and Mint launcher limits are localized on desktop and mobile', async ({ page }) => {
+  const entries = [
+    ['firefox-web-apps', '不会单凭独立窗口隔离登录', 'the window itself does not isolate sign-in'],
+    ['linux-mint-webapp-manager', '需安装受支持的浏览器', 'Requires a supported installed browser'],
+  ] as const;
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 850 });
+    for (const [id, zh, en] of entries) {
+      const path = `/p/website-to-desktop/${id}/`;
+      await page.goto('/c/website-to-desktop/');
+      await page.locator(`a[href="${path}"]:visible`).first().click();
+      await expect(page).toHaveURL(url => url.pathname === path);
+      await page.getByRole('button', { name: '中文', exact: true }).click();
+      await expect(page.locator('.price-panel .t-zh').filter({ hasText: zh })).toBeVisible();
+      await page.getByRole('button', { name: 'EN', exact: true }).click();
+      await expect(page.locator('.price-panel .t-en').filter({ hasText: en })).toBeVisible();
     }
   }
 });

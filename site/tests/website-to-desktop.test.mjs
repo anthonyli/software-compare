@@ -11,7 +11,7 @@ test('website wrappers distinguish local app windows from distributable installe
   assert.equal(data.category_slug, 'website-to-desktop');
   assert.match(data.notes, /独立窗口、可分享的配置与可分发安装包是三件事.*不等于网页离线存档/);
   assert.deepEqual(data.features.map(({ key }) => key), keys);
-  assert.deepEqual(data.products.map(({ id }) => id), ['pake-cli', 'pake-app', 'webcatalog-desktop', 'unite-pro', 'pwabuilder', 'safari-add-to-dock', 'chrome-install-page-as-app', 'edge-install-site-as-app']);
+  assert.deepEqual(data.products.map(({ id }) => id), ['pake-cli', 'pake-app', 'webcatalog-desktop', 'unite-pro', 'pwabuilder', 'safari-add-to-dock', 'chrome-install-page-as-app', 'edge-install-site-as-app', 'firefox-web-apps', 'linux-mint-webapp-manager']);
   assert.deepEqual(data.products.map(p => keys.map(k => p.features[k].value)), [
     ['no','yes','yes','yes','yes','yes'],
     ['yes','no','yes','yes','partial','yes'],
@@ -21,6 +21,8 @@ test('website wrappers distinguish local app windows from distributable installe
     ['yes','unknown','yes','yes','no','unknown'],
     ['yes','unknown','yes','unknown','no','unknown'],
     ['yes','unknown','yes','unknown','no','partial'],
+    ['yes','unknown','yes','partial','no','unknown'],
+    ['yes','unknown','yes','yes','no','unknown'],
   ]);
   for (const p of data.products) {
     assert.deepEqual(Object.keys(p.features), keys);
@@ -48,6 +50,8 @@ test('Pake distribution channels retain separate release, licensing, and pricing
     [false,'随 Apple Safari 提供',null,null],
     [false,'随 Google Chrome 提供',null,null],
     [false,'随 Microsoft Edge 提供',null,null],
+    [true,'Firefox 源码主要为 MPL-2.0',null,null],
+    [true,'GPL-3.0','1.4.9',null],
   ]);
   assert.match(cli.free_tier_limits, /Node\.js 22\.12\+.*不等于已签名或公证/);
   assert(cli.sources.some(s => s.endsWith('/LICENSE-EXCEPTION')));
@@ -100,4 +104,16 @@ test('Chrome and Edge app installations distinguish browser-local access from po
   assert.match(en[edge.features.webwrap_visual_creation.note], /launching installed PWAs when you sign in to Windows/);
   assert.match(en[edge.features.webwrap_transfer.note], /same signed-in Edge profile.*reinstall.*does not migrate website data/);
   for (const app of [chrome, edge]) assert.equal(app.features.webwrap_standalone_installer.value, 'no');
+});
+
+test('Firefox and Mint keep browser profile and launcher portability boundaries explicit', () => {
+  const firefox = data.products.find(({ id }) => id === 'firefox-web-apps');
+  const mint = data.products.find(({ id }) => id === 'linux-mint-webapp-manager');
+  assert.deepEqual(firefox.platforms, ['Windows']);
+  assert.match(en[firefox.price_summary], /143 for direct Firefox installs and 150 for Microsoft Store installs/);
+  assert.match(en[firefox.free_tier_limits], /does not isolate sign-in.*Linux support is disabled by default/);
+  assert.deepEqual(mint.platforms, ['Linux']);
+  assert.match(en[mint.price_summary], /1.4.9 builds cover Linux Mint 22 and LMDE 7/);
+  assert.match(en[mint.features.webwrap_transfer.note], /still proposed.*not verified in a release/);
+  for (const p of [firefox, mint]) assert.equal(p.features.webwrap_standalone_installer.value, 'no');
 });

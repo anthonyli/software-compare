@@ -497,6 +497,113 @@
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": null
+    },
+    {
+      "id": "firefox-web-apps",
+      "name": "Firefox Web Apps",
+      "official_url": "https://support.mozilla.org/en-US/kb/web-apps-firefox-windows",
+      "github_url": null,
+      "platforms": [
+        "Windows"
+      ],
+      "open_source": true,
+      "license": "Firefox 源码主要为 MPL-2.0",
+      "pricing_model": "随 Firefox 免费",
+      "prices": [],
+      "summary": "在 Windows 以精简 Firefox 窗口打开普通网站，可从开始菜单或者任务栏启动，并沿用创建时的浏览器配置和容器。",
+      "price_summary": "Firefox 官网安装版从 143 起支持，Microsoft Store 版从 150 起支持，均不另收费。",
+      "free_tier_limits": "这是沿用既有 Firefox 配置和容器的窗口，不会单凭独立窗口隔离登录。Mozilla 面向用户只支持 Windows；Linux 开发支持默认关闭，macOS 尚未支持。",
+      "features": {
+        "webwrap_visual_creation": {
+          "value": "yes",
+          "note": "通过 Firefox 地址栏将当前网站添加为网页 App。"
+        },
+        "webwrap_cli_creation": {
+          "value": "unknown",
+          "note": "官方说明以浏览器界面为主，未核实等价的命令行创建流程。"
+        },
+        "webwrap_custom_url": {
+          "value": "yes",
+          "note": "支持把普通网站加入网页 App，不要求网站满足完整 PWA 条件。"
+        },
+        "webwrap_appearance": {
+          "value": "partial",
+          "note": "有独立精简窗口，可固定到任务栏；未核实手动更改图标和主题。"
+        },
+        "webwrap_standalone_installer": {
+          "value": "no",
+          "note": "由当前 Firefox 启动；卸载 Firefox 也会移除网页 App，不生成独立安装包。"
+        },
+        "webwrap_transfer": {
+          "value": "unknown",
+          "note": "配置由 Firefox 在原配置文件中记录，未核实官方用户级导出或导入。"
+        }
+      },
+      "sources": [
+        "https://support.mozilla.org/en-US/kb/web-apps-firefox-windows",
+        "https://www.firefox.com/en-US/firefox/143.0/releasenotes/",
+        "https://www.firefox.com/en-US/firefox/150.0/releasenotes/",
+        "https://firefox-source-docs.mozilla.org/browser/components/taskbartabs/docs/index.html",
+        "https://www.mozilla.org/en-US/foundation/trademarks/distribution-policy/"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "linux-mint-webapp-manager",
+      "name": "Linux Mint Webapp Manager",
+      "official_url": "https://github.com/linuxmint/webapp-manager",
+      "github_url": "https://github.com/linuxmint/webapp-manager",
+      "platforms": [
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "summary": "为网址创建 Linux 桌面启动项，可选择已安装的浏览器并调整应用图标。链接和配置文件行为随浏览器而异。",
+      "price_summary": "项目免费开源。上游 1.4.9 构建覆盖 Linux Mint 22 与 LMDE 7 渠道。",
+      "free_tier_limits": "需安装受支持的浏览器。创建的是桌面启动项，不包含离线网页或供他人安装的程序包；其他发行版不作兼容承诺。",
+      "features": {
+        "webwrap_visual_creation": {
+          "value": "yes",
+          "note": "通过 Webapp Manager 的图形界面新建和编辑启动项。"
+        },
+        "webwrap_cli_creation": {
+          "value": "unknown",
+          "note": "未核实有与图形界面等价的官方命令行创建流程。"
+        },
+        "webwrap_custom_url": {
+          "value": "yes",
+          "note": "填写网站地址，再选择已经安装且受支持的浏览器。"
+        },
+        "webwrap_appearance": {
+          "value": "yes",
+          "note": "可更改名称与图标；窗口和外部链接的处理由所选浏览器决定。"
+        },
+        "webwrap_standalone_installer": {
+          "value": "no",
+          "note": "创建启动项，运行仍依赖所选浏览器，不输出独立安装包。"
+        },
+        "webwrap_transfer": {
+          "value": "unknown",
+          "note": "上游导入导出仍是提案，未核实已发布版本有可共享的配置格式。"
+        }
+      },
+      "sources": [
+        "https://github.com/linuxmint/webapp-manager",
+        "https://github.com/linuxmint/webapp-manager/releases",
+        "https://github.com/linuxmint/webapp-manager/blob/6cf104c/usr/lib/webapp-manager/webapp-manager.py",
+        "https://github.com/linuxmint/webapp-manager/pull/348"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": "1.4.9",
+      "latest_release_date": null,
+      "maintenance_status": null
     }
   ]
 }
