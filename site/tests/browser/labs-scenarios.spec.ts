@@ -180,18 +180,33 @@ test('cards and SVG stories advance through two complete automatic loops',async(
 });
 
 test('language changes and repeated active-dot clicks preserve the shared deadline',async({page})=>{
- const root=await clockPage(page);await selectScene(root,1);await page.clock.runFor(1600);
+ const root=await clockPage(page);
+ const dot=root.locator('[data-dot="1"]'),next=root.locator('[data-dot="2"]');
+ // Scope this fake-clock test to deadline behavior, not moving hit targets.
+ // Diagnostic #1046 captured the setup's forced click hitting the neighbor.
+ if(await dot.getAttribute('aria-pressed')==='true'){
+  await next.dispatchEvent('click');
+  await expect(next).toHaveAttribute('aria-pressed','true');
+ }
+ await dot.dispatchEvent('click');
+ await expect(dot).toHaveAttribute('aria-pressed','true');
+ await page.clock.runFor(1600);
  const before=await pose(root),start=await elapsed(root);
+ expect(start).toBeGreaterThan(0);
  for(const language of ['en','zh-CN','en']) {
-  await page.locator(`[data-lang=${language}]`).click({force:true});
-  await root.locator('[data-dot="1"]').click({force:true});
+  await page.locator(`[data-lang=${language}]`).dispatchEvent('click');
+  await expect(page.locator('html')).toHaveAttribute('lang',language);
+  expect(await elapsed(root)).toBeCloseTo(start,3);
+  await dot.dispatchEvent('click');
+  await expect(dot).toHaveAttribute('aria-pressed','true');
   expect(await elapsed(root)).toBeCloseTo(start,3);
  }
  await page.clock.runFor(1600);const after=await pose(root);
+ expect(after.href).toBe(before.href);
  expect(after.cards).not.toEqual(before.cards);expect(after.story).not.toEqual(before.story);
  expect(await progressScale(root)).toBeCloseTo(await elapsed(root),2);
  await page.clock.runFor(3000);
- await expect(root.locator('[data-dot="2"]')).toHaveAttribute('aria-pressed','true');
+ await expect(next).toHaveAttribute('aria-pressed','true');
 });
 
 test('offscreen pause stops frames and resumes cards, SVG and progress together',async({page})=>{
@@ -353,6 +368,11 @@ test('real pointer selections reach each intended carousel dot',async({page})=>{
  await expect(root).toHaveAttribute('data-transitioning','false');
  await expect(root.locator('[data-position=active]')).toHaveCount(1);
  await expect(root.locator('[data-position=outgoing]')).toHaveCount(0);
+ await page.locator('[data-lang=en]').click();
+ await expect(page.locator('html')).toHaveAttribute('lang','en');
+ const current=root.locator('[data-dot="1"]');
+ await current.click();
+ await expect(current).toHaveAttribute('aria-pressed','true');
 });
 
 test.describe('mobile touch carousel',()=>{
