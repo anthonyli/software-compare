@@ -508,6 +508,62 @@
         "https://cad.onshape.com/help/Content/File/supported_file_formats.htm",
         "https://cad.onshape.com/help/Content/File/exporting_files.htm"
       ]
+    },
+    {
+      "id": "shapr3d",
+      "name": "Shapr3D",
+      "official_url": "https://www.shapr3d.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "iPadOS",
+        "iOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "collected_at": "2026-12-01",
+      "summary": "面向工业设计、木工和 3D 打印的 CAD，支持约束草图和实体建模；二维工程图与建模草图区分。",
+      "price_summary": "Free 最多 2 个项目、每月 20 次生成式渲染，仅可导出低分辨率 STL 和 3MF。Solo 起提供工程图和高级导出；Studio 面向团队。",
+      "free_tier_limits": "官网 Solo 或 Studio 试用 14 天，需绑卡，若未至少提前 24 小时取消，试用结束后扣款。下载到本机的项目可离线编辑；云同步会上传项目。iPhone 的功能因机型而异。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": 0,
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "drafting_2d": {
+          "value": "paid",
+          "note": "Solo 起可从 3D 模型制作二维工程图；Free 的约束草图不等于工程图。"
+        },
+        "dxf": {
+          "value": "partial",
+          "note": "可导入支持的 DXF 二维几何为草图；导出 DXF 草图或工程图需要 Solo 或更高档。"
+        },
+        "dwg": {
+          "value": "partial",
+          "note": "可导入支持的 DWG 二维几何为草图；DWG 导出需要 Solo 或更高档，不承诺原文件无损往返。"
+        },
+        "vector_export": {
+          "value": "paid",
+          "note": "Solo 起可把工程图导出为 PDF，草图导出为 SVG；SVG 草图不等于完整工程图。"
+        }
+      },
+      "sources": [
+        "https://www.shapr3d.com/pricing",
+        "https://support.shapr3d.com/hc/en-us/articles/7872024839452-Shapr3D-Free",
+        "https://support.shapr3d.com/hc/en-us/articles/31448604051612-Shapr3D-Solo",
+        "https://support.shapr3d.com/hc/en-us/articles/7874523890076-Supported-import-and-export-file-formats-in-Shapr3D",
+        "https://support.shapr3d.com/hc/en-us/articles/7873833167132-Shapr3D-Sync",
+        "https://support.shapr3d.com/hc/en-us/articles/7770045712540-Shapr3D-release-updates"
+      ]
     }
   ]
 }
