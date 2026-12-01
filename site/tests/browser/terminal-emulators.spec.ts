@@ -16,6 +16,9 @@ test('terminal emulators render distinct, bilingual rows and details on desktop 
       for (const id of ['kaku', 'ghostty', 'wezterm', 'iterm2', 'alacritty']) {
         await expect(products.locator(`[data-product-id="${id}"]`)).toBeVisible();
       }
+      const alacrittyLogo = products.locator('[data-product-id="alacritty"] [data-product-logo="verified"] img');
+      await expect(alacrittyLogo).toBeVisible();
+      await expect(alacrittyLogo).toHaveAttribute('src', '/product-logos/alacritty.webp');
       await expect(products.locator('[data-product-id="ratatui"]')).toHaveCount(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
@@ -34,7 +37,9 @@ test('terminal emulators render distinct, bilingual rows and details on desktop 
       await page.goto('/p/terminal-emulators/alacritty/');
       await page.locator(`[data-lang="${lang}"]`).click();
       await expect(page.locator('h1')).toContainText('Alacritty');
-      await expect(page.locator('.detail-hero [data-product-logo="placeholder"]')).toBeVisible();
+      const detailLogo = page.locator('.detail-hero [data-product-logo="verified"] img');
+      await expect(detailLogo).toBeVisible();
+      await expect(detailLogo).toHaveAttribute('src', '/product-logos/alacritty.webp');
       await expect(page.locator('.feature-row').first().getByText(lang === 'en' ? 'no built-in split panes' : '没有内置分屏', { exact: false }).filter({ visible: true })).toBeVisible();
 
       await page.goto('/p/terminal-emulators/kaku/');
