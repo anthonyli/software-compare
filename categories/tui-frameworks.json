@@ -384,6 +384,60 @@
         "https://pkg.go.dev/github.com/rivo/tview@v0.42.0",
         "https://pkg.go.dev/github.com/gdamore/tcell/v2@v2.8.1#NewSimulationScreen"
       ]
+    },
+    {
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "id": "prompt-toolkit",
+      "name": "prompt_toolkit",
+      "official_url": "https://python-prompt-toolkit.readthedocs.io/en/stable/",
+      "github_url": "https://github.com/prompt-toolkit/python-prompt-toolkit",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "BSD-3-Clause",
+      "summary": "为 Python 终端程序提供可编辑输入、历史与补全，也能搭建全屏界面；不负责解析命令行参数。",
+      "price_summary": "核心库采用 BSD-3-Clause 许可，可免费使用，无需账号或订阅。",
+      "free_tier_limits": "PyPI 的 3.0.53 需要 Python 3.10 或以上；支持 Windows、macOS 与 Linux 终端。",
+      "features": {
+        "tui_layout": {
+          "value": "yes",
+          "note": "支持单行或多行交互提示；全屏应用可用容器组合布局。"
+        },
+        "tui_widgets": {
+          "value": "yes",
+          "note": "内置文本区、按钮、选择列表与对话框；交互提示可配置输入补全和历史。"
+        },
+        "tui_input": {
+          "value": "yes",
+          "note": "支持自定义键绑定和 Emacs、Vi 编辑模式；鼠标须启用并由终端支持。"
+        },
+        "tui_testing": {
+          "value": "yes",
+          "note": "create_pipe_input 注入测试输入，DummyOutput 忽略实际输出；适合断言应用结果或编辑状态，而非比较屏幕截图。"
+        },
+        "tui_web": {
+          "value": "unknown",
+          "note": "官方文档未核实原生浏览器运行；从远端连接终端不等于在浏览器内运行。"
+        }
+      },
+      "sources": [
+        "https://github.com/prompt-toolkit/python-prompt-toolkit/blob/3.0.53/LICENSE",
+        "https://pypi.org/project/prompt_toolkit/3.0.53/",
+        "https://python-prompt-toolkit.readthedocs.io/en/stable/",
+        "https://python-prompt-toolkit.readthedocs.io/en/stable/pages/asking_for_input.html",
+        "https://python-prompt-toolkit.readthedocs.io/en/stable/pages/full_screen_apps.html",
+        "https://python-prompt-toolkit.readthedocs.io/en/stable/pages/reference.html",
+        "https://python-prompt-toolkit.readthedocs.io/en/stable/pages/advanced_topics/unit_testing.html"
+      ]
     }
   ]
 }
