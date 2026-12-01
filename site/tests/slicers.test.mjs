@@ -7,19 +7,25 @@ const read = path => JSON.parse(raw(path));
 test('3D slicers compare local export, printer compatibility and optional networking separately', () => {
   const cat = read('../../categories/3d-print-slicers.json');
   const products = Object.fromEntries(cat.products.map(x=>[x.id,x]));
-  assert.deepEqual(Object.keys(products),['orcaslicer','prusaslicer','ultimaker-cura','bambu-studio']);
+  assert.deepEqual(Object.keys(products),['orcaslicer','prusaslicer','ultimaker-cura','bambu-studio','superslicer','creality-print']);
   assert.equal(products['ultimaker-cura'].license,'LGPL-3.0');
   assert.match(products['ultimaker-cura'].features.support_control.note,/支撑阻挡块.*不同于.*画笔/);
   assert.match(products['bambu-studio'].price_summary,/网络插件.*非自由库/);
   assert.match(products['bambu-studio'].features.local_export.note,/不装网络插件.*SD 卡/);
   assert.equal(products['bambu-studio'].features.lan_transfer.value,'partial');
+  assert.equal(products.superslicer.features.support_control.value, 'unknown');
+  assert.match(products.superslicer.features.multi_material.note, /多挤出机/);
+  assert.match(products.superslicer.features.lan_transfer.note, /Moonraker/);
+  assert.equal(products['creality-print'].features.third_party_profiles.value, 'unknown');
+  assert.equal(products['creality-print'].features.lan_transfer.value, 'partial');
+  assert.match(products['creality-print'].free_tier_limits, /本地导出不要求使用 Creality Cloud/);
   const en = {...read('../src/i18n/content-en.json'),...read('../src/i18n/public-content-en.json')};
   assert.ok(en[cat.notes]);
   for (const p of cat.products) {
     assert.equal(p.features.local_export.value,'yes');
     assert.deepEqual(Object.keys(p.features),cat.features.map(f=>f.key));
     assert.ok(p.sources.length>=3);
-    for (const s of [p.summary,p.price_summary,p.prices[0].plan,...Object.values(p.features).map(f=>f.note)]) assert(en[s],s);
+    for (const s of [p.summary,p.price_summary,p.free_tier_limits,p.prices[0].plan,...Object.values(p.features).map(f=>f.note)]) assert(en[s],s);
   }
   assert.match(raw('../src/config.ts'),/id: "creative"[^\n]+"3d-print-slicers"/);
   assert.equal(read('../../docs/design/category-cover-spec.json').categories['3d-print-slicers'].background,'#E9F2FC');

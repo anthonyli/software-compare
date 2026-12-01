@@ -9,7 +9,7 @@ for (const width of [1280, 390]) {
     await expect.poll(() => cover.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await page.goto('/c/3d-print-slicers/');
     const list = page.locator(width === 1280 ? '#matrix' : '#card-list');
-    for (const id of ['orcaslicer','prusaslicer','ultimaker-cura','bambu-studio']) {
+    for (const id of ['orcaslicer','prusaslicer','ultimaker-cura','bambu-studio','superslicer','creality-print']) {
       await expect(list.locator(`[data-product-id="${id}"]`)).toBeVisible();
     }
     await list.locator('a[href="/p/3d-print-slicers/bambu-studio/"]:visible').first().click();
@@ -17,6 +17,22 @@ for (const width of [1280, 390]) {
       await page.locator(`[data-lang="${lang}"]`).click();
       await expect(page.locator('.feature-row').first().locator(`p .t-${lang==='en'?'en':'zh'}`)).toContainText(text);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  });
+}
+
+for (const width of [1280, 390]) {
+  test(`added slicers keep print-host and cloud scope clear at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const [id, expected] of [['superslicer', 'Moonraker'], ['creality-print', 'Creality Cloud']]) {
+      await page.goto('/c/3d-print-slicers/');
+      const list = page.locator(width === 1280 ? '#matrix' : '#card-list');
+      await list.locator(`a[href="/p/3d-print-slicers/${id}/"]:visible`).first().click();
+      for (const [lang, selector] of [['zh-CN', 'zh'], ['en', 'en']]) {
+        await page.locator(`[data-lang="${lang}"]`).click();
+        await expect(page.locator('.feature-row').nth(4).locator(`p .t-${selector}`)).toContainText(expected);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      }
     }
   });
 }
