@@ -1,4 +1,12 @@
 {
+  "以 Python 开发触控界面，使用 Kivy 自带控件与 OpenGL 绘制，而非 Flutter 或系统原生控件。": "Build touch interfaces in Python with Kivy widgets and OpenGL drawing, not Flutter or system-native controls.",
+  "Kivy 框架采用 MIT 许可，免费使用；发行签名、商店账号和第三方服务另计。": "Kivy is MIT-licensed and free to use. Distribution signing, store accounts, and third-party services are separate.",
+  "Android 可通过 python-for-android 或 Buildozer 打包；iOS 需要 kivy-ios 和 macOS 上的 Xcode。含原生代码的 Python 依赖需要核对目标平台的构建支持。": "Package Android builds with python-for-android or Buildozer. iOS requires kivy-ios and Xcode on macOS. Check target build support for Python dependencies with native code.",
+  "Android 可构建 APK 或 AAB，iOS 工具链生成 Xcode 工程；应用商店发布还需平台签名。": "Build Android APKs or AABs and generate an Xcode project with the iOS toolchain. Store releases still require platform signing.",
+  "未核实核心框架内建可保留应用状态的热重载；使用 KV 声明界面不等于支持热重载。": "State-preserving hot reload in the core framework was not verified. Declaring UI in KV does not imply live reload.",
+  "可通过 Pyjnius 调用 Android Java API、通过 Pyobjus 对接 iOS，部分能力可用 Plyer 包装；兼容性取决于平台和 API。": "Use Pyjnius for Android Java APIs and Pyobjus for iOS; Plyer wraps some capabilities. Compatibility depends on the platform and API.",
+  "官方支持矩阵不含浏览器目标，桌面与移动打包不能直接输出独立 Web 应用。": "The official support matrix does not include browsers. Desktop and mobile packaging do not directly produce standalone Web apps.",
+  "官方列出 Windows、macOS 和 Linux，打包方式与依赖按目标系统选择。": "Windows, macOS and Linux are documented targets; packaging and dependencies depend on the system.",
   "用 ReactLynx 等前端工具编写跨端界面，由 Lynx 引擎在目标应用内渲染。适合嵌入现有 App，也可搭配应用框架创建新项目。": "Build cross-platform interfaces with ReactLynx and related tools. The Lynx engine renders them in a host app; embed in an existing app or pair it with an app framework for new projects.",
   "Lynx 引擎与 ReactLynx 工具链免费开源；应用商店账号和第三方服务另计。": "The Lynx engine and ReactLynx toolchain are free and open source. Store accounts and third-party services are separate.",
   "Lynx Explorer 只用于开发预览，不是可直接发布的应用。正式发布需要自己的应用宿主；iOS 本地构建仍需要 macOS 和 Xcode。": "Lynx Explorer is for development previews, not a publishable app. Production requires your own app host. Local iOS builds still require macOS and Xcode.",
