@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
-import { prepareSearchIndex, searchCatalog } from '../src/lib/search.mjs';
+import { prepareSearchIndex } from '../src/lib/search.mjs';
+import { searchAgentCatalog } from './agent-search.mjs';
 
 const canonical = 'https://compare.sangmu.me';
 const hosts = new Set(['compare.sangmu.me', 'localhost', '127.0.0.1', '[::1]']);
@@ -22,7 +23,7 @@ async function getIndex(assets, origin) {
 }
 
 const toolInput = z.object({
-  query: z.string().min(1).max(120).trim().min(1).describe('Software name or short keywords in Chinese or English'),
+  query: z.string().min(1).max(120).trim().min(1).describe('Software name, short keywords, or a clear self-hosted web analytics query in Chinese or English'),
   lang: z.enum(['zh', 'en']).optional().describe('Preferred result language; defaults to the query language'),
   limit: z.number().int().min(1).max(8).optional().describe('Maximum results, default 5'),
 }).strict();
@@ -62,7 +63,7 @@ export async function compareMcp(request, assets, url) {
       }
       const english = (lang ?? (/\p{Script=Han}/u.test(query) ? 'zh' : 'en')) === 'en';
       const clip = (value, size) => [...String(value || '')].slice(0, size).join('');
-      const results = searchCatalog(index, query, limit).map(p => ({
+      const results = searchAgentCatalog(index, query, limit).map(p => ({
         name: clip(english ? p.name_en || p.name : p.name, 120),
         category: clip(english ? p.category_name_en || p.category_name : p.category_name, 120),
         pricing_model: clip(english ? p.pricing_model_en || p.pricing_model : p.pricing_model, 100),
