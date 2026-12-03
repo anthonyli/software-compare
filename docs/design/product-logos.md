@@ -535,3 +535,15 @@ NormCap 使用[上游 Flatpak 打包应用图标](https://github.com/dynobo/norm
 - [yargs](https://github.com/yargs/yargs/blob/9588a764365c0fd9a6b5dd2f76f2e1be805c5426/yargs-logo.png)：原稿、使用依据、许可与转换说明见同站 `/licenses/product-logos/yargs.txt`。
 
 只替换既有产品占位，不修改卡片布局、尺寸、分类或产品数据。
+
+### 统计与开发工具 Logo 后续批次
+
+- [gitkraken-desktop](https://www.gitkraken.com/wp-content/uploads/2025/09/gitkraken-desktop.zip)：采用核对过的上游项目图标，原稿、许可及转换说明见同站 `/licenses/product-logos/gitkraken-desktop.txt`。
+- [swetrix](https://github.com/Swetrix/swetrix/blob/1c724bcda4ca6ff7de9acbed0df09287706cce74/web/public/assets/logo/dark.svg)：采用核对过的上游项目图标，原稿、许可及转换说明见同站 `/licenses/product-logos/swetrix.txt`。
+- [clikt](https://github.com/ajalt/clikt/blob/2abee8970c351100a07a7ea5f627fda56088b115/docs/img/favicon.ico)：采用核对过的上游项目图标，原稿、许可及转换说明见同站 `/licenses/product-logos/clikt.txt`。
+- [prompt-toolkit](https://github.com/prompt-toolkit/python-prompt-toolkit/blob/6c7fbc1080dd331a031a2be1f96d4ebc0421f7ea/docs/images/logo_400px.png)：采用核对过的上游项目图标，原稿、许可及转换说明见同站 `/licenses/product-logos/prompt-toolkit.txt`。
+- [ink](https://github.com/vadimdemedes/ink/blob/011b1d1eea07ef16cfd0c2c8e1e8ef45ef03f098/media/logo.png)：采用核对过的上游项目图标，原稿、许可及转换说明见同站 `/licenses/product-logos/ink.txt`。
+- [ionic-framework](https://github.com/ionic-team/ionic-framework/blob/945d9ba645e195f9e71d743f7edc2e953662dfb9/.github/assets/logo.png)：采用核对过的上游项目图标，原稿、许可及转换说明见同站 `/licenses/product-logos/ionic-framework.txt`。
+- [goatcounter](https://github.com/arp242/goatcounter/blob/c031008a8d28c85b36708824f23b28957e7ed262/public/logo.png)：采用核对过的上游项目图标，原稿、许可及转换说明见同站 `/licenses/product-logos/goatcounter.txt`。
+- [tortoisegit](https://github.com/TortoiseGit/TortoiseGit/blob/ef191a0c588627a921303aad6b578e37cbc18bed/src/Resources/Tortoise.ico)：采用核对过的上游项目图标，原稿、许可及转换说明见同站 `/licenses/product-logos/tortoisegit.txt`。
+- [git-cola](https://github.com/git-cola/git-cola/blob/1cb8dbbb11b861f221338482ea6c2fc144b75579/cola/icons/git-cola.svg)：采用核对过的上游项目图标，原稿、许可及转换说明见同站 `/licenses/product-logos/git-cola.txt`。

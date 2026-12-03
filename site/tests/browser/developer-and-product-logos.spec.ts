@@ -3,12 +3,14 @@ import { expect, test } from '@playwright/test';
 const groups = {
   '3d-print-slicers': ['orcaslicer'],
   'cad': ['qcad-professional'],
-  'cli-frameworks': ['yargs'],
+  'cli-frameworks': ['clikt', 'yargs'],
+  'git-clients': ['git-cola', 'gitkraken-desktop', 'tortoisegit'],
   'mobile-app-ui-testing': ['patrol'],
-  'mobile-frameworks': ['flet', 'kivy', 'lynx', 'taro'],
+  'mobile-frameworks': ['flet', 'ionic-framework', 'kivy', 'lynx', 'taro'],
   'outdoor-navigation': ['gpx-studio'],
+  'tui-frameworks': ['ink', 'prompt-toolkit'],
   'vpn-clients': ['softether'],
-  'web-analytics': ['simple-analytics'],
+  'web-analytics': ['goatcounter', 'simple-analytics', 'swetrix'],
 } as const;
 
 test.beforeEach(async ({ page }) => {
@@ -17,6 +19,7 @@ test.beforeEach(async ({ page }) => {
 
 for (const [category, ids] of Object.entries(groups)) {
   test(`new ${category} logos render locally in both layouts and on product pages`, async ({ page }) => {
+    const imagePath = (id: string) => `/product-logos/${id}.${['goatcounter', 'gitkraken-desktop'].includes(id) ? 'png' : 'webp'}`;
     for (const width of [1280, 390]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`/c/${category}/`);
@@ -25,7 +28,7 @@ for (const [category, ids] of Object.entries(groups)) {
         const item = layout.locator(`[data-product-id="${id}"]`);
         const image = item.locator('[data-product-logo="verified"] img');
         await image.scrollIntoViewIfNeeded();
-        await expect(image).toHaveAttribute('src', `/product-logos/${id}.webp`);
+        await expect(image).toHaveAttribute('src', imagePath(id));
         await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
         if (id === 'simple-analytics') {
           await expect(item.locator('a[data-selection-official]')).toHaveAttribute('href', 'https://www.simpleanalytics.com/');
@@ -35,7 +38,7 @@ for (const [category, ids] of Object.entries(groups)) {
         await page.goto(`/p/${category}/${id}/`);
         const hero = page.locator('.detail-hero');
         const image = hero.locator('[data-product-logo="verified"] img');
-        await expect(image).toHaveAttribute('src', `/product-logos/${id}.webp`);
+        await expect(image).toHaveAttribute('src', imagePath(id));
         await expect(image).toHaveAttribute('alt', '');
         await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
         if (id === 'simple-analytics') {
