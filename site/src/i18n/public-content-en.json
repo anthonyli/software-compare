@@ -1,4 +1,12 @@
 {
+  "用 Go 编写即时模式界面，由 Gio 绘制界面，不依赖系统原生控件或 WebView。": "Build immediate-mode interfaces in Go. Gio draws the UI without system-native widgets or an embedded WebView.",
+  "Gio 核心按 Unlicense 或 MIT 双许可免费发布；应用商店发布成本不包含在框架内。": "Gio core is free under either the Unlicense or MIT license. App store publishing costs are separate.",
+  "已核对 v0.10.3 模块声明 Go 1.24；移动端使用单独的 gogio 打包工具和平台 SDK。": "The checked v0.10.3 module declares Go 1.24. Mobile builds use the separate gogio packager and platform SDKs.",
+  "Android 可构建 APK；iOS 需 macOS 和 Xcode，签名的 IPA 需要匹配已配置的应用标识。": "Android builds can produce an APK. iOS builds need macOS and Xcode; signed IPAs require a provisioned app identifier.",
+  "官方文档提供重新构建和运行步骤；未核实框架内建可保留应用状态的热重载。": "The docs show how to rebuild and run; built-in hot reload that preserves application state is unverified.",
+  "可输出 Android AAR 或 iOS Framework 嵌入原生工程；未核实覆盖任意系统 API 的通用桥接层。": "Build an Android AAR or iOS framework to embed in a native project. A general bridge to arbitrary system APIs is unverified.",
+  "可生成 HTML、JavaScript 和 WebAssembly 文件，通过网站服务运行，不是双击 HTML 即可；项目仍标为实验性。": "Build HTML, JavaScript, and WebAssembly files served as a website, not an HTML file that runs by double-clicking. The project still labels this target experimental.",
+  "支持 Windows、macOS 和 Linux 桌面；原生依赖按目标系统和工具链区分。": "Supports Windows, macOS, and Linux desktops. Native dependencies vary by target and toolchain.",
   "可以捕获当前浏览器标签页，也能先标注、编辑或只保存选区的网页存档扩展。": "A browser extension that archives the current tab, optionally after annotation or editing, or saves just the selection.",
   "扩展按 MPL-2.0 发布，免费使用；将网页保存到本地不需要后端。": "The extension is free under MPL-2.0. Saving pages to local files does not require a backend.",
   "可选的 PyWebScrapBook 后端用于浏览器侧栏整理存档；读取 HTZ 或 MAFF 可能需要扩展、配套工具或额外配置。": "The optional PyWebScrapBook backend supports sidebar organization. Reading HTZ or MAFF may require the extension, a companion tool, or extra configuration.",

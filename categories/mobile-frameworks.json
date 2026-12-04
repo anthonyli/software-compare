@@ -878,6 +878,61 @@
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": null
+    },
+    {
+      "id": "gio",
+      "name": "Gio",
+      "official_url": "https://gioui.org/",
+      "github_url": "https://github.com/gioui/gio",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Unlicense OR MIT",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "summary": "用 Go 编写即时模式界面，由 Gio 绘制界面，不依赖系统原生控件或 WebView。",
+      "price_summary": "Gio 核心按 Unlicense 或 MIT 双许可免费发布；应用商店发布成本不包含在框架内。",
+      "free_tier_limits": "已核对 v0.10.3 模块声明 Go 1.24；移动端使用单独的 gogio 打包工具和平台 SDK。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "Android 可构建 APK；iOS 需 macOS 和 Xcode，签名的 IPA 需要匹配已配置的应用标识。"
+        },
+        "live_refresh": {
+          "value": "unknown",
+          "note": "官方文档提供重新构建和运行步骤；未核实框架内建可保留应用状态的热重载。"
+        },
+        "native_api": {
+          "value": "partial",
+          "note": "可输出 Android AAR 或 iOS Framework 嵌入原生工程；未核实覆盖任意系统 API 的通用桥接层。"
+        },
+        "web_target": {
+          "value": "partial",
+          "note": "可生成 HTML、JavaScript 和 WebAssembly 文件，通过网站服务运行，不是双击 HTML 即可；项目仍标为实验性。"
+        },
+        "desktop_target": {
+          "value": "yes",
+          "note": "支持 Windows、macOS 和 Linux 桌面；原生依赖按目标系统和工具链区分。"
+        }
+      },
+      "sources": [
+        "https://github.com/gioui/gio/blob/v0.10.3/LICENSE",
+        "https://github.com/gioui/gio/blob/v0.10.3/go.mod",
+        "https://github.com/gioui/gio/blob/v0.10.3/README.md",
+        "https://gioui.org/doc/architecture",
+        "https://gioui.org/doc/install",
+        "https://gioui.org/doc/install/android",
+        "https://gioui.org/doc/install/ios",
+        "https://gioui.org/doc/install/wasm"
+      ],
+      "collected_at": "2026-12-05",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
     }
   ]
 }
