@@ -438,6 +438,61 @@
         "https://python-prompt-toolkit.readthedocs.io/en/stable/pages/reference.html",
         "https://python-prompt-toolkit.readthedocs.io/en/stable/pages/advanced_topics/unit_testing.html"
       ]
+    },
+    {
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "id": "urwid",
+      "name": "Urwid",
+      "official_url": "https://urwid.org/",
+      "github_url": "https://github.com/urwid/urwid",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "LGPL-2.1-only",
+      "summary": "用 Python 组合终端控件，构建可滚动列表、编辑表单和全屏界面；不负责解析命令行参数。",
+      "price_summary": "核心库免费开源，无需订阅。5.2.1 的包元数据标为 LGPL-2.1-only；源码文件头写明 LGPL 2.1 或更新版本。",
+      "free_tier_limits": "需要 Python 3.11 或以上。Windows 需 Windows 10 或以上，不支持启动子进程的 Terminal 控件；curses 显示后端另需依赖。",
+      "features": {
+        "tui_layout": {
+          "value": "yes",
+          "note": "支持终端重排和文本换行；可用 Columns、Pile、GridFlow 组合终端布局。"
+        },
+        "tui_widgets": {
+          "value": "yes",
+          "note": "内置滚动列表、编辑框、按钮、复选框和单选按钮。"
+        },
+        "tui_input": {
+          "value": "yes",
+          "note": "支持键盘和鼠标事件；具体行为受终端及显示后端影响。"
+        },
+        "tui_testing": {
+          "value": "yes",
+          "note": "内置 urwid.testing 的 ScriptedScreen 可输入预设键鼠事件并断言渲染结果，不需要真实终端。"
+        },
+        "tui_web": {
+          "value": "partial",
+          "note": "提供实验性服务端 Web 显示后端；浏览器显示服务端渲染结果，不在浏览器内直接运行 Python。"
+        }
+      },
+      "sources": [
+        "https://github.com/urwid/urwid/blob/5.2.1/COPYING",
+        "https://github.com/urwid/urwid/blob/5.2.1/pyproject.toml",
+        "https://github.com/urwid/urwid/blob/5.2.1/urwid/__init__.py",
+        "https://github.com/urwid/urwid/blob/5.2.1/README.rst",
+        "https://pypi.org/project/urwid/5.2.1/",
+        "https://github.com/urwid/urwid/blob/5.2.1/urwid/testing.py",
+        "https://github.com/urwid/urwid/blob/5.2.1/urwid/display/web.py",
+        "https://urwid.org/reference/display_modules.html"
+      ]
     }
   ]
 }

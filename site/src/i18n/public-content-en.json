@@ -1,4 +1,12 @@
 {
+  "用 Python 组合终端控件，构建可滚动列表、编辑表单和全屏界面；不负责解析命令行参数。": "Compose Python terminal widgets into scrolling lists, editable forms and full-screen interfaces. Urwid does not parse command-line arguments.",
+  "核心库免费开源，无需订阅。5.2.1 的包元数据标为 LGPL-2.1-only；源码文件头写明 LGPL 2.1 或更新版本。": "The core library is free and open source, with no subscription. The 5.2.1 package metadata says LGPL-2.1-only, while source headers state LGPL 2.1 or later.",
+  "需要 Python 3.11 或以上。Windows 需 Windows 10 或以上，不支持启动子进程的 Terminal 控件；curses 显示后端另需依赖。": "Requires Python 3.11 or later. Windows support requires Windows 10 or later, excludes the Terminal widget that starts a child process, and needs an extra dependency for the curses display backend.",
+  "支持终端重排和文本换行；可用 Columns、Pile、GridFlow 组合终端布局。": "Supports terminal resizing and text wrapping, with Columns, Pile and GridFlow for composable layouts.",
+  "内置滚动列表、编辑框、按钮、复选框和单选按钮。": "Built-in controls include scrolling lists, edit boxes, buttons, checkboxes and radio buttons.",
+  "支持键盘和鼠标事件；具体行为受终端及显示后端影响。": "Supports keyboard and mouse events; behavior depends on the terminal and display backend.",
+  "内置 urwid.testing 的 ScriptedScreen 可输入预设键鼠事件并断言渲染结果，不需要真实终端。": "The built-in urwid.testing ScriptedScreen feeds scripted keyboard and mouse events and lets tests assert rendering without a real terminal.",
+  "提供实验性服务端 Web 显示后端；浏览器显示服务端渲染结果，不在浏览器内直接运行 Python。": "An experimental server-side Web display backend renders to a browser client. It does not run Python directly in the browser.",
   "桌面 Chromium 浏览器，内置 Opera AI 侧栏，可比较同一 Tab Island 中的页面。与独立的 Opera Neon 产品分开。": "A desktop Chromium browser whose built-in Opera AI sidebar can compare pages in one Tab Island. It is separate from Opera Neon.",
   "桌面浏览器和内置 Opera AI 免费，内置 AI 无需账号；第三方 AI 服务额度另计。": "The browser and built-in Opera AI are free, with no account required for the built-in AI. Third-party AI allowances are separate.",
   "使用页面上下文前须开启 Opera AI 并允许读取。内置 AI 未公布统一查询额度；外部 AI 服务按其各自规则计量。": "Enable Opera AI and allow access before using page context. No universal built-in query allowance is published; external AI services have their own limits.",
