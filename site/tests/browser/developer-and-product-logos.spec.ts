@@ -2,14 +2,19 @@ import { expect, test } from '@playwright/test';
 
 const groups = {
   '3d-print-slicers': ['orcaslicer'],
+  'animation-3d': ['zbrush'],
+  'browsers': ['vivaldi'],
   'cad': ['qcad-professional'],
   'cli-frameworks': ['clikt', 'yargs'],
-  'git-clients': ['git-cola', 'gitkraken-desktop', 'tortoisegit'],
+  'git-clients': ['git-cola', 'gitkraken-desktop', 'sourcetree', 'tortoisegit'],
   'mobile-app-ui-testing': ['patrol'],
+  'password-managers': ['1password'],
   'mobile-frameworks': ['flet', 'ionic-framework', 'kivy', 'lynx', 'taro'],
   'outdoor-navigation': ['gpx-studio'],
+  'screen-recorders': ['loom'],
   'tui-frameworks': ['ink', 'prompt-toolkit'],
   'vpn-clients': ['softether'],
+  'website-to-desktop': ['pwabuilder'],
   'web-analytics': ['goatcounter', 'simple-analytics', 'swetrix'],
 } as const;
 
@@ -19,7 +24,7 @@ test.beforeEach(async ({ page }) => {
 
 for (const [category, ids] of Object.entries(groups)) {
   test(`new ${category} logos render locally in both layouts and on product pages`, async ({ page }) => {
-    const imagePath = (id: string) => `/product-logos/${id}.${['goatcounter', 'gitkraken-desktop'].includes(id) ? 'png' : 'webp'}`;
+    const imagePath = (id: string) => `/product-logos/${id}.${['goatcounter', 'gitkraken-desktop', '1password'].includes(id) ? 'png' : 'webp'}`;
     for (const width of [1280, 390]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`/c/${category}/`);

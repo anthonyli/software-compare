@@ -547,3 +547,11 @@ NormCap 使用[上游 Flatpak 打包应用图标](https://github.com/dynobo/norm
 - [goatcounter](https://github.com/arp242/goatcounter/blob/c031008a8d28c85b36708824f23b28957e7ed262/public/logo.png)：采用核对过的上游项目图标，原稿、许可及转换说明见同站 `/licenses/product-logos/goatcounter.txt`。
 - [tortoisegit](https://github.com/TortoiseGit/TortoiseGit/blob/ef191a0c588627a921303aad6b578e37cbc18bed/src/Resources/Tortoise.ico)：采用核对过的上游项目图标，原稿、许可及转换说明见同站 `/licenses/product-logos/tortoisegit.txt`。
 - [git-cola](https://github.com/git-cola/git-cola/blob/1cb8dbbb11b861f221338482ea6c2fc144b75579/cola/icons/git-cola.svg)：采用核对过的上游项目图标，原稿、许可及转换说明见同站 `/licenses/product-logos/git-cola.txt`。
+
+### 密码管理、浏览器与创作工具 Logo 批次
+
+1Password 使用 [AgileBits 发布的 App Store 应用图标](https://apps.apple.com/us/app/1password-password-manager/id1511601750)，并按[官方品牌手册的产品图标说明](https://brand.1password.com/document/9#/foundations/logo/the-lock-vs-product-icon)核对，保持图案、尺寸和比例，仅转为静态 PNG。PWABuilder 使用 [官方应用清单指定的 192 px 图标](https://github.com/pwa-builder/PWABuilder/blob/76c1ae6aec609ab2dd8c0f6136beecc07f91224c/apps/pwabuilder/Frontend/public/manifest.json)，仅等比例转为 WebP，上游 MIT 许可随静态资产分发。Vivaldi 使用[官方媒体页](https://vivaldi.com/press/)标记的通用应用图标，署名 Vivaldi Technologies，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，等比例缩至 96 px 并保存为无损 WebP。署名、来源和转换记录随静态资源分发，图标只用于指认对应浏览器，不暗示合作或背书。
+
+Loom 与 Sourcetree 使用 [Atlassian 官方商标页](https://www.atlassian.com/legal/trademark#our-trademarks)分别标示的独立产品图形。仅等比例渲染转为无损 WebP，不裁切、改色或组合；只用于指认对应的录屏软件和 Git 客户端，不暗示合作、兼容或背书。来源及商标说明随静态资产分发。
+
+ZBrush 使用 [Maxon 新闻媒体素材](https://www.maxon.net/en/about-maxon/branding)中 ZBrush 品牌 ZIP 的独立主色标志 `ZBrush/Mark/Primary/Maxon_ZBrush_Mark_Primary.png`，不是 Maxon、ZBrush for iPad 另版标志、新闻配图或自行拆分字标。仅在产品对比中用于指认 ZBrush，等比例转无损 WebP，不暗示 Maxon 背书；来源和使用范围随静态文件保留。
