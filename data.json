@@ -1278,28 +1278,28 @@
           "summary": "开源的 Loom 替代品，个人本地录制免费且可到 4K/60fps，但官方安装包商用要另外买许可，云分享免费档有条数和时长限制。",
           "features": {
             "region_recording": {
-              "value": "unknown",
-              "note": "官网强调 Instant/Studio 模式与导出，未在定价页明确写区域录制"
+              "value": "yes",
+              "note": "Studio 模式可选整屏、窗口或自选区域，不只是录完再裁剪。"
             },
             "webcam_overlay": {
               "value": "yes",
               "note": "Studio Mode 可分开记录屏幕与摄像头轨道"
             },
             "system_audio": {
-              "value": "unknown",
-              "note": "官网未在已核对照页明确分列系统音频"
+              "value": "partial",
+              "note": "Studio 可录支持的系统声音并单独调整音轨；不同平台与设备不保证一致。"
             },
             "microphone": {
-              "value": "unknown",
-              "note": "官网未在已核对照页明确分列麦克风"
+              "value": "yes",
+              "note": "可选择麦克风并在 Studio 分开调整音量；系统可能要求麦克风权限。"
             },
             "builtin_editor": {
               "value": "yes",
               "note": "Studio Mode 含完整编辑器，个人免费档包含"
             },
             "export_gif": {
-              "value": "unknown",
-              "note": "宣称可导出多种格式，未单独确认 GIF"
+              "value": "yes",
+              "note": "Studio 支持本地导出 720p 或 1080p GIF，10–30 fps；4K/60 fps 是 MP4 导出选项。"
             },
             "rec_4k_60fps": {
               "value": "yes",
@@ -1327,7 +1327,9 @@
             "https://cap.so/open-source-screen-recorder",
             "https://cap.so/docs/commercial-license",
             "https://github.com/CapSoftware/Cap",
-            "https://github.com/CapSoftware/Cap/blob/main/LICENSE"
+            "https://github.com/CapSoftware/Cap/blob/main/LICENSE",
+            "https://cap.so/docs/recording/studio-mode",
+            "https://cap.so/docs/recording/camera-and-mic"
           ],
           "source_repo_url": "https://github.com/CapSoftware/Cap",
           "source_repo_label": "GitHub"
