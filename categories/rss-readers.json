@@ -563,6 +563,73 @@
         "https://www.inoreader.com/feed-fetcher",
         "https://www.inoreader.com/privacy_policy"
       ]
+    },
+    {
+      "id": "feedly",
+      "name": "Feedly",
+      "official_url": "https://feedly.com/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "license": "Proprietary",
+      "open_source": false,
+      "pricing_model": "免费增值",
+      "prices": [
+        {
+          "plan": "Basic",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "云端 RSS 阅读器，适合在网页和移动端跟踪订阅源、同步阅读状态，并把文章留到稍后阅读。",
+      "price_summary": "基础版免费。官方账单帮助列出的普通 Pro 示例为每月 7 美元或每年 65 美元；当前结账价以及 Pro+ 价格未确认。",
+      "free_tier_limits": "免费账号可添加 100 个来源、3 个订阅分组和 3 个收藏板；Pro+ 的 RSS Builder 可为没有 RSS 的网页生成订阅源。",
+      "features": {
+        "rss_direct": {
+          "value": "no",
+          "note": "可从网页或移动端添加 RSS 来源，但由 Feedly 云端账号管理，不是无账号的本机订阅。"
+        },
+        "rss_opml": {
+          "value": "yes",
+          "note": "仅网页端可导入和导出 OPML。文件不包含收藏板或稍后阅读文章；导出也不含 AI Feeds 和 Reddit 订阅。"
+        },
+        "rss_offline": {
+          "value": "unknown",
+          "note": "官方资料未确认移动端原生离线阅读；稍后阅读列表不等同于下载到设备。"
+        },
+        "rss_sync": {
+          "value": "yes",
+          "note": "订阅和已读状态保存在 Feedly 云端，同一账号可跨网页与移动端同步。"
+        },
+        "rss_fulltext": {
+          "value": "yes",
+          "note": "当 RSS 只有摘要且原文没有付费墙时，Feedly 可尝试从原站提取正文；并非每篇都能成功。"
+        },
+        "rss_selfhost": {
+          "value": "no",
+          "note": "Feedly 是托管服务，没有可自托管的聚合服务器版本。"
+        }
+      },
+      "sources": [
+        "https://docs.feedly.com/article/140-what-is-the-difference-between-feedly-free-pro-pro-and-enterprise-plans",
+        "https://help.feedly.com/article/43-how-can-i-cancel-the-subscription",
+        "https://docs.feedly.com/article/50-i-want-to-switch-to-yearly-monthly-billing",
+        "https://docs.feedly.com/docs/import-and-export-sources-with-opml",
+        "https://docs.feedly.com/reference/articlejson",
+        "https://docs.feedly.com/docs/rss-builder",
+        "https://docs.feedly.com/docs/data-privacy",
+        "https://docs.feedly.com/docs/personalization-reading-experience",
+        "https://docs.feedly.com/article/107-will-my-filters-apply-to-articles-on-mobile-devices"
+      ]
     }
   ]
 }
