@@ -20,6 +20,7 @@ test('TUI list separates core support from companion packages and backends', () 
     ['ink', ['yes', 'partial', 'partial', 'yes', 'no'], /Node\.js 22.*React 19\.3/, /v8\.0\.0/],
     ['tview', ['yes', 'yes', 'yes', 'yes', 'unknown'], /Go 1\.18.*tcell v2\.8\.1/, /v0\.42\.0/],
     ['prompt-toolkit', ['yes', 'yes', 'yes', 'yes', 'unknown'], /Python 3\.10/, /3\.0\.53/, 'BSD-3-Clause'],
+    ['urwid', ['yes', 'yes', 'yes', 'yes', 'partial'], /Python 3\.11.*Windows 10/, /\/5\.2\.1\//, 'LGPL-2.1-only'],
   ];
   assert.equal(category.products.length, expected.length);
   for (const [i, [id, statuses, runtime, version, license = 'MIT']] of expected.entries()) {
@@ -30,7 +31,7 @@ test('TUI list separates core support from companion packages and backends', () 
     assert.equal(product.github_stars, null);
     assert.equal(product.latest_release, null);
     assert.match(product.free_tier_limits, runtime);
-    assert(product.sources.some(source => version.test(source) && /\/LICENSE(?:\.(?:md|txt))?$/i.test(source)));
+    assert(product.sources.some(source => version.test(source) && /\/(?:LICENSE(?:\.(?:md|txt))?|COPYING)$/i.test(source)));
     assert.deepEqual(Object.keys(product.features), cells);
     assert.deepEqual(cells.map(key => product.features[key].value), statuses);
   }
@@ -80,4 +81,12 @@ test('prompt_toolkit distinguishes prompts, layouts and terminal-free input test
   assert.match(p.features.tui_input.note, /鼠标须启用并由终端支持/);
   assert.match(p.features.tui_testing.note, /create_pipe_input.*DummyOutput/);
   assert.equal(p.features.tui_web.value, 'unknown');
+});
+
+test('Urwid separates Python and Windows limits, licensing metadata and server-rendered Web display', () => {
+  const p = category.products.find(product => product.id === 'urwid');
+  assert.match(p.price_summary, /包元数据标为 LGPL-2\.1-only；源码文件头写明 LGPL 2\.1 或更新版本/);
+  assert.match(p.free_tier_limits, /Windows 10.*不支持启动子进程的 Terminal 控件/);
+  assert.match(p.features.tui_testing.note, /ScriptedScreen.*不需要真实终端/);
+  assert.match(p.features.tui_web.note, /服务端渲染结果，不在浏览器内直接运行 Python/);
 });
