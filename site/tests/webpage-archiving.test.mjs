@@ -3,10 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read = (path) => fs.readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
 const c = JSON.parse(read('categories/webpage-archiving.json'));
-const en = JSON.parse(read('site/src/i18n/content-en.json'));
+const en = {
+  ...JSON.parse(read('site/src/i18n/content-en.json')),
+  ...JSON.parse(read('site/src/i18n/public-content-en.json')),
+};
 
 test('webpage archiving separates raw page packaging from rendered capture and file formats', () => {
-  assert.deepEqual(c.products.map(({ id }) => id), ['monolith', 'singlefile']);
+  assert.deepEqual(c.products.map(({ id }) => id), ['monolith', 'singlefile', 'webscrapbook']);
   const [m, s] = c.products;
   assert.equal(m.license, 'CC0-1.0');
   assert.equal(m.latest_release, 'v2.12.0');
@@ -32,4 +35,18 @@ test('webpage archiving has bilingual copy, directory grouping, and a cover', ()
   assert.match(read('site/src/config.ts'), /"archivers", "downloaders", "file-sync", "webpage-archiving"/);
   assert.match(read('site/src/i18n/labels.ts'), /"webpage-archiving": \{ zh: "网页离线存档", en: "Offline webpage archiving" \}/);
   assert.match(read('site/public/categories/webpage-archiving.svg'), /viewBox="0 0 480 260"/);
+});
+
+test('WebScrapBook separates local capture from archive formats and optional backend', () => {
+  const entry = c.products.find(({ id }) => id === 'webscrapbook');
+  assert.equal(entry.license, 'MPL-2.0');
+  assert.deepEqual(entry.platforms, ['Chrome', 'Firefox', 'Edge']);
+  assert.equal(entry.features.single_html.value, 'yes');
+  assert.equal(entry.features.rendered_capture.value, 'yes');
+  assert.match(entry.features.rendered_capture.note, /选区.*标注/);
+  assert.equal(entry.features.cli.value, 'unknown');
+  assert.equal(entry.features.mhtml.value, 'unknown');
+  assert.match(entry.features.mhtml.note, /HTZ 和 MAFF.*未列出 MHTML/);
+  assert.equal(entry.features.local_save.value, 'yes');
+  assert.match(entry.features.local_save.note, /无须配置服务器/);
 });

@@ -128,6 +128,58 @@
         "https://github.com/gildas-lormeau/single-file-cli"
       ],
       "collected_at": "2026-11-23"
+    },
+    {
+      "id": "webscrapbook",
+      "name": "WebScrapBook",
+      "official_url": "https://github.com/danny0838/webscrapbook",
+      "github_url": "https://github.com/danny0838/webscrapbook",
+      "platforms": [
+        "Chrome",
+        "Firefox",
+        "Edge"
+      ],
+      "open_source": true,
+      "license": "MPL-2.0",
+      "pricing_model": "免费开源",
+      "price_summary": "扩展按 MPL-2.0 发布，免费使用；将网页保存到本地不需要后端。",
+      "prices": [],
+      "free_tier_limits": "可选的 PyWebScrapBook 后端用于浏览器侧栏整理存档；读取 HTZ 或 MAFF 可能需要扩展、配套工具或额外配置。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "可以捕获当前浏览器标签页，也能先标注、编辑或只保存选区的网页存档扩展。",
+      "features": {
+        "single_html": {
+          "value": "yes",
+          "note": "可保存为单个 HTML，也可另选 HTZ 或 MAFF。"
+        },
+        "rendered_capture": {
+          "value": "yes",
+          "note": "可捕获已渲染标签页或选区，也可先标注再保存；未加载的动态内容不保证保留。"
+        },
+        "cli": {
+          "value": "unknown",
+          "note": "PyWebScrapBook 提供存档转换、导入导出等命令；未核实无需浏览器即可命令行批量捕获网页。"
+        },
+        "mhtml": {
+          "value": "unknown",
+          "note": "HTZ 和 MAFF 是不同格式；官方捕获格式清单未列出 MHTML，未核实可导入或导出。"
+        },
+        "local_save": {
+          "value": "yes",
+          "note": "可存到本机文件或下载目录，无须配置服务器；选择后端保存则会把内容发送到所配置的服务器。"
+        }
+      },
+      "sources": [
+        "https://github.com/danny0838/webscrapbook",
+        "https://github.com/danny0838/webscrapbook/wiki/Basic",
+        "https://github.com/danny0838/PyWebScrapBook",
+        "https://addons.mozilla.org/en-US/firefox/addon/webscrapbook/",
+        "https://chromewebstore.google.com/detail/webscrapbook/oegnpmiddfljlloiklpkeelagaeejfai",
+        "https://microsoftedge.microsoft.com/addons/detail/lodlipoddpmffbngkadebncbbidnambc"
+      ],
+      "collected_at": "2026-12-05"
     }
   ]
 }
