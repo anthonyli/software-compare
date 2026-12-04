@@ -5,12 +5,12 @@ import fs from 'node:fs';
 const read = path => fs.readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
 const data = JSON.parse(read('categories/rss-readers.json'));
 const en = { ...JSON.parse(read('site/src/i18n/content-en.json')), ...JSON.parse(read('site/src/i18n/public-content-en.json')) };
-const [nnw, fluent, fresh, guard, miniflux, newsflash, capy, newsboat, inoreader] = data.products;
+const [nnw, fluent, fresh, guard, miniflux, newsflash, capy, newsboat, inoreader, feedly] = data.products;
 const keys = ['rss_direct','rss_opml','rss_offline','rss_sync','rss_fulltext','rss_selfhost'];
 
 test('client subscriptions, downloaded content, web extraction and self-hosted aggregation are separate', () => {
   assert.deepEqual(data.features.map(f => f.key), keys);
-  assert.deepEqual(data.products.map(p => p.id), ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat','inoreader']);
+  assert.deepEqual(data.products.map(p => p.id), ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat','inoreader','feedly']);
   assert.deepEqual(data.products.map(p => keys.map(k => p.features[k].value)), [
     ['yes','yes','partial','yes','yes','no'],
     ['yes','yes','partial','yes','yes','no'],
@@ -21,6 +21,7 @@ test('client subscriptions, downloaded content, web extraction and self-hosted a
     ['yes','yes','partial','yes','yes','no'],
     ['yes','yes','partial','yes','no','no'],
     ['no','yes','paid','yes','yes','no'],
+    ['no','yes','unknown','yes','yes','no'],
   ]);
   for (const p of data.products) assert.deepEqual(Object.keys(p.features), keys);
   assert.match(data.notes, /无需同步账号不等于无需联网.*不比较音乐串流/);
@@ -42,6 +43,7 @@ test('NetNewsWire tagged builds supersede stale Reddit and OS guidance; costs an
     ['GPL-3.0-or-later','6.0.2','2026-11-04',['Linux']],
     ['GPL-3.0-only','2026.11.1217',null,['Android']],
     ['MIT','2.45.1','2026-11-05',['Linux','macOS']],
+    ['Proprietary',null,null,['Web','iOS','Android']],
     ['Proprietary',null,null,['Web','iOS','Android']],
   ]);
   assert.match(nnw.free_tier_limits, /Mac 7\.3\.1 需 macOS 15\+.*iOS 7\.3\.1（7244）.*iOS\/iPadOS 18\+.*官网却写 iOS 26\+.*两个发布说明.*停止刷新 Reddit/);
@@ -122,4 +124,13 @@ test('Inoreader distinguishes manual full text from paid persistence and mobile 
   assert.match(inoreader.features.rss_offline.note, /Pro 在 iOS 和 Android.*网页端仍需联网/);
   assert.match(inoreader.features.rss_direct.note, /服务端刷新.*没有无需云端账号的本机订阅模式/);
   assert.match(inoreader.features.rss_opml.note, /不备份文章内容或已读状态/);
+});
+
+test('Feedly distinguishes source quotas, web OPML, and unverified offline reading', () => {
+  assert.match(feedly.free_tier_limits, /100 个来源.*3 个订阅分组.*3 个收藏板.*Pro\+/);
+  assert.match(feedly.price_summary, /当前结账价以及 Pro\+ 价格未确认/);
+  assert.equal(feedly.prices.length, 1);
+  assert.match(feedly.features.rss_opml.note, /仅网页端.*不包含收藏板或稍后阅读文章/);
+  assert.equal(feedly.features.rss_offline.value, 'unknown');
+  assert.match(feedly.features.rss_fulltext.note, /原文没有付费墙.*并非每篇/);
 });
