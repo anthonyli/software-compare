@@ -433,6 +433,68 @@
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": null
+    },
+    {
+      "id": "flashprint-5",
+      "name": "FlashPrint 5",
+      "official_url": "https://eu.flashforge.com/pages/software-flashprint",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Flashforge 专有许可",
+      "pricing_model": "完全免费",
+      "summary": "闪铸的桌面切片器，支持本地切片导出、手动支撑，并可向兼容闪铸机型在局域网内发送任务。",
+      "price_summary": "桌面版免费下载使用，官方提供 Windows、macOS 和 Linux AMD64 安装包。",
+      "free_tier_limits": "按机型和固件选择预设及导出格式；多材料切片取决于打印机硬件。",
+      "prices": [
+        {
+          "plan": "免费桌面版",
+          "price": 0,
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_export": {
+          "value": "yes",
+          "note": "切片后可把机型支持的打印文件保存到本机或 U 盘。"
+        },
+        "third_party_profiles": {
+          "value": "unknown",
+          "note": "官方说明覆盖闪铸机型与预设导入，第三方打印机配置未核实。"
+        },
+        "support_control": {
+          "value": "yes",
+          "note": "可手动添加和删除支撑，并选择需要支撑的位置。"
+        },
+        "multi_material": {
+          "value": "yes",
+          "note": "兼容双挤出机可分别给模型或支撑选择挤出机和材料。"
+        },
+        "lan_transfer": {
+          "value": "yes",
+          "note": "同一网络中可按 IP 或扫描连接兼容闪铸打印机，例如 Adventurer 4/4 Lite。连接方式因机型而异。"
+        }
+      },
+      "sources": [
+        "https://www.flashforge.com/blogs/download-center/software",
+        "https://www.sz3dp.com/search?keyword=&type=download",
+        "https://cn.fss.flashforge.com/10000/software/5180d8946943fd94a733fbed65ff7b21.pdf#page=20",
+        "https://au.flashforge.com/blogs/news/best-flashforge-software-for-adventurer-5m-series-orca-flashforge-vs-flashprint-5",
+        "https://www.flashforge.com/a/docs/flashprint/how-to-use-flashprint",
+        "https://en.fss.flashforge.com/10000/software/635e457a8071d9ccc1c37d1371145d02.pdf#page=19",
+        "https://www.flashforge.com/a/docs/flashprint/import-profile",
+        "https://en.fss.flashforge.com/10000/software/4607010505587d660f6330721ae9d7a7.pdf#page=24"
+      ],
+      "collected_at": "2026-12-04",
+      "github_stars": null,
+      "latest_release": "5.8.7",
+      "latest_release_date": null,
+      "maintenance_status": null
     }
   ]
 }
