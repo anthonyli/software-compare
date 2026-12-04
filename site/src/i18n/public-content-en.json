@@ -1,4 +1,12 @@
 {
+  "可以捕获当前浏览器标签页，也能先标注、编辑或只保存选区的网页存档扩展。": "A browser extension that archives the current tab, optionally after annotation or editing, or saves just the selection.",
+  "扩展按 MPL-2.0 发布，免费使用；将网页保存到本地不需要后端。": "The extension is free under MPL-2.0. Saving pages to local files does not require a backend.",
+  "可选的 PyWebScrapBook 后端用于浏览器侧栏整理存档；读取 HTZ 或 MAFF 可能需要扩展、配套工具或额外配置。": "The optional PyWebScrapBook backend supports sidebar organization. Reading HTZ or MAFF may require the extension, a companion tool, or extra configuration.",
+  "可保存为单个 HTML，也可另选 HTZ 或 MAFF。": "Save a single HTML file, or choose HTZ or MAFF instead.",
+  "可捕获已渲染标签页或选区，也可先标注再保存；未加载的动态内容不保证保留。": "Capture the rendered tab or a selection, optionally with annotations. Dynamic content that hasn't loaded may not be preserved.",
+  "PyWebScrapBook 提供存档转换、导入导出等命令；未核实无需浏览器即可命令行批量捕获网页。": "PyWebScrapBook provides commands for archive conversion, import and export. Browser-free batch webpage capture from the command line is unverified.",
+  "HTZ 和 MAFF 是不同格式；官方捕获格式清单未列出 MHTML，未核实可导入或导出。": "HTZ and MAFF are different formats. MHTML is not listed among the capture formats, and import or export is unverified.",
+  "可存到本机文件或下载目录，无须配置服务器；选择后端保存则会把内容发送到所配置的服务器。": "Save to a local file or download directory without a server. Selecting backend storage sends the content to the configured server.",
   "用 Go 和 Fyne 自带控件构建桌面与移动界面；不是系统原生控件，也不依赖嵌入式 WebView。": "Build desktop and mobile interfaces in Go using Fyne widgets rather than system-native widgets or an embedded WebView.",
   "框架采用 BSD-3-Clause 许可，免费使用；商店开发者账号和签名相关成本另计。": "The toolkit is free under BSD-3-Clause. App store developer accounts and signing-related costs are separate.",
   "核对的 v2.8.3 模块声明 Go 1.22；桌面本机构建需 C 工具链与图形依赖，Android 与 iOS 另需各自工具链。": "The checked v2.8.3 module declares Go 1.22. Local desktop builds need a C toolchain and graphics dependencies; Android and iOS need their own platform toolchains.",
