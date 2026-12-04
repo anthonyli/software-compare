@@ -1,7 +1,7 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));const c=read('categories/mobile-frameworks.json'),en={...read('site/src/i18n/content-en.json'),...read('site/src/i18n/public-content-en.json')};
 test('Mobile frameworks preserve core vs ecosystem and local toolchain boundaries',()=>{
- const [f,r]=c.products;assert.deepEqual(c.products.map(p=>p.id),['flutter','react-native','compose-multiplatform','dotnet-maui','tauri','capacitor','nativescript','ionic-framework','expo','uni-app-x','taro','dioxus','flet','lynx','kivy','fyne','gio']);assert.equal(f.license,'BSD-3-Clause');assert.equal(r.license,'MIT');assert.equal(r.github_url,'https://github.com/react/react-native');
+ const [f,r]=c.products;assert.deepEqual(c.products.map(p=>p.id),['flutter','react-native','compose-multiplatform','dotnet-maui','tauri','capacitor','nativescript','ionic-framework','expo','uni-app-x','taro','dioxus','flet','lynx','kivy','fyne','gio','slint']);assert.equal(f.license,'BSD-3-Clause');assert.equal(r.license,'MIT');assert.equal(r.github_url,'https://github.com/react/react-native');
  assert.equal(f.features.web_target.value,'yes');assert.equal(r.features.web_target.value,'partial');assert.equal(r.features.desktop_target.value,'partial');assert.match(r.free_tier_limits,/树外项目/);assert.match(r.free_tier_limits,/Xcode\/macOS/);assert.match(f.free_tier_limits,/不是向已发布应用/);assert.match(c.notes,/开发宿主/);
  for(const p of c.products){assert.equal(p.open_source,p.id!=='uni-app-x');assert.deepEqual(Object.keys(p.features),c.features.map(f=>f.key));assert(p.sources.length>=4);assert(!p.platforms.includes('iOS'));for(const k of ['github_stars','latest_release','latest_release_date','maintenance_status'])assert.equal(p[k],null);}
 });
@@ -181,4 +181,17 @@ test('Gio identifies its dual license and experimental browser target',()=>{
  assert.equal(p.features.web_target.value,'partial');
  assert.match(en[p.features.web_target.note],/experimental/);
  assert.equal(p.features.desktop_target.value,'yes');
+});
+
+test('Slint keeps the three licenses, mobile toolchains, and WebAssembly limits distinct', () => {
+ const p = c.products.find(({ id }) => id === 'slint');
+ assert.match(p.license, /GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0/);
+ assert.match(en[p.price_summary], /attribution on distribution, not embedded systems/);
+ assert.match(p.free_tier_limits, /v1.19.1.*Rust 1.95/);
+ assert.equal(p.features.mobile_targets.value, 'yes');
+ assert.match(p.features.mobile_targets.note, /NDK.*Xcode.*签名/);
+ assert.equal(p.features.live_refresh.value, 'partial');
+ assert.equal(p.features.native_api.value, 'partial');
+ assert.equal(p.features.web_target.value, 'partial');
+ assert.match(en[p.features.web_target.note], /single window and no input method editor support/);
 });

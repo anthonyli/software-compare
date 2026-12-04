@@ -933,6 +933,75 @@
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": null
+    },
+    {
+      "id": "slint",
+      "name": "Slint",
+      "official_url": "https://slint.dev/",
+      "github_url": "https://github.com/slint-ui/slint",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0",
+      "pricing_model": "免费增值",
+      "summary": "以 .slint 声明式语言编写界面，移动端可用 Rust 或 C++，也可构建桌面和 WebAssembly 应用。",
+      "price_summary": "框架提供 GPL-3.0-only、Slint 免版税许可 2.0 和商业许可 3.0 三种选项。免版税许可覆盖桌面、移动和 Web 应用，发布时需按条款注明使用 Slint，不覆盖嵌入式。",
+      "free_tier_limits": "v1.19.1 的 Rust 工作区声明 Rust 1.95。闭源桌面、移动和 Web 可走有署名的免版税路径；无署名商用及商业嵌入式需区分商业条款。付费席位总价未确认。",
+      "prices": [
+        {
+          "plan": "GPLv3（开源许可）",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "免版税许可（需署名）",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "Rust 和 C++ 均有 Android/iOS 构建路径。Android 需要对应 SDK 与 NDK；iOS 在 macOS 使用 Xcode，设备安装或上架还要匹配签名。"
+        },
+        "live_refresh": {
+          "value": "partial",
+          "note": "编辑器可预览 .slint 界面；应用内 Live Preview 需显式开启开发配置，不能等同于业务逻辑或全应用状态热重载。"
+        },
+        "native_api": {
+          "value": "partial",
+          "note": "支持在 Rust 或 C++ 宿主中接入平台代码，但未核实框架提供类似通用移动插件桥的能力。"
+        },
+        "web_target": {
+          "value": "partial",
+          "note": "Rust 或 C++ 可构建到浏览器 WebAssembly，使用 Canvas；此版本指南列出单窗口及不支持输入法编辑器等限制。"
+        },
+        "desktop_target": {
+          "value": "yes",
+          "note": "支持 Windows、macOS 和 Linux；开发和打包仍依赖目标系统的工具链。"
+        }
+      },
+      "sources": [
+        "https://github.com/slint-ui/slint/blob/v1.19.1/LICENSE.md",
+        "https://github.com/slint-ui/slint/blob/v1.19.1/Cargo.toml",
+        "https://github.com/slint-ui/slint/blob/v1.19.1/LICENSES/LicenseRef-Slint-Royalty-free-2.0.md",
+        "https://github.com/slint-ui/slint/blob/v1.19.1/LICENSES/LicenseRef-Slint-Software-3.0.md",
+        "https://github.com/slint-ui/slint/blob/v1.19.1/docs/astro/src/content/docs/guide/platforms/mobile/android.mdx",
+        "https://github.com/slint-ui/slint/blob/v1.19.1/docs/astro/src/content/docs/guide/platforms/mobile/ios.mdx",
+        "https://github.com/slint-ui/slint/blob/v1.19.1/docs/astro/src/content/docs/guide/platforms/web.mdx",
+        "https://github.com/slint-ui/slint/blob/v1.19.1/docs/astro/src/content/docs/guide/tooling/live-preview.mdx",
+        "https://slint.dev/pricing"
+      ],
+      "collected_at": "2026-12-05",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
     }
   ]
 }
