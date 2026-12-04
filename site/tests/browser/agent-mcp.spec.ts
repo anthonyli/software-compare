@@ -77,6 +77,16 @@ test('website offers a bilingual, copyable AI Agent setup on desktop and mobile'
   }
 });
 
+test.describe('Agent setup without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('the MCP URL stays readable and copy is not offered before its handler is ready', async ({ page }) => {
+    await page.goto('/ai-agent/');
+    await expect(page.locator('#compare-mcp-url')).toBeVisible();
+    await expect(page.locator('#compare-mcp-url')).toHaveText(/\/api\/mcp$/);
+    await expect(page.locator('[data-copy-mcp]')).toBeDisabled();
+  });
+});
+
 test('MCP returns verified LAN slicers with compatible-host notes', async ({ baseURL }) => {
   const client = new Client({ name: 'compare-slicer-agent-test', version: '1.0.0' });
   try {
