@@ -59,3 +59,20 @@ for (const width of [1280, 390]) {
   }
  });
 }
+
+for (const width of [1280, 390]) {
+ test(`Fyne exposes separate mobile and WebAssembly targets at ${width}px`, async ({page}) => {
+  await page.setViewportSize({width, height: 900});
+  await page.goto('/c/mobile-frameworks/');
+  const list = page.locator(width === 1280 ? '#matrix' : '#card-list');
+  await expect(list.locator('[data-product-id="fyne"]')).toBeVisible();
+  await list.locator('a[href="/p/mobile-frameworks/fyne/"]:visible').first().click();
+  for (const [lang, cls, status] of [['zh-CN','zh','支持'], ['en','en','Yes']]) {
+   await page.locator(`[data-lang="${lang}"]`).click();
+   await expect(page.locator('.feature-row').first().locator(`p .t-${cls}`)).toContainText('Xcode');
+   await expect(page.locator('.feature-row').nth(3).locator('.feat')).toHaveAttribute('title', status);
+   await expect(page.locator('.feature-row').nth(3).locator(`p .t-${cls}`)).toContainText('WebAssembly');
+   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+ });
+}

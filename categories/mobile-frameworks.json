@@ -823,6 +823,61 @@
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": null
+    },
+    {
+      "id": "fyne",
+      "name": "Fyne",
+      "official_url": "https://fyne.io/",
+      "github_url": "https://github.com/fyne-io/fyne",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "BSD-3-Clause",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "summary": "用 Go 和 Fyne 自带控件构建桌面与移动界面；不是系统原生控件，也不依赖嵌入式 WebView。",
+      "price_summary": "框架采用 BSD-3-Clause 许可，免费使用；商店开发者账号和签名相关成本另计。",
+      "free_tier_limits": "核对的 v2.8.3 模块声明 Go 1.22；桌面本机构建需 C 工具链与图形依赖，Android 与 iOS 另需各自工具链。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "官方提供 Android 与 iOS 打包。Android 需 SDK/NDK；iOS 本地构建需 Mac 与 Xcode，应用商店发布需签名。"
+        },
+        "live_refresh": {
+          "value": "unknown",
+          "note": "桌面可模拟移动界面；未核实官方内建能保留运行中状态的热重载。"
+        },
+        "native_api": {
+          "value": "partial",
+          "note": "框架提供系统通知等封装，但未核实有可统一调用任意 Android 和 iOS API 的桥接层。"
+        },
+        "web_target": {
+          "value": "yes",
+          "note": "可打包为独立浏览器应用，使用 WebAssembly；不要默认每个设备 API 或依赖都能在浏览器使用。"
+        },
+        "desktop_target": {
+          "value": "yes",
+          "note": "官方打包涵盖 Windows、macOS 和 Linux；须按目标系统准备编译依赖。"
+        }
+      },
+      "sources": [
+        "https://github.com/fyne-io/fyne/blob/v2.8.3/LICENSE",
+        "https://github.com/fyne-io/fyne/blob/v2.8.3/go.mod",
+        "https://docs.fyne.io/started/quick/",
+        "https://docs.fyne.io/started/distribution/",
+        "https://docs.fyne.io/started/webapp/",
+        "https://docs.fyne.io/started/packaging/",
+        "https://docs.fyne.io/explore/compiling/",
+        "https://docs.fyne.io/api/v2/fyne/app/"
+      ],
+      "collected_at": "2026-12-05",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
     }
   ]
 }

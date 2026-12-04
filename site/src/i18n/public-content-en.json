@@ -1,4 +1,12 @@
 {
+  "用 Go 和 Fyne 自带控件构建桌面与移动界面；不是系统原生控件，也不依赖嵌入式 WebView。": "Build desktop and mobile interfaces in Go using Fyne widgets rather than system-native widgets or an embedded WebView.",
+  "框架采用 BSD-3-Clause 许可，免费使用；商店开发者账号和签名相关成本另计。": "The toolkit is free under BSD-3-Clause. App store developer accounts and signing-related costs are separate.",
+  "核对的 v2.8.3 模块声明 Go 1.22；桌面本机构建需 C 工具链与图形依赖，Android 与 iOS 另需各自工具链。": "The checked v2.8.3 module declares Go 1.22. Local desktop builds need a C toolchain and graphics dependencies; Android and iOS need their own platform toolchains.",
+  "官方提供 Android 与 iOS 打包。Android 需 SDK/NDK；iOS 本地构建需 Mac 与 Xcode，应用商店发布需签名。": "Official packaging targets Android and iOS. Android requires the SDK/NDK; local iOS builds need a Mac and Xcode, and store release requires signing.",
+  "桌面可模拟移动界面；未核实官方内建能保留运行中状态的热重载。": "The desktop can simulate a mobile UI; built-in hot reload that preserves runtime state is unverified.",
+  "框架提供系统通知等封装，但未核实有可统一调用任意 Android 和 iOS API 的桥接层。": "The toolkit wraps functions such as system notifications, but a unified bridge to arbitrary Android and iOS APIs is unverified.",
+  "可打包为独立浏览器应用，使用 WebAssembly；不要默认每个设备 API 或依赖都能在浏览器使用。": "Package a standalone browser app with WebAssembly. Do not assume every device API or dependency is available in the browser.",
+  "官方打包涵盖 Windows、macOS 和 Linux；须按目标系统准备编译依赖。": "Official desktop packaging covers Windows, macOS and Linux. Build dependencies depend on the target system.",
   "跨品牌的桌面切片器。V6 提供按区域编辑支撑、多工具切片和兼容机型的局域网传输。": "A multi-brand desktop slicer. V6 adds region-based support editing, multi-tool slicing and LAN transfer for compatible printers.",
   "V6 专业版 129 美元/用户/年，折合 10.75 美元/月，按年付费。现有 V5 买断许可可继续用于 V5。": "V6 Professional is US$129 per user per year, equivalent to US$10.75 per month billed annually. An existing perpetual V5 license still covers V5.",
   "未见免费档。官网提供购买后 14 天退款政策。标准与浮动许可需要定期联网，长期断网需另询离线许可。": "No free tier is listed. The vendor offers a 14-day post-purchase refund policy. Standard and floating licenses require periodic internet access. An offline license is available by inquiry.",
