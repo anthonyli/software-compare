@@ -689,6 +689,81 @@
         "https://support.rouvy.com/hc/en-us/articles/33778948627857-Training-Plans",
         "https://support.rouvy.com/hc/en-us/articles/360020119778-FTP"
       ]
+    },
+    {
+      "id": "garmin-connect",
+      "name": "Garmin Connect",
+      "official_url": "https://connect.garmin.com/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "佳明设备配套的骑行数据与训练平台，可查看活动、分析兼容设备的功率数据，并安排训练。不是独立骑行台控制应用。",
+      "price_summary": "基础版免费；Connect+ 提供高级表现仪表板和额外洞察。美国官方公布价为 6.99 美元/月或 69.99 美元/年；实际价格以所在地区结账为准。",
+      "prices": [
+        {
+          "plan": "Garmin Connect",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Garmin Connect+ (US)",
+          "price": "6.99",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Garmin Connect+ (US)",
+          "price": "69.99",
+          "currency": "USD",
+          "period": "year"
+        }
+      ],
+      "free_tier_limits": "需要 Garmin 账号。基础版可查看已记录活动和基础表现指标；设备专属能力要求兼容设备。Connect+ 首次订阅可试用 30 天；是否需预填付款方式未确认。",
+      "features": {
+        "activity_import": {
+          "value": "yes",
+          "note": "网页端可手动导入活动：FIT 最大 50 MB，GPX 或 TCX 最大 25 MB。用作活动的 GPX 需含时间信息；路线导入是另一流程。"
+        },
+        "power_analysis": {
+          "value": "yes",
+          "note": "兼容的骑行活动可查看功率曲线，需有有效功率数据；Connect+ 的可定制高级表现仪表板另计。"
+        },
+        "training_calendar": {
+          "value": "yes",
+          "note": "手机端及网页端可将自定义训练安排到日历；部分训练计划的重新排期仅支持网页端。"
+        },
+        "indoor_trainer": {
+          "value": "partial",
+          "note": "可将训练交给兼容 Edge 码表或独立 Tacx Training 应用执行；不要把 Garmin Connect 本身当作骑行台阻力控制器。"
+        },
+        "cloud_sync": {
+          "value": "yes",
+          "note": "支持将兼容 Garmin 设备的活动同步到账号。活动默认私密；公开、共享和第三方连接取决于账号设置。"
+        }
+      },
+      "sources": [
+        "https://www.garmin.com/en-US/newsroom/press-release/wearables-health/elevate-your-health-and-fitness-goals-with-garmin-connect/",
+        "https://www.garmin.com.sg/products/subscription-plans/garmin-connect-plus-annual/",
+        "https://support.garmin.com/en-US/?faq=Ht3ZP52Kju075uKvqTqu99",
+        "https://support.garmin.com/en-IN/?faq=j3epr66mmJ0V26Yq0SO6IA",
+        "https://support.garmin.com/en-US/?faq=wKuZXCaZRP4mWPX5aRz5h5",
+        "https://support.garmin.com/en-CA/?faq=iK5cTU5TXn8LFtzx05CUx7",
+        "https://support.garmin.com/en-IN/?faq=XRcMvEtKdf7yBf8My9jua6",
+        "https://support.garmin.com/ja-JP/?faq=5N2nEiB3Yb5Cj5vD4Uzjy6",
+        "https://www.garmin.com/en-US/privacy/connect/"
+      ]
     }
   ]
 }
