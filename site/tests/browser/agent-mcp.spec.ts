@@ -88,7 +88,7 @@ test('MCP returns verified LAN slicers with compatible-host notes', async ({ bas
       const result = await client.callTool({ name: 'search_software', arguments: { query, lang, limit: 8 } });
       expect(result.isError).not.toBe(true);
       const { results } = result.structuredContent as { results: { name: string; summary: string }[] };
-      expect(results.map(x => x.name)).toEqual(['FlashPrint 5', 'ideaMaker', 'OrcaSlicer', 'PrusaSlicer']);
+      expect(results.map(x => x.name)).toEqual(['FlashPrint 5', 'ideaMaker', 'OrcaSlicer', 'PrusaSlicer', 'Simplify3D']);
       const notes = new Map(results.map(x => [x.name, x.summary]));
       expect(notes.get('FlashPrint 5')).toContain('Adventurer 4/4 Lite');
       expect(notes.get('FlashPrint 5')).toContain(lang === 'en' ? 'compatible Flashforge' : '兼容闪铸');
@@ -97,6 +97,8 @@ test('MCP returns verified LAN slicers with compatible-host notes', async ({ bas
       expect(notes.get('OrcaSlicer')).toContain('OctoPrint');
       expect(notes.get('PrusaSlicer')).toContain('PrusaLink');
       expect(notes.get('PrusaSlicer')).toContain(lang === 'en' ? 'compatible' : '兼容');
+      expect(notes.get('Simplify3D')).toContain('Snapmaker');
+      expect(notes.get('Simplify3D')).toContain(lang === 'en' ? 'compatible Bambu Lab' : '兼容的 Bambu Lab');
     }
   } finally {
     await client.close();

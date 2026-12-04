@@ -495,6 +495,68 @@
       "latest_release": "5.8.7",
       "latest_release_date": null,
       "maintenance_status": null
+    },
+    {
+      "id": "simplify3d",
+      "name": "Simplify3D",
+      "official_url": "https://www.simplify3d.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Simplify3D 专有许可",
+      "pricing_model": "订阅",
+      "summary": "跨品牌的桌面切片器。V6 提供按区域编辑支撑、多工具切片和兼容机型的局域网传输。",
+      "price_summary": "V6 专业版 129 美元/用户/年，折合 10.75 美元/月，按年付费。现有 V5 买断许可可继续用于 V5。",
+      "free_tier_limits": "未见免费档。官网提供购买后 14 天退款政策。标准与浮动许可需要定期联网，长期断网需另询离线许可。",
+      "prices": [
+        {
+          "plan": "专业版年付",
+          "price": 129,
+          "currency": "USD",
+          "period": "year",
+          "note": "官方美元标价，按用户按年计费；单独月付金额未核实。"
+        }
+      ],
+      "features": {
+        "local_export": {
+          "value": "yes",
+          "note": "可将切片后的 G-code 保存到本机或 SD 卡。V6 也支持面向兼容 Bambu Lab 机型的切片 .gcode.3mf。"
+        },
+        "third_party_profiles": {
+          "value": "yes",
+          "note": "提供多品牌预设和手动机型配置。请按具体型号核对打印参数及连接支持。"
+        },
+        "support_control": {
+          "value": "yes",
+          "note": "可按模型区域调整支撑类型和接触点，也能移除单根分支或整个区域的支撑。"
+        },
+        "multi_material": {
+          "value": "yes",
+          "note": "支持兼容的多工具和自动换料系统。实际材料组合取决于打印机、供料系统与机型配置。"
+        },
+        "lan_transfer": {
+          "value": "yes",
+          "note": "可通过同一局域网向兼容的 Bambu Lab、Creality 和 Snapmaker 机型发送打印任务。请核对具体机型和连接设置；局域网传输不等于软件许可证可长时间离线。"
+        }
+      },
+      "sources": [
+        "https://www.simplify3d.com/buy-now/",
+        "https://www.simplify3d.com/resources/faq/",
+        "https://www.simplify3d.com/products/simplify3d-software/upgrade/version-6-0/",
+        "https://www.simplify3d.com/products/simplify3d-software/whats-new/version-6-0/",
+        "https://www.simplify3d.com/products/simplify3d-software/release-notes/",
+        "https://www.simplify3d.com/products/simplify3d-software/technical-specifications/",
+        "https://www.simplify3d.com/products/simplify3d-software/check-compatibility/"
+      ],
+      "collected_at": "2026-12-04",
+      "github_stars": null,
+      "latest_release": "6.0.0",
+      "latest_release_date": null,
+      "maintenance_status": null
     }
   ]
 }

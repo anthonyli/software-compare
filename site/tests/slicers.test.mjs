@@ -7,7 +7,7 @@ const read = path => JSON.parse(raw(path));
 test('3D slicers compare local export, printer compatibility and optional networking separately', () => {
   const cat = read('../../categories/3d-print-slicers.json');
   const products = Object.fromEntries(cat.products.map(x=>[x.id,x]));
-  assert.deepEqual(Object.keys(products),['orcaslicer','prusaslicer','ultimaker-cura','bambu-studio','superslicer','creality-print','ideamaker','flashprint-5']);
+  assert.deepEqual(Object.keys(products),['orcaslicer','prusaslicer','ultimaker-cura','bambu-studio','superslicer','creality-print','ideamaker','flashprint-5','simplify3d']);
   assert.equal(products['ultimaker-cura'].license,'LGPL-3.0');
   assert.match(products['ultimaker-cura'].features.support_control.note,/支撑阻挡块.*不同于.*画笔/);
   assert.match(products['bambu-studio'].price_summary,/网络插件.*非自由库/);
@@ -51,4 +51,14 @@ test('FlashPrint 5 distinguishes local output, verified Flashforge LAN models an
   assert.equal(p.features.third_party_profiles.value, 'unknown');
   assert.equal(p.features.lan_transfer.value, 'yes');
   assert.match(p.features.lan_transfer.note, /同一网络.*兼容闪铸.*Adventurer 4\/4 Lite/);
+});
+
+test('Simplify3D 6 documents annual subscription and scoped LAN separately from license checks', () => {
+  const p = read('../../categories/3d-print-slicers.json').products.find(p => p.id === 'simplify3d');
+  assert.equal(p.open_source, false);
+  assert.equal(p.pricing_model, '订阅');
+  assert.deepEqual([p.prices[0].price, p.prices[0].currency, p.prices[0].period], [129, 'USD', 'year']);
+  assert.equal(p.features.lan_transfer.value, 'yes');
+  assert.match(p.features.lan_transfer.note, /兼容.*Bambu Lab、Creality 和 Snapmaker.*许可证/);
+  assert.match(p.free_tier_limits, /定期联网.*离线许可/);
 });

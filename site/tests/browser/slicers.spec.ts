@@ -9,7 +9,7 @@ for (const width of [1280, 390]) {
     await expect.poll(() => cover.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await page.goto('/c/3d-print-slicers/');
     const list = page.locator(width === 1280 ? '#matrix' : '#card-list');
-    for (const id of ['orcaslicer','prusaslicer','ultimaker-cura','bambu-studio','superslicer','creality-print','ideamaker','flashprint-5']) {
+    for (const id of ['orcaslicer','prusaslicer','ultimaker-cura','bambu-studio','superslicer','creality-print','ideamaker','flashprint-5','simplify3d']) {
       await expect(list.locator(`[data-product-id="${id}"]`)).toBeVisible();
     }
     await list.locator('a[href="/p/3d-print-slicers/bambu-studio/"]:visible').first().click();
@@ -24,7 +24,7 @@ for (const width of [1280, 390]) {
 for (const width of [1280, 390]) {
   test(`added slicers keep print-host and cloud scope clear at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    for (const [id, expected] of [['superslicer', 'Moonraker'], ['creality-print', 'Creality Cloud'], ['ideamaker', 'OctoPrint'], ['flashprint-5', 'Adventurer 4/4 Lite']]) {
+    for (const [id, expected] of [['superslicer', 'Moonraker'], ['creality-print', 'Creality Cloud'], ['ideamaker', 'OctoPrint'], ['flashprint-5', 'Adventurer 4/4 Lite'], ['simplify3d', 'Snapmaker']]) {
       await page.goto('/c/3d-print-slicers/');
       const list = page.locator(width === 1280 ? '#matrix' : '#card-list');
       await list.locator(`a[href="/p/3d-print-slicers/${id}/"]:visible`).first().click();
