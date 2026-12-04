@@ -485,6 +485,84 @@
         "https://github.com/newsboat/newsboat/blob/r2.45.1/LICENSE",
         "https://formulae.brew.sh/formula/newsboat"
       ]
+    },
+    {
+      "id": "inoreader",
+      "name": "Inoreader",
+      "official_url": "https://www.inoreader.com/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "license": "Proprietary",
+      "open_source": false,
+      "pricing_model": "免费增值",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Pro (USD)",
+          "price": "9.99",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Pro (USD)",
+          "price": "90",
+          "currency": "USD",
+          "period": "year"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "云端 RSS 阅读器，可在网页和移动端管理订阅、同步已读状态；不等同于无账号的本机阅读器。",
+      "price_summary": "免费版无需信用卡，可订阅 150 个 RSS 源。美元定价页列出 Pro 每月 9.99 美元，或每年 90 美元（折合每月 7.50 美元）；地区、税费及应用商店价格可能不同。",
+      "free_tier_limits": "需要 Inoreader 账号。Pro 可订阅 2,500 个 RSS 源，并支持保留已提取正文和移动端离线下载。不提供 RSS 的网站监控另有额度。",
+      "features": {
+        "rss_direct": {
+          "value": "no",
+          "note": "在客户端添加网址后，订阅由 Inoreader 服务端刷新；没有无需云端账号的本机订阅模式。"
+        },
+        "rss_opml": {
+          "value": "yes",
+          "note": "手动导入和导出 OPML 订阅列表；OPML 不备份文章内容或已读状态，自动备份属于付费功能。"
+        },
+        "rss_offline": {
+          "value": "paid",
+          "note": "Pro 在 iOS 和 Android 可预先下载指定内容；网页端仍需联网。"
+        },
+        "rss_sync": {
+          "value": "yes",
+          "note": "通过同一云端账号同步订阅与已读状态；移动端离线操作会在重新联网后同步。"
+        },
+        "rss_fulltext": {
+          "value": "yes",
+          "note": "免费版可手动逐篇尝试加载全文；Pro 可保留已加载正文。来源不允许访问时不保证成功。"
+        },
+        "rss_selfhost": {
+          "value": "no",
+          "note": "Inoreader 是托管服务，未提供可自行部署的聚合服务器版本。"
+        }
+      },
+      "sources": [
+        "https://www.inoreader.com/pricing/feature/rss_common",
+        "https://www.inoreader.com/features/full-content",
+        "https://www.inoreader.com/help/pro/full-content/can-a-feed-always-load-full-content",
+        "https://www.inoreader.com/features/offline-mode",
+        "https://www.inoreader.com/help/basic/feeds-sources/can-i-import-feeds-from-another-rss-reader",
+        "https://www.inoreader.com/help/pro/output-feeds/what-is-opml-used-for",
+        "https://www.inoreader.com/feed-fetcher",
+        "https://www.inoreader.com/privacy_policy"
+      ]
     }
   ]
 }

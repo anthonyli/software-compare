@@ -5,12 +5,12 @@ import fs from 'node:fs';
 const read = path => fs.readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
 const data = JSON.parse(read('categories/rss-readers.json'));
 const en = { ...JSON.parse(read('site/src/i18n/content-en.json')), ...JSON.parse(read('site/src/i18n/public-content-en.json')) };
-const [nnw, fluent, fresh, guard, miniflux, newsflash, capy, newsboat] = data.products;
+const [nnw, fluent, fresh, guard, miniflux, newsflash, capy, newsboat, inoreader] = data.products;
 const keys = ['rss_direct','rss_opml','rss_offline','rss_sync','rss_fulltext','rss_selfhost'];
 
 test('client subscriptions, downloaded content, web extraction and self-hosted aggregation are separate', () => {
   assert.deepEqual(data.features.map(f => f.key), keys);
-  assert.deepEqual(data.products.map(p => p.id), ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat']);
+  assert.deepEqual(data.products.map(p => p.id), ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat','inoreader']);
   assert.deepEqual(data.products.map(p => keys.map(k => p.features[k].value)), [
     ['yes','yes','partial','yes','yes','no'],
     ['yes','yes','partial','yes','yes','no'],
@@ -20,6 +20,7 @@ test('client subscriptions, downloaded content, web extraction and self-hosted a
     ['yes','yes','partial','yes','yes','no'],
     ['yes','yes','partial','yes','yes','no'],
     ['yes','yes','partial','yes','no','no'],
+    ['no','yes','paid','yes','yes','no'],
   ]);
   for (const p of data.products) assert.deepEqual(Object.keys(p.features), keys);
   assert.match(data.notes, /无需同步账号不等于无需联网.*不比较音乐串流/);
@@ -41,6 +42,7 @@ test('NetNewsWire tagged builds supersede stale Reddit and OS guidance; costs an
     ['GPL-3.0-or-later','6.0.2','2026-11-04',['Linux']],
     ['GPL-3.0-only','2026.11.1217',null,['Android']],
     ['MIT','2.45.1','2026-11-05',['Linux','macOS']],
+    ['Proprietary',null,null,['Web','iOS','Android']],
   ]);
   assert.match(nnw.free_tier_limits, /Mac 7\.3\.1 需 macOS 15\+.*iOS 7\.3\.1（7244）.*iOS\/iPadOS 18\+.*官网却写 iOS 26\+.*两个发布说明.*停止刷新 Reddit/);
   assert(nnw.sources.some(s => s.endsWith('/mac-7.3.1')));
@@ -111,4 +113,13 @@ test('NetNewsWire article themes link to the official guides and original MiaoYa
     'https://netnewswire.com/help/ios/6.1/en/themes.html',
     'https://github.com/tw93/MiaoYan-NetNewsWire-Theme',
   ]) assert(nnw.sources.includes(source));
+});
+
+test('Inoreader distinguishes manual full text from paid persistence and mobile offline', () => {
+  assert.match(inoreader.price_summary, /150 个 RSS 源.*每年 90 美元/);
+  assert.deepEqual(inoreader.prices.slice(1).map(({price, period}) => [price, period]), [['9.99','month'],['90','year']]);
+  assert.match(inoreader.features.rss_fulltext.note, /免费版可手动逐篇.*Pro 可保留/);
+  assert.match(inoreader.features.rss_offline.note, /Pro 在 iOS 和 Android.*网页端仍需联网/);
+  assert.match(inoreader.features.rss_direct.note, /服务端刷新.*没有无需云端账号的本机订阅模式/);
+  assert.match(inoreader.features.rss_opml.note, /不备份文章内容或已读状态/);
 });

@@ -15,8 +15,8 @@ test('RSS readers retain source, extraction, offline and sync boundaries on desk
       await expect(page.locator('h1')).toContainText(title);
       await expect(page.locator('[data-rss-reader-notes]').getByText(boundary, { exact: false }).filter({ visible: true })).toBeVisible();
       const products = page.locator(width === 1280 ? '#matrix' : '#card-list');
-      await expect(products.locator('[data-product-id]')).toHaveCount(8);
-      for (const id of ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat']) {
+      await expect(products.locator('[data-product-id]')).toHaveCount(9);
+      for (const id of ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat','inoreader']) {
         await expect(products.locator(`[data-product-id="${id}"]`)).toBeVisible();
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -78,6 +78,9 @@ test('RSS detail notes keep public capability clauses and their translations', a
     ['rss-guard', [[4, '尝试从原页提取正文', 'retrieve the main text from an original page']]],
     ['miniflux', [[0, '由 Miniflux 服务器获取', 'The Miniflux server fetches RSS, Atom and JSON Feed']]],
     ['newsflash', [[4, '桌面版可尝试提取网页正文', 'extract article text from the original page']]],
+    ['inoreader', [[2, '网页端仍需联网', 'The web app still needs an internet connection'],
+                   [4, '免费版可手动逐篇尝试加载全文', 'Free users can request extraction one article at a time'],
+                   [4, 'Pro 可保留已加载正文', 'Pro retains successfully loaded text']]],
   ] as const;
   for (const [id, notes] of cases) {
     await page.goto(`/p/rss-readers/${id}/`);
