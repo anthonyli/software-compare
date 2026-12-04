@@ -757,6 +757,58 @@
         "https://github.com/yargs/yargs/blob/v18.2.0/docs/api.md",
         "https://github.com/yargs/yargs/blob/v18.2.0/lib/completion.ts"
       ]
+    },
+    {
+      "id": "rust-argh",
+      "name": "argh (Rust)",
+      "official_url": "https://docs.rs/argh/0.1.19/argh/",
+      "github_url": "https://github.com/google/argh",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "BSD-3-Clause",
+      "pricing_model": "免费开源",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "基于 Rust derive 的命令行参数库，面向希望控制二进制体积、采用 Fuchsia 命令行约定的工具。",
+      "price_summary": "BSD-3-Clause 开源，可免费作为 Rust 依赖使用；无付费功能。",
+      "prices": [],
+      "free_tier_limits": "参数解析由 Cargo 集成；已核实 0.1.19 的公开接口。上游工作流在 Ubuntu 构建和测试，未单独实测 Windows 或 macOS。",
+      "features": {
+        "argument_parsing": {
+          "value": "yes",
+          "note": "可声明位置参数、布尔开关和带值选项，支持默认值、重复值与自定义解析。"
+        },
+        "subcommands": {
+          "value": "yes",
+          "note": "通过枚举和各层命令类型组织子命令；另有供应用自行实现的动态子命令接口。"
+        },
+        "automatic_help": {
+          "value": "yes",
+          "note": "默认启用帮助功能，可根据命令和字段声明生成用法及选项说明。"
+        },
+        "shell_completion": {
+          "value": "partial",
+          "note": "Bash、Zsh、Fish 和 Nushell 静态补全脚本需另接 argh_complete，生成后由用户安装或加载。"
+        },
+        "interactive_prompts": {
+          "value": "no",
+          "note": "核心只解析传入参数；没有内置问答或确认提示，不等同于 TUI。"
+        }
+      },
+      "sources": [
+        "https://docs.rs/argh/0.1.19/argh/",
+        "https://docs.rs/argh_complete/0.1.19/argh_complete/",
+        "https://github.com/google/argh/blob/939affd3acc60395bb34749cabb80cc19bcd20eb/LICENSE",
+        "https://github.com/google/argh/blob/939affd3acc60395bb34749cabb80cc19bcd20eb/argh/Cargo.toml",
+        "https://github.com/google/argh/blob/939affd3acc60395bb34749cabb80cc19bcd20eb/.github/workflows/rust.yml"
+      ]
     }
   ]
 }

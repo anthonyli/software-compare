@@ -1,4 +1,12 @@
 {
+  "基于 Rust derive 的命令行参数库，面向希望控制二进制体积、采用 Fuchsia 命令行约定的工具。": "A Rust derive-based CLI parser designed to keep binary size down and follow Fuchsia command-line conventions.",
+  "BSD-3-Clause 开源，可免费作为 Rust 依赖使用；无付费功能。": "BSD-3-Clause open source, free to use as a Rust dependency with no paid feature tier.",
+  "参数解析由 Cargo 集成；已核实 0.1.19 的公开接口。上游工作流在 Ubuntu 构建和测试，未单独实测 Windows 或 macOS。": "Integrated as a Cargo dependency; public APIs checked against 0.1.19. Upstream CI builds and tests on Ubuntu; Windows and macOS were not independently tested.",
+  "可声明位置参数、布尔开关和带值选项，支持默认值、重复值与自定义解析。": "Declare positional arguments, boolean switches, and options with values, including defaults, repeated values, and custom parsing.",
+  "通过枚举和各层命令类型组织子命令；另有供应用自行实现的动态子命令接口。": "Compose subcommands with enums and command types at each level; apps can also implement the dynamic subcommand interface.",
+  "默认启用帮助功能，可根据命令和字段声明生成用法及选项说明。": "Help is enabled by default and generates usage and option text from command and field declarations.",
+  "Bash、Zsh、Fish 和 Nushell 静态补全脚本需另接 argh_complete，生成后由用户安装或加载。": "Static scripts for Bash, Zsh, Fish, and Nushell require the separate argh_complete crate and must be installed or loaded after generation.",
+  "核心只解析传入参数；没有内置问答或确认提示，不等同于 TUI。": "The core only parses supplied arguments; it has no built-in prompts or confirmations and is not a TUI.",
   "可自建的网站统计工具，支持 UTM、事件漏斗、Core Web Vitals 和按需开启的会话回放。": "Self-hostable web analytics with campaign attribution, event funnels, Core Web Vitals, and opt-in session replay.",
   "AGPL 自建版软件免费，服务器自理。Cloud 入门为每月 10 万事件：Standard 19 美元/月或 152 美元/年，Pro 39 美元/月或 312 美元/年。": "The AGPL self-hosted software is free; infrastructure is separate. For the 100,000 monthly-event Cloud tier, Standard is US$19/month or US$152/year, and Pro is US$39/month or US$312/year.",
   "Cloud 新站没有永久免费档。每组织首订试用 7 天、期内不扣款，未核实是否须先绑卡。UTC 每月按组织全部站点计事件，超额后暂停采集至下月或升级。": "New Cloud sites have no permanent free tier. First subscriptions get a seven-day trial with no charge during the trial; whether a card is required upfront is unverified. Events are counted across the organization each UTC calendar month. Collection pauses above the limit until the next month or an upgrade.",
