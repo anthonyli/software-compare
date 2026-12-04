@@ -7,7 +7,7 @@ const category = read('../../categories/web-analytics.json');
 const [umami, cloudflare] = category.products;
 
 test('analytics compares Umami self-hosting, measured cloud limits, and Cloudflare events', () => {
-  assert.deepEqual(category.products.map((p) => p.id), ['umami', 'cloudflare-web-analytics', 'baidu-tongji', 'microsoft-clarity', 'google-analytics-4', 'matomo', 'plausible', 'fathom-analytics', 'posthog', 'vercel-web-analytics', 'goatcounter', '51la-v6', 'simple-analytics', 'pirsch', 'koko-analytics', 'openpanel-analytics', 'swetrix']);
+  assert.deepEqual(category.products.map((p) => p.id), ['umami', 'cloudflare-web-analytics', 'baidu-tongji', 'microsoft-clarity', 'google-analytics-4', 'matomo', 'plausible', 'fathom-analytics', 'posthog', 'vercel-web-analytics', 'goatcounter', '51la-v6', 'simple-analytics', 'pirsch', 'koko-analytics', 'openpanel-analytics', 'swetrix', 'rybbit']);
   assert.deepEqual(umami.prices.map((p) => p.price), ['0', '20', '0']);
   assert.match(umami.free_tier_limits, /1 个网站.*10 万事件.*6 个月/);
   assert.equal(umami.license, 'MIT');
@@ -137,4 +137,17 @@ test('Koko limits free self-hosted analytics to WordPress and gates UTM and even
   assert.equal(p.features.custom_events.value, 'partial');
   assert.equal(p.features.session_replay.value, 'unknown');
   for (const phrase of [p.summary, p.price_summary, p.free_tier_limits, ...Object.values(p.features).map(f => f.note)]) assert(en[phrase], phrase);
+});
+
+test('Rybbit distinguishes free self-hosting, true annual charges, and replay', () => {
+  const p = category.products.find(({ id }) => id === 'rybbit');
+  const en = read('../src/i18n/public-content-en.json');
+  assert.equal(p.license, 'AGPL-3.0');
+  assert.deepEqual(p.prices.map(x=>[x.price,x.period]),[[0,null],['19','month'],['152','year'],['39','month'],['312','year']]);
+  assert.match(en[p.free_tier_limits], /no permanent free tier.*UTC calendar month.*Collection pauses/);
+  assert.equal(p.features.self_host.value,'yes');
+  assert.equal(p.features.heatmaps.value,'no');
+  assert.equal(p.features.session_replay.value,'yes');
+  assert.match(en[p.features.session_replay.note], /Cloud Pro.*10%.*Input values are masked/);
+  for (const phrase of [p.summary,p.price_summary,p.free_tier_limits,...Object.values(p.features).map(x=>x.note)]) assert(en[phrase],phrase);
 });

@@ -1363,6 +1363,104 @@
       "github_stars": null,
       "latest_release": null,
       "latest_release_date": null
+    },
+    {
+      "id": "rybbit",
+      "name": "Rybbit",
+      "official_url": "https://rybbit.com/",
+      "github_url": "https://github.com/rybbit-io/rybbit",
+      "platforms": [
+        "Web"
+      ],
+      "open_source": true,
+      "license": "AGPL-3.0",
+      "pricing_model": "免费增值",
+      "summary": "可自建的网站统计工具，支持 UTM、事件漏斗、Core Web Vitals 和按需开启的会话回放。",
+      "price_summary": "AGPL 自建版软件免费，服务器自理。Cloud 入门为每月 10 万事件：Standard 19 美元/月或 152 美元/年，Pro 39 美元/月或 312 美元/年。",
+      "prices": [
+        {
+          "plan": "社区自建版",
+          "price": 0,
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Cloud Standard",
+          "price": "19",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Cloud Standard",
+          "price": "152",
+          "currency": "USD",
+          "period": "year"
+        },
+        {
+          "plan": "Cloud Pro",
+          "price": "39",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Cloud Pro",
+          "price": "312",
+          "currency": "USD",
+          "period": "year"
+        }
+      ],
+      "free_tier_limits": "Cloud 新站没有永久免费档。每组织首订试用 7 天、期内不扣款，未核实是否须先绑卡。UTC 每月按组织全部站点计事件，超额后暂停采集至下月或升级。",
+      "features": {
+        "traffic": {
+          "value": "yes",
+          "note": "看访问量、访客、会话、页面和来源，支持按多条件筛选。"
+        },
+        "utm": {
+          "value": "yes",
+          "note": "支持来源、媒介、活动、关键词及内容等 UTM 参数。"
+        },
+        "custom_events": {
+          "value": "yes",
+          "note": "跟踪脚本与 SDK 支持自定义事件；Cloud 将此类事件计入月用量。"
+        },
+        "behavior_funnel": {
+          "value": "yes",
+          "note": "漏斗按顺序比较页面访问与自定义事件等步骤，展示转化和流失。"
+        },
+        "web_vitals": {
+          "value": "yes",
+          "note": "支持 LCP、CLS、INP 等真实访问指标；Cloud Standard 和 Pro 可用。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "自建可用 Docker Compose，含 ClickHouse、PostgreSQL 与 Redis；开源版无订阅费，基础设施和运维自理。"
+        },
+        "heatmaps": {
+          "value": "no",
+          "note": "官方明确没有热力图；单个访客的会话回放不等于汇总点击或滚动热力图。"
+        },
+        "session_replay": {
+          "value": "yes",
+          "note": "自建与 Cloud Pro 支持，需按站点开启；Cloud 回放月上限为事件配额的 10%，部分试用不含。输入内容默认遮蔽，不代表页面上的所有敏感文字都自动遮蔽。"
+        }
+      },
+      "sources": [
+        "https://github.com/rybbit-io/rybbit/blob/v2.10.0/LICENSE.md",
+        "https://rybbit.com/pricing",
+        "https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/docs/src/components/PricingSection.tsx",
+        "https://rybbit.com/docs/billing-settings",
+        "https://rybbit.com/docs/self-host-vs-cloud",
+        "https://rybbit.com/docs/self-hosting-guides/self-hosting-manual",
+        "https://rybbit.com/docs/feature-guides/main-tab",
+        "https://rybbit.com/docs/sdks/web",
+        "https://rybbit.com/features/funnels",
+        "https://rybbit.com/docs/feature-guides/session-replay",
+        "https://rybbit.com/blog/what-is-session-replay"
+      ],
+      "collected_at": "2026-12-05",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null
     }
   ]
 }
