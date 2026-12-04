@@ -88,12 +88,15 @@ test('MCP returns verified LAN slicers with compatible-host notes', async ({ bas
       const result = await client.callTool({ name: 'search_software', arguments: { query, lang, limit: 8 } });
       expect(result.isError).not.toBe(true);
       const { results } = result.structuredContent as { results: { name: string; summary: string }[] };
-      expect(results.map(x => x.name)).toEqual(['ideaMaker', 'OrcaSlicer', 'PrusaSlicer']);
-      expect(results[0].summary).toContain('RaiseCloud');
-      expect(results[0].summary).toContain(lang === 'en' ? 'same network' : '同一网络');
-      expect(results[1].summary).toContain('OctoPrint');
-      expect(results[2].summary).toContain('PrusaLink');
-      expect(results[2].summary).toContain(lang === 'en' ? 'compatible' : '兼容');
+      expect(results.map(x => x.name)).toEqual(['FlashPrint 5', 'ideaMaker', 'OrcaSlicer', 'PrusaSlicer']);
+      const notes = new Map(results.map(x => [x.name, x.summary]));
+      expect(notes.get('FlashPrint 5')).toContain('Adventurer 4/4 Lite');
+      expect(notes.get('FlashPrint 5')).toContain(lang === 'en' ? 'compatible Flashforge' : '兼容闪铸');
+      expect(notes.get('ideaMaker')).toContain('RaiseCloud');
+      expect(notes.get('ideaMaker')).toContain(lang === 'en' ? 'same network' : '同一网络');
+      expect(notes.get('OrcaSlicer')).toContain('OctoPrint');
+      expect(notes.get('PrusaSlicer')).toContain('PrusaLink');
+      expect(notes.get('PrusaSlicer')).toContain(lang === 'en' ? 'compatible' : '兼容');
     }
   } finally {
     await client.close();
