@@ -48,3 +48,19 @@ test('UU Remote keeps freemium and displays scoped mainland China iOS subscripti
   await expect(main.getByRole('row').filter({ hasText: 'SVIP (mainland China iOS, auto-renewing)' })).toContainText('¥88');
   await expect(main.getByRole('row').filter({ hasText: 'SVIP 7-day travel pack' })).toContainText('¥30');
 });
+
+test('screen recorder detail pages distinguish annual billing, FocuSee 2.x access and Pro links', async ({ page }) => {
+  await page.goto('/p/screen-recorders/focusee/');
+  const main = page.locator('main');
+  await expect(main.getByRole('row').filter({ hasText: 'Standard 年付' })).toContainText('$49.99');
+  await expect(main.getByRole('row').filter({ hasText: 'Standard 月付' })).toContainText('$19.99');
+  await expect(main.getByRole('row').filter({ hasText: 'Advanced 2.x 买断' })).toContainText('有效期一年');
+  await page.goto('/p/screen-recorders/screen-studio/');
+  await expect(main.getByRole('row').filter({ hasText: 'Personal 年付' })).toContainText('$108');
+  await expect(main.getByRole('row').filter({ hasText: 'Personal 月付' })).toContainText('$29');
+  await page.goto('/p/screen-recorders/screenity/');
+  await expect(main.getByRole('row').filter({ hasText: 'Screenity Pro' })).toContainText('$120');
+  await expect(main).toContainText('保持公开 90 天');
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await expect(main).toContainText('links remain public for 90 days');
+});
