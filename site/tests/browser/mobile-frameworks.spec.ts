@@ -76,3 +76,17 @@ for (const width of [1280, 390]) {
   }
  });
 }
+
+for (const width of [1280, 390]) {
+ test(`Gio marks WebAssembly experimental at ${width}px`, async ({page}) => {
+  await page.setViewportSize({width, height: 900});
+  await page.goto('/p/mobile-frameworks/gio/');
+  for (const [lang, cls, status, word] of [['zh-CN','zh','部分支持','实验性'], ['en','en','Partial','experimental']]) {
+   await page.locator(`[data-lang="${lang}"]`).click();
+   const web = page.locator('.feature-row').nth(3);
+   await expect(web.locator('.feat')).toHaveAttribute('title', status);
+   await expect(web.locator(`p .t-${cls}`)).toContainText(word);
+   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+ });
+}
