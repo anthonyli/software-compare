@@ -25,7 +25,7 @@ const command = `codex mcp add compare --url ${endpoint}`;
         en="Add a server in a client that supports remote MCP. Choose Streamable HTTP and no authentication." /></p>
       <div class="agent-address">
         <code id="compare-mcp-url" class="min-w-0 break-all text-sm">{endpoint}</code>
-        <button type="button" data-copy-mcp class="agent-copy"><T zh="复制地址" en="Copy URL" /></button>
+        <button type="button" disabled data-copy-mcp class="agent-copy"><T zh="复制地址" en="Copy URL" /></button>
       </div>
       <p class="mt-2 min-h-5 text-sm text-muted" data-copy-status role="status"></p>
       <h3 class="mt-5 font-bold"><T zh="Codex CLI 示例" en="Codex CLI example" /></h3>
@@ -44,7 +44,7 @@ const command = `codex mcp add compare --url ${endpoint}`;
   </article>
 </Layout>
 <script>
-  const button = document.querySelector('[data-copy-mcp]');
+  const button = document.querySelector<HTMLButtonElement>('[data-copy-mcp]');
   const endpoint = document.querySelector('#compare-mcp-url');
   const status = document.querySelector('[data-copy-status]');
   button?.addEventListener('click', async () => {
@@ -57,6 +57,7 @@ const command = `codex mcp add compare --url ${endpoint}`;
       status.textContent = en ? 'Select and copy the address above.' : '请手动选中并复制上方地址。';
     }
   });
+  if (button && endpoint && status) button.disabled = false;
 </script>
 
 <style>
@@ -65,7 +66,8 @@ const command = `codex mcp add compare --url ${endpoint}`;
   .agent-step { margin-top: 1rem; padding: clamp(1rem, 3.5vw, 1.75rem); border: 1px solid var(--color-line); border-radius: 18px; background: #fff; }
   .agent-address { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.65rem; margin-top:1rem; padding:.65rem .8rem; border-radius:11px; background:var(--color-paper-deep); }
   .agent-copy { min-height: 40px; padding:.35rem .75rem; border: 1px solid var(--color-line); border-radius:8px; background:#fff; font-size:.85rem; font-weight:700; }
-  .agent-copy:hover { border-color:var(--color-muted); }
+  .agent-copy:disabled { opacity:.55; cursor:not-allowed; }
+  .agent-copy:not(:disabled):hover { border-color:var(--color-muted); }
   .agent-copy:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
   .agent-command { margin-top:.5rem; padding:.75rem; border:1px solid var(--color-line); border-radius:10px; overflow-x:auto; font-size:.85rem; }
   .agent-example { margin-top:.75rem; padding:.7rem .9rem; border-radius:10px; background:var(--color-paper-deep); }
