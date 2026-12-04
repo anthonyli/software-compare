@@ -1,4 +1,12 @@
 {
+  "浏览器里的远程访谈录音工具。主持端实时录下听到的声音并下载到本地；不同于让嘉宾各自在设备上录一份再上传。": "Browser-based recording for remote interviews. The host records what they hear in real time and downloads locally, rather than collecting separately recorded guest files.",
+  "Lite 免费且允许商用。官方美元页面同时显示多档 Pro 价格，适用地区和准确年付总额未确认；不把最低显示价当作通用价。": "Lite is free for commercial use. The vendor displays several Pro prices in USD; their regional applicability and exact annual totals are unverified. The lowest display price is not treated as universally available.",
+  "Lite 允许最多 2 位嘉宾、不设录音时长上限（受浏览器与磁盘空间限制），远程声道为单声道。嘉宾无需账户；独立分轨需 Pro 或 Cinema。": "Lite supports up to two guests, with no recording time limit apart from browser and disk capacity, and mono remote audio. Guests need no account. Isolated multitrack recording requires Pro or Cinema.",
+  "主持人和嘉宾可使用受支持的浏览器录麦克风；桌面 Chrome（macOS/Windows）及 Linux Chromium 为官方推荐。iPhone/iPad 的 Safari 仅可作嘉宾，且为测试版。": "Hosts and guests can use microphones in compatible browsers. Chrome on macOS/Windows and Chromium on Linux are recommended. Safari on iPhone/iPad is guest-only in beta.",
+  "可把其他应用的声音通过 Loopback、BlackHole 或 Virtual Audio Cable 等额外工具接成输入，不是内置的按应用采集。": "Route another application's sound in as an input with extra software such as Loopback, BlackHole, or Virtual Audio Cable; there is no native per-app capture in this workflow.",
+  "不是原生全系统录音器；官方说明的是选择输入设备或使用外部音频路由，没有确认浏览器可直接录全部系统声音。": "This is not a native system recorder. The vendor documents selecting input devices and external routing, not direct browser capture of all system audio.",
+  "Pro 有把外场实时音频送回电台工作室的官方流程；辅助输出可另接调音台或应用，不等于内置公开直播平台。": "Pro has a documented workflow for sending live outside-broadcast audio back to a radio studio. Auxiliary outputs can feed a mixer or application; they are not a built-in public streaming platform.",
+  "基础版（Lite）": "Basic (Lite)",
   "基于 Rust derive 的命令行参数库，面向希望控制二进制体积、采用 Fuchsia 命令行约定的工具。": "A Rust derive-based CLI parser designed to keep binary size down and follow Fuchsia command-line conventions.",
   "BSD-3-Clause 开源，可免费作为 Rust 依赖使用；无付费功能。": "BSD-3-Clause open source, free to use as a Rust dependency with no paid feature tier.",
   "参数解析由 Cargo 集成；已核实 0.1.19 的公开接口。上游工作流在 Ubuntu 构建和测试，未单独实测 Windows 或 macOS。": "Integrated as a Cargo dependency; public APIs checked against 0.1.19. Upstream CI builds and tests on Ubuntu; Windows and macOS were not independently tested.",
