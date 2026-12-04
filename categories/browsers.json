@@ -556,6 +556,55 @@
         "https://zen-browser.app/privacy-policy/",
         "https://github.com/zen-browser/desktop"
       ]
+    },
+    {
+      "id": "opera-one",
+      "name": "Opera One",
+      "official_url": "https://www.opera.com/one",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "专有软件；使用须遵守厂商条款",
+      "pricing_model": "免费使用",
+      "prices": [],
+      "summary": "桌面 Chromium 浏览器，内置 Opera AI 侧栏，可比较同一 Tab Island 中的页面。与独立的 Opera Neon 产品分开。",
+      "price_summary": "桌面浏览器和内置 Opera AI 免费，内置 AI 无需账号；第三方 AI 服务额度另计。",
+      "free_tier_limits": "使用页面上下文前须开启 Opera AI 并允许读取。内置 AI 未公布统一查询额度；外部 AI 服务按其各自规则计量。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "collected_at": "2026-12-05",
+      "features": {
+        "page_ai": {
+          "value": "yes",
+          "note": "授权页面上下文后，侧栏可针对当前网页摘要和问答。"
+        },
+        "multi_tab": {
+          "value": "yes",
+          "note": "内置 AI 可比较当前 Tab Island 内的多个网页，不代表可以读取所有窗口或全部标签。"
+        },
+        "actions": {
+          "value": "partial",
+          "note": "可选 Browser Connector 可让外部 AI 导航和操作标签页，但官方说明不支持点击页面控件或填表。"
+        },
+        "local_model": {
+          "value": "partial",
+          "note": "Web AI 为网站和扩展提供设备端推理的早期预览，支持满足硬件要求的 Apple 芯片 Mac 和 Intel/AMD 64 位 Windows；不等于 Opera AI 侧栏可以离线运行。"
+        }
+      },
+      "sources": [
+        "https://www.opera.com/one",
+        "https://www.opera.com/legal/eula-computers",
+        "https://blogs.opera.com/news/2025/12/opera-ai-comes-to-opera-one-opera-gx-opera-air/",
+        "https://blogs.opera.com/news/2026/04/opera-new-browser-connector-brings-claude-and-chatgpt-into-the-browser/",
+        "https://blogs.opera.com/desktop/2026/04/opera-130-0-5847-41-stable-update/",
+        "https://blogs.opera.com/news/2026/10/webai-local-ai-for-the-web-now-in-opera/",
+        "https://blogs.opera.com/desktop/2026/10/opera-139-stable/"
+      ]
     }
   ]
 }
