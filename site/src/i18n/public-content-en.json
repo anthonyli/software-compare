@@ -1227,5 +1227,13 @@
   "提供 API、网页剪藏和其他集成；未核实可安装的站内插件体系。": "An API, web clipping and other integrations are available. An installable in-app plugin system was not verified.",
   "支持空间、评论及分享链接；分享链接可使单条笔记免登录访问，未核实多人同时编辑。": "Supports Spaces, comments and share links. A share link can allow access without signing in; simultaneous editing was not verified.",
   "提供适配手机的网页和可安装 PWA；不把社区原生客户端算作官方应用。": "Offers a mobile-friendly website and installable PWA. Community native clients are not counted as official apps.",
-  "免费自托管": "Free self-hosting"
+  "免费自托管": "Free self-hosting",
+  "用 C 的层叠字符网格搭建终端界面，也可在兼容终端显示图像；不是 ncurses 的原位替代。": "Build terminal interfaces with layered character grids in C and display images on compatible terminals. Not a drop-in ncurses replacement.",
+  "核心库免费，无需订阅。主项目为 Apache-2.0，COPYRIGHT 单独列出来自 Neofetch 的 MIT 代码。": "The core library is free with no subscription. The project is Apache-2.0; COPYRIGHT separately identifies MIT-licensed code from Neofetch.",
+  "原生库支持 Linux、macOS、Windows 10 及部分 BSD 系统。C++ 绑定为可选；位图输出视终端是否支持 Sixel、Kitty 图形等能力。": "The native library supports Linux, macOS, Windows 10 and certain BSD systems. C++ bindings are optional. Bitmap output depends on terminal capabilities such as Sixel or Kitty graphics.",
+  "用 ncplane 叠放、移动和缩放字符网格，可按父子层级组织画布。": "Stack, move and resize character grids with ncplane, using parent and child planes to organize the canvas.",
+  "内置菜单、选择器、多选、树、输入框和图表控件。": "Includes menus, selectors, multi-select controls, trees, input fields and plots.",
+  "支持键盘和鼠标事件；鼠标需调用 notcurses_mice_enable，并由终端环境提供。": "Supports keyboard and mouse events. Mouse input must be enabled with notcurses_mice_enable and supported by the terminal environment.",
+  "上游提供 notcurses-tester 和 CTest 自测；未核实专门供下游应用模拟输入与断言整屏的测试接口。": "Upstream ships notcurses-tester and runs its own tests with CTest. An application-level API for simulated input and full-screen assertions was not verified.",
+  "原生终端库通过终端协议绘制；未核实浏览器内直接运行的官方后端。": "The native library renders through terminal protocols. An official backend running directly in the browser was not verified."
 }
