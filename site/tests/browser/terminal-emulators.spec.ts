@@ -16,6 +16,10 @@ test('terminal emulators render distinct, bilingual rows and details on desktop 
       for (const id of ['kaku', 'ghostty', 'wezterm', 'iterm2', 'alacritty', 'kitty', 'rio-terminal', 'tabby-terminal']) {
         await expect(products.locator(`[data-product-id="${id}"]`)).toBeVisible();
       }
+      const ghosttyFallback = products.locator('[data-product-id="ghostty"] [data-product-logo="placeholder"]');
+      await expect(ghosttyFallback).toBeVisible();
+      await expect(ghosttyFallback.locator('svg.product-logo-mark')).toBeVisible();
+      await expect(ghosttyFallback.locator('img')).toHaveCount(0);
       const alacrittyLogo = products.locator('[data-product-id="alacritty"] [data-product-logo="verified"] img');
       await expect(alacrittyLogo).toBeVisible();
       await expect(alacrittyLogo).toHaveAttribute('src', '/product-logos/alacritty.webp');
@@ -24,6 +28,7 @@ test('terminal emulators render distinct, bilingual rows and details on desktop 
 
       await page.goto('/p/terminal-emulators/ghostty/');
       await page.locator(`[data-lang="${lang}"]`).click();
+      await expect(page.locator('.detail-hero [data-product-logo="placeholder"]')).toBeVisible();
       await expect(page.getByText(freeBsd, { exact: false }).filter({ visible: true })).toBeVisible();
       await expect(page.getByText(windowsNote, { exact: false }).filter({ visible: true })).toBeVisible();
       const lua = page.locator('.feature-row').nth(3);
