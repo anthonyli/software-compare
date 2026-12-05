@@ -1046,6 +1046,63 @@
         "https://github.com/ViennaRSS/vienna-rss/blob/0294d2075df6a68bb6e9be887e0196969d839ed4/Vienna%20Help/Resources/en.lproj/intro.html",
         "https://github.com/ViennaRSS/vienna-rss/blob/0294d2075df6a68bb6e9be887e0196969d839ed4/Vienna/Sources/Application/AppController.m#L844-L898"
       ]
+    },
+    {
+      "id": "feeder-android",
+      "name": "Feeder",
+      "official_url": "https://github.com/spacecowboy/Feeder",
+      "github_url": "https://github.com/spacecowboy/Feeder",
+      "platforms": [
+        "Android"
+      ],
+      "license": "GPL-3.0",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": 3168,
+      "latest_release": "2.26.0",
+      "latest_release_date": "2026-11-23",
+      "latest_release_date_note": "日期按北京时间；GitHub 发布记录为 2026-11-22 21:12 UTC。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-05",
+      "summary": "Android 本地 RSS、Atom 和 JSON Feed 阅读器；直接订阅无需账号，另有可选设备同步。",
+      "price_summary": "应用免费使用，源码采用 GPL-3.0 许可。",
+      "free_tier_limits": "2.26.0 需 Android 10 或更新版本。无账号即可直接订阅，原网页的登录或付费限制不变。",
+      "features": {
+        "rss_direct": {
+          "value": "yes",
+          "note": "在设备上直接获取 RSS、Atom 和 JSON Feed，无需阅读器账号；刷新仍需访问订阅源。"
+        },
+        "rss_opml": {
+          "value": "yes",
+          "note": "支持 OPML 导入和导出订阅，不是文章和已读状态的完整备份。"
+        },
+        "rss_offline": {
+          "value": "partial",
+          "note": "可离线阅读已下载内容；未下载的外链图片和原网页不保证可用，刷新仍需联网。"
+        },
+        "rss_sync": {
+          "value": "yes",
+          "note": "可选的 Feeder 设备同步仍标记为测试版，支持同步订阅列表和已读状态；不等于兼容 FreshRSS 等第三方后端。"
+        },
+        "rss_fulltext": {
+          "value": "yes",
+          "note": "可尝试获取原网页并在设备上提取正文；网站阻挡或提取失败时，不保证拿到全文。"
+        },
+        "rss_selfhost": {
+          "value": "no",
+          "note": "Feeder 是 Android 客户端，不是可自托管的 RSS 聚合服务器。"
+        }
+      },
+      "sources": [
+        "https://github.com/spacecowboy/Feeder/releases/tag/2.26.0",
+        "https://github.com/spacecowboy/Feeder/blob/2.26.0/README.md",
+        "https://github.com/spacecowboy/Feeder/blob/2.26.0/LICENSE",
+        "https://github.com/spacecowboy/Feeder/blob/2.26.0/app/build.gradle.kts",
+        "https://github.com/spacecowboy/Feeder/blob/2.26.0/app/src/main/res/values/strings.xml",
+        "https://github.com/spacecowboy/Feeder/blob/2.26.0/app/src/main/java/com/nononsenseapps/feeder/model/FullTextParser.kt",
+        "https://f-droid.org/en/packages/com.nononsenseapps.feeder/"
+      ]
     }
   ]
 }

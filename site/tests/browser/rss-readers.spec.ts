@@ -15,7 +15,7 @@ test('RSS readers retain source, extraction, offline and sync boundaries on desk
       await expect(page.locator('h1')).toContainText(title);
       await expect(page.locator('[data-rss-reader-notes]').getByText(boundary, { exact: false }).filter({ visible: true })).toBeVisible();
       const products = page.locator(width === 1280 ? '#matrix' : '#card-list');
-      const expected = ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat','inoreader','feedly','commafeed','tiny-tiny-rss','newsblur','feedbin','readwise-reader','vienna-rss'];
+      const expected = ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat','inoreader','feedly','commafeed','tiny-tiny-rss','newsblur','feedbin','readwise-reader','vienna-rss','feeder-android'];
       await expect(products.locator('[data-product-id]')).toHaveCount(expected.length);
       for (const id of expected) {
         await expect(products.locator(`[data-product-id="${id}"]`)).toBeVisible();
@@ -94,6 +94,7 @@ test('RSS detail notes keep public capability clauses and their translations', a
     ['feedbin', [[1, '指定标签的订阅源', 'those with a chosen tag'],
                 [2, '第三方客户端能否下载文章取决于客户端', 'depends on the client'],
                 [5, '不提供开源安装支持', 'does not support open-source installations']]],
+    ['feeder-android', [[3, '仍标记为测试版', 'marked beta'], [4, '在设备上提取正文', 'main text on the device']]],
     ['vienna-rss', [[3, '不会自动跨设备同步', 'do not automatically sync across devices'],
                     [4, '不等于从原网页自动提取正文', 'not automatic extraction from the original page']]],
   ] as const;
