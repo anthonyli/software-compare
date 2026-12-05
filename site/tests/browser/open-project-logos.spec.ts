@@ -11,7 +11,6 @@ for (const [category, id, naturalSize] of [
   ['animation-2d', 'synfig', 96],
   ['fitness-training', 'feeel', 96],
   ['vector-graphics', 'penpot', 96],
-  ['terminal-emulators', 'ghostty', 96],
   ['password-managers', 'keepass', 96],
   ['animation-2d', 'wick-editor', 96],
   ['screenshot-tools', 'greenshot', 96],

@@ -18,6 +18,7 @@ test('terminal emulators render distinct, bilingual rows and details on desktop 
       }
       const ghosttyFallback = products.locator('[data-product-id="ghostty"] [data-product-logo="placeholder"]');
       await expect(ghosttyFallback).toBeVisible();
+      await expect(ghosttyFallback.locator('svg.product-logo-mark')).toBeVisible();
       await expect(ghosttyFallback.locator('img')).toHaveCount(0);
       const alacrittyLogo = products.locator('[data-product-id="alacritty"] [data-product-logo="verified"] img');
       await expect(alacrittyLogo).toBeVisible();
