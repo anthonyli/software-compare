@@ -863,6 +863,58 @@
         "https://github.com/jotaen/kong-completion",
         "https://github.com/jotaen/kong-completion/blob/main/go.mod"
       ]
+    },
+    {
+      "id": "ruby-thor",
+      "name": "Thor (Ruby)",
+      "official_url": "https://whatisthor.com/",
+      "github_url": "https://github.com/rails/thor",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "用于构建 Ruby 命令行工具和开发任务的开源工具包，提供参数解析、自文档化帮助和终端问答。",
+      "price_summary": "Thor 采用 MIT 许可，免费使用，无账号或订阅。",
+      "free_tier_limits": "Thor 1.5.0 的软件包要求 Ruby 2.6.0 或更新版本；实际支持环境还取决于 Ruby 和应用自身的依赖。",
+      "features": {
+        "argument_parsing": {
+          "value": "yes",
+          "note": "可定义位置参数、命令级选项和整个命令类的共享选项。"
+        },
+        "subcommands": {
+          "value": "yes",
+          "note": "以独立 Thor 类定义子命令，再由父类注册。"
+        },
+        "automatic_help": {
+          "value": "yes",
+          "note": "从命令和选项描述生成用法及帮助文本。"
+        },
+        "shell_completion": {
+          "value": "unknown",
+          "note": "未核实通用 Thor 应用的内置 Shell 补全；生成帮助文本不等于提供补全脚本。"
+        },
+        "interactive_prompts": {
+          "value": "yes",
+          "note": "内置 ask、yes? 和 no?，支持终端文本问答与简单确认，不是全屏界面。"
+        }
+      },
+      "sources": [
+        "https://whatisthor.com/",
+        "https://rubygems.org/gems/thor/versions/1.5.0",
+        "https://github.com/rails/thor/releases/tag/v1.5.0",
+        "https://github.com/rails/thor/blob/v1.5.0/LICENSE.md",
+        "https://github.com/rails/thor/blob/v1.5.0/lib/thor/shell/basic.rb"
+      ]
     }
   ]
 }
