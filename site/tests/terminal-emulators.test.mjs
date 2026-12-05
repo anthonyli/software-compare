@@ -18,10 +18,11 @@ test('terminal emulators compare desktop apps, not libraries, AI agents, or fram
     ['wezterm', ['macOS', 'Linux', 'Windows', 'FreeBSD', 'NetBSD'], '20240203-110809-5046fc22', '2024-02-04', 'yes'],
     ['iterm2', ['macOS'], '3.7.9', null, 'no'],
     ['alacritty', ['macOS', 'Linux', 'Windows', 'BSD'], 'v0.17.0', '2026-04-07', 'no'],
+    ['kitty', ['macOS', 'Linux'], 'v0.51.1', '2026-11-23', 'no'],
   ];
   assert.deepEqual(data.products.map(p => [p.id, p.platforms, p.latest_release, p.latest_release_date, p.features.terminal_lua.value]), expected);
   for (const p of data.products) {
-    assert.equal(p.license, { iterm2: 'GPL-2.0-or-later', alacritty: 'Apache-2.0' }[p.id] ?? 'MIT');
+    assert.equal(p.license, { iterm2: 'GPL-2.0-or-later', alacritty: 'Apache-2.0', kitty: 'GPL-3.0' }[p.id] ?? 'MIT');
     assert.equal(p.open_source, true);
     assert.equal(p.pricing_model, '免费开源');
     assert(p.sources.some(source => /\/LICENSE(?:-APACHE|\.md)?$/.test(source)));
@@ -66,4 +67,13 @@ test('Kaku separates SSH image transfer, browser pairing and scrollback from pro
   assert.match(en[kaku.features.terminal_tabs_splits.note], /layout and scrollback.*Applying an update stops running tasks.*does not restart those processes/);
   assert(kaku.sources.includes('https://github.com/tw93/Kaku/releases/tag/V0.31.0'));
   assert(kaku.sources.includes('https://github.com/tw93/Kaku/blob/V0.31.0/docs/configuration.md#updates'));
+});
+
+test('kitty distinguishes native desktop installations and kitty.conf from Lua', () => {
+  const p=data.products.find(x=>x.id==='kitty');
+  assert.match(p.free_tier_limits,/macOS 和 Linux 安装包.*不提供原生 Windows/);
+  assert.match(p.features.terminal_tabs_splits.note,/同一标签页.*Splits/);
+  assert.match(p.features.terminal_gpu.note,/OpenGL.*没有.*性能实测/);
+  assert.match(en[p.features.terminal_lua.note],/kitty\.conf.*not Lua/);
+  assert.ok(p.sources.includes('https://github.com/kovidgoyal/kitty/releases/tag/v0.51.1'));
 });

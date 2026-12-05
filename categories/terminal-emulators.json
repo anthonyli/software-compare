@@ -263,6 +263,55 @@
         "https://alacritty.org/config-alacritty.html",
         "https://alacritty.org/config-alacritty-bindings.html"
       ]
+    },
+    {
+      "id": "kitty",
+      "name": "kitty",
+      "official_url": "https://sw.kovidgoyal.net/kitty/",
+      "github_url": "https://github.com/kovidgoyal/kitty",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "license": "GPL-3.0",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "v0.51.1",
+      "latest_release_date": "2026-11-23",
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "面向键盘操作的 GPU 加速终端模拟器，内置标签页、分屏和可自定义的键盘映射。",
+      "price_summary": "软件按 GPL v3 开源免费，无订阅或账号要求。",
+      "free_tier_limits": "此条比较 v0.51.1 的桌面终端；官方提供 macOS 和 Linux 安装包，不提供原生 Windows 终端。",
+      "features": {
+        "terminal_tabs_splits": {
+          "value": "yes",
+          "note": "可将多个终端窗格放在同一标签页内，使用 Splits 等布局。"
+        },
+        "terminal_fonts_themes": {
+          "value": "yes",
+          "note": "可设置字体、字号和配色，也可选择主题。"
+        },
+        "terminal_gpu": {
+          "value": "yes",
+          "note": "终端画面使用 OpenGL 渲染；没有与其他终端进行性能实测。"
+        },
+        "terminal_lua": {
+          "value": "no",
+          "note": "使用 kitty.conf 文本配置字体、快捷键和布局，不是 Lua 配置。"
+        }
+      },
+      "sources": [
+        "https://github.com/kovidgoyal/kitty/releases/tag/v0.51.1",
+        "https://github.com/kovidgoyal/kitty/blob/v0.51.1/LICENSE",
+        "https://github.com/kovidgoyal/kitty/blob/v0.51.1/kitty/main.py",
+        "https://github.com/kovidgoyal/kitty/blob/v0.51.1/docs/overview.rst",
+        "https://sw.kovidgoyal.net/kitty/binary/",
+        "https://sw.kovidgoyal.net/kitty/conf/",
+        "https://sw.kovidgoyal.net/kitty/kittens/themes/"
+      ]
     }
   ]
 }
