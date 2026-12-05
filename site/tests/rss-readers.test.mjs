@@ -5,12 +5,12 @@ import fs from 'node:fs';
 const read = path => fs.readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
 const data = JSON.parse(read('categories/rss-readers.json'));
 const en = { ...JSON.parse(read('site/src/i18n/content-en.json')), ...JSON.parse(read('site/src/i18n/public-content-en.json')) };
-const [nnw, fluent, fresh, guard, miniflux, newsflash, capy, newsboat, inoreader, feedly] = data.products;
+const [nnw, fluent, fresh, guard, miniflux, newsflash, capy, newsboat, inoreader, feedly, commafeed] = data.products;
 const keys = ['rss_direct','rss_opml','rss_offline','rss_sync','rss_fulltext','rss_selfhost'];
 
 test('client subscriptions, downloaded content, web extraction and self-hosted aggregation are separate', () => {
   assert.deepEqual(data.features.map(f => f.key), keys);
-  assert.deepEqual(data.products.map(p => p.id), ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat','inoreader','feedly']);
+  assert.deepEqual(data.products.map(p => p.id), ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat','inoreader','feedly','commafeed']);
   assert.deepEqual(data.products.map(p => keys.map(k => p.features[k].value)), [
     ['yes','yes','partial','yes','yes','no'],
     ['yes','yes','partial','yes','yes','no'],
@@ -22,6 +22,7 @@ test('client subscriptions, downloaded content, web extraction and self-hosted a
     ['yes','yes','partial','yes','no','no'],
     ['no','yes','paid','yes','yes','no'],
     ['no','yes','unknown','yes','yes','no'],
+    ['no','yes','unknown','yes','unknown','yes'],
   ]);
   for (const p of data.products) assert.deepEqual(Object.keys(p.features), keys);
   assert.match(data.notes, /无需同步账号不等于无需联网.*不比较音乐串流/);
@@ -45,6 +46,7 @@ test('NetNewsWire tagged builds supersede stale Reddit and OS guidance; costs an
     ['MIT','2.45.1','2026-11-05',['Linux','macOS']],
     ['Proprietary',null,null,['Web','iOS','Android']],
     ['Proprietary',null,null,['Web','iOS','Android']],
+    ['Apache-2.0','7.6.2','2026-12-02',['Web','Linux','Windows']],
   ]);
   assert.match(nnw.free_tier_limits, /Mac 7\.3\.1 需 macOS 15\+.*iOS 7\.3\.1（7244）.*iOS\/iPadOS 18\+.*官网却写 iOS 26\+.*两个发布说明.*停止刷新 Reddit/);
   assert(nnw.sources.some(s => s.endsWith('/mac-7.3.1')));
@@ -133,4 +135,14 @@ test('Feedly distinguishes source quotas, web OPML, and unverified offline readi
   assert.match(feedly.features.rss_opml.note, /仅网页端.*不包含收藏板或稍后阅读文章/);
   assert.equal(feedly.features.rss_offline.value, 'unknown');
   assert.match(feedly.features.rss_fulltext.note, /原文没有付费墙.*并非每篇/);
+});
+
+test('CommaFeed distinguishes public-instance retention from self-hosting and native app capabilities', () => {
+  assert.match(commafeed.free_tier_limits, /公共实例每个订阅源最多保留 500 篇文章且最长 365 天.*连续 30 天.*暂停刷新/);
+  assert.match(en[commafeed.free_tier_limits], /500 articles per feed for up to 365 days.*pause after 30 days/);
+  assert.match(commafeed.features.rss_selfhost.note, /Docker.*Linux 和 Windows 服务端包.*H2/);
+  assert.match(commafeed.features.rss_sync.note, /Fever 和 Google Reader 兼容接口/);
+  assert.equal(commafeed.features.rss_offline.value, 'unknown');
+  assert.equal(commafeed.features.rss_fulltext.value, 'unknown');
+  assert.ok(commafeed.sources.includes('https://github.com/Athou/commafeed/discussions/1567'));
 });

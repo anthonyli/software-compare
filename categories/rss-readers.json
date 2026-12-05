@@ -630,6 +630,62 @@
         "https://docs.feedly.com/docs/personalization-reading-experience",
         "https://docs.feedly.com/article/107-will-my-filters-apply-to-articles-on-mobile-devices"
       ]
+    },
+    {
+      "id": "commafeed",
+      "name": "CommaFeed",
+      "official_url": "https://www.commafeed.com/",
+      "github_url": "https://github.com/Athou/commafeed",
+      "platforms": [
+        "Web",
+        "Linux",
+        "Windows"
+      ],
+      "license": "Apache-2.0",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "7.6.2",
+      "latest_release_date": "2026-12-02",
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "可免费使用公共实例，也可自托管的网页 RSS 聚合器，适合在手机和电脑浏览器同步订阅与阅读状态。",
+      "price_summary": "公共实例免费，由捐赠维持；自托管软件采用 Apache-2.0 许可，服务器和备份成本自理。",
+      "free_tier_limits": "公共实例每个订阅源最多保留 500 篇文章且最长 365 天；连续 30 天未使用网页或 API 会暂停刷新，恢复使用后继续。不提供新文章推送通知。",
+      "features": {
+        "rss_direct": {
+          "value": "no",
+          "note": "由 CommaFeed 服务器获取订阅内容，浏览器不是独立的本机 RSS 客户端。"
+        },
+        "rss_opml": {
+          "value": "yes",
+          "note": "支持用 OPML 导入和导出订阅列表；这不等于备份文章和已读状态。"
+        },
+        "rss_offline": {
+          "value": "unknown",
+          "note": "未核实内置网页能否离线阅读已加载文章；兼容第三方客户端的缓存能力另计。"
+        },
+        "rss_sync": {
+          "value": "yes",
+          "note": "由服务器保存阅读状态，并提供 Fever 和 Google Reader 兼容接口供支持的客户端连接。"
+        },
+        "rss_fulltext": {
+          "value": "unknown",
+          "note": "能显示订阅源提供的正文；未核实内置功能可从原网页提取全文。"
+        },
+        "rss_selfhost": {
+          "value": "yes",
+          "note": "可用 Docker 自托管，也提供 Linux 和 Windows 服务端包。默认可用内嵌 H2，另支持 PostgreSQL、MySQL 和 MariaDB。"
+        }
+      },
+      "sources": [
+        "https://www.commafeed.com/",
+        "https://github.com/Athou/commafeed/blob/7.6.2/README.md",
+        "https://github.com/Athou/commafeed/blob/7.6.2/LICENSE",
+        "https://github.com/Athou/commafeed/releases/tag/7.6.2",
+        "https://github.com/Athou/commafeed/discussions/1567"
+      ]
     }
   ]
 }

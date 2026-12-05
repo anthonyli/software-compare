@@ -15,8 +15,8 @@ test('RSS readers retain source, extraction, offline and sync boundaries on desk
       await expect(page.locator('h1')).toContainText(title);
       await expect(page.locator('[data-rss-reader-notes]').getByText(boundary, { exact: false }).filter({ visible: true })).toBeVisible();
       const products = page.locator(width === 1280 ? '#matrix' : '#card-list');
-      await expect(products.locator('[data-product-id]')).toHaveCount(10);
-      for (const id of ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat','inoreader','feedly']) {
+      await expect(products.locator('[data-product-id]')).toHaveCount(11);
+      for (const id of ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat','inoreader','feedly','commafeed']) {
         await expect(products.locator(`[data-product-id="${id}"]`)).toBeVisible();
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -83,6 +83,8 @@ test('RSS detail notes keep public capability clauses and their translations', a
                    [4, 'Pro 可保留已加载正文', 'Pro retains successfully loaded text']]],
     ['feedly', [[1, '仅网页端可导入和导出 OPML', 'Import and export OPML on the web only'],
                 [2, '未确认移动端原生离线阅读', 'does not establish native mobile offline reading']]],
+    ['commafeed', [[3, 'Fever 和 Google Reader 兼容接口', 'Fever and Google Reader compatible APIs'],
+                   [5, '内嵌 H2', 'embedded H2']]],
   ] as const;
   for (const [id, notes] of cases) {
     await page.goto(`/p/rss-readers/${id}/`);
