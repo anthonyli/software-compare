@@ -379,7 +379,6 @@ body:not(.is-home) .header-search {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  min-height: 44px;
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--color-ink-soft);
@@ -1092,7 +1091,7 @@ html[data-compare-view="cards"] [data-card-list] { display: flex; }
 .vote-status[hidden] { display: none; }
 .header-agent {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 44px; min-width: 44px; padding-inline: .55rem; border-radius: 8px;
+  min-height: 36px; padding-inline: .55rem; border-radius: 8px;
   color: var(--color-ink-soft); font-size: .8rem; font-weight: 650;
   white-space: nowrap; text-decoration: none;
 }
@@ -1104,7 +1103,7 @@ html[data-compare-view="cards"] [data-card-list] { display: flex; }
   .header-agent-short { display: inline; }
   .header-agent { padding-inline: .32rem; }
 }
-.header-github { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; }
+.header-github { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; }
 .header-github:hover { background: var(--color-paper-deep); }
 @media (max-width: 639px) {
   .header-bar { column-gap: .5rem; }
@@ -1348,9 +1347,7 @@ html[lang="en"] .cat-mono { display: none; }
   border: 0;
   background: transparent;
   border-radius: 999px;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0.4rem 0.7rem;
+  padding: 0.22rem 0.58rem;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.02em;

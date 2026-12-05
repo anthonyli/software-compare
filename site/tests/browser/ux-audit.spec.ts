@@ -113,6 +113,15 @@ test('English chrome drops Chinese monograms and brand subtitle', async ({ page 
   expect(visible).not.toContain('邮');
   expect(visible).not.toContain('事务邮件');
   await expect(page.locator('.scenario-top a')).toHaveCSS('color', 'rgb(21, 22, 21)');
+  const zhLang = await page.locator('.lang-btn[data-lang="zh-CN"]').boundingBox();
+  const github = await page.locator('.header-github').boundingBox();
+  const agent = await page.locator('.header-agent').boundingBox();
+  const categories = await page.locator('[data-cat-btn]').boundingBox();
+  expect(zhLang!.height).toBeLessThan(36);
+  expect(github!.width).toBeLessThan(36);
+  expect(github!.height).toBeLessThan(36);
+  expect(agent!.height).toBeLessThan(40);
+  expect(categories!.height).toBeLessThan(40);
   const shuffle = page.locator('[data-shuffle]');
   const target = await shuffle.boundingBox();
   expect(target!.height).toBeGreaterThanOrEqual(44);
