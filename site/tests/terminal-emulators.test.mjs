@@ -21,13 +21,14 @@ test('terminal emulators compare desktop apps, not libraries, AI agents, or fram
     ['kitty', ['macOS', 'Linux'], 'v0.51.1', '2026-11-23', 'no'],
     ['rio-terminal', ['macOS', 'Linux', 'Windows'], 'v0.5.32', '2026-11-15', 'no'],
     ['tabby-terminal', ['Windows', 'macOS', 'Linux'], 'v1.0.238', '2026-10-07', 'no'],
+    ['warp-terminal', ['macOS', 'Windows', 'Linux'], 'v0.2026.12.02.08.21', '2026-12-03', 'no'],
   ];
   assert.deepEqual(data.products.map(p => [p.id, p.platforms, p.latest_release, p.latest_release_date, p.features.terminal_lua.value]), expected);
   for (const p of data.products) {
-    assert.equal(p.license, { iterm2: 'GPL-2.0-or-later', alacritty: 'Apache-2.0', kitty: 'GPL-3.0' }[p.id] ?? 'MIT');
+    assert.equal(p.license, { iterm2: 'GPL-2.0-or-later', alacritty: 'Apache-2.0', kitty: 'GPL-3.0', 'warp-terminal': 'AGPL-3.0' }[p.id] ?? 'MIT');
     assert.equal(p.open_source, true);
-    assert.equal(p.pricing_model, '免费开源');
-    assert(p.sources.some(source => /\/LICENSE(?:-APACHE|\.md)?$/.test(source)));
+    assert.equal(p.pricing_model, p.id === 'warp-terminal' ? '免费增值' : '免费开源');
+    assert(p.sources.some(source => /\/LICENSE(?:-AGPL|-APACHE|\.md)?$/.test(source)));
     assert.deepEqual(Object.keys(p.features), features);
     assert.equal(p.features.terminal_tabs_splits.value, p.id === 'alacritty' ? 'partial' : 'yes');
     assert(features.slice(1, 3).every(key => p.features[key].value === 'yes'));
@@ -96,4 +97,13 @@ test('Tabby distinguishes desktop sessions, rendering options, and YAML from Lua
   assert.match(en[p.features.terminal_gpu.note],/Defaults.*WebGL.*Canvas option/);
   assert.match(en[p.features.terminal_lua.note],/config\.yaml.*not Lua/);
   assert.ok(p.sources.includes('https://github.com/Eugeny/tabby/releases/tag/v1.0.238'));
+});
+
+test('Warp distinguishes the free desktop from first-run connectivity and hosted inference', () => {
+  const p = data.products.find(x => x.id === 'warp-terminal');
+  assert.match(p.free_tier_limits, /AGPL-3.0.*WarpUI.*MIT.*Drive 后端未开源/);
+  assert.match(en[p.free_tier_limits], /first launch requires an internet connection.*offline after setup/);
+  assert.match(p.price_summary, /核心终端免费.*按用量计费.*账户内显示为准/);
+  assert.doesNotMatch(p.price_summary, /150/);
+  assert.match(en[p.features.terminal_lua.note], /settings\.toml.*YAML.*not Lua/);
 });

@@ -411,6 +411,59 @@
         "https://github.com/Eugeny/tabby/blob/v1.0.238/app/lib/config.ts",
         "https://tabby.sh/"
       ]
+    },
+    {
+      "id": "warp-terminal",
+      "name": "Warp",
+      "official_url": "https://www.warp.dev/",
+      "github_url": "https://github.com/warpdotdev/warp",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "license": "AGPL-3.0",
+      "open_source": true,
+      "pricing_model": "免费增值",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "v0.2026.12.02.08.21",
+      "latest_release_date": "2026-12-03",
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "跨平台 GPU 加速桌面终端，支持标签页和分屏，内置 AI 功能可选用。",
+      "price_summary": "核心终端免费。Warp 提供的模型推理按用量计费，免费账户是否有赠送额度以账户内显示为准。",
+      "free_tier_limits": "桌面客户端采用 AGPL-3.0，WarpUI 库采用 MIT，托管服务和 Drive 后端未开源。可不注册，但首次启动仍需联网；初始化后核心终端可离线使用。",
+      "features": {
+        "terminal_tabs_splits": {
+          "value": "yes",
+          "note": "内置标签页及横纵分屏。"
+        },
+        "terminal_fonts_themes": {
+          "value": "yes",
+          "note": "支持更换字体、字号、主题，也可自定义 YAML 主题文件。"
+        },
+        "terminal_gpu": {
+          "value": "yes",
+          "note": "官方说明终端使用 GPU 渲染；不代表与其他终端的速度对比。"
+        },
+        "terminal_lua": {
+          "value": "no",
+          "note": "终端设置使用 settings.toml，自定义主题可用 YAML，不是 Lua 配置。"
+        }
+      },
+      "sources": [
+        "https://docs.warp.dev/changelog/2026/",
+        "https://github.com/warpdotdev/warp/blob/master/FAQ.md",
+        "https://github.com/warpdotdev/warp/blob/master/LICENSE-AGPL",
+        "https://docs.warp.dev/getting-started/quickstart/installation-and-setup/",
+        "https://docs.warp.dev/support-and-community/troubleshooting-and-support/using-warp-offline/",
+        "https://docs.warp.dev/support-and-community/plans-and-billing/pricing-faqs/",
+        "https://docs.warp.dev/terminal/windows/",
+        "https://docs.warp.dev/getting-started/quickstart/customizing-warp/",
+        "https://docs.warp.dev/terminal/settings/",
+        "https://www.warp.dev/faq"
+      ]
     }
   ]
 }

@@ -13,7 +13,7 @@ test('terminal emulators render distinct, bilingual rows and details on desktop 
       await page.locator(`[data-lang="${lang}"]`).click();
       await expect(page.locator('h1')).toContainText(title);
       const products = page.locator(width === 1280 ? '#matrix' : '#card-list');
-      for (const id of ['kaku', 'ghostty', 'wezterm', 'iterm2', 'alacritty', 'kitty', 'rio-terminal', 'tabby-terminal']) {
+      for (const id of ['kaku', 'ghostty', 'wezterm', 'iterm2', 'alacritty', 'kitty', 'rio-terminal', 'tabby-terminal', 'warp-terminal']) {
         await expect(products.locator(`[data-product-id="${id}"]`)).toBeVisible();
       }
       const ghosttyFallback = products.locator('[data-product-id="ghostty"] [data-product-logo="placeholder"]');
@@ -62,6 +62,13 @@ test('terminal emulators render distinct, bilingual rows and details on desktop 
       await expect(page.locator('h1')).toContainText('Tabby');
       await expect(page.locator('.feature-row').first().locator(lang==='en'?'p .t-en':'p .t-zh').filter({hasText:lang==='en'?'serial sessions':'串口会话'})).toBeVisible();
       await expect(page.locator('.feature-row').nth(3).locator(lang==='en'?'p .t-en':'p .t-zh').filter({hasText:'config.yaml'})).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+      await page.goto('/p/terminal-emulators/warp-terminal/');
+      await page.locator(`[data-lang="${lang}"]`).click();
+      await expect(page.locator('h1')).toContainText('Warp');
+      await expect(page.getByText(lang==='en'?'first launch requires an internet connection':'首次启动仍需联网',{exact:false}).filter({visible:true}).first()).toBeVisible();
+      await expect(page.locator('.feature-row').nth(3).locator(lang==='en'?'p .t-en':'p .t-zh').filter({hasText:'settings.toml'})).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
       await page.goto('/p/terminal-emulators/kaku/');
