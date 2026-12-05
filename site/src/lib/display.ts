@@ -258,14 +258,16 @@ export function formatHeroPrice(p: Product, locale: Locale = "zh"): string {
   const d = formatPriceDisplay(p, locale);
   const L = ui[locale];
   if (p.pricing_model === "完全免费" || d.cell === L.fullyFree || d.cell === "完全免费") return L.fullyFree;
-  const paid = d.rows.filter((r) => r.isPaid);
+  const paid = d.rows.map((r, i) => ({ r, src: p.prices[i] })).filter((x) => x.r.isPaid);
   const modelZh = p.pricing_model && p.pricing_model !== "未知" ? p.pricing_model : "";
   const model = locale === "en" && modelZh ? pricingEn(modelZh) || modelZh : modelZh;
   if (paid.length) {
+    const promo = /首年|促销/.test(paid[0].src?.plan || "");
+    if (promo && paid.length > 1) return `${paid[0].r.plan} · ${paid[0].r.short}`;
     const amt = locale === "en"
-      ? (paid.length > 1 ? `${L.from} ${paid[0].short}` : paid[0].short)
-      : paid[0].short + (paid.length > 1 ? " 起" : "");
-    return model && model !== paid[0].short ? `${model} · ${amt}` : amt;
+      ? (paid.length > 1 ? `${L.from} ${paid[0].r.short}` : paid[0].r.short)
+      : paid[0].r.short + (paid.length > 1 ? " 起" : "");
+    return model && model !== paid[0].r.short ? `${model} · ${amt}` : amt;
   }
   return model;
 }

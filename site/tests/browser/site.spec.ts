@@ -81,7 +81,7 @@ test('views, GitHub header, dates, language and mobile layout',async({page})=>{
   await expect(page.locator('.header-github')).toBeVisible();
  }
  await expect(page.locator('.header-github')).toHaveAttribute('href','https://github.com/anthonyli/software-compare');
- await expect(page.locator('.site-footer')).toContainText('软件资料（价格、功能、平台与许可证）采集于 2026-11-12');
+ await expect(page.locator('.site-footer')).toContainText('目录基准日为 2026-11-12');
  await expect(page.locator('.site-footer [data-github-freshness]')).toContainText('GitHub');
  await page.locator('[data-lang="en"]').click();
  await expect(page.locator('.site-footer')).toContainText('Software details');

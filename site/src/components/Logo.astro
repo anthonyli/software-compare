@@ -7,7 +7,7 @@ interface Props {
 const { size = "header" } = Astro.props;
 ---
 
-<a href="/" class:list={["brand", size === "footer" && "brand-footer"]} aria-label="Compare 软件对比">
+<a href="/" class:list={["brand", size === "footer" && "brand-footer"]} aria-label="Compare 软件对比" data-i18n="aria-label" data-zh="Compare 软件对比" data-en="Compare">
   <CompareMark class="brand-mark" />
   <span class="brand-text">
     <span class="brand-en">Compare</span>

@@ -14,11 +14,14 @@ const messages:Record<string,[string,string]>={
 function render() {
   for(const button of buttons) {
     const id=button.dataset.voteId!, vote=votes.get(id);
-    button.disabled=!vote || busy.has(id) || loading;
-    button.setAttribute('aria-pressed',String(vote?.liked || false));
-    button.setAttribute('aria-busy',String(busy.has(id)));
-    button.querySelector('[data-vote-label]')!.textContent=isEn() ? (vote?.liked ? 'Liked' : 'Like') : (vote?.liked ? '已点赞' : '点赞');
-    button.querySelector('[data-vote-count]')!.textContent=vote ? vote.count.toLocaleString(isEn()?'en-US':'zh-CN') : '—';
+    const pending = !vote && loading && !errorKey;
+    button.disabled = pending || !vote || busy.has(id) || loading;
+    button.setAttribute('aria-pressed', String(vote?.liked || false));
+    button.setAttribute('aria-busy', String(pending || busy.has(id)));
+    button.querySelector('[data-vote-label]')!.textContent = pending
+      ? (isEn() ? 'Loading' : '加载中')
+      : (isEn() ? (vote?.liked ? 'Liked' : 'Like') : (vote?.liked ? '已点赞' : '点赞'));
+    button.querySelector('[data-vote-count]')!.textContent = vote ? vote.count.toLocaleString(isEn() ? 'en-US' : 'zh-CN') : (pending ? '…' : '—');
     button.setAttribute('aria-label',isEn() ? `${vote?.liked?'Unlike':'Like'} ${button.dataset.productName}${vote ? `, ${vote.count} likes` : ''}` : `${vote?.liked?'取消对':'为'} ${button.dataset.productName} 点赞${vote ? `，${vote.count} 票` : ''}`);
   }
   document.querySelectorAll<HTMLElement>('[data-vote-status]').forEach(el=>{
