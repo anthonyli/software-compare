@@ -26,6 +26,10 @@ test('role discovery links to the existing product catalog in both languages and
     await expect(home.getByRole('heading', { level: 2, name: lang === 'en' ? 'Find tools for your workflow' : '按角色找工具' })).toBeVisible();
     const cards = home.locator('[data-role]:visible');
     await expect(cards).toHaveCount(width === 1280 ? 12 : 3);
+    for (const image of await cards.locator('.dir-cover img').all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    }
     const rows = await cards.evaluateAll(els => new Set(els.map(el => el.getBoundingClientRect().top)).size);
     expect(rows).toBe(3);
     const columns = (selector: string) => page.locator(selector).first().evaluate(el => getComputedStyle(el).gridTemplateColumns);
