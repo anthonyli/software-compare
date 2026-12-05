@@ -742,6 +742,90 @@
         "https://tt-rss.org/docs/Plugins.html",
         "https://tt-rss.org/docs/API-Reference.html"
       ]
+    },
+    {
+      "id": "newsblur",
+      "name": "NewsBlur",
+      "official_url": "https://www.newsblur.com/",
+      "github_url": "https://github.com/samuelclay/NewsBlur",
+      "platforms": [
+        "Web",
+        "macOS",
+        "iOS",
+        "iPadOS",
+        "Android"
+      ],
+      "license": "MIT",
+      "open_source": true,
+      "pricing_model": "免费增值",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Premium",
+          "price": "36",
+          "currency": "USD",
+          "period": "year"
+        },
+        {
+          "plan": "Premium Archive",
+          "price": "99",
+          "currency": "USD",
+          "period": "year"
+        },
+        {
+          "plan": "Premium Pro",
+          "price": "29",
+          "currency": "USD",
+          "period": "month"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "支持网页与原生应用的 RSS 聚合器，可用托管版或自托管，按作者、标签和标题筛选内容。",
+      "price_summary": "官网托管免费版可订阅 64 个站点。Premium 每年 36 美元，Premium Archive 每年 99 美元，Premium Pro 每月 29 美元；不代表应用商店价格。",
+      "free_tier_limits": "官网新账号可试用 Premium 30 天，无需信用卡。托管版 Premium、Premium Archive 和 Premium Pro 的上限分别为 1,024、4,096 和 10,000 个站点；自托管成本另计。",
+      "features": {
+        "rss_direct": {
+          "value": "no",
+          "note": "由 NewsBlur 服务器获取订阅；原生应用也连接服务器，不是独立本机订阅。"
+        },
+        "rss_opml": {
+          "value": "yes",
+          "note": "可导入和导出 OPML 订阅及文件夹，不等于备份文章或阅读进度。"
+        },
+        "rss_offline": {
+          "value": "partial",
+          "note": "iPhone、iPad、Mac 和 Android 应用可离线阅读已下载的文章；新文章仍需联网，未核实网页离线。"
+        },
+        "rss_sync": {
+          "value": "yes",
+          "note": "连接同一账户的应用可同步订阅和阅读进度。"
+        },
+        "rss_fulltext": {
+          "value": "paid",
+          "note": "官网托管的 Premium 及更高套餐提供 Text view，尝试提取原网页正文，不保证所有网页。"
+        },
+        "rss_selfhost": {
+          "value": "yes",
+          "note": "MIT 开源服务器可用 Docker Compose 自托管，服务器、存储和维护成本自理。"
+        }
+      },
+      "sources": [
+        "https://newsblur.com/pricing",
+        "https://www.newsblur.com/faq",
+        "https://github.com/samuelclay/NewsBlur/blob/c64bf17ef3b88a9e39754628985e347a0dab8f94/LICENSE.md",
+        "https://github.com/samuelclay/NewsBlur/blob/c64bf17ef3b88a9e39754628985e347a0dab8f94/README.md",
+        "https://apps.apple.com/us/app/newsblur-rss-news-reader/id463981119",
+        "https://forum.newsblur.com/t/new-stories-as-they-arrive-and-live-updates-in-every-app/13970"
+      ]
     }
   ]
 }
