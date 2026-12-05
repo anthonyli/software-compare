@@ -1211,5 +1211,21 @@
   "支持合资格商户提现到中国大陆银行卡或支付宝，后台以美元结算；汇率和实际到账金额视渠道。": "Eligible merchants can withdraw to mainland China bank cards or Alipay, with USD settlement. Exchange rates and the amount received depend on the payout channel.",
   "支持符合条件的支付方式续扣，例如银行卡。支付宝和微信支付不支持订阅扣款。": "Recurring charges are supported through eligible methods such as cards. Alipay and WeChat Pay do not support subscription charges.",
   "符合条件的人民币或美元一次性订单可用大陆支付宝，单笔最高 30 万元人民币，不支持订阅扣款；买家付款与商户提现是两件事。": "Eligible one-time CNY or USD orders can use mainland Alipay up to CNY 300,000 per order, but not for subscriptions. Buyer checkout and merchant withdrawals are separate.",
-  "符合条件的人民币或美元一次性订单可用微信支付，每位买家每自然月累计最多 1,000 元人民币，不支持订阅扣款。": "Eligible one-time CNY or USD orders can use WeChat Pay, with a CNY 1,000 total per buyer per calendar month. Subscription charges are not supported."
+  "符合条件的人民币或美元一次性订单可用微信支付，每位买家每自然月累计最多 1,000 元人民币，不支持订阅扣款。": "Eligible one-time CNY or USD orders can use WeChat Pay, with a CNY 1,000 total per buyer per calendar month. Subscription charges are not supported.",
+  "可自托管的 Markdown 笔记，以个人时间线为主，用标签和筛选视图找回随手记。": "Self-hosted Markdown notes in a personal timeline, with tags and saved views for finding short notes.",
+  "软件 MIT 开源且完全免费，没有付费档。自托管的服务器、域名、存储和备份费用另计。": "The MIT-licensed software is free, with no paid tiers. Hosting, domains, storage and backups are separate costs.",
+  "账户内容可以 Markdown、JSON 元数据和附件导出为 ZIP；从 26.10 起需实例管理员导出，普通成员可以导入。这不是整个实例的备份。": "An account archive exports Markdown, JSON metadata and attachments as a ZIP. From 26.10, an instance administrator must export it, while members can import. It is not a whole-instance backup.",
+  "笔记以纯文本存储，可使用 Markdown 标题、表格、任务列表和代码块。": "Memo content is stored as plain text and supports Markdown headings, tables, checklists and code blocks.",
+  "可边写边看格式，也可切换到 Markdown 源文本编辑。": "A rich editor previews formatting as you write, with a Markdown source mode available.",
+  "可把筛选条件保存为 Views，并按时间线查看；视图不等于把笔记移动到目录树。": "Save filters as Views over the timeline. Views do not move notes into a folder tree.",
+  "从 Markdown 中提取标签，可用标签层级组织主题。": "Extracts tags from Markdown and supports nested tags.",
+  "官方提供 Chrome 和 Firefox 剪藏扩展，可保存选区、页面或图片；剪藏不是离线整站归档。": "Official Chrome and Firefox extensions capture selections, pages or images. Clipping is not a full offline site archive.",
+  "使用同一自托管实例与账号，可在不同设备上访问同一份笔记。": "Devices signed into the same self-hosted instance can access the same notes.",
+  "稳定版 26.11.3 不含新离线模式。26.12.0-rc.1 才可在安全来源下浏览已打开的视图、离线写新笔记后同步；查找和部分编辑仍需联网。": "Stable 26.11.3 does not include the new offline mode. The 26.12.0-rc.1 release candidate adds cached views and offline creation on secure origins; search and some editing still need a connection.",
+  "可设置私有访问或分享范围；没有核实笔记内容端到端加密。": "Private access and sharing scopes are available. End-to-end encryption of memo content was not verified.",
+  "支持图片、视频、音频和文档；导出的账户 ZIP 可含附件。": "Supports images, video, audio and documents. Account export ZIPs can include attachments.",
+  "提供 API、网页剪藏和其他集成；未核实可安装的站内插件体系。": "An API, web clipping and other integrations are available. An installable in-app plugin system was not verified.",
+  "支持空间、评论及分享链接；分享链接可使单条笔记免登录访问，未核实多人同时编辑。": "Supports Spaces, comments and share links. A share link can allow access without signing in; simultaneous editing was not verified.",
+  "提供适配手机的网页和可安装 PWA；不把社区原生客户端算作官方应用。": "Offers a mobile-friendly website and installable PWA. Community native clients are not counted as official apps.",
+  "免费自托管": "Free self-hosting"
 }
