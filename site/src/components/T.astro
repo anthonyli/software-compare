@@ -1,6 +1,6 @@
 ---
 // SPDX-License-Identifier: Apache-2.0
-import { tr } from "../i18n";
+import { presentCatalog } from "../i18n/catalog-en";
 
 interface Props {
   zh?: string | null;
@@ -9,14 +9,16 @@ interface Props {
 }
 
 const zh = (Astro.props.zh ?? "").toString();
-const en = (Astro.props.en ?? tr(zh)).toString();
+const presented = presentCatalog(zh, Astro.props.en == null ? undefined : String(Astro.props.en));
 const className = Astro.props.class;
+const original = presented.original;
+const en = original ? zh : presented.text;
 ---
 
 {className ? (
   <span class={className}
-    ><span class="t-zh">{zh}</span><span class="t-en">{en}</span></span
+    ><span class="t-zh">{zh}</span><span class="t-en">{original && <span class="zh-original-label">Chinese original</span>}{original ? <span lang="zh-CN">{en}</span> : en}</span></span
   >
 ) : (
-  <><span class="t-zh">{zh}</span><span class="t-en">{en}</span></>
+  <><span class="t-zh">{zh}</span><span class="t-en">{original && <span class="zh-original-label">Chinese original</span>}{original ? <span lang="zh-CN">{en}</span> : en}</span></>
 )}
