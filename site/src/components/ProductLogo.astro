@@ -23,7 +23,7 @@ const displaySize = src ? verifiedSizes[size] : size;
   style={`--product-logo-size: ${displaySize}px`}
 >
   {src
-    ? <img src={src} alt="" width={displaySize} height={displaySize} loading={size === 44 ? "eager" : "lazy"} decoding="async" />
+    ? <img src={src} alt="" width={displaySize} height={displaySize} loading="eager" decoding="async" />
     : <CompareMark class="product-logo-mark" />}
 </span>
 

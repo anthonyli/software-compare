@@ -19,7 +19,7 @@ export const ui = {
     metaOss: "开源 {n}",
     metaFree: "免费 {n}",
     footer:
-      "软件资料（价格、功能、平台与许可证）采集于 {date}，来自官网与开源仓库。价格随地区和促销变化，以官网为准。",
+      "各品类和产品页标注自己的采集日期。目录基准日为 {date}，软件资料（价格、功能、平台与许可证）来自官网与开源仓库。价格随地区和促销变化，以官网为准。",
     official: "官网",
     source: "源码",
     openSource: "开源",
@@ -106,7 +106,7 @@ export const ui = {
     metaOss: "{n} open source",
     metaFree: "{n} free",
     footer:
-      "Software details (pricing, features, platforms and licenses) were collected on {date} from official sites and open-source repositories. Prices vary; check the official site.",
+      "Each category and product page shows its own collection date. The directory baseline is {date}. Software details (pricing, features, platforms and licenses) come from official sites and open-source repositories. Prices vary; check the official site.",
     official: "Official site",
     source: "Source",
     openSource: "Open source",

@@ -47,7 +47,7 @@ const { groups } = Astro.props;
           {g.cats.map((c) => (
             <a href={c.href} class="cat-menu-link" role="menuitem">
               <span>
-                {categoryMonograms[c.slug] ? `${categoryMonograms[c.slug]}  ` : ""}
+                {categoryMonograms[c.slug] ? <span class="cat-mono">{categoryMonograms[c.slug]}</span> : null}
                 <T zh={c.name} en={c.nameEn || c.name} />
               </span>
               <span>{c.count}</span>

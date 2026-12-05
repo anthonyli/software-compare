@@ -23,7 +23,7 @@ const sections = [
       },
       {
         "zh": "通过 AI Agent 的 MCP 接口搜索时，客户端会把查询词发送到 Compare。接口只读取公开目录，不在应用数据库中保存查询、不设置 Cookie，也不把查询转发给第三方搜索服务。请不要输入私有信息；客户端本身的数据处理以其说明为准。",
-        "en": "When searching via the AI agent MCP endpoint, the client sends search terms to Compare. The endpoint reads only the public catalog, does not store terms in the application database or set cookies, and does not forward queries to third-party search services. Do not submit private information; refer to your client’s own data notice."
+        "en": "When searching via the AI agent MCP endpoint, the client sends search terms to Compare. The endpoint reads only the public catalog, does not store terms in the application database or set cookies, and does not forward queries to third-party search services. Do not submit private information; refer to your client's own data notice."
       }
     ]
   },
@@ -50,8 +50,8 @@ const sections = [
     "en": "4. Browser storage",
     "paragraphs": [
       {
-        "zh": "localStorage 保存 compare-lang（语言）、compare-view（分类视图）和 compare-votes-changed（跨标签页同步点赞变化的时间标记）。这些项目没有代码设定的到期时间，可在浏览器中清除。禁用或清除 localStorage 可能重置偏好或影响多标签页同步；清除 Cookie 会失去原点赞身份，但不能据此撤销已保存的服务器点赞。",
-        "en": "localStorage holds compare-lang (language), compare-view (category view) and compare-votes-changed (a timestamp for cross-tab vote-change synchronization). These entries have no code-defined expiry and can be cleared in the browser. Blocking or clearing localStorage may reset preferences or affect cross-tab synchronization. Clearing cookies removes the voting identity but does not revoke existing server-side votes."
+        "zh": "localStorage 保存 compare-lang（语言）、compare-view（宽屏分类视图）、compare-view-narrow（窄屏分类视图）和 compare-votes-changed（跨标签页同步点赞变化的时间标记）。这些项目没有代码设定的到期时间，可在浏览器中清除。禁用或清除 localStorage 可能重置偏好或影响多标签页同步；清除 Cookie 会失去原点赞身份，但不能据此撤销已保存的服务器点赞。",
+        "en": "localStorage holds compare-lang (language), compare-view (wide category view), compare-view-narrow (narrow category view) and compare-votes-changed (a timestamp for cross-tab vote-change synchronization). These entries have no code-defined expiry and can be cleared in the browser. Blocking or clearing localStorage may reset preferences or affect cross-tab synchronization. Clearing cookies removes the voting identity but does not revoke existing server-side votes."
       }
     ]
   },
@@ -69,7 +69,7 @@ const sections = [
       },
       {
         "zh": "Cloudflare 官方说明 Web Analytics 不为分析使用 Cookie 或 localStorage，也不为展示分析结果持续追踪 IP 或通过指纹识别个人。这是服务商说明，不等于本网站没有上述点赞 Cookie，也不等于基础设施不处理 IP。Cloudflare 日志、备份、处理地域及保留配置未通过源码确认，不能承诺仅境内存储或固定删除时限。",
-        "en": "Cloudflare states that Web Analytics does not use cookies or localStorage for analytics, or track individuals over time by IP address or fingerprinting for analytics reporting. This is the provider’s description, not a claim that Compare lacks the voting cookie above or that its infrastructure never processes IP addresses. Cloudflare log, backup, processing-location and retention settings have not been verified from source code; no domestic-only storage or fixed deletion period is promised."
+        "en": "Cloudflare states that Web Analytics does not use cookies or localStorage for analytics, or track individuals over time by IP address or fingerprinting for analytics reporting. This is the provider's description, not a claim that Compare lacks the voting cookie above or that its infrastructure never processes IP addresses. Cloudflare log, backup, processing-location and retention settings have not been verified from source code; no domestic-only storage or fixed deletion period is promised."
       }
     ]
   },
@@ -105,7 +105,7 @@ const sections = [
     <p class="mt-4 text-sm text-muted" data-policy-date><T zh="更新日期：2026-11-23" en="Last updated: 2026-11-23" /></p>
     <p class="mt-4 text-sm text-muted"><T zh="以下说明适用于 Compare 当前提供的功能；项目源码开放不等于所有收录软件都开源。" en="This notice covers the features currently offered by Compare. Open-source project code does not mean every listed product is open-source." /></p>
     {sections.map((section) => (<section class="mt-8"><h2 class="text-xl font-semibold"><T zh={section.zh} en={section.en} /></h2>{section.paragraphs.map((p) => (<p class="mt-3"><T zh={p.zh} en={p.en} /></p>))}</section>))}
-    <section class="mt-8" data-policy-contact><h2 class="text-xl font-semibold"><T zh="联系维护者" en="Contact the maintainer" /></h2><p class="mt-3"><a class="underline break-all" href="mailto:anthonyli1021@gmail.com">anthonyli1021@gmail.com</a></p><p class="mt-3"><T zh="适用于网站联系、隐私问题和数据请求。维护者会收到你的发件地址和自愿提供的邮件内容，用于回复、处理请求及必要的后续沟通。邮件不是公开 Issue；收发邮件仍由双方邮件服务提供商处理，请仅提供处理请求所必需的信息。邮箱保留设置未在本项目代码中定义，不能据此承诺固定删除期限。" en="For website enquiries, privacy questions and data requests. The maintainer receives your sender address and the email content you voluntarily provide to reply, handle the request and conduct necessary follow-up. Email is not a public Issue, but is processed by the sender’s and recipient’s email providers. Include only information necessary to handle the request. Mailbox retention settings are not defined in this project’s code, so no fixed deletion period is promised here." /></p></section>
+    <section class="mt-8" data-policy-contact><h2 class="text-xl font-semibold"><T zh="联系维护者" en="Contact the maintainer" /></h2><p class="mt-3"><a class="underline break-all" href="mailto:anthonyli1021@gmail.com">anthonyli1021@gmail.com</a></p><p class="mt-3"><T zh="适用于网站联系、隐私问题和数据请求。维护者会收到你的发件地址和自愿提供的邮件内容，用于回复、处理请求及必要的后续沟通。邮件不是公开 Issue；收发邮件仍由双方邮件服务提供商处理，请仅提供处理请求所必需的信息。邮箱保留设置未在本项目代码中定义，不能据此承诺固定删除期限。" en="For website enquiries, privacy questions and data requests. The maintainer receives your sender address and the email content you voluntarily provide to reply, handle the request and conduct necessary follow-up. Email is not a public Issue, but is processed by the sender's and recipient's email providers. Include only information necessary to handle the request. Mailbox retention settings are not defined in this project's code, so no fixed deletion period is promised here." /></p></section>
     <section class="mt-8"><h2 class="text-xl font-semibold"><T zh="项目与官方资料" en="Project and official references" /></h2><ul class="mt-3 list-disc pl-5"><li><a class="underline" href="https://github.com/anthonyli/software-compare">GitHub: anthonyli/software-compare</a></li><li><a class="underline" href="https://github.com/anthonyli/software-compare/blob/main/LICENSE">Apache License 2.0</a></li><li><a class="underline" href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics</a></li><li><a class="underline" href="https://www.cloudflare.com/privacypolicy/"><T zh="Cloudflare 隐私政策" en="Cloudflare Privacy Policy" /></a></li></ul></section>
     <nav class="mt-10 flex flex-wrap gap-4" aria-label="Policy navigation"><a class="underline" href="/terms/"><T zh="使用条款" en="Terms of use" /></a><a class="underline" href="/privacy/"><T zh="隐私说明" en="Privacy notice" /></a><a class="underline" href="/"><T zh="返回首页" en="Home" /></a></nav>
   </article>

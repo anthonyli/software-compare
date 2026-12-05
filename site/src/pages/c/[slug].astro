@@ -496,17 +496,20 @@ const sortedProducts = [...category.products].sort((a, b) => {
   });
   const viewButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-view]')];
   const media = window.matchMedia('(min-width: 768px)');
-  let preferredView: string | null = null;
-  try { preferredView = localStorage.getItem('compare-view'); } catch {}
+  function storedView(narrow: boolean): string | null {
+    try { return localStorage.getItem(narrow ? 'compare-view-narrow' : 'compare-view'); } catch { return null; }
+  }
   function setView() {
-    const view = preferredView === 'cards' || preferredView === 'table' ? preferredView : media.matches ? 'table' : 'cards';
+    const narrow = !media.matches;
+    const saved = storedView(narrow);
+    const view = saved === 'cards' || saved === 'table' ? saved : (narrow ? 'cards' : 'table');
     document.documentElement.dataset.compareView = view;
     viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
     updateScrollCue();
   }
   viewButtons.forEach(button => button.addEventListener('click', () => {
-    preferredView = button.dataset.view!;
-    try { localStorage.setItem('compare-view', preferredView); } catch {}
+    const narrow = !media.matches;
+    try { localStorage.setItem(narrow ? 'compare-view-narrow' : 'compare-view', button.dataset.view || 'table'); } catch {}
     setView();
   }));
   media.addEventListener('change', setView);

@@ -53,6 +53,8 @@ function browser({reducedMotion = false, width = 1440} = {}) {
     for (const selector of ['.art-window', '.art-mini', '.floating-tag', '.art-label']) {
       scene.children.set(selector, new Element(`${selector} ${i}`));
     }
+    const reveal = new Element(`reveal ${i}`);
+    scene.children.set('.scene-reveal', reveal);
     return scene;
   });
   const dots = scenes.map((_, i) => {

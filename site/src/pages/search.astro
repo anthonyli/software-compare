@@ -1,0 +1,84 @@
+---
+// SPDX-License-Identifier: Apache-2.0
+import Layout from "../layouts/Layout.astro";
+import T from "../components/T.astro";
+import { ui } from "../i18n";
+---
+
+<Layout title="搜索" titleEn="Search" canonicalPath="/search/" description={ui.zh.searchPlaceholder} descriptionEn={ui.en.searchPlaceholder}>
+  <section class="mx-auto max-w-3xl px-4 py-10 sm:px-5">
+    <h1 class="text-3xl font-extrabold tracking-tight"><T zh="搜索结果" en="Search results" /></h1>
+    <p class="mt-2 text-sm text-muted" data-search-query></p>
+    <div class="search-page-list mt-6" data-search-page></div>
+  </section>
+</Layout>
+
+<script>
+  import { prepareSearchIndex, searchCatalog } from "../lib/search.mjs";
+
+  type Hit = {
+    name: string;
+    name_en?: string;
+    summary: string;
+    summary_en?: string;
+    summary_original?: boolean;
+    category_name: string;
+    category_name_en?: string;
+    href: string;
+    pricing_model: string;
+    pricing_model_en?: string;
+  };
+
+  const root = document.querySelector("[data-search-page]") as HTMLElement | null;
+  const queryLine = document.querySelector("[data-search-query]") as HTMLElement | null;
+  const params = new URLSearchParams(location.search);
+  const q = (params.get("q") || "").trim();
+  const en = () => document.documentElement.lang === "en";
+
+  function escapeHtml(text: string): string {
+    return text.replace(/[&<>"']/g, (c) => (
+      { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string
+    ));
+  }
+
+  function draw(hits: Hit[]) {
+    if (!root || !queryLine) return;
+    const english = en();
+    queryLine.textContent = q
+      ? (english ? `Results for “${q}”` : `「${q}」的结果`)
+      : (english ? "Type a search in the header." : "请在页眉中输入搜索。");
+    if (!q) {
+      root.innerHTML = "";
+      return;
+    }
+    if (!hits.length) {
+      root.innerHTML = `<p class="text-sm text-muted">${english ? `No results for “${escapeHtml(q)}”` : `没有找到「${escapeHtml(q)}」`}</p>`;
+      return;
+    }
+    root.innerHTML = `<ol class="search-page-items">${hits.map((h) => {
+      const name = english ? (h.name_en || h.name) : h.name;
+      const category = english ? (h.category_name_en || h.category_name) : h.category_name;
+      const blurb = english && h.summary_original
+        ? `<span class="zh-original-label">Chinese original</span> <span lang="zh-CN">${escapeHtml(h.summary)}</span>`
+        : escapeHtml((english ? (h.summary_en || h.summary) : h.summary) || (english ? (h.pricing_model_en || h.pricing_model) : h.pricing_model));
+      return `<li><a class="search-page-hit" href="${h.href}"><span class="font-semibold">${escapeHtml(name)}</span><span class="text-xs text-muted">${escapeHtml(category)}</span></a><p class="mt-1 text-sm text-muted">${blurb}</p></li>`;
+    }).join("")}</ol>`;
+  }
+
+  async function run() {
+    if (!q) {
+      draw([]);
+      return;
+    }
+    const response = await fetch("/search-index.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error(String(response.status));
+    const data = await response.json();
+    const hits = searchCatalog(prepareSearchIndex(data.products), q, 80) as Hit[];
+    draw(hits);
+  }
+
+  run().catch(() => {
+    if (root) root.innerHTML = `<p class="text-sm text-muted">${en() ? "Search is temporarily unavailable." : "搜索暂时不可用。"}</p>`;
+  });
+  window.addEventListener("compare-lang", () => { run().catch(() => {}); });
+</script>
