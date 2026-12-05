@@ -101,7 +101,7 @@
       "features": {
         "single_html": {
           "value": "yes",
-          "note": "将当前页面及可保存资源打包为单个 HTML 文件。"
+          "note": "将当前页面及可保存资源打包为单个 HTML 文件。默认移除原网页脚本，依赖这些脚本的交互可能无法使用。"
         },
         "rendered_capture": {
           "value": "yes",
@@ -125,7 +125,9 @@
         "https://github.com/gildas-lormeau/SingleFile/blob/v1.40.0/LICENSE",
         "https://github.com/gildas-lormeau/SingleFile/releases/tag/v1.40.0",
         "https://github.com/gildas-lormeau/SingleFile/blob/main/privacy.md",
-        "https://github.com/gildas-lormeau/single-file-cli"
+        "https://github.com/gildas-lormeau/single-file-cli",
+        "https://github.com/gildas-lormeau/SingleFile/blob/v1.40.0/src/core/bg/config.js#L206",
+        "https://github.com/gildas-lormeau/single-file-core/blob/v1.15.0/core/index.js#L1103-L1118"
       ],
       "collected_at": "2026-11-23"
     },
@@ -153,7 +155,7 @@
       "features": {
         "single_html": {
           "value": "yes",
-          "note": "可保存为单个 HTML，也可另选 HTZ 或 MAFF。"
+          "note": "可保存为单个 HTML，也可另选 HTZ 或 MAFF。默认移除原网页脚本，依赖这些脚本的交互可能无法使用。"
         },
         "rendered_capture": {
           "value": "yes",
@@ -178,7 +180,9 @@
         "https://github.com/danny0838/PyWebScrapBook",
         "https://addons.mozilla.org/en-US/firefox/addon/webscrapbook/",
         "https://chromewebstore.google.com/detail/webscrapbook/oegnpmiddfljlloiklpkeelagaeejfai",
-        "https://microsoftedge.microsoft.com/addons/detail/lodlipoddpmffbngkadebncbbidnambc"
+        "https://microsoftedge.microsoft.com/addons/detail/lodlipoddpmffbngkadebncbbidnambc",
+        "https://github.com/danny0838/webscrapbook/blob/2.27.3/src/utils/common.mjs#L74",
+        "https://github.com/danny0838/webscrapbook/blob/2.27.3/src/capturer/doc-handler.mjs#L2143"
       ],
       "collected_at": "2026-12-05",
       "release_source": "catalog",

@@ -54,3 +54,15 @@ test('WebScrapBook separates local capture from archive formats and optional bac
   assert.equal(entry.features.local_save.value, 'yes');
   assert.match(entry.features.local_save.note, /无须配置服务器/);
 });
+
+test('single-file archivers distinguish saving content from retaining page scripts', () => {
+  const [monolith, singlefile, scrapbook] = c.products;
+  assert.match(monolith.features.single_html.note, /存档时不执行网页脚本/);
+  for (const p of [singlefile, scrapbook]) {
+    assert.equal(p.features.single_html.value, 'yes');
+    assert.match(p.features.single_html.note, /默认移除原网页脚本.*交互可能无法使用/);
+    assert.match(en[p.features.single_html.note], /removed by default.*may not work/);
+  }
+  assert(singlefile.sources.includes('https://github.com/gildas-lormeau/SingleFile/blob/v1.40.0/src/core/bg/config.js#L206'));
+  assert(scrapbook.sources.includes('https://github.com/danny0838/webscrapbook/blob/2.27.3/src/utils/common.mjs#L74'));
+});
