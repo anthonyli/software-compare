@@ -10,7 +10,7 @@ const keys = ['rss_direct','rss_opml','rss_offline','rss_sync','rss_fulltext','r
 
 test('client subscriptions, downloaded content, web extraction and self-hosted aggregation are separate', () => {
   assert.deepEqual(data.features.map(f => f.key), keys);
-  assert.deepEqual(data.products.map(p => p.id), ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat','inoreader','feedly','commafeed','tiny-tiny-rss','newsblur','feedbin']);
+  assert.deepEqual(data.products.map(p => p.id), ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat','inoreader','feedly','commafeed','tiny-tiny-rss','newsblur','feedbin','readwise-reader']);
   assert.deepEqual(data.products.map(p => keys.map(k => p.features[k].value)), [
     ['yes','yes','partial','yes','yes','no'],
     ['yes','yes','partial','yes','yes','no'],
@@ -26,6 +26,7 @@ test('client subscriptions, downloaded content, web extraction and self-hosted a
     ['no','yes','unknown','yes','yes','yes'],
     ['no','yes','partial','yes','paid','yes'],
     ['no','yes','unknown','yes','yes','yes'],
+    ['no','yes','yes','yes','yes','no'],
   ]);
   for (const p of data.products) assert.deepEqual(Object.keys(p.features), keys);
   assert.match(data.notes, /无需同步账号不等于无需联网.*不比较音乐串流/);
@@ -53,6 +54,7 @@ test('NetNewsWire tagged builds supersede stale Reddit and OS guidance; costs an
     ['GPL-3.0-or-later',null,null,['Web','Linux']],
     ['MIT',null,null,['Web','macOS','iOS','iPadOS','Android']],
     ['MIT',null,null,['Web','iOS','iPadOS']],
+    ['Proprietary',null,null,['Web','macOS','Windows','iOS','iPadOS','Android']],
   ]);
   assert.match(nnw.free_tier_limits, /Mac 7\.3\.1 需 macOS 15\+.*iOS 7\.3\.1（7244）.*iOS\/iPadOS 18\+.*官网却写 iOS 26\+.*两个发布说明.*停止刷新 Reddit/);
   assert(nnw.sources.some(s => s.endsWith('/mac-7.3.1')));
@@ -178,4 +180,17 @@ test('Feedbin keeps the paid hosted service, optional clients and MIT server dis
   assert.match(en[feedbin.features.rss_selfhost.note], /MIT-licensed.*PostgreSQL.*does not support open-source installations/);
   assert.equal(feedbin.features.rss_offline.value, 'unknown');
   assert.ok(feedbin.sources.some(s=>s.endsWith('/settings/imports/index.html.erb')));
+});
+
+test('Reader separates its own subscription from Full Readwise and scopes offline RSS', () => {
+  const p=data.products.find(product=>product.id==='readwise-reader');
+  assert.equal(p.open_source,false);
+  assert.deepEqual(p.prices.map(({plan,price,period})=>[plan,price,period]),[['Reader only','8.99','month'],['Reader only','95.88','year'],['Full Readwise','12.99','month'],['Full Readwise','119.88','year']]);
+  assert.match(p.free_tier_limits,/30 天.*没有长期免费档/);
+  assert.equal(p.features.rss_direct.value,'no');
+  assert.equal(p.features.rss_offline.value,'yes');
+  assert.match(p.features.rss_offline.note,/Feed 默认不缓存.*网页需提前在线打开.*桌面应用可离线打开/);
+  assert.match(en[p.features.rss_offline.note],/not cached by default.*web app while online first.*desktop app can open offline/);
+  assert.equal(p.features.rss_selfhost.value,'no');
+  assert.match(p.features.rss_opml.note,/OPML 不迁移阅读进度或文章/);
 });

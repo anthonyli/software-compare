@@ -15,7 +15,7 @@ test('RSS readers retain source, extraction, offline and sync boundaries on desk
       await expect(page.locator('h1')).toContainText(title);
       await expect(page.locator('[data-rss-reader-notes]').getByText(boundary, { exact: false }).filter({ visible: true })).toBeVisible();
       const products = page.locator(width === 1280 ? '#matrix' : '#card-list');
-      const expected = ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat','inoreader','feedly','commafeed','tiny-tiny-rss','newsblur','feedbin'];
+      const expected = ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat','inoreader','feedly','commafeed','tiny-tiny-rss','newsblur','feedbin','readwise-reader'];
       await expect(products.locator('[data-product-id]')).toHaveCount(expected.length);
       for (const id of expected) {
         await expect(products.locator(`[data-product-id="${id}"]`)).toBeVisible();
@@ -111,3 +111,23 @@ test('RSS detail notes keep public capability clauses and their translations', a
     }
   }
 });
+
+for (const width of [1280, 390]) {
+  test(`Reader shows stand-alone annual price and offline limits at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/c/rss-readers/');
+    const list = page.locator(width === 1280 ? '#matrix' : '#card-list');
+    await expect(list.locator('[data-product-id="readwise-reader"]')).toBeVisible();
+    await list.locator('a[href="/p/rss-readers/readwise-reader/"]:visible').first().click();
+    for (const [lang, cls, cache] of [
+      ['zh-CN', 'zh', 'Feed 默认不缓存'],
+      ['en', 'en', 'The Feed is not cached by default'],
+    ]) {
+      await page.locator(`[data-lang="${lang}"]`).click();
+      await expect(page.locator('h1')).toContainText('Readwise Reader');
+      await expect(page.locator('body')).toContainText('95.88');
+      await expect(page.locator('.feature-row').nth(2).locator(`p .t-${cls}`)).toContainText(cache);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  });
+}
