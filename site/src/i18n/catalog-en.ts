@@ -1,13 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 // Present catalog facts in English without inventing wording.
-// Reviewed sentences stay as written. Missing or mixed text fails closed to
-// the Chinese source. A closed list of already-used words may only regain a
-// missing space ("yearpromotion" → "year promotion").
+// An explicit translation wins; otherwise the reviewed dictionary is used,
+// including when that English is missing or still imperfect. A closed list of
+// already-used words may only regain a missing space ("yearpromotion" →
+// "year promotion").
 import { tr } from "./index";
 
 const CJK = /[\u4e00-\u9fff]/;
-const FULLWIDTH = /[（）＜＞［］｛｝，。；：、]/;
-const LABEL = "Chinese original";
 
 // Pieces already used as words in reviewed English. Insert a space only when
 // they were concatenated. Order does not matter; each pass takes one seam.
@@ -111,43 +110,15 @@ export function repairCatalogEnglish(input: string): string {
   return text;
 }
 
-function stillGlued(text: string): boolean {
-  if (FULLWIDTH.test(text) || CJK.test(text)) return true;
-  for (const run of text.match(/[A-Za-z][A-Za-z'-]*/g) || []) {
-    for (const part of run.split("-")) {
-      if (hasJoin(part.toLowerCase())) return true;
-    }
-  }
-  return false;
-}
-
-export type CatalogPresentation = {
-  /** English to show, or the Chinese source when English is missing or mixed. */
-  text: string;
-  /** True when the Chinese source is shown because no clean English exists. */
-  original: boolean;
-};
-
 /**
  * English for one catalog fact.
  * Pass `translated` for an explicit string. Otherwise the reviewed dictionary
- * is used. Nothing is invented: missing and mixed text keep the Chinese source.
+ * is used, including imperfect English. Known glued tokens regain a space.
+ * Nothing is invented, and an existing translation is not replaced by the
+ * Chinese source.
  */
-export function presentCatalog(source: string | null | undefined, translated?: string | null): CatalogPresentation {
+export function presentCatalog(source: string | null | undefined, translated?: string | null): string {
   const zh = source == null ? "" : String(source);
   const en = translated == null ? tr(zh) : String(translated);
-  if (!en) return { text: "", original: false };
-  if (CJK.test(en)) return { text: CJK.test(zh) ? zh : en, original: true };
-  const repaired = repairCatalogEnglish(en);
-  if (stillGlued(repaired)) {
-    return { text: CJK.test(zh) ? zh : repaired, original: CJK.test(zh) };
-  }
-  return { text: repaired, original: false };
+  return repairCatalogEnglish(en);
 }
-
-export function catalogEn(source: string | null | undefined): string {
-  const presented = presentCatalog(source);
-  return presented.original ? `${LABEL}: ${presented.text}` : presented.text;
-}
-
-export const CHINESE_ORIGINAL_LABEL = LABEL;
