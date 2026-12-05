@@ -332,18 +332,23 @@
       "prices": [],
       "free_tier_limits": "新 Mac 用户可免卡试用 AI 14 天；到期未订阅则 AI 暂停。额度按 Tasks 消耗；可选自动充值每次 $20。Windows 和既有用户暂不适用新付费计划；既有用户收费前至少提前 30 天通知。",
       "github_stars": null,
-      "latest_release": null,
-      "latest_release_date": null,
-      "summary": "以标签页上下文聊天为中心的 Chromium 浏览器。",
+      "latest_release": "macOS 1.60.0 / Windows 1.9.0",
+      "latest_release_date": "2026-12-03",
+      "summary": "以标签页上下文聊天为中心的 Chromium 浏览器。Arc 的 macOS 和 Windows 版将于 2026-12-22 停止运行；要保留标签页，可在此前直接导入 Dia，或从 Arc 导出 Markdown 链接清单。",
       "notes": "需要 Atlassian 账号。聊天历史默认本地加密，但 AI 所需上下文经服务器和 Atlassian AI Gateway 发给模型商；Dia 默认可保留部分内容 30 天用于改进，可关闭。官网主页及 1.56 发布说明支持 Windows；旧 Google 集成页页脚仍称仅 Mac。",
-      "collected_at": "2026-11-17",
-      "maintenance_status": "未评估",
+      "collected_at": "2026-12-05",
+      "maintenance_status": "活跃",
       "sources": [
         "https://www.diabrowser.com/",
         "https://www.diabrowser.com/plans",
         "https://www.diabrowser.com/security",
         "https://www.diabrowser.com/release-notes/1-56-make-yourself-at-home",
-        "https://www.diabrowser.com/apps/google"
+        "https://www.diabrowser.com/apps/google",
+        "https://resources.arc.net/hc/en-us/articles/44412972248471-Arc-Sunset-Key-Dates-and-What-to-Expect",
+        "https://resources.arc.net/hc/en-us/articles/44413129117591-Move-from-Arc-to-Dia",
+        "https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc",
+        "https://www.diabrowser.com/changelog/mac/1-60-0",
+        "https://www.diabrowser.com/changelog/windows/1-9-0"
       ],
       "features": {
         "page_ai": {
@@ -352,7 +357,7 @@
         },
         "multi_tab": {
           "value": "partial",
-          "note": "多个标签可作为聊天上下文；额度和收费随平台、用户批次而异。"
+          "note": "多标签可作为聊天上下文；额度和收费因平台和用户而异。导入 Arc 时，Space 转成 Dia Profile，嵌套文件夹拆成独立分组；Easels、Boosts、付款方式与自动填充不迁移。已有 Dia 配置建议导入成新 Profile。"
         },
         "actions": {
           "value": "partial",
@@ -362,7 +367,8 @@
           "value": "unknown",
           "note": "未核实；不等于不支持。"
         }
-      }
+      },
+      "latest_release_date_note": "两端均于 2026-12-03 发布：macOS 1.60.0，Windows 1.9.0。"
     },
     {
       "id": "ego-lite",
