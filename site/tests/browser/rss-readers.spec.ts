@@ -15,8 +15,9 @@ test('RSS readers retain source, extraction, offline and sync boundaries on desk
       await expect(page.locator('h1')).toContainText(title);
       await expect(page.locator('[data-rss-reader-notes]').getByText(boundary, { exact: false }).filter({ visible: true })).toBeVisible();
       const products = page.locator(width === 1280 ? '#matrix' : '#card-list');
-      await expect(products.locator('[data-product-id]')).toHaveCount(12);
-      for (const id of ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat','inoreader','feedly','commafeed','tiny-tiny-rss']) {
+      const expected = ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat','inoreader','feedly','commafeed','tiny-tiny-rss','newsblur'];
+      await expect(products.locator('[data-product-id]')).toHaveCount(expected.length);
+      for (const id of expected) {
         await expect(products.locator(`[data-product-id="${id}"]`)).toBeVisible();
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -87,6 +88,9 @@ test('RSS detail notes keep public capability clauses and their translations', a
                    [5, '内嵌 H2', 'embedded H2']]],
     ['tiny-tiny-rss', [[3, '可通过插件启用', 'a plugin can enable Google Reader compatibility'],
                       [4, '启用 Readability 等插件', 'Optional plugins such as Readability']]],
+    ['newsblur', [[2, '离线阅读已下载的文章', 'read downloaded stories offline'],
+                 [4, 'Premium 及更高套餐提供 Text view', 'Hosted Premium and higher plans include Text view'],
+                 [5, 'Docker Compose 自托管', 'self-hosted with Docker Compose']]],
   ] as const;
   for (const [id, notes] of cases) {
     await page.goto(`/p/rss-readers/${id}/`);
