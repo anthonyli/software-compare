@@ -40,7 +40,11 @@ test('webpage archiving has bilingual copy, directory grouping, and a cover', ()
 test('WebScrapBook separates local capture from archive formats and optional backend', () => {
   const entry = c.products.find(({ id }) => id === 'webscrapbook');
   assert.equal(entry.license, 'MPL-2.0');
-  assert.deepEqual(entry.platforms, ['Chrome', 'Firefox', 'Edge']);
+  assert.deepEqual(entry.platforms, ['Chrome', 'Firefox', 'Edge', 'Firefox Android']);
+  assert.equal(entry.release_source, 'catalog');
+  assert.equal(entry.latest_release, '2.27.3');
+  assert.equal(entry.latest_release_date, '2026-09-18');
+  assert.match(en[entry.latest_release_date_note], /Edge store version is unverified.*On Android, Firefox can capture and edit pages/);
   assert.equal(entry.features.single_html.value, 'yes');
   assert.equal(entry.features.rendered_capture.value, 'yes');
   assert.match(entry.features.rendered_capture.note, /选区.*标注/);

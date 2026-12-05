@@ -137,7 +137,8 @@
       "platforms": [
         "Chrome",
         "Firefox",
-        "Edge"
+        "Edge",
+        "Firefox Android"
       ],
       "open_source": true,
       "license": "MPL-2.0",
@@ -146,8 +147,8 @@
       "prices": [],
       "free_tier_limits": "可选的 PyWebScrapBook 后端用于浏览器侧栏整理存档；读取 HTZ 或 MAFF 可能需要扩展、配套工具或额外配置。",
       "github_stars": null,
-      "latest_release": null,
-      "latest_release_date": null,
+      "latest_release": "2.27.3",
+      "latest_release_date": "2026-09-18",
       "summary": "可以捕获当前浏览器标签页，也能先标注、编辑或只保存选区的网页存档扩展。",
       "features": {
         "single_html": {
@@ -179,7 +180,9 @@
         "https://chromewebstore.google.com/detail/webscrapbook/oegnpmiddfljlloiklpkeelagaeejfai",
         "https://microsoftedge.microsoft.com/addons/detail/lodlipoddpmffbngkadebncbbidnambc"
       ],
-      "collected_at": "2026-12-05"
+      "collected_at": "2026-12-05",
+      "release_source": "catalog",
+      "latest_release_date_note": "版本及日期来自 Firefox 与 Chrome 官方扩展商店；Edge 商店版本未核实。Android 可在 Firefox 中保存和编辑网页；未核实 iOS 支持。"
     }
   ]
 }

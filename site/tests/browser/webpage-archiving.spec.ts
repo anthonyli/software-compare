@@ -30,6 +30,9 @@ test('WebScrapBook shows local saving separate from MHTML in both languages', as
    await expect(rows.nth(1).locator(`p .t-${active}`)).toContainText(lang === 'en' ? 'a selection' : '选区');
    await expect(rows.nth(3).locator(`p .t-${active}`)).toContainText(lang === 'en' ? 'MHTML is not listed' : '未列出 MHTML');
    await expect(rows.nth(4).locator('.feat')).toHaveAttribute('title', lang === 'en' ? 'Yes' : '支持');
+   await expect(page.locator(`.pill .t-${active}`).filter({ hasText: /^Firefox Android$/ })).toBeVisible();
+   await expect(page.locator('dd').filter({ hasText: '2.27.3 · 2026-09-18' })).toBeVisible();
+   await expect(page.locator(`p .t-${active}`).filter({ hasText: lang === 'en' ? 'Firefox can capture and edit pages' : 'Firefox 中保存和编辑网页' })).toBeVisible();
    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
  }
