@@ -37,3 +37,16 @@ test('WebScrapBook shows local saving separate from MHTML in both languages', as
   }
  }
 });
+
+test('archive defaults appear in both languages without promising offline interaction', async ({ page }) => {
+  await page.setViewportSize({width: 390, height: 900});
+  for (const id of ['singlefile', 'webscrapbook']) {
+    await page.goto(`/p/webpage-archiving/${id}/`);
+    const format = page.locator('.feature-row').first();
+    await page.locator('[data-lang="zh-CN"]').click();
+    await expect(format.locator('p .t-zh')).toContainText('默认移除原网页脚本');
+    await page.locator('[data-lang="en"]').click();
+    await expect(format.locator('p .t-en')).toContainText('interactions that depend on them may not work');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});
