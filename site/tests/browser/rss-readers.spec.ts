@@ -15,7 +15,7 @@ test('RSS readers retain source, extraction, offline and sync boundaries on desk
       await expect(page.locator('h1')).toContainText(title);
       await expect(page.locator('[data-rss-reader-notes]').getByText(boundary, { exact: false }).filter({ visible: true })).toBeVisible();
       const products = page.locator(width === 1280 ? '#matrix' : '#card-list');
-      const expected = ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat','inoreader','feedly','commafeed','tiny-tiny-rss','newsblur'];
+      const expected = ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat','inoreader','feedly','commafeed','tiny-tiny-rss','newsblur','feedbin'];
       await expect(products.locator('[data-product-id]')).toHaveCount(expected.length);
       for (const id of expected) {
         await expect(products.locator(`[data-product-id="${id}"]`)).toBeVisible();
@@ -91,6 +91,9 @@ test('RSS detail notes keep public capability clauses and their translations', a
     ['newsblur', [[2, '离线阅读已下载的文章', 'read downloaded stories offline'],
                  [4, 'Premium 及更高套餐提供 Text view', 'Hosted Premium and higher plans include Text view'],
                  [5, 'Docker Compose 自托管', 'self-hosted with Docker Compose']]],
+    ['feedbin', [[1, '指定标签的订阅源', 'those with a chosen tag'],
+                [2, '第三方客户端能否下载文章取决于客户端', 'depends on the client'],
+                [5, '不提供开源安装支持', 'does not support open-source installations']]],
   ] as const;
   for (const [id, notes] of cases) {
     await page.goto(`/p/rss-readers/${id}/`);
