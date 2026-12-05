@@ -209,3 +209,16 @@ test('Vienna is a free native Mac client with optional Open Reader sync', () => 
   assert.equal(p.features.rss_fulltext.value, 'unknown');
   assert.equal(p.features.rss_selfhost.value, 'no');
 });
+
+test('FreshRSS migration preserves documented article states outside OPML', () => {
+  for (const p of [fresh, ttRss]) {
+    const feature = p.features.rss_opml;
+    assert.equal(feature.value, 'yes');
+    assert.match(feature.note, /OPML.*订阅.*第三方 JSON 导出器.*源数据库/);
+    assert.match(en[feature.note], /read, unread and starred states.*access to the source database/);
+    assert(p.sources.includes('https://github.com/FreshRSS/FreshRSS/blob/1.31.0/docs/en/users/04_Subscriptions.md'));
+    assert(p.sources.includes('https://github.com/robertdahlem/export_ttrss/blob/369b6b333f61cfb0f78ad4a53aecf8f264ec29e7/README.md'));
+  }
+  assert.match(fresh.features.rss_opml.note, /不是完整备份/);
+  assert.match(ttRss.features.rss_opml.note, /单独备份 PostgreSQL/);
+});
