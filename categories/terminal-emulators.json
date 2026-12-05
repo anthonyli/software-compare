@@ -361,6 +361,56 @@
         "https://rioterm.com/docs/install/build-from-source",
         "https://github.com/raphamorim/rio/blob/v0.5.32/frontends/rioterm/Cargo.toml"
       ]
+    },
+    {
+      "id": "tabby-terminal",
+      "name": "Tabby",
+      "official_url": "https://tabby.sh/",
+      "github_url": "https://github.com/Eugeny/tabby",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "v1.0.238",
+      "latest_release_date": "2026-10-07",
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "可同时管理本地命令行、SSH 和串口会话的跨平台桌面终端。",
+      "price_summary": "桌面终端按 MIT 许可免费开放源代码。",
+      "free_tier_limits": "此条比较 v1.0.238 的桌面版；官方提供 Windows、macOS 和 Linux 安装包，不将 WebGL 渲染当作浏览器版。",
+      "features": {
+        "terminal_tabs_splits": {
+          "value": "yes",
+          "note": "支持标签页和嵌套分屏，本地终端、SSH 和串口会话可在同一个应用中管理。"
+        },
+        "terminal_fonts_themes": {
+          "value": "yes",
+          "note": "可设置字体和字号，支持配色方案和主题。"
+        },
+        "terminal_gpu": {
+          "value": "yes",
+          "note": "默认使用 xterm.js 的 WebGL 渲染，也有 Canvas 渲染选项；不代表所有配置都使用 WebGL。"
+        },
+        "terminal_lua": {
+          "value": "no",
+          "note": "使用 config.yaml 保存设置，不是 Lua 配置。"
+        }
+      },
+      "sources": [
+        "https://github.com/Eugeny/tabby/releases/tag/v1.0.238",
+        "https://github.com/Eugeny/tabby/blob/v1.0.238/LICENSE",
+        "https://github.com/Eugeny/tabby/blob/v1.0.238/README.md",
+        "https://github.com/Eugeny/tabby/blob/v1.0.238/tabby-terminal/src/config.ts",
+        "https://github.com/Eugeny/tabby/blob/v1.0.238/tabby-terminal/src/frontends/xtermFrontend.ts",
+        "https://github.com/Eugeny/tabby/blob/v1.0.238/app/lib/config.ts",
+        "https://tabby.sh/"
+      ]
     }
   ]
 }
