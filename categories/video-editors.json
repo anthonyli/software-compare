@@ -1398,7 +1398,7 @@
           "note": "按年一次支付，点数每月发放：150 点。"
         }
       ],
-      "free_tier_limits": "接受 MP4、MOV 和 WebM，最多 5 分钟、300 MB。普通循环可重复 1–5 次并在浏览器内导出 MP4。AI 处理会发送提取的首尾帧及少量低清预览帧，原视频和最终合成仍在浏览器内处理。",
+      "free_tier_limits": "首页普通循环接受 MP4、MOV 和 WebM，最大 5 分钟、300 MB，可重复 1–5 次并在浏览器内导出 MP4。AI 处理会发送提取的首尾帧及少量低清预览帧，原视频和最终合成仍在浏览器内处理。独立延长工具接受最长 1 小时、300 MB 的源视频，可免费在浏览器内按整次重复导出 MP4，保留已有水印；也可重复已生成的 AI 循环，不再次调用 AI。",
       "github_stars": null,
       "latest_release": null,
       "latest_release_date": null,
@@ -1445,7 +1445,8 @@
         "https://loopvideo.app/",
         "https://loopvideo.app/pricing",
         "https://loopvideo.app/privacy-policy",
-        "https://loopvideo.app/terms-of-service"
+        "https://loopvideo.app/terms-of-service",
+        "https://loopvideo.app/make-video-longer"
       ],
       "collected_at": "2026-12-05"
     }
