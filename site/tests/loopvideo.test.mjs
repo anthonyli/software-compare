@@ -18,6 +18,9 @@ test('LoopVideo separates local file looping and paid cloud transition generatio
   assert.match(en[p.free_tier_limits], /AI processing sends extracted boundary frames.*original video and final assembly stay in the browser/);
   assert.deepEqual(p.prices.slice(2).map(x=>[x.price,x.period]), [['90','year'],['276','year'],['708','year']]);
   assert.equal(p.prices[1].price, '2.99');
+  assert.match(p.free_tier_limits, /首页普通循环.*独立延长工具接受最长 1 小时、300 MB.*保留已有水印.*不再次调用 AI/);
+  assert.match(en[p.free_tier_limits], /main loop tool.*separate free extender accepts source videos up to one hour and 300 MB.*existing watermarks intact.*without another AI operation/);
+  assert.ok(p.sources.includes('https://loopvideo.app/make-video-longer'));
 });
 
 test('LoopVideo has English copy for every published Chinese field', () => {
