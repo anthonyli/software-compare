@@ -897,6 +897,95 @@
         "https://github.com/feedbin/feedbin/blob/a95c645eaa58a83a80a6aa1f44f9e4699fe53496/README.md",
         "https://github.com/feedbin/feedbin/blob/a95c645eaa58a83a80a6aa1f44f9e4699fe53496/app/views/settings/imports/index.html.erb"
       ]
+    },
+    {
+      "id": "readwise-reader",
+      "name": "Readwise Reader",
+      "official_url": "https://readwise.io/read",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "macOS",
+        "Windows",
+        "iOS",
+        "iPadOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "订阅",
+      "prices": [
+        {
+          "plan": "Reader only",
+          "price": "8.99",
+          "period": "month",
+          "currency": "USD"
+        },
+        {
+          "plan": "Reader only",
+          "price": "95.88",
+          "period": "year",
+          "currency": "USD"
+        },
+        {
+          "plan": "Full Readwise",
+          "price": "12.99",
+          "period": "month",
+          "currency": "USD"
+        },
+        {
+          "plan": "Full Readwise",
+          "price": "119.88",
+          "period": "year",
+          "currency": "USD"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "把 RSS、电子邮件通讯和稍后阅读放在同一份资料库；支持高亮、批注和全文搜索。",
+      "price_summary": "官网 Reader 单独订阅每年 95.88 美元（折合每月 7.99 美元）或每月 8.99 美元；含 Highlights 的完整套餐每年 119.88 美元或每月 12.99 美元。",
+      "free_tier_limits": "官网提供 30 天试用，没有长期免费档。本表为官网美元价格，不是应用商店价格。",
+      "features": {
+        "rss_direct": {
+          "value": "no",
+          "note": "登录 Reader 云端账号后订阅 RSS，由服务拉取，不是只在本机拉取。"
+        },
+        "rss_opml": {
+          "value": "yes",
+          "note": "可导入和导出 OPML 订阅源；OPML 不迁移阅读进度或文章。保存到资料库的文件和网页可另导出 ZIP。"
+        },
+        "rss_offline": {
+          "value": "yes",
+          "note": "可离线读本机已缓存的内容。Feed 默认不缓存，需在离线文档设置开启并等下载完成。网页需提前在线打开；桌面应用可离线打开。"
+        },
+        "rss_sync": {
+          "value": "yes",
+          "note": "用同一账号在网页、桌面和移动端同步；离线批注恢复联网后同步。Reader 不提供端到端加密。"
+        },
+        "rss_fulltext": {
+          "value": "yes",
+          "note": "若订阅源只给摘要，可尝试从来源页提取正文；不保证每篇都成功，也不保证能提取付费墙内容。"
+        },
+        "rss_selfhost": {
+          "value": "no",
+          "note": "Reader 是官方托管服务，没有自托管版本。离线缓存不等于本地自托管。"
+        }
+      },
+      "sources": [
+        "https://readwise.io/pricing?period=annual&plan=reader_only",
+        "https://readwise.io/pricing/reader?period=monthly&plan=reader_only",
+        "https://readwise.io/pricing/reader",
+        "https://blog.readwise.io/readwise-books/",
+        "https://docs.readwise.io/reader/docs/faqs",
+        "https://docs.readwise.io/reader/docs/faqs/feed",
+        "https://docs.readwise.io/reader/docs/faqs/exporting",
+        "https://docs.readwise.io/reader/docs/faqs/saving-content",
+        "https://docs.readwise.io/faqs/privacy",
+        "https://apps.apple.com/us/app/readwise-reader/id1567599761"
+      ]
     }
   ]
 }
