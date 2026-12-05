@@ -10,11 +10,14 @@ interface Props {
 }
 
 const { id, size = 24 } = Astro.props;
-const src = /^[a-z0-9-]+$/.test(id) && Object.hasOwn(sources, id)
-  ? `/product-logos/${id}.${Object.hasOwn(originalPng, id) ? "png" : "webp"}`
-  : null;
+const verified = /^[a-z0-9-]+$/.test(id) && Object.hasOwn(sources, id);
 const verifiedSizes = { 24: 32, 28: 40, 44: 64 } as const;
-const displaySize = src ? verifiedSizes[size] : size;
+const displaySize = verified ? verifiedSizes[size] : size;
+// Memos specifies its compact mark for images at 32px or smaller.
+const memosRegular = id === "memos" && (displaySize - 2) * 0.82 > 32;
+const src = !verified ? null : memosRegular
+  ? "/product-logo-variants/memos-regular.webp"
+  : `/product-logos/${id}.${Object.hasOwn(originalPng, id) ? "png" : "webp"}`;
 ---
 <span
   class="product-logo"
