@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.use({ extraHTTPHeaders: { 'CF-Connecting-IP': '192.0.2.41' } });
 
-test('English catalog prices fail closed or keep repaired wording', async ({ page }) => {
+test('English catalog keeps reviewed wording without a Chinese-original badge', async ({ page }) => {
   await page.goto('/p/password-managers/1password/');
   await page.locator('[data-lang="en"]').click();
   const panel = page.locator('.price-panel');
@@ -10,15 +10,20 @@ test('English catalog prices fail closed or keep repaired wording', async ({ pag
   await expect(panel).not.toContainText('first yearpromotion');
   await expect(panel).toContainText('Individual (first year promotion, annual, equivalent to)');
   await expect(panel).toContainText('$2.99/mo');
-  await expect(panel.locator('.zh-original-label').first()).toHaveText('Chinese original');
+  await expect(panel).toContainText('无长期免费计划，仅 14 天试用');
   await expect(page.locator('.hero-price')).toContainText('first year promotion');
   await expect(page.locator('.hero-price')).toContainText('$2.99/mo');
+  await expect(page.locator('.detail-hero p').first()).toContainText('full-featured commercial password manager');
+  await expect(page.locator('.zh-original-label')).toHaveCount(0);
+  await expect(page.locator('body')).not.toContainText('Chinese original');
 
   await page.goto('/p/password-managers/bitwarden/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   const bitwarden = page.locator('.price-panel');
   await expect(bitwarden).toContainText('$19.80/yr');
-  await expect(bitwarden.locator('.zh-original-label').first()).toBeVisible();
+  await expect(page.locator('.detail-hero p').first()).toContainText('open-source cross-platform password manager');
+  await expect(page.locator('.zh-original-label')).toHaveCount(0);
+  await expect(page.locator('body')).not.toContainText('Chinese original');
   await expect(bitwarden.locator('.price-table')).not.toContainText('yearpromotion');
 });
 
