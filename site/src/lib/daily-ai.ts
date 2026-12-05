@@ -3,13 +3,13 @@ export const dailyAi = [
   {
     id: "julius", name: "Julius AI", roles: ["data-analyst", "researcher", "cycling-coach"],
     quota: { zh: "免费账户 · 每日积分", en: "Free account · daily credits" },
-    description: { zh: "上传一份示例表格，让它按组汇总、画出趋势，再检查图表用到的列。免费方案按日提供积分，余额在账户内查看。", en: "Upload a sample spreadsheet, ask for a grouped summary or trend chart, and check the columns behind it. The free plan includes daily credits." },
+    description: { zh: "上传一份示例表格，让它按组汇总、画出趋势，再检查图表用到的列。免费用户每天返回 Julius 时获得积分，余额在账户内查看。", en: "Upload a sample spreadsheet, ask for a grouped summary or trend chart, and check the columns behind it. Free users receive refresh credits when they return each day." },
     url: "https://julius.ai/", source: "https://julius.ai/pricing",
   },
   {
     id: "trae", name: "TRAE CN", roles: ["indie-developer", "mobile-developer", "qa-engineer", "cli-author", "database-admin", "systems-admin", "data-analyst"],
     quota: { zh: "100 积分 · 每日签到", en: "100 credits · daily check-in" },
-    description: { zh: "用内置 AI 修改代码、解释报错。免费用户在 TRAE 内签到可领积分，每笔有效期为 31 个自然日。", en: "Use the built-in models to edit code or explain errors. Check in from your free account to collect credits valid for 31 calendar days." },
+    description: { zh: "用内置 AI 修改代码、解释报错。免费用户在 TRAE 内签到可领积分，每笔有效期为 31 个自然日。", en: "Use the built-in models to edit code or explain errors. Check in from a free account to collect 100 credits valid for 31 calendar days." },
     url: "https://www.trae.cn/", source: "https://docs.trae.cn/ide_plans-and-billing",
   },
   {

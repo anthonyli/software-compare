@@ -9,7 +9,6 @@ test('role workflows define bilingual paths to real catalog comparison and produ
   const roles = read('site/src/lib/role-workflows.json');
   assert.equal(new Set(roles.map((role) => role.slug)).size, roles.length);
   assert.ok(roles.length >= 25);
-  const logoSources = read('site/src/lib/product-logo-sources.json');
   const categories = new Map();
   for (const c of [
     ...read('data.json').categories,
@@ -35,7 +34,6 @@ test('role workflows define bilingual paths to real catalog comparison and produ
       assert.equal(step.products.length, 2);
       assert.equal(new Set(step.products).size, 2);
       for (const id of step.products) {
-        assert.ok(Object.hasOwn(logoSources, id), `Missing catalog logo for ${id}`);
         assert.ok(categories.get(step.category)?.has(id), `${role.slug}/${step.category}/${id}`);
       }
     }

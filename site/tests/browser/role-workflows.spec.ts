@@ -70,15 +70,18 @@ test('role discovery links to the existing product catalog in both languages and
   }
 });
 
-test('data analysts can compare daily AI and local alternatives with product logos', async ({ page }) => {
+test('role pages reuse the catalog icons and use the site mark for unverified tools', async ({ page }) => {
   await page.goto('/workflows/data-analyst/');
   const daily = page.locator('.daily-ai');
   for (const id of ['julius', 'trae', 'openrouter']) {
     await expect(daily.locator(`[data-ai-tool="${id}"]`)).toBeVisible();
   }
   await expect(page.locator('.other-free-ai [data-ai-tool="ollama"]')).toBeVisible();
-  const logos = page.locator('[data-workflow] .product-logo img');
-  await expect(logos).toHaveCount(await page.locator('[data-workflow] .product-logo').count());
+  await expect(daily.locator('[data-ai-tool="julius"] [data-product-logo="placeholder"]')).toBeVisible();
+  await expect(daily.locator('[data-ai-tool="julius"] img')).toHaveCount(0);
+  await expect(page.locator('.other-free-ai [data-ai-tool="ollama"] [data-product-logo="verified"] img')).toHaveAttribute('src', '/product-logos/ollama.webp');
+  const logos = page.locator('[data-workflow] [data-product-logo="verified"] img');
+  expect(await logos.count()).toBeGreaterThan(0);
   for (const logo of await logos.all()) {
     await logo.scrollIntoViewIfNeeded();
     await expect.poll(() => logo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);

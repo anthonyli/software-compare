@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import CompareMark from "./CompareMark.astro";
 import sources from "../lib/product-logo-sources.json";
-import aiSources from "../lib/workflow-ai-logo-sources.json";
 import originalPng from "../lib/product-logo-original-png.json";
 
 interface Props {
@@ -13,7 +12,7 @@ interface Props {
 const { id, size = 24 } = Astro.props;
 const src = /^[a-z0-9-]+$/.test(id) && Object.hasOwn(sources, id)
   ? `/product-logos/${id}.${Object.hasOwn(originalPng, id) ? "png" : "webp"}`
-  : Object.hasOwn(aiSources, id) ? `/ai-logos/${id}.webp` : null;
+  : null;
 const verifiedSizes = { 24: 32, 28: 40, 44: 64 } as const;
 const displaySize = src ? verifiedSizes[size] : size;
 ---
