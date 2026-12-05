@@ -178,7 +178,7 @@
         },
         "rss_opml": {
           "value": "yes",
-          "note": "支持导入和导出 OPML 订阅列表；另有其他数据导出机制，不能把 OPML 当作整台实例备份。"
+          "note": "OPML 只迁移订阅列表，不是完整备份。从 Tiny Tiny RSS 导入已存文章及已读、未读和星标状态，可另用 FreshRSS 文档列出的第三方 JSON 导出器；需要访问源数据库。"
         },
         "rss_offline": {
           "value": "no",
@@ -204,7 +204,9 @@
         "https://freshrss.github.io/FreshRSS/en/",
         "https://freshrss.github.io/FreshRSS/en/users/04_Subscriptions.html",
         "https://freshrss.github.io/FreshRSS/en/admins/02_Prerequisites.html",
-        "https://freshrss.github.io/FreshRSS/en/users/06_Mobile_access.html"
+        "https://freshrss.github.io/FreshRSS/en/users/06_Mobile_access.html",
+        "https://github.com/FreshRSS/FreshRSS/blob/1.31.0/docs/en/users/04_Subscriptions.md",
+        "https://github.com/robertdahlem/export_ttrss/blob/369b6b333f61cfb0f78ad4a53aecf8f264ec29e7/README.md"
       ]
     },
     {
@@ -715,7 +717,7 @@
         },
         "rss_opml": {
           "value": "yes",
-          "note": "网页支持 OPML 导入和导出；完整数据备份需要另外备份 PostgreSQL。"
+          "note": "网页支持 OPML 导入和导出订阅。迁往 FreshRSS 时，可另用第三方 JSON 导出器迁移已存文章及已读、未读和星标状态，需访问源数据库。完整实例仍需单独备份 PostgreSQL。"
         },
         "rss_offline": {
           "value": "unknown",
@@ -740,7 +742,9 @@
         "https://tt-rss.org/docs/Installation-Guide.html",
         "https://tt-rss.org/docs/Android-Client.html",
         "https://tt-rss.org/docs/Plugins.html",
-        "https://tt-rss.org/docs/API-Reference.html"
+        "https://tt-rss.org/docs/API-Reference.html",
+        "https://github.com/FreshRSS/FreshRSS/blob/1.31.0/docs/en/users/04_Subscriptions.md",
+        "https://github.com/robertdahlem/export_ttrss/blob/369b6b333f61cfb0f78ad4a53aecf8f264ec29e7/README.md"
       ]
     },
     {

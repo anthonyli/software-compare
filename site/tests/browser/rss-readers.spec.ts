@@ -133,3 +133,17 @@ for (const width of [1280, 390]) {
     }
   });
 }
+
+test('RSS migration notes distinguish OPML and article-state migration on a narrow screen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  for (const id of ['freshrss', 'tiny-tiny-rss']) {
+    await page.goto(`/p/rss-readers/${id}/`);
+    const opml = page.locator('.feature-row').nth(1);
+    await page.locator('[data-lang="zh-CN"]').click();
+    await expect(opml.locator('p .t-zh')).toContainText('访问源数据库');
+    await page.locator('[data-lang="en"]').click();
+    await expect(opml.locator('p .t-en')).toContainText('read, unread and starred states');
+    await expect(opml.locator('p .t-en')).toContainText('access to the source database');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});
