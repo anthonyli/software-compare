@@ -1,4 +1,11 @@
 {
+  "支持 macOS、Linux 和 Windows 的 Rust 终端模拟器，内置标签页和分屏，使用 GPU 渲染。": "A Rust terminal emulator for macOS, Linux and Windows with built-in tabs, splits and GPU rendering.",
+  "终端本体按 MIT 许可免费提供，无需账号或订阅。": "The MIT-licensed terminal is free, with no account or subscription required.",
+  "此条比较 v0.5.32 的桌面终端。发行包包括 macOS 安装镜像、Windows 安装和便携包，以及 Linux 的 X11 和 Wayland 包；不把 WebGPU 渲染后端当作浏览器版。": "This entry covers the v0.5.32 desktop terminal: a macOS disk image, Windows installer and portable packages, and Linux X11 and Wayland packages. The WebGPU renderer is not a browser edition.",
+  "原生支持标签页，可在标签页内横向或纵向分屏。": "Built-in tabs support horizontal and vertical split panes.",
+  "可在配置中更换字体、字号和颜色，支持按平台设置不同主题。": "Configure fonts, font size and colors, and choose different themes per platform.",
+  "macOS 和 Linux 默认分别使用 Metal 和 Vulkan；Windows 构建依赖 wgpu。macOS 和 Linux 如需 WebGPU 后端，构建时须启用 wgpu。": "macOS and Linux default to Metal and Vulkan respectively. Windows builds require wgpu. The WebGPU backend on macOS and Linux requires building with wgpu enabled.",
+  "使用 config.toml 配置终端、配色和快捷键，不是 Lua 配置。": "Configure the terminal, colors and shortcuts in config.toml, not Lua.",
   "面向键盘操作的 GPU 加速终端模拟器，内置标签页、分屏和可自定义的键盘映射。": "A GPU-accelerated terminal for keyboard-centric workflows, with built-in tabs, splits and configurable keyboard shortcuts.",
   "软件按 GPL v3 开源免费，无订阅或账号要求。": "The GPL v3 software is free and requires no subscription or account.",
   "此条比较 v0.51.1 的桌面终端；官方提供 macOS 和 Linux 安装包，不提供原生 Windows 终端。": "This entry covers the v0.51.1 desktop terminal. Official macOS and Linux packages are available, but there is no native Windows terminal.",

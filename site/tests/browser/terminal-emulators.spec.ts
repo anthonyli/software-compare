@@ -13,7 +13,7 @@ test('terminal emulators render distinct, bilingual rows and details on desktop 
       await page.locator(`[data-lang="${lang}"]`).click();
       await expect(page.locator('h1')).toContainText(title);
       const products = page.locator(width === 1280 ? '#matrix' : '#card-list');
-      for (const id of ['kaku', 'ghostty', 'wezterm', 'iterm2', 'alacritty', 'kitty']) {
+      for (const id of ['kaku', 'ghostty', 'wezterm', 'iterm2', 'alacritty', 'kitty', 'rio-terminal']) {
         await expect(products.locator(`[data-product-id="${id}"]`)).toBeVisible();
       }
       const alacrittyLogo = products.locator('[data-product-id="alacritty"] [data-product-logo="verified"] img');
@@ -46,6 +46,11 @@ test('terminal emulators render distinct, bilingual rows and details on desktop 
       await page.locator(`[data-lang="${lang}"]`).click();
       await expect(page.locator('.feature-row').nth(3).locator(lang==='en'?'p .t-en':'p .t-zh').filter({hasText:'kitty.conf'})).toBeVisible();
       await expect(page.getByText(lang==='en'?'no native Windows terminal':'不提供原生 Windows 终端',{exact:false}).filter({visible:true}).first()).toBeVisible();
+
+      await page.goto('/p/terminal-emulators/rio-terminal/');
+      await page.locator(`[data-lang="${lang}"]`).click();
+      await expect(page.locator('.feature-row').nth(2).locator(lang==='en'?'p .t-en':'p .t-zh').filter({hasText:lang==='en'?'Windows builds require wgpu':'Windows 构建依赖 wgpu'})).toBeVisible();
+      await expect(page.locator('.feature-row').nth(3).locator(lang==='en'?'p .t-en':'p .t-zh').filter({hasText:'config.toml'})).toBeVisible();
 
       await page.goto('/p/terminal-emulators/kaku/');
       await page.locator(`[data-lang="${lang}"]`).click();
