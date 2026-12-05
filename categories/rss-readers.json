@@ -986,6 +986,62 @@
         "https://docs.readwise.io/faqs/privacy",
         "https://apps.apple.com/us/app/readwise-reader/id1567599761"
       ]
+    },
+    {
+      "id": "vienna-rss",
+      "name": "Vienna RSS",
+      "official_url": "https://www.vienna-rss.com/",
+      "github_url": "https://github.com/ViennaRSS/vienna-rss",
+      "platforms": [
+        "macOS"
+      ],
+      "license": "Apache-2.0",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": 1984,
+      "latest_release": "3.10.8",
+      "latest_release_date": "2026-07-19",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-05",
+      "summary": "原生 macOS RSS 阅读器，可在本机直接订阅，或连兼容的 Open Reader 同步服务。",
+      "price_summary": "客户端免费开源，采用 Apache-2.0 许可。选择第三方同步服务时，其费用另计。",
+      "free_tier_limits": "稳定版 3.10.8 需 macOS 10.13 或更新版本；3.11.0 测试版需 10.15 或更新版本。直接订阅不需 Vienna 账号。",
+      "features": {
+        "rss_direct": {
+          "value": "yes",
+          "note": "本机可直接获取 RSS、Atom 和 JSON Feed，不必经 Open Reader 服务转发；定时刷新需让应用保持运行。"
+        },
+        "rss_opml": {
+          "value": "yes",
+          "note": "可导入和导出 OPML 订阅清单，不包含文章内容或阅读状态。"
+        },
+        "rss_offline": {
+          "value": "partial",
+          "note": "可查看已存入本机数据库的订阅内容；外链图片和原网页未必已缓存，刷新需要网络。"
+        },
+        "rss_sync": {
+          "value": "yes",
+          "note": "可选 Open Reader 同步，官方列出 FreshRSS、BazQux 等兼容服务。本机直连订阅不会自动跨设备同步。"
+        },
+        "rss_fulltext": {
+          "value": "unknown",
+          "note": "内置网页视图可打开文章链接；这不等于从原网页自动提取正文。未核实另有独立提取功能。"
+        },
+        "rss_selfhost": {
+          "value": "no",
+          "note": "Vienna 是 Mac 客户端；可连到自己运行的 FreshRSS，但不提供可自托管的聚合服务器。"
+        }
+      },
+      "sources": [
+        "https://www.vienna-rss.com/",
+        "https://www.vienna-rss.com/faq",
+        "https://github.com/ViennaRSS/vienna-rss",
+        "https://github.com/ViennaRSS/vienna-rss/releases/tag/v%2F3.10.8",
+        "https://github.com/ViennaRSS/vienna-rss/releases/tag/v%2F3.11.0_beta6",
+        "https://github.com/ViennaRSS/vienna-rss/blob/0294d2075df6a68bb6e9be887e0196969d839ed4/Vienna%20Help/Resources/en.lproj/intro.html",
+        "https://github.com/ViennaRSS/vienna-rss/blob/0294d2075df6a68bb6e9be887e0196969d839ed4/Vienna/Sources/Application/AppController.m#L844-L898"
+      ]
     }
   ]
 }
