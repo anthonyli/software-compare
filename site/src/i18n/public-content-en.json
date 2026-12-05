@@ -1162,5 +1162,12 @@
   "支持标签页和嵌套分屏，本地终端、SSH 和串口会话可在同一个应用中管理。": "Supports tabs and nested split panes, with local shells, SSH, and serial sessions in one app.",
   "可设置字体和字号，支持配色方案和主题。": "Customize the font and font size, and choose color schemes and themes.",
   "默认使用 xterm.js 的 WebGL 渲染，也有 Canvas 渲染选项；不代表所有配置都使用 WebGL。": "Defaults to the xterm.js WebGL renderer; a Canvas option is also available. Not every configuration uses WebGL.",
-  "使用 config.yaml 保存设置，不是 Lua 配置。": "Settings are stored in config.yaml, not Lua."
+  "使用 config.yaml 保存设置，不是 Lua 配置。": "Settings are stored in config.yaml, not Lua.",
+  "跨平台 GPU 加速桌面终端，支持标签页和分屏，内置 AI 功能可选用。": "A cross-platform GPU-accelerated desktop terminal with tabs, split panes and optional built-in AI.",
+  "核心终端免费。Warp 提供的模型推理按用量计费，免费账户是否有赠送额度以账户内显示为准。": "Core terminal features are free. Warp-provided inference is usage-based; check the account for any included allowance.",
+  "桌面客户端采用 AGPL-3.0，WarpUI 库采用 MIT，托管服务和 Drive 后端未开源。可不注册，但首次启动仍需联网；初始化后核心终端可离线使用。": "The desktop client is AGPL-3.0, the WarpUI libraries are MIT, and hosted services and the Drive backend are proprietary. Sign-up is optional, but first launch requires an internet connection. Core terminal features work offline after setup.",
+  "内置标签页及横纵分屏。": "Built-in tabs and horizontal or vertical split panes.",
+  "支持更换字体、字号、主题，也可自定义 YAML 主题文件。": "Customize the font, size and theme, or provide a custom YAML theme file.",
+  "官方说明终端使用 GPU 渲染；不代表与其他终端的速度对比。": "The vendor documents GPU rendering; this is not a performance comparison with other terminals.",
+  "终端设置使用 settings.toml，自定义主题可用 YAML，不是 Lua 配置。": "Terminal settings use settings.toml, with YAML available for custom themes, not Lua configuration."
 }
