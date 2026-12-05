@@ -312,6 +312,55 @@
         "https://sw.kovidgoyal.net/kitty/conf/",
         "https://sw.kovidgoyal.net/kitty/kittens/themes/"
       ]
+    },
+    {
+      "id": "rio-terminal",
+      "name": "Rio Terminal",
+      "official_url": "https://rioterm.com/",
+      "github_url": "https://github.com/raphamorim/rio",
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "license": "MIT",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "v0.5.32",
+      "latest_release_date": "2026-11-15",
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "支持 macOS、Linux 和 Windows 的 Rust 终端模拟器，内置标签页和分屏，使用 GPU 渲染。",
+      "price_summary": "终端本体按 MIT 许可免费提供，无需账号或订阅。",
+      "free_tier_limits": "此条比较 v0.5.32 的桌面终端。发行包包括 macOS 安装镜像、Windows 安装和便携包，以及 Linux 的 X11 和 Wayland 包；不把 WebGPU 渲染后端当作浏览器版。",
+      "features": {
+        "terminal_tabs_splits": {
+          "value": "yes",
+          "note": "原生支持标签页，可在标签页内横向或纵向分屏。"
+        },
+        "terminal_fonts_themes": {
+          "value": "yes",
+          "note": "可在配置中更换字体、字号和颜色，支持按平台设置不同主题。"
+        },
+        "terminal_gpu": {
+          "value": "yes",
+          "note": "macOS 和 Linux 默认分别使用 Metal 和 Vulkan；Windows 构建依赖 wgpu。macOS 和 Linux 如需 WebGPU 后端，构建时须启用 wgpu。"
+        },
+        "terminal_lua": {
+          "value": "no",
+          "note": "使用 config.toml 配置终端、配色和快捷键，不是 Lua 配置。"
+        }
+      },
+      "sources": [
+        "https://github.com/raphamorim/rio/releases/tag/v0.5.32",
+        "https://github.com/raphamorim/rio/blob/v0.5.32/LICENSE",
+        "https://rioterm.com/docs/install",
+        "https://rioterm.com/docs/config",
+        "https://rioterm.com/docs/install/build-from-source",
+        "https://github.com/raphamorim/rio/blob/v0.5.32/frontends/rioterm/Cargo.toml"
+      ]
     }
   ]
 }

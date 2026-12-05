@@ -19,6 +19,7 @@ test('terminal emulators compare desktop apps, not libraries, AI agents, or fram
     ['iterm2', ['macOS'], '3.7.9', null, 'no'],
     ['alacritty', ['macOS', 'Linux', 'Windows', 'BSD'], 'v0.17.0', '2026-04-07', 'no'],
     ['kitty', ['macOS', 'Linux'], 'v0.51.1', '2026-11-23', 'no'],
+    ['rio-terminal', ['macOS', 'Linux', 'Windows'], 'v0.5.32', '2026-11-15', 'no'],
   ];
   assert.deepEqual(data.products.map(p => [p.id, p.platforms, p.latest_release, p.latest_release_date, p.features.terminal_lua.value]), expected);
   for (const p of data.products) {
@@ -76,4 +77,13 @@ test('kitty distinguishes native desktop installations and kitty.conf from Lua',
   assert.match(p.features.terminal_gpu.note,/OpenGL.*没有.*性能实测/);
   assert.match(en[p.features.terminal_lua.note],/kitty\.conf.*not Lua/);
   assert.ok(p.sources.includes('https://github.com/kovidgoyal/kitty/releases/tag/v0.51.1'));
+});
+
+test('Rio distinguishes platform backends and TOML from a browser edition', () => {
+  const p=data.products.find(x=>x.id==='rio-terminal');
+  assert.match(p.free_tier_limits,/Windows 安装和便携包.*X11 和 Wayland.*不把 WebGPU.*浏览器版/);
+  assert.match(p.features.terminal_gpu.note,/Metal 和 Vulkan.*Windows 构建依赖 wgpu/);
+  assert.match(en[p.features.terminal_gpu.note],/Windows builds require wgpu.*requires building with wgpu enabled/);
+  assert.match(en[p.features.terminal_lua.note],/config\.toml.*not Lua/);
+  assert.ok(p.sources.includes('https://github.com/raphamorim/rio/blob/v0.5.32/frontends/rioterm/Cargo.toml'));
 });
