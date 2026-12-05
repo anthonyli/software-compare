@@ -96,3 +96,24 @@ for (const width of [1280, 390]) {
     }
   });
 }
+
+for (const width of [1280, 390]) {
+  test(`Notcurses shows conditional mouse input and upstream-only tests at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/c/tui-frameworks/');
+    const list = page.locator(width === 1280 ? '#matrix' : '#card-list');
+    await expect(list.locator('[data-product-id="notcurses"]')).toBeVisible();
+    await list.locator('a[href="/p/tui-frameworks/notcurses/"]:visible').first().click();
+    for (const [lang, cls, web] of [
+      ['zh-CN', 'zh', '未核实浏览器内直接运行的官方后端'],
+      ['en', 'en', 'running directly in the browser was not verified'],
+    ]) {
+      await page.locator(`[data-lang="${lang}"]`).click();
+      const rows = page.locator('.feature-row');
+      await expect(rows.nth(2).locator(`p .t-${cls}`)).toContainText('notcurses_mice_enable');
+      await expect(rows.nth(3).locator(`p .t-${cls}`)).toContainText('CTest');
+      await expect(rows.nth(4).locator(`p .t-${cls}`)).toContainText(web);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  });
+}

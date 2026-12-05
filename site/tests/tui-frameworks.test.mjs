@@ -22,7 +22,7 @@ test('TUI list separates core support from companion packages and backends', () 
     ['prompt-toolkit', ['yes', 'yes', 'yes', 'yes', 'unknown'], /Python 3\.10/, /3\.0\.53/, 'BSD-3-Clause'],
     ['urwid', ['yes', 'yes', 'yes', 'yes', 'partial'], /Python 3\.11.*Windows 10/, /\/5\.2\.1\//, 'LGPL-2.1-only'],
   ];
-  assert.equal(category.products.length, expected.length);
+  assert.equal(category.products.length, expected.length + 1);
   for (const [i, [id, statuses, runtime, version, license = 'MIT']] of expected.entries()) {
     const product = category.products[i];
     assert.equal(product.id, id);
@@ -89,4 +89,20 @@ test('Urwid separates Python and Windows limits, licensing metadata and server-r
   assert.match(p.free_tier_limits, /Windows 10.*不支持启动子进程的 Terminal 控件/);
   assert.match(p.features.tui_testing.note, /ScriptedScreen.*不需要真实终端/);
   assert.match(p.features.tui_web.note, /服务端渲染结果，不在浏览器内直接运行 Python/);
+});
+
+test('Notcurses keeps native terminal support, upstream tests and its license distinct', () => {
+  const entries = category.products.filter(p => p.id === 'notcurses');
+  assert.equal(entries.length, 1);
+  const [p] = entries;
+  assert.equal(p.license, 'Apache-2.0');
+  assert.equal(p.latest_release, '3.0.18');
+  assert.equal(p.latest_release_date, '2026-12-05');
+  assert.match(p.price_summary, /Apache-2\.0.*Neofetch.*MIT/);
+  assert.match(p.free_tier_limits, /Sixel、Kitty/);
+  assert.match(p.features.tui_input.note, /notcurses_mice_enable/);
+  assert.equal(p.features.tui_testing.value, 'partial');
+  assert.match(p.features.tui_testing.note, /CTest.*未核实/);
+  assert.equal(p.features.tui_web.value, 'unknown');
+  assert.deepEqual(Object.keys(p.features), category.features.map(f => f.key));
 });

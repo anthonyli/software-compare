@@ -493,6 +493,62 @@
         "https://github.com/urwid/urwid/blob/5.2.1/urwid/display/web.py",
         "https://urwid.org/reference/display_modules.html"
       ]
+    },
+    {
+      "id": "notcurses",
+      "name": "Notcurses",
+      "official_url": "https://notcurses.com/",
+      "github_url": "https://github.com/dankamongmen/notcurses",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "FreeBSD",
+        "DragonFly BSD"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费开源",
+      "price_summary": "核心库免费，无需订阅。主项目为 Apache-2.0，COPYRIGHT 单独列出来自 Neofetch 的 MIT 代码。",
+      "free_tier_limits": "原生库支持 Linux、macOS、Windows 10 及部分 BSD 系统。C++ 绑定为可选；位图输出视终端是否支持 Sixel、Kitty 图形等能力。",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "3.0.18",
+      "latest_release_date": "2026-12-05",
+      "summary": "用 C 的层叠字符网格搭建终端界面，也可在兼容终端显示图像；不是 ncurses 的原位替代。",
+      "features": {
+        "tui_layout": {
+          "value": "yes",
+          "note": "用 ncplane 叠放、移动和缩放字符网格，可按父子层级组织画布。"
+        },
+        "tui_widgets": {
+          "value": "yes",
+          "note": "内置菜单、选择器、多选、树、输入框和图表控件。"
+        },
+        "tui_input": {
+          "value": "yes",
+          "note": "支持键盘和鼠标事件；鼠标需调用 notcurses_mice_enable，并由终端环境提供。"
+        },
+        "tui_testing": {
+          "value": "partial",
+          "note": "上游提供 notcurses-tester 和 CTest 自测；未核实专门供下游应用模拟输入与断言整屏的测试接口。"
+        },
+        "tui_web": {
+          "value": "unknown",
+          "note": "原生终端库通过终端协议绘制；未核实浏览器内直接运行的官方后端。"
+        }
+      },
+      "collected_at": "2026-12-05",
+      "sources": [
+        "https://github.com/dankamongmen/notcurses/blob/v3.0.18/COPYRIGHT",
+        "https://github.com/dankamongmen/notcurses/blob/v3.0.18/README.md",
+        "https://github.com/dankamongmen/notcurses/releases/tag/v3.0.18",
+        "https://github.com/dankamongmen/notcurses/blob/v3.0.18/.github/workflows/ubuntu_test.yml",
+        "https://notcurses.com/notcurses_plane.3.html",
+        "https://notcurses.com/notcurses_menu.3.html",
+        "https://notcurses.com/notcurses_reader.3.html",
+        "https://notcurses.com/notcurses_input.3.html"
+      ]
     }
   ]
 }
