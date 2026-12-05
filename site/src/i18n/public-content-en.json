@@ -1250,5 +1250,14 @@
   "Reader 是官方托管服务，没有自托管版本。离线缓存不等于本地自托管。": "Reader is a hosted service without a self-hosted edition. Offline caching is not self-hosting.",
   "两端均于 2026-12-03 发布：macOS 1.60.0，Windows 1.9.0。": "Both builds were released on December 3, 2026: macOS 1.60.0 and Windows 1.9.0.",
   "多标签可作为聊天上下文；额度和收费因平台和用户而异。导入 Arc 时，Space 转成 Dia Profile，嵌套文件夹拆成独立分组；Easels、Boosts、付款方式与自动填充不迁移。已有 Dia 配置建议导入成新 Profile。": "Multiple tabs can provide chat context; limits and prices vary by platform and user. When importing from Arc, Spaces become Dia Profiles and nested folders become separate tab groups. Easels, Boosts, payment methods and autofill data do not transfer. Use a new Profile to preserve your existing Dia setup.",
-  "以标签页上下文聊天为中心的 Chromium 浏览器。Arc 的 macOS 和 Windows 版将于 2026-12-22 停止运行；要保留标签页，可在此前直接导入 Dia，或从 Arc 导出 Markdown 链接清单。": "A Chromium browser focused on chatting with tab context. Arc for macOS and Windows stops working on December 22, 2026. To keep your tabs, import them directly into Dia or export a Markdown list of links from Arc before that date."
+  "以标签页上下文聊天为中心的 Chromium 浏览器。Arc 的 macOS 和 Windows 版将于 2026-12-22 停止运行；要保留标签页，可在此前直接导入 Dia，或从 Arc 导出 Markdown 链接清单。": "A Chromium browser focused on chatting with tab context. Arc for macOS and Windows stops working on December 22, 2026. To keep your tabs, import them directly into Dia or export a Markdown list of links from Arc before that date.",
+  "原生 macOS RSS 阅读器，可在本机直接订阅，或连兼容的 Open Reader 同步服务。": "A native macOS RSS reader that can subscribe directly or connect to a compatible Open Reader sync service.",
+  "客户端免费开源，采用 Apache-2.0 许可。选择第三方同步服务时，其费用另计。": "The Apache-2.0 client is free and open source. Any third-party sync service is priced separately.",
+  "稳定版 3.10.8 需 macOS 10.13 或更新版本；3.11.0 测试版需 10.15 或更新版本。直接订阅不需 Vienna 账号。": "Stable 3.10.8 requires macOS 10.13 or later; the 3.11.0 beta requires 10.15 or later. Direct subscriptions do not need a Vienna account.",
+  "本机可直接获取 RSS、Atom 和 JSON Feed，不必经 Open Reader 服务转发；定时刷新需让应用保持运行。": "The app fetches RSS, Atom and JSON Feed directly without an Open Reader intermediary. Keep the app running for scheduled refreshes.",
+  "可导入和导出 OPML 订阅清单，不包含文章内容或阅读状态。": "Import and export OPML subscription lists, not article content or reading state.",
+  "可查看已存入本机数据库的订阅内容；外链图片和原网页未必已缓存，刷新需要网络。": "Read feed content already stored in the local database. Linked images and original pages may not be cached, and refreshing needs a network connection.",
+  "可选 Open Reader 同步，官方列出 FreshRSS、BazQux 等兼容服务。本机直连订阅不会自动跨设备同步。": "Optional Open Reader sync works with compatible services such as FreshRSS and BazQux. Direct subscriptions do not automatically sync across devices.",
+  "内置网页视图可打开文章链接；这不等于从原网页自动提取正文。未核实另有独立提取功能。": "The built-in web view opens article links, which is not automatic extraction from the original page. A separate extractor has not been verified.",
+  "Vienna 是 Mac 客户端；可连到自己运行的 FreshRSS，但不提供可自托管的聚合服务器。": "Vienna is a Mac client. It can connect to your FreshRSS server but does not provide a self-hosted aggregator."
 }

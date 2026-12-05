@@ -10,7 +10,7 @@ const keys = ['rss_direct','rss_opml','rss_offline','rss_sync','rss_fulltext','r
 
 test('client subscriptions, downloaded content, web extraction and self-hosted aggregation are separate', () => {
   assert.deepEqual(data.features.map(f => f.key), keys);
-  assert.deepEqual(data.products.map(p => p.id), ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat','inoreader','feedly','commafeed','tiny-tiny-rss','newsblur','feedbin','readwise-reader']);
+  assert.deepEqual(data.products.map(p => p.id), ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat','inoreader','feedly','commafeed','tiny-tiny-rss','newsblur','feedbin','readwise-reader','vienna-rss']);
   assert.deepEqual(data.products.map(p => keys.map(k => p.features[k].value)), [
     ['yes','yes','partial','yes','yes','no'],
     ['yes','yes','partial','yes','yes','no'],
@@ -27,6 +27,7 @@ test('client subscriptions, downloaded content, web extraction and self-hosted a
     ['no','yes','partial','yes','paid','yes'],
     ['no','yes','unknown','yes','yes','yes'],
     ['no','yes','yes','yes','yes','no'],
+    ['yes','yes','partial','yes','unknown','no'],
   ]);
   for (const p of data.products) assert.deepEqual(Object.keys(p.features), keys);
   assert.match(data.notes, /无需同步账号不等于无需联网.*不比较音乐串流/);
@@ -55,6 +56,7 @@ test('NetNewsWire tagged builds supersede stale Reddit and OS guidance; costs an
     ['MIT',null,null,['Web','macOS','iOS','iPadOS','Android']],
     ['MIT',null,null,['Web','iOS','iPadOS']],
     ['Proprietary',null,null,['Web','macOS','Windows','iOS','iPadOS','Android']],
+    ['Apache-2.0','3.10.8','2026-07-19',['macOS']],
   ]);
   assert.match(nnw.free_tier_limits, /Mac 7\.3\.1 需 macOS 15\+.*iOS 7\.3\.1（7244）.*iOS\/iPadOS 18\+.*官网却写 iOS 26\+.*两个发布说明.*停止刷新 Reddit/);
   assert(nnw.sources.some(s => s.endsWith('/mac-7.3.1')));
@@ -193,4 +195,17 @@ test('Reader separates its own subscription from Full Readwise and scopes offlin
   assert.match(en[p.features.rss_offline.note],/not cached by default.*web app while online first.*desktop app can open offline/);
   assert.equal(p.features.rss_selfhost.value,'no');
   assert.match(p.features.rss_opml.note,/OPML 不迁移阅读进度或文章/);
+});
+
+test('Vienna is a free native Mac client with optional Open Reader sync', () => {
+  const p = data.products.find(({ id }) => id === 'vienna-rss');
+  assert.deepEqual(p.platforms, ['macOS']);
+  assert.equal(p.license, 'Apache-2.0');
+  assert.equal(p.open_source, true);
+  assert.match(p.free_tier_limits, /3\.10\.8.*10\.13.*3\.11\.0.*10\.15.*不需 Vienna 账号/);
+  assert.match(p.features.rss_direct.note, /RSS、Atom 和 JSON Feed.*应用保持运行/);
+  assert.match(p.features.rss_opml.note, /不包含文章内容或阅读状态/);
+  assert.match(p.features.rss_sync.note, /Open Reader.*FreshRSS.*不会自动跨设备同步/);
+  assert.equal(p.features.rss_fulltext.value, 'unknown');
+  assert.equal(p.features.rss_selfhost.value, 'no');
 });
