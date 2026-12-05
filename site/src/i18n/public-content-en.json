@@ -1155,5 +1155,12 @@
   "内置文本区、按钮、选择列表与对话框；交互提示可配置输入补全和历史。": "Includes text areas, buttons, selection lists, and dialogs. Interactive prompts can be configured with completion and history.",
   "支持自定义键绑定和 Emacs、Vi 编辑模式；鼠标须启用并由终端支持。": "Supports custom key bindings and Emacs and Vi editing modes. Mouse input must be enabled and supported by the terminal.",
   "create_pipe_input 注入测试输入，DummyOutput 忽略实际输出；适合断言应用结果或编辑状态，而非比较屏幕截图。": "Use create_pipe_input to inject input and DummyOutput to discard rendering. Assert app results or editing state rather than screen images.",
-  "官方文档未核实原生浏览器运行；从远端连接终端不等于在浏览器内运行。": "The official documentation does not establish native browser support. Connecting to a remote terminal is not the same as running in the browser."
+  "官方文档未核实原生浏览器运行；从远端连接终端不等于在浏览器内运行。": "The official documentation does not establish native browser support. Connecting to a remote terminal is not the same as running in the browser.",
+  "可同时管理本地命令行、SSH 和串口会话的跨平台桌面终端。": "A cross-platform desktop terminal that handles local shells, SSH, and serial sessions in one app.",
+  "桌面终端按 MIT 许可免费开放源代码。": "The desktop terminal is free and open source under the MIT license.",
+  "此条比较 v1.0.238 的桌面版；官方提供 Windows、macOS 和 Linux 安装包，不将 WebGL 渲染当作浏览器版。": "This entry covers the v1.0.238 desktop app, with official packages for Windows, macOS, and Linux. WebGL rendering does not make it the browser edition.",
+  "支持标签页和嵌套分屏，本地终端、SSH 和串口会话可在同一个应用中管理。": "Supports tabs and nested split panes, with local shells, SSH, and serial sessions in one app.",
+  "可设置字体和字号，支持配色方案和主题。": "Customize the font and font size, and choose color schemes and themes.",
+  "默认使用 xterm.js 的 WebGL 渲染，也有 Canvas 渲染选项；不代表所有配置都使用 WebGL。": "Defaults to the xterm.js WebGL renderer; a Canvas option is also available. Not every configuration uses WebGL.",
+  "使用 config.yaml 保存设置，不是 Lua 配置。": "Settings are stored in config.yaml, not Lua."
 }
