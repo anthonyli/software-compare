@@ -21,7 +21,6 @@ import { ui } from "../i18n";
     name_en?: string;
     summary: string;
     summary_en?: string;
-    summary_original?: boolean;
     category_name: string;
     category_name_en?: string;
     href: string;
@@ -58,9 +57,7 @@ import { ui } from "../i18n";
     root.innerHTML = `<ol class="search-page-items">${hits.map((h) => {
       const name = english ? (h.name_en || h.name) : h.name;
       const category = english ? (h.category_name_en || h.category_name) : h.category_name;
-      const blurb = english && h.summary_original
-        ? `<span class="zh-original-label">Chinese original</span> <span lang="zh-CN">${escapeHtml(h.summary)}</span>`
-        : escapeHtml((english ? (h.summary_en || h.summary) : h.summary) || (english ? (h.pricing_model_en || h.pricing_model) : h.pricing_model));
+      const blurb = escapeHtml((english ? (h.summary_en || h.summary) : h.summary) || (english ? (h.pricing_model_en || h.pricing_model) : h.pricing_model));
       return `<li><a class="search-page-hit" href="${h.href}"><span class="font-semibold">${escapeHtml(name)}</span><span class="text-xs text-muted">${escapeHtml(category)}</span></a><p class="mt-1 text-sm text-muted">${blurb}</p></li>`;
     }).join("")}</ol>`;
   }

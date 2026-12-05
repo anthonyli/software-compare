@@ -12,7 +12,6 @@ export const GET: APIRoute = () => {
     c.products.map((p) => {
       const summary = cleanPublicText(p.summary) || p.category_name;
       const names = catPair(c.slug, p.category_name);
-      const shown = presentCatalog(summary);
       const lan = c.slug === "3d-print-slicers" ? p.features.lan_transfer : undefined;
       const lanNote = lan?.value === "yes" ? cleanPublicText(lan.note) : "";
       return {
@@ -22,8 +21,7 @@ export const GET: APIRoute = () => {
         // Retain the full description even if public-display cleanup removes a sentence.
         search_description: [...new Set([p.summary, tr(p.summary)])].filter(Boolean).join(" "),
         summary,
-        summary_en: shown.original ? "" : shown.text || names.en,
-        summary_original: shown.original || undefined,
+        summary_en: presentCatalog(summary) || names.en,
         category_name: names.zh,
         category_name_en: names.en,
         href: p.href,

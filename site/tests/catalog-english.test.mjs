@@ -43,17 +43,29 @@ test('reviewed English, versions, urls and real words stay intact', () => {
   for (const value of Object.values(pub)) assert.equal(repairCatalogEnglish(value), value);
 });
 
-test('missing and mixed catalog facts fail closed to the Chinese source', () => {
-  const missing = presentCatalog('无长期免费计划，仅 14 天试用');
-  assert.equal(missing.original, true);
-  assert.equal(missing.text, '无长期免费计划，仅 14 天试用');
-  const mixed = presentCatalog('按年计费，5 个席位，每用户 1GB', '按年计费，5 seats per user');
-  assert.equal(mixed.original, true);
-  assert.equal(mixed.text, '按年计费，5 个席位，每用户 1GB');
-  const plan = presentCatalog('Individual（首年促销，年付折合）');
-  assert.equal(plan.original, false);
-  assert.equal(plan.text, 'Individual (first year promotion, annual, equivalent to)');
-  assert.equal(presentCatalog('按年计费').text, 'Billed annually');
+test('existing translations stay, including imperfect English, and known joins are repaired', () => {
+  assert.equal(presentCatalog('无长期免费计划，仅 14 天试用'), '无长期免费计划，仅 14 天试用');
+  assert.equal(
+    presentCatalog('按年计费，5 个席位，每用户 1GB', '按年计费，5 seats per user'),
+    '按年计费，5 seats per user',
+  );
+  assert.equal(presentCatalog('支持格式转换'), 'Supportsformatconvert');
+  assert.equal(presentCatalog('时间线剪辑'), 'Timelineediting');
+  assert.equal(
+    presentCatalog('Individual（首年促销，年付折合）'),
+    'Individual (first year promotion, annual, equivalent to)',
+  );
+  assert.equal(presentCatalog('按年计费'), 'Billed annually');
+  const hero = presentCatalog(
+    'Individual（首年促销，年付折合） · $2.99/月',
+    'Individual（first yearpromotion，annual, equivalent to） · $2.99/mo',
+  );
+  assert.equal(hero, 'Individual (first year promotion, annual, equivalent to) · $2.99/mo');
+  for (const value of [
+    presentCatalog('无长期免费计划，仅 14 天试用'),
+    presentCatalog('支持格式转换'),
+    hero,
+  ]) assert.equal(value.includes('Chinese original'), false);
 });
 
 test('clean ASCII catalog sentences are not rewritten except known joins', () => {

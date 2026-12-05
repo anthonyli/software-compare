@@ -73,7 +73,6 @@ const listId = `${inputId}-list`;
     search_description?: string;
     summary: string;
     summary_en?: string;
-    summary_original?: boolean;
     category_name: string;
     category_name_en?: string;
     href: string;
@@ -209,9 +208,7 @@ const listId = `${inputId}-list`;
           const en = currentLang() === "en";
           const name = en ? (h.name_en || h.name) : h.name;
           const category = en ? (h.category_name_en || h.category_name) : h.category_name;
-          const blurb = en && h.summary_original
-            ? `<span class="zh-original-label">Chinese original</span> ${highlight(h.summary, q)}`
-            : highlight((en ? (h.summary_en || h.summary) : h.summary) || (en ? (h.pricing_model_en || h.pricing_model) : h.pricing_model), q);
+          const blurb = highlight((en ? (h.summary_en || h.summary) : h.summary) || (en ? (h.pricing_model_en || h.pricing_model) : h.pricing_model), q);
           return `<a href="${h.href}" class="search-hit${i === idx ? " is-active" : ""}" role="option" id="${listId}-opt-${i}" aria-selected="${i === idx ? "true" : "false"}">
           <div class="flex items-baseline justify-between gap-2">
             <span class="font-medium tracking-tight">${highlight(name, q)}</span>
