@@ -7,7 +7,10 @@ test('Mole shows free viewing and limited registry cleanup in both languages', a
     await page.getByRole('button', { name: '中文', exact: true }).click();
     await expect(page.locator('.price-panel .t-zh').filter({ hasText: '免费查看不等于可无限执行删除' })).toBeVisible();
     await expect(page.locator('.feature-list .t-zh').filter({ hasText: '不是通用注册表清理工具' })).toBeVisible();
+    await expect(page.locator('dd').filter({ hasText: '1.76.0 · 2026-12-05 18:17' })).toBeVisible();
+    await expect(page.locator('p .t-zh').filter({ hasText: 'Mac 稳定版 1.22.0' })).toBeVisible();
     await page.getByRole('button', { name: 'EN', exact: true }).click();
+    await expect(page.locator('p .t-en').filter({ hasText: 'Mac stable 1.22.0' })).toBeVisible();
     await expect(page.locator('.price-panel .t-en').filter({ hasText: 'Free viewing does not imply unlimited deletion' })).toBeVisible();
     await expect(page.locator('.feature-list .t-en').filter({ hasText: 'not a general-purpose registry cleaner' })).toBeVisible();
   }
