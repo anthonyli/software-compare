@@ -3,17 +3,19 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
 const category=read('categories/mobile-app-ui-testing.json');
-const en=read('site/src/i18n/content-en.json');
+const en={...read('site/src/i18n/content-en.json'),...read('site/src/i18n/public-content-en.json')};
 const [appium,maestro]=category.products;
 
 test('Mobile UI testing covers local Android and iOS targets without conflating drivers',()=>{
-  assert.deepEqual(category.products.map(p=>p.id),['appium','maestro-cli','detox']);
+  assert.deepEqual(category.products.map(p=>p.id),['appium','maestro-cli','detox','patrol','androidx-espresso','xctest-ui-automation']);
   for(const p of category.products){
-    assert.equal(p.open_source,true);
-    assert.equal(p.license,p.id==='detox'?'MIT':'Apache-2.0');
+    const apple=p.id==='xctest-ui-automation';
+    assert.equal(p.open_source,!apple);
+    assert.equal(p.license,apple?'随 Apple Xcode SDK 提供':p.id==='detox'?'MIT':'Apache-2.0');
     assert.deepEqual(p.prices,[]);
     assert.deepEqual(Object.keys(p.features),category.features.map(f=>f.key));
-    for(const key of ['android_emulator','android_device','ios_simulator']) assert.equal(p.features[key].value,'yes');
+    for(const key of ['android_emulator','android_device']) assert.equal(p.features[key].value,apple?'no':'yes');
+    assert.equal(p.features.ios_simulator.value,p.id==='androidx-espresso'?'no':'yes');
   }
   assert.match(appium.features.local_workflow.note,/UiAutomator2 和 XCUITest/);
   assert.equal(appium.features.ios_device.value,'yes');
@@ -46,4 +48,24 @@ test('Detox uses a pinned MIT reference and distinguishes gray-box sync and plat
   assert.match(p.features.ios_device.note, /不支持 iOS 真机/);
   assert.match(p.features.hybrid_webview.note, /应用内 WebView.*部分选择器只支持 iOS/);
   assert(p.sources.some((url) => url.endsWith('/blob/20.51.3/LICENSE')));
+});
+
+test('Espresso covers in-app Android Views without implying Compose, iOS or desktop web support',()=>{
+  const p=category.products.find(p=>p.id==='androidx-espresso');
+  assert.deepEqual(Object.values(p.features).map(f=>f.value),['yes','yes','yes','no','no','yes','yes']);
+  assert.match(en[p.features.local_workflow.note],/IdlingResource for asynchronous work/);
+  assert.match(en[p.features.hybrid_webview.note],/DOM within an app WebView, not general browser automation/);
+  assert.match(en[p.features.element_locators.note],/Compose semantics use separate testing APIs/);
+  assert.match(en[p.free_tier_limits],/separate UI Automator/);
+  assert(p.sources.some(url=>url.endsWith('/espresso/LICENSE')));
+});
+
+test('Apple XCTest UI testing keeps device signing and accessible WebView scope explicit', () => {
+  const p = category.products.find(p => p.id === 'xctest-ui-automation');
+  assert.deepEqual(p.platforms,['macOS']);
+  assert.deepEqual(Object.values(p.features).map(f=>f.value),['yes','no','no','yes','yes','partial','yes']);
+  assert.match(en[p.free_tier_limits],/expire after seven days.*rebuild and reinstall/);
+  assert.match(en[p.features.local_workflow.note],/Swift Testing unit tests do not replace/);
+  assert.match(en[p.features.hybrid_webview.note],/accessibility elements, not a general DOM/);
+  assert.match(en[p.features.element_locators.note],/accessibility identifier, label, element type/);
 });

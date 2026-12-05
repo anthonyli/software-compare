@@ -31,7 +31,8 @@ test('buyer wallets expose bilingual columns and qualified details',async({page}
     await expect(row.locator(active).filter({hasText:pair[lang==='en'?1:0]}).first()).toBeVisible();
     await expect(row.locator('p '+active)).toBeVisible();await expect(row.locator('p '+hidden)).toBeHidden();
    }
-   if(id==='dodo-payments')await expect(page.locator('.feature-list '+active).filter({hasText:'AlipayHK'})).toBeVisible();
+   if(id==='dodo-payments')await expect(page.locator('.feature-list '+active).filter({hasText:'AlipayHK'})).toContainText('HKD 4');
+   if(id==='creem')await expect(page.locator('.feature-list '+active).filter({hasText:'Alipay HK'})).toContainText(lang==='en'?'one-time payments only':'全球单次付款');
    if(id==='paypal-china')await expect(page.locator('.feature-list '+active).filter({hasText:'Braintree'})).toHaveCount(2);
   }
  }

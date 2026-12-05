@@ -14,11 +14,11 @@ export const siteConfig = {
 
 /** 首页分组：slug 必须与数据里的品类 id 一致。 */
 export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
-  { id: "cloud", name: "云服务与开发基础设施", slugs: ["transactional-email", "domain-registration", "international-payments", "web-hosting", "cdn-edge-security", "cloud-sql-databases", "backend-as-a-service"] },
+  { id: "cloud", name: "云服务与开发基础设施", slugs: ["transactional-email", "domain-registration", "international-payments", "web-hosting", "cdn-edge-security", "cloud-sql-databases", "backend-as-a-service", "web-analytics"] },
   { id: "network", name: "网络工具", slugs: ["proxy-clients", "browsers", "network-packet-analyzers", "http-debugging", "telegram-desktop-clients"] },
   { id: "lifestyle", name: "运动与户外", slugs: ["fitness-training", "cycling-tools", "outdoor-navigation"] },
   { id: "ai", name: "AI 工具", slugs: ["ai-assistants", "ai-coding", "ai-agent-workbenches", "ai-image-workflows", "ai-memory", "personal-ai-assistants"] },
-  { id: "creative", name: "设计与摄影", slugs: ["image-editors", "vector-graphics", "cad", "texture-materials", "photo-management", "desktop-publishing", "animation-3d", "animation-2d", "compositing"] },
+  { id: "creative", name: "设计与摄影", slugs: ["image-editors", "vector-graphics", "cad", "texture-materials", "photo-management", "desktop-publishing", "animation-3d", "3d-print-slicers", "animation-2d", "compositing"] },
   {
     id: "office",
     name: "办公效率",
@@ -47,7 +47,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "dev",
     name: "开发工具",
-    slugs: ["code-editors", "remote-desktop", "database-clients", "api-clients", "agent-browser-tools", "mobile-development-ides", "mobile-frameworks", "mobile-app-ui-testing", "cli-frameworks", "tui-frameworks", "terminal-emulators", "desktop-virtual-machines", "website-to-desktop"],
+    slugs: ["code-editors", "git-clients", "remote-desktop", "database-clients", "api-clients", "agent-browser-tools", "mobile-development-ides", "mobile-frameworks", "mobile-app-ui-testing", "cli-frameworks", "tui-frameworks", "terminal-emulators", "desktop-virtual-machines", "website-to-desktop"],
   },
 ];
 
@@ -71,6 +71,7 @@ export const featureLabelFull: Record<string, string> = {
 
 /** 首页与导航用的品类一字记号，纯展示，不改变数据。 */
 export const categoryMonograms: Record<string, string> = {
+  "git-clients": "支",
   "cli-frameworks": "令",
   "tui-frameworks": "端",
   "terminal-emulators": "窗",
@@ -92,6 +93,7 @@ export const categoryMonograms: Record<string, string> = {
   "transactional-email": "邮",
   "backend-as-a-service": "后",
   "web-hosting": "站",
+  "web-analytics": "析",
   "cdn-edge-security": "边",
   "cloud-sql-databases": "库",
   "international-payments": "付",
@@ -115,6 +117,7 @@ export const categoryMonograms: Record<string, string> = {
   "ai-coding": "助",
   "ai-image-workflows": "生",
   "animation-3d": "立",
+  "3d-print-slicers": "切",
   "animation-2d": "动",
   "compositing": "合",
   "database-clients": "库",
@@ -149,6 +152,7 @@ export const categoryMonograms: Record<string, string> = {
 
 /** 首页卡片色块，仅用于展示，不代表产品官方品牌色。 */
 export const categoryTints: Record<string, string> = {
+  "git-clients": "#E7EEF8",
   "cli-frameworks": "#E6F2EB",
   "tui-frameworks": "#E8EFF8",
   "terminal-emulators": "#EEEAF7",
@@ -193,6 +197,7 @@ export const categoryTints: Record<string, string> = {
   "ai-coding": "#E8F1FF",
   "ai-image-workflows": "#E8F1FF",
   "animation-3d": "#E8F1FF",
+  "3d-print-slicers": "#E9F2FC",
   "animation-2d": "#E8F1FF",
   "compositing": "#E8F1FF",
   "database-clients": "#E8F1FF",

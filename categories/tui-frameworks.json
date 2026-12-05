@@ -282,6 +282,273 @@
         "https://spectreconsole.net/console/how-to/testing-console-output/",
         "https://spectreconsole.net/cli/"
       ]
+    },
+    {
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "id": "ink",
+      "name": "Ink",
+      "official_url": "https://github.com/vadimdemedes/ink",
+      "github_url": "https://github.com/vadimdemedes/ink",
+      "platforms": [
+        "Node.js"
+      ],
+      "license": "MIT",
+      "summary": "用 React 组件开发交互式终端界面，以 Yoga 实现 Flexbox 布局；只负责终端 UI，不替代命令行参数解析器。",
+      "price_summary": "核心库免费开源，使用 MIT 许可，不需要订阅。",
+      "free_tier_limits": "Ink 8 要求 Node.js 22 或以上及 React 19.3 或以上；交互模式需要支持原始输入的终端。",
+      "features": {
+        "tui_layout": {
+          "value": "yes",
+          "note": "支持 Flexbox 布局、终端原地刷新；支持时可使用备用屏幕，退出后恢复原有终端内容。"
+        },
+        "tui_widgets": {
+          "value": "partial",
+          "note": "核心有 Box、Text 等基础组件；文本输入框和选择列表由独立组件包提供。"
+        },
+        "tui_input": {
+          "value": "partial",
+          "note": "useInput 处理键盘输入，useFocus 支持焦点；Ink 8 的 useInput 会丢弃鼠标报告，不把它当作键盘事件。"
+        },
+        "tui_testing": {
+          "value": "yes",
+          "note": "内置 renderToString 可断言静态输出；模拟输入和捕获最后一帧可用独立的 ink-testing-library。"
+        },
+        "tui_web": {
+          "value": "no",
+          "note": "Ink 8 面向 Node.js 终端流，不直接在浏览器运行。renderToString 生成终端文本，不是 HTML 页面。"
+        }
+      },
+      "sources": [
+        "https://github.com/vadimdemedes/ink/blob/v8.0.0/license",
+        "https://github.com/vadimdemedes/ink/blob/v8.0.0/package.json",
+        "https://github.com/vadimdemedes/ink/blob/v8.0.0/readme.md",
+        "https://github.com/vadimdemedes/ink/releases/tag/v8.0.0",
+        "https://github.com/vadimdemedes/ink-testing-library"
+      ]
+    },
+    {
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "id": "tview",
+      "name": "tview",
+      "official_url": "https://github.com/rivo/tview",
+      "github_url": "https://github.com/rivo/tview",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "summary": "用 Go 开发终端界面，直接组合表单、表格和树等控件；与 Bubble Tea 的消息、更新、视图模式不同。",
+      "price_summary": "框架免费开源，采用 MIT 许可，无需订阅。",
+      "free_tier_limits": "核对版本 v0.42.0 的模块声明为 Go 1.18，依赖 tcell v2.8.1；实际构建还需满足依赖的工具链要求。",
+      "features": {
+        "tui_layout": {
+          "value": "yes",
+          "note": "内置 Flex、Grid 与 Pages，可以排布控件并切换页面；由 tcell 绘制终端单元格。"
+        },
+        "tui_widgets": {
+          "value": "yes",
+          "note": "内置表单、表格、树、列表和文本区，无需另外添加控件包。"
+        },
+        "tui_input": {
+          "value": "yes",
+          "note": "处理键盘和鼠标事件；鼠标默认关闭，需调用 EnableMouse 且终端支持。"
+        },
+        "tui_testing": {
+          "value": "yes",
+          "note": "通过 Application.SetScreen 接入 tcell 的模拟屏幕，可注入输入并检查绘制内容，不需要真实终端。"
+        },
+        "tui_web": {
+          "value": "unknown",
+          "note": "官方包文档面向本地终端，没有确认浏览器运行目标；模拟屏幕是测试用，不是 Web 部署。"
+        }
+      },
+      "sources": [
+        "https://github.com/rivo/tview/blob/v0.42.0/LICENSE.txt",
+        "https://github.com/rivo/tview/blob/v0.42.0/go.mod",
+        "https://github.com/rivo/tview/blob/v0.42.0/README.md",
+        "https://pkg.go.dev/github.com/rivo/tview@v0.42.0",
+        "https://pkg.go.dev/github.com/gdamore/tcell/v2@v2.8.1#NewSimulationScreen"
+      ]
+    },
+    {
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "id": "prompt-toolkit",
+      "name": "prompt_toolkit",
+      "official_url": "https://python-prompt-toolkit.readthedocs.io/en/stable/",
+      "github_url": "https://github.com/prompt-toolkit/python-prompt-toolkit",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "BSD-3-Clause",
+      "summary": "为 Python 终端程序提供可编辑输入、历史与补全，也能搭建全屏界面；不负责解析命令行参数。",
+      "price_summary": "核心库采用 BSD-3-Clause 许可，可免费使用，无需账号或订阅。",
+      "free_tier_limits": "PyPI 的 3.0.53 需要 Python 3.10 或以上；支持 Windows、macOS 与 Linux 终端。",
+      "features": {
+        "tui_layout": {
+          "value": "yes",
+          "note": "支持单行或多行交互提示；全屏应用可用容器组合布局。"
+        },
+        "tui_widgets": {
+          "value": "yes",
+          "note": "内置文本区、按钮、选择列表与对话框；交互提示可配置输入补全和历史。"
+        },
+        "tui_input": {
+          "value": "yes",
+          "note": "支持自定义键绑定和 Emacs、Vi 编辑模式；鼠标须启用并由终端支持。"
+        },
+        "tui_testing": {
+          "value": "yes",
+          "note": "create_pipe_input 注入测试输入，DummyOutput 忽略实际输出；适合断言应用结果或编辑状态，而非比较屏幕截图。"
+        },
+        "tui_web": {
+          "value": "unknown",
+          "note": "官方文档未核实原生浏览器运行；从远端连接终端不等于在浏览器内运行。"
+        }
+      },
+      "sources": [
+        "https://github.com/prompt-toolkit/python-prompt-toolkit/blob/3.0.53/LICENSE",
+        "https://pypi.org/project/prompt_toolkit/3.0.53/",
+        "https://python-prompt-toolkit.readthedocs.io/en/stable/",
+        "https://python-prompt-toolkit.readthedocs.io/en/stable/pages/asking_for_input.html",
+        "https://python-prompt-toolkit.readthedocs.io/en/stable/pages/full_screen_apps.html",
+        "https://python-prompt-toolkit.readthedocs.io/en/stable/pages/reference.html",
+        "https://python-prompt-toolkit.readthedocs.io/en/stable/pages/advanced_topics/unit_testing.html"
+      ]
+    },
+    {
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "id": "urwid",
+      "name": "Urwid",
+      "official_url": "https://urwid.org/",
+      "github_url": "https://github.com/urwid/urwid",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "LGPL-2.1-only",
+      "summary": "用 Python 组合终端控件，构建可滚动列表、编辑表单和全屏界面；不负责解析命令行参数。",
+      "price_summary": "核心库免费开源，无需订阅。5.2.1 的包元数据标为 LGPL-2.1-only；源码文件头写明 LGPL 2.1 或更新版本。",
+      "free_tier_limits": "需要 Python 3.11 或以上。Windows 需 Windows 10 或以上，不支持启动子进程的 Terminal 控件；curses 显示后端另需依赖。",
+      "features": {
+        "tui_layout": {
+          "value": "yes",
+          "note": "支持终端重排和文本换行；可用 Columns、Pile、GridFlow 组合终端布局。"
+        },
+        "tui_widgets": {
+          "value": "yes",
+          "note": "内置滚动列表、编辑框、按钮、复选框和单选按钮。"
+        },
+        "tui_input": {
+          "value": "yes",
+          "note": "支持键盘和鼠标事件；具体行为受终端及显示后端影响。"
+        },
+        "tui_testing": {
+          "value": "yes",
+          "note": "内置 urwid.testing 的 ScriptedScreen 可输入预设键鼠事件并断言渲染结果，不需要真实终端。"
+        },
+        "tui_web": {
+          "value": "partial",
+          "note": "提供实验性服务端 Web 显示后端；浏览器显示服务端渲染结果，不在浏览器内直接运行 Python。"
+        }
+      },
+      "sources": [
+        "https://github.com/urwid/urwid/blob/5.2.1/COPYING",
+        "https://github.com/urwid/urwid/blob/5.2.1/pyproject.toml",
+        "https://github.com/urwid/urwid/blob/5.2.1/urwid/__init__.py",
+        "https://github.com/urwid/urwid/blob/5.2.1/README.rst",
+        "https://pypi.org/project/urwid/5.2.1/",
+        "https://github.com/urwid/urwid/blob/5.2.1/urwid/testing.py",
+        "https://github.com/urwid/urwid/blob/5.2.1/urwid/display/web.py",
+        "https://urwid.org/reference/display_modules.html"
+      ]
+    },
+    {
+      "id": "notcurses",
+      "name": "Notcurses",
+      "official_url": "https://notcurses.com/",
+      "github_url": "https://github.com/dankamongmen/notcurses",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "FreeBSD",
+        "DragonFly BSD"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费开源",
+      "price_summary": "核心库免费，无需订阅。主项目为 Apache-2.0，COPYRIGHT 单独列出来自 Neofetch 的 MIT 代码。",
+      "free_tier_limits": "原生库支持 Linux、macOS、Windows 10 及部分 BSD 系统。C++ 绑定为可选；位图输出视终端是否支持 Sixel、Kitty 图形等能力。",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "3.0.18",
+      "latest_release_date": "2026-12-05",
+      "summary": "用 C 的层叠字符网格搭建终端界面，也可在兼容终端显示图像；不是 ncurses 的原位替代。",
+      "features": {
+        "tui_layout": {
+          "value": "yes",
+          "note": "用 ncplane 叠放、移动和缩放字符网格，可按父子层级组织画布。"
+        },
+        "tui_widgets": {
+          "value": "yes",
+          "note": "内置菜单、选择器、多选、树、输入框和图表控件。"
+        },
+        "tui_input": {
+          "value": "yes",
+          "note": "支持键盘和鼠标事件；鼠标需调用 notcurses_mice_enable，并由终端环境提供。"
+        },
+        "tui_testing": {
+          "value": "partial",
+          "note": "上游提供 notcurses-tester 和 CTest 自测；未核实专门供下游应用模拟输入与断言整屏的测试接口。"
+        },
+        "tui_web": {
+          "value": "unknown",
+          "note": "原生终端库通过终端协议绘制；未核实浏览器内直接运行的官方后端。"
+        }
+      },
+      "collected_at": "2026-12-05",
+      "sources": [
+        "https://github.com/dankamongmen/notcurses/blob/v3.0.18/COPYRIGHT",
+        "https://github.com/dankamongmen/notcurses/blob/v3.0.18/README.md",
+        "https://github.com/dankamongmen/notcurses/releases/tag/v3.0.18",
+        "https://github.com/dankamongmen/notcurses/blob/v3.0.18/.github/workflows/ubuntu_test.yml",
+        "https://notcurses.com/notcurses_plane.3.html",
+        "https://notcurses.com/notcurses_menu.3.html",
+        "https://notcurses.com/notcurses_reader.3.html",
+        "https://notcurses.com/notcurses_input.3.html"
+      ]
     }
   ]
 }

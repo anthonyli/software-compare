@@ -1,0 +1,469 @@
+{
+  "category_slug": "git-clients",
+  "category_name_zh": "Git 图形客户端",
+  "collected_at": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "notes": "比较操作本地 Git 仓库的桌面工具，不比较代码托管平台。远程推送和拉取请求仍需对应的服务账号与仓库权限。",
+  "features": [
+    {
+      "key": "local_branches",
+      "label": "本地分支与提交"
+    },
+    {
+      "key": "partial_staging",
+      "label": "按行或片段选择提交"
+    },
+    {
+      "key": "interactive_rebase",
+      "label": "交互整理提交历史"
+    },
+    {
+      "key": "merge_conflict_resolution",
+      "label": "合并冲突处理"
+    },
+    {
+      "key": "pull_request_workflow",
+      "label": "拉取请求工作流"
+    }
+  ],
+  "products": [
+    {
+      "id": "github-desktop",
+      "name": "GitHub Desktop",
+      "official_url": "https://desktop.github.com/",
+      "github_url": "https://github.com/desktop/desktop",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "summary": "适合以 GitHub 为主的日常提交、分支同步和拉取请求，发布拉取请求时转到浏览器。",
+      "price_summary": "客户端免费，源码使用 MIT 许可证。GitHub 托管套餐另计。",
+      "free_tier_limits": "官方列出 macOS 12 起和 64 位 Windows 10 起；Linux 社区构建不属于官方支持。仓库托管和权限由远端服务决定。",
+      "prices": [],
+      "features": {
+        "local_branches": {
+          "value": "yes"
+        },
+        "partial_staging": {
+          "value": "yes",
+          "note": "可在差异中选择部分变更，提交时不必包含整个文件。"
+        },
+        "interactive_rebase": {
+          "value": "partial",
+          "note": "支持分支变基，也可独立重排、压缩提交；不把这些操作等同于完整的交互变基待办列表。"
+        },
+        "merge_conflict_resolution": {
+          "value": "partial",
+          "note": "可提示和引导解冲突；官方文档将手动内容修改交给外部编辑器或命令行等工具。"
+        },
+        "pull_request_workflow": {
+          "value": "partial",
+          "note": "可预览 GitHub 拉取请求，最终在默认浏览器填写并提交。"
+        }
+      },
+      "sources": [
+        "https://github.com/desktop/desktop/blob/development/LICENSE",
+        "https://docs.github.com/en/desktop/overview/supported-operating-systems-for-github-desktop",
+        "https://docs.github.com/en/desktop/making-changes-in-a-branch/committing-and-reviewing-changes-to-your-project-in-github-desktop",
+        "https://docs.github.com/en/desktop/managing-commits/options-for-managing-commits-in-github-desktop",
+        "https://docs.github.com/en/desktop/working-with-your-remote-repository-on-github-or-github-enterprise/syncing-your-branch-in-github-desktop",
+        "https://docs.github.com/en/desktop/working-with-your-remote-repository-on-github-or-github-enterprise/creating-an-issue-or-pull-request-from-github-desktop"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "fork-git-client",
+      "name": "Fork",
+      "official_url": "https://git-fork.com/",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "专有商业许可",
+      "pricing_model": "买断制",
+      "summary": "面向频繁整理提交的桌面 Git 客户端，带图形化交互变基、逐行暂存和内置冲突解决器。",
+      "price_summary": "官网列价 US$59.99，一次性购买，可个人或商业使用。",
+      "free_tier_limits": "可以免费试用，但长期使用需买许可证；一人可同时在最多三台 Mac 或 Windows 设备上使用。",
+      "prices": [
+        {
+          "plan": "单用户许可证",
+          "price": "59.99",
+          "currency": "USD",
+          "period": "lifetime"
+        }
+      ],
+      "features": {
+        "local_branches": {
+          "value": "yes"
+        },
+        "partial_staging": {
+          "value": "yes",
+          "note": "支持逐行暂存和取消暂存。"
+        },
+        "interactive_rebase": {
+          "value": "yes",
+          "note": "可在交互变基窗口编辑、重排和压缩提交。"
+        },
+        "merge_conflict_resolution": {
+          "value": "yes",
+          "note": "提供内置合并冲突解决器。"
+        },
+        "pull_request_workflow": {
+          "value": "partial",
+          "note": "分支菜单可启动托管平台的拉取请求流程；未核实完整的应用内提交与审核。"
+        }
+      },
+      "sources": [
+        "https://git-fork.com/",
+        "https://git-fork.com/buy",
+        "https://git-fork.com/license",
+        "https://git-fork.com/blog/",
+        "https://git-fork.com/releasenoteswin"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "git-cola",
+      "name": "Git Cola",
+      "official_url": "https://git-cola.github.io/",
+      "github_url": "https://github.com/git-cola/git-cola",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0",
+      "pricing_model": "免费开源",
+      "summary": "跨平台开源 Git 界面，适合按片段暂存、整理提交历史，以及接入自己选的合并工具。",
+      "price_summary": "项目免费开源，项目元数据将许可证标记为 GPL-2.0。",
+      "free_tier_limits": "官网提供 Windows 与 macOS 下载，并列出 Linux 包；从源码运行需要 Git、Python 和 Qt 绑定。",
+      "prices": [],
+      "features": {
+        "local_branches": {
+          "value": "yes"
+        },
+        "partial_staging": {
+          "value": "yes",
+          "note": "可暂存整个差异片段或选定行。"
+        },
+        "interactive_rebase": {
+          "value": "yes",
+          "note": "主菜单可启动交互变基，使用 Git Cola 的提交序列编辑器。"
+        },
+        "merge_conflict_resolution": {
+          "value": "partial",
+          "note": "通过 git mergetool 调用所配置的工具，不是内置合并编辑器。"
+        },
+        "pull_request_workflow": {
+          "value": "unknown",
+          "note": "官方使用文档未确认专门的拉取请求创建流程；推送分支不等于创建拉取请求。"
+        }
+      },
+      "sources": [
+        "https://git-cola.github.io/downloads.html",
+        "https://github.com/git-cola/git-cola/blob/main/pyproject.toml",
+        "https://github.com/git-cola/git-cola",
+        "https://git-cola.readthedocs.io/en/latest/git-cola.html"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "sourcetree",
+      "name": "Sourcetree",
+      "official_url": "https://www.sourcetreeapp.com/",
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "完全免费",
+      "summary": "Atlassian 的免费 Git 图形客户端，适合在 Windows 或 macOS 上看提交图、按片段暂存以及交互变基。",
+      "price_summary": "桌面客户端可免费下载；代码托管平台与外部合并工具可能另收费。",
+      "free_tier_limits": "官方提供 Windows 和 macOS 客户端，未列 Linux 版本。Atlassian 安装指南列有账号步骤；远端授权仍由托管平台决定。",
+      "prices": [],
+      "features": {
+        "local_branches": {
+          "value": "yes"
+        },
+        "partial_staging": {
+          "value": "yes",
+          "note": "可在差异视图选择单个片段暂存，不必暂存整个文件。"
+        },
+        "interactive_rebase": {
+          "value": "yes",
+          "note": "交互变基工具可重排、压缩、编辑或修改提交说明。"
+        },
+        "merge_conflict_resolution": {
+          "value": "partial",
+          "note": "可从冲突文件启动外部合并工具；不视为具备内置三方合并编辑器。"
+        },
+        "pull_request_workflow": {
+          "value": "partial",
+          "note": "发行说明列有创建拉取请求入口；未确认支持对所有托管服务在应用内提交和审核。"
+        }
+      },
+      "sources": [
+        "https://www.sourcetreeapp.com/",
+        "https://www.atlassian.com/software/sourcetree",
+        "https://www.atlassian.com/blog/development/interactive-rebase-sourcetree",
+        "https://support.atlassian.com/sourcetree/kb/viewing-file-status-of-a-repository/",
+        "https://confluence.atlassian.com/get-started-with-sourcetree/install-sourcetree-847359094.html",
+        "https://product-downloads.atlassian.com/software/sourcetree/windows/ga/ReleaseNotes_3.4.25.html",
+        "https://product-downloads.atlassian.com/software/sourcetree/ReleaseNotes/Sourcetree_4.2.19.html"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "gitbutler",
+      "name": "GitButler",
+      "official_url": "https://gitbutler.com/",
+      "github_url": "https://github.com/gitbutlerapp/gitbutler",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "FSL-1.1-MIT",
+      "pricing_model": "完全免费",
+      "summary": "可在一个工作目录里同时整理多个并行分支，把不相干的改动分开提交，不必为每项改动切换分支。",
+      "price_summary": "官方说明基本客户端免费，可不依赖其服务器执行本地工作；远端托管及可选在线服务不在免费结论内。",
+      "free_tier_limits": "当前代码可查看，FSL-1.1-MIT 限制竞争性用途；各版本公开满两年后才附加 MIT 授权。可选云端 AI 如用于生成提交说明，可能把差异发到所选服务。",
+      "prices": [],
+      "features": {
+        "local_branches": {
+          "value": "yes",
+          "note": "可把多个分支放在同一工作目录，Git 中体现为工作区合并提交，不是多个独立工作树。"
+        },
+        "partial_staging": {
+          "value": "partial",
+          "note": "可选择改动提交；官方明确在 CLI 和 TUI 支持按差异片段选择，未确认桌面端逐行选择。"
+        },
+        "interactive_rebase": {
+          "value": "partial",
+          "note": "可拖拽重排、压缩和拆分提交，客户端自动重写相关历史；不是传统交互变基待办列表。"
+        },
+        "merge_conflict_resolution": {
+          "value": "partial",
+          "note": "可打开冲突提交的编辑模式并保存修正；未确认提供内置三方合并编辑器。"
+        },
+        "pull_request_workflow": {
+          "value": "yes",
+          "note": "连接 GitHub 后，可在客户端创建对应分支或堆叠分支的拉取请求，仍需远端授权。"
+        }
+      },
+      "sources": [
+        "https://docs.gitbutler.com/releases",
+        "https://docs.gitbutler.com/parallel-branches",
+        "https://docs.gitbutler.com/gitbutler-tui",
+        "https://docs.gitbutler.com/features/branch-management/commits",
+        "https://docs.gitbutler.com/features/branch-management/merging",
+        "https://docs.gitbutler.com/features/branch-management/stacked-branches",
+        "https://docs.gitbutler.com/guide",
+        "https://blog.gitbutler.com/opening-up-gitbutler",
+        "https://github.com/gitbutlerapp/gitbutler/blob/master/LICENSE.md"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "gitkraken-desktop",
+      "name": "GitKraken Desktop",
+      "official_url": "https://www.gitkraken.com/git-client",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "summary": "带提交图、片段暂存、可视化变基和内置合并工具的跨平台 Git 客户端。免费档与私有远端的授权不同。",
+      "price_summary": "Community 档免费，支持本地仓库与公开远端；访问私有远端需付费方案。高级试用不等于永久免费。",
+      "free_tier_limits": "免费档的 GitHub 集成只支持公开仓库。客户端可创建或查看拉取请求，某些审阅操作会转到 GitKraken.dev；是否能操作还取决于仓库权限。",
+      "prices": [
+        {
+          "plan": "Community（本地与公开远端）",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_branches": {
+          "value": "yes",
+          "note": "图形界面可以创建本地分支并暂存、提交和合并。"
+        },
+        "partial_staging": {
+          "value": "yes",
+          "note": "可从差异视图暂存或撤销暂存选定的片段。"
+        },
+        "interactive_rebase": {
+          "value": "yes",
+          "note": "可视化交互变基可编辑、重排、压缩或移除提交；不对合并提交提供这项交互。"
+        },
+        "merge_conflict_resolution": {
+          "value": "yes",
+          "note": "提供图形合并工具，可选择冲突两侧的内容；所用仓库仍受套餐访问范围限制。"
+        },
+        "pull_request_workflow": {
+          "value": "yes",
+          "note": "连接 GitHub 后可在桌面端创建和查看拉取请求，免费档只限公开仓库。"
+        }
+      },
+      "sources": [
+        "https://www.gitkraken.com/git-client",
+        "https://www.gitkraken.com/pricing",
+        "https://www.gitkraken.com/download",
+        "https://help.gitkraken.com/gitkraken-desktop/guide/",
+        "https://help.gitkraken.com/gitkraken-desktop/staging/",
+        "https://help.gitkraken.com/gitkraken-desktop/interactive-rebase/",
+        "https://help.gitkraken.com/gitkraken-desktop/branching-and-merging/",
+        "https://help.gitkraken.com/gitkraken-desktop/github-gitkraken-desktop/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "smartgit",
+      "name": "SmartGit",
+      "official_url": "https://www.smartgit.dev/",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "summary": "带暂存区编辑、交互变基和三栏冲突解决器的跨平台 Git 客户端。免费许可看使用资格，而不只看仓库是不是公开。",
+      "price_summary": "合资格非商业用途可注册免费许可。日常专业或商业使用有订阅及永久授权选项，不视为通用免费。",
+      "free_tier_limits": "Hobby 适用个人无偿非商业用途，需注册，不含自建托管平台的企业集成。教育许可需学校邮箱；开源及慈善免费许可需按用途核验资格。",
+      "prices": [
+        {
+          "plan": "合资格非商业许可",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_branches": {
+          "value": "yes",
+          "note": "可在工作树或提交历史界面创建和操作本地分支。"
+        },
+        "partial_staging": {
+          "value": "yes",
+          "note": "可暂存文件中的一个或多个差异片段，也可通过暂存区编辑器检查调整。"
+        },
+        "interactive_rebase": {
+          "value": "yes",
+          "note": "提供交互变基界面和提交重排；发生冲突时可解决后继续，也可中止。"
+        },
+        "merge_conflict_resolution": {
+          "value": "yes",
+          "note": "内置三栏 Conflict Solver，可检查和编写合并结果。"
+        },
+        "pull_request_workflow": {
+          "value": "partial",
+          "note": "托管平台集成提供创建入口和应用内评论、审阅；创建可在托管平台的网页完成，不等同于全程在客户端。"
+        }
+      },
+      "sources": [
+        "https://www.smartgit.dev/pricing/",
+        "https://www.smartgit.dev/download/",
+        "https://docs.smartgit.dev/latest/manual/gui/stage-unstage-index-editor",
+        "https://docs.smartgit.dev/latest/manual/gui/branch/rebase",
+        "https://docs.smartgit.dev/latest/manual/gui/branch/merge",
+        "https://docs.smartgit.dev/latest/how-tos/workflows/how-to-resolve-conflicts",
+        "https://docs.smartgit.dev/latest/manual/gui/reviews/pull-requests",
+        "https://docs.smartgit.dev/latest/manual/integrations/hosting/github"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "tortoisegit",
+      "name": "TortoiseGit",
+      "official_url": "https://tortoisegit.org/",
+      "github_url": "https://github.com/TortoiseGit/TortoiseGit",
+      "platforms": [
+        "Windows"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0",
+      "pricing_model": "完全免费",
+      "summary": "把 Git 操作放进 Windows 资源管理器右键菜单的开源客户端，可直接查看文件状态、提交和管理分支。",
+      "price_summary": "完全免费，可用于个人和商业环境。",
+      "free_tier_limits": "仅支持 Windows 10 及以上，需另装 Git，官方推荐 Git for Windows。安装需要管理员权限和 Visual C++ 运行库。",
+      "prices": [
+        {
+          "plan": "个人与商用",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_branches": {
+          "value": "yes",
+          "note": "在资源管理器右键菜单打开相关对话框，可创建本地分支、切换、提交与合并。"
+        },
+        "partial_staging": {
+          "value": "partial",
+          "note": "片段暂存需开启实验功能，可按差异块或行选择，不是默认工作流。"
+        },
+        "interactive_rebase": {
+          "value": "yes",
+          "note": "交互式变基支持选取、跳过、编辑或压缩提交；保留合并提交时，重新排序受限。"
+        },
+        "merge_conflict_resolution": {
+          "value": "yes",
+          "note": "随附三栏 TortoiseGitMerge，可查看两边的变更并编辑解决冲突。"
+        },
+        "pull_request_workflow": {
+          "value": "unknown",
+          "note": "Request Pull 生成请求合入的文本摘要，不等于在 GitHub 等托管平台创建或审阅 PR。未核实应用内托管平台 PR 流程。"
+        }
+      },
+      "sources": [
+        "https://tortoisegit.org/about/",
+        "https://tortoisegit.org/docs/tortoisegit/tgit-intro-install.html",
+        "https://github.com/TortoiseGit/TortoiseGit",
+        "https://github.com/TortoiseGit/TortoiseGit/blob/master/src/Resources/TortoiseProcENG.rc",
+        "https://gitlab.com/tortoisegit/tortoisegit/-/blob/c0b22a9c3ab6d4337020e370de4074576457845a/Languages/Tortoise_sl.po",
+        "https://tortoisegit.org/docs/tortoisegit/tgit-dug-rebase.html",
+        "https://tortoisegit.org/docs/tortoisegitmerge/tmerge-dug-conflicts.html",
+        "https://tortoisegit.org/docs/tortoisegit/tgit-dug-patch.html#tgit-dug-patch-request-pull"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    }
+  ]
+}

@@ -467,6 +467,240 @@
         "https://github.com/sonosaurus/sonobus/blob/1.7.2/LICENSE",
         "https://github.com/sonosaurus/sonobus/blob/1.7.2/LICENSE_EXCEPTION"
       ]
+    },
+    {
+      "id": "apple-voice-memos",
+      "name": "Apple Voice Memos",
+      "official_url": "https://apps.apple.com/us/app/voice-memos/id1069512134",
+      "github_url": null,
+      "platforms": [
+        "macOS",
+        "iOS",
+        "iPadOS",
+        "watchOS"
+      ],
+      "open_source": false,
+      "license": "随 Apple 系统提供",
+      "pricing_model": "免费",
+      "price_summary": "语音备忘录本身免费；使用 iCloud 同步时受账户存储空间限制。",
+      "summary": "Apple 的麦克风录音工具，适合录语音、讲座或随手捕捉想法。可裁剪、替换片段和分享。",
+      "free_tier_limits": "同一 Apple 账户启用语音备忘录的 iCloud 同步后，录音会在支持设备上更新；其他设备录制的内容不会出现在 Apple Watch 上。Mac 可将录音拖到访达另存副本。",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "collected_at": "2026-12-01",
+      "features": {
+        "microphone": {
+          "value": "yes",
+          "note": "使用设备麦克风、兼容耳机或外接麦克风；Mac 录立体声需立体声输入。"
+        },
+        "app_audio": {
+          "value": "unknown",
+          "note": "官方录音指南以麦克风为输入，未确认可独立选择其他应用的音频。"
+        },
+        "system_audio": {
+          "value": "unknown",
+          "note": "未确认可直接录制全部系统声音；外接输入不是系统音频采集。"
+        },
+        "broadcast": {
+          "value": "no",
+          "note": "可分享已录制文件，不提供直播推流。"
+        }
+      },
+      "sources": [
+        "https://apps.apple.com/us/app/voice-memos/id1069512134",
+        "https://support.apple.com/en-euro/guide/voice-memos/vmaa4b813415/4.0/mac/27",
+        "https://support.apple.com/en-ie/guide/voice-memos/vmac7e39c22e/mac",
+        "https://support.apple.com/en-ie/guide/voice-memos/vma6cc4d0571/mac",
+        "https://support.apple.com/en-sg/108306"
+      ]
+    },
+    {
+      "id": "windows-sound-recorder",
+      "name": "Windows Sound Recorder",
+      "official_url": "https://support.microsoft.com/en-us/windows/apps/sound-recorder-app-for-windows-faq",
+      "github_url": null,
+      "platforms": [
+        "Windows"
+      ],
+      "open_source": false,
+      "license": "随 Microsoft Windows 提供",
+      "pricing_model": "免费",
+      "price_summary": "Microsoft Store 提供免费下载；录音应用不按时长订阅。",
+      "summary": "Windows 11 录音机，用于从麦克风录音、暂停、继续、重命名和分享。",
+      "free_tier_limits": "Microsoft 官方 FAQ 列明每个录音文件最多三小时；录音保存在应用中，卸载会删除录音。重要音频先分享或复制备份。",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "collected_at": "2026-12-01",
+      "features": {
+        "microphone": {
+          "value": "yes",
+          "note": "需要开启 Windows 的应用麦克风访问权限。"
+        },
+        "app_audio": {
+          "value": "unknown",
+          "note": "官方 FAQ 未确认按应用选择声音来源。"
+        },
+        "system_audio": {
+          "value": "unknown",
+          "note": "设备输入与全部系统声音不是一回事，未确认内置系统声音录制。"
+        },
+        "broadcast": {
+          "value": "no",
+          "note": "支持分享已有录音，不提供直播推流。"
+        }
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/windows/apps/sound-recorder-app-for-windows-faq",
+        "https://apps.microsoft.com/detail/9wzdncrfhwkn?gl=US&hl=en-US",
+        "https://support.microsoft.com/en-us/windows/hardware/drivers/fix-microphone-problems"
+      ]
+    },
+    {
+      "id": "fossify-voice-recorder",
+      "name": "Fossify Voice Recorder",
+      "official_url": "https://github.com/FossifyOrg/Voice-Recorder",
+      "github_url": "https://github.com/FossifyOrg/Voice-Recorder",
+      "platforms": [
+        "Android"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "免费开源",
+      "summary": "轻量 Android 麦克风录音器，支持离线使用、文件命名和快速录音小组件。",
+      "price_summary": "源码和 F-Droid 版本免费；官方仓库说明可离线运行且无广告。",
+      "free_tier_limits": "F-Droid 1.7.5 需要 Android 8.0 或更新版本，该渠道标记为 Beta。不是系统声音采集工具。",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "1.7.5",
+      "latest_release_date": null,
+      "collected_at": "2026-12-01",
+      "features": {
+        "microphone": {
+          "value": "yes",
+          "note": "使用 Android 设备麦克风；可用桌面小组件开始录音。"
+        },
+        "app_audio": {
+          "value": "unknown",
+          "note": "未确认可单独选择其他应用的播放音频。"
+        },
+        "system_audio": {
+          "value": "unknown",
+          "note": "公开说明主要是麦克风录音，未确认内置系统播放音频采集。"
+        },
+        "broadcast": {
+          "value": "no",
+          "note": "侧重离线录音，不提供直播推流。"
+        }
+      },
+      "sources": [
+        "https://github.com/FossifyOrg/Voice-Recorder",
+        "https://github.com/FossifyOrg/Voice-Recorder/releases/tag/1.7.5",
+        "https://f-droid.org/packages/org.fossify.voicerecorder/"
+      ]
+    },
+    {
+      "id": "dimowner-audio-recorder",
+      "name": "Audio Recorder (Dimowner)",
+      "official_url": "https://github.com/Dimowner/AudioRecorder",
+      "github_url": "https://github.com/Dimowner/AudioRecorder",
+      "platforms": [
+        "Android"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费开源",
+      "summary": "Android 开源录音器，支持麦克风、M4A 和 WAV；开发者 v2.5.0 新增受 Android 限制的播放音频采集。",
+      "price_summary": "源码与 F-Droid 构建免费；不同分发渠道的版本和功能可能不同。",
+      "free_tier_limits": "上游 v2.5.0 已添加系统播放音频模式；F-Droid 当前推荐 2.5.0。旧版不应视作有相同功能，普通录音与播放音频采集的系统要求不同。",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "v2.5.0",
+      "latest_release_date": null,
+      "collected_at": "2026-12-01",
+      "features": {
+        "microphone": {
+          "value": "yes",
+          "note": "普通录音可用设备麦克风，可设采样率和单声道或立体声。"
+        },
+        "app_audio": {
+          "value": "unknown",
+          "note": "未核实可在应用界面单独选定某个播放应用。"
+        },
+        "system_audio": {
+          "value": "partial",
+          "note": "v2.5.0 通过 Android 播放采集机制录制允许捕捉的声音。该机制需要 Android 10 起的系统接口与用户同意，不能录所有应用或受保护音频。"
+        },
+        "broadcast": {
+          "value": "no",
+          "note": "保存和分享录音文件，不提供直播推送。"
+        }
+      },
+      "sources": [
+        "https://github.com/Dimowner/AudioRecorder",
+        "https://github.com/Dimowner/AudioRecorder/releases/tag/v2.5.0",
+        "https://github.com/Dimowner/AudioRecorder/blob/v2.5.0/app/src/main/AndroidManifest.xml",
+        "https://f-droid.org/packages/com.dimowner.audiorecorder/",
+        "https://developer.android.com/media/platform/av-capture"
+      ]
+    },
+    {
+      "id": "cleanfeed",
+      "name": "Cleanfeed",
+      "official_url": "https://cleanfeed.net/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "专有软件；使用须遵守厂商条款",
+      "pricing_model": "免费增值",
+      "summary": "浏览器里的远程访谈录音工具。主持端实时录下听到的声音并下载到本地；不同于让嘉宾各自在设备上录一份再上传。",
+      "price_summary": "Lite 免费且允许商用。官方美元页面同时显示多档 Pro 价格，适用地区和准确年付总额未确认；不把最低显示价当作通用价。",
+      "free_tier_limits": "Lite 允许最多 2 位嘉宾、不设录音时长上限（受浏览器与磁盘空间限制），远程声道为单声道。嘉宾无需账户；独立分轨需 Pro 或 Cinema。",
+      "prices": [
+        {
+          "plan": "基础版（Lite）",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "collected_at": "2026-12-05",
+      "features": {
+        "microphone": {
+          "value": "yes",
+          "note": "主持人和嘉宾可使用受支持的浏览器录麦克风；桌面 Chrome（macOS/Windows）及 Linux Chromium 为官方推荐。iPhone/iPad 的 Safari 仅可作嘉宾，且为测试版。"
+        },
+        "app_audio": {
+          "value": "partial",
+          "note": "可把其他应用的声音通过 Loopback、BlackHole 或 Virtual Audio Cable 等额外工具接成输入，不是内置的按应用采集。"
+        },
+        "system_audio": {
+          "value": "unknown",
+          "note": "不是原生全系统录音器；官方说明的是选择输入设备或使用外部音频路由，没有确认浏览器可直接录全部系统声音。"
+        },
+        "broadcast": {
+          "value": "paid",
+          "note": "Pro 有把外场实时音频送回电台工作室的官方流程；辅助输出可另接调音台或应用，不等于内置公开直播平台。"
+        }
+      },
+      "sources": [
+        "https://cleanfeed.net/pricing",
+        "https://cleanfeed.net/browser-compatibility",
+        "https://cleanfeed.net/knowledge/joining-as-a-guest",
+        "https://cleanfeed.net/knowledge/your-first-session",
+        "https://cleanfeed.net/knowledge/recording-to-separate-tracks",
+        "https://cleanfeed.net/faq",
+        "https://cleanfeed.net/knowledge/live-outside-broadcast",
+        "https://cleanfeed.net/privacy"
+      ]
     }
   ]
 }

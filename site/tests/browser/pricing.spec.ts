@@ -29,12 +29,38 @@ for (const locale of ['zh', 'en'] as const) {
   });
 }
 
-test('UU Remote table and detail preserve freemium without invented prices', async ({ page }) => {
+test('UU Remote keeps freemium and displays scoped mainland China iOS subscriptions', async ({ page }) => {
   await page.goto('/c/remote-desktop/');
   const row = page.locator('#matrix [data-product-id="uu-remote"]');
   await expect(row).toContainText('免费增值');
   await expect(row).not.toContainText('完全免费');
   await page.goto('/p/remote-desktop/uu-remote/');
   await expect(page.locator('main')).toContainText('免费增值');
-  await expect(page.locator('main')).toContainText('付费会员和增值服务');
+  const main = page.locator('main');
+  await expect(main).toContainText('中国大陆 iOS App Store');
+  await expect(main.getByRole('row').filter({ hasText: 'VIP（中国大陆 iOS，自动续费）' }).filter({ hasText: '¥24' })).toHaveCount(1);
+  await expect(main.getByRole('row').filter({ hasText: 'SVIP（中国大陆 iOS，自动续费）' })).toContainText('¥88');
+  await expect(main.getByRole('row').filter({ hasText: 'SVIP 7 天差旅包' })).toContainText('¥30');
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await expect(main).toContainText('Freemium');
+  await expect(main).toContainText('mainland China iOS App Store lists auto-renewing VIP at CNY 24/month and SVIP at CNY 88/month');
+  await expect(main.getByRole('row').filter({ hasText: 'VIP (mainland China iOS, auto-renewing)' }).filter({ hasText: '¥24' })).toHaveCount(1);
+  await expect(main.getByRole('row').filter({ hasText: 'SVIP (mainland China iOS, auto-renewing)' })).toContainText('¥88');
+  await expect(main.getByRole('row').filter({ hasText: 'SVIP 7-day travel pack' })).toContainText('¥30');
+});
+
+test('screen recorder detail pages distinguish annual billing, FocuSee 2.x access and Pro links', async ({ page }) => {
+  await page.goto('/p/screen-recorders/focusee/');
+  const main = page.locator('main');
+  await expect(main.getByRole('row').filter({ hasText: 'Standard 年付' })).toContainText('$49.99');
+  await expect(main.getByRole('row').filter({ hasText: 'Standard 月付' })).toContainText('$19.99');
+  await expect(main.getByRole('row').filter({ hasText: 'Advanced 2.x 买断' })).toContainText('有效期一年');
+  await page.goto('/p/screen-recorders/screen-studio/');
+  await expect(main.getByRole('row').filter({ hasText: 'Personal 年付' })).toContainText('$108');
+  await expect(main.getByRole('row').filter({ hasText: 'Personal 月付' })).toContainText('$29');
+  await page.goto('/p/screen-recorders/screenity/');
+  await expect(main.getByRole('row').filter({ hasText: 'Screenity Pro' })).toContainText('$120');
+  await expect(main).toContainText('保持公开 90 天');
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await expect(main).toContainText('links remain public for 90 days');
 });

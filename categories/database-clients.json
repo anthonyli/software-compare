@@ -517,8 +517,8 @@
       "prices": [],
       "free_tier_limits": "各引擎与驱动能力不同，数据编辑取决于可识别行和数据库权限；Web 文件路径属于服务器。启用 AI 或 MCP 前核对目标、权限及传出的上下文，不把开源等同完全离线或自动只读。",
       "github_stars": null,
-      "latest_release": null,
-      "latest_release_date": null,
+      "latest_release": "v0.6.76",
+      "latest_release_date": "2026-11-28",
       "maintenance_status": null,
       "summary": "跨平台数据库客户端，提供 SQL 查询、数据网格、结构查看及导入导出，可选择桌面或自托管 Web。",
       "features": {
@@ -526,13 +526,16 @@
           "value": "yes"
         },
         "data_edit": {
-          "value": "yes"
+          "value": "yes",
+          "note": "桌面版 v0.6.76 可把已应用的筛选和排序保存为该表的默认值，普通重开自动应用，也可清除。默认值保存在当前客户端，按连接和表隔离；带显式条件的跳转优先。"
         },
         "multi_engine": {
-          "value": "yes"
+          "value": "yes",
+          "note": "除了 SQL 数据库，还提供独立的 MongoDB 工作区，按集合与文档组织，支持表格和完整 JSON 查看及编辑；旧版驱动的管理和写入能力可能较少。"
         },
         "import_export": {
-          "value": "yes"
+          "value": "yes",
+          "note": "MongoDB 集合支持 CSV、JSON、NDJSON 和 BSON 导入，导出为 CSV、NDJSON 或 BSON，不支持 JSON 数组导出。集合级 BSON 不包含索引等元数据。"
         }
       },
       "sources": [
@@ -543,9 +546,204 @@
         "https://dbxio.com/en/docs/data-grid",
         "https://dbxio.com/en/docs/table-import",
         "https://dbxio.com/en/docs/database-export",
-        "https://dbxio.com/en/docs/ai-assistant"
+        "https://dbxio.com/en/docs/ai-assistant",
+        "https://github.com/t8y2/dbx/releases/tag/v0.6.76",
+        "https://github.com/t8y2/dbx/pull/15772",
+        "https://dbxio.com/en/docs/mongodb"
       ],
-      "collected_at": "2026-11-19"
+      "collected_at": "2026-11-30",
+      "latest_release_date_note": "GitHub 桌面版发行页日期，不代表 Web 镜像或工具包版本。"
+    },
+    {
+      "id": "dbgate-community",
+      "name": "DbGate Community",
+      "official_url": "https://www.dbgate.io/download-community/",
+      "github_url": "https://github.com/dbgate/dbgate",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "collected_at": "2026-11-30",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "支持 SQL 和 NoSQL 的数据库客户端，可用桌面版，也可用 Docker 或 npm 自建 Web 版。",
+      "price_summary": "Community 免费开源，可用于商业场景；Premium 和 Team Premium 是独立付费版。",
+      "prices": [],
+      "free_tier_limits": "社区版可选的 DbGate Cloud 同步最多保存 5 个连接或文件。此额度属于云同步，不是本地连接上限。高级批量导入导出、编辑查询结果及部分云引擎属于付费版。",
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": "可在受支持的 SQL 引擎中执行查询；图形查询设计器属于付费版。"
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": "社区版可编辑表数据；直接编辑任意查询结果属于付费功能。"
+        },
+        "multi_engine": {
+          "value": "yes",
+          "note": "支持 PostgreSQL、MySQL、SQLite、MongoDB 和 Redis 等；不把 Premium 的额外引擎算入社区版。"
+        },
+        "import_export": {
+          "value": "yes",
+          "note": "支持基础导入导出；高级配置和批量能力依版本区分。"
+        }
+      },
+      "sources": [
+        "https://docs.dbgate.io/dbgate/",
+        "https://github.com/dbgate/dbgate/blob/master/LICENSE",
+        "https://github.com/dbgate/dbgate/blob/master/README.md",
+        "https://docs.dbgate.io/dbgate/working-with-data/export-import/index.html",
+        "https://www.dbgate.io/compare/"
+      ]
+    },
+    {
+      "id": "adminer",
+      "name": "Adminer",
+      "official_url": "https://www.adminer.org/en/",
+      "github_url": "https://github.com/vrana/adminer",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0 OR GPL 2.0",
+      "pricing_model": "免费开源",
+      "collected_at": "2026-11-30",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "轻量数据库管理工具，有可自托管的单 PHP 文件，也有附带 PHP 的 Windows、macOS 和 Linux 分发。",
+      "price_summary": "Adminer 本体免费，商业及非商业使用均可；可选择 Apache 2.0 或 GPL 2.0 许可证。",
+      "prices": [],
+      "free_tier_limits": "自托管浏览器版需自行提供 PHP 环境及对应数据库连接；桌面分发已带 PHP。数据库账号、服务器和部分插件所需外部服务不包含在工具中。",
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": "可从输入框或 SQL 文件执行命令，操作受数据库账号权限限制。"
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": "可浏览、插入、更新和删除记录，具体能力依引擎和权限而定。"
+        },
+        "multi_engine": {
+          "value": "yes",
+          "note": "官方列出 MySQL、MariaDB、PostgreSQL、CockroachDB、SQLite、SQL Server 和 Oracle；MongoDB、Redis 等走插件。"
+        },
+        "import_export": {
+          "value": "yes",
+          "note": "支持执行导入的 SQL 文件，并可导出 SQL 或 CSV；用 CSV 建表另有插件。"
+        }
+      },
+      "sources": [
+        "https://www.adminer.org/en/",
+        "https://github.com/vrana/adminer/blob/main/LICENSE",
+        "https://www.adminer.org/en/plugins/"
+      ]
+    },
+    {
+      "id": "navicat-premium-lite",
+      "name": "Navicat Premium Lite",
+      "official_url": "https://www.navicat.com/en/products/navicat-premium-lite",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费（组织限额）",
+      "collected_at": "2026-11-30",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "桌面数据库客户端，适合在一个界面查询、编辑 SQL 数据库及 MongoDB、Redis。",
+      "price_summary": "Lite 版可免费用于商业和非商业场景；每个组织最多 5 个免费用户账户。",
+      "free_tier_limits": "5 个账户是组织用户限额，不是数据库连接数。结构同步、数据同步和跨服务器数据传输工具不包含在 Lite 版。",
+      "prices": [],
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": "内置 SQL 编辑器，可编写和运行查询。"
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": "有关系数据库表格编辑，以及 MongoDB 和 Redis 的专用数据编辑器。"
+        },
+        "multi_engine": {
+          "value": "yes",
+          "note": "官网列出 MySQL、MariaDB、PostgreSQL、SQL Server、Oracle、Snowflake，以及 MongoDB、Redis。"
+        },
+        "import_export": {
+          "value": "yes",
+          "note": "支持 TXT、CSV、XML 和 JSON；功能矩阵未将 Excel 导入或导出列入 Lite。"
+        }
+      },
+      "sources": [
+        "https://www.navicat.com/en/products/navicat-premium-lite",
+        "https://help.navicat.com/hc/en-us/articles/34528864643609-Is-Navicat-Premium-Lite-can-be-used-in-commercial",
+        "https://www.navicat.com/en/products/navicat-premium-feature-matrix",
+        "https://www.navicat.com/en/download/navicat-premium-lite"
+      ]
+    },
+    {
+      "id": "mongodb-compass",
+      "name": "MongoDB Compass",
+      "official_url": "https://www.mongodb.com/docs/compass/",
+      "github_url": "https://github.com/mongodb-js/compass",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "SSPL-1.0",
+      "pricing_model": "免费，源码可查看",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-30",
+      "summary": "MongoDB 官方桌面客户端，支持文档浏览与编辑、聚合管道和可视化查询计划。可连接本地 MongoDB 或 Atlas。",
+      "price_summary": "客户端免费，源码采用 SSPL v1，不属于 OSI 认可的开源许可。数据库托管另计，不因客户端免费而免费。",
+      "free_tier_limits": "Isolated 版保留文档编辑、聚合和内置 shell，不含 AI、错误报告和使用统计或自动更新。只读界面选项不限制 shell 权限；需用数据库的 read 角色落实只读。",
+      "features": {
+        "sql": {
+          "value": "no",
+          "note": "使用 MongoDB 查询条件和聚合管道，不提供通用 SQL 编辑器。"
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": "可插入、编辑及删除文档，实际能否写入取决于数据库用户权限。"
+        },
+        "multi_engine": {
+          "value": "no",
+          "note": "只比较 MongoDB 本地或 Atlas 部署，不支持多种数据库引擎。"
+        },
+        "import_export": {
+          "value": "yes",
+          "note": "支持集合级 CSV 和 JSON 导入导出；官方明确说不能代替数据库备份。"
+        }
+      },
+      "sources": [
+        "https://www.mongodb.com/docs/compass/",
+        "https://www.mongodb.com/docs/compass/editions/",
+        "https://www.mongodb.com/docs/compass/import-export/",
+        "https://github.com/mongodb-js/compass/blob/main/LICENSE",
+        "https://opensource.org/blog/the-sspl-is-not-an-open-source-license"
+      ]
     }
   ]
 }

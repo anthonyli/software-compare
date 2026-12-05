@@ -4,7 +4,7 @@ import fs from 'node:fs';
 
 const read = path => JSON.parse(fs.readFileSync(new URL('../../' + path, import.meta.url), 'utf8'));
 const category = read('categories/tui-frameworks.json');
-const translations = read('site/src/i18n/content-en.json');
+const translations = { ...read('site/src/i18n/content-en.json'), ...read('site/src/i18n/public-content-en.json') };
 
 test('TUI list separates core support from companion packages and backends', () => {
   assert.equal(category.category_slug, 'tui-frameworks');
@@ -17,17 +17,21 @@ test('TUI list separates core support from companion packages and backends', () 
     ['textual', ['yes', 'yes', 'yes', 'yes', 'partial'], /Python \^3\.9/, /v8\.2\.8/],
     ['terminal-gui', ['yes', 'yes', 'yes', 'yes', 'unknown'], /\.NET 10/, /v2\.6\.0/],
     ['spectre-console', ['yes', 'yes', 'partial', 'yes', 'unknown'], /\.NET 8\.0.*\.NET Standard 2\.0/, /\/0\.57\.2\//],
+    ['ink', ['yes', 'partial', 'partial', 'yes', 'no'], /Node\.js 22.*React 19\.3/, /v8\.0\.0/],
+    ['tview', ['yes', 'yes', 'yes', 'yes', 'unknown'], /Go 1\.18.*tcell v2\.8\.1/, /v0\.42\.0/],
+    ['prompt-toolkit', ['yes', 'yes', 'yes', 'yes', 'unknown'], /Python 3\.10/, /3\.0\.53/, 'BSD-3-Clause'],
+    ['urwid', ['yes', 'yes', 'yes', 'yes', 'partial'], /Python 3\.11.*Windows 10/, /\/5\.2\.1\//, 'LGPL-2.1-only'],
   ];
-  assert.equal(category.products.length, expected.length);
-  for (const [i, [id, statuses, runtime, version]] of expected.entries()) {
+  assert.equal(category.products.length, expected.length + 1);
+  for (const [i, [id, statuses, runtime, version, license = 'MIT']] of expected.entries()) {
     const product = category.products[i];
     assert.equal(product.id, id);
     assert.equal(product.open_source, true);
-    assert.equal(product.license, 'MIT');
+    assert.equal(product.license, license);
     assert.equal(product.github_stars, null);
     assert.equal(product.latest_release, null);
     assert.match(product.free_tier_limits, runtime);
-    assert(product.sources.some(source => version.test(source) && /\/LICENSE(?:\.md)?$/.test(source)));
+    assert(product.sources.some(source => version.test(source) && /\/(?:LICENSE(?:\.(?:md|txt))?|COPYING)$/i.test(source)));
     assert.deepEqual(Object.keys(product.features), cells);
     assert.deepEqual(cells.map(key => product.features[key].value), statuses);
   }
@@ -52,4 +56,53 @@ test('TUI feature labels, notes and product descriptions have English translatio
     assert.equal(typeof translations[key], 'string', key);
     assert.doesNotMatch(translations[key], /[\u4e00-\u9fff]/, key);
   }
+});
+
+test('Ink keeps keyboard, static rendering and browser support separate', () => {
+  const ink = category.products.find(p => p.id === 'ink');
+  assert.match(ink.summary, /React.*Yoga.*不替代命令行参数解析器/);
+  assert.match(ink.features.tui_widgets.note, /独立组件包/);
+  assert.match(ink.features.tui_input.note, /useInput.*鼠标报告/);
+  assert.match(ink.features.tui_testing.note, /renderToString.*独立的 ink-testing-library/);
+  assert.match(ink.features.tui_web.note, /不是 HTML 页面/);
+});
+
+test('tview separates widgets and mouse setup from terminal-free tests', () => {
+  const p = category.products.find(product => product.id === 'tview');
+  assert.match(p.features.tui_widgets.note, /表单、表格、树、列表/);
+  assert.match(p.features.tui_input.note, /鼠标默认关闭.*EnableMouse.*终端支持/);
+  assert.match(p.features.tui_testing.note, /Application\.SetScreen.*tcell.*模拟屏幕/);
+  assert.equal(p.features.tui_web.value, 'unknown');
+});
+
+test('prompt_toolkit distinguishes prompts, layouts and terminal-free input tests', () => {
+  const p = category.products.find(product => product.id === 'prompt-toolkit');
+  assert.match(p.summary, /历史与补全.*全屏界面.*不负责解析命令行参数/);
+  assert.match(p.features.tui_input.note, /鼠标须启用并由终端支持/);
+  assert.match(p.features.tui_testing.note, /create_pipe_input.*DummyOutput/);
+  assert.equal(p.features.tui_web.value, 'unknown');
+});
+
+test('Urwid separates Python and Windows limits, licensing metadata and server-rendered Web display', () => {
+  const p = category.products.find(product => product.id === 'urwid');
+  assert.match(p.price_summary, /包元数据标为 LGPL-2\.1-only；源码文件头写明 LGPL 2\.1 或更新版本/);
+  assert.match(p.free_tier_limits, /Windows 10.*不支持启动子进程的 Terminal 控件/);
+  assert.match(p.features.tui_testing.note, /ScriptedScreen.*不需要真实终端/);
+  assert.match(p.features.tui_web.note, /服务端渲染结果，不在浏览器内直接运行 Python/);
+});
+
+test('Notcurses keeps native terminal support, upstream tests and its license distinct', () => {
+  const entries = category.products.filter(p => p.id === 'notcurses');
+  assert.equal(entries.length, 1);
+  const [p] = entries;
+  assert.equal(p.license, 'Apache-2.0');
+  assert.equal(p.latest_release, '3.0.18');
+  assert.equal(p.latest_release_date, '2026-12-05');
+  assert.match(p.price_summary, /Apache-2\.0.*Neofetch.*MIT/);
+  assert.match(p.free_tier_limits, /Sixel、Kitty/);
+  assert.match(p.features.tui_input.note, /notcurses_mice_enable/);
+  assert.equal(p.features.tui_testing.value, 'partial');
+  assert.match(p.features.tui_testing.note, /CTest.*未核实/);
+  assert.equal(p.features.tui_web.value, 'unknown');
+  assert.deepEqual(Object.keys(p.features), category.features.map(f => f.key));
 });

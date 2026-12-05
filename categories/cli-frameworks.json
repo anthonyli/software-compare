@@ -550,6 +550,371 @@
         "https://spectreconsole.net/cli/reference/built-in-command-behaviors/",
         "https://spectreconsole.net/console/how-to/prompting-for-user-input/"
       ]
+    },
+    {
+      "id": "urfave-cli",
+      "name": "urfave/cli v3",
+      "official_url": "https://cli.urfave.org/",
+      "github_url": "https://github.com/urfave/cli",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "summary": "Go 命令行开发库，可声明命令树和类型化选项，生成帮助及动态 Shell 补全。这里比较 v3。",
+      "price_summary": "核心库使用 MIT 许可证，可免费使用；扩展与其他依赖遵循各自许可。",
+      "prices": [],
+      "free_tier_limits": "v3.14.0 的模块声明 Go 1.22。核心库可从环境变量或纯文本读取选项值；读取 JSON、YAML 或 TOML 配置需要另加 cli-altsrc 扩展。",
+      "features": {
+        "argument_parsing": {
+          "value": "yes",
+          "note": "支持类型化参数和选项，以及组合短选项。"
+        },
+        "subcommands": {
+          "value": "yes",
+          "note": "使用命令树定义嵌套子命令，可设置别名。"
+        },
+        "automatic_help": {
+          "value": "yes",
+          "note": "提供命令和选项的自动帮助；可以定制。"
+        },
+        "shell_completion": {
+          "value": "yes",
+          "note": "支持 Bash、Zsh、Fish 和 PowerShell 的动态补全。应用需启用补全，用户还需加载对应的脚本。"
+        },
+        "interactive_prompts": {
+          "value": "unknown",
+          "note": "核心库是否提供内置交互式问答未确认；Shell 补全不等于问答表单。"
+        }
+      },
+      "sources": [
+        "https://cli.urfave.org/",
+        "https://github.com/urfave/cli/blob/v3.14.0/LICENSE",
+        "https://github.com/urfave/cli/blob/v3.14.0/go.mod",
+        "https://cli.urfave.org/v3/examples/completions/shell-completions/",
+        "https://github.com/urfave/cli-altsrc"
+      ]
+    },
+    {
+      "id": "clikt",
+      "name": "Clikt",
+      "official_url": "https://ajalt.github.io/clikt/",
+      "github_url": "https://github.com/ajalt/clikt",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费开源",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "summary": "用于构建命令行应用的 Kotlin 多平台库，支持类型化参数、嵌套命令和生成帮助。",
+      "price_summary": "Clikt 使用 Apache-2.0 许可证，可免费使用。",
+      "prices": [],
+      "free_tier_limits": "标准包可面向 JVM、Node.js 或支持的原生桌面目标。精简 clikt-core 是独立模块；交互提示以标准包功能为准。",
+      "features": {
+        "argument_parsing": {
+          "value": "yes",
+          "note": "选项与参数可以声明类型、转换和校验。"
+        },
+        "subcommands": {
+          "value": "yes",
+          "note": "可以定义多层嵌套子命令。"
+        },
+        "automatic_help": {
+          "value": "yes",
+          "note": "自动为命令生成帮助选项，帮助内容可自定义。"
+        },
+        "shell_completion": {
+          "value": "yes",
+          "note": "可生成 Bash、Zsh 和 Fish 的补全脚本，需加载到 Shell。Fish 不支持所有高级补全规则。"
+        },
+        "interactive_prompts": {
+          "value": "yes",
+          "note": "标准 Clikt 提供输入提示与确认，依赖其终端输入输出组件。"
+        }
+      },
+      "sources": [
+        "https://ajalt.github.io/clikt/",
+        "https://github.com/ajalt/clikt",
+        "https://ajalt.github.io/clikt/documenting/",
+        "https://ajalt.github.io/clikt/autocomplete/",
+        "https://ajalt.github.io/clikt/changelog/"
+      ]
+    },
+    {
+      "id": "argparse",
+      "name": "argparse",
+      "official_url": "https://docs.python.org/3.14/library/argparse.html",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "PSF-2.0",
+      "pricing_model": "免费开源",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "summary": "Python 标准库自带的命令行解析器，适合不引入额外依赖的脚本和工具。",
+      "price_summary": "随 Python 免费提供，无需单独安装。",
+      "prices": [],
+      "free_tier_limits": "可选择从文件读取参数列表，但这不等于解析 TOML 或自动读取业务环境变量；结构化配置和环境变量映射需由应用处理。",
+      "features": {
+        "argument_parsing": {
+          "value": "yes",
+          "note": "支持位置参数、可选标志、类型转换及允许值校验。"
+        },
+        "subcommands": {
+          "value": "yes",
+          "note": "可在子解析器上继续添加子命令，构建多层命令。"
+        },
+        "automatic_help": {
+          "value": "yes",
+          "note": "默认生成 -h 和 --help，并为无效参数输出用法和错误。"
+        },
+        "shell_completion": {
+          "value": "partial",
+          "note": "标准库不内置 Tab 补全，可另行接入 argcomplete。Python 3.14 新增的拼写建议只出现在错误信息中，不是 Shell 补全。"
+        },
+        "interactive_prompts": {
+          "value": "no",
+          "note": "不会在缺少参数时提示用户输入或确认；需要在应用中另行实现。"
+        }
+      },
+      "sources": [
+        "https://docs.python.org/3.14/library/argparse.html",
+        "https://docs.python.org/3.14/license.html",
+        "https://github.com/python/cpython/blob/3.14/Lib/argparse.py",
+        "https://kislyuk.github.io/argcomplete/"
+      ]
+    },
+    {
+      "id": "yargs",
+      "name": "yargs",
+      "official_url": "https://yargs.js.org/",
+      "github_url": "https://github.com/yargs/yargs",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "summary": "面向 Node.js 的命令行框架，适合把多级命令、参数校验、帮助和 Shell 补全放在同一套定义中。",
+      "price_summary": "MIT 许可，可免费安装和分发，无功能付费墙。",
+      "prices": [],
+      "free_tier_limits": "v18 优先使用 ESM。官方声明的 Node.js 范围为 ^20.19.0、^22.12.0 或 >=23，不包含 Node.js 21。迁移旧 CLI 时需检查运行环境和导入方式。",
+      "features": {
+        "argument_parsing": {
+          "value": "yes",
+          "note": "支持位置参数、长短选项、类型转换与必填、可选值校验。"
+        },
+        "subcommands": {
+          "value": "yes",
+          "note": "可为子命令注册各自的参数与处理函数，并在子命令里继续注册下一层。"
+        },
+        "automatic_help": {
+          "value": "yes",
+          "note": "按命令和选项定义生成 --help，支持描述与示例。"
+        },
+        "shell_completion": {
+          "value": "yes",
+          "note": "可生成 Bash 和 Zsh 补全脚本；18.2 新增 Fish，需要开发者启用补全。"
+        },
+        "interactive_prompts": {
+          "value": "no",
+          "note": "参数缺失时可报错，但不自带问答或确认提示；需要应用另外实现。"
+        }
+      },
+      "sources": [
+        "https://github.com/yargs/yargs",
+        "https://github.com/yargs/yargs/releases/tag/v18.2.0",
+        "https://raw.githubusercontent.com/yargs/yargs/v18.2.0/package.json",
+        "https://github.com/yargs/yargs/blob/v18.2.0/docs/advanced.md",
+        "https://github.com/yargs/yargs/blob/v18.2.0/docs/api.md",
+        "https://github.com/yargs/yargs/blob/v18.2.0/lib/completion.ts"
+      ]
+    },
+    {
+      "id": "rust-argh",
+      "name": "argh (Rust)",
+      "official_url": "https://docs.rs/argh/0.1.19/argh/",
+      "github_url": "https://github.com/google/argh",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "BSD-3-Clause",
+      "pricing_model": "免费开源",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "基于 Rust derive 的命令行参数库，面向希望控制二进制体积、采用 Fuchsia 命令行约定的工具。",
+      "price_summary": "BSD-3-Clause 开源，可免费作为 Rust 依赖使用；无付费功能。",
+      "prices": [],
+      "free_tier_limits": "参数解析由 Cargo 集成；已核实 0.1.19 的公开接口。上游工作流在 Ubuntu 构建和测试，未单独实测 Windows 或 macOS。",
+      "features": {
+        "argument_parsing": {
+          "value": "yes",
+          "note": "可声明位置参数、布尔开关和带值选项，支持默认值、重复值与自定义解析。"
+        },
+        "subcommands": {
+          "value": "yes",
+          "note": "通过枚举和各层命令类型组织子命令；另有供应用自行实现的动态子命令接口。"
+        },
+        "automatic_help": {
+          "value": "yes",
+          "note": "默认启用帮助功能，可根据命令和字段声明生成用法及选项说明。"
+        },
+        "shell_completion": {
+          "value": "partial",
+          "note": "Bash、Zsh、Fish 和 Nushell 静态补全脚本需另接 argh_complete，生成后由用户安装或加载。"
+        },
+        "interactive_prompts": {
+          "value": "no",
+          "note": "核心只解析传入参数；没有内置问答或确认提示，不等同于 TUI。"
+        }
+      },
+      "sources": [
+        "https://docs.rs/argh/0.1.19/argh/",
+        "https://docs.rs/argh_complete/0.1.19/argh_complete/",
+        "https://github.com/google/argh/blob/939affd3acc60395bb34749cabb80cc19bcd20eb/LICENSE",
+        "https://github.com/google/argh/blob/939affd3acc60395bb34749cabb80cc19bcd20eb/argh/Cargo.toml",
+        "https://github.com/google/argh/blob/939affd3acc60395bb34749cabb80cc19bcd20eb/.github/workflows/rust.yml"
+      ]
+    },
+    {
+      "id": "go-kong",
+      "name": "Kong (Go)",
+      "official_url": "https://pkg.go.dev/github.com/alecthomas/kong@v1.17.0",
+      "github_url": "https://github.com/alecthomas/kong",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "通过 Go 结构体和标签声明命令、参数与选项的开源解析库，与同名 Kong API 网关无关。",
+      "price_summary": "核心库采用 MIT 许可，免费使用，无账号或付费功能。",
+      "free_tier_limits": "Kong v1.17.0 的模块声明为 Go 1.20；可用内置解析器读取 JSON 配置，其他格式需额外加载器。",
+      "features": {
+        "argument_parsing": {
+          "value": "yes",
+          "note": "结构体字段可映射位置参数、带值选项和开关，也可声明默认值或环境变量。"
+        },
+        "subcommands": {
+          "value": "yes",
+          "note": "用嵌套结构体声明子命令，并将匹配命令交给应用定义的 Run 方法。"
+        },
+        "automatic_help": {
+          "value": "yes",
+          "note": "从命令和字段声明生成用法及帮助文本，可附命令说明与选项说明。"
+        },
+        "shell_completion": {
+          "value": "partial",
+          "note": "核心未内置 Shell 补全；第三方 kong-completion 需应用集成和用户启用，并有自己的 Go 版本要求。"
+        },
+        "interactive_prompts": {
+          "value": "no",
+          "note": "核心用于解析已传入的参数；没有内置交互问答或确认控件，可另接提示库。"
+        }
+      },
+      "sources": [
+        "https://pkg.go.dev/github.com/alecthomas/kong@v1.17.0",
+        "https://github.com/alecthomas/kong/blob/v1.17.0/README.md",
+        "https://github.com/alecthomas/kong/blob/v1.17.0/go.mod",
+        "https://github.com/alecthomas/kong/blob/v1.17.0/COPYING",
+        "https://github.com/alecthomas/kong/issues/43",
+        "https://github.com/jotaen/kong-completion",
+        "https://github.com/jotaen/kong-completion/blob/main/go.mod"
+      ]
+    },
+    {
+      "id": "ruby-thor",
+      "name": "Thor (Ruby)",
+      "official_url": "https://whatisthor.com/",
+      "github_url": "https://github.com/rails/thor",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "用于构建 Ruby 命令行工具和开发任务的开源工具包，提供参数解析、自文档化帮助和终端问答。",
+      "price_summary": "Thor 采用 MIT 许可，免费使用，无账号或订阅。",
+      "free_tier_limits": "Thor 1.5.0 的软件包要求 Ruby 2.6.0 或更新版本；实际支持环境还取决于 Ruby 和应用自身的依赖。",
+      "features": {
+        "argument_parsing": {
+          "value": "yes",
+          "note": "可定义位置参数、命令级选项和整个命令类的共享选项。"
+        },
+        "subcommands": {
+          "value": "yes",
+          "note": "以独立 Thor 类定义子命令，再由父类注册。"
+        },
+        "automatic_help": {
+          "value": "yes",
+          "note": "从命令和选项描述生成用法及帮助文本。"
+        },
+        "shell_completion": {
+          "value": "unknown",
+          "note": "未核实通用 Thor 应用的内置 Shell 补全；生成帮助文本不等于提供补全脚本。"
+        },
+        "interactive_prompts": {
+          "value": "yes",
+          "note": "内置 ask、yes? 和 no?，支持终端文本问答与简单确认，不是全屏界面。"
+        }
+      },
+      "sources": [
+        "https://whatisthor.com/",
+        "https://rubygems.org/gems/thor/versions/1.5.0",
+        "https://github.com/rails/thor/releases/tag/v1.5.0",
+        "https://github.com/rails/thor/blob/v1.5.0/LICENSE.md",
+        "https://github.com/rails/thor/blob/v1.5.0/lib/thor/shell/basic.rb"
+      ]
     }
   ]
 }

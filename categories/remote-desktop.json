@@ -1275,14 +1275,56 @@
       "open_source": false,
       "license": "专有软件",
       "pricing_model": "免费增值",
-      "collected_at": "2026-11-14",
-      "price_summary": "官网宣传远程控制免费，App Store 列为免费；服务协议保留付费会员和增值服务条款，具体后续资费以平台规则为准，本轮未核实付费金额。",
+      "collected_at": "2026-11-30",
+      "price_summary": "基本远程控制免费。中国大陆 iOS App Store：VIP ¥24/月、SVIP ¥88/月为自动续费；另列普通月卡、年卡及 ¥30 的 SVIP 7 天差旅包。其他渠道价格、内购资格及跨设备权益未核实。",
       "prices": [
         {
           "plan": "远程控制（官网宣传）",
           "price": "免费",
           "currency": null,
           "period": null
+        },
+        {
+          "plan": "VIP（中国大陆 iOS，自动续费）",
+          "price": "24",
+          "currency": "CNY",
+          "period": "月"
+        },
+        {
+          "plan": "SVIP（中国大陆 iOS，自动续费）",
+          "price": "88",
+          "currency": "CNY",
+          "period": "月"
+        },
+        {
+          "plan": "SVIP 7 天差旅包（中国大陆 iOS）",
+          "price": "30",
+          "currency": "CNY",
+          "period": null
+        },
+        {
+          "plan": "VIP 普通月卡（中国大陆 iOS）",
+          "price": "30",
+          "currency": "CNY",
+          "period": "月"
+        },
+        {
+          "plan": "SVIP 普通月卡（中国大陆 iOS）",
+          "price": "98",
+          "currency": "CNY",
+          "period": "月"
+        },
+        {
+          "plan": "VIP 年卡（中国大陆 iOS）",
+          "price": "238",
+          "currency": "CNY",
+          "period": "年"
+        },
+        {
+          "plan": "SVIP 年卡（中国大陆 iOS）",
+          "price": "638",
+          "currency": "CNY",
+          "period": "年"
         }
       ],
       "free_tier_limits": "官方应用介绍称不限连接时长和次数；不据此承诺永久全功能免费或免费商业授权。连接质量受设备、网络和权限影响。",
@@ -1344,7 +1386,8 @@
         "https://yc.uu.163.com/features/wol/",
         "https://yc.uu.163.com/contact/20240402/40294_1146067.html",
         "https://yc.uu.163.com/contact/20240402/40294_1146065.html",
-        "https://apps.apple.com/cn/app/id1642306791"
+        "https://apps.apple.com/cn/app/id1642306791",
+        "https://apps.apple.com/cn/app/uu%E8%BF%9C%E7%A8%8B-%E6%B5%81%E7%95%85%E5%8F%AF%E9%9D%A0-%E5%B0%B1%E6%98%AF%E5%A5%BD%E7%94%A8/id1642306791?platform=watch"
       ],
       "archived": false,
       "last_push_at": null,

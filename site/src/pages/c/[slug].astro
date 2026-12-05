@@ -5,8 +5,8 @@ import AiComparisonGuide from '../../components/AiComparisonGuide.astro';
 import Layout from "../../layouts/Layout.astro";
 import ExtLinks from "../../components/ExtLinks.astro";
 import FilterMenu from "../../components/FilterMenu.astro";
-import ProductLogo from "../../components/ProductLogo.astro";
 import T from "../../components/T.astro";
+import ProductLogo from "../../components/ProductLogo.astro";
 import VoteButton from '../../components/VoteButton.astro';
 import VoteStatus from '../../components/VoteStatus.astro';
 import GitHubFreshness from '../../components/GitHubFreshness.astro';
@@ -214,7 +214,7 @@ const sortedProducts = [...category.products].sort((a, b) => {
                     <div class="flex items-start justify-between gap-2">
                       <div class="min-w-0">
                         <div class="flex items-center gap-2">
-                          <ProductLogo id={p.id} small />
+                          <ProductLogo id={p.id} />
                           <a href={p.href} class="product-name" title={p.name} data-i18n="title" data-zh={p.name} data-en={tr(p.name)}><T zh={p.name}/></a>
                         </div>
                         <div class="mt-1 flex flex-wrap items-center gap-1">
@@ -302,7 +302,10 @@ const sortedProducts = [...category.products].sort((a, b) => {
             data-status={p.maintenance_status || ""}
           >
             <div class="flex items-start justify-between gap-3">
-              <a href={p.href} class="card-title inline-flex items-center gap-2" title={p.name} data-i18n="title" data-zh={p.name} data-en={tr(p.name)}><ProductLogo id={p.id} small /><T zh={p.name}/></a>
+              <div class="flex min-w-0 items-center gap-2">
+                <ProductLogo id={p.id} size={28} />
+                <a href={p.href} class="card-title" title={p.name} data-i18n="title" data-zh={p.name} data-en={tr(p.name)}><T zh={p.name}/></a>
+              </div>
               {p.github_stars != null && (
                 <span class="stars-quiet shrink-0">★ <span class="t-zh">{formatStars(p.github_stars, "zh")}</span><span class="t-en">{formatStars(p.github_stars, "en")}</span></span>
               )}
@@ -493,17 +496,29 @@ const sortedProducts = [...category.products].sort((a, b) => {
   });
   const viewButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-view]')];
   const media = window.matchMedia('(min-width: 768px)');
-  let preferredView: string | null = null;
-  try { preferredView = localStorage.getItem('compare-view'); } catch {}
+  type CompareView = 'cards' | 'table';
+  function storedView(key: string): CompareView | undefined {
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved === 'cards' || saved === 'table') return saved;
+    } catch {}
+  }
+  const viewKeys = { wide: 'compare-view', narrow: 'compare-view-narrow' };
+  const preferredView = { wide: storedView(viewKeys.wide), narrow: storedView(viewKeys.narrow) };
+  const viewWidth = () => media.matches ? 'wide' : 'narrow';
   function setView() {
-    const view = preferredView === 'cards' || preferredView === 'table' ? preferredView : media.matches ? 'table' : 'cards';
+    const width = viewWidth();
+    const view = preferredView[width] ?? (width === 'narrow' ? 'cards' : 'table');
     document.documentElement.dataset.compareView = view;
     viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
     updateScrollCue();
   }
   viewButtons.forEach(button => button.addEventListener('click', () => {
-    preferredView = button.dataset.view!;
-    try { localStorage.setItem('compare-view', preferredView); } catch {}
+    const width = viewWidth();
+    const view = button.dataset.view;
+    if (view !== 'cards' && view !== 'table') return;
+    preferredView[width] = view;
+    try { localStorage.setItem(viewKeys[width], view); } catch {}
     setView();
   }));
   media.addEventListener('change', setView);

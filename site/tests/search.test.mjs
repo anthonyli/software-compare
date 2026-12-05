@@ -32,3 +32,38 @@ test('real mail catalog descriptions contain requested keywords',()=>{
  assert.deepEqual(new Set(searchCatalog(real,'邮件').map(p=>p.id)),new Set(['resend','mailersend','brevo','smtp2go','postmark','amazon-ses','sendgrid']));
  assert.equal(searchCatalog(real,'验证邮件')[0].id,'resend');
 });
+
+test('scrolling capture task aliases match confirmed capability rather than descriptions', () => {
+ const real = prepareSearchIndex([
+  {name:'Flameshot',summary:'不支持滚动长截图 / does not support scrolling screenshots'},
+  {name:'Greenshot',summary:'scrolling capture only in IE'},
+  {name:'PixPin',summary:'长截图',scrolling_capture:true},
+  {name:'Shottr',summary:'滚动截图',scrolling_capture:true},
+  ...items,
+ ]);
+ for (const query of ['长截图','滚动截图','滚动长截图',' SCROLLING SCREENSHOT ','scrolling screenshots','scrolling capture']) {
+  assert.deepEqual(searchCatalog(real,query).map(p=>p.name),['PixPin','Shottr']);
+ }
+ assert.deepEqual(searchCatalog(real,'滚动长截图',1).map(p=>p.name),['PixPin']);
+ assert.deepEqual(searchCatalog(real,'Flameshot').map(p=>p.name),['Flameshot']);
+ assert.deepEqual(searchCatalog(real,'邮件').map(p=>p.name),names('邮件'));
+});
+
+test('exact product short names and separator variants precede partial matches', () => {
+ const products = [
+  { name: 'Visual Studio Code', id: 'vscode' },
+  { name: 'VSCodium', summary: 'A VS Code alternative with a vscode-compatible extension' },
+  { name: 'OBS Studio', id: 'obs-studio' },
+  { name: 'OBS Studio Helper' },
+  { name: 'gpx.studio', id: 'gpx-studio' },
+  { name: 'JetBrains Rider', id: 'jetbrains-rider' },
+  { name: 'App Pro+' },
+ ];
+ const real = prepareSearchIndex(products);
+ for (const [q, expected] of [
+  ['VS Code', 'Visual Studio Code'], ['vscode', 'Visual Studio Code'], ['visualstudiocode', 'Visual Studio Code'],
+  ['obsstudio', 'OBS Studio'], ['obs studio', 'OBS Studio'], ['gpxstudio', 'gpx.studio'], ['jetbrainsrider', 'JetBrains Rider'],
+ ]) assert.equal(searchCatalog(real,q)[0]?.name,expected,q);
+ assert.equal(searchCatalog(real,'apppro').length,0);
+ assert.equal(searchCatalog(real,'riderstudio').length,0);
+});

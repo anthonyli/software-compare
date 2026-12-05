@@ -26,6 +26,7 @@ export type Product = {
   source_host_note: string | null;
   platforms: string[];
   open_source: boolean;
+  source_availability?: "partial";
   license: string | null;
   pricing_model: string;
   price_summary: string;
@@ -130,6 +131,8 @@ function normalizeProduct(
 ): Product {
   const id = asStr(raw.id);
   const synced = githubEntry(asStrOrNull(raw.github_url));
+  // A multi-edition product can document a platform-specific release in the catalog.
+  const syncedRelease = raw.release_source === 'catalog' ? null : synced?.release;
   return {
     id,
     name: asStr(raw.name, id),
@@ -143,6 +146,7 @@ function normalizeProduct(
       ? raw.platforms.map((x) => String(x))
       : [],
     open_source: Boolean(raw.open_source),
+    source_availability: raw.source_availability === "partial" ? "partial" : undefined,
     license: asStrOrNull(raw.license),
     pricing_model: asStr(raw.pricing_model, "未知"),
     price_summary: asStr(raw.price_summary),
@@ -152,9 +156,9 @@ function normalizeProduct(
       typeof raw.github_stars === "number" && Number.isFinite(raw.github_stars)
         ? raw.github_stars
         : null),
-    latest_release: synced?.release?.tag ?? asStrOrNull(raw.latest_release),
-    latest_release_date: synced?.release ? syncTime(synced.release.published_at).slice(0,10) : asStrOrNull(raw.latest_release_date),
-    latest_release_date_note: synced?.release ? null : asStrOrNull(raw.latest_release_date_note),
+    latest_release: syncedRelease?.tag ?? asStrOrNull(raw.latest_release),
+    latest_release_date: syncedRelease ? syncTime(syncedRelease.published_at).slice(0,10) : asStrOrNull(raw.latest_release_date),
+    latest_release_date_note: syncedRelease ? null : asStrOrNull(raw.latest_release_date_note),
     maintenance_status: asStrOrNull(raw.maintenance_status),
     summary: asStr(raw.summary),
     features: normalizeFeatures(raw.features),

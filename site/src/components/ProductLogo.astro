@@ -1,20 +1,56 @@
 ---
 // SPDX-License-Identifier: Apache-2.0
-interface Props { id: string; small?: boolean }
-const { id, small = false } = Astro.props;
-const files = import.meta.glob("/public/product-logos/*.png", { query: "?url" });
-const url = `/product-logos/${id}.png`;
+import CompareMark from "./CompareMark.astro";
+import sources from "../lib/product-logo-sources.json";
+import aiSources from "../lib/workflow-ai-logo-sources.json";
+import originalPng from "../lib/product-logo-original-png.json";
+
+interface Props {
+  id: string;
+  size?: 24 | 28 | 44;
+}
+
+const { id, size = 24 } = Astro.props;
+const src = /^[a-z0-9-]+$/.test(id) && Object.hasOwn(sources, id)
+  ? `/product-logos/${id}.${Object.hasOwn(originalPng, id) ? "png" : "webp"}`
+  : Object.hasOwn(aiSources, id) ? `/ai-logos/${id}.webp` : null;
+const verifiedSizes = { 24: 32, 28: 40, 44: 64 } as const;
+const displaySize = src ? verifiedSizes[size] : size;
 ---
-{(`/public${url}` in files) && <img
-  class:list={["product-logo", { small }]}
-  src={url}
-  width="36"
-  height="36"
-  alt=""
-  loading="lazy"
-  decoding="async"
-/>}
+<span
+  class="product-logo"
+  data-product-logo={src ? "verified" : "placeholder"}
+  aria-hidden="true"
+  style={`--product-logo-size: ${displaySize}px`}
+>
+  {src
+    ? <img src={src} alt="" width={displaySize} height={displaySize} loading="eager" decoding="async" />
+    : <CompareMark class="product-logo-mark" />}
+</span>
+
 <style>
-  .product-logo { box-sizing: border-box; width: 2.25rem; height: 2.25rem; flex: none; object-fit: contain; padding: .26rem; background: #fff; border: 1px solid var(--color-line, #dedfd8); border-radius: .5rem; }
-  .small { width: 1.6rem; height: 1.6rem; padding: .15rem; }
+  .product-logo {
+    display: inline-grid;
+    width: var(--product-logo-size);
+    height: var(--product-logo-size);
+    flex: 0 0 var(--product-logo-size);
+    place-items: center;
+    border: 1px solid var(--color-line);
+    border-radius: 24%;
+    background: #fff;
+    vertical-align: middle;
+    overflow: hidden;
+  }
+  .product-logo :global(.product-logo-mark) {
+    display: block;
+    width: 66%;
+    height: 66%;
+    color: var(--color-muted);
+  }
+  img {
+    display: block;
+    width: 82%;
+    height: 82%;
+    object-fit: contain;
+  }
 </style>

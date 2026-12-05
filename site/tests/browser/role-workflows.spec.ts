@@ -77,7 +77,9 @@ test('data analysts can compare daily AI and local alternatives with product log
     await expect(daily.locator(`[data-ai-tool="${id}"]`)).toBeVisible();
   }
   await expect(page.locator('.other-free-ai [data-ai-tool="ollama"]')).toBeVisible();
-  for (const logo of await page.locator('[data-workflow] .product-logo').all()) {
+  const logos = page.locator('[data-workflow] .product-logo img');
+  await expect(logos).toHaveCount(await page.locator('[data-workflow] .product-logo').count());
+  for (const logo of await logos.all()) {
     await logo.scrollIntoViewIfNeeded();
     await expect.poll(() => logo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
   }

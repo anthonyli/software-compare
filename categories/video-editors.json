@@ -1349,6 +1349,106 @@
         "https://avidemux.sourceforge.net/download.html"
       ],
       "collected_at": "2026-11-15"
+    },
+    {
+      "id": "loopvideo",
+      "name": "LoopVideo",
+      "official_url": "https://loopvideo.app/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "price_summary": "普通循环免费、免登录、无水印。AI 无缝循环需登录，可免费试用一次，带水印且仅限个人非商用。付费无水印每次 1 点，单点 2.99 美元。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "1 AI credit",
+          "price": "2.99",
+          "currency": "USD",
+          "period": null,
+          "note": "一次付费无水印导出消耗 1 点，点数包有效期 365 天。"
+        },
+        {
+          "plan": "Lite",
+          "price": "90",
+          "currency": "USD",
+          "period": "year",
+          "note": "按年一次支付，点数每月发放：12 点。"
+        },
+        {
+          "plan": "Pro",
+          "price": "276",
+          "currency": "USD",
+          "period": "year",
+          "note": "按年一次支付，点数每月发放：50 点。"
+        },
+        {
+          "plan": "Volume+",
+          "price": "708",
+          "currency": "USD",
+          "period": "year",
+          "note": "按年一次支付，点数每月发放：150 点。"
+        }
+      ],
+      "free_tier_limits": "首页普通循环接受 MP4、MOV 和 WebM，最大 5 分钟、300 MB，可重复 1–5 次并在浏览器内导出 MP4。AI 处理会发送提取的首尾帧及少量低清预览帧，原视频和最终合成仍在浏览器内处理。独立延长工具接受最长 1 小时、300 MB 的源视频，可免费在浏览器内按整次重复导出 MP4，保留已有水印；也可重复已生成的 AI 循环，不再次调用 AI。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "浏览器短视频循环工具，可重复导出 MP4，也可用 AI 生成连接片尾和片头的过渡。不是多轨剪辑器或文生视频工具。",
+      "features": {
+        "timeline": {
+          "value": "no",
+          "note": "不提供通用时间线；可在独立工具中裁剪画面、变速、倒放或转 GIF。"
+        },
+        "multi_track": {
+          "value": "no"
+        },
+        "color_grade": {
+          "value": "unknown"
+        },
+        "effects": {
+          "value": "partial",
+          "note": "仅为同一片段生成约 5 秒的首尾衔接，不是通用转场编辑器；效果随素材而异。"
+        },
+        "keyframes": {
+          "value": "unknown"
+        },
+        "titles": {
+          "value": "unknown"
+        },
+        "audio_mix": {
+          "value": "unknown"
+        },
+        "chroma_key": {
+          "value": "unknown"
+        },
+        "proxy": {
+          "value": "unknown"
+        },
+        "export_4k": {
+          "value": "unknown"
+        },
+        "gpu_accel": {
+          "value": "unknown"
+        }
+      },
+      "sources": [
+        "https://loopvideo.app/",
+        "https://loopvideo.app/pricing",
+        "https://loopvideo.app/privacy-policy",
+        "https://loopvideo.app/terms-of-service",
+        "https://loopvideo.app/make-video-longer"
+      ],
+      "collected_at": "2026-12-05"
     }
   ]
 }

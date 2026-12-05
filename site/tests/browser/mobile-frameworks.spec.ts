@@ -28,3 +28,65 @@ test('Framework target and ecosystem boundaries across languages and widths',asy
   }
  }
 });
+
+for (const width of [1280, 390]) {
+ test(`Lynx explains the host requirement at ${width}px`, async ({page}) => {
+  await page.setViewportSize({width, height: 900});
+  await page.goto('/c/mobile-frameworks/');
+  const list = page.locator(width === 1280 ? '#matrix' : '#card-list');
+  await expect(list.locator('[data-product-id="lynx"]')).toBeVisible();
+  await list.locator('a[href="/p/mobile-frameworks/lynx/"]:visible').first().click();
+  for (const [lang, cls, desc] of [['zh-CN', 'zh', '不是 APK 或 IPA'], ['en', 'en', 'is not an APK or IPA']]) {
+   await page.locator(`[data-lang="${lang}"]`).click();
+   await expect(page.locator('.feature-row').first().locator(`p .t-${cls}`)).toContainText(desc);
+   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+ });
+}
+
+for (const width of [1280, 390]) {
+ test(`Kivy shows mobile packaging and browser limits at ${width}px`, async ({page}) => {
+  await page.setViewportSize({width, height: 900});
+  await page.goto('/c/mobile-frameworks/');
+  const list = page.locator(width === 1280 ? '#matrix' : '#card-list');
+  await expect(list.locator('[data-product-id="kivy"]')).toBeVisible();
+  await list.locator('a[href="/p/mobile-frameworks/kivy/"]:visible').first().click();
+  for (const [lang, cls, browser] of [['zh-CN','zh','不支持'], ['en','en','No']]) {
+   await page.locator(`[data-lang="${lang}"]`).click();
+   await expect(page.locator('.feature-row').first().locator(`p .t-${cls}`)).toContainText('Xcode');
+   await expect(page.locator('.feature-row').nth(3).locator('.feat')).toHaveAttribute('title', browser);
+   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+ });
+}
+
+for (const width of [1280, 390]) {
+ test(`Fyne exposes separate mobile and WebAssembly targets at ${width}px`, async ({page}) => {
+  await page.setViewportSize({width, height: 900});
+  await page.goto('/c/mobile-frameworks/');
+  const list = page.locator(width === 1280 ? '#matrix' : '#card-list');
+  await expect(list.locator('[data-product-id="fyne"]')).toBeVisible();
+  await list.locator('a[href="/p/mobile-frameworks/fyne/"]:visible').first().click();
+  for (const [lang, cls, status] of [['zh-CN','zh','支持'], ['en','en','Yes']]) {
+   await page.locator(`[data-lang="${lang}"]`).click();
+   await expect(page.locator('.feature-row').first().locator(`p .t-${cls}`)).toContainText('Xcode');
+   await expect(page.locator('.feature-row').nth(3).locator('.feat')).toHaveAttribute('title', status);
+   await expect(page.locator('.feature-row').nth(3).locator(`p .t-${cls}`)).toContainText('WebAssembly');
+   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+ });
+}
+
+for (const width of [1280, 390]) {
+ test(`Gio marks WebAssembly experimental at ${width}px`, async ({page}) => {
+  await page.setViewportSize({width, height: 900});
+  await page.goto('/p/mobile-frameworks/gio/');
+  for (const [lang, cls, status, word] of [['zh-CN','zh','部分支持','实验性'], ['en','en','Partial','experimental']]) {
+   await page.locator(`[data-lang="${lang}"]`).click();
+   const web = page.locator('.feature-row').nth(3);
+   await expect(web.locator('.feat')).toHaveAttribute('title', status);
+   await expect(web.locator(`p .t-${cls}`)).toContainText(word);
+   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+ });
+}

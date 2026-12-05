@@ -14,7 +14,19 @@ test('Pages serves assets and API separately without exposing the worker bundle'
  expect(await unknown.json()).toEqual({error:'not_found'});
 });
 test('anonymous votes persist, share across categories and change ranking',async({page,browser})=>{
- await page.goto('/c/screenshot-tools/');
+ // Each anonymous visitor uses a reserved test address, separate from
+ // unrelated browser fixtures sharing this local server's session quota.
+ await page.setExtraHTTPHeaders({'CF-Connecting-IP':'198.51.100.218'});
+ const voteSummary = (id: string) => (response: import('@playwright/test').Response) => {
+  const url = new URL(response.url());
+  return url.origin === origin && url.pathname === '/api/votes' &&
+   response.request().method() === 'GET' && (url.searchParams.get('ids') || '').split(',').includes(id);
+ };
+ const [initialSummary] = await Promise.all([
+  page.waitForResponse(voteSummary('sharex')),
+  page.goto('/c/screenshot-tools/'),
+ ]);
+ expect(initialSummary.status(), 'First anonymous vote summary response').toBe(200);
  const vote=page.locator('#matrix [data-vote-id="sharex"]');
  await expect(vote).toBeEnabled();
  await vote.click();
@@ -25,8 +37,12 @@ test('anonymous votes persist, share across categories and change ranking',async
  await page.getByRole('button',{name:'卡片',exact:true}).click();
  await expect(page.locator('#matrix')).toBeHidden();
  await expect(page.locator('#card-list [data-vote-id="sharex"]')).toHaveAttribute('aria-pressed','true');
- const second=await browser.newContext();const visitor=await second.newPage();
- await visitor.goto('/p/screen-recorders/sharex/');
+ const second=await browser.newContext({extraHTTPHeaders:{'CF-Connecting-IP':'198.51.100.219'}});const visitor=await second.newPage();
+ const [secondSummary] = await Promise.all([
+  visitor.waitForResponse(voteSummary('sharex')),
+  visitor.goto('/p/screen-recorders/sharex/'),
+ ]);
+ expect(secondSummary.status(), 'Second anonymous vote summary response').toBe(200);
  await expect(visitor.locator('[data-vote-id="sharex"] [data-vote-count]')).toHaveText(String(count));
  await expect(visitor.locator('[data-vote-id="sharex"]')).toHaveAttribute('aria-pressed','false');
  await visitor.locator('[data-vote-id="sharex"]').click();
@@ -40,7 +56,8 @@ test('anonymous votes persist, share across categories and change ranking',async
  await second.close();
 });
 test('API is idempotent, rejects forged identity, cross-origin and unknown IDs',async({playwright})=>{
- const api=await playwright.request.newContext({baseURL:origin});
+ // This local fixture should not depend on other tests' shared vote quota.
+ const api=await playwright.request.newContext({baseURL:origin,extraHTTPHeaders:{'CF-Connecting-IP':'198.51.100.202'}});
  let response=await api.get('/api/votes?ids=rustdesk');expect(response.status()).toBe(200);
  expect(response.headers()['cache-control']).toContain('no-store');
  const initial=(await response.json()).votes[0].count;
@@ -64,7 +81,7 @@ test('views, GitHub header, dates, language and mobile layout',async({page})=>{
   await expect(page.locator('.header-github')).toBeVisible();
  }
  await expect(page.locator('.header-github')).toHaveAttribute('href','https://github.com/anthonyli/software-compare');
- await expect(page.locator('.site-footer')).toContainText('软件资料（价格、功能、平台与许可证）采集于 2026-11-12');
+ await expect(page.locator('.site-footer')).toContainText('目录基准日为 2026-11-12');
  await expect(page.locator('.site-footer [data-github-freshness]')).toContainText('GitHub');
  await page.locator('[data-lang="en"]').click();
  await expect(page.locator('.site-footer')).toContainText('Software details');

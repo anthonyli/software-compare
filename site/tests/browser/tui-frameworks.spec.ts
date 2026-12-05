@@ -10,7 +10,7 @@ test('TUI category preserves capabilities and translations across screen sizes',
       await page.goto('/c/tui-frameworks/');
       await page.locator(`[data-lang="${lang}"]`).click();
       const products = page.locator(width === 1280 ? '#matrix' : '#card-list');
-      for (const id of ['bubble-tea', 'ratatui', 'textual', 'terminal-gui', 'spectre-console']) {
+      for (const id of ['bubble-tea', 'ratatui', 'textual', 'terminal-gui', 'spectre-console', 'prompt-toolkit']) {
         await expect(products.locator(`[data-product-id="${id}"]`)).toBeVisible();
       }
       await expect(page.locator('h1')).toContainText(english ? 'Terminal UI frameworks' : '终端交互界面框架');
@@ -43,7 +43,77 @@ test('TUI category preserves capabilities and translations across screen sizes',
       await page.locator(`[data-lang="${lang}"]`).click();
       await expect(page.locator('.feature-row').nth(3).getByText(english ? 'render buffer capture' : '捕获绘制缓冲区', { exact: false }).filter({ visible: true })).toBeVisible();
       await expect(page.locator('.feature-row').nth(4).getByText(english ? 'Browser support was not confirmed' : '未确认浏览器运行', { exact: false }).filter({ visible: true })).toBeVisible();
+      await page.goto('/p/tui-frameworks/prompt-toolkit/');
+      await page.locator(`[data-lang="${lang}"]`).click();
+      const notes = page.locator('.feature-row');
+      const activeLang = english ? 'en' : 'zh';
+      await expect(notes.nth(3).locator(`p .t-${activeLang}`)).toContainText('DummyOutput');
+      await expect(notes.nth(4).locator(`p .t-${activeLang}`)).toContainText(english ? 'does not establish native browser support' : '未核实原生浏览器运行');
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     }
   }
 });
+
+for (const width of [1280, 390]) {
+  test(`Ink distinguishes keyboard and static rendering from browser support at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/c/tui-frameworks/');
+    const list = page.locator(width === 1280 ? '#matrix' : '#card-list');
+    await expect(list.locator('[data-product-id="ink"]')).toBeVisible();
+    await list.locator('a[href="/p/tui-frameworks/ink/"]:visible').first().click();
+    for (const [lang, cls, partial, no, input] of [
+      ['zh-CN', 'zh', '部分支持', '不支持', '丢弃鼠标报告'],
+      ['en', 'en', 'Partial', 'No', 'drops mouse reports'],
+    ]) {
+      await page.locator(`[data-lang="${lang}"]`).click();
+      const rows = page.locator('.feature-row');
+      await expect(rows.nth(2).locator('.feat')).toHaveAttribute('title', partial);
+      await expect(rows.nth(2).locator(`p .t-${cls}`)).toContainText(input);
+      await expect(rows.nth(3).locator(`p .t-${cls}`)).toContainText('renderToString');
+      await expect(rows.nth(4).locator('.feat')).toHaveAttribute('title', no);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  });
+}
+
+for (const width of [1280, 390]) {
+  test(`tview shows scoped mouse support and simulated testing at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/c/tui-frameworks/');
+    const list = page.locator(width === 1280 ? '#matrix' : '#card-list');
+    await expect(list.locator('[data-product-id="tview"]')).toBeVisible();
+    await list.locator('a[href="/p/tui-frameworks/tview/"]:visible').first().click();
+    for (const [lang, cls, input, web] of [
+      ['zh-CN', 'zh', '鼠标默认关闭', '不是 Web 部署'],
+      ['en', 'en', 'Mouse support is off by default', 'not Web deployment'],
+    ]) {
+      await page.locator(`[data-lang="${lang}"]`).click();
+      const rows = page.locator('.feature-row');
+      await expect(rows.nth(2).locator(`p .t-${cls}`)).toContainText(input);
+      await expect(rows.nth(3).locator(`p .t-${cls}`)).toContainText('Application.SetScreen');
+      await expect(rows.nth(4).locator(`p .t-${cls}`)).toContainText(web);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  });
+}
+
+for (const width of [1280, 390]) {
+  test(`Notcurses shows conditional mouse input and upstream-only tests at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/c/tui-frameworks/');
+    const list = page.locator(width === 1280 ? '#matrix' : '#card-list');
+    await expect(list.locator('[data-product-id="notcurses"]')).toBeVisible();
+    await list.locator('a[href="/p/tui-frameworks/notcurses/"]:visible').first().click();
+    for (const [lang, cls, web] of [
+      ['zh-CN', 'zh', '未核实浏览器内直接运行的官方后端'],
+      ['en', 'en', 'running directly in the browser was not verified'],
+    ]) {
+      await page.locator(`[data-lang="${lang}"]`).click();
+      const rows = page.locator('.feature-row');
+      await expect(rows.nth(2).locator(`p .t-${cls}`)).toContainText('notcurses_mice_enable');
+      await expect(rows.nth(3).locator(`p .t-${cls}`)).toContainText('CTest');
+      await expect(rows.nth(4).locator(`p .t-${cls}`)).toContainText(web);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  });
+}

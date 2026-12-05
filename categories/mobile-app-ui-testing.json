@@ -225,6 +225,187 @@
         "https://wix.github.io/Detox/docs/api/matchers/",
         "https://wix.github.io/Detox/docs/guide/android-dev-env/"
       ]
+    },
+    {
+      "id": "patrol",
+      "name": "Patrol",
+      "official_url": "https://patrol.leancode.co/",
+      "github_url": "https://github.com/leancodepl/patrol",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-30",
+      "summary": "面向 Flutter 的本地端到端 UI 测试，用 Dart 操作应用控件与系统权限弹窗等原生界面。",
+      "price_summary": "测试包和 CLI 均以 Apache 2.0 免费开源；不包含托管真机或商业支持。",
+      "free_tier_limits": "本条目以 macOS 本地测试宿主为资料基线，仅比较 Flutter 移动端，不把 Flutter Web 或 macOS 应用测试算入。",
+      "features": {
+        "local_workflow": {
+          "value": "yes",
+          "note": "需要接入 Flutter 项目、编写 Dart 测试并通过 Patrol CLI 构建及运行，不是只提供安装包的黑盒测试工具。"
+        },
+        "android_emulator": {
+          "value": "yes",
+          "note": "支持 Android 模拟器，需要 Android SDK 和配置好的模拟器。"
+        },
+        "android_device": {
+          "value": "yes",
+          "note": "支持 Android 真机，设备需可被 Android 调试工具识别。"
+        },
+        "ios_simulator": {
+          "value": "yes",
+          "note": "支持 iOS 模拟器，需 macOS 和与目标系统兼容的 Xcode。"
+        },
+        "ios_device": {
+          "value": "yes",
+          "note": "支持 iOS 真机；按官方指南为应用与 UI 测试目标配置签名与描述文件。"
+        },
+        "hybrid_webview": {
+          "value": "partial",
+          "note": "官方矩阵列出 iOS WebView 交互支持，Android 标为有限；Flutter Web 是另一套测试路径。"
+        },
+        "element_locators": {
+          "value": "yes",
+          "note": "Flutter 控件和原生系统界面使用各自的定位器，不能把两种标识当成通用。"
+        }
+      },
+      "sources": [
+        "https://patrol.leancode.co/documentation",
+        "https://patrol.leancode.co/documentation/write-your-first-test",
+        "https://patrol.leancode.co/documentation/supported-platforms",
+        "https://patrol.leancode.co/documentation/native/feature-parity",
+        "https://patrol.leancode.co/documentation/physical-ios-devices-setup",
+        "https://pub.dev/packages/patrol/license",
+        "https://pub.dev/packages/patrol_cli/license"
+      ]
+    },
+    {
+      "id": "androidx-espresso",
+      "name": "AndroidX Espresso",
+      "official_url": "https://developer.android.com/training/testing/espresso",
+      "github_url": "https://github.com/android/android-test",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "summary": "AndroidX Test 的 Android 应用内 UI 测试框架，适合用 Kotlin 或 Java 为传统 View 界面写回归测试。",
+      "price_summary": "Espresso 框架免费开源；本地 Android SDK 和设备环境由开发者准备，云真机服务另计。",
+      "free_tier_limits": "仅测试 Android；通常与待测应用的 Android 插桩测试一起构建。Jetpack Compose 语义节点优先用 Compose 测试 API，跨应用或系统界面通常使用单独的 UI Automator。",
+      "features": {
+        "local_workflow": {
+          "value": "yes",
+          "note": "与 AndroidX Test Runner 配合。会等待可感知的界面空闲；不被框架自动跟踪的异步工作需注册 IdlingResource。"
+        },
+        "android_emulator": {
+          "value": "yes",
+          "note": "可在 Android 模拟器上运行插桩测试。"
+        },
+        "android_device": {
+          "value": "yes",
+          "note": "可在连接的 Android 真机上运行。"
+        },
+        "ios_simulator": {
+          "value": "no",
+          "note": "仅 Android，不支持 iOS 模拟器。"
+        },
+        "ios_device": {
+          "value": "no",
+          "note": "仅 Android，不支持 iOS 真机。"
+        },
+        "hybrid_webview": {
+          "value": "yes",
+          "note": "espresso-web 测试应用内 WebView 中的 DOM，不等同于通用浏览器自动化。"
+        },
+        "element_locators": {
+          "value": "yes",
+          "note": "用 View 匹配器按资源 ID、文字等定位；Compose 语义匹配属于独立测试 API。"
+        }
+      },
+      "sources": [
+        "https://developer.android.com/training/testing/espresso",
+        "https://developer.android.com/training/testing/espresso/setup",
+        "https://developer.android.com/training/testing/espresso/idling-resource",
+        "https://developer.android.com/training/testing/espresso/web",
+        "https://developer.android.com/develop/ui/compose/testing/synchronization",
+        "https://github.com/android/android-test/blob/main/espresso/LICENSE"
+      ]
+    },
+    {
+      "id": "xctest-ui-automation",
+      "name": "XCTest UI Testing (XCUIAutomation)",
+      "official_url": "https://developer.apple.com/documentation/xcuiautomation",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "随 Apple Xcode SDK 提供",
+      "pricing_model": "随 Xcode 免费",
+      "prices": [],
+      "summary": "Apple 的原生应用 UI 测试方案。用 XCTest 与 XCUIAutomation 操作界面、断言状态，可在 iOS 模拟器和已签名配置的 iPhone 上运行。",
+      "price_summary": "XCTest UI 测试随 Xcode 提供，不单独收费。免费 Apple 账户可通过 Personal Team 在自己的设备上开发测试，商店发布和云真机另计。",
+      "free_tier_limits": "本地需要兼容的 Mac、Xcode 与目标 iOS 运行环境。免费 Personal Team 的设备描述文件七天后到期，届时需重新构建并安装；另有设备和 App ID 数量限制。",
+      "features": {
+        "local_workflow": {
+          "value": "yes",
+          "note": "在 Xcode UI 测试目标中编写 XCTest 测试；Swift Testing 单元测试不能替代这套 UI 自动化 API。"
+        },
+        "android_emulator": {
+          "value": "no",
+          "note": "不支持 Android 模拟器。"
+        },
+        "android_device": {
+          "value": "no",
+          "note": "不支持 Android 真机。"
+        },
+        "ios_simulator": {
+          "value": "yes",
+          "note": "选择已安装兼容运行时的 iOS 模拟器作为测试目标。"
+        },
+        "ios_device": {
+          "value": "yes",
+          "note": "真机需与 Mac 配对并完成开发签名、描述文件配置；免费 Personal Team 的签名期限与分发限制仍适用。"
+        },
+        "hybrid_webview": {
+          "value": "partial",
+          "note": "webViews 可查询应用内 WebView，网页内容以系统暴露的可访问元素为限，不提供通用 DOM 或浏览器上下文。"
+        },
+        "element_locators": {
+          "value": "yes",
+          "note": "XCUIElementQuery 可按可访问性标识符、标签、元素类型等定位界面。"
+        }
+      },
+      "sources": [
+        "https://developer.apple.com/documentation/xcode/testing",
+        "https://developer.apple.com/documentation/xcode/adding-tests-to-your-xcode-project",
+        "https://developer.apple.com/documentation/xcuiautomation",
+        "https://developer.apple.com/documentation/xcuiautomation/xcuielementquery/element",
+        "https://developer.apple.com/documentation/xcuiautomation/xcuielementtypequeryprovider/webviews",
+        "https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices",
+        "https://developer.apple.com/help/account/basics/about-your-developer-account/"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
     }
   ]
 }

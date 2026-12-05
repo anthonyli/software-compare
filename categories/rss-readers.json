@@ -50,7 +50,7 @@
       "latest_release_date": null,
       "maintenance_status": null,
       "collected_at": "2026-11-24",
-      "summary": "苹果设备上的开源 RSS 阅读器，可用本机订阅，也可选 iCloud 或兼容的同步服务。",
+      "summary": "苹果设备上的开源 RSS 阅读器，可用本机订阅，也可选 iCloud 或兼容的同步服务。Mac、iPhone 和 iPad 支持第三方文章主题，例如为中文阅读优化的妙言主题。",
       "price_summary": "应用免费，源代码采用 MIT 许可。另选 Feedbin、FreshRSS 等同步方式，所需账号、托管或订阅费用各自计算。",
       "free_tier_limits": "Mac 7.3.1 需 macOS 15+；iOS 7.3.1（7244）发布标签的构建设置与美国 App Store 均指向 iOS/iPadOS 18+，官网却写 iOS 26+，以具体发行渠道为准。两个发布说明均写明停止刷新 Reddit 订阅源，不能沿用旧帮助的 Reddit 支持说明。",
       "features": {
@@ -89,7 +89,10 @@
         "https://netnewswire.com/help/mac/5.1/en/on-my-mac.html",
         "https://netnewswire.com/help/ios/6.0/en/import-opml.html",
         "https://netnewswire.com/frequently-asked-questions.html",
-        "https://netnewswire.com/privacypolicy.html"
+        "https://netnewswire.com/privacypolicy.html",
+        "https://netnewswire.com/help/mac/6.1/en/themes.html",
+        "https://netnewswire.com/help/ios/6.1/en/themes.html",
+        "https://github.com/tw93/MiaoYan-NetNewsWire-Theme"
       ]
     },
     {
@@ -175,7 +178,7 @@
         },
         "rss_opml": {
           "value": "yes",
-          "note": "支持导入和导出 OPML 订阅列表；另有其他数据导出机制，不能把 OPML 当作整台实例备份。"
+          "note": "OPML 只迁移订阅列表，不是完整备份。从 Tiny Tiny RSS 导入已存文章及已读、未读和星标状态，可另用 FreshRSS 文档列出的第三方 JSON 导出器；需要访问源数据库。"
         },
         "rss_offline": {
           "value": "no",
@@ -201,7 +204,9 @@
         "https://freshrss.github.io/FreshRSS/en/",
         "https://freshrss.github.io/FreshRSS/en/users/04_Subscriptions.html",
         "https://freshrss.github.io/FreshRSS/en/admins/02_Prerequisites.html",
-        "https://freshrss.github.io/FreshRSS/en/users/06_Mobile_access.html"
+        "https://freshrss.github.io/FreshRSS/en/users/06_Mobile_access.html",
+        "https://github.com/FreshRSS/FreshRSS/blob/1.31.0/docs/en/users/04_Subscriptions.md",
+        "https://github.com/robertdahlem/export_ttrss/blob/369b6b333f61cfb0f78ad4a53aecf8f264ec29e7/README.md"
       ]
     },
     {
@@ -481,6 +486,622 @@
         "https://github.com/newsboat/newsboat/blob/r2.45.1/doc/faq.asciidoc",
         "https://github.com/newsboat/newsboat/blob/r2.45.1/LICENSE",
         "https://formulae.brew.sh/formula/newsboat"
+      ]
+    },
+    {
+      "id": "inoreader",
+      "name": "Inoreader",
+      "official_url": "https://www.inoreader.com/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "license": "Proprietary",
+      "open_source": false,
+      "pricing_model": "免费增值",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Pro (USD)",
+          "price": "9.99",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Pro (USD)",
+          "price": "90",
+          "currency": "USD",
+          "period": "year"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "云端 RSS 阅读器，可在网页和移动端管理订阅、同步已读状态；不等同于无账号的本机阅读器。",
+      "price_summary": "免费版无需信用卡，可订阅 150 个 RSS 源。美元定价页列出 Pro 每月 9.99 美元，或每年 90 美元（折合每月 7.50 美元）；地区、税费及应用商店价格可能不同。",
+      "free_tier_limits": "需要 Inoreader 账号。Pro 可订阅 2,500 个 RSS 源，并支持保留已提取正文和移动端离线下载。不提供 RSS 的网站监控另有额度。",
+      "features": {
+        "rss_direct": {
+          "value": "no",
+          "note": "在客户端添加网址后，订阅由 Inoreader 服务端刷新；没有无需云端账号的本机订阅模式。"
+        },
+        "rss_opml": {
+          "value": "yes",
+          "note": "手动导入和导出 OPML 订阅列表；OPML 不备份文章内容或已读状态，自动备份属于付费功能。"
+        },
+        "rss_offline": {
+          "value": "paid",
+          "note": "Pro 在 iOS 和 Android 可预先下载指定内容；网页端仍需联网。"
+        },
+        "rss_sync": {
+          "value": "yes",
+          "note": "通过同一云端账号同步订阅与已读状态；移动端离线操作会在重新联网后同步。"
+        },
+        "rss_fulltext": {
+          "value": "yes",
+          "note": "免费版可手动逐篇尝试加载全文；Pro 可保留已加载正文。来源不允许访问时不保证成功。"
+        },
+        "rss_selfhost": {
+          "value": "no",
+          "note": "Inoreader 是托管服务，未提供可自行部署的聚合服务器版本。"
+        }
+      },
+      "sources": [
+        "https://www.inoreader.com/pricing/feature/rss_common",
+        "https://www.inoreader.com/features/full-content",
+        "https://www.inoreader.com/help/pro/full-content/can-a-feed-always-load-full-content",
+        "https://www.inoreader.com/features/offline-mode",
+        "https://www.inoreader.com/help/basic/feeds-sources/can-i-import-feeds-from-another-rss-reader",
+        "https://www.inoreader.com/help/pro/output-feeds/what-is-opml-used-for",
+        "https://www.inoreader.com/feed-fetcher",
+        "https://www.inoreader.com/privacy_policy"
+      ]
+    },
+    {
+      "id": "feedly",
+      "name": "Feedly",
+      "official_url": "https://feedly.com/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "license": "Proprietary",
+      "open_source": false,
+      "pricing_model": "免费增值",
+      "prices": [
+        {
+          "plan": "Basic",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "云端 RSS 阅读器，适合在网页和移动端跟踪订阅源、同步阅读状态，并把文章留到稍后阅读。",
+      "price_summary": "基础版免费。官方账单帮助列出的普通 Pro 示例为每月 7 美元或每年 65 美元；当前结账价以及 Pro+ 价格未确认。",
+      "free_tier_limits": "免费账号可添加 100 个来源、3 个订阅分组和 3 个收藏板；Pro+ 的 RSS Builder 可为没有 RSS 的网页生成订阅源。",
+      "features": {
+        "rss_direct": {
+          "value": "no",
+          "note": "可从网页或移动端添加 RSS 来源，但由 Feedly 云端账号管理，不是无账号的本机订阅。"
+        },
+        "rss_opml": {
+          "value": "yes",
+          "note": "仅网页端可导入和导出 OPML。文件不包含收藏板或稍后阅读文章；导出也不含 AI Feeds 和 Reddit 订阅。"
+        },
+        "rss_offline": {
+          "value": "unknown",
+          "note": "官方资料未确认移动端原生离线阅读；稍后阅读列表不等同于下载到设备。"
+        },
+        "rss_sync": {
+          "value": "yes",
+          "note": "订阅和已读状态保存在 Feedly 云端，同一账号可跨网页与移动端同步。"
+        },
+        "rss_fulltext": {
+          "value": "yes",
+          "note": "当 RSS 只有摘要且原文没有付费墙时，Feedly 可尝试从原站提取正文；并非每篇都能成功。"
+        },
+        "rss_selfhost": {
+          "value": "no",
+          "note": "Feedly 是托管服务，没有可自托管的聚合服务器版本。"
+        }
+      },
+      "sources": [
+        "https://docs.feedly.com/article/140-what-is-the-difference-between-feedly-free-pro-pro-and-enterprise-plans",
+        "https://help.feedly.com/article/43-how-can-i-cancel-the-subscription",
+        "https://docs.feedly.com/article/50-i-want-to-switch-to-yearly-monthly-billing",
+        "https://docs.feedly.com/docs/import-and-export-sources-with-opml",
+        "https://docs.feedly.com/reference/articlejson",
+        "https://docs.feedly.com/docs/rss-builder",
+        "https://docs.feedly.com/docs/data-privacy",
+        "https://docs.feedly.com/docs/personalization-reading-experience",
+        "https://docs.feedly.com/article/107-will-my-filters-apply-to-articles-on-mobile-devices"
+      ]
+    },
+    {
+      "id": "commafeed",
+      "name": "CommaFeed",
+      "official_url": "https://www.commafeed.com/",
+      "github_url": "https://github.com/Athou/commafeed",
+      "platforms": [
+        "Web",
+        "Linux",
+        "Windows"
+      ],
+      "license": "Apache-2.0",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "7.6.2",
+      "latest_release_date": "2026-12-02",
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "可免费使用公共实例，也可自托管的网页 RSS 聚合器，适合在手机和电脑浏览器同步订阅与阅读状态。",
+      "price_summary": "公共实例免费，由捐赠维持；自托管软件采用 Apache-2.0 许可，服务器和备份成本自理。",
+      "free_tier_limits": "公共实例每个订阅源最多保留 500 篇文章且最长 365 天；连续 30 天未使用网页或 API 会暂停刷新，恢复使用后继续。不提供新文章推送通知。",
+      "features": {
+        "rss_direct": {
+          "value": "no",
+          "note": "由 CommaFeed 服务器获取订阅内容，浏览器不是独立的本机 RSS 客户端。"
+        },
+        "rss_opml": {
+          "value": "yes",
+          "note": "支持用 OPML 导入和导出订阅列表；这不等于备份文章和已读状态。"
+        },
+        "rss_offline": {
+          "value": "unknown",
+          "note": "未核实内置网页能否离线阅读已加载文章；兼容第三方客户端的缓存能力另计。"
+        },
+        "rss_sync": {
+          "value": "yes",
+          "note": "由服务器保存阅读状态，并提供 Fever 和 Google Reader 兼容接口供支持的客户端连接。"
+        },
+        "rss_fulltext": {
+          "value": "unknown",
+          "note": "能显示订阅源提供的正文；未核实内置功能可从原网页提取全文。"
+        },
+        "rss_selfhost": {
+          "value": "yes",
+          "note": "可用 Docker 自托管，也提供 Linux 和 Windows 服务端包。默认可用内嵌 H2，另支持 PostgreSQL、MySQL 和 MariaDB。"
+        }
+      },
+      "sources": [
+        "https://www.commafeed.com/",
+        "https://github.com/Athou/commafeed/blob/7.6.2/README.md",
+        "https://github.com/Athou/commafeed/blob/7.6.2/LICENSE",
+        "https://github.com/Athou/commafeed/releases/tag/7.6.2",
+        "https://github.com/Athou/commafeed/discussions/1567"
+      ]
+    },
+    {
+      "id": "tiny-tiny-rss",
+      "name": "Tiny Tiny RSS",
+      "official_url": "https://tt-rss.org/",
+      "github_url": "https://github.com/tt-rss/tt-rss",
+      "platforms": [
+        "Web",
+        "Linux"
+      ],
+      "license": "GPL-3.0-or-later",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "由长期贡献者继续维护的自托管网页 RSS 聚合器，支持文件夹、筛选和可选插件。",
+      "price_summary": "服务端按 GPL-3.0-or-later 免费提供；服务器、存储和备份由使用者承担。",
+      "free_tier_limits": "原项目于 2025 年 11 月停止，本文比较仍在维护的服务端分支。官方 Docker 镜像支持 Linux amd64 和 arm64；旧 Android 应用的文档仅供历史参考。",
+      "features": {
+        "rss_direct": {
+          "value": "no",
+          "note": "自托管服务器负责获取订阅源；浏览器只作为阅读界面，不直接在本机订阅。"
+        },
+        "rss_opml": {
+          "value": "yes",
+          "note": "网页支持 OPML 导入和导出订阅。迁往 FreshRSS 时，可另用第三方 JSON 导出器迁移已存文章及已读、未读和星标状态，需访问源数据库。完整实例仍需单独备份 PostgreSQL。"
+        },
+        "rss_offline": {
+          "value": "unknown",
+          "note": "未核实内置网页能否离线打开已获取的文章；第三方客户端的缓存能力另计。"
+        },
+        "rss_sync": {
+          "value": "yes",
+          "note": "阅读状态由自托管服务器保存；内置 JSON API 可供兼容客户端访问，Google Reader 兼容接口可通过插件启用。"
+        },
+        "rss_fulltext": {
+          "value": "yes",
+          "note": "可启用 Readability 等插件尝试提取原网页正文，效果取决于网页，不保证每篇可提取。"
+        },
+        "rss_selfhost": {
+          "value": "yes",
+          "note": "推荐用 Docker 部署服务，数据保存在 PostgreSQL；浏览器打开的是自己的实例。"
+        }
+      },
+      "sources": [
+        "https://github.com/tt-rss/tt-rss/blob/334c2b4c48bb27dc9a179d1b5786a6b5e3e8eac30/README.md",
+        "https://tt-rss.org/",
+        "https://tt-rss.org/docs/Installation-Guide.html",
+        "https://tt-rss.org/docs/Android-Client.html",
+        "https://tt-rss.org/docs/Plugins.html",
+        "https://tt-rss.org/docs/API-Reference.html",
+        "https://github.com/FreshRSS/FreshRSS/blob/1.31.0/docs/en/users/04_Subscriptions.md",
+        "https://github.com/robertdahlem/export_ttrss/blob/369b6b333f61cfb0f78ad4a53aecf8f264ec29e7/README.md"
+      ]
+    },
+    {
+      "id": "newsblur",
+      "name": "NewsBlur",
+      "official_url": "https://www.newsblur.com/",
+      "github_url": "https://github.com/samuelclay/NewsBlur",
+      "platforms": [
+        "Web",
+        "macOS",
+        "iOS",
+        "iPadOS",
+        "Android"
+      ],
+      "license": "MIT",
+      "open_source": true,
+      "pricing_model": "免费增值",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Premium",
+          "price": "36",
+          "currency": "USD",
+          "period": "year"
+        },
+        {
+          "plan": "Premium Archive",
+          "price": "99",
+          "currency": "USD",
+          "period": "year"
+        },
+        {
+          "plan": "Premium Pro",
+          "price": "29",
+          "currency": "USD",
+          "period": "month"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "支持网页与原生应用的 RSS 聚合器，可用托管版或自托管，按作者、标签和标题筛选内容。",
+      "price_summary": "官网托管免费版可订阅 64 个站点。Premium 每年 36 美元，Premium Archive 每年 99 美元，Premium Pro 每月 29 美元；不代表应用商店价格。",
+      "free_tier_limits": "官网新账号可试用 Premium 30 天，无需信用卡。托管版 Premium、Premium Archive 和 Premium Pro 的上限分别为 1,024、4,096 和 10,000 个站点；自托管成本另计。",
+      "features": {
+        "rss_direct": {
+          "value": "no",
+          "note": "由 NewsBlur 服务器获取订阅；原生应用也连接服务器，不是独立本机订阅。"
+        },
+        "rss_opml": {
+          "value": "yes",
+          "note": "可导入和导出 OPML 订阅及文件夹，不等于备份文章或阅读进度。"
+        },
+        "rss_offline": {
+          "value": "partial",
+          "note": "iPhone、iPad、Mac 和 Android 应用可离线阅读已下载的文章；新文章仍需联网，未核实网页离线。"
+        },
+        "rss_sync": {
+          "value": "yes",
+          "note": "连接同一账户的应用可同步订阅和阅读进度。"
+        },
+        "rss_fulltext": {
+          "value": "paid",
+          "note": "官网托管的 Premium 及更高套餐提供 Text view，尝试提取原网页正文，不保证所有网页。"
+        },
+        "rss_selfhost": {
+          "value": "yes",
+          "note": "MIT 开源服务器可用 Docker Compose 自托管，服务器、存储和维护成本自理。"
+        }
+      },
+      "sources": [
+        "https://newsblur.com/pricing",
+        "https://www.newsblur.com/faq",
+        "https://github.com/samuelclay/NewsBlur/blob/c64bf17ef3b88a9e39754628985e347a0dab8f94/LICENSE.md",
+        "https://github.com/samuelclay/NewsBlur/blob/c64bf17ef3b88a9e39754628985e347a0dab8f94/README.md",
+        "https://apps.apple.com/us/app/newsblur-rss-news-reader/id463981119",
+        "https://forum.newsblur.com/t/new-stories-as-they-arrive-and-live-updates-in-every-app/13970"
+      ]
+    },
+    {
+      "id": "feedbin",
+      "name": "Feedbin",
+      "official_url": "https://feedbin.com/",
+      "github_url": "https://github.com/feedbin/feedbin",
+      "platforms": [
+        "Web",
+        "iOS",
+        "iPadOS"
+      ],
+      "license": "MIT",
+      "open_source": true,
+      "pricing_model": "订阅",
+      "prices": [
+        {
+          "plan": "Monthly",
+          "price": "7",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Yearly",
+          "price": "70",
+          "currency": "USD",
+          "period": "year"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "把网站 RSS、电子邮件通讯、播客和 YouTube 集中到一个网页版阅读器，支持筛选和跨端同步。",
+      "price_summary": "官网托管版每月 7 美元或每年 70 美元，月付和年付功能相同。自托管服务器与维护成本另计。",
+      "free_tier_limits": "官网托管版可免费试用 30 天，无需信用卡，没有长期免费档。不是应用商店结账价。",
+      "features": {
+        "rss_direct": {
+          "value": "no",
+          "note": "由 Feedbin 服务器拉取订阅源，不是没有服务器的本机订阅。"
+        },
+        "rss_opml": {
+          "value": "yes",
+          "note": "网页设置支持导入 OPML，并可导出全部或指定标签的订阅源；OPML 不含阅读进度。"
+        },
+        "rss_offline": {
+          "value": "unknown",
+          "note": "未核实官方网页或 iPhone、iPad 应用的离线阅读；第三方客户端能否下载文章取决于客户端。"
+        },
+        "rss_sync": {
+          "value": "yes",
+          "note": "同一 Feedbin 账号可同步订阅与阅读状态。Mac 和 Android 可选兼容的第三方客户端，不等于有官方原生客户端。"
+        },
+        "rss_fulltext": {
+          "value": "yes",
+          "note": "托管版可尝试提取只提供摘要的订阅源正文；自托管部署可另外配置原文提取服务。"
+        },
+        "rss_selfhost": {
+          "value": "yes",
+          "note": "MIT 服务端可自托管，需要配置 Ruby、PostgreSQL、Redis 和 Elasticsearch。官方不提供开源安装支持。"
+        }
+      },
+      "sources": [
+        "https://feedbin.com/pricing/",
+        "https://feedbin.com/apps",
+        "https://feedbin.com/help/how-to-subscribe/",
+        "https://apps.apple.com/us/app/feedbin/id1444961766",
+        "https://github.com/feedbin/feedbin/blob/a95c645eaa58a83a80a6aa1f44f9e4699fe53496/LICENSE.md",
+        "https://github.com/feedbin/feedbin/blob/a95c645eaa58a83a80a6aa1f44f9e4699fe53496/README.md",
+        "https://github.com/feedbin/feedbin/blob/a95c645eaa58a83a80a6aa1f44f9e4699fe53496/app/views/settings/imports/index.html.erb"
+      ]
+    },
+    {
+      "id": "readwise-reader",
+      "name": "Readwise Reader",
+      "official_url": "https://readwise.io/read",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "macOS",
+        "Windows",
+        "iOS",
+        "iPadOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "订阅",
+      "prices": [
+        {
+          "plan": "Reader only",
+          "price": "8.99",
+          "period": "month",
+          "currency": "USD"
+        },
+        {
+          "plan": "Reader only",
+          "price": "95.88",
+          "period": "year",
+          "currency": "USD"
+        },
+        {
+          "plan": "Full Readwise",
+          "price": "12.99",
+          "period": "month",
+          "currency": "USD"
+        },
+        {
+          "plan": "Full Readwise",
+          "price": "119.88",
+          "period": "year",
+          "currency": "USD"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "把 RSS、电子邮件通讯和稍后阅读放在同一份资料库；支持高亮、批注和全文搜索。",
+      "price_summary": "官网 Reader 单独订阅每年 95.88 美元（折合每月 7.99 美元）或每月 8.99 美元；含 Highlights 的完整套餐每年 119.88 美元或每月 12.99 美元。",
+      "free_tier_limits": "官网提供 30 天试用，没有长期免费档。本表为官网美元价格，不是应用商店价格。",
+      "features": {
+        "rss_direct": {
+          "value": "no",
+          "note": "登录 Reader 云端账号后订阅 RSS，由服务拉取，不是只在本机拉取。"
+        },
+        "rss_opml": {
+          "value": "yes",
+          "note": "可导入和导出 OPML 订阅源；OPML 不迁移阅读进度或文章。保存到资料库的文件和网页可另导出 ZIP。"
+        },
+        "rss_offline": {
+          "value": "yes",
+          "note": "可离线读本机已缓存的内容。Feed 默认不缓存，需在离线文档设置开启并等下载完成。网页需提前在线打开；桌面应用可离线打开。"
+        },
+        "rss_sync": {
+          "value": "yes",
+          "note": "用同一账号在网页、桌面和移动端同步；离线批注恢复联网后同步。Reader 不提供端到端加密。"
+        },
+        "rss_fulltext": {
+          "value": "yes",
+          "note": "若订阅源只给摘要，可尝试从来源页提取正文；不保证每篇都成功，也不保证能提取付费墙内容。"
+        },
+        "rss_selfhost": {
+          "value": "no",
+          "note": "Reader 是官方托管服务，没有自托管版本。离线缓存不等于本地自托管。"
+        }
+      },
+      "sources": [
+        "https://readwise.io/pricing?period=annual&plan=reader_only",
+        "https://readwise.io/pricing/reader?period=monthly&plan=reader_only",
+        "https://readwise.io/pricing/reader",
+        "https://blog.readwise.io/readwise-books/",
+        "https://docs.readwise.io/reader/docs/faqs",
+        "https://docs.readwise.io/reader/docs/faqs/feed",
+        "https://docs.readwise.io/reader/docs/faqs/exporting",
+        "https://docs.readwise.io/reader/docs/faqs/saving-content",
+        "https://docs.readwise.io/faqs/privacy",
+        "https://apps.apple.com/us/app/readwise-reader/id1567599761"
+      ]
+    },
+    {
+      "id": "vienna-rss",
+      "name": "Vienna RSS",
+      "official_url": "https://www.vienna-rss.com/",
+      "github_url": "https://github.com/ViennaRSS/vienna-rss",
+      "platforms": [
+        "macOS"
+      ],
+      "license": "Apache-2.0",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": 1984,
+      "latest_release": "3.10.8",
+      "latest_release_date": "2026-07-19",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-05",
+      "summary": "原生 macOS RSS 阅读器，可在本机直接订阅，或连兼容的 Open Reader 同步服务。",
+      "price_summary": "客户端免费开源，采用 Apache-2.0 许可。选择第三方同步服务时，其费用另计。",
+      "free_tier_limits": "稳定版 3.10.8 需 macOS 10.13 或更新版本；3.11.0 测试版需 10.15 或更新版本。直接订阅不需 Vienna 账号。",
+      "features": {
+        "rss_direct": {
+          "value": "yes",
+          "note": "本机可直接获取 RSS、Atom 和 JSON Feed，不必经 Open Reader 服务转发；定时刷新需让应用保持运行。"
+        },
+        "rss_opml": {
+          "value": "yes",
+          "note": "可导入和导出 OPML 订阅清单，不包含文章内容或阅读状态。"
+        },
+        "rss_offline": {
+          "value": "partial",
+          "note": "可查看已存入本机数据库的订阅内容；外链图片和原网页未必已缓存，刷新需要网络。"
+        },
+        "rss_sync": {
+          "value": "yes",
+          "note": "可选 Open Reader 同步，官方列出 FreshRSS、BazQux 等兼容服务。本机直连订阅不会自动跨设备同步。"
+        },
+        "rss_fulltext": {
+          "value": "unknown",
+          "note": "内置网页视图可打开文章链接；这不等于从原网页自动提取正文。未核实另有独立提取功能。"
+        },
+        "rss_selfhost": {
+          "value": "no",
+          "note": "Vienna 是 Mac 客户端；可连到自己运行的 FreshRSS，但不提供可自托管的聚合服务器。"
+        }
+      },
+      "sources": [
+        "https://www.vienna-rss.com/",
+        "https://www.vienna-rss.com/faq",
+        "https://github.com/ViennaRSS/vienna-rss",
+        "https://github.com/ViennaRSS/vienna-rss/releases/tag/v%2F3.10.8",
+        "https://github.com/ViennaRSS/vienna-rss/releases/tag/v%2F3.11.0_beta6",
+        "https://github.com/ViennaRSS/vienna-rss/blob/0294d2075df6a68bb6e9be887e0196969d839ed4/Vienna%20Help/Resources/en.lproj/intro.html",
+        "https://github.com/ViennaRSS/vienna-rss/blob/0294d2075df6a68bb6e9be887e0196969d839ed4/Vienna/Sources/Application/AppController.m#L844-L898"
+      ]
+    },
+    {
+      "id": "feeder-android",
+      "name": "Feeder",
+      "official_url": "https://github.com/spacecowboy/Feeder",
+      "github_url": "https://github.com/spacecowboy/Feeder",
+      "platforms": [
+        "Android"
+      ],
+      "license": "GPL-3.0",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": 3168,
+      "latest_release": "2.26.0",
+      "latest_release_date": "2026-11-23",
+      "latest_release_date_note": "日期按北京时间；GitHub 发布记录为 2026-11-22 21:12 UTC。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-05",
+      "summary": "Android 本地 RSS、Atom 和 JSON Feed 阅读器；直接订阅无需账号，另有可选设备同步。",
+      "price_summary": "应用免费使用，源码采用 GPL-3.0 许可。",
+      "free_tier_limits": "2.26.0 需 Android 10 或更新版本。无账号即可直接订阅，原网页的登录或付费限制不变。",
+      "features": {
+        "rss_direct": {
+          "value": "yes",
+          "note": "在设备上直接获取 RSS、Atom 和 JSON Feed，无需阅读器账号；刷新仍需访问订阅源。"
+        },
+        "rss_opml": {
+          "value": "yes",
+          "note": "支持 OPML 导入和导出订阅，不是文章和已读状态的完整备份。"
+        },
+        "rss_offline": {
+          "value": "partial",
+          "note": "可离线阅读已下载内容；未下载的外链图片和原网页不保证可用，刷新仍需联网。"
+        },
+        "rss_sync": {
+          "value": "yes",
+          "note": "可选的 Feeder 设备同步仍标记为测试版，支持同步订阅列表和已读状态；不等于兼容 FreshRSS 等第三方后端。"
+        },
+        "rss_fulltext": {
+          "value": "yes",
+          "note": "可尝试获取原网页并在设备上提取正文；网站阻挡或提取失败时，不保证拿到全文。"
+        },
+        "rss_selfhost": {
+          "value": "no",
+          "note": "Feeder 是 Android 客户端，不是可自托管的 RSS 聚合服务器。"
+        }
+      },
+      "sources": [
+        "https://github.com/spacecowboy/Feeder/releases/tag/2.26.0",
+        "https://github.com/spacecowboy/Feeder/blob/2.26.0/README.md",
+        "https://github.com/spacecowboy/Feeder/blob/2.26.0/LICENSE",
+        "https://github.com/spacecowboy/Feeder/blob/2.26.0/app/build.gradle.kts",
+        "https://github.com/spacecowboy/Feeder/blob/2.26.0/app/src/main/res/values/strings.xml",
+        "https://github.com/spacecowboy/Feeder/blob/2.26.0/app/src/main/java/com/nononsenseapps/feeder/model/FullTextParser.kt",
+        "https://f-droid.org/en/packages/com.nononsenseapps.feeder/"
       ]
     }
   ]

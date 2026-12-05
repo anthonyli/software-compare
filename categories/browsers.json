@@ -332,18 +332,23 @@
       "prices": [],
       "free_tier_limits": "新 Mac 用户可免卡试用 AI 14 天；到期未订阅则 AI 暂停。额度按 Tasks 消耗；可选自动充值每次 $20。Windows 和既有用户暂不适用新付费计划；既有用户收费前至少提前 30 天通知。",
       "github_stars": null,
-      "latest_release": null,
-      "latest_release_date": null,
-      "summary": "以标签页上下文聊天为中心的 Chromium 浏览器。",
+      "latest_release": "macOS 1.60.0 / Windows 1.9.0",
+      "latest_release_date": "2026-12-03",
+      "summary": "以标签页上下文聊天为中心的 Chromium 浏览器。Arc 的 macOS 和 Windows 版将于 2026-12-22 停止运行；要保留标签页，可在此前直接导入 Dia，或从 Arc 导出 Markdown 链接清单。",
       "notes": "需要 Atlassian 账号。聊天历史默认本地加密，但 AI 所需上下文经服务器和 Atlassian AI Gateway 发给模型商；Dia 默认可保留部分内容 30 天用于改进，可关闭。官网主页及 1.56 发布说明支持 Windows；旧 Google 集成页页脚仍称仅 Mac。",
-      "collected_at": "2026-11-17",
-      "maintenance_status": "未评估",
+      "collected_at": "2026-12-05",
+      "maintenance_status": "活跃",
       "sources": [
         "https://www.diabrowser.com/",
         "https://www.diabrowser.com/plans",
         "https://www.diabrowser.com/security",
         "https://www.diabrowser.com/release-notes/1-56-make-yourself-at-home",
-        "https://www.diabrowser.com/apps/google"
+        "https://www.diabrowser.com/apps/google",
+        "https://resources.arc.net/hc/en-us/articles/44412972248471-Arc-Sunset-Key-Dates-and-What-to-Expect",
+        "https://resources.arc.net/hc/en-us/articles/44413129117591-Move-from-Arc-to-Dia",
+        "https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc",
+        "https://www.diabrowser.com/changelog/mac/1-60-0",
+        "https://www.diabrowser.com/changelog/windows/1-9-0"
       ],
       "features": {
         "page_ai": {
@@ -352,7 +357,7 @@
         },
         "multi_tab": {
           "value": "partial",
-          "note": "多个标签可作为聊天上下文；额度和收费随平台、用户批次而异。"
+          "note": "多标签可作为聊天上下文；额度和收费因平台和用户而异。导入 Arc 时，Space 转成 Dia Profile，嵌套文件夹拆成独立分组；Easels、Boosts、付款方式与自动填充不迁移。已有 Dia 配置建议导入成新 Profile。"
         },
         "actions": {
           "value": "partial",
@@ -362,7 +367,8 @@
           "value": "unknown",
           "note": "未核实；不等于不支持。"
         }
-      }
+      },
+      "latest_release_date_note": "两端均于 2026-12-03 发布：macOS 1.60.0，Windows 1.9.0。"
     },
     {
       "id": "ego-lite",
@@ -379,15 +385,17 @@
       "pricing_model": "个人免费；企业定制",
       "price_summary": "个人版浏览器免费；Business 定制报价，第三方 Agent、模型和网络费用另计。",
       "prices": [],
-      "free_tier_limits": "需要在同一电脑运行具备命令执行能力的外部 Agent。macOS 与 Windows 已提供，Linux 在路线图中；浏览器免费不等于模型调用免费。 Space 分离任务页面，不自动隔离 Profile、登录或网站权限；同一 Profile 的个人页和 Spaces 共享 cookie 与缓存。浏览器数据保存在本机，但页面文字和截图可能发送给选用模型。MIT 仅覆盖公开 SDK/Skill，不覆盖另行提供的原生浏览器；不与 ego.app 待开放个人 Agent 混淆。",
+      "free_tier_limits": "需要在同一电脑运行具备命令执行能力的外部 Agent。macOS 与 Windows 已提供，Linux 在路线图中；浏览器免费不等于模型调用免费。 Space 分离任务页面，不自动隔离 Profile、登录或网站权限；同一 Profile 的个人页和 Spaces 共享 cookie 与缓存。浏览器数据默认存于本机。实验性 EgoSync 默认关闭；启用并绑定 Profile 后可跨设备同步所选数据，扩展和扩展设置在同步功能内默认选中。Agent 使用页面时，页面文字和截图可能发送给所选模型。MIT 仅覆盖公开 SDK 和 Skill，不覆盖原生浏览器；不与 ego.app 待开放个人 Agent 混淆。官方桌面版 0.6.4.31 仍标注为分批推送。",
       "github_stars": null,
-      "latest_release": null,
-      "latest_release_date": null,
+      "latest_release": "0.6.4.28",
+      "latest_release_date": "2026-12-02",
       "summary": "CitroLabs 的 Chromium 协作浏览器：用户日常浏览，外部 Agent 在各自 Space 中执行任务。",
-      "notes": "Space 分离任务页面，不自动隔离 Profile、登录或网站权限；同一 Profile 的个人页和 Spaces 共享 cookie 与缓存。浏览器数据保存在本机，但页面文字和截图可能发送给选用模型。MIT 仅覆盖公开 SDK/Skill，不覆盖另行提供的原生浏览器；不与 ego.app 待开放个人 Agent 混淆。",
+      "notes": "Space 分离任务页面，不自动隔离 Profile、登录或网站权限；同一 Profile 的个人页和 Spaces 共享 cookie 与缓存。浏览器数据默认存于本机。实验性 EgoSync 默认关闭；启用并绑定 Profile 后可跨设备同步所选数据，扩展和扩展设置在同步功能内默认选中。Agent 使用页面时，页面文字和截图可能发送给所选模型。MIT 仅覆盖公开 SDK 和 Skill，不覆盖原生浏览器；不与 ego.app 待开放个人 Agent 混淆。官方桌面版 0.6.4.31 仍标注为分批推送。",
       "collected_at": "2026-11-18",
       "maintenance_status": "未评估",
       "sources": [
+        "https://www.egolite.ai/changelog",
+        "https://www.egolite.ai/document/en/docs/windows/space",
         "https://lite.ego.app/enterprise",
         "https://lite.ego.app/document/en/docs/product-introduce",
         "https://lite.ego.app/document/en/docs/space",
@@ -405,7 +413,7 @@
         },
         "multi_tab": {
           "value": "partial",
-          "note": "外部 Agent 可在 Space 中管理多个任务页面；跨页推理能力取决于 Agent。"
+          "note": "外部 Agent 可在 Space 中管理多个任务页面，跨页推理取决于 Agent。可从 Space 菜单将任务页打开到新窗口。任务结束时默认关闭 Agent 管理的标签；需明确保留指定标签页，供用户复查。"
         },
         "actions": {
           "value": "partial",
@@ -461,6 +469,196 @@
           "value": "unknown"
         }
       }
+    },
+    {
+      "id": "vivaldi",
+      "name": "Vivaldi",
+      "official_url": "https://vivaldi.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "完全免费",
+      "prices": [],
+      "summary": "基于 Chromium 的浏览器，适合同时打开很多网页的用户。桌面版可用工作区按任务分组、叠放两层标签，并在同一窗口并排查看网页。",
+      "price_summary": "个人版浏览器免费下载使用；企业管理方案不计入个人版。",
+      "free_tier_limits": "浏览器并非整体开源：对 Chromium 的相关修改以 BSD 许可发布。工作区和同窗平铺以桌面版为准，不从桌面功能推断移动端。",
+      "notes": "官方隐私政策说明：浏览器约每 24 小时向 Vivaldi 发送安装标识和版本等信息，用于估算活跃用户及地理分布；不能把隐私功能理解为零统计。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "collected_at": "2026-12-01",
+      "features": {
+        "page_ai": {
+          "value": "unknown",
+          "note": "页面内置 AI 问答或摘要未核实；网页搜索或第三方扩展不算内置能力。"
+        },
+        "multi_tab": {
+          "value": "unknown",
+          "note": "工作区、标签组与分屏用于手动整理和浏览，不等于让 AI 跨标签读取内容。"
+        },
+        "actions": {
+          "value": "unknown"
+        },
+        "local_model": {
+          "value": "unknown"
+        }
+      },
+      "sources": [
+        "https://vivaldi.com/desktop/",
+        "https://vivaldi.com/download/",
+        "https://help.vivaldi.com/desktop/privacy/is-vivaldi-open-source/",
+        "https://vivaldi.com/privacy/browser/",
+        "https://vivaldi.com/blog/vivaldi-on-desktop-7-8/"
+      ]
+    },
+    {
+      "id": "zen-browser",
+      "name": "Zen Browser",
+      "official_url": "https://zen-browser.app/",
+      "github_url": "https://github.com/zen-browser/desktop",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MPL-2.0",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "summary": "基于 Firefox 的桌面浏览器，用垂直标签、工作区和分屏管理多页。Glance 可先预览链接，不必切换主标签。",
+      "price_summary": "浏览器免费开源，采用 MPL-2.0；项目接受自愿捐助。",
+      "free_tier_limits": "暂无官方 Android 或 iOS 版，也未提供横向标签布局。FAQ 将 Widevine DRM 播放限制标在 Windows 和 macOS；这些平台上的部分受保护流媒体需要改用其他浏览器。",
+      "notes": "隐私政策称项目移除了 Firefox 遥测与崩溃报告；浏览器仍可能检查更新和连通性，并可选用 Firefox Sync。不等于完全不联网。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "collected_at": "2026-12-01",
+      "features": {
+        "page_ai": {
+          "value": "unknown",
+          "note": "Glance 是对链接页面的预览，不等同于 AI 摘要或问答。"
+        },
+        "multi_tab": {
+          "value": "unknown",
+          "note": "工作区和分屏是手动浏览功能，不代表 AI 可以读取多个标签的内容。"
+        },
+        "actions": {
+          "value": "unknown"
+        },
+        "local_model": {
+          "value": "unknown"
+        }
+      },
+      "sources": [
+        "https://zen-browser.app/",
+        "https://zen-browser.app/download/",
+        "https://docs.zen-browser.app/faq",
+        "https://zen-browser.app/privacy-policy/",
+        "https://github.com/zen-browser/desktop"
+      ]
+    },
+    {
+      "id": "opera-one",
+      "name": "Opera One",
+      "official_url": "https://www.opera.com/one",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "专有软件；使用须遵守厂商条款",
+      "pricing_model": "免费使用",
+      "prices": [],
+      "summary": "桌面 Chromium 浏览器，内置 Opera AI 侧栏，可比较同一 Tab Island 中的页面。与独立的 Opera Neon 产品分开。",
+      "price_summary": "桌面浏览器和内置 Opera AI 免费，内置 AI 无需账号；第三方 AI 服务额度另计。",
+      "free_tier_limits": "使用页面上下文前须开启 Opera AI 并允许读取。内置 AI 未公布统一查询额度；外部 AI 服务按其各自规则计量。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "collected_at": "2026-12-05",
+      "features": {
+        "page_ai": {
+          "value": "yes",
+          "note": "授权页面上下文后，侧栏可针对当前网页摘要和问答。"
+        },
+        "multi_tab": {
+          "value": "yes",
+          "note": "内置 AI 可比较当前 Tab Island 内的多个网页，不代表可以读取所有窗口或全部标签。"
+        },
+        "actions": {
+          "value": "partial",
+          "note": "可选 Browser Connector 可让外部 AI 导航和操作标签页，但官方说明不支持点击页面控件或填表。"
+        },
+        "local_model": {
+          "value": "partial",
+          "note": "Web AI 为网站和扩展提供设备端推理的早期预览，支持满足硬件要求的 Apple 芯片 Mac 和 Intel/AMD 64 位 Windows；不等于 Opera AI 侧栏可以离线运行。"
+        }
+      },
+      "sources": [
+        "https://www.opera.com/one",
+        "https://www.opera.com/legal/eula-computers",
+        "https://blogs.opera.com/news/2025/12/opera-ai-comes-to-opera-one-opera-gx-opera-air/",
+        "https://blogs.opera.com/news/2026/04/opera-new-browser-connector-brings-claude-and-chatgpt-into-the-browser/",
+        "https://blogs.opera.com/desktop/2026/04/opera-130-0-5847-41-stable-update/",
+        "https://blogs.opera.com/news/2026/10/webai-local-ai-for-the-web-now-in-opera/",
+        "https://blogs.opera.com/desktop/2026/10/opera-139-stable/"
+      ]
+    },
+    {
+      "id": "floorp",
+      "name": "Floorp",
+      "official_url": "https://floorp.app/en/",
+      "github_url": "https://github.com/Floorp-Projects/Floorp",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MPL-2.0",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "summary": "基于 Firefox 的开源桌面浏览器，侧重手动整理标签、工作区和分屏。",
+      "price_summary": "浏览器免费开源，主要许可证为 MPL-2.0；可自愿捐助。",
+      "free_tier_limits": "官方 12.21.4 提供 Windows、macOS、Linux 桌面构建。工作区和分屏不需要账号；选择同步时使用 Firefox Sync。",
+      "notes": "同一个浏览器配置的窗口共享工作区和标签，工作区不等于独立配置。可选择通过 Firefox Sync 同步指定工作区、其标签和容器绑定，不是默认同步全部。",
+      "github_stars": 8525,
+      "latest_release": "v12.21.4",
+      "latest_release_date": "2026-12-02",
+      "collected_at": "2026-12-06",
+      "features": {
+        "page_ai": {
+          "value": "unknown"
+        },
+        "multi_tab": {
+          "value": "unknown",
+          "note": "最多四个标签可手动分屏，这不代表 AI 可读取这些标签作为上下文。"
+        },
+        "actions": {
+          "value": "unknown",
+          "note": "工作区和分屏供用户手动操作，未核实有原生 Agent 代操作网页。"
+        },
+        "local_model": {
+          "value": "unknown"
+        }
+      },
+      "sources": [
+        "https://github.com/Floorp-Projects/Floorp",
+        "https://github.com/Floorp-Projects/Floorp/releases/tag/v12.21.4",
+        "https://docs.floorp.app/docs/features/workspaces/",
+        "https://docs.floorp.app/docs/features/split-view/",
+        "https://blog.floorp.app/en/release/12.21.0/",
+        "https://floorp.app/en/privacy"
+      ]
     }
   ]
 }

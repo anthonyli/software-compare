@@ -294,22 +294,25 @@
       ],
       "free_tier_limits": "许可允许个人使用及修改，但不授予修改版再分发权。未修改版再分发须保留声明；二进制再分发不得面向 Microsoft 或 Apple 平台。这不等于禁止 macOS 个人使用。",
       "github_stars": 8008,
-      "latest_release": null,
-      "latest_release_date": null,
-      "latest_release_date_note": "本轮未拉取 GitHub Release 标签",
+      "latest_release": "v35.2.0",
+      "latest_release_date": "2026-10-26",
+      "latest_release_date_note": "以项目官方稳定版公告日期为准。",
       "summary": "源码可见的插件式键盘启动器，支持 Linux 与 macOS；采用限制用途与再分发的自定义许可。",
       "features": {
         "app_launch": {
           "value": "yes"
         },
         "file_search": {
-          "value": "unknown"
+          "value": "partial",
+          "note": "官方 Files 插件可搜索文件；需启用插件，未核实各平台的打包与索引范围。"
         },
         "clipboard_history": {
-          "value": "unknown"
+          "value": "partial",
+          "note": "官方 Clipboard 插件提供剪贴板历史；需启用插件，未核实各平台的支持范围。"
         },
         "calculator": {
-          "value": "unknown"
+          "value": "partial",
+          "note": "官方 Calculator 插件可计算数学表达式；未核实各安装包是否随附。"
         },
         "plugins": {
           "value": "yes",
@@ -325,10 +328,12 @@
           "value": "yes"
         },
         "snippets": {
-          "value": "unknown"
+          "value": "partial",
+          "note": "官方 Snippets 插件可从启动器复制纯文本片段；平台支持时也可贴入当前窗口，不等同于输入缩写自动展开。"
         },
         "web_search": {
-          "value": "unknown"
+          "value": "partial",
+          "note": "官方 WebSearch 插件用于打开在线搜索引擎；需启用插件。"
         },
         "ai_features": {
           "value": "no"
@@ -339,12 +344,20 @@
         "https://github.com/albertlauncher/albert",
         "https://github.com/albertlauncher/albert/blob/c703546832dd8e7c961b74895d43b8d0cdadf7c8/LICENSE.md",
         "https://albertlauncher.github.io/installation/macos/",
-        "https://albertlauncher.github.io/installation/linux/"
+        "https://albertlauncher.github.io/installation/linux/",
+        "https://albertlauncher.github.io/2026/10/26/albert-v35.2.0-released/",
+        "https://github.com/albertlauncher/albert/releases/tag/v35.2.0",
+        "https://albertlauncher.github.io/basics/",
+        "https://github.com/albertlauncher/albert-plugin-files",
+        "https://github.com/albertlauncher/albert-plugin-clipboard",
+        "https://github.com/albertlauncher/albert-plugin-calculator-qalculate",
+        "https://github.com/albertlauncher/albert-plugin-websearch",
+        "https://github.com/albertlauncher/albert-plugin-snippets/blob/5b27a9137db3c84b802bdb3bbae140dc99625391/src/plugin.cpp#L64"
       ],
       "archived": false,
       "last_push_at": null,
       "maintenance_status": "活跃",
-      "collected_at": "2026-11-17"
+      "collected_at": "2026-11-30"
     },
     {
       "id": "wox",
@@ -1029,10 +1042,10 @@
       "pricing_model": "免费开源",
       "price_summary": "应用免费开源，无需注册；自选第三方 AI 服务可能按其方案计费。",
       "prices": [],
-      "free_tier_limits": "需 macOS 26 或更高版本；Intel Mac 使用官方单独安装渠道。开发者称无遥测，剪贴板和笔记默认在本地；AI、扩展和片段需主动开启，向云模型发送内容受所选提供商政策约束。",
+      "free_tier_limits": "需 macOS 26 或更高版本；Intel Mac 使用官方单独安装渠道。开发者称无遥测。iCloud 同步默认关闭，可在使用同一 iCloud 账户的 Mac 间同步设置与快捷键。AI、扩展和片段需主动开启，向云模型发送内容受所选提供商政策约束。",
       "github_stars": null,
-      "latest_release": "v0.12.15",
-      "latest_release_date": "2026-11-14",
+      "latest_release": "v0.17.0",
+      "latest_release_date": "2026-11-27",
       "summary": "原生 Mac 效率启动器，支持应用启动、全局热键、剪贴板、文件索引、计算器和可选扩展。",
       "sources": [
         "https://tinycast.dev/",
@@ -1043,23 +1056,27 @@
         "https://tinycast.dev/docs/extensions/",
         "https://tinycast.dev/docs/launcher/commands/",
         "https://tinycast.dev/docs/reference/hotkeys/",
+        "https://tinycast.dev/docs/reference/import-from-raycast/",
         "https://tinycast.dev/docs/launcher/quicklinks/",
         "https://tinycast.dev/docs/ai/",
-        "https://github.com/abue-ammar/tinycast/blob/v0.12.15/LICENSE",
-        "https://github.com/abue-ammar/homebrew-tinycast"
+        "https://github.com/abue-ammar/tinycast/blob/v0.17.0/LICENSE",
+        "https://github.com/abue-ammar/homebrew-tinycast",
+        "https://github.com/abue-ammar/tinycast/releases/tag/v0.17.0",
+        "https://github.com/abue-ammar/tinycast/pull/1940",
+        "https://github.com/abue-ammar/tinycast/pull/1978"
       ],
-      "collected_at": "2026-11-24",
+      "collected_at": "2026-11-30",
       "features": {
         "app_launch": {
           "value": "yes"
         },
         "file_search": {
           "value": "yes",
-          "note": "开启后索引所选文件夹内文件和文件夹的名称，不使用 Spotlight；需要手动授予完全磁盘访问权限。"
+          "note": "默认关闭，需单独开启并手动授予完全磁盘访问权限。仅索引所选文件夹中文件和文件夹的名称，不使用 Spotlight。"
         },
         "clipboard_history": {
           "value": "yes",
-          "note": "默认开启，本地保留 3 个月；置顶不受自动清理影响，默认排除钥匙串访问和密码应用。"
+          "note": "历史默认开启，本地保留 3 个月；置顶不受自动清理影响，默认排除钥匙串访问和密码应用。iCloud 同步中的文字和图片须分别开启，复制文件的记录留在本机；清除已同步的历史会影响其他参与同步的 Mac。可从 Raycast 2.0 及以上版本的加密 .rayconfig 导入历史；图片文件必须仍在执行导入的 Mac 上。"
         },
         "calculator": {
           "value": "yes"
@@ -1069,7 +1086,8 @@
           "note": "可选运行部分 Raycast 扩展；Raycast 的 AI、浏览器扩展和窗口管理服务 API 不兼容，不等同于完整 Raycast 环境。"
         },
         "hotkey": {
-          "value": "yes"
+          "value": "yes",
+          "note": "可从 Raycast 2.0 及以上版本的加密 .rayconfig 导入应用快捷键；导入后需要退出并重新打开 Tinycast。"
         },
         "window_management": {
           "value": "yes"

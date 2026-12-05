@@ -1278,28 +1278,28 @@
           "summary": "开源的 Loom 替代品，个人本地录制免费且可到 4K/60fps，但官方安装包商用要另外买许可，云分享免费档有条数和时长限制。",
           "features": {
             "region_recording": {
-              "value": "unknown",
-              "note": "官网强调 Instant/Studio 模式与导出，未在定价页明确写区域录制"
+              "value": "yes",
+              "note": "Studio 模式可选整屏、窗口或自选区域，不只是录完再裁剪。"
             },
             "webcam_overlay": {
               "value": "yes",
               "note": "Studio Mode 可分开记录屏幕与摄像头轨道"
             },
             "system_audio": {
-              "value": "unknown",
-              "note": "官网未在已核对照页明确分列系统音频"
+              "value": "partial",
+              "note": "Studio 可录支持的系统声音并单独调整音轨；不同平台与设备不保证一致。"
             },
             "microphone": {
-              "value": "unknown",
-              "note": "官网未在已核对照页明确分列麦克风"
+              "value": "yes",
+              "note": "可选择麦克风并在 Studio 分开调整音量；系统可能要求麦克风权限。"
             },
             "builtin_editor": {
               "value": "yes",
               "note": "Studio Mode 含完整编辑器，个人免费档包含"
             },
             "export_gif": {
-              "value": "unknown",
-              "note": "宣称可导出多种格式，未单独确认 GIF"
+              "value": "yes",
+              "note": "Studio 支持本地导出 720p 或 1080p GIF，10–30 fps；4K/60 fps 是 MP4 导出选项。"
             },
             "rec_4k_60fps": {
               "value": "yes",
@@ -1327,7 +1327,9 @@
             "https://cap.so/open-source-screen-recorder",
             "https://cap.so/docs/commercial-license",
             "https://github.com/CapSoftware/Cap",
-            "https://github.com/CapSoftware/Cap/blob/main/LICENSE"
+            "https://github.com/CapSoftware/Cap/blob/main/LICENSE",
+            "https://cap.so/docs/recording/studio-mode",
+            "https://cap.so/docs/recording/camera-and-mic"
           ],
           "source_repo_url": "https://github.com/CapSoftware/Cap",
           "source_repo_label": "GitHub"
@@ -1343,7 +1345,7 @@
           "open_source": true,
           "license": "GPL-3.0（v3.0.0 / MV3 起）",
           "pricing_model": "免费增值",
-          "price_summary": "浏览器扩展本身免费、无需登录。另有付费 Screenity Pro 平台（第三方报道约 $10/月），用于云分享和更强剪辑。",
+          "price_summary": "浏览器扩展免费、无需登录。英文官网 Pro 为 120 美元/年，折合 10 美元/月；未核实单独月付价格。",
           "prices": [
             {
               "plan": "扩展（开源）",
@@ -1354,10 +1356,10 @@
             },
             {
               "plan": "Screenity Pro",
-              "price": "约 10",
+              "price": "120",
               "currency": "USD",
-              "period": "month",
-              "note": "价格来自第三方整理，未在本轮直接打开付款页复核，请以 screenity.io/pro 为准"
+              "period": "year",
+              "note": "官网按年收费；Pro 支持云端分享、自动缩放，单次录制最长 2 小时。"
             }
           ],
           "free_tier_limits": "官方 README：扩展可无限时长、无限条数录制，导出在本地；无登录也可使用。Pro 为可选云端/高级剪辑平台。",
@@ -1408,7 +1410,7 @@
             },
             "cloud_share": {
               "value": "partial",
-              "note": "扩展可保存到 Google Drive；更多云分享在 Screenity Pro"
+              "note": "扩展可本地下载或保存到 Google Drive，Pro 可生成云分享链接。试用不续费时公开链接立即失效，数据在 30 天后可能删除；付费到期后链接保持公开 90 天，随后转为私密。"
             },
             "free_no_watermark": {
               "value": "yes",
@@ -1418,7 +1420,9 @@
           "sources": [
             "https://screenity.io",
             "https://github.com/alyssaxuu/screenity",
-            "https://raw.githubusercontent.com/alyssaxuu/screenity/master/README.md"
+            "https://raw.githubusercontent.com/alyssaxuu/screenity/master/README.md",
+            "https://screenity.io/help/introduction/what-screenity-can-do",
+            "https://screenity.io/help/account-plans/trials-and-subscriptions"
           ],
           "source_repo_url": "https://github.com/alyssaxuu/screenity",
           "source_repo_label": "GitHub"
@@ -2266,7 +2270,43 @@
           "github_url": null,
           "open_source": false,
           "license": "专有软件",
-          "prices": [],
+          "prices": [
+            {
+              "plan": "Standard 年付",
+              "price": "49.99",
+              "currency": "USD",
+              "period": "year",
+              "note": "限 1 台电脑，不含 AI 积分。"
+            },
+            {
+              "plan": "Standard 月付",
+              "price": "19.99",
+              "currency": "USD",
+              "period": "month",
+              "note": "限 1 台电脑，不含 AI 积分。"
+            },
+            {
+              "plan": "Advanced 年付",
+              "price": "79.99",
+              "currency": "USD",
+              "period": "year",
+              "note": "最多 3 台电脑，每月 300 AI 积分，有效期一个月。"
+            },
+            {
+              "plan": "Advanced 月付",
+              "price": "24.99",
+              "currency": "USD",
+              "period": "month",
+              "note": "最多 3 台电脑，每月 300 AI 积分，有效期一个月。"
+            },
+            {
+              "plan": "Advanced 2.x 买断",
+              "price": "199.99",
+              "currency": "USD",
+              "period": "once",
+              "note": "最多 5 台电脑；仅买断 2.x，下一主版本另购。随附 1,000 AI 积分有效期一年。"
+            }
+          ],
           "github_stars": null,
           "latest_release": null,
           "latest_release_date": null,
@@ -2280,7 +2320,7 @@
             "macOS"
           ],
           "pricing_model": "付费",
-          "price_summary": "提供订阅和买断方案；价格及 AI Credits 额度以官网为准。",
+          "price_summary": "英文官网：Standard 49.99 美元/年或 19.99 美元/月；Advanced 79.99 美元/年或 24.99 美元/月；2.x 买断 199.99 美元。",
           "free_tier_limits": "可免费录制和编辑，仅可免费导出 1 个带水印视频；部分 AI 功能消耗 Credits。",
           "summary": "面向教程与产品演示的自动运镜录屏工具，提供光标效果、缩放和画面布局；不是通用专业剪辑器。",
           "features": {
@@ -2332,14 +2372,30 @@
           "sources": [
             "https://focusee.ai/",
             "https://focusee.ai/guide/basic-information.htm",
-            "https://focusee.ai/pricing.htm"
+            "https://focusee.ai/pricing.htm",
+            "https://focusee.ai/guide/export-video.htm"
           ]
         },
         {
           "github_url": null,
           "open_source": false,
           "license": "专有软件",
-          "prices": [],
+          "prices": [
+            {
+              "plan": "Personal 年付",
+              "price": "108",
+              "currency": "USD",
+              "period": "year",
+              "note": "订阅均含全部功能；不再出售新的买断许可证，已有许可证按原政策使用。"
+            },
+            {
+              "plan": "Personal 月付",
+              "price": "29",
+              "currency": "USD",
+              "period": "month",
+              "note": "订阅均含全部功能；不再出售新的买断许可证，已有许可证按原政策使用。"
+            }
+          ],
           "github_stars": null,
           "latest_release": null,
           "latest_release_date": null,
@@ -2352,7 +2408,7 @@
             "macOS"
           ],
           "pricing_model": "订阅",
-          "price_summary": "月付或年付订阅；当前官网仅列付费方案，价格以官网为准。",
+          "price_summary": "英文官网个人版：108 美元/年，折合 9 美元/月；月付 29 美元。学生和教育工作者可申请 40% 折扣。",
           "free_tier_limits": "未确认长期免费导出档；不要将免费下载理解为免费使用全部功能。",
           "summary": "面向 Mac 产品演示的录屏编辑器，支持缩放、光标后期调整和画面包装；云分享为可选功能，不支持 Windows。",
           "features": {
@@ -2394,7 +2450,7 @@
             },
             "cloud_share": {
               "value": "paid",
-              "note": "分享链接会上传内容，使用前检查套餐与隐私设置。"
+              "note": "项目和录制默认保存在本机；生成分享链接才会使用云端。订阅结束后的链接保留时间未核实。"
             },
             "free_no_watermark": {
               "value": "unknown",
@@ -2402,7 +2458,8 @@
             }
           },
           "sources": [
-            "https://screen.studio/"
+            "https://screen.studio/",
+            "https://screen.studio/pricing"
           ]
         },
         {
@@ -3427,7 +3484,7 @@
           "open_source": true,
           "license": "GPL-3.0（开源部分为 CLI；付费图形版为独立产品）",
           "pricing_model": "免费增值",
-          "price_summary": "GitHub 上的 mo CLI 按 GPL-3.0 完全免费。官网 Mole Mac 应用为 $19 买断（2 台 Mac）；Mole for Windows 另售 $19 买断（2 台，采集时有促销价）。Mac 与 Windows 许可不通用。",
+          "price_summary": "mo CLI 按 GPL-3.0 免费。Mole for Mac 和 Mole for Windows 的图形版各为 19 美元买断，各支持本平台 2 台设备；许可证不通用。",
           "prices": [
             {
               "plan": "Mole CLI（开源）",
@@ -3448,18 +3505,19 @@
               "price": "19",
               "currency": "USD",
               "period": "lifetime",
-              "note": "2 台 PC；官网曾列截至 2026-11-11 的 $15.20 促销"
+              "note": "2 台 Windows PC，免费更新，14 天退款；Mac 许可证不通用"
             }
           ],
-          "free_tier_limits": "CLI 无收费限制。图形版扫描免费，Clean/Uninstall/Optimize/Analyze 等付费工具各可免费用两次，之后需许可。",
-          "github_stars": 74745,
-          "latest_release": "1.71.0",
-          "latest_release_date": "2026-11-10 22:03",
-          "latest_release_date_note": "GitHub tag V1.71.0，published_at 2026-11-10T14:03:08Z，已转换；同日还有 V1.44.0-windows、V0.6.0-linux 等标签",
-          "last_push_at": "2026-11-12 08:59",
+          "free_tier_limits": "CLI 免费且无使用次数限制。图形版扫描和查看 Analyze（磁盘分析）、Status（系统状态）免费；各付费工具可免费实际执行两次，之后需许可。免费查看不等于可无限执行删除。",
+          "github_stars": 77225,
+          "release_source": "catalog",
+          "latest_release": "1.76.0",
+          "latest_release_date": "2026-12-05 18:17",
+          "latest_release_date_note": "上方版本号和日期对应 macOS CLI。2026-12-05 同批 CLI：macOS 1.76.0、Windows 1.48.0、Linux 0.9.0。付费图形版另行发版：Mac 稳定版 1.22.0（2026-12-01），1.23.0 为预览；Windows 稳定版 0.25.0（2026-11-28）。",
+          "last_push_at": "2026-12-05 18:16",
           "archived": false,
           "maintenance_status": "活跃",
-          "summary": "星标极高的开源清理 CLI，同时官网另售 $19 买断的 Mac/Windows 图形版；比较时要把免费 CLI 和付费 App 分开看。",
+          "summary": "Mole 的开源 CLI 免费，Mac 和 Windows 图形版各为 19 美元买断。Mac 图形版菜单栏可定时保持屏幕常亮，合盖过热时会暂停；风扇控制仅在支持的机型显示。",
           "features": {
             "browser_cache": {
               "value": "yes",
@@ -3470,8 +3528,8 @@
               "note": "可清系统缓存、日志、旧安装包等 System Data 分类"
             },
             "registry": {
-              "value": "na",
-              "note": "macOS 无注册表；Windows 版是否清注册表未在本轮核到"
+              "value": "partial",
+              "note": "Windows 图形版可在卸载后处理对应应用的残留注册表项，删除前先备份；不是通用注册表清理工具。"
             },
             "duplicate_files": {
               "value": "unknown",
@@ -3479,7 +3537,7 @@
             },
             "uninstall_leftovers": {
               "value": "yes",
-              "note": "图形版/文档强调完整卸载与残留清理；CLI 亦有 uninstall"
+              "note": "图形版支持应用卸载及残留清理；Windows 版先调用应用自身的卸载程序，再列出残留，个人数据默认不选中。CLI 也提供卸载命令。"
             },
             "startup_manager": {
               "value": "yes",
@@ -3501,7 +3559,15 @@
           "sources": [
             "https://mole.fit",
             "https://github.com/tw93/Mole",
-            "https://mole.fit/pricing.md"
+            "https://mole.fit/pricing.md",
+            "https://mole.fit/windows",
+            "https://github.com/tw93/Mole/releases/tag/V1.76.0",
+            "https://github.com/tw93/Mole/releases/tag/V1.48.0-windows",
+            "https://github.com/tw93/Mole/releases/tag/V0.9.0-linux",
+            "https://mole.fit/releases",
+            "https://mole.fit/windows/releases",
+            "https://mole.fit/mac-system-monitor",
+            "https://mole.fit/docs"
           ],
           "source_repo_url": "https://github.com/tw93/Mole",
           "source_repo_label": "GitHub"

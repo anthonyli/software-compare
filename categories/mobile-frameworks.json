@@ -338,6 +338,670 @@
         "https://github.com/ionic-team/capacitor/releases/tag/8.6.2",
         "https://github.com/ionic-team/capacitor/blob/8.6.2/LICENSE"
       ]
+    },
+    {
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-30",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "id": "nativescript",
+      "name": "NativeScript",
+      "official_url": "https://nativescript.org/",
+      "github_url": "https://github.com/NativeScript/NativeScript",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "summary": "用 JavaScript 或 TypeScript 构建 Android/iOS 原生界面，可在 JavaScript 运行时直接调用原生平台 API。",
+      "price_summary": "核心框架按 MIT 免费开源；商店开发者账号、第三方插件和服务可能另收费。",
+      "free_tier_limits": "Android 开发可用 Windows、macOS 或 Linux；iOS 本地构建需 macOS 与 Xcode。Web 需要独立构建目标；Vite 热更新是开发能力，不是给已发布 App 更新代码。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "面向 Android 和 iOS，使用目标系统的原生 UI。"
+        },
+        "live_refresh": {
+          "value": "yes",
+          "note": "9.1 的 Vite 8 开发工作流可在设备上热替换模块，无需重启进程。"
+        },
+        "native_api": {
+          "value": "yes",
+          "note": "JavaScript/TypeScript 可直接访问平台 API，调用仍需区分 Android 和 iOS。"
+        },
+        "web_target": {
+          "value": "partial",
+          "note": "可共享业务代码，但浏览器应用要走独立的 Web 构建流程，不能直接运行原生 UI。"
+        },
+        "desktop_target": {
+          "value": "no",
+          "note": "9.1 的 NativeWindow 面向 iOS/iPadOS 与 Android 等运行环境的多窗口，不等同于原生桌面安装包。"
+        }
+      },
+      "sources": [
+        "https://docs.nativescript.org/",
+        "https://github.com/NativeScript/NativeScript/blob/main/LICENSE",
+        "https://blog.nativescript.org/nativescript-9-1-announcement/",
+        "https://docs.nativescript.org/setup/macos",
+        "https://docs.nativescript.org/setup/windows",
+        "https://docs.nativescript.org/setup/linux",
+        "https://docs.nativescript.org/guide/code-sharing",
+        "https://docs.nativescript.org/guide/multi-window"
+      ]
+    },
+    {
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-30",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "id": "ionic-framework",
+      "name": "Ionic Framework",
+      "official_url": "https://ionicframework.com/",
+      "github_url": "https://github.com/ionic-team/ionic-framework",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "summary": "基于 Web Components 的移动 UI 工具包。可用 Web 技术构建浏览器/PWA 界面，也可借 Capacitor 打包成 Android 和 iOS 应用。",
+      "price_summary": "Ionic Framework 核心按 MIT 免费开源，可用于商业项目；Appflow 之类云服务、第三方插件与商店账号不属于框架。",
+      "free_tier_limits": "原生打包需 Capacitor 等运行时和各平台工具链，iOS 本地构建需 macOS 与 Xcode。Web 可独立部署，原生插件能力不能默认在浏览器使用。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "通过 Capacitor 打包 Android 与 iOS；Ionic 的组件由 WebView 渲染，不是原生控件映射。"
+        },
+        "live_refresh": {
+          "value": "yes",
+          "note": "开发时可在浏览器预览；Ionic CLI 的 Live Reload 可让设备 WebView 连接开发服务器，不是发布后更新。"
+        },
+        "native_api": {
+          "value": "yes",
+          "note": "借 Capacitor 插件桥接相机等平台 API，具体能力取决于插件。"
+        },
+        "web_target": {
+          "value": "yes",
+          "note": "可以作为独立浏览器应用部署，也可按各 Web 框架配置为 PWA。"
+        },
+        "desktop_target": {
+          "value": "no",
+          "note": "框架的官方目标是移动应用和 Web；原生桌面打包不属于 Ionic Framework 核心。"
+        }
+      },
+      "sources": [
+        "https://ionicframework.com/docs",
+        "https://github.com/ionic-team/ionic-framework",
+        "https://ionicframework.com/docs/core-concepts/webview",
+        "https://ionicframework.com/docs/cli/livereload",
+        "https://ionicframework.com/docs/publishing/progressive-web-app",
+        "https://capacitorjs.com/docs/getting-started/environment-setup"
+      ]
+    },
+    {
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-30",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "id": "expo",
+      "name": "Expo",
+      "official_url": "https://expo.dev/",
+      "github_url": "https://github.com/expo/expo",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "summary": "基于 React Native 的开源框架与工具链，提供 Expo SDK、路由和本地开发工具，可面向 Android、iOS 和 Web。",
+      "price_summary": "Expo 框架按 MIT 免费开源；EAS 云服务另计，使用框架不要求购买 EAS。",
+      "free_tier_limits": "Expo Go 适合快速试做，不能加载未内置的原生代码；需要自定义原生模块时应使用开发构建。iOS 本地构建需 macOS 与 Xcode；应用商店账号与签名要求另计。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "通过 React Native 构建 Android 与 iOS 应用；Expo Go 和开发构建是不同的开发运行方式。"
+        },
+        "live_refresh": {
+          "value": "yes",
+          "note": "开发时由 Metro 提供 JS 代码和即时刷新；新增或更改原生代码后需要重新构建。"
+        },
+        "native_api": {
+          "value": "yes",
+          "note": "可用 Expo SDK 调用平台能力；自定义原生模块可用 Swift 或 Kotlin 编写，需放进自己的开发构建。"
+        },
+        "web_target": {
+          "value": "yes",
+          "note": "支持独立构建与部署 Web 应用；原生模块是否有浏览器实现需逐项确认。"
+        },
+        "desktop_target": {
+          "value": "no",
+          "note": "Expo 官方目标是 Android、iOS 和 Web；独立原生桌面安装包不属于框架目标。"
+        }
+      },
+      "sources": [
+        "https://github.com/expo/expo/blob/main/LICENSE",
+        "https://docs.expo.dev/faq/",
+        "https://docs.expo.dev/workflow/overview/",
+        "https://docs.expo.dev/develop/development-builds/faq/",
+        "https://docs.expo.dev/guides/local-app-development/",
+        "https://docs.expo.dev/workflow/web/",
+        "https://docs.expo.dev/modules/overview/"
+      ]
+    },
+    {
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-30",
+      "open_source": false,
+      "pricing_model": "免费增值",
+      "id": "uni-app-x",
+      "source_availability": "partial",
+      "source_repo_url": "https://github.com/dcloudio/uni-app/tree/uni-app-x",
+      "name": "uni-app x",
+      "official_url": "https://doc.dcloud.net.cn/uni-app-x/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "Apache-2.0（仅公开仓库部分）",
+      "summary": "DCloud 的 Vue 系跨平台框架，目标覆盖 Android、iOS、鸿蒙、Web、微信小程序与支付宝小程序。具体组件和 API 兼容性按平台及渲染模式核对。",
+      "price_summary": "支持本地开发。公开仓库部分按 Apache-2.0 发布，官方仍有未开源部分；IDE、云打包和第三方插件不随仓库许可证授权。",
+      "free_tier_limits": "Windows 和 macOS 可用开发工具，Linux 可用官方 CLI 做 CI。Android/iOS 云打包需联网和 DCloud 账号，免费额度与超额规则另计，未核实具体次数和绑卡要求；本地 iOS 构建需 macOS 与 Xcode。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "Android、iOS 和鸿蒙 App 可用原生渲染的蒸汽模式；微信与支付宝小程序是独立目标，不等同 App 蒸汽渲染。"
+        },
+        "live_refresh": {
+          "value": "yes",
+          "note": "开发基座可热刷代码和资源；原生模块和权限变更需要重编译打包。"
+        },
+        "native_api": {
+          "value": "yes",
+          "note": "App 端可用 UTS 插件扩展平台 API；原生组件插件不能假定与旧 uni-app 兼容。"
+        },
+        "web_target": {
+          "value": "yes",
+          "note": "可独立发布到浏览器；按官方蒸汽模式文档，当前编译到 Web 仍运行在 VDOM 模式。"
+        },
+        "desktop_target": {
+          "value": "no",
+          "note": "官方目标列表未列出原生桌面应用；开发宿主系统不等同发布目标。"
+        }
+      },
+      "sources": [
+        "https://doc.dcloud.net.cn/uni-app-x/",
+        "https://github.com/dcloudio/uni-app/blob/uni-app-x/LICENSE",
+        "https://doc.dcloud.net.cn/uni-app-x/tutorial/compatibility.html",
+        "https://doc.dcloud.net.cn/uni-app-x/app-vapor.html",
+        "https://doc.dcloud.net.cn/uni-app-x/mp/",
+        "https://doc.dcloud.net.cn/uni-app-x/project",
+        "https://uniapp.dcloud.net.cn/tutorial/run/run-app",
+        "https://doc.dcloud.net.cn/hbuilderv/cli/pack.html"
+      ]
+    },
+    {
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-30",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "id": "taro",
+      "name": "Taro",
+      "official_url": "https://docs.taro.zone/",
+      "github_url": "https://github.com/NervJS/taro",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "summary": "支持 React、Vue 等前端框架的跨端开发工具，主打微信、支付宝、抖音等小程序以及 H5。React 项目还可经适配走 React Native 应用路线。",
+      "price_summary": "Taro 核心按 MIT 免费开源；各平台的开发者账号、商店发布与第三方服务费用不属于框架。",
+      "free_tier_limits": "各小程序平台需自己的开发工具或发布流程。React Native 目标需要原生工具链，iOS 本地构建需 macOS 与 Xcode；不能假定 Vue 项目也能直接走该路线。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "Android 与 iOS 经适配后的 React Native 构建；鸿蒙有单独的 React Native 方案，组件和 API 覆盖需按目标核对。"
+        },
+        "live_refresh": {
+          "value": "yes",
+          "note": "React 的 H5 开发模式支持 Fast Refresh；小程序可用监听构建，预览依赖平台工具。"
+        },
+        "native_api": {
+          "value": "yes",
+          "note": "Taro API 的支持范围按端区分；React Native 可接入原生依赖，不保证同个模块能在小程序或 Web 运行。"
+        },
+        "web_target": {
+          "value": "yes",
+          "note": "H5 可编译为独立站点；发布前应核对 Web 端组件与 API 差异。"
+        },
+        "desktop_target": {
+          "value": "no",
+          "note": "官方目标不含原生桌面安装包。"
+        }
+      },
+      "sources": [
+        "https://docs.taro.zone/docs/",
+        "https://github.com/NervJS/taro/blob/main/LICENSE",
+        "https://docs.taro.zone/docs/GETTING-STARTED",
+        "https://docs.taro.zone/docs/react-native",
+        "https://docs.taro.zone/docs/react-native-harmony",
+        "https://docs.taro.zone/docs/h5"
+      ]
+    },
+    {
+      "id": "dioxus",
+      "name": "Dioxus",
+      "official_url": "https://dioxuslabs.com/",
+      "github_url": "https://github.com/DioxusLabs/dioxus",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT OR Apache-2.0",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "summary": "用 Rust 与 RSX 编写跨平台应用。移动端编译 Rust 代码，界面通常由系统 WebView 渲染，不等同于原生控件。",
+      "price_summary": "框架与命令行工具免费开源；商店账号、托管后端和第三方服务不包含在内。",
+      "free_tier_limits": "本地构建 iOS 需 macOS、Xcode 和 iOS 工具链，Android 需 SDK 与 NDK。WGPU 渲染器仍属实验功能，不能当作默认移动渲染方案。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "官方支持 Android 和 iOS 开发与打包；系统 WebView 是常规渲染方式。"
+        },
+        "live_refresh": {
+          "value": "yes",
+          "note": "RSX 界面可热重载；一般 Rust 逻辑改动可能需要重编译，0.7 的 Rust 热补丁仍属实验功能。"
+        },
+        "native_api": {
+          "value": "yes",
+          "note": "可使用 Android JNI 或 iOS objc2 等 Rust 绑定调用平台 API；需按平台实现，不是现成的统一插件 API。"
+        },
+        "web_target": {
+          "value": "yes",
+          "note": "可构建 Web 应用；依赖系统调用的 Rust 库需要核对 WebAssembly 兼容性。"
+        },
+        "desktop_target": {
+          "value": "yes",
+          "note": "支持 Windows、macOS、Linux 桌面目标，通常由系统 WebView 渲染。"
+        }
+      },
+      "sources": [
+        "https://github.com/DioxusLabs/dioxus",
+        "https://dioxuslabs.com/learn/0.7/",
+        "https://dioxuslabs.com/learn/0.7/guides/platforms/mobile/",
+        "https://dioxuslabs.com/learn/0.7/essentials/ui/hotreload/",
+        "https://dioxuslabs.com/learn/0.7/beyond/project_structure/",
+        "https://dioxuslabs.com/learn/0.7/guides/platforms/web/"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "flet",
+      "name": "Flet",
+      "official_url": "https://flet.dev/",
+      "github_url": "https://github.com/flet-dev/flet",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "summary": "用 Python 编写应用逻辑，由 Flutter 客户端渲染界面，可面向移动、Web 和桌面发布。",
+      "price_summary": "Flet 框架和命令行工具免费开源；应用商店账号、服务器与第三方组件另计。",
+      "free_tier_limits": "发布构建需要 Flutter SDK，本地打包 iOS 需要 macOS 和 Xcode。含原生代码的 Python 依赖需有目标平台兼容版本，不能假定所有 PyPI 包都可以直接打包。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "可产出 Android APK 或 AAB、iOS IPA 或模拟器包；商店发布仍需签名和审核。"
+        },
+        "live_refresh": {
+          "value": "yes",
+          "note": "开发运行可热重载 Python 修改；更改 Flutter 扩展或将修改带入已打包应用时需要重新构建。"
+        },
+        "native_api": {
+          "value": "yes",
+          "note": "用 Dart 和 Flutter 扩展封装平台 API 或控件，再从 Python 调用；插件需核对各目标平台。"
+        },
+        "web_target": {
+          "value": "yes",
+          "note": "静态版用 Pyodide 在浏览器运行 Python，依赖有限制；动态版在服务器运行 Python，需要单独托管。"
+        },
+        "desktop_target": {
+          "value": "yes",
+          "note": "支持 Windows、macOS 和 Linux 桌面打包；需符合官方构建宿主矩阵。"
+        }
+      },
+      "sources": [
+        "https://github.com/flet-dev/flet/blob/main/LICENSE",
+        "https://flet.dev/docs/publish/",
+        "https://flet.dev/docs/getting-started/running-app/",
+        "https://flet.dev/docs/extend/user-extensions/",
+        "https://flet.dev/docs/publish/web/",
+        "https://flet.dev/docs/publish/web/static-website/"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "lynx",
+      "name": "Lynx",
+      "official_url": "https://lynxjs.org/",
+      "github_url": "https://github.com/lynx-family/lynx",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "summary": "用 ReactLynx 等前端工具编写跨端界面，由 Lynx 引擎在目标应用内渲染。适合嵌入现有 App，也可搭配应用框架创建新项目。",
+      "price_summary": "Lynx 引擎与 ReactLynx 工具链免费开源；应用商店账号和第三方服务另计。",
+      "free_tier_limits": "Lynx Explorer 只用于开发预览，不是可直接发布的应用。正式发布需要自己的应用宿主；iOS 本地构建仍需要 macOS 和 Xcode。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "在 Android、iOS 和 HarmonyOS 原生宿主中加载 Lynx bundle；单个 bundle 不是 APK 或 IPA。"
+        },
+        "live_refresh": {
+          "value": "yes",
+          "note": "ReactLynx 支持 Fast Refresh；修改宿主原生代码仍需要按平台重新构建。"
+        },
+        "native_api": {
+          "value": "yes",
+          "note": "可注册平台专用的 Native Modules 和原生元素；所需模块得在各目标平台分别实现或接入。"
+        },
+        "web_target": {
+          "value": "yes",
+          "note": "Lynx for Web 可在浏览器页面渲染 Lynx bundle；移动端原生模块不会自动移植。"
+        },
+        "desktop_target": {
+          "value": "partial",
+          "note": "桌面另走 Lynxtron 宿主；官方示例列出 macOS 和 Windows，不把 Linux 作为已验证的发布目标。"
+        }
+      },
+      "sources": [
+        "https://github.com/lynx-family/lynx",
+        "https://github.com/lynx-family/lynx-stack",
+        "https://lynxjs.org/guide/start/quick-start.html",
+        "https://lynxjs.org/guide/start/integrate-with-existing-apps?platform=web",
+        "https://lynxjs.org/react/",
+        "https://lynxjs.org/guide/use-native-modules",
+        "https://lynxjs.org/next/blog/lynxtron",
+        "https://lynxjs.org/guide/start/build-with-app-framework.html"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "kivy",
+      "name": "Kivy",
+      "official_url": "https://kivy.org/",
+      "github_url": "https://github.com/kivy/kivy",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "summary": "以 Python 开发触控界面，使用 Kivy 自带控件与 OpenGL 绘制，而非 Flutter 或系统原生控件。",
+      "price_summary": "Kivy 框架采用 MIT 许可，免费使用；发行签名、商店账号和第三方服务另计。",
+      "free_tier_limits": "Android 可通过 python-for-android 或 Buildozer 打包；iOS 需要 kivy-ios 和 macOS 上的 Xcode。含原生代码的 Python 依赖需要核对目标平台的构建支持。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "Android 可构建 APK 或 AAB，iOS 工具链生成 Xcode 工程；应用商店发布还需平台签名。"
+        },
+        "live_refresh": {
+          "value": "unknown",
+          "note": "未核实核心框架内建可保留应用状态的热重载；使用 KV 声明界面不等于支持热重载。"
+        },
+        "native_api": {
+          "value": "yes",
+          "note": "可通过 Pyjnius 调用 Android Java API、通过 Pyobjus 对接 iOS，部分能力可用 Plyer 包装；兼容性取决于平台和 API。"
+        },
+        "web_target": {
+          "value": "no",
+          "note": "官方支持矩阵不含浏览器目标，桌面与移动打包不能直接输出独立 Web 应用。"
+        },
+        "desktop_target": {
+          "value": "yes",
+          "note": "官方列出 Windows、macOS 和 Linux，打包方式与依赖按目标系统选择。"
+        }
+      },
+      "sources": [
+        "https://kivy.org/",
+        "https://github.com/kivy/kivy",
+        "https://kivy.org/doc/stable/gettingstarted/installation.html",
+        "https://kivy.org/doc/stable/guide/packaging.html",
+        "https://kivy.org/doc/stable/guide/android.html",
+        "https://kivy.org/doc/stable/guide/architecture.html"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "fyne",
+      "name": "Fyne",
+      "official_url": "https://fyne.io/",
+      "github_url": "https://github.com/fyne-io/fyne",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "BSD-3-Clause",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "summary": "用 Go 和 Fyne 自带控件构建桌面与移动界面；不是系统原生控件，也不依赖嵌入式 WebView。",
+      "price_summary": "框架采用 BSD-3-Clause 许可，免费使用；商店开发者账号和签名相关成本另计。",
+      "free_tier_limits": "核对的 v2.8.3 模块声明 Go 1.22；桌面本机构建需 C 工具链与图形依赖，Android 与 iOS 另需各自工具链。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "官方提供 Android 与 iOS 打包。Android 需 SDK/NDK；iOS 本地构建需 Mac 与 Xcode，应用商店发布需签名。"
+        },
+        "live_refresh": {
+          "value": "unknown",
+          "note": "桌面可模拟移动界面；未核实官方内建能保留运行中状态的热重载。"
+        },
+        "native_api": {
+          "value": "partial",
+          "note": "框架提供系统通知等封装，但未核实有可统一调用任意 Android 和 iOS API 的桥接层。"
+        },
+        "web_target": {
+          "value": "yes",
+          "note": "可打包为独立浏览器应用，使用 WebAssembly；不要默认每个设备 API 或依赖都能在浏览器使用。"
+        },
+        "desktop_target": {
+          "value": "yes",
+          "note": "官方打包涵盖 Windows、macOS 和 Linux；须按目标系统准备编译依赖。"
+        }
+      },
+      "sources": [
+        "https://github.com/fyne-io/fyne/blob/v2.8.3/LICENSE",
+        "https://github.com/fyne-io/fyne/blob/v2.8.3/go.mod",
+        "https://docs.fyne.io/started/quick/",
+        "https://docs.fyne.io/started/distribution/",
+        "https://docs.fyne.io/started/webapp/",
+        "https://docs.fyne.io/started/packaging/",
+        "https://docs.fyne.io/explore/compiling/",
+        "https://docs.fyne.io/api/v2/fyne/app/"
+      ],
+      "collected_at": "2026-12-05",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "gio",
+      "name": "Gio",
+      "official_url": "https://gioui.org/",
+      "github_url": "https://github.com/gioui/gio",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Unlicense OR MIT",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "summary": "用 Go 编写即时模式界面，由 Gio 绘制界面，不依赖系统原生控件或 WebView。",
+      "price_summary": "Gio 核心按 Unlicense 或 MIT 双许可免费发布；应用商店发布成本不包含在框架内。",
+      "free_tier_limits": "已核对 v0.10.3 模块声明 Go 1.24；移动端使用单独的 gogio 打包工具和平台 SDK。",
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "Android 可构建 APK；iOS 需 macOS 和 Xcode，签名的 IPA 需要匹配已配置的应用标识。"
+        },
+        "live_refresh": {
+          "value": "unknown",
+          "note": "官方文档提供重新构建和运行步骤；未核实框架内建可保留应用状态的热重载。"
+        },
+        "native_api": {
+          "value": "partial",
+          "note": "可输出 Android AAR 或 iOS Framework 嵌入原生工程；未核实覆盖任意系统 API 的通用桥接层。"
+        },
+        "web_target": {
+          "value": "partial",
+          "note": "可生成 HTML、JavaScript 和 WebAssembly 文件，通过网站服务运行，不是双击 HTML 即可；项目仍标为实验性。"
+        },
+        "desktop_target": {
+          "value": "yes",
+          "note": "支持 Windows、macOS 和 Linux 桌面；原生依赖按目标系统和工具链区分。"
+        }
+      },
+      "sources": [
+        "https://github.com/gioui/gio/blob/v0.10.3/LICENSE",
+        "https://github.com/gioui/gio/blob/v0.10.3/go.mod",
+        "https://github.com/gioui/gio/blob/v0.10.3/README.md",
+        "https://gioui.org/doc/architecture",
+        "https://gioui.org/doc/install",
+        "https://gioui.org/doc/install/android",
+        "https://gioui.org/doc/install/ios",
+        "https://gioui.org/doc/install/wasm"
+      ],
+      "collected_at": "2026-12-05",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "slint",
+      "name": "Slint",
+      "official_url": "https://slint.dev/",
+      "github_url": "https://github.com/slint-ui/slint",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0",
+      "pricing_model": "免费增值",
+      "summary": "以 .slint 声明式语言编写界面，移动端可用 Rust 或 C++，也可构建桌面和 WebAssembly 应用。",
+      "price_summary": "框架提供 GPL-3.0-only、Slint 免版税许可 2.0 和商业许可 3.0 三种选项。免版税许可覆盖桌面、移动和 Web 应用，发布时需按条款注明使用 Slint，不覆盖嵌入式。",
+      "free_tier_limits": "v1.19.1 的 Rust 工作区声明 Rust 1.95。闭源桌面、移动和 Web 可走有署名的免版税路径；无署名商用及商业嵌入式需区分商业条款。付费席位总价未确认。",
+      "prices": [
+        {
+          "plan": "GPLv3（开源许可）",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "免版税许可（需署名）",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "mobile_targets": {
+          "value": "yes",
+          "note": "Rust 和 C++ 均有 Android/iOS 构建路径。Android 需要对应 SDK 与 NDK；iOS 在 macOS 使用 Xcode，设备安装或上架还要匹配签名。"
+        },
+        "live_refresh": {
+          "value": "partial",
+          "note": "编辑器可预览 .slint 界面；应用内 Live Preview 需显式开启开发配置，不能等同于业务逻辑或全应用状态热重载。"
+        },
+        "native_api": {
+          "value": "partial",
+          "note": "支持在 Rust 或 C++ 宿主中接入平台代码，但未核实框架提供类似通用移动插件桥的能力。"
+        },
+        "web_target": {
+          "value": "partial",
+          "note": "Rust 或 C++ 可构建到浏览器 WebAssembly，使用 Canvas；此版本指南列出单窗口及不支持输入法编辑器等限制。"
+        },
+        "desktop_target": {
+          "value": "yes",
+          "note": "支持 Windows、macOS 和 Linux；开发和打包仍依赖目标系统的工具链。"
+        }
+      },
+      "sources": [
+        "https://github.com/slint-ui/slint/blob/v1.19.1/LICENSE.md",
+        "https://github.com/slint-ui/slint/blob/v1.19.1/Cargo.toml",
+        "https://github.com/slint-ui/slint/blob/v1.19.1/LICENSES/LicenseRef-Slint-Royalty-free-2.0.md",
+        "https://github.com/slint-ui/slint/blob/v1.19.1/LICENSES/LicenseRef-Slint-Software-3.0.md",
+        "https://github.com/slint-ui/slint/blob/v1.19.1/docs/astro/src/content/docs/guide/platforms/mobile/android.mdx",
+        "https://github.com/slint-ui/slint/blob/v1.19.1/docs/astro/src/content/docs/guide/platforms/mobile/ios.mdx",
+        "https://github.com/slint-ui/slint/blob/v1.19.1/docs/astro/src/content/docs/guide/platforms/web.mdx",
+        "https://github.com/slint-ui/slint/blob/v1.19.1/docs/astro/src/content/docs/guide/tooling/live-preview.mdx",
+        "https://slint.dev/pricing"
+      ],
+      "collected_at": "2026-12-05",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
     }
   ]
 }

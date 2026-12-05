@@ -18,3 +18,14 @@ test('Albert actual public text and price rendering preserve English licensing s
  for(const raw of [p.license,p.summary,p.price_summary,p.free_tier_limits])assert.equal(cleanPublicText(raw),raw);
  assert.equal(formatPriceDisplay(p,'en').tableCell,'Free for personal use');assert.equal(formatHeroPrice(p,'en'),'Free for personal use');
 });
+test('Albert release documents optional launcher plugins without implying auto expansion', () => {
+ const translations=JSON.parse(fs.readFileSync(new URL('../src/i18n/public-content-en.json',import.meta.url),'utf8'));
+ assert.equal(p.latest_release,'v35.2.0');
+ assert.equal(p.latest_release_date,'2026-10-26');
+ for(const key of ['file_search','clipboard_history','calculator','snippets','web_search']){
+  assert.equal(p.features[key].value,'partial');
+  assert.match(translations[p.features[key].note],/official .* plugin/i);
+ }
+ assert.match(translations[p.features.snippets.note], /plain-text snippets.*focused window where supported.*not typing-triggered/);
+ assert.equal(p.features.window_management.value,'unknown');
+});

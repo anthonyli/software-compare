@@ -1,0 +1,562 @@
+{
+  "category_slug": "3d-print-slicers",
+  "category_name_zh": "3D 打印切片",
+  "collected_at": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "notes": "面向熔融丝材打印，比较把模型变成打印机文件的桌面工具，不比较建模、树脂打印或机器本身。保存切片文件、局域网传输和联网云端不是一回事。",
+  "features": [
+    {
+      "key": "local_export",
+      "label": "本地切片导出"
+    },
+    {
+      "key": "third_party_profiles",
+      "label": "第三方机型配置"
+    },
+    {
+      "key": "support_control",
+      "label": "指定支撑区域"
+    },
+    {
+      "key": "multi_material",
+      "label": "多材料切片"
+    },
+    {
+      "key": "lan_transfer",
+      "label": "局域网传输"
+    }
+  ],
+  "products": [
+    {
+      "id": "orcaslicer",
+      "name": "OrcaSlicer",
+      "official_url": "https://orcaslicer.com/",
+      "github_url": "https://github.com/OrcaSlicer/OrcaSlicer",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "AGPL-3.0",
+      "pricing_model": "完全免费",
+      "summary": "面向多品牌熔融丝材打印机的桌面切片工具，带机型配置、支撑涂绘和多材料设置。",
+      "price_summary": "核心切片工具免费开源；连接打印机或使用厂商云服务是独立能力。",
+      "free_tier_limits": "核心切片工具免费开源；连接打印机或使用厂商云服务是独立能力。",
+      "prices": [
+        {
+          "plan": "免费核心",
+          "price": 0,
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_export": {
+          "value": "yes",
+          "note": "用桌面程序生成并保存 G-code；支持的文件细节取决于所选机型。"
+        },
+        "third_party_profiles": {
+          "value": "yes",
+          "note": "列有 Bambu、Prusa、Voron、Creality 等机型配置；不代表适配所有机型。"
+        },
+        "support_control": {
+          "value": "yes",
+          "note": "提供支撑涂绘，可在模型上指定或阻挡支撑区域。"
+        },
+        "multi_material": {
+          "value": "yes",
+          "note": "提供多材料设置，实际换料方式要看已配置的硬件。"
+        },
+        "lan_transfer": {
+          "value": "yes",
+          "note": "官方列出 Klipper、PrusaLink 和 OctoPrint 集成。Bambu 的连接条件单独核对，不视为所有机型通用。"
+        }
+      },
+      "sources": [
+        "https://github.com/OrcaSlicer/OrcaSlicer",
+        "https://github.com/OrcaSlicer/OrcaSlicer/releases",
+        "https://github.com/OrcaSlicer/OrcaSlicer/wiki/",
+        "https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/general_settings/import_export.md"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null
+    },
+    {
+      "id": "prusaslicer",
+      "name": "PrusaSlicer",
+      "official_url": "https://www.prusa3d.com/p/prusaslicer/",
+      "github_url": "https://github.com/prusa3d/PrusaSlicer",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "AGPL-3.0",
+      "pricing_model": "完全免费",
+      "summary": "Prusa 维护的桌面切片器，兼顾自家设备与第三方配置；支持涂绘支撑和多材料。",
+      "price_summary": "桌面切片软件免费开源；不把另行提供的 EasyPrint 云端流程算作本地切片。",
+      "free_tier_limits": "桌面切片软件免费开源；不把另行提供的 EasyPrint 云端流程算作本地切片。",
+      "prices": [
+        {
+          "plan": "免费核心",
+          "price": 0,
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_export": {
+          "value": "yes",
+          "note": "可把切片文件导出到本机、SD 卡或 U 盘，不需要先连打印机。"
+        },
+        "third_party_profiles": {
+          "value": "yes",
+          "note": "可选部分第三方预设，也能导入或保存自定义机型配置。"
+        },
+        "support_control": {
+          "value": "yes",
+          "note": "可在模型表面涂绘支撑区域，也提供树状有机支撑。"
+        },
+        "multi_material": {
+          "value": "yes",
+          "note": "支持按区域涂绘材料、MMU 和多挤出机；单挤出机也可按层设置换料。"
+        },
+        "lan_transfer": {
+          "value": "yes",
+          "note": "可经 PrusaLink、Klipper 或 OctoPrint 向兼容设备传输；Prusa Connect 是另一个云端途径。"
+        }
+      },
+      "sources": [
+        "https://github.com/prusa3d/PrusaSlicer",
+        "https://www.prusa3d.com/p/prusaslicer/",
+        "https://help.prusa3d.com/article/export-sd-usb-flash-drive_120549",
+        "https://help.prusa3d.com/article/how-to-import-and-export-custom-profiles-in-prusaslicer_382766"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null
+    },
+    {
+      "id": "ultimaker-cura",
+      "name": "UltiMaker Cura",
+      "official_url": "https://ultimaker.com/software/ultimaker-cura/",
+      "github_url": "https://github.com/Ultimaker/Cura",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "LGPL-3.0",
+      "pricing_model": "完全免费",
+      "summary": "面向熔融丝材打印机的免费桌面切片器，可自定义机型，提供双挤出和细粒度支撑设置。",
+      "price_summary": "Cura 核心切片免费开源；UltiMaker Digital Factory 不等同于 Cura 本地功能。",
+      "free_tier_limits": "Cura 核心切片免费开源；UltiMaker Digital Factory 不等同于 Cura 本地功能。",
+      "prices": [
+        {
+          "plan": "免费核心",
+          "price": 0,
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_export": {
+          "value": "yes",
+          "note": "切片后可保存到本机或 U 盘；导出格式和打印机兼容性需核对。"
+        },
+        "third_party_profiles": {
+          "value": "yes",
+          "note": "官方提供自定义 FFF 机型流程，第三方硬件参数和支持由使用者或厂商确认。"
+        },
+        "support_control": {
+          "value": "yes",
+          "note": "可用支撑阻挡块排除区域，并调整支撑参数；不同于模型表面画笔。"
+        },
+        "multi_material": {
+          "value": "yes",
+          "note": "兼容双挤出硬件可用多颜色或材料，还可为不同支撑部分选挤出机。"
+        },
+        "lan_transfer": {
+          "value": "partial",
+          "note": "适配的 UltiMaker 机型可经 LAN 发送，Digital Factory 为云端途径；第三方机型不假定可直传。"
+        }
+      },
+      "sources": [
+        "https://github.com/Ultimaker/Cura",
+        "https://ultimaker.com/software/ultimaker-cura/",
+        "https://support.ultimaker.com/s/article/1667411002602",
+        "https://support.ultimaker.com/articles/Knowledge/1667417606331",
+        "https://support.ultimaker.com/articles/Knowledge/1667411043980"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null
+    },
+    {
+      "id": "bambu-studio",
+      "name": "Bambu Studio",
+      "official_url": "https://github.com/bambulab/BambuStudio",
+      "github_url": "https://github.com/bambulab/BambuStudio",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "AGPL-3.0",
+      "pricing_model": "完全免费",
+      "summary": "Bambu Lab 维护的桌面切片器，支持多材料和涂绘工具，核心切片与可选网络组件分开。",
+      "price_summary": "核心免费开源，可选 Bambu 网络插件依赖非自由库，不把它算作 AGPL 核心。",
+      "free_tier_limits": "核心免费开源，可选 Bambu 网络插件依赖非自由库，不把它算作 AGPL 核心。",
+      "prices": [
+        {
+          "plan": "免费核心",
+          "price": 0,
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_export": {
+          "value": "yes",
+          "note": "官方仓库明确不装网络插件也能切片，再经 SD 卡使用切片文件。"
+        },
+        "third_party_profiles": {
+          "value": "partial",
+          "note": "项目定位包括 Bambu 与其他打印机；第三方机器的预设、传输和兼容性应按机型核对。"
+        },
+        "support_control": {
+          "value": "yes",
+          "note": "支持手动涂绘支撑区域，具体生成结果还受支撑模式与模型影响。"
+        },
+        "multi_material": {
+          "value": "yes",
+          "note": "提供材料涂绘和多材料切片，实际使用取决于打印机和供料设备。"
+        },
+        "lan_transfer": {
+          "value": "partial",
+          "note": "网络传输是可选插件能力，具体局域网模式、账号和固件限制按对应机型核对；本地文件不依赖它。"
+        }
+      },
+      "sources": [
+        "https://github.com/bambulab/BambuStudio",
+        "https://github.com/bambulab/BambuStudio/releases",
+        "https://wiki.bambulab.com/en/software/bambu-studio/support-painting",
+        "https://blog.bambulab.com/agpl-compliance-of-bambu-studio/"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null
+    },
+    {
+      "id": "superslicer",
+      "name": "SuperSlicer",
+      "official_url": "https://github.com/supermerill/SuperSlicer",
+      "github_url": "https://github.com/supermerill/SuperSlicer",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "AGPL-3.0",
+      "pricing_model": "完全免费",
+      "summary": "基于 PrusaSlicer 的开源桌面切片器，面向多品牌丝材打印机，侧重校准和细调参数。",
+      "price_summary": "桌面切片核心免费；无需订阅即可导出 G-code。网络传输取决于打印主机配置。",
+      "free_tier_limits": "桌面切片核心免费；无需订阅即可导出 G-code。网络传输取决于打印主机配置。",
+      "prices": [
+        {
+          "plan": "免费核心",
+          "price": 0,
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_export": {
+          "value": "yes",
+          "note": "本地生成 FFF 打印的 G-code。本表不比较其树脂打印输出。"
+        },
+        "third_party_profiles": {
+          "value": "yes",
+          "note": "项目列出 Prusa、Voron、Creality 等品牌；先核对具体机型与对应配置。"
+        },
+        "support_control": {
+          "value": "unknown",
+          "note": "官方列出支撑材料、底筏和裙边；当前版本指定支撑区域的具体方式尚未核实。"
+        },
+        "multi_material": {
+          "value": "yes",
+          "note": "官方明确支持多挤出机的多材料切片；不代表支持任意自动换料系统。"
+        },
+        "lan_transfer": {
+          "value": "partial",
+          "note": "可向启用 OctoPrint 兼容接口的 Moonraker 打印主机上传；并非直连任意局域网打印机。"
+        }
+      },
+      "sources": [
+        "https://github.com/supermerill/SuperSlicer",
+        "https://github.com/supermerill/SuperSlicer/releases",
+        "https://github.com/Arksine/moonraker/blob/master/docs/moonraker.conf"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null
+    },
+    {
+      "id": "creality-print",
+      "name": "Creality Print",
+      "official_url": "https://www.creality.com/download",
+      "github_url": "https://github.com/CrealityOfficial/CrealityPrint",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "AGPL-3.0",
+      "pricing_model": "完全免费",
+      "summary": "创想三维的桌面切片器，支持本地导出、支撑涂绘和兼容机型的多色流程。",
+      "price_summary": "公开桌面切片核心为 AGPL-3.0，可免费使用。本地导出不要求使用 Creality Cloud；云端账号、模型及服务不计入。",
+      "free_tier_limits": "公开桌面切片核心为 AGPL-3.0，可免费使用。本地导出不要求使用 Creality Cloud；云端账号、模型及服务不计入。",
+      "prices": [
+        {
+          "plan": "免费核心",
+          "price": 0,
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_export": {
+          "value": "yes",
+          "note": "桌面切片后可将 G-code 导出到本机或 U 盘，不必先传到打印机。"
+        },
+        "third_party_profiles": {
+          "value": "unknown",
+          "note": "官方教程主要覆盖创想三维机型；未核实当前版本内置第三方预设的范围。"
+        },
+        "support_control": {
+          "value": "yes",
+          "note": "官方界面说明列出支撑涂绘，可在模型上指定支撑。"
+        },
+        "multi_material": {
+          "value": "yes",
+          "note": "支持颜色涂绘和生成多色 G-code；实际换料取决于机型与 CFS 或多喷嘴等配置，不代表任意材料可混打。"
+        },
+        "lan_transfer": {
+          "value": "partial",
+          "note": "Ender-3 V4 等型号明确支持局域网控制；不要把 Creality Cloud 远程打印当成局域网能力。"
+        }
+      },
+      "sources": [
+        "https://github.com/CrealityOfficial/CrealityPrint",
+        "https://github.com/CrealityOfficial/CrealityPrint/releases",
+        "https://www.creality.com/help/help-creality-print-quick-start-guide",
+        "https://www.creality.com/kr/help/help-interface-layout-introduction",
+        "https://www.creality.com/help/help-introduction-to-the-color-painting-feature",
+        "https://wiki.creality.com/en/software/6-0/release-notes-7-3-0",
+        "https://www.creality.com/products/ender-3-v4-3d-printer"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null
+    },
+    {
+      "id": "ideamaker",
+      "name": "ideaMaker",
+      "official_url": "https://www.raise3d.com/ideamaker/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Raise3D 专有许可",
+      "pricing_model": "完全免费",
+      "summary": "Raise3D 的桌面切片器，可做本地 G-code、手工支撑和双挤出机切片，也可为第三方机型导入模板。",
+      "price_summary": "桌面切片器免费下载使用，整套软件受 Raise3D 专有许可约束；随附开源组件不代表整体开源。",
+      "free_tier_limits": "可导入 STL、OBJ、3MF 并导出 G-code；本地导出是独立流程，RaiseCloud 等在线服务不计入。",
+      "prices": [
+        {
+          "plan": "免费桌面版",
+          "price": 0,
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_export": {
+          "value": "yes",
+          "note": "桌面切片后可把 G-code 保存到本机，再通过 U 盘或 SD 卡交给打印机，不必先上传云端。"
+        },
+        "third_party_profiles": {
+          "value": "yes",
+          "note": "可添加第三方机型并导入对应打印模板；需要核对机型参数与 G-code 兼容性，不代表任意打印机都可用。"
+        },
+        "support_control": {
+          "value": "yes",
+          "note": "可手动添加、移除或调整支撑柱；不是只能依赖自动支撑。"
+        },
+        "multi_material": {
+          "value": "yes",
+          "note": "兼容双挤出机可为不同模型部分、支撑或底座指定挤出机；材料组合取决于硬件和耗材。"
+        },
+        "lan_transfer": {
+          "value": "yes",
+          "note": "可通过同一网络的 WLAN 上传到兼容 Raise3D 打印机；也可配置 OctoPrint 或 Repetier 主机。RaiseCloud 是单独的云端路径。"
+        }
+      },
+      "sources": [
+        "https://www.raise3d.com/download/",
+        "https://www.raise3d.com/legal/software-application-end-user-license-agreement/",
+        "https://support.raise3d.com/General-Question/what-are-the-file-types-in-ideamaker-14-397.html",
+        "https://support.raise3d.com/ideaMaker/8-2-add-duplicate-printer-15-2066.html",
+        "https://support.raise3d.com/ideaMaker/4-2-7-support-15-826.html",
+        "https://support.raise3d.com/ideaMaker/6-4-advanced-settings-15-465.html",
+        "https://support.raise3d.com/ideaMaker/3-4-overview-15-1929.html",
+        "https://support.raise3d.com/ideaMaker/3-4-2-1-upload-the-gcode-files-15-1932.html"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "flashprint-5",
+      "name": "FlashPrint 5",
+      "official_url": "https://eu.flashforge.com/pages/software-flashprint",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Flashforge 专有许可",
+      "pricing_model": "完全免费",
+      "summary": "闪铸的桌面切片器，支持本地切片导出、手动支撑，并可向兼容闪铸机型在局域网内发送任务。",
+      "price_summary": "桌面版免费下载使用，官方提供 Windows、macOS 和 Linux AMD64 安装包。",
+      "free_tier_limits": "按机型和固件选择预设及导出格式；多材料切片取决于打印机硬件。",
+      "prices": [
+        {
+          "plan": "免费桌面版",
+          "price": 0,
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_export": {
+          "value": "yes",
+          "note": "切片后可把机型支持的打印文件保存到本机或 U 盘。"
+        },
+        "third_party_profiles": {
+          "value": "unknown",
+          "note": "官方说明覆盖闪铸机型与预设导入，第三方打印机配置未核实。"
+        },
+        "support_control": {
+          "value": "yes",
+          "note": "可手动添加和删除支撑，并选择需要支撑的位置。"
+        },
+        "multi_material": {
+          "value": "yes",
+          "note": "兼容双挤出机可分别给模型或支撑选择挤出机和材料。"
+        },
+        "lan_transfer": {
+          "value": "yes",
+          "note": "同一网络中可按 IP 或扫描连接兼容闪铸打印机，例如 Adventurer 4/4 Lite。连接方式因机型而异。"
+        }
+      },
+      "sources": [
+        "https://www.flashforge.com/blogs/download-center/software",
+        "https://www.sz3dp.com/search?keyword=&type=download",
+        "https://cn.fss.flashforge.com/10000/software/5180d8946943fd94a733fbed65ff7b21.pdf#page=20",
+        "https://au.flashforge.com/blogs/news/best-flashforge-software-for-adventurer-5m-series-orca-flashforge-vs-flashprint-5",
+        "https://www.flashforge.com/a/docs/flashprint/how-to-use-flashprint",
+        "https://en.fss.flashforge.com/10000/software/635e457a8071d9ccc1c37d1371145d02.pdf#page=19",
+        "https://www.flashforge.com/a/docs/flashprint/import-profile",
+        "https://en.fss.flashforge.com/10000/software/4607010505587d660f6330721ae9d7a7.pdf#page=24"
+      ],
+      "collected_at": "2026-12-04",
+      "github_stars": null,
+      "latest_release": "5.8.7",
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "simplify3d",
+      "name": "Simplify3D",
+      "official_url": "https://www.simplify3d.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Simplify3D 专有许可",
+      "pricing_model": "订阅",
+      "summary": "跨品牌的桌面切片器。V6 提供按区域编辑支撑、多工具切片和兼容机型的局域网传输。",
+      "price_summary": "V6 专业版 129 美元/用户/年，折合 10.75 美元/月，按年付费。现有 V5 买断许可可继续用于 V5。",
+      "free_tier_limits": "未见免费档。官网提供购买后 14 天退款政策。标准与浮动许可需要定期联网，长期断网需另询离线许可。",
+      "prices": [
+        {
+          "plan": "专业版年付",
+          "price": 129,
+          "currency": "USD",
+          "period": "year",
+          "note": "官方美元标价，按用户按年计费；单独月付金额未核实。"
+        }
+      ],
+      "features": {
+        "local_export": {
+          "value": "yes",
+          "note": "可将切片后的 G-code 保存到本机或 SD 卡。V6 也支持面向兼容 Bambu Lab 机型的切片 .gcode.3mf。"
+        },
+        "third_party_profiles": {
+          "value": "yes",
+          "note": "提供多品牌预设和手动机型配置。请按具体型号核对打印参数及连接支持。"
+        },
+        "support_control": {
+          "value": "yes",
+          "note": "可按模型区域调整支撑类型和接触点，也能移除单根分支或整个区域的支撑。"
+        },
+        "multi_material": {
+          "value": "yes",
+          "note": "支持兼容的多工具和自动换料系统。实际材料组合取决于打印机、供料系统与机型配置。"
+        },
+        "lan_transfer": {
+          "value": "yes",
+          "note": "可通过同一局域网向兼容的 Bambu Lab、Creality 和 Snapmaker 机型发送打印任务。请核对具体机型和连接设置；局域网传输不等于软件许可证可长时间离线。"
+        }
+      },
+      "sources": [
+        "https://www.simplify3d.com/buy-now/",
+        "https://www.simplify3d.com/resources/faq/",
+        "https://www.simplify3d.com/products/simplify3d-software/upgrade/version-6-0/",
+        "https://www.simplify3d.com/products/simplify3d-software/whats-new/version-6-0/",
+        "https://www.simplify3d.com/products/simplify3d-software/release-notes/",
+        "https://www.simplify3d.com/products/simplify3d-software/technical-specifications/",
+        "https://www.simplify3d.com/products/simplify3d-software/check-compatibility/"
+      ],
+      "collected_at": "2026-12-04",
+      "github_stars": null,
+      "latest_release": "6.0.0",
+      "latest_release_date": null,
+      "maintenance_status": null
+    }
+  ]
+}

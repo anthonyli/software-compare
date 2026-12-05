@@ -36,17 +36,17 @@
       "pricing_model": "免费开源",
       "prices": [],
       "github_stars": null,
-      "latest_release": "V0.30.0",
-      "latest_release_date": "2026-11-16",
+      "latest_release": "V0.31.0",
+      "latest_release_date": "2026-11-27",
       "maintenance_status": null,
-      "collected_at": "2026-11-24",
+      "collected_at": "2026-11-30",
       "summary": "基于 WezTerm 的 macOS 终端，预配字体、主题、Shell 集成和 Mac 快捷键，保留 Lua 自定义。",
       "price_summary": "终端本体免费开源。",
-      "free_tier_limits": "正式版发布脚本默认构建 Apple Silicon 和 Intel 通用包。内置 AI 对话可选，可能将所选终端上下文发给配置的服务，服务费用另计；浏览器远程配对仍依赖运行 Kaku 的 Mac。",
+      "free_tier_limits": "正式版发布脚本默认构建 Apple Silicon 和 Intel 通用包。内置 AI 对话可选，可能将所选终端上下文发给配置的服务，服务费用另计。浏览器远程配对仍依赖运行 Kaku 的 Mac；这是独立于 SSH 的功能。在受支持的前台 SSH 会话粘贴图片，会将图片上传到所连接的远程主机并插入远程路径。",
       "features": {
         "terminal_tabs_splits": {
           "value": "yes",
-          "note": "支持标签页和窗格；重启后可恢复窗口布局。"
+          "note": "支持标签页和窗格；可恢复窗口布局和滚动历史，更新会停止正在运行的任务，恢复历史不会恢复这些进程。"
         },
         "terminal_fonts_themes": {
           "value": "yes",
@@ -62,12 +62,14 @@
         }
       },
       "sources": [
-        "https://github.com/tw93/Kaku/releases/tag/V0.30.0",
-        "https://github.com/tw93/Kaku/blob/V0.30.0/LICENSE.md",
-        "https://github.com/tw93/Kaku/blob/V0.30.0/scripts/release.sh",
-        "https://github.com/tw93/Kaku/blob/V0.30.0/scripts/build.sh",
-        "https://github.com/tw93/Kaku/blob/V0.30.0/docs/features.md",
-        "https://kaku.fun/"
+        "https://github.com/tw93/Kaku/releases/tag/V0.31.0",
+        "https://github.com/tw93/Kaku/blob/V0.31.0/LICENSE.md",
+        "https://github.com/tw93/Kaku/blob/V0.31.0/scripts/release.sh",
+        "https://github.com/tw93/Kaku/blob/V0.31.0/scripts/build.sh",
+        "https://github.com/tw93/Kaku/blob/V0.31.0/docs/features.md",
+        "https://kaku.fun/",
+        "https://github.com/tw93/Kaku/commit/c77552412d73c25a4214646e86e43718a5e06039",
+        "https://github.com/tw93/Kaku/blob/V0.31.0/docs/configuration.md#updates"
       ]
     },
     {
@@ -209,6 +211,258 @@
         "https://iterm2.com/documentation-preferences-profiles.html",
         "https://iterm2.com/documentation-preferences-general.html",
         "https://iterm2.com/python-api/"
+      ]
+    },
+    {
+      "id": "alacritty",
+      "name": "Alacritty",
+      "official_url": "https://alacritty.org/",
+      "github_url": "https://github.com/alacritty/alacritty",
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows",
+        "BSD"
+      ],
+      "license": "Apache-2.0",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "v0.17.0",
+      "latest_release_date": "2026-04-07",
+      "maintenance_status": null,
+      "collected_at": "2026-11-30",
+      "summary": "支持 macOS、Linux、Windows 和 BSD 的 GPU 加速终端，使用 TOML 配置。",
+      "price_summary": "终端本体免费开源。",
+      "free_tier_limits": "终端本体免费开源，官方项目仍标为 beta；安装方式和系统要求因平台而异。",
+      "features": {
+        "terminal_tabs_splits": {
+          "value": "partial",
+          "note": "macOS 可使用系统窗口标签：保留窗口装饰时，默认快捷键为 Command+T。没有内置分屏，可搭配 tmux 等多路复用器。"
+        },
+        "terminal_fonts_themes": {
+          "value": "yes",
+          "note": "可用 TOML 配置字体、字号和颜色。"
+        },
+        "terminal_gpu": {
+          "value": "yes",
+          "note": "使用 OpenGL 渲染；未与其他终端做性能实测。"
+        },
+        "terminal_lua": {
+          "value": "no",
+          "note": "使用 TOML，不是 Lua 配置。"
+        }
+      },
+      "sources": [
+        "https://github.com/alacritty/alacritty/releases/tag/v0.17.0",
+        "https://github.com/alacritty/alacritty/blob/v0.17.0/LICENSE-APACHE",
+        "https://github.com/alacritty/alacritty/blob/v0.17.0/alacritty/Cargo.toml#L1-L10",
+        "https://github.com/alacritty/alacritty/blob/v0.17.0/README.md",
+        "https://github.com/alacritty/alacritty/blob/v0.17.0/extra/man/alacritty-bindings.5.scd#L526-L534",
+        "https://alacritty.org/config-alacritty.html",
+        "https://alacritty.org/config-alacritty-bindings.html"
+      ]
+    },
+    {
+      "id": "kitty",
+      "name": "kitty",
+      "official_url": "https://sw.kovidgoyal.net/kitty/",
+      "github_url": "https://github.com/kovidgoyal/kitty",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "license": "GPL-3.0",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "v0.51.1",
+      "latest_release_date": "2026-11-23",
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "面向键盘操作的 GPU 加速终端模拟器，内置标签页、分屏和可自定义的键盘映射。",
+      "price_summary": "软件按 GPL v3 开源免费，无订阅或账号要求。",
+      "free_tier_limits": "此条比较 v0.51.1 的桌面终端；官方提供 macOS 和 Linux 安装包，不提供原生 Windows 终端。",
+      "features": {
+        "terminal_tabs_splits": {
+          "value": "yes",
+          "note": "可将多个终端窗格放在同一标签页内，使用 Splits 等布局。"
+        },
+        "terminal_fonts_themes": {
+          "value": "yes",
+          "note": "可设置字体、字号和配色，也可选择主题。"
+        },
+        "terminal_gpu": {
+          "value": "yes",
+          "note": "终端画面使用 OpenGL 渲染；没有与其他终端进行性能实测。"
+        },
+        "terminal_lua": {
+          "value": "no",
+          "note": "使用 kitty.conf 文本配置字体、快捷键和布局，不是 Lua 配置。"
+        }
+      },
+      "sources": [
+        "https://github.com/kovidgoyal/kitty/releases/tag/v0.51.1",
+        "https://github.com/kovidgoyal/kitty/blob/v0.51.1/LICENSE",
+        "https://github.com/kovidgoyal/kitty/blob/v0.51.1/kitty/main.py",
+        "https://github.com/kovidgoyal/kitty/blob/v0.51.1/docs/overview.rst",
+        "https://sw.kovidgoyal.net/kitty/binary/",
+        "https://sw.kovidgoyal.net/kitty/conf/",
+        "https://sw.kovidgoyal.net/kitty/kittens/themes/"
+      ]
+    },
+    {
+      "id": "rio-terminal",
+      "name": "Rio Terminal",
+      "official_url": "https://rioterm.com/",
+      "github_url": "https://github.com/raphamorim/rio",
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "license": "MIT",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "v0.5.32",
+      "latest_release_date": "2026-11-15",
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "支持 macOS、Linux 和 Windows 的 Rust 终端模拟器，内置标签页和分屏，使用 GPU 渲染。",
+      "price_summary": "终端本体按 MIT 许可免费提供，无需账号或订阅。",
+      "free_tier_limits": "此条比较 v0.5.32 的桌面终端。发行包包括 macOS 安装镜像、Windows 安装和便携包，以及 Linux 的 X11 和 Wayland 包；不把 WebGPU 渲染后端当作浏览器版。",
+      "features": {
+        "terminal_tabs_splits": {
+          "value": "yes",
+          "note": "原生支持标签页，可在标签页内横向或纵向分屏。"
+        },
+        "terminal_fonts_themes": {
+          "value": "yes",
+          "note": "可在配置中更换字体、字号和颜色，支持按平台设置不同主题。"
+        },
+        "terminal_gpu": {
+          "value": "yes",
+          "note": "macOS 和 Linux 默认分别使用 Metal 和 Vulkan；Windows 构建依赖 wgpu。macOS 和 Linux 如需 WebGPU 后端，构建时须启用 wgpu。"
+        },
+        "terminal_lua": {
+          "value": "no",
+          "note": "使用 config.toml 配置终端、配色和快捷键，不是 Lua 配置。"
+        }
+      },
+      "sources": [
+        "https://github.com/raphamorim/rio/releases/tag/v0.5.32",
+        "https://github.com/raphamorim/rio/blob/v0.5.32/LICENSE",
+        "https://rioterm.com/docs/install",
+        "https://rioterm.com/docs/config",
+        "https://rioterm.com/docs/install/build-from-source",
+        "https://github.com/raphamorim/rio/blob/v0.5.32/frontends/rioterm/Cargo.toml"
+      ]
+    },
+    {
+      "id": "tabby-terminal",
+      "name": "Tabby",
+      "official_url": "https://tabby.sh/",
+      "github_url": "https://github.com/Eugeny/tabby",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "v1.0.238",
+      "latest_release_date": "2026-10-07",
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "可同时管理本地命令行、SSH 和串口会话的跨平台桌面终端。",
+      "price_summary": "桌面终端按 MIT 许可免费开放源代码。",
+      "free_tier_limits": "此条比较 v1.0.238 的桌面版；官方提供 Windows、macOS 和 Linux 安装包，不将 WebGL 渲染当作浏览器版。",
+      "features": {
+        "terminal_tabs_splits": {
+          "value": "yes",
+          "note": "支持标签页和嵌套分屏，本地终端、SSH 和串口会话可在同一个应用中管理。"
+        },
+        "terminal_fonts_themes": {
+          "value": "yes",
+          "note": "可设置字体和字号，支持配色方案和主题。"
+        },
+        "terminal_gpu": {
+          "value": "yes",
+          "note": "默认使用 xterm.js 的 WebGL 渲染，也有 Canvas 渲染选项；不代表所有配置都使用 WebGL。"
+        },
+        "terminal_lua": {
+          "value": "no",
+          "note": "使用 config.yaml 保存设置，不是 Lua 配置。"
+        }
+      },
+      "sources": [
+        "https://github.com/Eugeny/tabby/releases/tag/v1.0.238",
+        "https://github.com/Eugeny/tabby/blob/v1.0.238/LICENSE",
+        "https://github.com/Eugeny/tabby/blob/v1.0.238/README.md",
+        "https://github.com/Eugeny/tabby/blob/v1.0.238/tabby-terminal/src/config.ts",
+        "https://github.com/Eugeny/tabby/blob/v1.0.238/tabby-terminal/src/frontends/xtermFrontend.ts",
+        "https://github.com/Eugeny/tabby/blob/v1.0.238/app/lib/config.ts",
+        "https://tabby.sh/"
+      ]
+    },
+    {
+      "id": "warp-terminal",
+      "name": "Warp",
+      "official_url": "https://www.warp.dev/",
+      "github_url": "https://github.com/warpdotdev/warp",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "license": "AGPL-3.0",
+      "open_source": true,
+      "pricing_model": "免费增值",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "v0.2026.12.02.08.21",
+      "latest_release_date": "2026-12-03",
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "跨平台 GPU 加速桌面终端，支持标签页和分屏，内置 AI 功能可选用。",
+      "price_summary": "核心终端免费。Warp 提供的模型推理按用量计费，免费账户是否有赠送额度以账户内显示为准。",
+      "free_tier_limits": "桌面客户端采用 AGPL-3.0，WarpUI 库采用 MIT，托管服务和 Drive 后端未开源。可不注册，但首次启动仍需联网；初始化后核心终端可离线使用。",
+      "features": {
+        "terminal_tabs_splits": {
+          "value": "yes",
+          "note": "内置标签页及横纵分屏。"
+        },
+        "terminal_fonts_themes": {
+          "value": "yes",
+          "note": "支持更换字体、字号、主题，也可自定义 YAML 主题文件。"
+        },
+        "terminal_gpu": {
+          "value": "yes",
+          "note": "官方说明终端使用 GPU 渲染；不代表与其他终端的速度对比。"
+        },
+        "terminal_lua": {
+          "value": "no",
+          "note": "终端设置使用 settings.toml，自定义主题可用 YAML，不是 Lua 配置。"
+        }
+      },
+      "sources": [
+        "https://docs.warp.dev/changelog/2026/",
+        "https://github.com/warpdotdev/warp/blob/master/FAQ.md",
+        "https://github.com/warpdotdev/warp/blob/master/LICENSE-AGPL",
+        "https://docs.warp.dev/getting-started/quickstart/installation-and-setup/",
+        "https://docs.warp.dev/support-and-community/troubleshooting-and-support/using-warp-offline/",
+        "https://docs.warp.dev/support-and-community/plans-and-billing/pricing-faqs/",
+        "https://docs.warp.dev/terminal/windows/",
+        "https://docs.warp.dev/getting-started/quickstart/customizing-warp/",
+        "https://docs.warp.dev/terminal/settings/",
+        "https://www.warp.dev/faq"
       ]
     }
   ]

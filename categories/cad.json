@@ -84,7 +84,7 @@
       "pricing_model": "开源免费",
       "price_summary": "软件可免费使用；可选支持、捐赠和外部服务另计。",
       "prices": [],
-      "free_tier_limits": "当前 master 为预发布代码；DWG 输入输出需要启用 DWGSUPPORT 的构建，须核对所选发行版。文件兼容与网络行为本轮未实测。",
+      "free_tier_limits": "免费开源。稳定版 2.2.1.6 可有限导入 DWG，但不能直接保存为 DWG。需要继续编辑时可另存 DXF；交付必须是 DWG 时，不要把开发版当成稳定方案。",
       "github_stars": null,
       "latest_release": null,
       "latest_release_date": null,
@@ -100,18 +100,21 @@
         },
         "dwg": {
           "value": "partial",
-          "note": "取决于所用构建是否启用 DWGSUPPORT；不假定所有稳定版都具有相同能力。"
+          "note": "稳定版 2.2.1.6 仅有限导入，不支持直接写回 DWG。2.2.2 alpha 开发版支持直接读写，不保证无损往返。"
         },
         "vector_export": {
           "value": "yes",
-          "note": "官方文档列出该能力；本轮未安装实测。"
+          "note": "支持 PDF 和 SVG 导出；可继续编辑的二维图纸优先保存为 DXF。"
         }
       },
       "sources": [
         "https://librecad.org/",
-        "https://github.com/LibreCAD/LibreCAD/blob/master/README.md"
+        "https://github.com/LibreCAD/LibreCAD/releases/tag/v2.2.1.6",
+        "https://github.com/LibreCAD/LibreCAD/blob/29179cdc09fbec439a1cb0931d92e67f4c0f6622/librecad/src/lib/fileio/rs_fileio.cpp",
+        "https://github.com/LibreCAD/LibreCAD/blob/29179cdc09fbec439a1cb0931d92e67f4c0f6622/librecad/src/lib/filters/rs_filterdxfrw.cpp#L1459",
+        "https://docs.librecad.org/en/latest/about/"
       ],
-      "collected_at": "2026-11-14"
+      "collected_at": "2026-12-01"
     },
     {
       "id": "qcad-ce",
@@ -157,6 +160,62 @@
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": null
+    },
+    {
+      "id": "qcad-professional",
+      "name": "QCAD Professional",
+      "official_url": "https://qcad.org/prestashop/en/qcad/20-qcad-professional.html",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "GPL-3.0 社区核心与专有 Pro 插件",
+      "pricing_model": "一次性付费",
+      "summary": "跨平台二维制图软件，比免费社区版多了多版本 DWG/DXF 读写、SVG 导出和批量转换工具。",
+      "price_summary": "官方美元商店显示 US$48 单人买断，包含一年更新。续更可选，地区与税费以结账为准。",
+      "prices": [
+        {
+          "plan": "单人永久授权",
+          "price": "48",
+          "currency": "USD",
+          "period": null
+        }
+      ],
+      "free_tier_limits": "Pro 无长期免费版。免注册试用每次 15 分钟，可重启。购买一年后更新、支持和重新下载安装包的权限到期，已获版本可继续使用，建议备份安装包。",
+      "features": {
+        "drafting_2d": {
+          "value": "yes",
+          "note": "面向二维工程制图。厂商另提供 Claude Desktop 接入：连接在本机，但 Claude 读取的图层名、文字和坐标等会进入对话，不适合不得外发的图纸。"
+        },
+        "dxf": {
+          "value": "yes",
+          "note": "支持多代 DXF 读写；R2.5 和 R2.6 只读，不能假定复杂图元无损往返。"
+        },
+        "dwg": {
+          "value": "yes",
+          "note": "支持多代 DWG，包括官方表列 R32 对应的 2018–2026 版本；R9 和 R10 只读，不承诺所有图元都可无损交换。"
+        },
+        "vector_export": {
+          "value": "yes",
+          "note": "支持 PDF 与 SVG 导出，也提供批量转换命令。"
+        }
+      },
+      "sources": [
+        "https://qcad.org/prestashop/en/qcad/20-qcad-professional.html",
+        "https://www.qcad.org/en/features/",
+        "https://www.qcad.org/en/license/",
+        "https://www.qcad.org/en/qcad-installer-recovery/",
+        "https://qcad.org/en/qcad-downloads-trial/",
+        "https://www.qcad.org/en/command-line-tools/",
+        "https://www.qcad.org/en/tutorials/mcp/claude_desktop/"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null
     },
     {
       "id": "autocad-lt",
@@ -383,6 +442,128 @@
         "https://github.com/openscad/openscad/blob/41f58fe57c03457a3a8b4dc541ef5654ec3e8c78/src/export_svg.cc"
       ],
       "collected_at": "2026-11-15"
+    },
+    {
+      "id": "onshape",
+      "name": "Onshape",
+      "official_url": "https://www.onshape.com/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "collected_at": "2026-12-01",
+      "summary": "云端参数化 CAD，集中管理零件、装配、二维工程图和版本，支持多人实时协作。",
+      "price_summary": "Free 仅供非商业使用，所有文档公开。美国官网列 Standard 每用户每年 1500 美元，Professional 每用户每年 2500 美元；Enterprise 询价。",
+      "free_tier_limits": "免费版不是私有试用空间，勿放保密图纸。私有文档和商业使用从 Standard 起。网页版及移动应用依赖云服务；不承诺离线编辑。免费版绑卡要求未核实。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": 0,
+          "currency": "USD",
+          "period": null
+        },
+        {
+          "plan": "Standard",
+          "price": 1500,
+          "currency": "USD",
+          "period": "year",
+          "note": "按用户计费。"
+        },
+        {
+          "plan": "Professional",
+          "price": 2500,
+          "currency": "USD",
+          "period": "year",
+          "note": "按用户计费。"
+        }
+      ],
+      "features": {
+        "drafting_2d": {
+          "value": "yes",
+          "note": "可从零件或装配创建二维工程图，并导出工程图。"
+        },
+        "dxf": {
+          "value": "yes",
+          "note": "支持 DXF 导入与输出，也可导出草图和实体平面；注意格式版本和几何范围。"
+        },
+        "dwg": {
+          "value": "yes",
+          "note": "支持 DWG 导入和工程图导出，不保证与其他 CAD 无损往返。"
+        },
+        "vector_export": {
+          "value": "partial",
+          "note": "官方列出工程图 PDF 导出，未列 SVG；不能把这两种格式视为都支持。"
+        }
+      },
+      "sources": [
+        "https://www.onshape.com/en/pricing/",
+        "https://cad.onshape.com/help/Content/File/supported_file_formats.htm",
+        "https://cad.onshape.com/help/Content/File/exporting_files.htm"
+      ]
+    },
+    {
+      "id": "shapr3d",
+      "name": "Shapr3D",
+      "official_url": "https://www.shapr3d.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "iPadOS",
+        "iOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "collected_at": "2026-12-01",
+      "summary": "面向工业设计、木工和 3D 打印的 CAD，支持约束草图和实体建模；二维工程图与建模草图区分。",
+      "price_summary": "Free 最多 2 个项目、每月 20 次生成式渲染，仅可导出低分辨率 STL 和 3MF。Solo 起提供工程图和高级导出；Studio 面向团队。",
+      "free_tier_limits": "官网 Solo 或 Studio 试用 14 天，需绑卡，若未至少提前 24 小时取消，试用结束后扣款。下载到本机的项目可离线编辑；云同步会上传项目。iPhone 的功能因机型而异。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": 0,
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "drafting_2d": {
+          "value": "paid",
+          "note": "Solo 起可从 3D 模型制作二维工程图；Free 的约束草图不等于工程图。"
+        },
+        "dxf": {
+          "value": "partial",
+          "note": "可导入支持的 DXF 二维几何为草图；导出 DXF 草图或工程图需要 Solo 或更高档。"
+        },
+        "dwg": {
+          "value": "partial",
+          "note": "可导入支持的 DWG 二维几何为草图；DWG 导出需要 Solo 或更高档，不承诺原文件无损往返。"
+        },
+        "vector_export": {
+          "value": "paid",
+          "note": "Solo 起可把工程图导出为 PDF，草图导出为 SVG；SVG 草图不等于完整工程图。"
+        }
+      },
+      "sources": [
+        "https://www.shapr3d.com/pricing",
+        "https://support.shapr3d.com/hc/en-us/articles/7872024839452-Shapr3D-Free",
+        "https://support.shapr3d.com/hc/en-us/articles/31448604051612-Shapr3D-Solo",
+        "https://support.shapr3d.com/hc/en-us/articles/7874523890076-Supported-import-and-export-file-formats-in-Shapr3D",
+        "https://support.shapr3d.com/hc/en-us/articles/7873833167132-Shapr3D-Sync",
+        "https://support.shapr3d.com/hc/en-us/articles/7770045712540-Shapr3D-release-updates"
+      ]
     }
   ]
 }

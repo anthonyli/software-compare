@@ -471,6 +471,54 @@
         "https://github.com/GraphiteEditor/Graphite/blob/c6686a65c31230e9db8d3316d5361c551b450f43/frontend/vite.config.ts"
       ],
       "collected_at": "2026-11-16"
+    },
+    {
+      "id": "affinity-vector",
+      "name": "Affinity — Vector",
+      "official_url": "https://www.affinity.studio/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "iPadOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费工具，AI 另计",
+      "prices": [],
+      "summary": "统一 Affinity 应用里的矢量工作区，用于插画、图标和标志设计。支持钢笔、节点编辑、形状构建和 SVG 导出；与 Pixel 和 Layout 同属一个应用，不是旧 Designer V2。",
+      "price_summary": "个人可免费使用 Vector Studio 的编辑与导出工具，需 Canva 账号；生成式填充、生成图像和矢量等 Canva AI 工具需符合条件的方案。",
+      "free_tier_limits": "首次进入应用需用 Canva 账号登录；免费不等于开源。iPadOS 已有统一版，但操作和功能不假定与桌面一致。导出到 Canva 或使用 Canva AI 需要联网。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "features": {
+        "svg": {
+          "value": "yes",
+          "note": "支持绘制和导出 SVG；导出时可选择栅格化不受支持的效果，因此并非所有元素都会保留为可编辑矢量。"
+        },
+        "prototyping": {
+          "value": "unknown",
+          "note": "静态画板不等于可点击的交互原型，未核实 Vector Studio 的原生原型能力。"
+        },
+        "collaboration": {
+          "value": "partial",
+          "note": "可以把设计导出到 Canva 再协作；这不等于多人在 Affinity 中实时共编同一个 .af 文件。"
+        },
+        "self_host": {
+          "value": "unknown",
+          "note": "本地运行桌面编辑器不等于自托管协作服务；未核实相关服务。"
+        }
+      },
+      "sources": [
+        "https://www.affinity.studio/download",
+        "https://www.affinity.studio/help/workspace-shortcuts-vector-studio/",
+        "https://www.affinity.studio/help/sharing-export-settings/",
+        "https://www.affinity.studio/help/canva-account-required-affinity/",
+        "https://www.affinity.studio/help/sharing-quick-export/"
+      ]
     }
   ]
 }

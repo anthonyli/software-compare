@@ -1,6 +1,6 @@
 ---
 // SPDX-License-Identifier: Apache-2.0
-import { tr } from "../i18n";
+import { presentCatalog } from "../i18n/catalog-en";
 
 interface Props {
   zh?: string | null;
@@ -9,7 +9,7 @@ interface Props {
 }
 
 const zh = (Astro.props.zh ?? "").toString();
-const en = (Astro.props.en ?? tr(zh)).toString();
+const en = presentCatalog(zh, Astro.props.en == null ? undefined : String(Astro.props.en));
 const className = Astro.props.class;
 ---
 

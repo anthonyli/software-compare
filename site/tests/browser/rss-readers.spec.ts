@@ -15,8 +15,9 @@ test('RSS readers retain source, extraction, offline and sync boundaries on desk
       await expect(page.locator('h1')).toContainText(title);
       await expect(page.locator('[data-rss-reader-notes]').getByText(boundary, { exact: false }).filter({ visible: true })).toBeVisible();
       const products = page.locator(width === 1280 ? '#matrix' : '#card-list');
-      await expect(products.locator('[data-product-id]')).toHaveCount(8);
-      for (const id of ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat']) {
+      const expected = ['netnewswire','fluent-reader','freshrss','rss-guard','miniflux','newsflash','capy-reader','newsboat','inoreader','feedly','commafeed','tiny-tiny-rss','newsblur','feedbin','readwise-reader','vienna-rss','feeder-android'];
+      await expect(products.locator('[data-product-id]')).toHaveCount(expected.length);
+      for (const id of expected) {
         await expect(products.locator(`[data-product-id="${id}"]`)).toBeVisible();
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -78,6 +79,24 @@ test('RSS detail notes keep public capability clauses and their translations', a
     ['rss-guard', [[4, '尝试从原页提取正文', 'retrieve the main text from an original page']]],
     ['miniflux', [[0, '由 Miniflux 服务器获取', 'The Miniflux server fetches RSS, Atom and JSON Feed']]],
     ['newsflash', [[4, '桌面版可尝试提取网页正文', 'extract article text from the original page']]],
+    ['inoreader', [[2, '网页端仍需联网', 'The web app still needs an internet connection'],
+                   [4, '免费版可手动逐篇尝试加载全文', 'Free users can request extraction one article at a time'],
+                   [4, 'Pro 可保留已加载正文', 'Pro retains successfully loaded text']]],
+    ['feedly', [[1, '仅网页端可导入和导出 OPML', 'Import and export OPML on the web only'],
+                [2, '未确认移动端原生离线阅读', 'does not establish native mobile offline reading']]],
+    ['commafeed', [[3, 'Fever 和 Google Reader 兼容接口', 'Fever and Google Reader compatible APIs'],
+                   [5, '内嵌 H2', 'embedded H2']]],
+    ['tiny-tiny-rss', [[3, '可通过插件启用', 'a plugin can enable Google Reader compatibility'],
+                      [4, '启用 Readability 等插件', 'Optional plugins such as Readability']]],
+    ['newsblur', [[2, '离线阅读已下载的文章', 'read downloaded stories offline'],
+                 [4, 'Premium 及更高套餐提供 Text view', 'Hosted Premium and higher plans include Text view'],
+                 [5, 'Docker Compose 自托管', 'self-hosted with Docker Compose']]],
+    ['feedbin', [[1, '指定标签的订阅源', 'those with a chosen tag'],
+                [2, '第三方客户端能否下载文章取决于客户端', 'depends on the client'],
+                [5, '不提供开源安装支持', 'does not support open-source installations']]],
+    ['feeder-android', [[3, '仍标记为测试版', 'marked beta'], [4, '在设备上提取正文', 'main text on the device']]],
+    ['vienna-rss', [[3, '不会自动跨设备同步', 'do not automatically sync across devices'],
+                    [4, '不等于从原网页自动提取正文', 'not automatic extraction from the original page']]],
   ] as const;
   for (const [id, notes] of cases) {
     await page.goto(`/p/rss-readers/${id}/`);
@@ -93,5 +112,39 @@ test('RSS detail notes keep public capability clauses and their translations', a
         await expect(hidden).toBeHidden();
       }
     }
+  }
+});
+
+for (const width of [1280, 390]) {
+  test(`Reader shows stand-alone annual price and offline limits at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/c/rss-readers/');
+    const list = page.locator(width === 1280 ? '#matrix' : '#card-list');
+    await expect(list.locator('[data-product-id="readwise-reader"]')).toBeVisible();
+    await list.locator('a[href="/p/rss-readers/readwise-reader/"]:visible').first().click();
+    for (const [lang, cls, cache] of [
+      ['zh-CN', 'zh', 'Feed 默认不缓存'],
+      ['en', 'en', 'The Feed is not cached by default'],
+    ]) {
+      await page.locator(`[data-lang="${lang}"]`).click();
+      await expect(page.locator('h1')).toContainText('Readwise Reader');
+      await expect(page.locator('body')).toContainText('95.88');
+      await expect(page.locator('.feature-row').nth(2).locator(`p .t-${cls}`)).toContainText(cache);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  });
+}
+
+test('RSS migration notes distinguish OPML and article-state migration on a narrow screen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  for (const id of ['freshrss', 'tiny-tiny-rss']) {
+    await page.goto(`/p/rss-readers/${id}/`);
+    const opml = page.locator('.feature-row').nth(1);
+    await page.locator('[data-lang="zh-CN"]').click();
+    await expect(opml.locator('p .t-zh')).toContainText('访问源数据库');
+    await page.locator('[data-lang="en"]').click();
+    await expect(opml.locator('p .t-en')).toContainText('read, unread and starred states');
+    await expect(opml.locator('p .t-en')).toContainText('access to the source database');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });

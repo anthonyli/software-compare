@@ -5,8 +5,10 @@ test('FanEar pricing and privacy boundaries render in both languages',async({pag
   await page.setViewportSize({width,height:900});await page.goto('/c/ai-memory/');
   const list=page.locator(width===1280?'#matrix':'#card-list');await expect(list.locator('[data-product-id="fanear"]')).toBeVisible();
   await page.locator('[data-lang="en"]').click();await expect(list.locator('[data-product-id="fanear"]')).toContainText('FanEar');
+  await expect(list.locator('[data-product-id="fanear"]')).toContainText(/one-time/i);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
- await page.goto('/p/ai-memory/fanear/');await expect(page.locator('body')).toContainText('no memberships, subscriptions or in-app purchases');await expect(page.locator('body')).toContainText('cloud transcription sends audio');
- await page.locator('[data-lang="zh-CN"]').click();await expect(page.locator('body')).toContainText('无会员、订阅和内购');
+ await page.goto('/p/ai-memory/fanear/');await expect(page.locator('body')).toContainText('one-time CNY 1');await expect(page.locator('body')).toContainText('Cloud transcription sends audio');
+ await page.locator('[data-lang="zh-CN"]').click();await expect(page.locator('body')).toContainText('一次性 ¥1');
+ await expect(page.locator('body')).toContainText('手腕录音需配对');
 });

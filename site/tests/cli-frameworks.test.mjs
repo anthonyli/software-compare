@@ -1,10 +1,10 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
-const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));const c=read('categories/cli-frameworks.json'),en=read('site/src/i18n/content-en.json');
+const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));const c=read('categories/cli-frameworks.json'),en={...read('site/src/i18n/content-en.json'),...read('site/src/i18n/public-content-en.json')};
 test('CLI frameworks retain licenses and core versus add-on boundaries',()=>{
- assert.deepEqual(c.products.map(p=>p.id),['cobra','clap','commander','click','typer','oclif','swift-argument-parser','picocli','system-commandline','cyclopts','spectre-console-cli']);
- assert.deepEqual(c.products.map(p=>p.license),['Apache-2.0','MIT OR Apache-2.0','MIT','BSD-3-Clause','MIT','MIT','Apache-2.0 WITH Swift-exception','Apache-2.0','MIT','Apache-2.0','MIT']);
- assert.deepEqual(c.products.map(p=>p.features.shell_completion.value),['yes','partial','unknown','yes','yes','partial','yes','yes','yes','yes','unknown']);
- assert.deepEqual(c.products.map(p=>p.features.interactive_prompts.value),['unknown','unknown','unknown','yes','yes','partial','unknown','partial','unknown','partial','partial']);
+ assert.deepEqual(c.products.map(p=>p.id),['cobra','clap','commander','click','typer','oclif','swift-argument-parser','picocli','system-commandline','cyclopts','spectre-console-cli','urfave-cli','clikt','argparse','yargs','rust-argh','go-kong','ruby-thor']);
+ assert.deepEqual(c.products.map(p=>p.license),['Apache-2.0','MIT OR Apache-2.0','MIT','BSD-3-Clause','MIT','MIT','Apache-2.0 WITH Swift-exception','Apache-2.0','MIT','Apache-2.0','MIT','MIT','Apache-2.0','PSF-2.0','MIT','BSD-3-Clause','MIT','MIT']);
+ assert.deepEqual(c.products.map(p=>p.features.shell_completion.value),['yes','partial','unknown','yes','yes','partial','yes','yes','yes','yes','unknown','yes','yes','partial','yes','partial','partial','unknown']);
+ assert.deepEqual(c.products.map(p=>p.features.interactive_prompts.value),['unknown','unknown','unknown','yes','yes','partial','unknown','partial','unknown','partial','partial','unknown','yes','no','no','no','no','yes']);
  assert.match(c.products[5].features.interactive_prompts.note,/Inquirer/);
  assert.match(c.products[3].free_tier_limits,/python script.py/);assert.match(c.notes,/不是 AI/);
  for(const p of c.products){assert.equal(p.open_source,true);assert.deepEqual(Object.keys(p.features),c.features.map(f=>f.key));assert(p.sources.length>=2);for(const k of ['github_stars','latest_release','latest_release_date','maintenance_status'])assert.equal(p[k],null);}
@@ -65,4 +65,75 @@ test('Spectre.Console.Cli separates OpenCLI metadata and renderer prompts from p
  assert.match(p.features.shell_completion.note,/OpenCLI.*不等于.*补全脚本/);
  assert.match(p.features.interactive_prompts.note,/依赖 Spectre\.Console.*不属于命令解析包/);
  assert.match(en[p.features.shell_completion.note],/OpenCLI.*not equivalent.*shell completion scripts/);
+});
+
+
+test('urfave/cli v3 distinguishes core flag sources, extensions and shell completion',()=>{
+ const p=c.products.find(p=>p.id==='urfave-cli');
+ assert.equal(p.license,'MIT');
+ assert.match(p.free_tier_limits,/Go 1\.22.*cli-altsrc/);
+ assert.equal(p.features.interactive_prompts.value,'unknown');
+ assert.match(p.features.shell_completion.note,/用户还需加载对应的脚本/);
+ assert.ok(p.sources.includes('https://github.com/urfave/cli/blob/v3.14.0/go.mod'));
+});
+
+
+test('Clikt documents standard-package prompts and Fish limitations',()=>{
+ const p=c.products.find(p=>p.id==='clikt');
+ assert.equal(p.license,'Apache-2.0');
+ assert.equal(p.features.interactive_prompts.value,'yes');
+ assert.match(p.free_tier_limits,/clikt-core 是独立模块/);
+ assert.match(en[p.features.shell_completion.note],/Fish lacks some advanced completion features/);
+});
+
+test('argparse separates Python stdlib parsing from optional completion and application prompts',()=>{
+ const p=c.products.find(p=>p.id==='argparse');
+ assert.equal(p.license,'PSF-2.0');
+ assert.equal(p.features.shell_completion.value,'partial');
+ assert.equal(p.features.interactive_prompts.value,'no');
+ assert.match(p.features.shell_completion.note,/另行接入 argcomplete.*不是 Shell 补全/);
+ assert.match(en[p.features.shell_completion.note],/Typo suggestions.*not shell completion/);
+ assert.match(en[p.free_tier_limits],/does not parse TOML/);
+ assert.equal(p.github_url,undefined);
+});
+
+test('yargs records the Node range, Fish completion, and lack of built-in prompts separately', () => {
+  const p = c.products.find(({ id }) => id === 'yargs');
+  assert.equal(p.license, 'MIT');
+  assert.ok(p.sources.includes('https://github.com/yargs/yargs/releases/tag/v18.2.0'));
+  assert.match(en[p.free_tier_limits], /ESM-first.*excludes Node.js 21/);
+  assert.equal(p.features.subcommands.value, 'yes');
+  assert.equal(p.features.shell_completion.value, 'yes');
+  assert.match(en[p.features.shell_completion.note], /Bash and Zsh.*18.2 adds Fish/);
+  assert.equal(p.features.interactive_prompts.value, 'no');
+});
+
+test('Rust argh keeps core parsing apart from separate completion and prompts', () => {
+  const p = c.products.find(({ id }) => id === 'rust-argh');
+  assert.equal(p.license, 'BSD-3-Clause');
+  assert.match(p.free_tier_limits, /0\.1\.19.*Ubuntu/);
+  assert.equal(p.features.argument_parsing.value, 'yes');
+  assert.equal(p.features.subcommands.value, 'yes');
+  assert.equal(p.features.automatic_help.value, 'yes');
+  assert.equal(p.features.shell_completion.value, 'partial');
+  assert.match(en[p.features.shell_completion.note], /Bash, Zsh, Fish, and Nushell.*separate argh_complete/);
+  assert.equal(p.features.interactive_prompts.value, 'no');
+});
+
+test('Kong keeps JSON resolvers, external completion and interactive prompts separate',()=>{
+ const p=c.products.find(x=>x.id==='go-kong');
+ assert.match(p.summary,/与同名 Kong API 网关无关/);
+ assert.match(p.free_tier_limits,/v1\.17\.0.*Go 1\.20.*JSON 配置/);
+ assert.match(p.features.shell_completion.note,/核心未内置.*第三方 kong-completion/);
+ assert.equal(p.features.interactive_prompts.value,'no');
+});
+
+test('Ruby Thor documents built-in terminal prompts without claiming shell completion',()=>{
+ const p=c.products.find(x=>x.id==='ruby-thor');
+ assert.equal(p.license,'MIT');
+ assert.match(p.free_tier_limits,/1\.5\.0.*Ruby 2\.6\.0/);
+ assert.equal(p.features.shell_completion.value,'unknown');
+ assert.equal(p.features.interactive_prompts.value,'yes');
+ assert.match(en[p.features.interactive_prompts.note],/Built-in ask, yes\? and no\?.*not a full-screen interface/);
+ assert(p.sources.includes('https://rubygems.org/gems/thor/versions/1.5.0'));
 });

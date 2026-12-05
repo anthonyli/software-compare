@@ -113,10 +113,10 @@
         }
       ],
       "github_stars": null,
-      "latest_release": "1.11.0",
-      "latest_release_date": "2026-11-23",
+      "latest_release": "1.12.0",
+      "latest_release_date": "2026-11-27",
       "maintenance_status": null,
-      "collected_at": "2026-11-24",
+      "collected_at": "2026-11-30",
       "summary": "图形化的网站桌面应用制作工具，无需 Node.js、Rust 或编译器；生成的应用拥有独立窗口和系统启动入口。",
       "price_summary": "图形应用可免费制作 2 个应用；一次性许可官网标价 US$19，覆盖合计 3 台 Mac、Windows 或 Linux 设备，优惠和税费以结账为准。",
       "free_tier_limits": "macOS 14+、Windows 10 2004+、受支持的 x86_64 Linux。7 天是购买退款窗口，不是免费的时间上限；免费额度按制作应用数计。",
@@ -138,12 +138,12 @@
           "note": "支持名称、图标和窗口设置，部分选项随系统变化。"
         },
         "webwrap_standalone_installer": {
-          "value": "unknown",
-          "note": "生成应用可独立于 Pake 启动；已验证的导出是设置，不是独立安装包。未确认 GUI 有签名、公证的对外分发安装包流水线。"
+          "value": "partial",
+          "note": "Mac 可在「我的应用」中导出 DMG，与其他 Mac 用户分享；官方提示首次打开可能需在系统设置确认。未核实签名、公证或 Windows/Linux 有同等导出。"
         },
         "webwrap_transfer": {
           "value": "yes",
-          "note": "可导出设置并在另一台装有 Pake 的电脑重新创建；不含 Cookie、登录、许可或本机路径，导入会消耗应用额度。"
+          "note": ".pake 是可在 Mac、Windows 和 Linux 导入的设置文件，用于在装有 Pake 的电脑重新创建，不是独立安装包；不含 Cookie、登录、许可或本机路径，导入会消耗应用额度。"
         }
       },
       "sources": [
@@ -151,6 +151,7 @@
         "https://pake.run/docs/app",
         "https://pake.run/docs/app/install",
         "https://pake.run/docs/app/settings-files",
+        "https://pake.run/docs/app/manage",
         "https://pake.run/docs/app/faq",
         "https://pake.run/terms",
         "https://pake.run/docs/app/license"
@@ -284,6 +285,325 @@
         "https://help.bzgapps.com/article/65-creating-your-first-unite-pro-app",
         "https://help.bzgapps.com/article/70-importing-exporting-and-backing-up-unite-pro-apps"
       ]
+    },
+    {
+      "id": "pwabuilder",
+      "name": "PWABuilder",
+      "official_url": "https://www.pwabuilder.com/",
+      "github_url": "https://github.com/pwa-builder/PWABuilder",
+      "platforms": [
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "summary": "在浏览器检查并打包已发布的 PWA，适合为 Windows 生成商店包，不是任意网页的通用桌面封装工具。",
+      "price_summary": "工具及源码免费；商店开发者账户、发行和自行托管网站不包含在内。",
+      "free_tier_limits": "官方要求公开 HTTPS 网址和完整 Web App Manifest。桌面打包文档覆盖 Windows，未确认 macOS 或 Linux 安装包。另有 Android 与 iOS 路线，iOS 商店构建需要 Xcode。",
+      "features": {
+        "webwrap_visual_creation": {
+          "value": "yes",
+          "note": "Web 界面可检查 PWA 并生成打包文件。"
+        },
+        "webwrap_cli_creation": {
+          "value": "unknown",
+          "note": "未核实与网页商店打包等价的命令行流程；生成 PWA 源码不是生成商店包。"
+        },
+        "webwrap_custom_url": {
+          "value": "partial",
+          "note": "由公开 HTTPS 地址开始，目标需满足 PWA 清单等要求，不是任意 URL 包装。"
+        },
+        "webwrap_appearance": {
+          "value": "partial",
+          "note": "可按清单生成安装图标；未核实通用的桌面窗口外观编辑。"
+        },
+        "webwrap_standalone_installer": {
+          "value": "partial",
+          "note": "可生成 Windows MSIX 或 AppX 包。测试包不等于商店发布；正式提交通常要预留名称、填 Partner Center 标识并审核。"
+        },
+        "webwrap_transfer": {
+          "value": "unknown",
+          "note": "可复用站点清单重新打包，未核实工具配置的专用迁移格式。"
+        }
+      },
+      "sources": [
+        "https://github.com/pwa-builder/PWABuilder/blob/main/docs/builder/quick-start.md",
+        "https://github.com/pwa-builder/PWABuilder/blob/main/docs/builder/windows.md",
+        "https://github.com/pwa-builder/PWABuilder/blob/main/docs/builder/faq.md",
+        "https://github.com/pwa-builder/PWABuilder/blob/main/LICENSE"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "safari-add-to-dock",
+      "name": "Safari Add to Dock",
+      "official_url": "https://support.apple.com/en-sg/104996",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "随 Apple Safari 提供",
+      "pricing_model": "随 macOS 免费",
+      "prices": [],
+      "summary": "用 Safari 把网站保存为本机网页 App，可从程序坞、Spotlight 或个人应用程序文件夹打开独立窗口。",
+      "price_summary": "macOS Sonoma 14 或更新版本内置，不另收费；网站自身的订阅与访问权限不变。",
+      "free_tier_limits": "创建时可复制网站当前的 Safari Cookie；创建后不持续共享浏览历史、Cookie 或其他网站数据。它是本机入口，不是离线存档，也不承诺跨设备迁移。",
+      "features": {
+        "webwrap_visual_creation": {
+          "value": "yes",
+          "note": "通过 Safari 的添加到程序坞菜单创建。"
+        },
+        "webwrap_cli_creation": {
+          "value": "unknown",
+          "note": "官方指南描述图形界面，未核实官方命令行创建流程。"
+        },
+        "webwrap_custom_url": {
+          "value": "yes",
+          "note": "普通网站就能添加，不需要 Web App Manifest。"
+        },
+        "webwrap_appearance": {
+          "value": "yes",
+          "note": "可调整名称、图标、导航按钮和标题栏颜色的显示。"
+        },
+        "webwrap_standalone_installer": {
+          "value": "no",
+          "note": "保存到本机用户的应用程序文件夹；不是面向第三方分发的安装包。"
+        },
+        "webwrap_transfer": {
+          "value": "unknown",
+          "note": "未核实官方配置导出或导入；可在另一台兼容 Mac 上手动创建。"
+        }
+      },
+      "sources": [
+        "https://support.apple.com/en-sg/104996",
+        "https://support.apple.com/en-gb/guide/safari/ibrwcb937bc5/mac",
+        "https://webkit.org/blog/14787/webkit-features-in-safari-17-2/",
+        "https://webkit.org/blog/15443/news-from-wwdc24-webkit-in-safari-18-beta/"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "chrome-install-page-as-app",
+      "name": "Google Chrome Install Page as App",
+      "official_url": "https://support.google.com/chrome/answer/9658361?hl=en",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "随 Google Chrome 提供",
+      "pricing_model": "浏览器内置免费",
+      "prices": [],
+      "summary": "在 Chrome 通过菜单把当前网站安装为网页 App，可用独立窗口、建立系统快捷方式，并设为登录后启动。",
+      "price_summary": "Chrome 内置，不另收费；网页自己的订阅不包含在内。",
+      "free_tier_limits": "在 chrome://apps 管理已安装应用；能否离线使用取决于网站。卸载时可选是否同时删除 Chrome 中的相关数据。",
+      "features": {
+        "webwrap_visual_creation": {
+          "value": "yes",
+          "note": "在 Chrome 菜单选择将页面安装为应用；应用管理页可配置登录自启。单独的创建快捷方式不是安装网页 App。"
+        },
+        "webwrap_cli_creation": {
+          "value": "unknown",
+          "note": "未确认官方命令行提供等价的安装与管理流程。"
+        },
+        "webwrap_custom_url": {
+          "value": "yes",
+          "note": "可用浏览器菜单安装当前网站；只有部分网站在地址栏直接显示安装按钮。"
+        },
+        "webwrap_appearance": {
+          "value": "unknown",
+          "note": "官方指南描述接受或忽略网站提供的名称和图标更新；不据此推定可自由改窗口样式。"
+        },
+        "webwrap_standalone_installer": {
+          "value": "no",
+          "note": "在当前 Chrome 环境安装，不生成可交付给其他用户的独立安装包。"
+        },
+        "webwrap_transfer": {
+          "value": "unknown",
+          "note": "未核实这套流程是否提供网页 App 配置导出、导入或跨设备恢复。"
+        }
+      },
+      "sources": [
+        "https://support.google.com/chrome/answer/9658361?hl=en",
+        "https://support.google.com/chrome/answer/15085120?co=GENIE.Platform%3DDesktop&hl=en"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "edge-install-site-as-app",
+      "name": "Microsoft Edge Install Site as App",
+      "official_url": "https://support.microsoft.com/en-us/edge/install-manage-or-uninstall-apps-in-microsoft-edge",
+      "github_url": null,
+      "platforms": [
+        "Windows"
+      ],
+      "open_source": false,
+      "license": "随 Microsoft Edge 提供",
+      "pricing_model": "浏览器内置免费",
+      "prices": [],
+      "summary": "Edge 的网页 App 安装功能。Windows 可将普通网站放进独立窗口，并固定到任务栏或开始菜单。",
+      "price_summary": "Edge 内置，不另收费；网页自身可能收费。",
+      "free_tier_limits": "以 Windows 的官方安装和管理流程为准。网页 App 仍依赖 Edge；普通站点不一定具有 PWA 的离线等能力。",
+      "features": {
+        "webwrap_visual_creation": {
+          "value": "yes",
+          "note": "从浏览器菜单安装，在 edge://apps 管理权限、卸载及快捷方式；官方文档说明 Windows 上的 PWA 可登录时自启。"
+        },
+        "webwrap_cli_creation": {
+          "value": "unknown",
+          "note": "未确认官方命令行提供等价的安装与管理流程。"
+        },
+        "webwrap_custom_url": {
+          "value": "yes",
+          "note": "普通网站可用菜单安装；支持安装的 PWA 可另外通过地址栏提示安装。"
+        },
+        "webwrap_appearance": {
+          "value": "unknown",
+          "note": "已核实有独立窗口与系统快捷入口；未确认通用名称、图标和窗口样式配置。"
+        },
+        "webwrap_standalone_installer": {
+          "value": "no",
+          "note": "这是依赖 Edge 的本地安装，不能生成供他人分发的安装包。"
+        },
+        "webwrap_transfer": {
+          "value": "partial",
+          "note": "登录同一 Edge 配置文件并开启同步，可在另一台桌面设备的可用应用列表重新安装；不等于移植网站数据或导出安装包。"
+        }
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/edge/install-manage-or-uninstall-apps-in-microsoft-edge",
+        "https://support.microsoft.com/en-us/edge/apps-and-widgets-that-depend-on-microsoft-edge",
+        "https://learn.microsoft.com/en-us/microsoft-edge/progressive-web-apps-chromium/ux",
+        "https://learn.microsoft.com/en-us/microsoft-edge/progressive-web-apps/whats-new/pwa"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "firefox-web-apps",
+      "name": "Firefox Web Apps",
+      "official_url": "https://support.mozilla.org/en-US/kb/web-apps-firefox-windows",
+      "github_url": null,
+      "platforms": [
+        "Windows"
+      ],
+      "open_source": true,
+      "license": "Firefox 源码主要为 MPL-2.0",
+      "pricing_model": "随 Firefox 免费",
+      "prices": [],
+      "summary": "在 Windows 以精简 Firefox 窗口打开普通网站，可从开始菜单或者任务栏启动，并沿用创建时的浏览器配置和容器。",
+      "price_summary": "Firefox 官网安装版从 143 起支持，Microsoft Store 版从 150 起支持，均不另收费。",
+      "free_tier_limits": "这是沿用既有 Firefox 配置和容器的窗口，不会单凭独立窗口隔离登录。Mozilla 面向用户只支持 Windows；Linux 开发支持默认关闭，macOS 尚未支持。",
+      "features": {
+        "webwrap_visual_creation": {
+          "value": "yes",
+          "note": "通过 Firefox 地址栏将当前网站添加为网页 App。"
+        },
+        "webwrap_cli_creation": {
+          "value": "unknown",
+          "note": "官方说明以浏览器界面为主，未核实等价的命令行创建流程。"
+        },
+        "webwrap_custom_url": {
+          "value": "yes",
+          "note": "支持把普通网站加入网页 App，不要求网站满足完整 PWA 条件。"
+        },
+        "webwrap_appearance": {
+          "value": "partial",
+          "note": "有独立精简窗口，可固定到任务栏；未核实手动更改图标和主题。"
+        },
+        "webwrap_standalone_installer": {
+          "value": "no",
+          "note": "由当前 Firefox 启动；卸载 Firefox 也会移除网页 App，不生成独立安装包。"
+        },
+        "webwrap_transfer": {
+          "value": "unknown",
+          "note": "配置由 Firefox 在原配置文件中记录，未核实官方用户级导出或导入。"
+        }
+      },
+      "sources": [
+        "https://support.mozilla.org/en-US/kb/web-apps-firefox-windows",
+        "https://www.firefox.com/en-US/firefox/143.0/releasenotes/",
+        "https://www.firefox.com/en-US/firefox/150.0/releasenotes/",
+        "https://firefox-source-docs.mozilla.org/browser/components/taskbartabs/docs/index.html",
+        "https://www.mozilla.org/en-US/foundation/trademarks/distribution-policy/"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "linux-mint-webapp-manager",
+      "name": "Linux Mint Webapp Manager",
+      "official_url": "https://github.com/linuxmint/webapp-manager",
+      "github_url": "https://github.com/linuxmint/webapp-manager",
+      "platforms": [
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "summary": "为网址创建 Linux 桌面启动项，可选择已安装的浏览器并调整应用图标。链接和配置文件行为随浏览器而异。",
+      "price_summary": "项目免费开源。上游 1.4.9 构建覆盖 Linux Mint 22 与 LMDE 7 渠道。",
+      "free_tier_limits": "需安装受支持的浏览器。创建的是桌面启动项，不包含离线网页或供他人安装的程序包；其他发行版不作兼容承诺。",
+      "features": {
+        "webwrap_visual_creation": {
+          "value": "yes",
+          "note": "通过 Webapp Manager 的图形界面新建和编辑启动项。"
+        },
+        "webwrap_cli_creation": {
+          "value": "unknown",
+          "note": "未核实有与图形界面等价的官方命令行创建流程。"
+        },
+        "webwrap_custom_url": {
+          "value": "yes",
+          "note": "填写网站地址，再选择已经安装且受支持的浏览器。"
+        },
+        "webwrap_appearance": {
+          "value": "yes",
+          "note": "可更改名称与图标；窗口和外部链接的处理由所选浏览器决定。"
+        },
+        "webwrap_standalone_installer": {
+          "value": "no",
+          "note": "创建启动项，运行仍依赖所选浏览器，不输出独立安装包。"
+        },
+        "webwrap_transfer": {
+          "value": "unknown",
+          "note": "上游导入导出仍是提案，未核实已发布版本有可共享的配置格式。"
+        }
+      },
+      "sources": [
+        "https://github.com/linuxmint/webapp-manager",
+        "https://github.com/linuxmint/webapp-manager/releases",
+        "https://github.com/linuxmint/webapp-manager/blob/6cf104c/usr/lib/webapp-manager/webapp-manager.py",
+        "https://github.com/linuxmint/webapp-manager/pull/348"
+      ],
+      "collected_at": "2026-12-01",
+      "github_stars": null,
+      "latest_release": "1.4.9",
+      "latest_release_date": null,
+      "maintenance_status": null
     }
   ]
 }
