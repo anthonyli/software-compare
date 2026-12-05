@@ -1,4 +1,13 @@
 {
+  "可免费使用公共实例，也可自托管的网页 RSS 聚合器，适合在手机和电脑浏览器同步订阅与阅读状态。": "A web RSS aggregator with a free public instance and a self-hosted option. It syncs subscriptions and reading state across desktop and mobile browsers.",
+  "公共实例免费，由捐赠维持；自托管软件采用 Apache-2.0 许可，服务器和备份成本自理。": "The donation-funded public instance is free. The Apache-2.0 self-hosted software is free to use; you pay for your own server and backups.",
+  "公共实例每个订阅源最多保留 500 篇文章且最长 365 天；连续 30 天未使用网页或 API 会暂停刷新，恢复使用后继续。不提供新文章推送通知。": "The public instance keeps at most 500 articles per feed for up to 365 days. Feed updates pause after 30 days without web or API activity and resume on return. New-article push notifications are disabled.",
+  "由 CommaFeed 服务器获取订阅内容，浏览器不是独立的本机 RSS 客户端。": "The CommaFeed server fetches feeds; the browser is not a standalone local RSS client.",
+  "支持用 OPML 导入和导出订阅列表；这不等于备份文章和已读状态。": "Import and export subscriptions via OPML. That does not back up articles or read state.",
+  "未核实内置网页能否离线阅读已加载文章；兼容第三方客户端的缓存能力另计。": "Offline access to loaded articles was not verified for the built-in web app. Cache behavior depends on the compatible third-party app.",
+  "由服务器保存阅读状态，并提供 Fever 和 Google Reader 兼容接口供支持的客户端连接。": "The server stores reading state and exposes Fever and Google Reader compatible APIs to supported clients.",
+  "能显示订阅源提供的正文；未核实内置功能可从原网页提取全文。": "Displays the content supplied by the feed; built-in full-text extraction from the original page was not verified.",
+  "可用 Docker 自托管，也提供 Linux 和 Windows 服务端包。默认可用内嵌 H2，另支持 PostgreSQL、MySQL 和 MariaDB。": "Self-host with Docker or the Linux and Windows server packages. Use embedded H2 by default, or choose PostgreSQL, MySQL or MariaDB.",
   "用于构建 Ruby 命令行工具和开发任务的开源工具包，提供参数解析、自文档化帮助和终端问答。": "An open-source toolkit for Ruby command-line tools and development tasks, with argument parsing, self-documenting help and terminal prompts.",
   "Thor 采用 MIT 许可，免费使用，无账号或订阅。": "Thor is MIT-licensed and free to use, without an account or subscription.",
   "Thor 1.5.0 的软件包要求 Ruby 2.6.0 或更新版本；实际支持环境还取决于 Ruby 和应用自身的依赖。": "The Thor 1.5.0 package requires Ruby 2.6.0 or later. Actual platform support also depends on Ruby and the application's own dependencies.",
