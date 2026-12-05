@@ -809,6 +809,60 @@
         "https://github.com/google/argh/blob/939affd3acc60395bb34749cabb80cc19bcd20eb/argh/Cargo.toml",
         "https://github.com/google/argh/blob/939affd3acc60395bb34749cabb80cc19bcd20eb/.github/workflows/rust.yml"
       ]
+    },
+    {
+      "id": "go-kong",
+      "name": "Kong (Go)",
+      "official_url": "https://pkg.go.dev/github.com/alecthomas/kong@v1.17.0",
+      "github_url": "https://github.com/alecthomas/kong",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "通过 Go 结构体和标签声明命令、参数与选项的开源解析库，与同名 Kong API 网关无关。",
+      "price_summary": "核心库采用 MIT 许可，免费使用，无账号或付费功能。",
+      "free_tier_limits": "Kong v1.17.0 的模块声明为 Go 1.20；可用内置解析器读取 JSON 配置，其他格式需额外加载器。",
+      "features": {
+        "argument_parsing": {
+          "value": "yes",
+          "note": "结构体字段可映射位置参数、带值选项和开关，也可声明默认值或环境变量。"
+        },
+        "subcommands": {
+          "value": "yes",
+          "note": "用嵌套结构体声明子命令，并将匹配命令交给应用定义的 Run 方法。"
+        },
+        "automatic_help": {
+          "value": "yes",
+          "note": "从命令和字段声明生成用法及帮助文本，可附命令说明与选项说明。"
+        },
+        "shell_completion": {
+          "value": "partial",
+          "note": "核心未内置 Shell 补全；第三方 kong-completion 需应用集成和用户启用，并有自己的 Go 版本要求。"
+        },
+        "interactive_prompts": {
+          "value": "no",
+          "note": "核心用于解析已传入的参数；没有内置交互问答或确认控件，可另接提示库。"
+        }
+      },
+      "sources": [
+        "https://pkg.go.dev/github.com/alecthomas/kong@v1.17.0",
+        "https://github.com/alecthomas/kong/blob/v1.17.0/README.md",
+        "https://github.com/alecthomas/kong/blob/v1.17.0/go.mod",
+        "https://github.com/alecthomas/kong/blob/v1.17.0/COPYING",
+        "https://github.com/alecthomas/kong/issues/43",
+        "https://github.com/jotaen/kong-completion",
+        "https://github.com/jotaen/kong-completion/blob/main/go.mod"
+      ]
     }
   ]
 }

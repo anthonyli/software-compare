@@ -1,4 +1,12 @@
 {
+  "通过 Go 结构体和标签声明命令、参数与选项的开源解析库，与同名 Kong API 网关无关。": "An open-source parser that declares commands, arguments and flags with Go structs and tags. It is unrelated to the Kong API gateway.",
+  "核心库采用 MIT 许可，免费使用，无账号或付费功能。": "The MIT-licensed core library is free to use, with no account or paid features.",
+  "Kong v1.17.0 的模块声明为 Go 1.20；可用内置解析器读取 JSON 配置，其他格式需额外加载器。": "Kong v1.17.0 declares Go 1.20. A built-in resolver reads JSON configuration; other formats require additional loaders.",
+  "结构体字段可映射位置参数、带值选项和开关，也可声明默认值或环境变量。": "Struct fields map to positional arguments, valued options, or switches and can declare defaults or environment variables.",
+  "用嵌套结构体声明子命令，并将匹配命令交给应用定义的 Run 方法。": "Define subcommands with nested structs and dispatch the selected command to an application-defined Run method.",
+  "从命令和字段声明生成用法及帮助文本，可附命令说明与选项说明。": "Generate usage and help text from command and field declarations, including command and option descriptions.",
+  "核心未内置 Shell 补全；第三方 kong-completion 需应用集成和用户启用，并有自己的 Go 版本要求。": "The core has no built-in shell completion. The separate kong-completion package needs app integration and user activation and has its own Go requirements.",
+  "核心用于解析已传入的参数；没有内置交互问答或确认控件，可另接提示库。": "The core parses supplied arguments. It has no built-in interactive questions or confirmation widgets; use a separate prompt library if needed.",
   "云端 RSS 阅读器，适合在网页和移动端跟踪订阅源、同步阅读状态，并把文章留到稍后阅读。": "A cloud RSS reader for following sources, syncing reading state, and saving articles for later on web and mobile.",
   "基础版免费。官方账单帮助列出的普通 Pro 示例为每月 7 美元或每年 65 美元；当前结账价以及 Pro+ 价格未确认。": "The Basic plan is free. Official billing help gives US$7 monthly or US$65 yearly as examples for standard Pro. Current checkout and Pro+ prices were not confirmed.",
   "免费账号可添加 100 个来源、3 个订阅分组和 3 个收藏板；Pro+ 的 RSS Builder 可为没有 RSS 的网页生成订阅源。": "A free account can add 100 sources, three feed folders and three Boards. Pro+ includes RSS Builder for creating a feed from a page without RSS.",
