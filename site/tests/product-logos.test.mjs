@@ -58,3 +58,10 @@ test('the four first-batch browsers have their own sourced logos', () => {
     assert.ok(ids.has(id) && Object.hasOwn(sources, id), id);
   }
 });
+
+test('Ghostty uses the site fallback until a reusable official product mark is confirmed', () => {
+  const products = read('categories/terminal-emulators.json').products;
+  assert.ok(products.some(p => p.id === 'ghostty'));
+  assert.ok(!Object.hasOwn(sources, 'ghostty'));
+  assert.ok(!readdirSync(assetDir).some(file => /^ghostty\./.test(file)));
+});
