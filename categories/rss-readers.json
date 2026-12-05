@@ -826,6 +826,77 @@
         "https://apps.apple.com/us/app/newsblur-rss-news-reader/id463981119",
         "https://forum.newsblur.com/t/new-stories-as-they-arrive-and-live-updates-in-every-app/13970"
       ]
+    },
+    {
+      "id": "feedbin",
+      "name": "Feedbin",
+      "official_url": "https://feedbin.com/",
+      "github_url": "https://github.com/feedbin/feedbin",
+      "platforms": [
+        "Web",
+        "iOS",
+        "iPadOS"
+      ],
+      "license": "MIT",
+      "open_source": true,
+      "pricing_model": "订阅",
+      "prices": [
+        {
+          "plan": "Monthly",
+          "price": "7",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Yearly",
+          "price": "70",
+          "currency": "USD",
+          "period": "year"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "把网站 RSS、电子邮件通讯、播客和 YouTube 集中到一个网页版阅读器，支持筛选和跨端同步。",
+      "price_summary": "官网托管版每月 7 美元或每年 70 美元，月付和年付功能相同。自托管服务器与维护成本另计。",
+      "free_tier_limits": "官网托管版可免费试用 30 天，无需信用卡，没有长期免费档。不是应用商店结账价。",
+      "features": {
+        "rss_direct": {
+          "value": "no",
+          "note": "由 Feedbin 服务器拉取订阅源，不是没有服务器的本机订阅。"
+        },
+        "rss_opml": {
+          "value": "yes",
+          "note": "网页设置支持导入 OPML，并可导出全部或指定标签的订阅源；OPML 不含阅读进度。"
+        },
+        "rss_offline": {
+          "value": "unknown",
+          "note": "未核实官方网页或 iPhone、iPad 应用的离线阅读；第三方客户端能否下载文章取决于客户端。"
+        },
+        "rss_sync": {
+          "value": "yes",
+          "note": "同一 Feedbin 账号可同步订阅与阅读状态。Mac 和 Android 可选兼容的第三方客户端，不等于有官方原生客户端。"
+        },
+        "rss_fulltext": {
+          "value": "yes",
+          "note": "托管版可尝试提取只提供摘要的订阅源正文；自托管部署可另外配置原文提取服务。"
+        },
+        "rss_selfhost": {
+          "value": "yes",
+          "note": "MIT 服务端可自托管，需要配置 Ruby、PostgreSQL、Redis 和 Elasticsearch。官方不提供开源安装支持。"
+        }
+      },
+      "sources": [
+        "https://feedbin.com/pricing/",
+        "https://feedbin.com/apps",
+        "https://feedbin.com/help/how-to-subscribe/",
+        "https://apps.apple.com/us/app/feedbin/id1444961766",
+        "https://github.com/feedbin/feedbin/blob/a95c645eaa58a83a80a6aa1f44f9e4699fe53496/LICENSE.md",
+        "https://github.com/feedbin/feedbin/blob/a95c645eaa58a83a80a6aa1f44f9e4699fe53496/README.md",
+        "https://github.com/feedbin/feedbin/blob/a95c645eaa58a83a80a6aa1f44f9e4699fe53496/app/views/settings/imports/index.html.erb"
+      ]
     }
   ]
 }
