@@ -1,8 +1,8 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
 const c=read('categories/international-payments.json'),en={...read('site/src/i18n/content-en.json'),...read('site/src/i18n/public-content-en.json')};const p=Object.fromEntries(c.products.map(p=>[p.id,p]));
-test('seven payment products have complete sourced eligibility rows',()=>{assert.equal(c.products.length,7);for(const p of c.products){assert.deepEqual(Object.keys(p.features).sort(),c.features.map(f=>f.key).sort());assert.equal(p.collected_at,p.id==='stripe-managed-payments'?'2026-12-01':p.id==='lemon-squeezy'?'2026-11-30':'2026-11-16');assert(p.sources.length>=5);assert.equal(p.pricing_model,'付费');assert.match(p.free_tier_limits,/买家可支付不代表卖家可开户/);assert.match(p.free_tier_limits,/所得税/);}});
-test('transaction rates carry units without duplicate currency prefixes or monthly billing',()=>{for(const p of c.products){assert.equal(p.prices.length,1);assert.equal(p.prices[0].currency,null);if(p.id==='stripe-managed-payments')assert.equal(p.prices[0].price,'3.5% + 支付处理费');else assert.match(p.prices[0].price,/% \+ (USD|HKD) /);assert.equal(p.prices[0].period,'成功交易');}assert.equal(p['dodo-payments'].prices[0].price,'4% + USD 0.40');assert.match(p['dodo-payments'].prices[0].note,/1.5%.*0.5%/);assert.match(p['dodo-payments'].prices[0].note,/PayPal\/BNPL 另加 3%/);assert.match(p['dodo-payments'].prices[0].plan,/不含PayPal\/BNPL加项/);assert.equal(p.creem.prices[0].price,'3.9% + USD 0.40');assert.match(p['stripe-payments'].prices[0].note,/香港.*不是大陆/);});
+test('payment products have complete sourced eligibility rows',()=>{assert.equal(c.products.length,8);for(const p of c.products){assert.deepEqual(Object.keys(p.features).sort(),c.features.map(f=>f.key).sort());assert.equal(p.collected_at,p.id==='waffo-pancake'?'2026-12-05':p.id==='stripe-managed-payments'?'2026-12-01':p.id==='lemon-squeezy'?'2026-11-30':'2026-11-16');assert(p.sources.length>=5);assert.equal(p.pricing_model,'付费');assert.match(p.free_tier_limits,/买家可支付不代表卖家可开户/);assert.match(p.free_tier_limits,/所得税/);}});
+test('transaction rates carry units without duplicate currency prefixes or monthly billing',()=>{for(const p of c.products.filter(p=>p.id!=='waffo-pancake')){assert.equal(p.prices.length,1);assert.equal(p.prices[0].currency,null);if(p.id==='stripe-managed-payments')assert.equal(p.prices[0].price,'3.5% + 支付处理费');else assert.match(p.prices[0].price,/% \+ (USD|HKD) /);assert.equal(p.prices[0].period,'成功交易');}assert.equal(p['dodo-payments'].prices[0].price,'4% + USD 0.40');assert.match(p['dodo-payments'].prices[0].note,/1.5%.*0.5%/);assert.match(p['dodo-payments'].prices[0].note,/PayPal\/BNPL 另加 3%/);assert.match(p['dodo-payments'].prices[0].plan,/不含PayPal\/BNPL加项/);assert.equal(p.creem.prices[0].price,'3.9% + USD 0.40');assert.match(p['stripe-payments'].prices[0].note,/香港.*不是大陆/);});
 test('mainland merchant eligibility is not inferred from buyer reach',()=>{assert.equal(p['lemon-squeezy'].features.cn_individual.value,'no');assert.equal(p['lemon-squeezy'].features.cn_business.value,'no');assert.equal(p['stripe-payments'].features.mor.value,'no');assert.match(p['stripe-payments'].features.mor.note,/Managed Payments/);for(const id of ['dodo-payments','creem','paddle'])assert.equal(p[id].features.cn_individual.value,'partial');assert.equal(p['stripe-payments'].features.cn_individual.value,'no');});
 test('payout holds, limits and supplemental fees remain explicit',()=>{assert.match(p.creem.free_tier_limits,/7–12天/);assert.match(p.creem.free_tier_limits,/50 USD\/EUR/);assert.match(p.creem.free_tier_limits,/每笔5万CNY/);assert.match(p['lemon-squeezy'].free_tier_limits,/13 天/);assert.match(p['dodo-payments'].free_tier_limits,/最低可设50/);assert.match(p.paddle.free_tier_limits,/15日前/);});
 test('every Chinese payment field has an English translation',()=>{const strings=v=>typeof v==='string'?[v]:v&&typeof v==='object'?Object.values(v).flatMap(strings):[];for(const s of strings(c).filter(s=>/[\u4e00-\u9fff]/.test(s)))assert(en[s],s);});
@@ -26,4 +26,17 @@ test('Stripe Managed Payments is not ordinary Stripe Payments or an all-in rate'
  for (const key of ['payouts','alipay','wechat_pay']) assert.equal(managed.features[key].value, 'unknown');
  assert.match(managed.price_summary, /含适用间接税.*3\.5%.*另加.*Billing/);
  assert.match(managed.free_tier_limits, /计划于 2026 年 12 月 2 日.*PayPal 订阅需重新购买/);
+});
+
+test('Waffo Pancake separates payment charges, withdrawals and merchant eligibility',()=>{
+ const w=p['waffo-pancake'];
+ assert.deepEqual(w.prices.map(({price,currency,period})=>[price,currency,period]),[['3.9%',null,'成功交易'],['3.9% + USD 0.50',null,'成功交易']]);
+ assert.match(w.price_summary,/提现另收 1%.*最低 10 美元/);
+ assert.match(w.free_tier_limits,/10 个香港工作日.*单笔申请须超过 10 美元/);
+ assert.match(en[w.features.cn_business.note],/company bank accounts are in beta/);
+ assert.match(en[w.features.payouts.note],/bank cards or Alipay, with USD settlement/);
+ assert.match(w.features.wechat_pay.note,/每自然月累计最多 1,000 元人民币.*不支持订阅/);
+ assert.match(w.features.alipay.note,/单笔最高 30 万元人民币.*不支持订阅/);
+ assert.equal(w.features.mor.value,'yes');
+ assert.equal(w.features.recurring.value,'yes');
 });

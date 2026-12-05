@@ -557,6 +557,85 @@
         "https://www.paypal.cn/portal/help/article/321",
         "https://www.paypal.cn/portal/merchant/online-checkout"
       ]
+    },
+    {
+      "id": "waffo-pancake",
+      "name": "Waffo Pancake",
+      "official_url": "https://www.waffo.ai/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "付费",
+      "summary": "面向软件、SaaS 和数字商品的法定销售方服务，提供一次性收款、订阅和商户结算。",
+      "price_summary": "银行卡及普通数字钱包每笔成功交易 3.9% + 0.50 美元；微信支付与支付宝收 3.9%，不加固定费用。提现另收 1%，每次手续费最低 10 美元。",
+      "free_tier_limits": "无月费不等于免费收款。销售款通常约 10 个香港工作日后可提现，单笔申请须超过 10 美元。买家可支付不代表卖家可开户；卖家自身所得税另行处理。",
+      "prices": [
+        {
+          "plan": "微信支付与支付宝",
+          "price": "3.9%",
+          "currency": null,
+          "period": "成功交易",
+          "note": "仅限符合条件的一次性订单。退款处理不加费，但原交易手续费不退。"
+        },
+        {
+          "plan": "银行卡与普通数字钱包",
+          "price": "3.9% + USD 0.50",
+          "currency": null,
+          "period": "成功交易",
+          "note": "成功续订同费率；部分触发 3DS 的失败尝试收费 0.30 美元。卡及普通钱包退款每次 1 美元，原交易手续费不退。"
+        }
+      ],
+      "features": {
+        "mor": {
+          "value": "yes",
+          "note": "对符合条件的数字商品订单担任法定销售方，并处理适用的交易间接税。"
+        },
+        "cn_individual": {
+          "value": "partial",
+          "note": "中国大陆个人可持大陆身份证做实名验证。审核通过后，可使用同名的受支持银行卡或支付宝账户提现。"
+        },
+        "cn_business": {
+          "value": "partial",
+          "note": "中国大陆企业银行账户提现处于测试阶段，须申请开通并另交企业资料；不代表所有企业均可开户。"
+        },
+        "review": {
+          "value": "yes",
+          "note": "需完成身份审核；商户及商品还受资格和限制清单约束，储值卡在限制清单内。"
+        },
+        "payouts": {
+          "value": "yes",
+          "note": "支持合资格商户提现到中国大陆银行卡或支付宝，后台以美元结算；汇率和实际到账金额视渠道。"
+        },
+        "recurring": {
+          "value": "yes",
+          "note": "支持符合条件的支付方式续扣，例如银行卡。支付宝和微信支付不支持订阅扣款。"
+        },
+        "alipay": {
+          "value": "partial",
+          "note": "符合条件的人民币或美元一次性订单可用大陆支付宝，单笔最高 30 万元人民币，不支持订阅扣款；买家付款与商户提现是两件事。"
+        },
+        "wechat_pay": {
+          "value": "partial",
+          "note": "符合条件的人民币或美元一次性订单可用微信支付，每位买家每自然月累计最多 1,000 元人民币，不支持订阅扣款。"
+        }
+      },
+      "sources": [
+        "https://www.waffo.ai/en/features/mor",
+        "https://docs.waffo.ai/mor/fees",
+        "https://docs.waffo.ai/payments/methods",
+        "https://docs.waffo.ai/merchant/identity-kyc",
+        "https://docs.waffo.ai/merchant/payout-flow",
+        "https://docs.waffo.ai/mor/supported-countries",
+        "https://docs.waffo.ai/mor/prohibited-products"
+      ],
+      "collected_at": "2026-12-05",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
     }
   ]
 }
