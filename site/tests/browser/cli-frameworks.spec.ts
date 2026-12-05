@@ -4,7 +4,7 @@ test('CLI framework core and plugin boundaries across languages and widths',asyn
  for(const width of [1280,390]){await page.setViewportSize({width,height:900});
   for(const lang of ['en','zh-CN']){
    await page.goto('/c/cli-frameworks/');await page.locator(`[data-lang="${lang}"]`).click();
-   for(const id of ['cobra','clap','commander','click','typer','oclif','swift-argument-parser','picocli','system-commandline','cyclopts','spectre-console-cli','go-kong'])await expect(page.locator(width===1280?'#matrix':'#card-list').locator(`[data-product-id="${id}"]`)).toBeVisible();
+   for(const id of ['cobra','clap','commander','click','typer','oclif','swift-argument-parser','picocli','system-commandline','cyclopts','spectre-console-cli','go-kong','ruby-thor'])await expect(page.locator(width===1280?'#matrix':'#card-list').locator(`[data-product-id="${id}"]`)).toBeVisible();
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
    for(const [id,state] of [['cobra','Yes'],['clap','Partial'],['commander','Unknown'],['click','Yes'],['typer','Yes'],['oclif','Partial'],['swift-argument-parser','Yes'],['picocli','Yes'],['system-commandline','Yes'],['cyclopts','Yes'],['spectre-console-cli','Unknown']]){
     await page.goto(`/p/cli-frameworks/${id}/`);await page.locator(`[data-lang="${lang}"]`).click();
@@ -56,5 +56,15 @@ test('Kong renders its external completion caveat in both languages',async({page
   await expect(row.locator('.feat')).toHaveAttribute('title',lang==='en'?'Partial':'部分支持');
   await expect(row.locator(lang==='en'?'p .t-en':'p .t-zh').filter({hasText:'kong-completion'})).toBeVisible();
   await expect(row.locator(lang==='en'?'p .t-zh':'p .t-en').filter({hasText:'kong-completion'})).toBeHidden();
+ }
+});
+
+test('Ruby Thor explains its built-in prompts in both languages',async({page})=>{
+ for(const lang of ['en','zh-CN']){
+  await page.goto('/p/cli-frameworks/ruby-thor/');await page.locator(`[data-lang="${lang}"]`).click();
+  const row=page.locator('.feature-row').nth(4);
+  await expect(row.locator('.feat')).toHaveAttribute('title',lang==='en'?'Yes':'支持');
+  await expect(row.locator(lang==='en'?'p .t-en':'p .t-zh').filter({hasText:'yes?'})).toBeVisible();
+  await expect(row.locator(lang==='en'?'p .t-zh':'p .t-en').filter({hasText:'yes?'})).toBeHidden();
  }
 });
