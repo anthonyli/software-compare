@@ -496,20 +496,29 @@ const sortedProducts = [...category.products].sort((a, b) => {
   });
   const viewButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-view]')];
   const media = window.matchMedia('(min-width: 768px)');
-  function storedView(narrow: boolean): string | null {
-    try { return localStorage.getItem(narrow ? 'compare-view-narrow' : 'compare-view'); } catch { return null; }
+  type CompareView = 'cards' | 'table';
+  function storedView(key: string): CompareView | undefined {
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved === 'cards' || saved === 'table') return saved;
+    } catch {}
   }
+  const viewKeys = { wide: 'compare-view', narrow: 'compare-view-narrow' };
+  const preferredView = { wide: storedView(viewKeys.wide), narrow: storedView(viewKeys.narrow) };
+  const viewWidth = () => media.matches ? 'wide' : 'narrow';
   function setView() {
-    const narrow = !media.matches;
-    const saved = storedView(narrow);
-    const view = saved === 'cards' || saved === 'table' ? saved : (narrow ? 'cards' : 'table');
+    const width = viewWidth();
+    const view = preferredView[width] ?? (width === 'narrow' ? 'cards' : 'table');
     document.documentElement.dataset.compareView = view;
     viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
     updateScrollCue();
   }
   viewButtons.forEach(button => button.addEventListener('click', () => {
-    const narrow = !media.matches;
-    try { localStorage.setItem(narrow ? 'compare-view-narrow' : 'compare-view', button.dataset.view || 'table'); } catch {}
+    const width = viewWidth();
+    const view = button.dataset.view;
+    if (view !== 'cards' && view !== 'table') return;
+    preferredView[width] = view;
+    try { localStorage.setItem(viewKeys[width], view); } catch {}
     setView();
   }));
   media.addEventListener('change', setView);

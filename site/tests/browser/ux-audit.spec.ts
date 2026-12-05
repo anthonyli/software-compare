@@ -135,3 +135,38 @@ test('search can open a full results page and legal apostrophes stay intact', as
   await page.goto('/ai-agent/');
   expect(await page.locator('main').innerText()).toContain("vendor's website");
 });
+
+test('comparison view still switches when browser storage is blocked', async ({ page }) => {
+  await page.addInitScript(() => {
+    const proto = Storage.prototype;
+    const getItem = proto.getItem;
+    const setItem = proto.setItem;
+    const viewKey = (key: string) => key === 'compare-view' || key === 'compare-view-narrow';
+    proto.getItem = function (key) {
+      if (viewKey(key)) throw new DOMException('Blocked in this test', 'SecurityError');
+      return getItem.call(this, key);
+    };
+    proto.setItem = function (key, value) {
+      if (viewKey(key)) throw new DOMException('Blocked in this test', 'SecurityError');
+      return setItem.call(this, key, value);
+    };
+  });
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/c/note-taking/');
+  const doc = page.locator('html');
+  const table = page.locator('[data-view="table"]');
+  const cards = page.locator('[data-view="cards"]');
+  await expect(doc).toHaveAttribute('data-compare-view', 'cards');
+  await table.click();
+  await expect(doc).toHaveAttribute('data-compare-view', 'table');
+  await expect(table).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#matrix')).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(doc).toHaveAttribute('data-compare-view', 'table');
+  await cards.click();
+  await expect(doc).toHaveAttribute('data-compare-view', 'cards');
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect(doc).toHaveAttribute('data-compare-view', 'table');
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(doc).toHaveAttribute('data-compare-view', 'cards');
+});
