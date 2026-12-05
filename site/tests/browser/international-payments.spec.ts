@@ -8,7 +8,7 @@ test('payment eligibility, transaction fees and illustrations render bilingually
   await page.screenshot({path:`../docs/design/previews/payment-page-home-${width}.png`});
   await page.goto('/c/international-payments/');await page.locator('[data-lang="zh-CN"]').click();
   const list=page.locator(width===1280?'#matrix':'#card-list');
-  for(const id of ['dodo-payments','creem','paddle','lemon-squeezy','stripe-payments'])await expect(list.locator(`[data-product-id="${id}"]`)).toBeVisible();
+  for(const id of ['dodo-payments','creem','paddle','lemon-squeezy','stripe-payments','waffo-pancake'])await expect(list.locator(`[data-product-id="${id}"]`)).toBeVisible();
   await expect(list).toContainText('4% + USD 0.40');await expect(list).not.toContainText('$4%');
   await page.screenshot({path:`../docs/design/previews/payment-page-zh-${width}.png`,fullPage:true});
   await page.locator('[data-lang="en"]').click();await expect(page.locator('h1 .t-en')).toHaveText('International payment platforms');await expect(list).toContainText('successful transaction');await expect(list).toContainText('Mainland China');
@@ -34,3 +34,15 @@ for(const width of [1280,390]){
   }
  });
 }
+
+test('Waffo keeps buyer wallets and mainland payouts distinct in both languages',async({page})=>{
+ await page.setViewportSize({width:390,height:900});
+ await page.goto('/p/international-payments/waffo-pancake/');
+ for(const [lang, cls, beta, limit] of [['zh-CN','zh','处于测试阶段','每自然月累计最多 1,000 元人民币'],['en','en','company bank accounts are in beta','CNY 1,000 total per buyer per calendar month']]){
+  await page.locator(`[data-lang="${lang}"]`).click();
+  await expect(page.locator('.feature-row').nth(2).locator(`p .t-${cls}`)).toContainText(beta);
+  await expect(page.locator('.feature-row').nth(7).locator(`p .t-${cls}`)).toContainText(limit);
+  await expect(page.locator('body')).toContainText('3.9% + USD 0.50');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ }
+});
