@@ -3,7 +3,8 @@ test('every catalog card cover loads on desktop and mobile',async({page})=>{
  for(const width of [1280,390]){
   await page.setViewportSize({width,height:900});
   await page.goto('/');
-  const covers=page.locator('.dir-cover img');
+  // Homepage role previews reuse .dir-cover but intentionally hide overflow cards on mobile.
+  const covers=page.locator('#categories .dir-cover img');
   expect(await covers.count()).toBeGreaterThan(0);
   for(const img of await covers.all()){
    await img.scrollIntoViewIfNeeded();

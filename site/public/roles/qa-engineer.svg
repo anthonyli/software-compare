@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="5" r="1" fill="#111" opacity=".13"/>
+    </pattern>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#181818" flood-opacity=".1"/>
+    </filter>
+  </defs>
+  <rect width="480" height="260" fill="#ffebe7"/>
+  <ellipse cx="26" cy="33" rx="78" ry="48" fill="#fff" opacity=".32"/>
+  <ellipse cx="457" cy="225" rx="85" ry="44" fill="#fff" opacity=".3"/>
+  <rect width="480" height="260" fill="url(#dots)"/>
+  <g filter="url(#shadow)">
+    <g transform="translate(116 50) rotate(-5) scale(2.07)">
+      <rect x="0" y="0" width="40" height="75" rx="7" fill="#191a19"/>
+      <rect x="3" y="4" width="34" height="65" rx="5" fill="#fff"/>
+      <rect x="13" y="3" width="14" height="4" rx="2" fill="#191a19"/>
+      <rect x="7" y="16" width="26" height="20" rx="4" fill="#f6d5cd"/>
+      <rect x="7" y="43" width="23" height="3" rx="1.5" fill="#191a19"/>
+      <rect x="7" y="52" width="18" height="3" rx="1.5" fill="#deafa4"/>
+      <circle cx="20" cy="71" r="1.2" fill="#fff"/>
+    </g>
+    <g transform="translate(229 55) rotate(5) scale(1.78)">
+      <rect x="0" y="0" width="66" height="83" rx="4" fill="#fff"/>
+      <rect x="9" y="12" width="37" height="3" rx="1.5" fill="#191a19"/>
+      <path d="M9 34l4 4 8-10" fill="none" stroke="#191a19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 51l4 4 8-10" fill="none" stroke="#191a19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 68l4 4 8-10" fill="none" stroke="#191a19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="28" y="31" width="26" height="3" rx="4" fill="#deafa4"/>
+      <rect x="28" y="48" width="22" height="3" rx="4" fill="#deafa4"/>
+      <rect x="28" y="65" width="26" height="3" rx="4" fill="#deafa4"/>
+    </g>
+  </g>
+</svg>

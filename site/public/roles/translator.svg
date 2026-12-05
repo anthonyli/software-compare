@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="5" r="1" fill="#111" opacity=".13"/>
+    </pattern>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#181818" flood-opacity=".1"/>
+    </filter>
+  </defs>
+  <rect width="480" height="260" fill="#e1f3ed"/>
+  <ellipse cx="26" cy="33" rx="78" ry="48" fill="#fff" opacity=".32"/>
+  <ellipse cx="457" cy="225" rx="85" ry="44" fill="#fff" opacity=".3"/>
+  <rect width="480" height="260" fill="url(#dots)"/>
+  <g filter="url(#shadow)">
+    <g transform="translate(83 58) rotate(-4) scale(1.95)">
+      <rect x="0" y="0" width="94" height="55" rx="3" fill="#191a19"/>
+      <rect x="6" y="8" width="82" height="39" rx="2" fill="#fff"/>
+      <path d="M39 17v22l18-11Z" fill="#99c4b4" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="7" y="2" width="5" height="3" rx="1" fill="#fff"/>
+      <rect x="7" y="50" width="5" height="3" rx="1" fill="#fff"/>
+      <rect x="19" y="2" width="5" height="3" rx="1" fill="#fff"/>
+      <rect x="19" y="50" width="5" height="3" rx="1" fill="#fff"/>
+      <rect x="31" y="2" width="5" height="3" rx="1" fill="#fff"/>
+      <rect x="31" y="50" width="5" height="3" rx="1" fill="#fff"/>
+      <rect x="43" y="2" width="5" height="3" rx="1" fill="#fff"/>
+      <rect x="43" y="50" width="5" height="3" rx="1" fill="#fff"/>
+      <rect x="55" y="2" width="5" height="3" rx="1" fill="#fff"/>
+      <rect x="55" y="50" width="5" height="3" rx="1" fill="#fff"/>
+      <rect x="67" y="2" width="5" height="3" rx="1" fill="#fff"/>
+      <rect x="67" y="50" width="5" height="3" rx="1" fill="#fff"/>
+      <rect x="79" y="2" width="5" height="3" rx="1" fill="#fff"/>
+      <rect x="79" y="50" width="5" height="3" rx="1" fill="#fff"/>
+    </g>
+    <g transform="translate(207 141) rotate(2) scale(2.0)">
+      <rect x="0" y="0" width="84" height="30" rx="5" fill="#191a19"/>
+      <rect x="10" y="8" width="50" height="3" rx="1" fill="#fff"/>
+      <rect x="20" y="17" width="54" height="3" rx="1" fill="#fff"/>
+    </g>
+  </g>
+</svg>
