@@ -39,6 +39,15 @@ const fullTitleEn = (titleEn || title).includes("Compare")
   ? (titleEn || title)
   : `${titleEn || title} · Compare`;
 
+const authorProducts = [
+  { name: "PageOn", href: "https://pageon.cc" },
+  { name: "Pet Bloom", href: "https://pet.pageon.cc/zh", hrefEn: "https://pet.pageon.cc/en" },
+  { name: "Laya Pilot", href: "https://github.com/anthonyli/laya-pilot" },
+  { name: "Vi-Say", href: "https://github.com/anthonyli/vi-say" },
+  { name: "DeckSay", href: "https://github.com/anthonyli/decksay" },
+  { name: "AI Relay", href: "https://github.com/anthonyli/ai-relay" },
+];
+
 const { categories } = loadCatalog();
 const bySlug = new Map(categories.map((c) => [c.slug, c]));
 const groups = categoryGroups
@@ -143,7 +152,8 @@ if (ungrouped.length) {
           <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.68 7.68 0 0 1 8 4.14c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
         </svg></a>
           <LangSwitch />
-          <nav class="shrink-0" aria-label={ui.zh.mainNav} data-i18n="aria-label" data-zh={ui.zh.mainNav} data-en={ui.en.mainNav}>
+          <nav class="flex shrink-0 items-center gap-2" aria-label={ui.zh.mainNav} data-i18n="aria-label" data-zh={ui.zh.mainNav} data-en={ui.en.mainNav}>
+            <a class="cat-menu-btn section-link" href="/#role-workflows"><T zh="角色" en="Roles" /></a>
             <CategoryMenu groups={groups} />
           </nav>
         </div>
@@ -153,25 +163,54 @@ if (ungrouped.length) {
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="mx-auto max-w-6xl text-sm text-muted">
-        <Logo size="footer" />
-        <p class="mt-3 max-w-xl leading-relaxed">
-          <T
-            zh={uiT("footer", "zh", { date: siteConfig.collectedAt })}
-            en={uiT("footer", "en", { date: siteConfig.collectedAt })}
-          />
-        </p>
-        <div class="mt-4 max-w-xl leading-relaxed" data-public-feedback>
-          <a class="underline underline-offset-4" href="https://github.com/anthonyli/software-compare/issues"><T zh="联系与反馈：GitHub Issues（公开）" en="Contact & feedback: GitHub Issues (public)" /></a>
-          <p class="mt-1"><T zh="适合反馈资料错误、缺失工具或网站问题；提交需要 GitHub 账号。内容公开，请勿提交密码、个人敏感信息或私有文件。" en="Report incorrect information, missing tools or site issues. Submitting requires a GitHub account. Posts are public: do not include passwords, sensitive personal information or private files." /></p>
+      <div class="mx-auto max-w-6xl text-sm">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <Logo size="footer" />
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a class="footer-home" href="https://sangmu.me/" rel="author">
+              <T zh="Anthony Li 的个人主页" en="Anthony Li’s homepage" />
+              <span>sangmu.me ↗</span>
+            </a>
+            <a class="footer-support" href="/support/sangmu.png" data-support-link aria-haspopup="dialog">
+              <T zh="支持桑木" en="Support Sangmu" />
+            </a>
+          </div>
         </div>
-        <p class="mt-3" data-private-contact><T zh="联系与隐私请求：" en="Contact & privacy requests: " /><a class="underline break-all" href="mailto:anthonyli1021@gmail.com">anthonyli1021@gmail.com</a></p>
-        <nav class="mt-4 flex flex-wrap gap-4" aria-label="Legal information" data-policy-links>
-      <a href="/terms/" class="underline"><T zh="使用条款" en="Terms of use" /></a>
-      <a href="/privacy/" class="underline"><T zh="隐私说明" en="Privacy notice" /></a>
-    </nav>
-    <GitHubFreshness/>
+        <nav class="footer-products" aria-labelledby="author-products-title">
+          <h2 id="author-products-title"><T zh="我的产品" en="My products" /></h2>
+          <ul>
+            {authorProducts.map((product) => (
+              <li><a href={product.href} data-i18n={product.hrefEn ? "href" : undefined} data-zh={product.hrefEn ? product.href : undefined} data-en={product.hrefEn}>{product.name}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <div class="footer-info grid gap-5 md:grid-cols-2">
+          <div>
+            <p class="max-w-xl leading-relaxed">
+              <T zh={uiT("footer", "zh", { date: siteConfig.collectedAt })} en={uiT("footer", "en", { date: siteConfig.collectedAt })} />
+            </p>
+            <GitHubFreshness />
+            <nav class="mt-3 flex flex-wrap gap-4" aria-label="Legal information" data-policy-links>
+              <a href="/terms/" class="underline"><T zh="使用条款" en="Terms of use" /></a>
+              <a href="/privacy/" class="underline"><T zh="隐私说明" en="Privacy notice" /></a>
+            </nav>
+          </div>
+          <div>
+            <div class="max-w-xl leading-relaxed" data-public-feedback>
+              <a class="underline underline-offset-4" href="https://github.com/anthonyli/software-compare/issues"><T zh="联系与反馈：GitHub Issues（公开）" en="Contact & feedback: GitHub Issues (public)" /></a>
+              <p class="mt-1"><T zh="适合反馈资料错误、缺失工具或网站问题；提交需要 GitHub 账号。内容公开，请勿提交密码、个人敏感信息或私有文件。" en="Report incorrect information, missing tools or site issues. Submitting requires a GitHub account. Posts are public: do not include passwords, sensitive personal information or private files." /></p>
+            </div>
+            <p class="mt-3" data-private-contact><T zh="联系与隐私请求：" en="Contact & privacy requests: " /><a class="underline break-all" href="mailto:anthonyli1021@gmail.com">anthonyli1021@gmail.com</a></p>
+          </div>
+        </div>
       </div>
+      <dialog class="support-dialog" id="support-sangmu" aria-labelledby="support-title">
+        <div class="flex items-center justify-between gap-4 px-4 py-2">
+          <h2 id="support-title" class="font-bold"><T zh="支持桑木" en="Support Sangmu" /></h2>
+          <form method="dialog"><button class="cursor-pointer rounded px-2 py-1"><T zh="关闭" en="Close" /></button></form>
+        </div>
+        <img src="/support/sangmu.png" width="1152" height="1152" loading="lazy" alt="桑木的微信赞赏码" data-i18n="alt" data-zh="桑木的微信赞赏码" data-en="Sangmu’s WeChat appreciation code" />
+      </dialog>
     </footer>
     <script src="../scripts/ai-visits.ts"></script>
     <script>
@@ -184,11 +223,20 @@ if (ungrouped.length) {
       new ResizeObserver(setHeaderH).observe(header || document.body);
 
       if (document.body.classList.contains("is-home")) {
+        const sections = Array.from(document.querySelectorAll<HTMLAnchorElement>("header .section-link")).map((link) => ({
+          link, target: document.querySelector<HTMLElement>(link.hash),
+        }));
         const onScroll = () => {
           const hero = document.querySelector("[data-hero]") as HTMLElement | null;
           const threshold = hero ? Math.max(120, hero.offsetHeight - 80) : 280;
           document.body.classList.toggle("is-scrolled", window.scrollY > threshold);
           setHeaderH();
+          const marker = Math.max(128, header?.offsetHeight ?? 0) + 2;
+          for (const { link, target } of sections) {
+            const bounds = target?.getBoundingClientRect();
+            if (bounds && bounds.top <= marker && bounds.bottom > marker) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+          }
         };
         onScroll();
         window.addEventListener("scroll", onScroll, { passive: true });
@@ -243,6 +291,18 @@ if (ungrouped.length) {
       // Only expose an interactive switch after its handler and state are ready.
       document.querySelectorAll<HTMLButtonElement>("[data-lang-switch] .lang-btn").forEach((btn) => {
         btn.disabled = false;
+      });
+    </script>
+    <script>
+      const supportDialog = document.querySelector<HTMLDialogElement>("#support-sangmu");
+      const supportLink = document.querySelector<HTMLAnchorElement>("[data-support-link]");
+      supportLink?.addEventListener("click", (event) => {
+        if (!supportDialog?.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        supportDialog.showModal();
+      });
+      supportDialog?.addEventListener("click", (event) => {
+        if (event.target === supportDialog) supportDialog.close();
       });
     </script>
   </body>

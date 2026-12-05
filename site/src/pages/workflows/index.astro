@@ -1,0 +1,28 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import T from "../../components/T.astro";
+import RoleGrid from "../../components/RoleGrid.astro";
+import { roleWorkflows } from "../../lib/role-workflows";
+
+const groups = [
+  { id: "engineering", zh: "软件开发与测试", en: "Development & testing" },
+  { id: "systems", zh: "网站与系统运维", en: "Sites & systems" },
+  { id: "studio", zh: "设计与影音创作", en: "Design & production" },
+  { id: "office", zh: "办公、教学与研究", en: "Work, teaching & research" },
+  { id: "field", zh: "运动与户外", en: "Sports & outdoors" },
+];
+---
+<Layout title="按角色找工具" titleEn="Browse roles" description="按工作场景查找软件和每日免费 AI 工具。" descriptionEn="Find software and daily AI allowances by workflow." canonicalPath="/workflows/">
+  <div class="mx-auto max-w-6xl px-4 pb-12 pt-8 sm:px-5">
+    <h1 class="text-3xl font-extrabold tracking-tight"><T zh="按角色找工具" en="Browse roles" /></h1>
+    <nav class="group-jump my-5" aria-label="角色分组" data-i18n="aria-label" data-zh="角色分组" data-en="Role groups">
+      {groups.map((group) => <a href={`#${group.id}`}><T {...group} /></a>)}
+    </nav>
+    {groups.map((group) => (
+      <section id={group.id} class="mt-8 scroll-mt-32">
+        <h2 class="mb-3 text-lg font-extrabold"><T {...group} /></h2>
+        <RoleGrid roles={roleWorkflows.filter((role) => role.group === group.id)} />
+      </section>
+    ))}
+  </div>
+</Layout>

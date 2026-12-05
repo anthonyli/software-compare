@@ -5,9 +5,10 @@ import { readFileSync, readdirSync } from 'node:fs';
 const root = new URL('../../', import.meta.url);
 const read = (file) => JSON.parse(readFileSync(new URL(file, root), 'utf8'));
 
-test('role workflows define three bilingual paths to real catalog comparison and product URLs', () => {
+test('role workflows define bilingual paths to real catalog comparison and product URLs', () => {
   const roles = read('site/src/lib/role-workflows.json');
-  assert.deepEqual(roles.map((r) => r.slug), ['indie-developer', 'content-creator', 'privacy-first']);
+  assert.equal(new Set(roles.map((role) => role.slug)).size, roles.length);
+  assert.ok(roles.length >= 25);
   const categories = new Map();
   for (const c of [
     ...read('data.json').categories,
@@ -22,6 +23,7 @@ test('role workflows define three bilingual paths to real catalog comparison and
     assert.doesNotMatch(text.en, /[\u4e00-\u9fff]/);
   };
   for (const role of roles) {
+    assert.ok(readFileSync(new URL(`site/public/roles/${role.slug}.svg`, root)).length);
     bilingual(role.title);
     bilingual(role.description);
     assert.equal(role.steps.length, 3);
@@ -32,6 +34,8 @@ test('role workflows define three bilingual paths to real catalog comparison and
       assert.equal(step.products.length, 2);
       assert.equal(new Set(step.products).size, 2);
       for (const id of step.products) {
+        const logo = readFileSync(new URL(`site/public/product-logos/${id}.png`, root));
+        assert.equal(logo.toString('ascii', 1, 4), 'PNG', id);
         assert.ok(categories.get(step.category)?.has(id), `${role.slug}/${step.category}/${id}`);
       }
     }

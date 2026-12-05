@@ -1,0 +1,20 @@
+---
+import T from "./T.astro";
+import { roleWorkflows } from "../lib/role-workflows";
+
+interface Props { roles: typeof roleWorkflows }
+const { roles } = Astro.props;
+---
+<div class="dir-grid">
+  {roles.map((role) => (
+    <a href={`/workflows/${role.slug}/`} class="dir-card" data-role={role.slug}>
+      <span class="dir-cover">
+        <img src={`/roles/${role.slug}.svg`} alt="" width="480" height="260" loading="lazy" />
+      </span>
+      <span class="dir-body">
+        <span class="dir-name"><T {...role.title} /></span>
+        <span class="dir-meta"><T {...role.description} /></span>
+      </span>
+    </a>
+  ))}
+</div>

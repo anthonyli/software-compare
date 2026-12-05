@@ -1,71 +1,671 @@
 [
   {
     "slug": "indie-developer",
-    "tone": "lime",
     "title": {"zh": "独立开发者", "en": "Indie developer"},
     "description": {"zh": "从写第一行代码，到把站点交给用户。", "en": "From the first line of code to a site people can use."},
     "steps": [
       {
-        "category": "code-editors", "products": ["vscode", "zed"],
+        "category": "code-editors",
+        "products": ["vscode", "zed"],
         "title": {"zh": "写代码", "en": "Write code"},
         "decision": {"zh": "已有常用扩展，先确认兼容性；更看重协作，就比较共享编辑和项目支持。", "en": "Check support for the extensions you rely on, or compare shared editing and project support if collaboration comes first."}
       },
       {
-        "category": "http-debugging", "products": ["mitmproxy", "proxyman"],
+        "category": "http-debugging",
+        "products": ["mitmproxy", "proxyman"],
         "title": {"zh": "调试接口", "en": "Debug requests"},
         "decision": {"zh": "需要终端扩展和脚本时看 mitmproxy；喜欢图形界面时，先核对 Proxyman 断点和本地模拟的套餐限制。", "en": "Consider mitmproxy for terminal and scripting workflows. If you prefer a graphical UI, check Proxyman's plan limits for breakpoints and local mocking."}
       },
       {
-        "category": "web-hosting", "products": ["vercel", "cloudflare-pages"],
+        "category": "web-hosting",
+        "products": ["vercel", "cloudflare-pages"],
         "title": {"zh": "部署上线", "en": "Deploy the site"},
         "decision": {"zh": "先分清静态站还是要跑函数，再看免费档的计算额度与商用条款。", "en": "Decide whether the site needs functions or is purely static, then check compute allowances and commercial-use terms."}
       }
-    ]
+    ],
+    "group": "engineering"
   },
   {
     "slug": "content-creator",
-    "tone": "peach",
     "title": {"zh": "内容创作者", "en": "Content creator"},
     "description": {"zh": "录一段讲解，剪掉废话，再做一张封面。", "en": "Record a walkthrough, trim it down and make a cover."},
     "steps": [
       {
-        "category": "screen-recorders", "products": ["obs-studio", "screen-studio"],
+        "category": "screen-recorders",
+        "products": ["obs-studio", "screen-studio"],
         "title": {"zh": "录教程和演示", "en": "Record a walkthrough"},
         "decision": {"zh": "需要跨平台、直播或多场景时看 OBS；在 Mac 上要快速做带缩放和光标效果的演示时看 Screen Studio。", "en": "Consider OBS for cross-platform recording, streaming or multiple scenes. Consider Screen Studio for Mac demos with zoom and cursor effects."}
       },
       {
-        "category": "video-editors", "products": ["kdenlive", "davinci-resolve"],
+        "category": "video-editors",
+        "products": ["kdenlive", "davinci-resolve"],
         "title": {"zh": "剪辑和调色", "en": "Edit and grade"},
         "decision": {"zh": "比较开源剪辑流程和一站式调色需求，先拿一段自己的素材确认编码兼容。", "en": "Compare open-source editing with an all-in-one grading workflow, and check codec compatibility with one of your own clips."}
       },
       {
-        "category": "image-editors", "products": ["gimp", "photopea"],
+        "category": "image-editors",
+        "products": ["gimp", "photopea"],
         "title": {"zh": "制作发布封面", "en": "Make a cover"},
         "decision": {"zh": "需要桌面修图和合成时看 GIMP；要在浏览器里打开 PSD 时，先用一份实际模板验证图层效果。", "en": "Consider GIMP for desktop editing and compositing. If working with PSDs in the browser, test the layers in a template you actually use."}
       }
-    ]
+    ],
+    "group": "studio"
   },
   {
     "slug": "privacy-first",
-    "tone": "blue",
     "title": {"zh": "重视隐私的效率用户", "en": "Privacy-minded power user"},
     "description": {"zh": "先想清楚数据放哪，再选笔记、密码和阅读工具。", "en": "Decide where your data should live before choosing notes, passwords and reading tools."},
     "steps": [
       {
-        "category": "password-managers", "products": ["keepassxc", "bitwarden"],
+        "category": "password-managers",
+        "products": ["keepassxc", "bitwarden"],
         "title": {"zh": "管理密码", "en": "Manage passwords"},
         "decision": {"zh": "对比自己保管 KDBX 文件和跨设备同步两种方式，也想好设备丢失时怎么恢复。", "en": "Compare keeping your own KDBX file with cross-device sync, and plan how to recover access if a device is lost."}
       },
       {
-        "category": "note-taking", "products": ["obsidian", "joplin"],
+        "category": "note-taking",
+        "products": ["obsidian", "joplin"],
         "title": {"zh": "记录和迁移笔记", "en": "Take and move notes"},
         "decision": {"zh": "先试导出和重新导入，再比较本地 Markdown、同步方式和附件能否一起迁移。", "en": "Try an export and reimport first. Compare local Markdown, sync options and whether attachments move with your notes."}
       },
       {
-        "category": "rss-readers", "products": ["netnewswire", "miniflux"],
+        "category": "rss-readers",
+        "products": ["netnewswire", "miniflux"],
         "title": {"zh": "订阅和阅读", "en": "Subscribe and read"},
         "decision": {"zh": "只在苹果设备读，可从本机客户端开始；想自己管跨设备订阅和状态，再考虑自托管聚合器。", "en": "Start with a local client if you read on Apple devices. Consider a self-hosted aggregator if you want to manage subscriptions and reading state across devices."}
       }
-    ]
+    ],
+    "group": "office"
+  },
+  {
+    "slug": "visual-designer",
+    "title": {"zh": "视觉设计师", "en": "Visual designer"},
+    "description": {"zh": "从海报草图到矢量图形，再交付印刷稿。", "en": "Sketch a poster, refine its vectors and prepare it for print."},
+    "steps": [
+      {
+        "category": "image-editors",
+        "products": ["gimp", "photopea"],
+        "title": {"zh": "试海报构图", "en": "Sketch a composition"},
+        "decision": {"zh": "先拿一张素材试蒙版和图层，再决定用桌面还是浏览器修图。", "en": "Try masks and layers on a sample image before choosing a desktop or browser editor."}
+      },
+      {
+        "category": "vector-graphics",
+        "products": ["inkscape", "penpot"],
+        "title": {"zh": "绘制矢量图形", "en": "Draw vector artwork"},
+        "decision": {"zh": "交付 SVG 时先检查路径，团队评审时再比较协作和批注。", "en": "Check paths in the exported SVG and compare review options if working with a team."}
+      },
+      {
+        "category": "desktop-publishing",
+        "products": ["scribus", "adobe-indesign"],
+        "title": {"zh": "排版交印", "en": "Prepare for print"},
+        "decision": {"zh": "拿印厂的尺寸和出血要求试导一份 PDF，再检查字体。", "en": "Export a PDF with the printer’s page size and bleed, then check the fonts."}
+      }
+    ],
+    "group": "studio"
+  },
+  {
+    "slug": "podcaster",
+    "title": {"zh": "播客制作人", "en": "Podcast producer"},
+    "description": {"zh": "把一次访谈做成声音清楚、带文字稿的节目。", "en": "Turn an interview into a clean episode with a transcript."},
+    "steps": [
+      {
+        "category": "audio-recorders",
+        "products": ["audacity", "audio-hijack"],
+        "title": {"zh": "录制访谈", "en": "Record an interview"},
+        "decision": {"zh": "先试录两位嘉宾，确认麦克风和通话声音都能单独检查。", "en": "Record a short exchange and check that both the mic and call audio are captured."}
+      },
+      {
+        "category": "audio-editors",
+        "products": ["audacity", "ardour"],
+        "title": {"zh": "剪辑和混音", "en": "Edit and mix"},
+        "decision": {"zh": "用一段音量不齐的对话试剪，再听一次转场和片头音乐。", "en": "Edit a conversation with uneven levels and listen back to the transitions and intro."}
+      },
+      {
+        "category": "transcription-tools",
+        "products": ["buzz", "whisper-cpp"],
+        "title": {"zh": "整理文字稿", "en": "Transcribe the episode"},
+        "decision": {"zh": "用含人名和术语的一分钟音频测试识别，再决定在哪个工具校对。", "en": "Test a minute containing names and jargon before choosing a transcription workflow."}
+      }
+    ],
+    "group": "studio"
+  },
+  {
+    "slug": "educator",
+    "title": {"zh": "教师与培训师", "en": "Teacher or trainer"},
+    "description": {"zh": "把课程材料编成讲义、课件和课后演示。", "en": "Turn course material into handouts, slides and recorded demos."},
+    "steps": [
+      {
+        "category": "word-processors",
+        "products": ["libreoffice-writer", "microsoft-word"],
+        "title": {"zh": "编写讲义", "en": "Write handouts"},
+        "decision": {"zh": "打开已有模板，检查标题层级、分页和打印效果。", "en": "Open an existing template and check headings, page breaks and print output."}
+      },
+      {
+        "category": "presentation-tools",
+        "products": ["libreoffice-impress", "keynote"],
+        "title": {"zh": "制作课件", "en": "Prepare slides"},
+        "decision": {"zh": "在实际授课设备上试播一页含字体和动画的课件。", "en": "Test a slide with custom fonts and animation on the classroom device."}
+      },
+      {
+        "category": "screen-recorders",
+        "products": ["obs-studio", "screen-studio"],
+        "title": {"zh": "录制教学演示", "en": "Record a lesson"},
+        "decision": {"zh": "试录一道例题，检查鼠标动作和讲解声是否清楚。", "en": "Record a worked example and check the pointer and narration."}
+      }
+    ],
+    "group": "office"
+  },
+  {
+    "slug": "mobile-developer",
+    "group": "engineering",
+    "title": {"zh": "移动应用开发者", "en": "Mobile developer"},
+    "description": {"zh": "把应用从模拟器装到真机，再跑一次回归。", "en": "Build an app, install it on a device and run a regression test."},
+    "steps": [
+      {
+        "category": "mobile-frameworks",
+        "products": ["flutter", "react-native"],
+        "title": {"zh": "选择跨端框架", "en": "Pick a framework"},
+        "decision": {"zh": "用同一个列表页面对比滚动、手势和打包体积。", "en": "Prototype the same list and compare scrolling, gestures and bundle size."}
+      },
+      {
+        "category": "mobile-development-ides",
+        "products": ["android-studio", "xcode"],
+        "title": {"zh": "真机调试", "en": "Debug on a device"},
+        "decision": {"zh": "按目标系统试一次安装、断点和崩溃日志导出。", "en": "Try installation, breakpoints and crash log export on your target OS."}
+      },
+      {
+        "category": "mobile-app-ui-testing",
+        "products": ["maestro-cli", "appium"],
+        "title": {"zh": "回归核心流程", "en": "Test critical flows"},
+        "decision": {"zh": "用一条登录流程检查等待条件和失败截图。", "en": "Run a sign-in test and inspect waits and failure screenshots."}
+      }
+    ],
+    "aiTask": {"zh": "用一段示例界面代码比较两种状态管理写法。", "en": "Compare two approaches to state in a sample mobile screen."}
+  },
+  {
+    "slug": "qa-engineer",
+    "group": "engineering",
+    "title": {"zh": "软件测试工程师", "en": "QA engineer"},
+    "description": {"zh": "把一次偶发错误整理成能反复验证的用例。", "en": "Turn an intermittent failure into a repeatable test case."},
+    "steps": [
+      {
+        "category": "api-clients",
+        "products": ["bruno", "hurl"],
+        "title": {"zh": "复核接口返回", "en": "Check API responses"},
+        "decision": {"zh": "保存一组测试参数，比较断言、变量和版本管理。", "en": "Save sample inputs and compare assertions, variables and version control."}
+      },
+      {
+        "category": "mobile-app-ui-testing",
+        "products": ["maestro-cli", "detox"],
+        "title": {"zh": "复跑界面流程", "en": "Repeat UI tests"},
+        "decision": {"zh": "在干净的模拟器上重放用例，记录首次失败步骤。", "en": "Replay the flow on a clean emulator and locate the first failing step."}
+      },
+      {
+        "category": "screenshot-tools",
+        "products": ["sharex", "flameshot"],
+        "title": {"zh": "标注缺陷", "en": "Annotate a defect"},
+        "decision": {"zh": "为实际结果和预期结果各留一张带标注的截图。", "en": "Capture and annotate the actual and expected results."}
+      }
+    ],
+    "aiTask": {"zh": "用接口样例起草断言，再补上空值和超时用例。", "en": "Draft assertions from sample responses and add empty and timeout cases."}
+  },
+  {
+    "slug": "ai-developer",
+    "group": "engineering",
+    "title": {"zh": "AI 应用开发者", "en": "AI application developer"},
+    "description": {"zh": "先试模型，再把一次有效回答接进应用。", "en": "Test a model and wire a useful response into an app."},
+    "steps": [
+      {
+        "category": "ai-assistants",
+        "products": ["ollama", "lm-studio"],
+        "title": {"zh": "试跑本地模型", "en": "Evaluate a local model"},
+        "decision": {"zh": "用同一组样例比较首字延迟、内存和回答质量。", "en": "Compare first-token latency, memory and answers on a fixed sample."}
+      },
+      {
+        "category": "ai-agent-workbenches",
+        "products": ["conductor", "t3-code"],
+        "title": {"zh": "比较实现方案", "en": "Compare implementations"},
+        "decision": {"zh": "给两个工作区同一项改动，再分别检查差异。", "en": "Try the same change in two workspaces and review the diffs."}
+      },
+      {
+        "category": "api-clients",
+        "products": ["bruno", "postman"],
+        "title": {"zh": "验证应用接口", "en": "Verify the API"},
+        "decision": {"zh": "保存正常、超时和空回复三种示例。", "en": "Keep fixtures for a normal reply, timeout and empty response."}
+      }
+    ],
+    "aiTask": {"zh": "用同一组提示词比较模型输出与推理消耗。", "en": "Compare model responses and inference usage with the same prompts."}
+  },
+  {
+    "slug": "cli-author",
+    "group": "engineering",
+    "title": {"zh": "命令行工具作者", "en": "CLI developer"},
+    "description": {"zh": "写一条命令，做好交互，再测不同终端。", "en": "Build a command, design its interactions and test terminal behavior."},
+    "steps": [
+      {
+        "category": "cli-frameworks",
+        "products": ["cobra", "clap"],
+        "title": {"zh": "定义命令参数", "en": "Define command arguments"},
+        "decision": {"zh": "按项目语言选框架，先试子命令和帮助文本。", "en": "Match your language and try a subcommand with help text."}
+      },
+      {
+        "category": "tui-frameworks",
+        "products": ["bubble-tea", "ratatui"],
+        "title": {"zh": "设计终端界面", "en": "Build the terminal UI"},
+        "decision": {"zh": "用长列表检查键盘导航和窗口缩放。", "en": "Test keyboard navigation and resizing with a long list."}
+      },
+      {
+        "category": "terminal-emulators",
+        "products": ["wezterm", "ghostty"],
+        "title": {"zh": "验证输出", "en": "Check rendering"},
+        "decision": {"zh": "检查窄窗口下的颜色、换行和中文对齐。", "en": "Check colors, wrapping and wide characters in a narrow terminal."}
+      }
+    ],
+    "aiTask": {"zh": "为子命令草拟参数解析测试和帮助示例。", "en": "Draft argument-parsing tests and usage examples for a subcommand."}
+  },
+  {
+    "slug": "database-admin",
+    "group": "systems",
+    "title": {"zh": "数据库管理员", "en": "Database administrator"},
+    "description": {"zh": "从选择数据库到检查查询，再演练备份恢复。", "en": "Choose a database, inspect queries and rehearse a restore."},
+    "steps": [
+      {
+        "category": "cloud-sql-databases",
+        "products": ["turso", "cloudflare-d1"],
+        "title": {"zh": "选数据库服务", "en": "Choose a database service"},
+        "decision": {"zh": "根据读写比例、区域和导出要求核对限制。", "en": "Check read/write mix, regions and export constraints."}
+      },
+      {
+        "category": "database-clients",
+        "products": ["dbeaver-community", "db-browser-sqlite"],
+        "title": {"zh": "检查数据表", "en": "Inspect tables"},
+        "decision": {"zh": "连接一份测试库，检查表结构和查询结果导出。", "en": "Connect a test database and try schema inspection and result export."}
+      },
+      {
+        "category": "file-backup",
+        "products": ["restic", "kopia"],
+        "title": {"zh": "归档导出文件", "en": "Archive database exports"},
+        "decision": {"zh": "备份一致性导出文件，再还原到临时目录核对。", "en": "Back up a consistent dump and restore it into a scratch directory."}
+      }
+    ],
+    "aiTask": {"zh": "用示例表结构解释一段查询，核对索引建议。", "en": "Explain a query on a sample schema and inspect suggested indexes."}
+  },
+  {
+    "slug": "site-operator",
+    "group": "systems",
+    "title": {"zh": "网站运营者", "en": "Website operator"},
+    "description": {"zh": "把域名、静态站点和访问缓存接起来。", "en": "Connect a domain, publish the site and configure caching."},
+    "steps": [
+      {
+        "category": "domain-registration",
+        "products": ["porkbun", "cloudflare-registrar"],
+        "title": {"zh": "管理域名", "en": "Manage the domain"},
+        "decision": {"zh": "一起比较续费价格、DNS 管理和转出条件。", "en": "Compare renewals, DNS controls and transfer conditions."}
+      },
+      {
+        "category": "web-hosting",
+        "products": ["cloudflare-pages", "netlify"],
+        "title": {"zh": "发布网站", "en": "Publish the site"},
+        "decision": {"zh": "试一次预览部署和回滚，记录自定义域名的设置步骤。", "en": "Test a preview deploy and rollback and record custom-domain setup."}
+      },
+      {
+        "category": "cdn-edge-security",
+        "products": ["cloudflare-free", "cloudfront-flat-rate-free"],
+        "title": {"zh": "配置缓存", "en": "Configure caching"},
+        "decision": {"zh": "用静态图片和更新频繁的页面分别验证缓存策略。", "en": "Test caching with a static image and a frequently updated page."}
+      }
+    ],
+    "aiTask": {"zh": "试做站内内容摘要，测算每次推理的用量。", "en": "Prototype summaries for site content and measure usage per request."}
+  },
+  {
+    "slug": "systems-admin",
+    "group": "systems",
+    "title": {"zh": "系统运维工程师", "en": "Systems administrator"},
+    "description": {"zh": "维护远程主机，备份配置，演练故障恢复。", "en": "Maintain remote systems, back up configuration and rehearse recovery."},
+    "steps": [
+      {
+        "category": "terminal-emulators",
+        "products": ["iterm2", "wezterm"],
+        "title": {"zh": "管理终端会话", "en": "Manage terminal sessions"},
+        "decision": {"zh": "用多个测试环境检查标签、分屏和主机标识。", "en": "Compare tabs, splits and host labels across test environments."}
+      },
+      {
+        "category": "file-backup",
+        "products": ["borgbackup", "restic"],
+        "title": {"zh": "验证备份", "en": "Verify backups"},
+        "decision": {"zh": "还原一份配置并检查权限、保留策略与耗时。", "en": "Restore a configuration file and check permissions, retention and duration."}
+      },
+      {
+        "category": "desktop-virtual-machines",
+        "products": ["utm", "vmware-fusion"],
+        "title": {"zh": "搭建恢复环境", "en": "Set up a recovery lab"},
+        "decision": {"zh": "按主机架构选择虚拟机，在隔离环境演练恢复。", "en": "Match the host architecture and rehearse recovery in an isolated VM."}
+      }
+    ],
+    "aiTask": {"zh": "用脱敏的示例配置生成恢复演练脚本草稿。", "en": "Draft a recovery rehearsal script from a sanitized sample configuration."}
+  },
+  {
+    "slug": "support-specialist",
+    "group": "systems",
+    "title": {"zh": "IT 技术支持", "en": "IT support specialist"},
+    "description": {"zh": "接入用户桌面，记录现象，留下可复用的排障说明。", "en": "Assist a user remotely, document symptoms and write a reusable fix."},
+    "steps": [
+      {
+        "category": "remote-desktop",
+        "products": ["rustdesk", "remmina"],
+        "title": {"zh": "远程协助", "en": "Assist remotely"},
+        "decision": {"zh": "确认目标系统、连接协议和用户授权方式。", "en": "Check the target OS, connection protocol and consent flow."}
+      },
+      {
+        "category": "screen-recorders",
+        "products": ["obs-studio", "screenity"],
+        "title": {"zh": "录制操作过程", "en": "Capture the issue"},
+        "decision": {"zh": "录一段最短复现过程，检查弹窗和光标能否看清。", "en": "Record the shortest reproduction and check dialogs and cursor visibility."}
+      },
+      {
+        "category": "note-taking",
+        "products": ["joplin", "obsidian"],
+        "title": {"zh": "整理解决步骤", "en": "Document the fix"},
+        "decision": {"zh": "将环境、报错、解决步骤放进同一份可检索笔记。", "en": "Keep environment, symptoms and resolution in one searchable note."}
+      }
+    ],
+    "aiTask": {"zh": "把去掉用户信息的排障笔记整理成帮助文档。", "en": "Turn anonymized troubleshooting notes into a help article."}
+  },
+  {
+    "slug": "animator",
+    "group": "studio",
+    "title": {"zh": "二维动画师", "en": "2D animator"},
+    "description": {"zh": "从关键姿势、逐帧绘制到镜头合成。", "en": "Develop key poses, animate frames and composite a shot."},
+    "steps": [
+      {
+        "category": "image-editors",
+        "products": ["krita", "gimp"],
+        "title": {"zh": "绘制设定稿", "en": "Draw model sheets"},
+        "decision": {"zh": "用同一张角色设定稿试压感、图层和导出。", "en": "Try brush pressure, layers and export on a character sheet."}
+      },
+      {
+        "category": "animation-2d",
+        "products": ["opentoonz", "pencil2d"],
+        "title": {"zh": "制作动作", "en": "Animate a sequence"},
+        "decision": {"zh": "用一个走路循环比较洋葱皮、时间轴和补间。", "en": "Compare onion skinning, timelines and tweening on a walk cycle."}
+      },
+      {
+        "category": "compositing",
+        "products": ["natron", "fusion-studio"],
+        "title": {"zh": "合成镜头", "en": "Composite the shot"},
+        "decision": {"zh": "叠加背景与角色，确认透明边缘和帧率。", "en": "Combine the background and character and inspect alpha edges and frame rate."}
+      }
+    ],
+    "aiTask": {"zh": "先试角色剪影和配色，再选一版画转面图。", "en": "Explore silhouettes and palettes before drawing a turnaround."}
+  },
+  {
+    "slug": "model-artist",
+    "group": "studio",
+    "title": {"zh": "三维美术师", "en": "3D artist"},
+    "description": {"zh": "从模型轮廓、表面材质一直做到合成出图。", "en": "Shape a model, texture its surface and composite the render."},
+    "steps": [
+      {
+        "category": "animation-3d",
+        "products": ["blender", "maya"],
+        "title": {"zh": "建立模型", "en": "Build a model"},
+        "decision": {"zh": "用一个样件测试拓扑编辑和工程交换格式。", "en": "Test topology editing and interchange formats on a sample object."}
+      },
+      {
+        "category": "texture-materials",
+        "products": ["material-maker", "substance-3d-painter"],
+        "title": {"zh": "制作材质", "en": "Create materials"},
+        "decision": {"zh": "检查 UV 接缝、法线和贴图分辨率。", "en": "Check UV seams, normal maps and texture resolution."}
+      },
+      {
+        "category": "compositing",
+        "products": ["blender", "natron"],
+        "title": {"zh": "合成渲染层", "en": "Composite render passes"},
+        "decision": {"zh": "分开导出阴影与主体，检查能否独立调整。", "en": "Export shadow and subject passes and adjust them independently."}
+      }
+    ],
+    "aiTask": {"zh": "为同一件道具试做金属、木材和陶瓷材质参考。", "en": "Explore metal, wood and ceramic references for the same prop."}
+  },
+  {
+    "slug": "photographer",
+    "group": "studio",
+    "title": {"zh": "摄影师", "en": "Photographer"},
+    "description": {"zh": "从一批 RAW 原片中选片、修图，再留好备份。", "en": "Cull a RAW shoot, retouch the selects and archive originals."},
+    "steps": [
+      {
+        "category": "photo-management",
+        "products": ["darktable", "digikam"],
+        "title": {"zh": "导入与选片", "en": "Import and cull"},
+        "decision": {"zh": "用相机原片验证预览速度、星标和 RAW 兼容性。", "en": "Use camera originals to test previews, star ratings and RAW compatibility."}
+      },
+      {
+        "category": "image-editors",
+        "products": ["gimp", "adobe-photoshop"],
+        "title": {"zh": "精修照片", "en": "Retouch selects"},
+        "decision": {"zh": "检查蒙版边缘、颜色配置和交付尺寸。", "en": "Inspect mask edges, color profiles and output dimensions."}
+      },
+      {
+        "category": "file-backup",
+        "products": ["kopia", "restic"],
+        "title": {"zh": "归档原片", "en": "Archive originals"},
+        "decision": {"zh": "从备份恢复一个拍摄日期，核对 RAW 与附属文件。", "en": "Restore one shoot and check RAW files and sidecars together."}
+      }
+    ],
+    "aiTask": {"zh": "拍摄前试画分镜，对比机位和光线方向。", "en": "Try storyboard frames with different camera positions and lighting."}
+  },
+  {
+    "slug": "video-editor",
+    "group": "studio",
+    "title": {"zh": "影视剪辑师", "en": "Video editor"},
+    "description": {"zh": "把拍摄素材剪成成片，完成特效和多规格交付。", "en": "Cut raw footage, finish effects and deliver multiple formats."},
+    "steps": [
+      {
+        "category": "video-editors",
+        "products": ["davinci-resolve", "kdenlive"],
+        "title": {"zh": "粗剪与调色", "en": "Cut and grade"},
+        "decision": {"zh": "用实际素材检查代理剪辑、色彩空间和时间线流畅度。", "en": "Test proxies, color space and timeline performance with actual footage."}
+      },
+      {
+        "category": "compositing",
+        "products": ["fusion-studio", "natron"],
+        "title": {"zh": "合成特效", "en": "Composite effects"},
+        "decision": {"zh": "拿一段绿幕素材比较抠像边缘和遮罩追踪。", "en": "Compare keying edges and mask tracking on a green-screen clip."}
+      },
+      {
+        "category": "converters",
+        "products": ["ffmpeg", "handbrake"],
+        "title": {"zh": "转码交付", "en": "Encode deliverables"},
+        "decision": {"zh": "分别导出审片版和发布版，核对码率、字幕与音轨。", "en": "Encode review and delivery copies and verify bitrate, captions and audio tracks."}
+      }
+    ],
+    "aiTask": {"zh": "试做分镜参考图，或生成一段供内部试听的配乐。", "en": "Explore storyboard frames or generate a scratch music track for internal review."}
+  },
+  {
+    "slug": "music-producer",
+    "group": "studio",
+    "title": {"zh": "音乐制作人", "en": "Music producer"},
+    "description": {"zh": "录一段声音，编排多轨，再导出试听版本。", "en": "Record a take, arrange a multitrack session and export a listening copy."},
+    "steps": [
+      {
+        "category": "audio-recorders",
+        "products": ["audacity", "audio-hijack"],
+        "title": {"zh": "采集音源", "en": "Capture a source"},
+        "decision": {"zh": "按麦克风或应用音频选择输入方式，试录并监听。", "en": "Select a mic or app input and monitor a short take."}
+      },
+      {
+        "category": "audio-editors",
+        "products": ["ardour", "reaper"],
+        "title": {"zh": "编曲与混音", "en": "Arrange and mix"},
+        "decision": {"zh": "打开一个多轨工程测试自动化、插件和延迟。", "en": "Test automation, plugins and latency in a multitrack session."}
+      },
+      {
+        "category": "converters",
+        "products": ["ffmpeg", "vlc"],
+        "title": {"zh": "导出试听版", "en": "Export a listening copy"},
+        "decision": {"zh": "从无损母带导出便于传送的版本，再检查采样率。", "en": "Encode a portable version from the lossless master and check its sample rate."}
+      }
+    ],
+    "aiTask": {"zh": "为同一段旋律构思试听不同编配方向。", "en": "Audition arrangement ideas for a musical sketch."}
+  },
+  {
+    "slug": "data-analyst",
+    "group": "office",
+    "title": {"zh": "数据分析师", "en": "Data analyst"},
+    "description": {"zh": "查出业务数据，复核表格，再把结果讲清楚。", "en": "Query the data, audit the workbook and present the findings."},
+    "steps": [
+      {
+        "category": "database-clients",
+        "products": ["dbeaver-community", "datagrip"],
+        "title": {"zh": "查询数据", "en": "Query data"},
+        "decision": {"zh": "以只读连接验证筛选条件和结果行数。", "en": "Use a read-only connection and verify filters and row counts."}
+      },
+      {
+        "category": "spreadsheets",
+        "products": ["libreoffice-calc", "microsoft-excel"],
+        "title": {"zh": "核对指标", "en": "Audit metrics"},
+        "decision": {"zh": "用同一批数据比较透视表、公式和缺失值处理。", "en": "Compare pivots, formulas and missing-value handling on one dataset."}
+      },
+      {
+        "category": "presentation-tools",
+        "products": ["keynote", "libreoffice-impress"],
+        "title": {"zh": "汇报结论", "en": "Present findings"},
+        "decision": {"zh": "把一张关键图和统计口径放在同一页。", "en": "Place the key chart and metric definition together on one slide."}
+      }
+    ],
+    "aiTask": {"zh": "从样表画趋势图、检查 SQL，或在本机分析数据。", "en": "Chart a sample dataset, review SQL or work locally."}
+  },
+  {
+    "slug": "researcher",
+    "group": "office",
+    "title": {"zh": "研究人员与学生", "en": "Researcher or student"},
+    "description": {"zh": "保存资料原文，批注文献，把证据整理成笔记。", "en": "Preserve sources, annotate papers and organize evidence."},
+    "steps": [
+      {
+        "category": "webpage-archiving",
+        "products": ["singlefile", "monolith"],
+        "title": {"zh": "留存网页", "en": "Preserve sources"},
+        "decision": {"zh": "离线打开存档，确认正文、图片和引用日期。", "en": "Open the archive offline and check text, images and citation dates."}
+      },
+      {
+        "category": "pdf-tools",
+        "products": ["okular", "xournalpp"],
+        "title": {"zh": "批注文献", "en": "Annotate papers"},
+        "decision": {"zh": "导出带页码的批注，在另一个阅读器复核。", "en": "Export annotations and verify page references in another reader."}
+      },
+      {
+        "category": "note-taking",
+        "products": ["logseq", "obsidian"],
+        "title": {"zh": "整理研究笔记", "en": "Connect research notes"},
+        "decision": {"zh": "用一条结论链接原文位置，再测试整库导出。", "en": "Link one finding to its source and test a notebook export."}
+      }
+    ],
+    "aiTask": {"zh": "用公开摘要整理观点，再回到论文中核对证据。", "en": "Outline arguments from public abstracts and verify them in the papers."}
+  },
+  {
+    "slug": "publisher",
+    "group": "office",
+    "title": {"zh": "图书编辑与排版师", "en": "Book editor"},
+    "description": {"zh": "改稿、排版，再核对交付的印刷文件。", "en": "Edit a manuscript, lay it out and proof the print file."},
+    "steps": [
+      {
+        "category": "word-processors",
+        "products": ["microsoft-word", "libreoffice-writer"],
+        "title": {"zh": "修订稿件", "en": "Review the manuscript"},
+        "decision": {"zh": "和作者交换一份带批注和修订的样章。", "en": "Exchange a sample chapter with comments and tracked changes."}
+      },
+      {
+        "category": "desktop-publishing",
+        "products": ["scribus", "adobe-indesign"],
+        "title": {"zh": "排版样章", "en": "Lay out the chapter"},
+        "decision": {"zh": "比较段落样式、脚注和跨页图处理。", "en": "Compare paragraph styles, footnotes and spreads."}
+      },
+      {
+        "category": "pdf-tools",
+        "products": ["okular", "adobe-acrobat"],
+        "title": {"zh": "校对清样", "en": "Proof the PDF"},
+        "decision": {"zh": "按实际印刷尺寸检查页码、字体和分页。", "en": "Proof page numbers, fonts and breaks at print size."}
+      }
+    ],
+    "aiTask": {"zh": "用公开样章试做编辑提纲，标出待核实的说法。", "en": "Outline a public sample chapter and flag claims to verify."}
+  },
+  {
+    "slug": "translator",
+    "group": "office",
+    "title": {"zh": "翻译与字幕译者", "en": "Translator and subtitler"},
+    "description": {"zh": "提取对白、翻译术语，再逐句对齐画面。", "en": "Extract dialogue, translate terminology and align subtitles."},
+    "steps": [
+      {
+        "category": "transcription-tools",
+        "products": ["subtitle-edit", "whisper-cpp"],
+        "title": {"zh": "定位对白", "en": "Time the dialogue"},
+        "decision": {"zh": "先用一分钟多人对白验证时间码和断句。", "en": "Check timestamps and sentence breaks on a minute of dialogue."}
+      },
+      {
+        "category": "quick-translation-ocr",
+        "products": ["bob", "easydict"],
+        "title": {"zh": "提取画面文字", "en": "Read on-screen text"},
+        "decision": {"zh": "用同一帧画面比较 OCR，核对人名和专有名词。", "en": "Compare OCR on one frame and verify names and technical terms."}
+      },
+      {
+        "category": "video-editors",
+        "products": ["shotcut", "kdenlive"],
+        "title": {"zh": "预览字幕", "en": "Preview subtitles"},
+        "decision": {"zh": "导入字幕文件，检查换行、遮挡与停留时长。", "en": "Import the subtitle file and review wrapping, placement and reading time."}
+      }
+    ],
+    "aiTask": {"zh": "对照两种字幕译法，比较语气和一行能读完的长度。", "en": "Compare subtitle translations for tone and reading length."}
+  },
+  {
+    "slug": "cycling-coach",
+    "group": "field",
+    "title": {"zh": "骑行教练", "en": "Cycling coach"},
+    "description": {"zh": "整理骑行轨迹、比较训练记录，准备学员复盘。", "en": "Organize routes, compare ride records and prepare a rider review."},
+    "steps": [
+      {
+        "category": "outdoor-navigation",
+        "products": ["komoot", "osmand"],
+        "title": {"zh": "规划路线", "en": "Plan the route"},
+        "decision": {"zh": "导出路线并离线检查关键路口。", "en": "Export the route and inspect key turns offline."}
+      },
+      {
+        "category": "cycling-tools",
+        "products": ["goldencheetah", "intervals-icu"],
+        "title": {"zh": "复盘骑行", "en": "Review a ride"},
+        "decision": {"zh": "用一份 FIT 文件核对功率曲线、分段和单位。", "en": "Check power curves, intervals and units with the same FIT file."}
+      },
+      {
+        "category": "spreadsheets",
+        "products": ["libreoffice-calc", "google-sheets"],
+        "title": {"zh": "整理训练记录", "en": "Organize ride logs"},
+        "decision": {"zh": "将计划与实骑记录放在一起，标清日期和数据来源。", "en": "Pair planned and recorded rides and label dates and sources."}
+      }
+    ],
+    "aiTask": {"zh": "把匿名骑行日志整理成按路段划分的复盘提纲。", "en": "Organize anonymized ride notes into a segment-by-segment review."}
+  },
+  {
+    "slug": "field-guide",
+    "group": "field",
+    "title": {"zh": "户外领队", "en": "Outdoor trip leader"},
+    "description": {"zh": "出发前准备离线地图、行程说明和备用资料。", "en": "Prepare offline maps, a trip brief and backup materials."},
+    "steps": [
+      {
+        "category": "outdoor-navigation",
+        "products": ["organic-maps", "osmand"],
+        "title": {"zh": "准备离线地图", "en": "Prepare offline maps"},
+        "decision": {"zh": "下载目的地区域，在飞行模式下检查路线和标记点。", "en": "Download the region and check routes and waypoints in airplane mode."}
+      },
+      {
+        "category": "word-processors",
+        "products": ["libreoffice-writer", "google-docs"],
+        "title": {"zh": "编写行程说明", "en": "Write the trip brief"},
+        "decision": {"zh": "标记集合点、每日行程和更新时间，再导出 PDF。", "en": "Label meeting points, daily stages and revision date before PDF export."}
+      },
+      {
+        "category": "file-sync",
+        "products": ["syncthing", "nextcloud"],
+        "title": {"zh": "分发离线资料", "en": "Distribute offline files"},
+        "decision": {"zh": "出发前断网打开一份同步资料，检查版本与附件。", "en": "Open a synced copy offline before departure and check versions and attachments."}
+      }
+    ],
+    "aiTask": {"zh": "把已核实的行程说明整理成集合通知和物资清单。", "en": "Turn a verified itinerary into a meeting notice and packing checklist."}
   }
 ]

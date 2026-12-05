@@ -13,7 +13,8 @@ interface Props {
 const { groups } = Astro.props;
 ---
 
-<div class="cat-menu" data-cat-menu>
+<div class="cat-menu inline-flex items-center" data-cat-menu>
+  <a class="cat-menu-btn section-link" href="/#categories"><T zh="分类" en="Categories" /></a>
   <button
     type="button"
     class="cat-menu-btn"
@@ -22,7 +23,7 @@ const { groups } = Astro.props;
     aria-haspopup="true"
     aria-controls="cat-menu-panel"
   >
-    <T zh={ui.zh.categories} en={ui.en.categories} />
+    <span class="sr-only"><T zh="展开分类菜单" en="Toggle category menu" /></span>
     <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
       <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>
     </svg>
@@ -102,7 +103,7 @@ const { groups } = Astro.props;
       links[next]?.focus();
     });
     document.addEventListener("click", (e) => {
-      if (!root.contains(e.target as Node)) close();
+      if (!root.contains(e.target as Node) || (e.target as Element).closest(".section-link")) close();
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !panel.hidden) {

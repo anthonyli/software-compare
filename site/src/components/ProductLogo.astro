@@ -1,0 +1,20 @@
+---
+// SPDX-License-Identifier: Apache-2.0
+interface Props { id: string; small?: boolean }
+const { id, small = false } = Astro.props;
+const files = import.meta.glob("/public/product-logos/*.png", { query: "?url" });
+const url = `/product-logos/${id}.png`;
+---
+{(`/public${url}` in files) && <img
+  class:list={["product-logo", { small }]}
+  src={url}
+  width="36"
+  height="36"
+  alt=""
+  loading="lazy"
+  decoding="async"
+/>}
+<style>
+  .product-logo { box-sizing: border-box; width: 2.25rem; height: 2.25rem; flex: none; object-fit: contain; padding: .26rem; background: #fff; border: 1px solid var(--color-line, #dedfd8); border-radius: .5rem; }
+  .small { width: 1.6rem; height: 1.6rem; padding: .15rem; }
+</style>
