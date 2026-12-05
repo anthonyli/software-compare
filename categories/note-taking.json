@@ -1985,6 +1985,95 @@
           "note": "iPhone 和 iPad 通过 App Store 的付费通用购买提供。"
         }
       }
+    },
+    {
+      "id": "memos",
+      "name": "Memos",
+      "official_url": "https://usememos.com/",
+      "github_url": "https://github.com/usememos/memos",
+      "platforms": [
+        "Web",
+        "PWA"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "price_summary": "软件 MIT 开源且完全免费，没有付费档。自托管的服务器、域名、存储和备份费用另计。",
+      "prices": [
+        {
+          "plan": "免费自托管",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "free_tier_limits": "账户内容可以 Markdown、JSON 元数据和附件导出为 ZIP；从 26.10 起需实例管理员导出，普通成员可以导入。这不是整个实例的备份。",
+      "github_stars": null,
+      "latest_release": "26.11.3",
+      "latest_release_date": "2026-11-28",
+      "summary": "可自托管的 Markdown 笔记，以个人时间线为主，用标签和筛选视图找回随手记。",
+      "sources": [
+        "https://usememos.com/pricing",
+        "https://usememos.com/features",
+        "https://usememos.com/docs/usage/memos",
+        "https://usememos.com/docs/usage/export-import",
+        "https://usememos.com/docs/usage/sharing",
+        "https://github.com/usememos/memos/blob/26.11.3/LICENSE",
+        "https://github.com/usememos/memos/blob/26.11.3/README.md",
+        "https://github.com/usememos/memos/releases/tag/26.11.3",
+        "https://github.com/usememos/memos/releases/tag/26.12.0-rc.1"
+      ],
+      "collected_at": "2026-12-05",
+      "features": {
+        "markdown": {
+          "value": "yes",
+          "note": "笔记以纯文本存储，可使用 Markdown 标题、表格、任务列表和代码块。"
+        },
+        "rich_text": {
+          "value": "yes",
+          "note": "可边写边看格式，也可切换到 Markdown 源文本编辑。"
+        },
+        "folders": {
+          "value": "partial",
+          "note": "可把筛选条件保存为 Views，并按时间线查看；视图不等于把笔记移动到目录树。"
+        },
+        "tags": {
+          "value": "yes",
+          "note": "从 Markdown 中提取标签，可用标签层级组织主题。"
+        },
+        "web_clipper": {
+          "value": "yes",
+          "note": "官方提供 Chrome 和 Firefox 剪藏扩展，可保存选区、页面或图片；剪藏不是离线整站归档。"
+        },
+        "sync": {
+          "value": "yes",
+          "note": "使用同一自托管实例与账号，可在不同设备上访问同一份笔记。"
+        },
+        "offline": {
+          "value": "no",
+          "note": "稳定版 26.11.3 不含新离线模式。26.12.0-rc.1 才可在安全来源下浏览已打开的视图、离线写新笔记后同步；查找和部分编辑仍需联网。"
+        },
+        "e2e_encrypt": {
+          "value": "unknown",
+          "note": "可设置私有访问或分享范围；没有核实笔记内容端到端加密。"
+        },
+        "attachments": {
+          "value": "yes",
+          "note": "支持图片、视频、音频和文档；导出的账户 ZIP 可含附件。"
+        },
+        "plugins": {
+          "value": "partial",
+          "note": "提供 API、网页剪藏和其他集成；未核实可安装的站内插件体系。"
+        },
+        "collaboration": {
+          "value": "partial",
+          "note": "支持空间、评论及分享链接；分享链接可使单条笔记免登录访问，未核实多人同时编辑。"
+        },
+        "mobile": {
+          "value": "partial",
+          "note": "提供适配手机的网页和可安装 PWA；不把社区原生客户端算作官方应用。"
+        }
+      }
     }
   ]
 }
