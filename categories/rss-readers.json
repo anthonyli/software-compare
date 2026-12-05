@@ -686,6 +686,62 @@
         "https://github.com/Athou/commafeed/releases/tag/7.6.2",
         "https://github.com/Athou/commafeed/discussions/1567"
       ]
+    },
+    {
+      "id": "tiny-tiny-rss",
+      "name": "Tiny Tiny RSS",
+      "official_url": "https://tt-rss.org/",
+      "github_url": "https://github.com/tt-rss/tt-rss",
+      "platforms": [
+        "Web",
+        "Linux"
+      ],
+      "license": "GPL-3.0-or-later",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-05",
+      "summary": "由长期贡献者继续维护的自托管网页 RSS 聚合器，支持文件夹、筛选和可选插件。",
+      "price_summary": "服务端按 GPL-3.0-or-later 免费提供；服务器、存储和备份由使用者承担。",
+      "free_tier_limits": "原项目于 2025 年 11 月停止，本文比较仍在维护的服务端分支。官方 Docker 镜像支持 Linux amd64 和 arm64；旧 Android 应用的文档仅供历史参考。",
+      "features": {
+        "rss_direct": {
+          "value": "no",
+          "note": "自托管服务器负责获取订阅源；浏览器只作为阅读界面，不直接在本机订阅。"
+        },
+        "rss_opml": {
+          "value": "yes",
+          "note": "网页支持 OPML 导入和导出；完整数据备份需要另外备份 PostgreSQL。"
+        },
+        "rss_offline": {
+          "value": "unknown",
+          "note": "未核实内置网页能否离线打开已获取的文章；第三方客户端的缓存能力另计。"
+        },
+        "rss_sync": {
+          "value": "yes",
+          "note": "阅读状态由自托管服务器保存；内置 JSON API 可供兼容客户端访问，Google Reader 兼容接口可通过插件启用。"
+        },
+        "rss_fulltext": {
+          "value": "yes",
+          "note": "可启用 Readability 等插件尝试提取原网页正文，效果取决于网页，不保证每篇可提取。"
+        },
+        "rss_selfhost": {
+          "value": "yes",
+          "note": "推荐用 Docker 部署服务，数据保存在 PostgreSQL；浏览器打开的是自己的实例。"
+        }
+      },
+      "sources": [
+        "https://github.com/tt-rss/tt-rss/blob/334c2b4c48bb27dc9a179d1b5786a6b5e3e8eac30/README.md",
+        "https://tt-rss.org/",
+        "https://tt-rss.org/docs/Installation-Guide.html",
+        "https://tt-rss.org/docs/Android-Client.html",
+        "https://tt-rss.org/docs/Plugins.html",
+        "https://tt-rss.org/docs/API-Reference.html"
+      ]
     }
   ]
 }

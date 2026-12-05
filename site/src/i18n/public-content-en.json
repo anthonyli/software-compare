@@ -1,4 +1,13 @@
 {
+  "由长期贡献者继续维护的自托管网页 RSS 聚合器，支持文件夹、筛选和可选插件。": "A self-hosted web RSS aggregator maintained by a long-time contributor, with folders, filters and optional plugins.",
+  "服务端按 GPL-3.0-or-later 免费提供；服务器、存储和备份由使用者承担。": "The server is available free under GPL-3.0-or-later. Hosting, storage and backups are your responsibility.",
+  "原项目于 2025 年 11 月停止，本文比较仍在维护的服务端分支。官方 Docker 镜像支持 Linux amd64 和 arm64；旧 Android 应用的文档仅供历史参考。": "The original project ended in November 2025. This entry covers the maintained server fork. Official Docker images support Linux amd64 and arm64; the old Android app documentation is for historical reference only.",
+  "自托管服务器负责获取订阅源；浏览器只作为阅读界面，不直接在本机订阅。": "The self-hosted server fetches feeds. The browser connects to it rather than fetching subscriptions directly on the device.",
+  "网页支持 OPML 导入和导出；完整数据备份需要另外备份 PostgreSQL。": "Import and export OPML on the web. Back up PostgreSQL separately for a full backup.",
+  "未核实内置网页能否离线打开已获取的文章；第三方客户端的缓存能力另计。": "Opening fetched articles offline in the built-in web app was not verified. Caching in third-party clients varies.",
+  "阅读状态由自托管服务器保存；内置 JSON API 可供兼容客户端访问，Google Reader 兼容接口可通过插件启用。": "The self-hosted server stores reading state. Compatible clients can use the built-in JSON API, and a plugin can enable Google Reader compatibility.",
+  "可启用 Readability 等插件尝试提取原网页正文，效果取决于网页，不保证每篇可提取。": "Optional plugins such as Readability can attempt to extract text from the original page. Results depend on the page and are not guaranteed.",
+  "推荐用 Docker 部署服务，数据保存在 PostgreSQL；浏览器打开的是自己的实例。": "Docker is the recommended way to run the service. Data is stored in PostgreSQL and readers connect to their own instance using a browser.",
   "可免费使用公共实例，也可自托管的网页 RSS 聚合器，适合在手机和电脑浏览器同步订阅与阅读状态。": "A web RSS aggregator with a free public instance and a self-hosted option. It syncs subscriptions and reading state across desktop and mobile browsers.",
   "公共实例免费，由捐赠维持；自托管软件采用 Apache-2.0 许可，服务器和备份成本自理。": "The donation-funded public instance is free. The Apache-2.0 self-hosted software is free to use; you pay for your own server and backups.",
   "公共实例每个订阅源最多保留 500 篇文章且最长 365 天；连续 30 天未使用网页或 API 会暂停刷新，恢复使用后继续。不提供新文章推送通知。": "The public instance keeps at most 500 articles per feed for up to 365 days. Feed updates pause after 30 days without web or API activity and resume on return. New-article push notifications are disabled.",
