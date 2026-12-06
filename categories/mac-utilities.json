@@ -1,0 +1,189 @@
+{
+  "category_slug": "mac-utilities",
+  "category_name_zh": "Mac 实用工具",
+  "collected_at": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "notes": "按窗口切换、菜单栏整理和系统监控比较。不同用途的工具可以同时使用，不适用不等于不支持同类功能。",
+  "features": [
+    {
+      "key": "window_switch",
+      "label": "逐窗口切换"
+    },
+    {
+      "key": "menu_hide",
+      "label": "折叠菜单栏图标"
+    },
+    {
+      "key": "menu_search",
+      "label": "搜索菜单栏图标"
+    },
+    {
+      "key": "system_monitor",
+      "label": "系统状态监测"
+    }
+  ],
+  "products": [
+    {
+      "id": "alttab",
+      "name": "AltTab",
+      "official_url": "https://alt-tab.app/",
+      "github_url": "https://github.com/lwouis/alt-tab-macos",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "免费开源",
+      "price_summary": "官方直接下载免费。",
+      "free_tier_limits": "macOS 12+。切换窗口需辅助功能权限；不授予屏幕录制权限仍可切换，但没有缩略图。",
+      "prices": [],
+      "github_stars": 16623,
+      "latest_release": "v11.11.0",
+      "latest_release_date": "2026-12-04",
+      "collected_at": "2026-12-06",
+      "summary": "在 Mac 上按窗口切换，同一应用的多个窗口也能分别选。",
+      "features": {
+        "window_switch": {
+          "value": "yes",
+          "note": "可选择最小化、隐藏和其他空间的窗口。"
+        },
+        "menu_hide": {
+          "value": "na"
+        },
+        "menu_search": {
+          "value": "na"
+        },
+        "system_monitor": {
+          "value": "na"
+        }
+      },
+      "sources": [
+        "https://alt-tab.app/",
+        "https://github.com/lwouis/alt-tab-macos/releases/tag/v11.11.0",
+        "https://alt-tab.app/faq"
+      ]
+    },
+    {
+      "id": "ice-menubar",
+      "name": "Ice",
+      "official_url": "https://icemenubar.app/",
+      "github_url": "https://github.com/jordanbaird/Ice",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "免费开源",
+      "price_summary": "官方直接下载免费。",
+      "free_tier_limits": "macOS 14+。稳定版 0.11.12 不授予屏幕录制权限时可有限使用；未核实该稳定版在 macOS 27 的完整兼容性。",
+      "prices": [],
+      "github_stars": 30162,
+      "latest_release": "0.11.12",
+      "latest_release_date": "2024-10-30",
+      "collected_at": "2026-12-06",
+      "summary": "分区整理菜单栏图标，可搜索图标或在单独一栏显示隐藏项。",
+      "features": {
+        "window_switch": {
+          "value": "na"
+        },
+        "menu_hide": {
+          "value": "yes",
+          "note": "支持隐藏和始终隐藏分区。"
+        },
+        "menu_search": {
+          "value": "yes",
+          "note": "官方说明支持菜单栏图标搜索。"
+        },
+        "system_monitor": {
+          "value": "na"
+        }
+      },
+      "sources": [
+        "https://icemenubar.app/",
+        "https://github.com/jordanbaird/Ice/releases/tag/0.11.12",
+        "https://github.com/jordanbaird/Ice"
+      ]
+    },
+    {
+      "id": "hidden-bar",
+      "name": "Hidden Bar",
+      "official_url": "https://github.com/consolelabs/hidden",
+      "github_url": "https://github.com/consolelabs/hidden",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "price_summary": "官方直接下载免费。",
+      "free_tier_limits": "macOS 13+。macOS 27 上 App Store 版无法隐藏图标；可用 GitHub 或 Homebrew 发行版，并按设置提示配置辅助功能权限。",
+      "prices": [],
+      "github_stars": 15732,
+      "latest_release": "v1.13.4",
+      "latest_release_date": "2026-11-23",
+      "collected_at": "2026-12-06",
+      "summary": "用箭头或快捷键折叠菜单栏图标，当前由 Console Labs 维护。",
+      "features": {
+        "window_switch": {
+          "value": "na"
+        },
+        "menu_hide": {
+          "value": "yes",
+          "note": "可以用箭头折叠；macOS 27 需用直接发行版。"
+        },
+        "menu_search": {
+          "value": "partial",
+          "note": "图标搜索仅在 macOS 27 的直接发行版提供，需先设置快捷键。"
+        },
+        "system_monitor": {
+          "value": "na"
+        }
+      },
+      "sources": [
+        "https://github.com/consolelabs/hidden",
+        "https://github.com/consolelabs/hidden/releases/tag/v1.13.4",
+        "https://github.com/consolelabs/hidden/blob/develop/docs/MANUAL.md"
+      ]
+    },
+    {
+      "id": "mac-stats",
+      "name": "Stats",
+      "official_url": "https://mac-stats.com/",
+      "github_url": "https://github.com/exelban/stats",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "price_summary": "官方直接下载免费。",
+      "free_tier_limits": "macOS 12+，仅支持稳定版系统。传感器因机型而异；读取 Wi-Fi 名称需要定位权限，macOS 26 起可能需要在系统中允许显示菜单栏项目。",
+      "prices": [],
+      "github_stars": 43853,
+      "latest_release": "v3.1.2",
+      "latest_release_date": "2026-11-29",
+      "collected_at": "2026-12-06",
+      "summary": "把 CPU、GPU、内存、网络和电池等实时信息放进 Mac 菜单栏。",
+      "features": {
+        "window_switch": {
+          "value": "na"
+        },
+        "menu_hide": {
+          "value": "na"
+        },
+        "menu_search": {
+          "value": "na"
+        },
+        "system_monitor": {
+          "value": "yes",
+          "note": "含 CPU、GPU、内存、磁盘、网络、电池及传感器模块。"
+        }
+      },
+      "sources": [
+        "https://mac-stats.com/",
+        "https://github.com/exelban/stats/releases/tag/v3.1.2",
+        "https://github.com/exelban/stats"
+      ]
+    }
+  ]
+}

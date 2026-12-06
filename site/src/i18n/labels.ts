@@ -9,6 +9,7 @@ function contentFallback(text: string): string {
 
 /** Category display names, keyed by slug. */
 export const categoryNames: Record<string, { zh: string; en: string }> = {
+  "mac-utilities": { zh: "Mac 实用工具", en: "Mac utilities" },
   "webpage-archiving": { zh: "网页离线存档", en: "Offline webpage archiving" },
   "mobile-app-ui-testing": { zh: "移动应用 UI 自动化测试", en: "Mobile app UI testing" },
   "git-clients": { zh: "Git 图形客户端", en: "Graphical Git clients" },
@@ -109,6 +110,10 @@ export const groupNames: Record<string, { zh: string; en: string }> = {
 
 /** Feature column labels keyed by "slug:key". */
 export const featureColumns: Record<string, { zh: string; en: string }> = {
+  "mac-utilities:window_switch": { zh: "逐窗口切换", en: "Switch individual windows" },
+  "mac-utilities:menu_hide": { zh: "折叠菜单栏图标", en: "Hide menu bar icons" },
+  "mac-utilities:menu_search": { zh: "搜索菜单栏图标", en: "Search menu bar icons" },
+  "mac-utilities:system_monitor": { zh: "系统状态监测", en: "Monitor system status" },
   "3d-print-slicers:local_export": { zh: "本地切片导出", en: "Local slicing and export" },
   "3d-print-slicers:third_party_profiles": { zh: "第三方机型配置", en: "Third-party printer profiles" },
   "3d-print-slicers:support_control": { zh: "指定支撑区域", en: "Support region controls" },
