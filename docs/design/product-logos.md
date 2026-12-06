@@ -555,3 +555,20 @@ NormCap 使用[上游 Flatpak 打包应用图标](https://github.com/dynobo/norm
 Loom 与 Sourcetree 使用 [Atlassian 官方商标页](https://www.atlassian.com/legal/trademark#our-trademarks)分别标示的独立产品图形。仅等比例渲染转为无损 WebP，不裁切、改色或组合；只用于指认对应的录屏软件和 Git 客户端，不暗示合作、兼容或背书。来源及商标说明随静态资产分发。
 
 ZBrush 使用 [Maxon 新闻媒体素材](https://www.maxon.net/en/about-maxon/branding)中 ZBrush 品牌 ZIP 的独立主色标志 `ZBrush/Mark/Primary/Maxon_ZBrush_Mark_Primary.png`，不是 Maxon、ZBrush for iPad 另版标志、新闻配图或自行拆分字标。仅在产品对比中用于指认 ZBrush，等比例转无损 WebP，不暗示 Maxon 背书；来源和使用范围随静态文件保留。
+
+### 工具产品标识批次
+
+- [AltTab](https://github.com/lwouis/alt-tab-macos/blob/9daadcac5eab7fd606a128a15cc8fd47be834678/resources/icons/app/app.png)：采用上游源代码仓库的应用图标，不使用另行授权的签名安装包素材。
+- [Urwid](https://github.com/urwid/urwid/blob/75f296bc13449081532abc144b423367299ef5ad/docs/urwid-logo.png)：采用创始人 Ian Ward 的官方项目字标。
+- [Feedbin](https://github.com/feedbin/feedbin/blob/a95c645eaa58a83a80a6aa1f44f9e4699fe53496/app/assets/images/logo.svg)：使用官方仓库中的华夫饼标识，保留 Ben Ubois 和 Dan Cederholm 的来源说明。
+- [PrusaSlicer](https://github.com/prusa3d/PrusaSlicer/blob/a765244dc9b12d8c2c9927596cf2a393bf67ff04/resources/icons/PrusaSlicer.svg)：使用项目自身的应用图标，不使用 G-Code Viewer 或母公司标志。
+- [Go Kong](https://github.com/alecthomas/kong/blob/d3a662c0cbc69b3658ae2270d9ec008d5f2d3a3d/kong.png)：保留 Alec Thomas 的完整 CLI 项目标识，区别于同名 API 网关。
+- [Warp](https://www.warp.dev/press)：使用官方媒体包允许出版物使用的黑色图形标志，保留完整形状和比例。
+
+保留原色和比例，按需缩放为最长边 96 px 的 WebP。能随静态资源分发的原稿、版权及许可见 `site/public/licenses/product-logos/`，不新增页面署名标签，不暗示赞助或合作。
+
+[Kimi](https://www.kimi.com/en/resources/kimi-brand) 使用官方品牌包中适合浅底的正色 Logomark 原始 PNG，不转换或裁切；按品牌规范在产品简介中注明由月之暗面（Moonshot AI）开发，仅用于独立软件对比，不作广告背书。
+
+[Proton VPN](https://proton.me/media/kit) 采用官方媒体包对应产品的独立渐变徽章；按使用条件，使用旁边原有的官网按钮指回 [proton.me/vpn](https://proton.me/vpn)，仍到同一个 Proton VPN 官网。
+
+LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标](https://github.com/LibreOffice/core/tree/318aa2bc87902f156e1185eb2c4446d8b4f42942/sysui/desktop/icons/hicolor/scalable/apps)，保留套件和子应用之间的区别，不使用基金会标志或文档格式图案。按[商标规则](https://wiki.documentfoundation.org/TradeMark_Policy)保留产品名注册标志，不暗示任何背书。
