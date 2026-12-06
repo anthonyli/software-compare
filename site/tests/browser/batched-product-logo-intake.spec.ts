@@ -28,6 +28,13 @@ for (const [category, id, naturalSize, ext = 'webp'] of [
   ['spreadsheets', 'libreoffice-calc', 96],
   ['presentation-tools', 'libreoffice-impress', 96],
   ['word-processors', 'libreoffice-writer', 96],
+  ['mac-utilities', 'mac-stats', 96],
+  ['cad', 'freecad', 96],
+  ['converters', 'ffmpeg', 64],
+  ['mobile-frameworks', 'dioxus', 96],
+  ['remote-desktop', 'scrcpy', 96],
+  ['fitness-training', 'wger', 96],
+  ['vector-graphics', 'inkscape', 96],
 ] as const) {
   test(`official ${id} icon load on desktop, mobile and details`, async ({ page }) => {
     for (const width of [1280, 390]) {
@@ -45,3 +52,8 @@ for (const [category, id, naturalSize, ext = 'webp'] of [
     await expect.poll(() => image.evaluate((img: HTMLImageElement) => Math.max(img.naturalWidth, img.naturalHeight))).toBe(naturalSize);
   });
 }
+
+test('the inkscape detail identifies the official project by its required trademark name', async ({ page }) => {
+  await page.goto('/p/vector-graphics/inkscape/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Inkscape™');
+});

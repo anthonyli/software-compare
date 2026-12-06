@@ -572,3 +572,15 @@ ZBrush 使用 [Maxon 新闻媒体素材](https://www.maxon.net/en/about-maxon/br
 [Proton VPN](https://proton.me/media/kit) 采用官方媒体包对应产品的独立渐变徽章；按使用条件，使用旁边原有的官网按钮指回 [proton.me/vpn](https://proton.me/vpn)，仍到同一个 Proton VPN 官网。
 
 LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标](https://github.com/LibreOffice/core/tree/318aa2bc87902f156e1185eb2c4446d8b4f42942/sysui/desktop/icons/hicolor/scalable/apps)，保留套件和子应用之间的区别，不使用基金会标志或文档格式图案。按[商标规则](https://wiki.documentfoundation.org/TradeMark_Policy)保留产品名注册标志，不暗示任何背书。
+
+### 系统工具、设计与开发工具批次
+
+- Stats for macOS：[上游项目使用的图标](https://cdn.mac-stats.com/assets/icon.png)，与项目的桌面图标核对一致。保留 MIT 许可；对应本地 Stats，不是独立的在线服务。
+- FreeCAD：[FreeCAD Project Association 官方案例与 Logo 规范](https://fpa.freecad.org/handbook/process/logo.html)。采用标识包内独立的单色蓝图形，完整保留设计、颜色和比例，标识原版 FreeCAD。
+- FFmpeg：[官方项目网站图标](https://github.com/FFmpeg/web/blob/65c24d7860fbb1b1ebd6a82bf7fdb54956ced21a/htdocs/favicon.ico)为项目专用标识，[作者允许原样用于指认 FFmpeg](https://ffmpeg.org/pipermail/ffmpeg-devel/2009-February/065878.html)。使用 ICO 中原尺寸的 64px 帧，仅无损转码。
+- Dioxus：[上游示例](https://github.com/DioxusLabs/dioxus/blob/53c8f4555bcbc1c0869b3d8e5ead760d2ea37743/examples/assets/logo.png)提供与项目页面一致的标识，保留原稿与 MIT 通知。
+- scrcpy：[作者提交的上游标识](https://github.com/Genymobile/scrcpy/pull/1987#issuecomment-949684080)由 Alexey Varfolomeev（Varlesh）授权 CC BY-SA 4.0，保留原 SVG、完整归属和同许可的 WebP。
+- wger：[上游文档原稿](https://github.com/wger-project/docs/blob/29d8b3da9bba69ff3cf16c86b7283fed7841ea2d/docs/images/logo.png)与应用分发版本的 PNG 一致，按官方文档许可保留 wger Team 归属与 CC BY-SA 4.0。
+- Inkscape™：[官方品牌页](https://inkscape.org/about/branding/)的双色平面图标，作者 Andrew Michael Fitzsimon，CC BY-SA 3.0。按规则标注产品名称，仅指认官方项目，保持颜色和比例。
+
+原稿、适用许可与转换说明随同站资产分发。scrcpy、wger 和 Inkscape™ 的 WebP 也包含来源及许可元数据。
