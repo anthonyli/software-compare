@@ -41,3 +41,21 @@ test('the mobile feedback controls fit on screen and dismiss with storage blocke
   await close.click();
   await expect(floating).toBeHidden();
 });
+
+test('mobile homepage keeps carousel controls clear and reveals feedback below the fold', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 667 });
+  await page.goto('/');
+  const floating = page.locator('[data-feedback-float]');
+  const pressed = page.locator('[data-scenario] [data-dot][aria-pressed="true"]');
+  await expect(pressed).toHaveCount(1);
+  await expect(floating).toBeHidden();
+  const current = await pressed.getAttribute('data-dot');
+  const next = page.locator('[data-scenario] [data-dot="' + (current === '5' ? 4 : 5) + '"]');
+  await next.click();
+  await expect(next).toHaveAttribute('aria-pressed', 'true');
+
+  await page.locator('#categories h2').scrollIntoViewIfNeeded();
+  await expect(floating.getByRole('link', { name: '联系反馈' })).toBeVisible();
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(floating).toBeHidden();
+});

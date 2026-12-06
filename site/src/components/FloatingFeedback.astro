@@ -91,5 +91,10 @@ const { href } = Astro.props;
     outline: 2px solid currentColor;
     outline-offset: -4px;
   }
+  /* Keep the first screen's carousel controls clear on narrow homepages.
+     The shared layout sets is-scrolled as the reader reaches the next section. */
+  @media (max-width: 800px) {
+    :global(body.is-home:not(.is-scrolled)) .feedback-float { display: none; }
+  }
   @media print { .feedback-float { display: none; } }
 </style>
