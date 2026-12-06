@@ -4,13 +4,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none" aria-hidden="true">
   <rect width="480" height="260" fill="#E9EEF8"/>
   <defs>
-    <pattern id="mac-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#111111" opacity=".18"/></pattern>
-    <filter id="mac-soft" x="-25%" y="-25%" width="150%" height="155%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#151B29" flood-opacity=".12"/></filter>
+    <linearGradient id="wash-mac-utilities" x1="12" y1="0" x2="467" y2="256" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#ADC4E8" stop-opacity=".36"/>
+    </linearGradient>
+    <pattern id="dots-mac-utilities" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#111111" opacity=".18"/></pattern>
+    <filter id="soft-mac-utilities" x="-25%" y="-25%" width="150%" height="155%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#151B29" flood-opacity=".12"/></filter>
   </defs>
+  <rect width="480" height="260" fill="url(#wash-mac-utilities)"/>
   <ellipse cx="52" cy="206" rx="76" ry="42" fill="#FFFFFF" opacity=".65"/>
   <ellipse cx="438" cy="53" rx="70" ry="48" fill="#FFFFFF" opacity=".62"/>
-  <rect width="480" height="260" fill="url(#mac-dots)"/>
-  <g filter="url(#mac-soft)" stroke="#111111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="480" height="260" fill="url(#dots-mac-utilities)"/>
+  <g filter="url(#soft-mac-utilities)" stroke="#111111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
     <rect x="106" y="70" width="170" height="112" rx="16" fill="#DAE5F8"/>
     <rect x="78" y="89" width="170" height="112" rx="16" fill="#FFFFFF"/>
     <path d="M79 115h168m-151-13h1m10 0h1m10 0h1"/>
