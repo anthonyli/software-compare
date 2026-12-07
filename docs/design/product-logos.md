@@ -599,3 +599,16 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 - [zen-browser](https://github.com/zen-browser/desktop/blob/768dca5e829915fe56705e566a5293a2c9926e86/configs/branding/release/logo128.png)（MPL-2.0）：采用 release 品牌目录的 PNG；不混用 Twilight、私密浏览或者 Firefox 图标。
 
 按原比例缩小为 96 px 内 WebP；用浅底 24 px 预览检查辨识度。来源表指向固定版本原图，原稿哈希和许可随素材分发。仅用于指认对应产品，不暗示合作或背书。
+
+### Mac 显示、视频制作、邮件与户外批次
+
+- `alltrails`：[官方新闻室](https://www.alltrails.com/newsroom)公开素材包的 `Logos/01_Primary/Mark/Color/AllTrails-Mark-Neon-Dark.png`，使用白底辨识度较好的较深绿色产品标记，不使用订阅子品牌或裁剪文字锁定组合。
+- `betterdisplay`：采用[上游指南](https://betterdisplay.pro/guide/licensing/early-backers/)的当前应用图标。[上游维护者](https://github.com/waydabber/BetterDisplay/discussions/739)说明第三方目录可以用图标指认产品，不暗示关联，不转载安装包。
+- `davinci-resolve`：[Blackmagic Design 官方媒体中心](https://www.blackmagicdesign.com/media/images/davinci-resolve-logo-square)的 Resolve 方形标记（TIFF，原稿 SHA-256 `349bb0f2ebf3486cd4bb1657bcca7bdd5009859ecf8bcab2af309dde0f9c9985`）。
+- `fusion-studio`：[Blackmagic Design 官方媒体中心](https://www.blackmagicdesign.com/media/images/fusion-logo-square)独立 Fusion 产品方形标记 `Fusion_Logo_Square.tif`，不是 Resolve 中的 Fusion 功能页。
+- `istat-menus`：[Bjango 官方产品页](https://bjango.com/mac/istatmenus/)提供的媒体包内 `iStat Menus 7 Media Kit/iStat Menus 7 - Icon.png`。
+- `paradev`：[当前官方媒体包](https://paradev.com/media)链接的独立 App Icon，虽文件名仍为 `superset-app-icon.png`，官方仍以 Paradev 发布该图。
+- `resend`：[官方品牌包](https://resend.com/brand)的独立黑色图形，按[品牌指南](https://resend.com/handbook/design/what-are-our-brand-guidelines)保留原有比例、留白、颜色，匹配既有白底图标容器。
+- `rouvy`：[官方符号指南](https://brand.rouvy.com/logos/symbol)提供的浅底 RGB 图形，保留形状和配色；透明留白与白底图标容器满足最小符号尺寸及净空要求。
+
+按源图比例缩为 96 px 内的本地 WebP，不重绘或改色。仅用于指认对应产品，不暗示合作或背书。其余未核实产品继续使用站标占位。
