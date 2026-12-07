@@ -37,6 +37,21 @@ for (const protocolVersion of ['2026-07-28', '2025-11-25']) {
         expect(names).toEqual(expect.arrayContaining(['Umami', 'Matomo', 'GoatCounter']));
         expect(names).not.toContain('Cloudflare Web Analytics');
       }
+      for (const [query, lang, category, slug, products] of [
+        ['留存网页', 'zh', '网页离线存档', 'webpage-archiving', ['singlefile', 'monolith']],
+        ['Preserve sources', 'en', 'Offline webpage archiving', 'webpage-archiving', ['singlefile', 'monolith']],
+        ['录制访谈', 'zh', '录音工具', 'audio-recorders', ['audacity', 'audio-hijack']],
+        ['Record an interview', 'en', 'Audio recorders', 'audio-recorders', ['audacity', 'audio-hijack']],
+      ] as const) {
+        const links = products.map(id => 'https://compare.sangmu.me/p/' + slug + '/' + id + '/');
+        for (const limit of [1, 2]) {
+          const role = await client.callTool({ name: 'search_software', arguments: { query, lang, limit } });
+          expect(role.isError).not.toBe(true);
+          expect(role.structuredContent).toMatchObject({ results: links.slice(0, limit).map(url => ({ url, category })) });
+        }
+      }
+      const addedFilter = await client.callTool({ name: 'search_software', arguments: { query: 'preserve sources zzzwzzzznoresults' } });
+      expect(addedFilter.structuredContent).toEqual({ results: [] });
       const empty = await client.callTool({ name: 'search_software', arguments: { query: 'zzzwzzzznoresults' } });
       expect(empty.structuredContent).toEqual({ results: [] });
       const invalid = await client.callTool({ name: 'search_software', arguments: { query: 'Umami', limit: 99 } }).catch(() => ({ isError: true }));

@@ -23,7 +23,7 @@ export function isSlicerLanQuery(query) {
   return zhSlicerLan.test(task) || enSlicerLan.test(task);
 }
 
-export function searchAgentCatalog(index, query, limit) {
+export function searchAgentCatalog(index, query, limit, workflowTasks = []) {
   const task = normalizedTask(query);
   if (zhTask.test(task) || enTask.test(task)) {
     return index.filter(({ item }) => item.web_analytics_self_hosted === true)
@@ -37,5 +37,17 @@ export function searchAgentCatalog(index, query, limit) {
       .sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'))
       .slice(0, limit);
   }
-  return searchCatalog(index, query, limit);
+  const keywordResults = searchCatalog(index, query, limit);
+  const role = workflowTasks.find(candidate =>
+    Array.isArray(candidate?.queries) && candidate.queries.some(title => normalizedTask(title) === task) &&
+    Array.isArray(candidate.hrefs),
+  );
+  if (!role) return keywordResults;
+
+  const byHref = new Map(index.map(({ item }) => [item.href, item]));
+  const unique = new Map();
+  for (const item of [...role.hrefs.map(href => byHref.get(href)), ...keywordResults]) {
+    if (item && !unique.has(item.href)) unique.set(item.href, item);
+  }
+  return [...unique.values()].slice(0, limit);
 }

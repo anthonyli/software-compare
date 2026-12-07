@@ -4,6 +4,7 @@ import { loadCatalog } from "../lib/load-data";
 import { cleanPublicText } from "../lib/display";
 import { tr, catPair, pricingEn } from "../i18n";
 import { presentCatalog } from "../i18n/catalog-en";
+import { loadRoleWorkflows } from "../lib/role-workflows";
 
 export const prerender = true;
 
@@ -41,7 +42,16 @@ export const GET: APIRoute = () => {
       };
     }),
   );
-  return new Response(JSON.stringify({ products }), {
+  // Reuse only the two explicitly supported public workflow steps. Match
+  // category as well as role so products shared across categories keep the right link.
+  const selected = new Map([["researcher", "webpage-archiving"], ["podcaster", "audio-recorders"]]);
+  const workflow_tasks = loadRoleWorkflows().flatMap((role) =>
+    role.steps.filter((step) => selected.get(role.slug) === step.category.slug).map((step) => ({
+      queries: [step.title.zh, step.title.en],
+      hrefs: step.products.map((product) => product.href),
+    })),
+  );
+  return new Response(JSON.stringify({ products, workflow_tasks }), {
     headers: { "Content-Type": "application/json; charset=utf-8" },
   });
 };
