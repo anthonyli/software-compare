@@ -210,6 +210,64 @@
         "https://www.conductor.build/terms",
         "https://www.conductor.build/docs/reference/harnesses/muse-code"
       ]
+    },
+    {
+      "id": "paradev",
+      "name": "Paradev",
+      "official_url": "https://paradev.com/",
+      "github_url": "https://github.com/ParadevAI/Paradev",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "open_source": true,
+      "pricing_model": "免费增值",
+      "prices": [],
+      "github_stars": 17205,
+      "latest_release": "desktop-v2.0.15",
+      "latest_release_date": "2026-12-06",
+      "maintenance_status": null,
+      "collected_at": "2026-12-07",
+      "summary": "原名 Superset；把多个编程 Agent、终端、Git 工作树和改动审查放在一个桌面工作台。",
+      "price_summary": "免费档含一人、本地工作区、桌面端及 CLI，无需绑卡。Pro 每人 20 美元/月或 192 美元/年；Team 每人 60 美元/月或 648 美元/年；Ultra 每人 200 美元/月。模型用量由自己的服务商计费。",
+      "free_tier_limits": "macOS 支持 Intel 与 Apple 芯片；Linux x64 桌面为实验版，无 Windows 桌面。远程访问需 Pro 或以上，手机端为远程入口而非原生 Agent 执行环境。",
+      "features": {
+        "workbench_multi_agent": {
+          "value": "yes",
+          "note": "支持 Claude Code、Codex、OpenCode 和自定义 CLI Agent；使用各自的账户或密钥。"
+        },
+        "workbench_worktrees": {
+          "value": "yes",
+          "note": "用独立 Git 工作树分开代码与分支，不隔离本机进程。"
+        },
+        "workbench_terminal_diff": {
+          "value": "yes",
+          "note": "工作区含终端与 diff 查看器，可在同一界面查看和审查改动。"
+        },
+        "workbench_owned_remote": {
+          "value": "paid",
+          "note": "Pro 或以上可经官方中继访问自有主机；主机须保持在线、唤醒并运行 Paradev。"
+        },
+        "workbench_managed_compute": {
+          "value": "paid",
+          "note": "Team 和 Ultra 提供厂商托管工作区；自己的电脑关机后也能运行，不等同于 Pro 的远程访问。"
+        },
+        "workbench_approvals": {
+          "value": "partial",
+          "note": "聊天可展示权限请求；部分内置终端 Agent 默认配置较宽松，不保证逐项审批。"
+        }
+      },
+      "sources": [
+        "https://paradev.com/pricing",
+        "https://docs.paradev.com/install",
+        "https://docs.paradev.com/remote-access",
+        "https://docs.paradev.com/cloud-workspaces",
+        "https://docs.paradev.com/agent-integration",
+        "https://docs.paradev.com/terminal-scripts",
+        "https://docs.paradev.com/supported-agents",
+        "https://github.com/ParadevAI/Paradev/releases/tag/desktop-v2.0.15"
+      ]
     }
   ]
 }
