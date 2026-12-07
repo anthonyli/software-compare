@@ -226,6 +226,105 @@
         "https://github.com/thaw-app/Thaw/releases/tag/1.2.0",
         "https://github.com/thaw-app/Thaw/releases"
       ]
+    },
+    {
+      "id": "istat-menus",
+      "name": "iStat Menus 7",
+      "official_url": "https://bjango.com/mac/istatmenus/",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "专有",
+      "pricing_model": "买断",
+      "latest_release": "7.5",
+      "latest_release_date": "2026-09-14",
+      "collected_at": "2026-12-07",
+      "summary": "菜单栏显示处理器、内存、磁盘、网络、电池和兼容硬件传感器，可设状态通知。",
+      "price_summary": "Mac App Store 中国大陆 ¥88、美国 US$11.99 一次性购买。中国大陆天气另选 ¥8/月或 ¥38/年；不买天气也可用系统监控。",
+      "free_tier_limits": "官网直装 7.5 版支持 macOS 13.5+，提供 14 天试用；商店版标注 macOS 14+，不要把官网试用或版本号套到商店版。官网直接购买的现价未核实。",
+      "prices": [
+        {
+          "plan": "中国大陆 Mac App Store",
+          "price": "88",
+          "currency": "CNY",
+          "period": "一次性"
+        },
+        {
+          "plan": "美国 Mac App Store",
+          "price": "11.99",
+          "currency": "USD",
+          "period": "一次性"
+        },
+        {
+          "plan": "天气（中国大陆，可选）",
+          "price": "38",
+          "currency": "CNY",
+          "period": "年",
+          "note": "也可按月付 ¥8。"
+        }
+      ],
+      "features": {
+        "window_switch": {
+          "value": "na"
+        },
+        "menu_hide": {
+          "value": "na"
+        },
+        "menu_search": {
+          "value": "na"
+        },
+        "system_monitor": {
+          "value": "yes",
+          "note": "可监测 CPU、GPU、内存、磁盘和网络；温度、风扇等具体指标依 Mac 硬件而异。"
+        }
+      },
+      "sources": [
+        "https://bjango.com/mac/istatmenus/",
+        "https://register.bjango.com/mac/istatmenus/versionhistory/",
+        "https://apps.apple.com/cn/app/istat-menus-7/id6499559693",
+        "https://apps.apple.com/us/app/istat-menus-7/id6499559693"
+      ]
+    },
+    {
+      "id": "menumeters",
+      "name": "MenuMeters",
+      "official_url": "https://member.ipmu.jp/yuji.tachikawa/MenuMetersElCapitan/",
+      "github_url": "https://github.com/yujitach/MenuMeters",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0",
+      "pricing_model": "免费开源",
+      "latest_release": "2.1.7",
+      "latest_release_date": "2026-10-28",
+      "collected_at": "2026-12-07",
+      "summary": "经典菜单栏监视器的 macOS 移植版，保留 CPU、内存、磁盘和网络的基础读数。",
+      "price_summary": "官方 GitHub 安装包免费，GPL-2.0 开源。",
+      "free_tier_limits": "2.1.7 修复缺少 PPP 组件时的崩溃；维护者建议新系统用户优先试 Stats。老系统兼容请按发行版核对，未做实机测试。",
+      "prices": [],
+      "features": {
+        "window_switch": {
+          "value": "na"
+        },
+        "menu_hide": {
+          "value": "na"
+        },
+        "menu_search": {
+          "value": "na"
+        },
+        "system_monitor": {
+          "value": "yes",
+          "note": "提供 CPU、内存、磁盘活动和网络速率菜单栏计量。"
+        }
+      },
+      "sources": [
+        "https://github.com/yujitach/MenuMeters",
+        "https://github.com/yujitach/MenuMeters/releases/tag/2.1.7",
+        "https://member.ipmu.jp/yuji.tachikawa/MenuMetersElCapitan/releases.html"
+      ]
     }
   ]
 }
