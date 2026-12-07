@@ -15,17 +15,17 @@ test('BaaS quotas, language visibility and cover render on desktop and mobile',a
    await expect(page.locator(`h1 .t-${active}`)).toBeVisible();await expect(page.locator(`h1 .t-${hidden}`)).toBeHidden();
    await expect(page.locator(`h1 .t-${active}`)).toHaveText(lang==='en'?'Backend as a service (BaaS)':'后端即服务（BaaS）');
    const list=page.locator(width===1280?'#matrix':'#card-list');
-   for(const id of ['supabase-cloud','neon-cloud','appwrite-cloud']){
+   for(const id of ['supabase-cloud','neon-cloud','appwrite-cloud','firebase']){
     const row=list.locator(`[data-product-id="${id}"]`);await expect(row).toBeVisible();const name=row.locator(width===1280?'.product-name':'.card-title');
     await expect(name.locator(`.t-${active}`)).toBeVisible();await expect(name.locator(`.t-${hidden}`)).toBeHidden();
-    await expect(name.locator(`.t-${active}`)).toHaveText(id==='neon-cloud'?'Neon Cloud':id==='appwrite-cloud'?'Appwrite Cloud':'Supabase Cloud');
+    await expect(name.locator(`.t-${active}`)).toHaveText(id==='neon-cloud'?'Neon Cloud':id==='appwrite-cloud'?'Appwrite Cloud':id==='firebase'?'Firebase':'Supabase Cloud');
     await row.locator('details summary').click();
    }
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
    await page.evaluate(()=>window.scrollTo(0,0));
    await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(0);
    await page.screenshot({path:`../docs/design/previews/payment-page-baas-${active}-${width}.png`,fullPage:true});
-   for(const id of ['supabase-cloud','neon-cloud','appwrite-cloud']){
+   for(const id of ['supabase-cloud','neon-cloud','appwrite-cloud','firebase']){
     const detail=list.locator(`[data-product-id="${id}"] details`);
     await detail.locator('summary').click();
     await expect(detail).not.toHaveAttribute('open');
@@ -106,5 +106,26 @@ test('Appwrite detail renders all public English and Chinese notes visibly',asyn
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await page.evaluate(()=>window.scrollTo(0,0));await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(0);
   await page.screenshot({path:`../docs/design/previews/payment-page-appwrite-detail-${active}.png`,fullPage:true});
+ }
+});
+
+test('Firebase detail distinguishes free database quota from billing-required services in both languages',async({page})=>{
+ await page.setViewportSize({width:390,height:900});
+ await page.goto('/p/backend-as-a-service/firebase/');
+ for(const lang of ['zh-CN','en']){
+  await page.locator(`[data-lang="${lang}"]`).click();
+  const active=lang==='en'?'en':'zh',hidden=active==='en'?'zh':'en';
+  await expect(page.locator(`h1 .t-${active}`)).toHaveText('Firebase');
+  const notes=page.locator('.feature-row p');await expect(notes).toHaveCount(6);
+  const phrases=active==='en'?['deployed Cloud Functions require Blaze','can be delayed','idle Spark projects','require billing','production use','does not require a payment method']:['部署 Cloud Functions 均需 Blaze','执行有延迟','闲置项目','须启用计费','生产应用','不要求付款方式'];
+  for(let i=0;i<phrases.length;i++){
+   const note=notes.nth(i);await expect(note.locator(`.t-${active}`)).toBeVisible();
+   await expect(note.locator(`.t-${hidden}`)).toBeHidden();
+   await expect(note.locator(`.t-${active}`)).toContainText(phrases[i]);
+  }
+  const limit=page.locator(`.price-panel > .mt-5 p .t-${active}`);
+  await expect(limit).toBeVisible();
+  await expect(limit).toContainText('50,000');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
 });
