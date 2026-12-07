@@ -584,3 +584,18 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 - Inkscape™：[官方品牌页](https://inkscape.org/about/branding/)的双色平面图标，作者 Andrew Michael Fitzsimon，CC BY-SA 3.0。按规则标注产品名称，仅指认官方项目，保持颜色和比例。
 
 原稿、适用许可与转换说明随同站资产分发。scrcpy、wger 和 Inkscape™ 的 WebP 也包含来源及许可元数据。
+
+### Mac 工具、浏览器和录屏应用批次
+
+- [aerospace](https://github.com/nikitabobko/AeroSpace/blob/b48e55336b64eacac7d9170cf6820e2c2040a783/resources/Assets.xcassets/AppIcon.appiconset/icon.png)（MIT）：与上游 README 使用的 Xcode 主应用图标相同。
+- [amethyst](https://github.com/ianyh/Amethyst/blob/447338e93da3e3b45608ac3ea4cd205bba1fe86f/Amethyst/Images.xcassets/AppIcon.appiconset/icon_128x128.png)（MIT）：Xcode 主应用 128px 图标。
+- [keepingyouawake](https://github.com/newmarcel/KeepingYouAwake/blob/3c5e2f0dcca84b6c3c6c330935914e35d06cdee3/KeepingYouAwake/Assets.xcassets/AppIcon.appiconset/mac128.png)（MIT）：官方 1.6.7 的完整咖啡杯应用图标，不用 Launcher 图标或新版单一图层。
+- [loop](https://github.com/MrKai77/Loop/blob/5d72ca42940dc2a36e1d0af57ac63abe244b1c49/assets/graphics/Classic.png)（GPL-3.0）：上游 README 使用的 Classic 应用图标；保留根许可证附带的 Kai Azim 版权通知。
+- [lunar](https://github.com/alin23/Lunar/blob/06950e25747159c81f501a5e4477374abb1d779a/Lunar/Assets.xcassets/AppIcon.appiconset/128.png)（MIT）：Xcode 主应用 128px 图标。
+- [menumeters](https://github.com/yujitach/MenuMeters/blob/3b8d75fd4990b3dc2cb400452917f031b3393505/MenuMetersApp/Assets.xcassets/AppIcon.appiconset/foo.png)（GPL-2.0）：主应用 Xcode 目录登记的 128px 图标，不用 Sparkle 标识。上游源包说明署名 Alex Harper。
+- [openscreen](https://github.com/getopenscreen/openscreen/blob/eb36b98b205b0b28e69935570f72267fd05b689c/icons/icons/png/128x128.png)（MIT）：维护中的 getopenscreen 官方 v2.4.0 桌面包图标；不从旧归档项目或同名产品取图。
+- [rectangle](https://github.com/rxhanson/Rectangle/blob/c021c65d8d52fc4442d61f9b7ef152620953bca2/Rectangle/Assets.xcassets/AppIcon.appiconset/mac128pts1x.png)（MIT）：Xcode 的 Big Sur 回退图标，作者 Giovanni Maria Cusaro；不是新版 Liquid Glass 图标。
+- [vibe-kanban](https://github.com/BloopAI/vibe-kanban/blob/09576b3e6589abe3ee11d090fc1abd506bc39272/crates/tauri-app/icons/128x128.png)（Apache-2.0）：本地 Vibe Kanban Tauri 配置指定的 128px 应用图标，非独立关闭的云服务标志。
+- [zen-browser](https://github.com/zen-browser/desktop/blob/768dca5e829915fe56705e566a5293a2c9926e86/configs/branding/release/logo128.png)（MPL-2.0）：采用 release 品牌目录的 PNG；不混用 Twilight、私密浏览或者 Firefox 图标。
+
+按原比例缩小为 96 px 内 WebP；用浅底 24 px 预览检查辨识度。来源表指向固定版本原图，原稿哈希和许可随素材分发。仅用于指认对应产品，不暗示合作或背书。
