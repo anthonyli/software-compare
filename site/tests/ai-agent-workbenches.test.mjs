@@ -12,11 +12,12 @@ test('agent workbenches separate worktrees, self-managed hosts, managed compute 
   assert.match(data.notes, /不是单个编程 Agent、终端模拟器或 Agent 浏览器.*Git 工作树.*不是系统沙箱/);
   assert.match(en[data.notes], /not a system sandbox/);
   assert.deepEqual(data.features.map(({ key }) => key), keys);
-  assert.deepEqual(data.products.map(({ id }) => id), ['orca','t3-code','conductor']);
+  assert.deepEqual(data.products.map(({ id }) => id), ['orca','t3-code','conductor','paradev']);
   assert.deepEqual(data.products.map(p => keys.map(k => p.features[k].value)), [
     ['yes','yes','yes','yes','unknown','partial'],
     ['yes','yes','yes','yes','no','partial'],
     ['yes','yes','yes','no','paid','partial'],
+    ['yes','yes','yes','paid','paid','partial'],
   ]);
   for (const p of data.products) {
     assert.deepEqual(Object.keys(p.features), keys);
@@ -41,11 +42,12 @@ test('agent workbenches separate worktrees, self-managed hosts, managed compute 
 });
 
 test('agent workbench releases, desktop platforms, agent providers and costs stay scoped', () => {
-  const [orca,t3,conductor] = data.products;
+  const [orca,t3,conductor,paradev] = data.products;
   assert.deepEqual(data.products.map(p => [p.open_source,p.license,p.latest_release,p.latest_release_date,p.platforms]), [
     [true,'MIT','v1.4.273','2026-11-24',['macOS','Windows','Linux']],
     [true,'MIT','v0.1.11','2026-11-20',['macOS','Windows','Linux']],
     [false,'专有许可','0.104.1',null,['macOS']],
+    [true,'MIT','desktop-v2.0.15','2026-12-06',['macOS','Linux']],
   ]);
   assert.match(orca.free_tier_limits, /配对伴侣.*不是手机上的原生执行环境.*单独标为预发布/);
   assert.match(t3.free_tier_limits, /nightly 分开.*接入客户端.*至少一个已配置并登录/);
@@ -55,6 +57,11 @@ test('agent workbench releases, desktop platforms, agent providers and costs sta
   assert.match(conductor.free_tier_limits, /仅确认用于本地工作区.*额度、适用地区未核实.*不等于离线/);
   assert.match(en[conductor.price_summary], /Muse Ember for free in local workspaces.*no separate Meta subscription or Meta API key/);
   assert.match(en[conductor.free_tier_limits], /Quotas and regional availability are unverified.*does not imply offline inference/);
+  assert.match(paradev.price_summary, /无需绑卡.*192 美元\/年.*648 美元\/年.*自己的服务商计费/);
+  assert.match(paradev.free_tier_limits, /Linux x64.*实验版.*无 Windows 桌面/);
+  assert.match(paradev.features.workbench_owned_remote.note, /Pro.*中继.*自有主机.*在线/);
+  assert.match(paradev.features.workbench_managed_compute.note, /Team 和 Ultra.*厂商托管.*电脑关机/);
+  assert.match(paradev.features.workbench_approvals.note, /权限请求.*默认配置较宽松.*不保证逐项审批/);
 });
 
 test('AI category wiring, features, source notes and cover are bilingual', () => {
