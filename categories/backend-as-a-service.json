@@ -232,6 +232,77 @@
         "https://appwrite.io/docs/advanced/security/backups",
         "https://appwrite.io/terms"
       ]
+    },
+    {
+      "id": "firebase",
+      "name": "Firebase",
+      "official_url": "https://firebase.google.com/pricing",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "price_summary": "Google 托管应用后端：提供登录、Firestore、文件存储和云函数。常规认证与 Firestore 可免绑卡起步，存储和部署函数需 Blaze。",
+      "prices": [
+        {
+          "plan": "Spark 免费方案",
+          "price": "0",
+          "currency": "USD",
+          "period": "月",
+          "note": "无需付款方式。常规认证和 Firestore Standard 有免费额度；不包含 Cloud Storage、部署 Cloud Functions 或手机号短信认证。"
+        },
+        {
+          "plan": "Blaze 按量方案",
+          "price": null,
+          "currency": "USD",
+          "period": null,
+          "note": "关联带付款方式的 Cloud Billing；各服务分别计量，免费用量不等于免绑卡。手机号认证按发送的短信收费。"
+        }
+      ],
+      "free_tier_limits": "Firestore Standard 每项目仅一个数据库享免费额度：1 GiB 是存储容量，每月出站 10 GiB。每日读 50,000、写 20,000、删 20,000，约在美国太平洋时间午夜重置。这里比较普通 Firebase 项目，不包括资格受限的 Google Cloud Starter Tier；未创建项目或实测。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-07",
+      "summary": "Google 托管应用后端：提供登录、Firestore、文件存储和云函数。常规认证与 Firestore 可免绑卡起步，存储和部署函数需 Blaze。",
+      "features": {
+        "free_quota": {
+          "value": "partial",
+          "note": "Spark 支持常规认证和 Firestore Standard；Cloud Storage（含默认存储桶）与部署 Cloud Functions 均需 Blaze，即使实际使用量在免收费额度内。"
+        },
+        "overage": {
+          "value": "partial",
+          "note": "Spark 超限可停用对应服务，不自动收超额费；Blaze 按量计费。普通预算提醒不会停服务；支出控制仍在预览，仅覆盖指定服务且执行有延迟，期间超额照常计费。"
+        },
+        "always_on": {
+          "value": "unknown",
+          "note": "未核实 Spark 对闲置项目持续在线的承诺；用量达到上限导致停用是另一项限制。"
+        },
+        "managed_backups": {
+          "value": "no",
+          "note": "Firestore 的托管备份、恢复和时间点恢复（PITR）不含免费使用额度，须启用计费。"
+        },
+        "commercial": {
+          "value": "partial",
+          "note": "官方列明部分免费功能可用于生产应用；具体 Firebase 服务适用各自条款，不等于免费功能全面商用、无地域限制或包含服务保障。"
+        },
+        "no_card": {
+          "value": "yes",
+          "note": "Spark 不要求付款方式。使用需要 Blaze 的功能前，必须关联带付款方式的 Cloud Billing。"
+        }
+      },
+      "sources": [
+        "https://firebase.google.com/pricing",
+        "https://firebase.google.com/docs/projects/billing/firebase-pricing-plans",
+        "https://firebase.google.com/docs/firestore/pricing",
+        "https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024",
+        "https://firebase.google.com/docs/projects/billing/spend-caps",
+        "https://firebase.google.com/terms",
+        "https://docs.cloud.google.com/docs/starter-tier"
+      ]
     }
   ]
 }

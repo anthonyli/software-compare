@@ -1,7 +1,7 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
 const c=read('categories/backend-as-a-service.json'),en=read('site/src/i18n/content-en.json'),p=c.products[0];
-test('BaaS has three sourced bilingual Cloud entries',()=>{assert.equal(c.products.length,3);assert.equal(p.id,'supabase-cloud');assert.equal(p.open_source,false);assert.deepEqual(Object.keys(p.features).sort(),c.features.map(f=>f.key).sort());assert.equal(c.features.length,6);assert.equal(p.collected_at,'2026-11-16');assert.equal(p.sources.length,8);const strings=v=>typeof v==='string'?[v]:v&&typeof v==='object'?Object.values(v).flatMap(strings):[];for(const s of strings(c).filter(s=>/[\u4e00-\u9fff]/.test(s)))assert(en[s],s);assert.doesNotMatch(p.summary,/首批仅收录/);});
+test('BaaS has four sourced bilingual Cloud entries',()=>{assert.equal(c.products.length,4);assert.equal(p.id,'supabase-cloud');assert.equal(p.open_source,false);assert.deepEqual(Object.keys(p.features).sort(),c.features.map(f=>f.key).sort());assert.equal(c.features.length,6);assert.equal(p.collected_at,'2026-11-16');assert.equal(p.sources.length,8);const strings=v=>typeof v==='string'?[v]:v&&typeof v==='object'?Object.values(v).flatMap(strings):[];for(const s of strings(c).filter(s=>/[\u4e00-\u9fff]/.test(s)))assert(en[s],s);assert.doesNotMatch(p.summary,/首批仅收录/);});
 test('Supabase distinguishes project capacity, shared quotas and paid compute',()=>{assert.match(p.features.free_quota.note,/Owner或Admin.*暂停项目不计.*每项目500MB.*组织共享.*每月5GB.*5GB.*仅适用Storage/);assert.match(p.free_tier_limits,/不是每月新增容量.*500,000.*200万.*200/);assert.match(p.features.overage.note,/402.*不是自动.*Compute Hours不受Spend Cap/);assert.equal(p.prices[1].price,'25');assert.match(p.prices[1].note,/不是所有项目打包USD25/);});
 test('Supabase availability backups and unknown eligibility remain explicit',()=>{assert.equal(p.features.always_on.value,'no');assert.match(p.features.always_on.note,/一周/);assert.equal(p.features.managed_backups.value,'no');assert.match(p.features.managed_backups.note,/不包含Storage/);assert.equal(p.features.commercial.value,'unknown');assert.equal(p.features.no_card.value,'unknown');assert.match(p.free_tier_limits,/未开户、绑卡、创建项目、调用服务或实测/);});
 
@@ -31,4 +31,15 @@ test('Appwrite separates shared compute, freezing, inactivity deletion and unkno
  assert.match(a.features.overage.note,/只读.*跨账期持续.*不能购买额外/);
  assert.match(a.features.always_on.note,/7天.*Console开发活动.*90天.*全部资源.*邮件/);
  assert.equal(a.features.managed_backups.value,'no');assert.equal(a.features.commercial.value,'unknown');assert.equal(a.features.no_card.value,'unknown');assert.match(a.free_tier_limits,/15分钟.*仅指构建.*共用每月100 GB-hours/);
+});
+
+test('Firebase separates no-card Spark from metered Blaze and scoped spending controls',()=>{
+ const f=c.products.find(p=>p.id==='firebase');assert(f);assert.equal(f.open_source,false);assert.equal(f.github_url,null);
+ assert.deepEqual(Object.keys(f.features),c.features.map(x=>x.key));
+ assert.equal(f.prices[0].price,'0');assert.equal(f.prices[1].price,null);
+ assert.match(f.free_tier_limits,/仅一个数据库.*1 GiB.*每月出站 10 GiB.*每日读 50,000、写 20,000、删 20,000/);
+ assert.match(f.features.free_quota.note,/默认存储桶.*部署 Cloud Functions 均需 Blaze/);
+ assert.match(f.features.overage.note,/仅覆盖指定服务且执行有延迟.*超额照常计费/);
+ assert.equal(f.features.no_card.value,'yes');assert.equal(f.features.managed_backups.value,'no');assert.equal(f.features.always_on.value,'unknown');
+ assert(f.sources.includes('https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024'));
 });
