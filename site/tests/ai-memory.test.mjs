@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const root=new URL('../../',import.meta.url);
 const c=JSON.parse(fs.readFileSync(new URL('categories/ai-memory.json',root)));
 const read=id=>JSON.parse(fs.readFileSync(new URL(`site/src/i18n/${id}.json`,root)));
-const en={...read('content-en'),...read('public-content-en')};
+const en={...read('content-en'),...read('public-content-en'),...read('taosheng-license-en')};
 const strings=v=>typeof v==='string'?[v]:v&&typeof v==='object'?Object.values(v).flatMap(strings):[];
 test('AI memory tools have complete sourced feature rows and translations',()=>{
  assert.deepEqual(c.products.map(p=>p.id),['taosheng','omi','screenpipe','auday','fanear']);
