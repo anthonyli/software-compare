@@ -39,16 +39,16 @@
       "platforms": [
         "Android"
       ],
-      "open_source": true,
-      "license": "MIT",
-      "pricing_model": "开源软件；模型服务另计",
+      "open_source": false,
+      "license": "FSL-1.1-MIT",
+      "pricing_model": "源码可见；模型服务另计",
       "summary": "安卓语音生活记录助手：持续收音、转写和声纹区分，整理待办并按原话检索记忆。",
-      "price_summary": "MIT 代码可免费使用；云转写、大模型、存储和推送服务可能另收费，模型与原生组件另有许可。",
+      "price_summary": "已核对 v0.8.2：v0.3.1 及之前为 MIT；此后各版本先用 FSL-1.1-MIT，发布满两年后额外获得 MIT 许可。FSL 限制竞争性用途，不等于禁止一切商业使用。云转写、大模型、存储和推送服务可能另收费，第三方模型与组件许可另核。",
       "prices": [],
       "free_tier_limits": "需 Android 10+、arm64；不是原生 Mac 应用。早期验证版，后台稳定性依机型。支持本地 SenseVoice 与局域网模型，但云转写/LLM、推送和云备份会发送所需数据；不能概括为任何配置都不出设备。录音前告知并取得所需同意，核对保存期限；未实测。",
       "github_stars": null,
-      "latest_release": null,
-      "latest_release_date": null,
+      "latest_release": "v0.8.2",
+      "latest_release_date": "2026-12-06 11:40",
       "maintenance_status": null,
       "features": {
         "continuous_audio": {
@@ -78,7 +78,9 @@
       },
       "sources": [
         "https://github.com/0xCoach/TaoSheng",
-        "https://github.com/0xCoach/TaoSheng/blob/main/LICENSE",
+        "https://github.com/0xCoach/TaoSheng/releases/tag/v0.8.2",
+        "https://github.com/0xCoach/TaoSheng/blob/c1f25f2cb1eaf63cccb14c15f977e39210e60b0b/LICENSE.md",
+        "https://github.com/0xCoach/TaoSheng/blob/c1f25f2cb1eaf63cccb14c15f977e39210e60b0b/NOTICE.md",
         "https://github.com/0xCoach/TaoSheng/blob/main/README.md"
       ],
       "collected_at": "2026-11-14"

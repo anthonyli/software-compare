@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import taoShengLicenseEn from "./taosheng-license-en.json" with { type: "json" };
 import macDisplayControlsEn from "./mac-display-controls-en.json" with { type: "json" };
 import macWindowLayoutsEn from "./mac-window-layouts-en.json" with { type: "json" };
 import macKeepAwakeEn from "./mac-keep-awake-en.json" with { type: "json" };
@@ -24,7 +25,7 @@ export * from "./labels";
 const CONTENT = contentEn as Record<string, string>;
 // Explicit, reviewed translations keyed by the already-cleaned public text.
 // Never recover a translation using an unclean source: it may reintroduce removed material.
-const PUBLIC_CONTENT: Record<string, string> = { ...publicContentEn, ...macUtilitiesEn, ...macDisplayControlsEn, ...macWindowLayoutsEn, ...macKeepAwakeEn, ...screenRecordersEn };
+const PUBLIC_CONTENT: Record<string, string> = { ...publicContentEn, ...macUtilitiesEn, ...macDisplayControlsEn, ...macWindowLayoutsEn, ...macKeepAwakeEn, ...screenRecordersEn, ...taoShengLicenseEn };
 
 const byZh: Record<string, string> = {};
 for (const rec of Object.values(categoryNames)) byZh[rec.zh] = rec.en;
