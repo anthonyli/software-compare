@@ -1,0 +1,173 @@
+{
+  "category_slug": "mac-keep-awake",
+  "category_name_zh": "Mac 防休眠",
+  "collected_at": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "notes": "屏幕熄灭与系统休眠不是一回事；合盖能否继续运行也取决于 Mac 型号、供电和外接设备。",
+  "features": [
+    {
+      "key": "timed_awake",
+      "label": "定时防休眠"
+    },
+    {
+      "key": "display_sleep",
+      "label": "允许屏幕单独休眠"
+    },
+    {
+      "key": "app_trigger",
+      "label": "按应用或进程触发"
+    },
+    {
+      "key": "automation",
+      "label": "支持自动化"
+    },
+    {
+      "key": "closed_lid",
+      "label": "合盖后继续运行"
+    }
+  ],
+  "products": [
+    {
+      "id": "keepingyouawake",
+      "name": "KeepingYouAwake",
+      "official_url": "https://github.com/newmarcel/KeepingYouAwake",
+      "github_url": "https://github.com/newmarcel/KeepingYouAwake",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "price_summary": "官方安装包免费，项目采用 MIT 许可证。",
+      "free_tier_limits": "官网说明适用于桌面 Mac 和打开屏幕的 MacBook；不能把它当作合盖防休眠工具。",
+      "prices": [],
+      "latest_release": "1.6.8",
+      "latest_release_date": "2025-09-12",
+      "collected_at": "2026-12-07",
+      "summary": "轻量菜单栏工具，按预设时长或一直保持 Mac 唤醒。",
+      "features": {
+        "timed_awake": {
+          "value": "yes",
+          "note": "可设置预设时长或持续运行到手动关闭。"
+        },
+        "display_sleep": {
+          "value": "unknown",
+          "note": "官方说明未核实独立的屏幕休眠开关。"
+        },
+        "app_trigger": {
+          "value": "unknown"
+        },
+        "automation": {
+          "value": "yes",
+          "note": "支持项目文档列出的 URL 调用。"
+        },
+        "closed_lid": {
+          "value": "no",
+          "note": "官方明确限定 MacBook 开盖使用。"
+        }
+      },
+      "sources": [
+        "https://github.com/newmarcel/KeepingYouAwake",
+        "https://github.com/newmarcel/KeepingYouAwake/releases/tag/1.6.8",
+        "https://github.com/newmarcel/KeepingYouAwake/releases"
+      ]
+    },
+    {
+      "id": "amphetamine",
+      "name": "Amphetamine",
+      "official_url": "https://apps.apple.com/us/app/amphetamine/id937984704",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "专有",
+      "pricing_model": "完全免费",
+      "price_summary": "美国 Mac App Store 标为免费。",
+      "free_tier_limits": "商店标注 macOS 10.11+，部分功能需要较新系统；近期 macOS 上的实机兼容性未验证。",
+      "prices": [],
+      "latest_release": "5.3.2",
+      "latest_release_date": "2023-11-10",
+      "collected_at": "2026-12-07",
+      "summary": "支持定时、下载、应用和条件触发，适合需要自动管理唤醒的场景。",
+      "features": {
+        "timed_awake": {
+          "value": "yes",
+          "note": "可无限期、按时长或到指定时间结束。"
+        },
+        "display_sleep": {
+          "value": "yes",
+          "note": "每次唤醒会话可允许或阻止显示器休眠。"
+        },
+        "app_trigger": {
+          "value": "yes",
+          "note": "可在应用运行时保持唤醒；Apple silicon 的部分进程识别需要额外脚本。"
+        },
+        "automation": {
+          "value": "yes",
+          "note": "内置条件触发；商店也列出 AppleScript。"
+        },
+        "closed_lid": {
+          "value": "partial",
+          "note": "提供合盖模式；Apple silicon 电源切换可能需要另装 Power Protect 脚本及配置。"
+        }
+      },
+      "sources": [
+        "https://apps.apple.com/us/app/amphetamine/id937984704",
+        "https://apps.apple.com/us/mac/story/id1470456860"
+      ]
+    },
+    {
+      "id": "lungo",
+      "name": "Lungo",
+      "official_url": "https://sindresorhus.com/lungo",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "专有",
+      "pricing_model": "买断",
+      "price_summary": "官网标价 4 美元一次性购买，地区实际价格以商店为准。",
+      "free_tier_limits": "当前版本需要 macOS 26+；官方另提供部分旧系统的历史版本，不是当前版免费档。",
+      "prices": [
+        {
+          "plan": "美国 Mac App Store",
+          "price": "4",
+          "currency": "USD",
+          "period": "一次性"
+        }
+      ],
+      "latest_release": null,
+      "latest_release_date": null,
+      "collected_at": "2026-12-07",
+      "summary": "菜单栏一键切换防休眠，支持预设时长、快捷键和系统快捷指令。",
+      "features": {
+        "timed_awake": {
+          "value": "yes",
+          "note": "内置时长预设；自定义时长可通过快捷指令。"
+        },
+        "display_sleep": {
+          "value": "yes",
+          "note": "可让显示器正常休眠而电脑继续运行。"
+        },
+        "app_trigger": {
+          "value": "partial",
+          "note": "没有内置应用触发规则；可自行用快捷指令自动化。"
+        },
+        "automation": {
+          "value": "yes",
+          "note": "支持系统快捷指令和 URL 调用。"
+        },
+        "closed_lid": {
+          "value": "partial",
+          "note": "开发者说明合盖只在接电源和外接显示器时有效。"
+        }
+      },
+      "sources": [
+        "https://sindresorhus.com/lungo",
+        "https://sindresorhus.com/lungo#frequently-asked-questions"
+      ]
+    }
+  ]
+}
