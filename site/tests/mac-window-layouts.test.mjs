@@ -5,12 +5,17 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const category = JSON.parse(read('../../categories/mac-window-layouts.json'));
 const english = JSON.parse(read('../src/i18n/mac-window-layouts-en.json'));
 test('manual tiling, automatic reflow and the radial picker are distinct', () => {
-  const [rectangle, amethyst, loop] = category.products;
-  assert.deepEqual(category.products.map((p) => p.id), ['rectangle', 'amethyst', 'loop']);
+  const [rectangle, amethyst, loop, aerospace, magnet] = category.products;
+  assert.deepEqual(category.products.map((p) => p.id), ['rectangle', 'amethyst', 'loop', 'aerospace', 'magnet']);
   assert.equal(rectangle.features.dynamic_tiling.value, 'no');
   assert.equal(amethyst.features.dynamic_tiling.value, 'yes');
   assert.equal(loop.features.radial_picker.value, 'yes');
   assert.equal(loop.features.dynamic_tiling.value, 'unknown');
+  assert.equal(aerospace.features.dynamic_tiling.value, 'yes');
+  assert.match(aerospace.latest_release, /Beta$/);
+  assert.equal(magnet.features.dynamic_tiling.value, 'unknown');
+  assert.equal(magnet.open_source, false);
+  assert.deepEqual(magnet.prices.map(p => [p.currency, p.price]), [['CNY', '49'], ['USD', '4.99']]);
   for (const p of category.products) {
     assert.deepEqual(Object.keys(p.features), category.features.map((f) => f.key));
     assert.ok(p.sources.length >= 2);
