@@ -844,6 +844,69 @@
         "https://cloud.google.com/terms/starter-tier-additional-terms-of-service",
         "https://cloud.google.com/blog/topics/developers-practitioners/the-starter-tier-for-google-ai-studio-explained"
       ]
+    },
+    {
+      "id": "koyeb",
+      "name": "Koyeb",
+      "official_url": "https://www.koyeb.com/pricing",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "按量付费",
+      "price_summary": "新用户部署需选择付费方案。Pro 起价 USD 29/月，含 USD 10 计算额度，超出按量计费；旧 Starter 组织的免费实例不等于新用户免费档。",
+      "prices": [
+        {
+          "plan": "Pro 月付方案",
+          "price": "29",
+          "currency": "USD",
+          "period": "月",
+          "note": "含 USD 10 计算额度；计算按秒计量，超出额度另计。税费和其他用量按账单规则处理。"
+        }
+      ],
+      "free_tier_limits": "官方迁移 FAQ 表明旧 Starter 组织可继续使用原方案。旧免费 Web 实例每组织 1 个，512 MB 内存、0.1 vCPU、2 GB SSD，限法兰克福或华盛顿特区单区域；闲置 1 小时缩至零，不支持持久卷或后台 Worker。未开户、绑卡、部署或实测。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-07",
+      "summary": "通过 Git 或容器部署静态站点、动态 Web 应用及 API，另可运行后台服务。当前新开通部署以付费方案为起点。",
+      "features": {
+        "static_hosting": {
+          "value": "yes",
+          "note": "支持部署静态和动态网站，作为 Web 服务运行，不是面向新账户的永久免费静态站套餐。"
+        },
+        "build_limits": {
+          "value": "partial",
+          "note": "支持 Git 自动构建和 Docker；Pro 列 5 个并发构建，不等于每月赠送构建分钟，独立分钟额度未核实。"
+        },
+        "functions": {
+          "value": "partial",
+          "note": "支持 Web/API 容器和后台 Worker 服务，按实例运行，不当作独立的函数调用免费额度；旧免费实例不能作 Worker。"
+        },
+        "commercial": {
+          "value": "partial",
+          "note": "官方将 Pro 定位为生产应用方案，旧免费实例推荐用于测试和个人项目，不建议用于生产；不把建议表述成已确认的商用禁令。"
+        },
+        "overage": {
+          "value": "yes",
+          "note": "付费计算按秒计量。价目表列出站费率 USD 0.04/GB，计费 FAQ 仍写暂未收取出站费；自定义域名配额口径也有差异，现账单未核实。"
+        },
+        "card_required": {
+          "value": "yes",
+          "note": "新用户部署要求有效付款方式和付费方案。计费 FAQ 说明验卡有 USD 29 预授权，另外按剩余账期收取已选方案费用；预授权不是订阅收费。"
+        }
+      },
+      "sources": [
+        "https://www.koyeb.com/pricing",
+        "https://www.koyeb.com/blog/koyeb-is-joining-mistral-ai-to-build-the-future-of-ai-infrastructure",
+        "https://www.koyeb.com/docs/faqs/pricing",
+        "https://www.koyeb.com/docs/reference/instances",
+        "https://www.koyeb.com/docs/reference/services",
+        "https://www.koyeb.com/docs/build-and-deploy"
+      ]
     }
   ]
 }

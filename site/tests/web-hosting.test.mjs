@@ -1,7 +1,7 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
 const c=read('categories/web-hosting.json'),en=read('site/src/i18n/content-en.json'),[v,f]=c.products;
-test('website deployment has thirteen sourced complete bilingual products',()=>{assert.deepEqual(c.products.map(p=>p.id),['vercel','cloudflare-pages','render','netlify','cloudflare-workers','firebase-hosting','railway','digitalocean-app-platform','aws-amplify-hosting','github-pages','firebase-app-hosting','coolify','google-ai-studio-starter-tier']);for(const p of c.products){assert.deepEqual(Object.keys(p.features).sort(),c.features.map(f=>f.key).sort());assert.equal(p.collected_at,({'cloudflare-workers':'2026-11-17','firebase-hosting':'2026-11-22','railway':'2026-11-22','digitalocean-app-platform':'2026-11-22','aws-amplify-hosting':'2026-11-22','github-pages':'2026-11-22','firebase-app-hosting':'2026-11-25','coolify':'2026-12-07','google-ai-studio-starter-tier':'2026-12-07'})[p.id]||'2026-11-16');assert(p.sources.length>=4);assert.match(p.free_tier_limits,/未开户、绑卡、部署或实测/);}const strings=v=>typeof v==='string'?[v]:v&&typeof v==='object'?Object.values(v).flatMap(strings):[];for(const s of strings(c).filter(s=>/[\u4e00-\u9fff]/.test(s)))assert(en[s],s);});
+test('website deployment has fourteen sourced complete bilingual products',()=>{assert.deepEqual(c.products.map(p=>p.id),['vercel','cloudflare-pages','render','netlify','cloudflare-workers','firebase-hosting','railway','digitalocean-app-platform','aws-amplify-hosting','github-pages','firebase-app-hosting','coolify','google-ai-studio-starter-tier','koyeb']);for(const p of c.products){assert.deepEqual(Object.keys(p.features).sort(),c.features.map(f=>f.key).sort());assert.equal(p.collected_at,({'cloudflare-workers':'2026-11-17','firebase-hosting':'2026-11-22','railway':'2026-11-22','digitalocean-app-platform':'2026-11-22','aws-amplify-hosting':'2026-11-22','github-pages':'2026-11-22','firebase-app-hosting':'2026-11-25','coolify':'2026-12-07','google-ai-studio-starter-tier':'2026-12-07','koyeb':'2026-12-07'})[p.id]||'2026-11-16');assert(p.sources.length>=4);assert.match(p.free_tier_limits,/未开户、绑卡、部署或实测/);}const strings=v=>typeof v==='string'?[v]:v&&typeof v==='object'?Object.values(v).flatMap(strings):[];for(const s of strings(c).filter(s=>/[\u4e00-\u9fff]/.test(s)))assert(en[s],s);});
 test('Hobby scope, quota periods and overage are distinct from paid Pro',()=>{assert.equal(v.features.card_required.value,'unknown');assert.equal(v.features.commercial.value,'partial');assert.match(v.features.commercial.note,/个人或非商业.*personal or non-commercial/);assert.match(v.features.overage.note,/30天.*7天.*自动按量计费/);assert.match(v.features.functions.note,/每月.*4小时.*360GB/);assert.equal(v.prices[1].price,'20');assert.match(v.prices[1].note,/额外部署席位.*超抵扣/);});
 test('Pages free static requests do not imply unlimited builds or Functions',()=>{assert.equal(f.features.card_required.value,'no');assert.equal(f.features.commercial.value,'unknown');assert.match(f.features.build_limits.note,/每月500.*1个并发.*20分钟/);assert.match(f.features.functions.note,/共享每天10万.*UTC零点/);assert.match(f.features.static_hosting.note,/不调用Functions/);assert.match(f.features.overage.note,/fail open.*fail closed/);assert.match(f.free_tier_limits,/2万文件.*25MiB/);});
 
@@ -183,4 +183,17 @@ test('Google AI Studio Starter Tier scopes eligible no-card hosting and does not
  const fn=source.slice(source.indexOf('export function cleanPublicText'),source.indexOf('export function parseCurrency')).replace('export function','function').replace('(input: string | null | undefined): string','(input)');
  const clean=new Function(leak+fn+';return cleanPublicText;')();
  for(const raw of [p.summary,p.price_summary,p.free_tier_limits,...p.prices.flatMap(r=>[r.plan,r.note]),...Object.values(p.features).map(x=>x.note)])assert(en[clean(raw)],raw);
+});
+
+test('Koyeb separates new paid deployment, existing free instance, verification hold and disputed fees',()=>{
+ const p=c.products.find(p=>p.id==='koyeb');assert(p);assert.equal(p.pricing_model,'按量付费');assert.equal(p.prices[0].price,'29');
+ assert.match(p.price_summary,/新用户部署需选择付费方案.*USD 10 计算额度.*旧 Starter/);
+ assert.match(p.free_tier_limits,/每组织 1 个.*512 MB.*0\.1 vCPU.*2 GB SSD.*闲置 1 小时.*不支持持久卷/);
+ assert.equal(p.features.card_required.value,'yes');assert.match(p.features.card_required.note,/USD 29 预授权.*另.*预授权不是订阅收费/);
+ assert.match(p.features.overage.note,/USD 0\.04\/GB.*暂未收取出站费.*未核实/);
+ const source=fs.readFileSync(new URL('../src/lib/display.ts',import.meta.url),'utf8');
+ const leak=source.slice(source.indexOf('const LEAK ='),source.indexOf('export const PRICE_CAVEAT'));
+ const fn=source.slice(source.indexOf('export function cleanPublicText'),source.indexOf('export function parseCurrency')).replace('export function','function').replace('(input: string | null | undefined): string','(input)');
+ const clean=new Function(leak+fn+';return cleanPublicText;')();
+ for(const raw of [p.summary,p.price_summary,p.free_tier_limits,...p.prices.flatMap(r=>[r.plan,r.note]),...Object.values(p.features).map(x=>x.note)]){assert(en[clean(raw)],raw);assert.doesNotMatch(en[clean(raw)],/[\u4e00-\u9fff]/);}
 });

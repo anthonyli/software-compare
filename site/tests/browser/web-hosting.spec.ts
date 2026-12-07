@@ -183,3 +183,21 @@ test('Google AI Studio Starter Tier shows eligibility and hosting limits in both
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
 });
+
+test('Koyeb distinguishes paid onboarding from legacy free instances in both languages',async({page})=>{
+ await page.setViewportSize({width:390,height:900});
+ await page.goto('/c/web-hosting/');
+ await expect(page.locator('#card-list [data-product-id="koyeb"]')).toBeVisible();
+ await page.goto('/p/web-hosting/koyeb/');
+ for(const lang of ['zh-CN','en']){
+  await page.locator(`[data-lang="${lang}"]`).click();
+  const english=lang==='en',active=english?'en':'zh';
+  await expect(page.locator(`h1 .t-${active}`)).toBeVisible();
+  await expect(page.locator(`h1 .t-${active}`)).toHaveText('Koyeb');
+  const notes=page.locator('.feature-row p');await expect(notes).toHaveCount(6);
+  await expect(notes.nth(4).locator(`.t-${active}`)).toContainText(english?'outbound traffic is not yet charged':'暂未收取出站费');
+  await expect(notes.nth(5).locator(`.t-${active}`)).toContainText(english?'USD 29 verification hold':'USD 29 预授权');
+  await expect(page.locator(`.price-panel > .mt-5 p .t-${active}`)).toContainText(english?'one idle hour':'闲置 1 小时');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ }
+});
