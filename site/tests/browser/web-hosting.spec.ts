@@ -201,3 +201,20 @@ test('Koyeb distinguishes paid onboarding from legacy free instances in both lan
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
 });
+
+test('Dokploy shows open-core scope and separate cloud prices in both languages',async({page})=>{
+ await page.setViewportSize({width:390,height:900});await page.goto('/c/web-hosting/');
+ await expect(page.locator('#card-list [data-product-id="dokploy"]')).toBeVisible();
+ await page.goto('/p/web-hosting/dokploy/');
+ for(const lang of ['zh-CN','en']){
+  await page.locator(`[data-lang="${lang}"]`).click();
+  const english=lang==='en',active=english?'en':'zh';
+  await expect(page.locator(`h1 .t-${active}`)).toBeVisible();
+  await expect(page.locator(`h1 .t-${active}`)).toHaveText('Dokploy');
+  const notes=page.locator('.feature-row p');await expect(notes).toHaveCount(6);
+  await expect(notes.nth(3).locator(`.t-${active}`)).toContainText(english?'commercial agreement for production use':'生产使用需商业协议');
+  await expect(notes.nth(4).locator(`.t-${active}`)).toContainText(english?'2 TB of monthly outbound transfer':'每月 2 TB 出站');
+  await expect(page.locator('body')).toContainText('19.99');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ }
+});

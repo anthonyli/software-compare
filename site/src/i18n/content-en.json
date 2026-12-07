@@ -4309,5 +4309,21 @@
   "按实例运行，不当作独立的函数调用免费额度": "Web/API containers and background Workers run as services, not against a separate no-cost function-call allowance. The legacy free instance cannot run a Worker.",
   "官方将 Pro 定位为生产应用方案，旧免费实例推荐用于测试和个人项目，不建议用于生产；不把建议表述成已确认的商用禁令。": "Pro is listed for production apps. The legacy free instance is recommended for testing and hobby projects rather than production; that recommendation is not treated as a confirmed prohibition on commercial use.",
   "付费计算按秒计量。价目表列出站费率 USD 0.04/GB，计费 FAQ 仍写暂未收取出站费；自定义域名配额口径也有差异，现账单未核实。": "Paid compute is metered by the second. The pricing page lists USD 0.04/GB for outbound transfer, while the billing FAQ says outbound traffic is not yet charged. Custom-domain allowances also differ across the sources; current billing was not tested.",
-  "新用户部署要求有效付款方式和付费方案。计费 FAQ 说明验卡有 USD 29 预授权，另外按剩余账期收取已选方案费用；预授权不是订阅收费。": "New users need a valid payment method and a paid plan to deploy. The billing FAQ describes a USD 29 verification hold and a separate prorated plan charge; the hold is not the subscription charge."
+  "新用户部署要求有效付款方式和付费方案。计费 FAQ 说明验卡有 USD 29 预授权，另外按剩余账期收取已选方案费用；预授权不是订阅收费。": "New users need a valid payment method and a paid plan to deploy. The billing FAQ describes a USD 29 verification hold and a separate prorated plan charge; the hold is not the subscription charge.",
+  "Apache-2.0（核心）／DSAL 1.0（专有模块）": "Apache-2.0 (core) / DSAL 1.0 (proprietary modules)",
+  "自托管核心免费，服务器自备。Connect 管理面板起价 USD 4.50/台/月，服务器另计；Cloud 含托管服务器，Hobby 起价 USD 19.99/台/月，不需另购 Connect。": "The self-hosted core is free; bring your own server. Connect starts at USD 4.50 per server per month for the hosted dashboard only. Cloud includes the server; Hobby starts at USD 19.99 per server per month and does not require Connect.",
+  "自托管核心": "Self-hosted core",
+  "无平台订阅，服务器和备份资源自备。": "No platform subscription; provide your own server and backup resources.",
+  "Connect 自备服务器": "Connect, bring your own server",
+  "Hobby 每台起价，只含管理面板。": "Starting Hobby price per connected server; hosted dashboard only.",
+  "Cloud Hobby 托管服务器": "Cloud Hobby managed server",
+  "每台月费，含 1 vCPU、2 GB 内存、50 GB 磁盘及每月 2 TB 出站。": "Monthly per server; includes 1 vCPU, 2 GB RAM, 50 GB of disk, and 2 TB of monthly outbound transfer.",
+  "免费的是可自托管核心，不包含服务器、托管面板或企业模块的生产许可。自备服务器的运维与备份由用户安排；Cloud 试用条件未核实。未开户、绑卡、部署或实测。": "The free offer is the self-hosted core; it does not include a server, a hosted dashboard, or production rights for enterprise modules. For your own servers, arrange maintenance and backups yourself. Cloud trial terms were not verified. No account setup, payment, deployment or hands-on testing was performed.",
+  "用 Docker 和 Traefik 部署网站、应用、数据库与 Compose 服务，可自托管，也可使用厂商托管面板或购买包含服务器的方案。": "Deploy sites, apps, databases and Compose services with Docker and Traefik. Self-host, use the vendor's hosted dashboard, or buy a plan that includes a server.",
+  "静态构建类型使用 Nginx 容器发布，可配置域名与 HTTPS；不是额外免费赠送的 CDN。": "The static build type serves files in an Nginx container and supports domains and HTTPS; it is not an extra free CDN.",
+  "支持 Dockerfile、Railpack 等构建方式，可用独立构建机。构建资源取决于服务器，不是每月赠送的构建分钟。": "Supports Dockerfile and Railpack builds and can use a separate build server. Build capacity depends on the server, not a monthly build-minute allowance.",
+  "通过容器运行应用和任务，不提供独立于服务器的按调用函数免费额度。": "Apps and jobs run in containers; there is no server-independent free allowance for function invocations.",
+  "自托管核心 Apache-2.0 可用于商业部署；专有目录采用 DSAL 1.0，其生产使用需商业协议，不能当作开源企业功能。": "The Apache-2.0 self-hosted core supports commercial deployment. Proprietary directories use DSAL 1.0 and require a commercial agreement for production use; those enterprise features are not open source.",
+  "Connect 另接服务器按方案计费，自备机的计算及流量由服务商结算。Cloud Hobby 每台含每月 2 TB 出站，超出 USD 0.03/GB。": "Extra Connect servers are charged under the plan, and your provider bills compute and transfer for servers you bring. Cloud Hobby includes 2 TB of monthly outbound transfer per server, then USD 0.03 per GB.",
+  "自托管核心无需向 Dokploy 提交付款方式。托管服务器需先付款；云试用的付款方式要求未核实。": "No payment method is required by Dokploy for the self-hosted core. Managed servers require payment before provisioning; Cloud trial payment requirements were not verified."
 }
