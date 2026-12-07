@@ -10,16 +10,16 @@ const catalogPath = /^\/p\/[a-z0-9-]+\/[a-z0-9-]+\/$/;
 let catalog;
 
 async function getIndex(assets, origin) {
-  if (catalog?.origin === origin && catalog.expires > Date.now()) return catalog.index;
+  if (catalog?.origin === origin && catalog.expires > Date.now()) return catalog;
   // Fetch the same versioned public artifact that powers the browser search.
   // Do not pass through caller headers or store query strings.
   const result = await assets.fetch(new Request(new URL('/search-index.json', origin)));
   if (!result.ok) throw new Error('Catalog unavailable');
-  const { products } = await result.json();
+  const { products, workflow_tasks } = await result.json();
   if (!Array.isArray(products)) throw new Error('Invalid catalog');
   const index = prepareSearchIndex(products.filter(p => typeof p?.name === 'string' && catalogPath.test(p.href)));
-  catalog = { index, origin, expires: Date.now() + 60_000 };
-  return index;
+  catalog = { index, workflowTasks: Array.isArray(workflow_tasks) ? workflow_tasks : [], origin, expires: Date.now() + 60_000 };
+  return catalog;
 }
 
 const toolInput = z.object({
@@ -55,16 +55,16 @@ export async function compareMcp(request, assets, url) {
       outputSchema: output,
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     }, async ({ query, lang, limit = 5 }) => {
-      let index;
+      let publicCatalog;
       try {
-        index = await getIndex(assets, url.origin);
+        publicCatalog = await getIndex(assets, url.origin);
       } catch {
         return { isError: true, content: [{ type: 'text', text: 'Compare catalog is temporarily unavailable.' }] };
       }
       const english = (lang ?? (/\p{Script=Han}/u.test(query) ? 'zh' : 'en')) === 'en';
       const clip = (value, size) => [...String(value || '')].slice(0, size).join('');
       const lanTask = isSlicerLanQuery(query);
-      const results = searchAgentCatalog(index, query, limit).map(p => ({
+      const results = searchAgentCatalog(publicCatalog.index, query, limit, publicCatalog.workflowTasks).map(p => ({
         name: clip(english ? p.name_en || p.name : p.name, 120),
         category: clip(english ? p.category_name_en || p.category_name : p.category_name, 120),
         pricing_model: clip(english ? p.pricing_model_en || p.pricing_model : p.pricing_model, 100),
