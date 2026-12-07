@@ -907,6 +907,85 @@
         "https://www.koyeb.com/docs/reference/services",
         "https://www.koyeb.com/docs/build-and-deploy"
       ]
+    },
+    {
+      "id": "dokploy",
+      "name": "Dokploy",
+      "official_url": "https://dokploy.com/",
+      "github_url": "https://github.com/Dokploy/dokploy",
+      "platforms": [
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0（核心）／DSAL 1.0（专有模块）",
+      "pricing_model": "免费增值",
+      "price_summary": "自托管核心免费，服务器自备。Connect 管理面板起价 USD 4.50/台/月，服务器另计；Cloud 含托管服务器，Hobby 起价 USD 19.99/台/月，不需另购 Connect。",
+      "prices": [
+        {
+          "plan": "自托管核心",
+          "price": "0",
+          "currency": "USD",
+          "period": "月",
+          "note": "无平台订阅，服务器和备份资源自备。"
+        },
+        {
+          "plan": "Connect 自备服务器",
+          "price": "4.50",
+          "currency": "USD",
+          "period": "月",
+          "note": "Hobby 每台起价，只含管理面板。"
+        },
+        {
+          "plan": "Cloud Hobby 托管服务器",
+          "price": "19.99",
+          "currency": "USD",
+          "period": "月",
+          "note": "每台月费，含 1 vCPU、2 GB 内存、50 GB 磁盘及每月 2 TB 出站。"
+        }
+      ],
+      "free_tier_limits": "免费的是可自托管核心，不包含服务器、托管面板或企业模块的生产许可。自备服务器的运维与备份由用户安排；Cloud 试用条件未核实。未开户、绑卡、部署或实测。",
+      "github_stars": 38932,
+      "latest_release": "v0.31.8",
+      "latest_release_date": "2026-12-04",
+      "collected_at": "2026-12-07",
+      "summary": "用 Docker 和 Traefik 部署网站、应用、数据库与 Compose 服务，可自托管，也可使用厂商托管面板或购买包含服务器的方案。",
+      "features": {
+        "static_hosting": {
+          "value": "yes",
+          "note": "静态构建类型使用 Nginx 容器发布，可配置域名与 HTTPS；不是额外免费赠送的 CDN。"
+        },
+        "build_limits": {
+          "value": "partial",
+          "note": "支持 Dockerfile、Railpack 等构建方式，可用独立构建机。构建资源取决于服务器，不是每月赠送的构建分钟。"
+        },
+        "functions": {
+          "value": "no",
+          "note": "通过容器运行应用和任务，不提供独立于服务器的按调用函数免费额度。"
+        },
+        "commercial": {
+          "value": "partial",
+          "note": "自托管核心 Apache-2.0 可用于商业部署；专有目录采用 DSAL 1.0，其生产使用需商业协议，不能当作开源企业功能。"
+        },
+        "overage": {
+          "value": "partial",
+          "note": "Connect 另接服务器按方案计费，自备机的计算及流量由服务商结算。Cloud Hobby 每台含每月 2 TB 出站，超出 USD 0.03/GB。"
+        },
+        "card_required": {
+          "value": "no",
+          "note": "自托管核心无需向 Dokploy 提交付款方式。托管服务器需先付款；云试用的付款方式要求未核实。"
+        }
+      },
+      "sources": [
+        "https://github.com/Dokploy/dokploy/releases/tag/v0.31.8",
+        "https://github.com/Dokploy/dokploy/blob/v0.31.8/LICENSE.MD",
+        "https://github.com/Dokploy/dokploy/blob/v0.31.8/LICENSE_PROPRIETARY.md",
+        "https://docs.dokploy.com/docs/core/differences",
+        "https://dokploy.com/pricing",
+        "https://docs.dokploy.com/docs/core/managed-servers",
+        "https://docs.dokploy.com/docs/core/applications/build-type",
+        "https://docs.dokploy.com/docs/core/remote-servers/build-server"
+      ]
     }
   ]
 }
