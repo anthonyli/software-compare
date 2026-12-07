@@ -9,6 +9,7 @@ function contentFallback(text: string): string {
 
 /** Category display names, keyed by slug. */
 export const categoryNames: Record<string, { zh: string; en: string }> = {
+  "mac-keep-awake": { zh: "Mac 防休眠", en: "Mac keep-awake tools" },
   "mac-window-layouts": { zh: "Mac 窗口布局", en: "Mac window layouts" },
   "mac-display-controls": { zh: "Mac 显示器控制", en: "Mac display controls" },
   "mac-utilities": { zh: "Mac 实用工具", en: "Mac utilities" },
@@ -112,6 +113,11 @@ export const groupNames: Record<string, { zh: string; en: string }> = {
 
 /** Feature column labels keyed by "slug:key". */
 export const featureColumns: Record<string, { zh: string; en: string }> = {
+  "mac-keep-awake:timed_awake": { zh: "定时防休眠", en: "Timed keep-awake" },
+  "mac-keep-awake:display_sleep": { zh: "允许屏幕单独休眠", en: "Allow display sleep" },
+  "mac-keep-awake:app_trigger": { zh: "按应用或进程触发", en: "App or process trigger" },
+  "mac-keep-awake:automation": { zh: "支持自动化", en: "Automation support" },
+  "mac-keep-awake:closed_lid": { zh: "合盖后继续运行", en: "Keep running with lid closed" },
   "mac-window-layouts:edge_snap": { zh: "拖动吸附", en: "Drag-to-snap" },
   "mac-window-layouts:keyboard_layout": { zh: "快捷键布局", en: "Keyboard layouts" },
   "mac-window-layouts:dynamic_tiling": { zh: "自动重排窗口", en: "Automatic reflow" },

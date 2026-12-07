@@ -37,7 +37,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "system",
     name: "系统工具",
-    slugs: ["cleaners", "mac-utilities", "mac-display-controls", "mac-window-layouts"],
+    slugs: ["cleaners", "mac-utilities", "mac-display-controls", "mac-window-layouts", "mac-keep-awake"],
   },
   {
     id: "security",
@@ -146,6 +146,7 @@ export const categoryMonograms: Record<string, string> = {
   "mac-utilities": "用",
   "mac-display-controls": "屏",
   "mac-window-layouts": "窗",
+  "mac-keep-awake": "醒",
   "antivirus-security": "安",
   "password-managers": "密",
   "vpn-clients": "网",
@@ -229,6 +230,7 @@ export const categoryTints: Record<string, string> = {
   "mac-utilities": "#E9EEF8",
   "mac-display-controls": "#F0E9F9",
   "mac-window-layouts": "#E6F0DF",
+  "mac-keep-awake": "#FFF0DE",
   "antivirus-security": "#FDE8EF",
   "password-managers": "#EDE7FF",
   "vpn-clients": "#E4F4F2",
