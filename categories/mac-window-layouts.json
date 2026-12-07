@@ -1,0 +1,182 @@
+{
+  "category_slug": "mac-window-layouts",
+  "category_name_zh": "Mac 窗口布局",
+  "collected_at": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "notes": "用快捷键排好一次，不等于新窗口出现后会自动重排。辅助功能权限和应用最小窗口尺寸也会影响体验。",
+  "features": [
+    {
+      "key": "edge_snap",
+      "label": "拖动吸附"
+    },
+    {
+      "key": "keyboard_layout",
+      "label": "快捷键布局"
+    },
+    {
+      "key": "dynamic_tiling",
+      "label": "自动重排窗口"
+    },
+    {
+      "key": "layout_customization",
+      "label": "布局自定义"
+    },
+    {
+      "key": "multi_display",
+      "label": "跨屏移动窗口"
+    },
+    {
+      "key": "radial_picker",
+      "label": "径向菜单"
+    }
+  ],
+  "products": [
+    {
+      "id": "rectangle",
+      "name": "Rectangle",
+      "official_url": "https://rectangleapp.com/",
+      "github_url": "https://github.com/rxhanson/Rectangle",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "latest_release": "v2.0.5",
+      "latest_release_date": "2026-11-20",
+      "collected_at": "2026-12-07",
+      "summary": "用快捷键或拖到屏幕边缘，把窗口放到半屏、角落或等分区域。",
+      "price_summary": "官网免费版开源。Rectangle Pro 是另一个付费应用，不是使用免费版的前提。",
+      "free_tier_limits": "当前版需 macOS 14+，旧系统用官方历史版本；控制其他应用窗口需辅助功能权限。",
+      "prices": [],
+      "features": {
+        "edge_snap": {
+          "value": "yes",
+          "note": "支持拖到边缘或角落；可关闭。"
+        },
+        "keyboard_layout": {
+          "value": "yes",
+          "note": "支持单窗定位和按行、按列一次性平铺。"
+        },
+        "dynamic_tiling": {
+          "value": "no",
+          "note": "打开或关闭窗口不会自动重排，需再次执行平铺命令。"
+        },
+        "layout_customization": {
+          "value": "partial",
+          "note": "可设快捷键、间距和一次性网格；自定义吸附区不要与 Pro 混算。"
+        },
+        "multi_display": {
+          "value": "yes",
+          "note": "支持移至上一个或下一个显示器。"
+        },
+        "radial_picker": {
+          "value": "no"
+        }
+      },
+      "sources": [
+        "https://github.com/rxhanson/Rectangle/blob/v2.0.5/README.md",
+        "https://github.com/rxhanson/Rectangle/blob/v2.0.5/LICENSE",
+        "https://rectangleapp.com/pro/"
+      ]
+    },
+    {
+      "id": "amethyst",
+      "name": "Amethyst",
+      "official_url": "https://ianyh.com/amethyst/",
+      "github_url": "https://github.com/ianyh/Amethyst",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "latest_release": "v0.25.1",
+      "latest_release_date": "2026-11-21",
+      "collected_at": "2026-12-07",
+      "summary": "自动把窗口排进主区和侧区，适合希望新开窗口也跟着布局走的人。",
+      "price_summary": "官方安装包免费，项目采用 MIT 许可证。",
+      "free_tier_limits": "官方文档标注 macOS 10.15+，需辅助功能权限；可将单个窗口切为浮动。",
+      "prices": [],
+      "features": {
+        "edge_snap": {
+          "value": "unknown",
+          "note": "官方文档未核实类似 Rectangle 的拖到边缘吸附。"
+        },
+        "keyboard_layout": {
+          "value": "yes",
+          "note": "可切换布局、主区域大小和窗口顺序。"
+        },
+        "dynamic_tiling": {
+          "value": "yes",
+          "note": "平铺布局自动分配窗口；浮动窗口不按平铺规则摆放。"
+        },
+        "layout_customization": {
+          "value": "yes",
+          "note": "内置多种布局，也支持用 JavaScript 定制。"
+        },
+        "multi_display": {
+          "value": "yes",
+          "note": "可将焦点窗口移到指定屏幕或相邻屏幕。"
+        },
+        "radial_picker": {
+          "value": "unknown"
+        }
+      },
+      "sources": [
+        "https://github.com/ianyh/Amethyst/blob/v0.25.1/README.md",
+        "https://github.com/ianyh/Amethyst/blob/v0.25.1/docs/custom-layouts.md",
+        "https://github.com/ianyh/Amethyst/releases/tag/v0.25.1"
+      ]
+    },
+    {
+      "id": "loop",
+      "name": "Loop",
+      "official_url": "https://github.com/MrKai77/Loop",
+      "github_url": "https://github.com/MrKai77/Loop",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "免费开源",
+      "latest_release": "1.4.2",
+      "latest_release_date": "2026-01-26",
+      "collected_at": "2026-12-07",
+      "summary": "按住触发键后往一个方向移动指针，就能把窗口放到对应位置。",
+      "price_summary": "官方开源版免费，项目接受赞助。",
+      "free_tier_limits": "官方文档标注 macOS 13+。径向菜单可以关闭，改用快捷键。",
+      "prices": [],
+      "features": {
+        "edge_snap": {
+          "value": "yes",
+          "note": "稳定版项目对照表列明支持拖动吸附。"
+        },
+        "keyboard_layout": {
+          "value": "yes",
+          "note": "可用触发键加自定义快捷键执行摆放操作。"
+        },
+        "dynamic_tiling": {
+          "value": "unknown",
+          "note": "官方文档描述按手势或命令摆放，未核实窗口开关会自动重排。"
+        },
+        "layout_customization": {
+          "value": "yes",
+          "note": "支持自定义动作、循环步骤和径向菜单样式。"
+        },
+        "multi_display": {
+          "value": "yes",
+          "note": "可移到上一个、下一个或指定方向的屏幕。"
+        },
+        "radial_picker": {
+          "value": "yes",
+          "note": "按住触发键，向目标方向移动鼠标或触控板指针。"
+        }
+      },
+      "sources": [
+        "https://github.com/MrKai77/Loop/blob/1.4.2/README.md",
+        "https://github.com/MrKai77/Loop/releases/tag/1.4.2"
+      ]
+    }
+  ]
+}
