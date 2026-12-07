@@ -6,8 +6,8 @@ test('AI workbench rows show worktree and compute boundaries in both languages a
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 900 });
     for (const [lang, title, caveat, orca, t3, conductor, paradev, vibe] of [
-      ['zh-CN', 'AI 编程 Agent 工作台', '不是系统沙箱', 'Orca 是否自行提供以及价格均未核实', '不给 Agent 分配厂商计算沙箱', 'Vercel 的托管 Linux 沙箱', '经官方中继访问自有主机', '远程打开自有主机上的工作区需自托管服务器与中继'],
-      ['en', 'AI coding agent workbenches', 'not a system sandbox', 'privacy policy mentions hosted sandboxes that users choose', 'not vendor-provisioned execution sandboxes', 'managed Vercel Linux sandboxes', 'reaches a user-owned host via the vendor relay', 'requires a self-hosted server and relay'],
+      ['zh-CN', 'AI 编程 Agent 工作台', '本地工作树不是系统沙箱', 'Orca 是否自行提供以及价格均未核实', '不给 Agent 分配厂商计算沙箱', 'Vercel 的托管 Linux 沙箱', '经官方中继访问自有主机', '远程打开自有主机上的工作区需自托管服务器与中继'],
+      ['en', 'AI coding agent workbenches', 'A local worktree is not a system sandbox', 'privacy policy mentions hosted sandboxes that users choose', 'not vendor-provisioned execution sandboxes', 'managed Vercel Linux sandboxes', 'reaches a user-owned host via the vendor relay', 'requires a self-hosted server and relay'],
     ] as const) {
       const locale = `[data-lang="${lang}"]`;
       await page.goto('/c/ai-agent-workbenches/');
