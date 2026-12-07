@@ -1,7 +1,7 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
 const c=read('categories/web-hosting.json'),en=read('site/src/i18n/content-en.json'),[v,f]=c.products;
-test('website deployment has eleven sourced complete bilingual products',()=>{assert.deepEqual(c.products.map(p=>p.id),['vercel','cloudflare-pages','render','netlify','cloudflare-workers','firebase-hosting','railway','digitalocean-app-platform','aws-amplify-hosting','github-pages','firebase-app-hosting']);for(const p of c.products){assert.deepEqual(Object.keys(p.features).sort(),c.features.map(f=>f.key).sort());assert.equal(p.collected_at,({'cloudflare-workers':'2026-11-17','firebase-hosting':'2026-11-22','railway':'2026-11-22','digitalocean-app-platform':'2026-11-22','aws-amplify-hosting':'2026-11-22','github-pages':'2026-11-22','firebase-app-hosting':'2026-11-25'})[p.id]||'2026-11-16');assert(p.sources.length>=4);assert.match(p.free_tier_limits,/未开户、绑卡、部署或实测/);}const strings=v=>typeof v==='string'?[v]:v&&typeof v==='object'?Object.values(v).flatMap(strings):[];for(const s of strings(c).filter(s=>/[\u4e00-\u9fff]/.test(s)))assert(en[s],s);});
+test('website deployment has twelve sourced complete bilingual products',()=>{assert.deepEqual(c.products.map(p=>p.id),['vercel','cloudflare-pages','render','netlify','cloudflare-workers','firebase-hosting','railway','digitalocean-app-platform','aws-amplify-hosting','github-pages','firebase-app-hosting','coolify']);for(const p of c.products){assert.deepEqual(Object.keys(p.features).sort(),c.features.map(f=>f.key).sort());assert.equal(p.collected_at,({'cloudflare-workers':'2026-11-17','firebase-hosting':'2026-11-22','railway':'2026-11-22','digitalocean-app-platform':'2026-11-22','aws-amplify-hosting':'2026-11-22','github-pages':'2026-11-22','firebase-app-hosting':'2026-11-25','coolify':'2026-12-07'})[p.id]||'2026-11-16');assert(p.sources.length>=4);assert.match(p.free_tier_limits,/未开户、绑卡、部署或实测/);}const strings=v=>typeof v==='string'?[v]:v&&typeof v==='object'?Object.values(v).flatMap(strings):[];for(const s of strings(c).filter(s=>/[\u4e00-\u9fff]/.test(s)))assert(en[s],s);});
 test('Hobby scope, quota periods and overage are distinct from paid Pro',()=>{assert.equal(v.features.card_required.value,'unknown');assert.equal(v.features.commercial.value,'partial');assert.match(v.features.commercial.note,/个人或非商业.*personal or non-commercial/);assert.match(v.features.overage.note,/30天.*7天.*自动按量计费/);assert.match(v.features.functions.note,/每月.*4小时.*360GB/);assert.equal(v.prices[1].price,'20');assert.match(v.prices[1].note,/额外部署席位.*超抵扣/);});
 test('Pages free static requests do not imply unlimited builds or Functions',()=>{assert.equal(f.features.card_required.value,'no');assert.equal(f.features.commercial.value,'unknown');assert.match(f.features.build_limits.note,/每月500.*1个并发.*20分钟/);assert.match(f.features.functions.note,/共享每天10万.*UTC零点/);assert.match(f.features.static_hosting.note,/不调用Functions/);assert.match(f.features.overage.note,/fail open.*fail closed/);assert.match(f.free_tier_limits,/2万文件.*25MiB/);});
 
@@ -153,4 +153,21 @@ test('Firebase App Hosting uses Blaze and separate cached, uncached and compute 
  assert.equal(p.features.card_required.value,'partial');
  assert.match(p.features.card_required.note,/有效支付方式.*其他支付方式/);
  assert.match(c.products.find(p=>p.id==='firebase-hosting').features.card_required.note,/Spark 不需要支付方式/);
+});
+
+test('Coolify separates self-hosted software, Cloud control plane, and workload costs', () => {
+  const p = c.products.find(({ id }) => id === 'coolify');
+  assert.equal(p.license, 'Apache-2.0');
+  assert.deepEqual(Object.values(p.features).map(({ value }) => value), ['yes','partial','no','yes','partial','no']);
+  assert.match(p.price_summary, /5 美元包含 2 台.*3 美元\/月/);
+  assert.match(p.free_tier_limits, /只负责备份自身管理面.*不自动备份.*数据库或数据卷/);
+  assert.match(p.features.card_required.note, /自托管无需.*Cloud 支付方式未确认/);
+  const source=fs.readFileSync(new URL('../src/lib/display.ts',import.meta.url),'utf8');
+  const leak=source.slice(source.indexOf('const LEAK ='),source.indexOf('export const PRICE_CAVEAT'));
+  const fn=source.slice(source.indexOf('export function cleanPublicText'),source.indexOf('export function parseCurrency')).replace('export function','function').replace('(input: string | null | undefined): string','(input)');
+  const clean=new Function(leak+fn+';return cleanPublicText;')();
+  for(const raw of [p.summary,p.price_summary,p.free_tier_limits,...Object.values(p.features).map(x=>x.note)]) {
+    assert(en[clean(raw)],raw);
+    assert.doesNotMatch(en[clean(raw)],/[\u4e00-\u9fff]/);
+  }
 });

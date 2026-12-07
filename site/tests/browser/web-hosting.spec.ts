@@ -142,3 +142,25 @@ test('Firebase App Hosting is distinct from classic Hosting on both layouts',asy
   }
  }
 });
+
+test('Coolify shows its self-hosted workload and backup limits in both layouts', async ({ page }) => {
+ for(const width of [1280,390]) {
+  await page.setViewportSize({width,height:900});
+  await page.goto('/c/web-hosting/');
+  const list=page.locator(width===1280?'#matrix':'#card-list');
+  await expect(list.locator('[data-product-id="coolify"]')).toBeVisible();
+  await page.goto('/p/web-hosting/coolify/');
+  for(const [lang,active,backup,functions] of [
+   ['zh-CN','zh','不自动备份你的应用、数据库或数据卷','不提供等同于托管函数的独立调用额度'],
+   ['en','en','does not automatically back up your apps, databases, or volumes','no separate allowance for hosted function calls'],
+  ]) {
+   await page.locator(`[data-lang="${lang}"]`).click();
+   await expect(page.locator(`h1 .t-${active}`)).toHaveText('Coolify');
+   const limits=page.locator(`.price-panel > .mt-5 p .t-${active}`);
+   await expect(limits).toBeVisible();
+   await expect(limits).toContainText(backup);
+   await expect(page.locator('.feature-row').nth(2).locator(`p .t-${active}`)).toContainText(functions);
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  }
+ }
+});

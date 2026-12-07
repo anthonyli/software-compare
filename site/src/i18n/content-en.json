@@ -4250,5 +4250,14 @@
   "本地工作区保留终端、差异审查和浏览器预览。": "Local workspaces retain terminals, diff review, and a browser preview.",
   "远程打开自有主机上的工作区需自托管服务器与中继；不再提供官方托管中继。": "Remote access to workspaces on a host you own requires a self-hosted server and relay; the vendor no longer offers a hosted relay.",
   "厂商托管云已停用。文档中的自托管看板是另一项能力，不是厂商提供的 Agent 执行环境。": "The vendor-hosted cloud has shut down. The documented self-hosted board is separate and is not a vendor-provided agent execution environment.",
-  "不同 Agent 的权限配置不同；未核实是否有统一的逐项审批。": "Permission settings vary by agent; unified per-action approval has not been verified."
+  "不同 Agent 的权限配置不同；未核实是否有统一的逐项审批。": "Permission settings vary by agent; unified per-action approval has not been verified.",
+  "在自己的 Linux 服务器上部署网站、应用、数据库与服务。Coolify Cloud 只托管管理面，不提供运行应用的服务器。": "Deploy sites, apps, databases, and services to your own Linux servers. Coolify Cloud hosts only the control plane; it does not provide servers for your workloads.",
+  "自托管软件免费，服务器费用另计。Cloud 月付 5 美元包含 2 台连接服务器，每多一台加 3 美元/月。年付页面标注八折，结算金额未确认。": "The self-hosted software is free; server costs are separate. Cloud costs US$5/month for two connected servers, plus US$3/month per extra server. The site advertises a 20% annual discount; the checkout total is unverified.",
+  "自托管无平台订阅费，使用自己的服务器和资源。Cloud 只负责备份自身管理面，不自动备份你的应用、数据库或数据卷。未开户、绑卡、部署或实测。": "Self-hosting has no platform subscription fee and uses your own servers and resources. Cloud backs up its own control plane; it does not automatically back up your apps, databases, or volumes. No account, payment method, or deployment was tested.",
+  "可把静态文件打包成 Nginx 镜像，在自有服务器上发布；不是厂商托管的免费 CDN。": "Static files can be packaged into an Nginx image and served on your own server; this is not a free vendor-hosted CDN.",
+  "构建取决于自备构建服务器的 CPU、内存与磁盘，不是厂商赠送的每月构建分钟。": "Builds depend on CPU, memory, and disk on a build server you provide, not a monthly allowance of vendor-provided build minutes.",
+  "可部署容器式动态应用，不提供等同于托管函数的独立调用额度。": "You can deploy a dynamic app in a container, but there is no separate allowance for hosted function calls.",
+  "Apache-2.0 允许商用自托管软件；Cloud 服务与底层基础设施仍各有条款。": "Apache-2.0 permits commercial use of the self-hosted software; Cloud and your infrastructure provider have their own terms.",
+  "Cloud 增接服务器会加收订阅费；应用流量、存储及计算不由 Coolify Cloud 代计，按服务器提供方规则结算。": "Cloud charges for adding connected servers; workload bandwidth, storage, and compute are governed by your server provider, not metered by Coolify Cloud.",
+  "自托管无需向 Coolify 提供付款方式。自备服务器可能收费；Cloud 支付方式未确认。": "Self-hosting does not require giving Coolify a payment method. Servers may cost extra; Cloud payment methods are unverified."
 }
