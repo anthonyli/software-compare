@@ -45,13 +45,16 @@ test('agent workbench releases, desktop platforms, agent providers and costs sta
   assert.deepEqual(data.products.map(p => [p.open_source,p.license,p.latest_release,p.latest_release_date,p.platforms]), [
     [true,'MIT','v1.4.273','2026-11-24',['macOS','Windows','Linux']],
     [true,'MIT','v0.1.11','2026-11-20',['macOS','Windows','Linux']],
-    [false,'专有许可','0.99.1',null,['macOS']],
+    [false,'专有许可','0.104.1',null,['macOS']],
   ]);
   assert.match(orca.free_tier_limits, /配对伴侣.*不是手机上的原生执行环境.*单独标为预发布/);
   assert.match(t3.free_tier_limits, /nightly 分开.*接入客户端.*至少一个已配置并登录/);
   assert.match(t3.features.workbench_multi_agent.note, /Codex.*Kiro.*ACP Agent/);
-  assert.match(conductor.features.workbench_multi_agent.note, /Claude Code、Codex、OpenCode.*Cursor API.*密钥/);
-  assert.match(conductor.price_summary, /本地使用免费.*Pro、Teams、Enterprise.*未核实当前计划金额/);
+  assert.match(conductor.features.workbench_multi_agent.note, /Claude Code、Codex、OpenCode 和 Muse Code.*Antigravity.*Cursor API/);
+  assert.match(conductor.price_summary, /本地应用免费.*本地工作区.*免费使用 Muse Ember.*不需要另购 Meta 订阅或提供 Meta API Key.*Cloud 计划与资源费用另计/);
+  assert.match(conductor.free_tier_limits, /仅确认用于本地工作区.*额度、适用地区未核实.*不等于离线/);
+  assert.match(en[conductor.price_summary], /Muse Ember for free in local workspaces.*no separate Meta subscription or Meta API key/);
+  assert.match(en[conductor.free_tier_limits], /Quotas and regional availability are unverified.*does not imply offline inference/);
 });
 
 test('AI category wiring, features, source notes and cover are bilingual', () => {

@@ -164,17 +164,17 @@
       "pricing_model": "免费增值",
       "prices": [],
       "github_stars": null,
-      "latest_release": "0.99.1",
+      "latest_release": "0.104.1",
       "latest_release_date": null,
       "maintenance_status": null,
-      "collected_at": "2026-11-24",
+      "collected_at": "2026-12-07",
       "summary": "macOS 上的编程 Agent 工作台，把本机或云上会话、工作树、终端和改动审查组织起来。",
-      "price_summary": "本地使用免费，模型用量由 Agent 服务方结算。Cloud 文档列 Pro、Teams、Enterprise 可用；未核实当前计划金额或资源报价。",
-      "free_tier_limits": "需要 GitHub 和至少一家 Agent 服务。官方 2026-11-23 发布记录为 0.99.0，同页列出未单标日期的 0.99.1 修订。",
+      "price_summary": "本地应用免费；从 0.104.0 起，本地工作区可在模型选择器免费使用 Muse Ember，不需要另购 Meta 订阅或提供 Meta API Key。自带账户或密钥的其他模型用量由对应服务方结算；Cloud 计划与资源费用另计，当前金额未核实。",
+      "free_tier_limits": "Muse Ember 的免费入口仅确认用于本地工作区；具体额度、适用地区未核实，不等于离线。GitHub 导入和同步需要 GitHub 凭据；纯本地 Git 项目可不创建 GitHub 远程。安装文档仍列出常规 Agent 服务凭据要求，免费 Muse Ember 是更新日志明确的例外。",
       "features": {
         "workbench_multi_agent": {
           "value": "yes",
-          "note": "随应用提供 Claude Code、Codex、OpenCode；Cursor 通过 Cursor API，需要对应密钥。"
+          "note": "内置 Claude Code、Codex、OpenCode 和 Muse Code；Antigravity 在设置中安装，Cursor 走 Cursor API。免费 Muse Ember 是本地工作区的特定选项。"
         },
         "workbench_worktrees": {
           "value": "yes",
@@ -207,7 +207,8 @@
         "https://www.conductor.build/docs/reference/diff-viewer",
         "https://www.conductor.build/docs/cloud/faq",
         "https://www.conductor.build/docs/reference/security-and-permissions",
-        "https://www.conductor.build/terms"
+        "https://www.conductor.build/terms",
+        "https://www.conductor.build/docs/reference/harnesses/muse-code"
       ]
     }
   ]

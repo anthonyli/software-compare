@@ -4229,5 +4229,8 @@
   "macOS 可使用系统窗口标签：保留窗口装饰时，默认快捷键为 Command+T。没有内置分屏，可搭配 tmux 等多路复用器。": "On macOS, Command+T opens a native window tab when window decorations remain enabled. There are no built-in split panes; use a multiplexer such as tmux.",
   "可用 TOML 配置字体、字号和颜色。": "Configure fonts, font size, and colors in TOML.",
   "使用 OpenGL 渲染；未与其他终端做性能实测。": "Uses OpenGL rendering; comparative performance was not tested.",
-  "使用 TOML，不是 Lua 配置。": "Uses TOML rather than Lua for configuration."
+  "使用 TOML，不是 Lua 配置。": "Uses TOML rather than Lua for configuration.",
+  "本地应用免费；从 0.104.0 起，本地工作区可在模型选择器免费使用 Muse Ember，不需要另购 Meta 订阅或提供 Meta API Key。自带账户或密钥的其他模型用量由对应服务方结算；Cloud 计划与资源费用另计，当前金额未核实。": "The local app is free. Starting with 0.104.0, the model picker offers Muse Ember for free in local workspaces, with no separate Meta subscription or Meta API key. Usage for other models on your own account or key is billed by the provider. Cloud plans and resources are separate; current prices are unverified.",
+  "Muse Ember 的免费入口仅确认用于本地工作区；具体额度、适用地区未核实，不等于离线。GitHub 导入和同步需要 GitHub 凭据；纯本地 Git 项目可不创建 GitHub 远程。安装文档仍列出常规 Agent 服务凭据要求，免费 Muse Ember 是更新日志明确的例外。": "Free Muse Ember is confirmed only for local workspaces. Quotas and regional availability are unverified, and a local workspace does not imply offline inference. GitHub credentials are used for GitHub imports and sync; a local Git project can remain without a GitHub remote. The installation docs still describe standard provider credentials; the release notes explicitly exempt free Muse Ember.",
+  "内置 Claude Code、Codex、OpenCode 和 Muse Code；Antigravity 在设置中安装，Cursor 走 Cursor API。免费 Muse Ember 是本地工作区的特定选项。": "Includes Claude Code, Codex, OpenCode, and Muse Code. Install Antigravity from settings; Cursor uses the Cursor API. Free Muse Ember is a specific local-workspace option."
 }
