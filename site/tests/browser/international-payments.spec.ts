@@ -46,3 +46,23 @@ test('Waffo keeps buyer wallets and mainland payouts distinct in both languages'
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
 });
+
+test('Polar separates mainland seller and buyer wallet boundaries in both layouts',async({page})=>{
+ for(const width of [1280,390]){
+  await page.setViewportSize({width,height:900});await page.goto('/c/international-payments/');
+  const list=page.locator(width===1280?'#matrix':'#card-list');
+  await expect(list.locator('[data-product-id="polar"]')).toBeVisible();
+  await page.goto('/p/international-payments/polar/');
+  for(const [lang,cls,seller,wallet,card] of [
+   ['zh-CN','zh','中国大陆不在官方卖家提现名单内','不支持订阅','信用卡和借记卡支持订阅'],
+   ['en','en','Mainland China is not on the official seller payout list','subscriptions are not supported','Credit and debit cards support subscriptions'],
+  ]){
+   await page.locator(`[data-lang="${lang}"]`).click();
+   const rows=page.locator('.feature-row');
+   for(const i of [1,2]) await expect(rows.nth(i).locator(`p .t-${cls}`)).toContainText(seller);
+   await expect(rows.nth(5).locator(`p .t-${cls}`)).toContainText(card);
+   for(const i of [6,7]) await expect(rows.nth(i).locator(`p .t-${cls}`)).toContainText(wallet);
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  }
+ }
+});
