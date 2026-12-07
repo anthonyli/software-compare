@@ -177,6 +177,118 @@
         "https://github.com/MrKai77/Loop/blob/1.4.2/README.md",
         "https://github.com/MrKai77/Loop/releases/tag/1.4.2"
       ]
+    },
+    {
+      "id": "aerospace",
+      "name": "AeroSpace",
+      "official_url": "https://nikitabobko.github.io/AeroSpace/guide",
+      "github_url": "https://github.com/nikitabobko/AeroSpace",
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "latest_release": "v0.21.3-Beta",
+      "latest_release_date": "2026-07-16",
+      "summary": "用键盘操作的 i3 风格自动平铺，支持配置文件和独立工作区。",
+      "price_summary": "官方公开 Beta 免费，项目采用 MIT 许可证。",
+      "free_tier_limits": "官方二进制需要 macOS 13+；当前仍为公开 Beta，工作区不等于系统原生 Spaces。",
+      "sources": [
+        "https://github.com/nikitabobko/AeroSpace",
+        "https://github.com/nikitabobko/AeroSpace/releases/tag/v0.21.3-Beta",
+        "https://nikitabobko.github.io/AeroSpace/guide#emulation-of-virtual-workspaces",
+        "https://nikitabobko.github.io/AeroSpace/commands#move-node-to-monitor"
+      ],
+      "platforms": [
+        "macOS"
+      ],
+      "collected_at": "2026-12-07",
+      "features": {
+        "edge_snap": {
+          "value": "unknown",
+          "note": "官方重点是自动平铺与键盘命令，未核实拖到边缘吸附。"
+        },
+        "keyboard_layout": {
+          "value": "yes",
+          "note": "可用快捷键改变布局、移动窗口和切换工作区。"
+        },
+        "dynamic_tiling": {
+          "value": "yes",
+          "note": "自动平铺窗口，并可用规则将指定应用设为浮动。"
+        },
+        "layout_customization": {
+          "value": "yes",
+          "note": "TOML 配置支持快捷键、布局及窗口规则。"
+        },
+        "multi_display": {
+          "value": "yes",
+          "note": "支持通过命令移动窗口或工作区到另一显示器。"
+        },
+        "radial_picker": {
+          "value": "unknown"
+        }
+      }
+    },
+    {
+      "id": "magnet",
+      "name": "Magnet",
+      "official_url": "https://magnet.crowdcafe.com/",
+      "github_url": null,
+      "open_source": false,
+      "license": "专有",
+      "pricing_model": "买断",
+      "latest_release": "3.0.7",
+      "latest_release_date": "2025-04-12",
+      "summary": "用拖动、快捷键或绿按钮菜单将窗口吸附到指定区域。",
+      "price_summary": "中国大陆 Mac App Store ¥49、美国商店 US$4.99，一次性购买，无订阅或应用内购。",
+      "free_tier_limits": "商店标为付费下载，未见当前免费档或试用；商店说明列出支持 macOS 13 Ventura。",
+      "prices": [
+        {
+          "plan": "中国大陆 Mac App Store",
+          "price": "49",
+          "currency": "CNY",
+          "period": "一次性"
+        },
+        {
+          "plan": "美国 Mac App Store",
+          "price": "4.99",
+          "currency": "USD",
+          "period": "一次性"
+        }
+      ],
+      "sources": [
+        "https://magnet.crowdcafe.com/",
+        "https://apps.apple.com/cn/app/magnet/id441258766",
+        "https://apps.apple.com/us/app/magnet/id441258766"
+      ],
+      "platforms": [
+        "macOS"
+      ],
+      "collected_at": "2026-12-07",
+      "features": {
+        "edge_snap": {
+          "value": "yes",
+          "note": "支持拖到可自定义的触发区域。"
+        },
+        "keyboard_layout": {
+          "value": "yes",
+          "note": "可给排布命令设置键盘快捷键。"
+        },
+        "dynamic_tiling": {
+          "value": "unknown",
+          "note": "官方描述的是手动触发窗口摆放，未核实新窗口会导致自动重排。"
+        },
+        "layout_customization": {
+          "value": "yes",
+          "note": "可自定义触发区、命令和布局属性。"
+        },
+        "multi_display": {
+          "value": "yes",
+          "note": "支持在显示器间移动窗口，官方列出外接与竖向显示器。"
+        },
+        "radial_picker": {
+          "value": "unknown"
+        }
+      }
     }
   ]
 }
