@@ -325,6 +325,110 @@
         "https://github.com/yujitach/MenuMeters/releases/tag/2.1.7",
         "https://member.ipmu.jp/yuji.tachikawa/MenuMetersElCapitan/releases.html"
       ]
+    },
+    {
+      "platforms": [
+        "macOS"
+      ],
+      "github_url": null,
+      "open_source": false,
+      "license": "专有",
+      "collected_at": "2026-12-07",
+      "id": "bartender-7",
+      "name": "Bartender 7",
+      "official_url": "https://www.macbartender.com/",
+      "pricing_model": "买断或订阅",
+      "latest_release": "7.3.0",
+      "latest_release_date": null,
+      "summary": "按需显示、隐藏、分组和搜索菜单栏图标，可按场景切换布局。",
+      "price_summary": "Bartender 7 买断含本大版本更新；Pro 按年订阅，Mega 终身含未来大版本。官网金额动态加载，当前金额未核实。",
+      "free_tier_limits": "官网提供试用；Pro 标注 14 天试用。发布说明确认 7.1 起支持 macOS 26 Tahoe；也支持 macOS 27。关闭屏幕录制权限仍可用，但会改用应用图标。",
+      "prices": [],
+      "features": {
+        "window_switch": {
+          "value": "na"
+        },
+        "menu_hide": {
+          "value": "yes",
+          "note": "支持隐藏、分组和按需展开溢出的图标。"
+        },
+        "menu_search": {
+          "value": "yes",
+          "note": "官方套餐表列出可按名称搜索菜单栏项。"
+        },
+        "system_monitor": {
+          "value": "na"
+        }
+      },
+      "sources": [
+        "https://www.macbartender.com/",
+        "https://www.macbartender.com/purchase/",
+        "https://www.macbartender.com/Bartender7/release_notes/"
+      ]
+    },
+    {
+      "platforms": [
+        "macOS"
+      ],
+      "github_url": null,
+      "open_source": false,
+      "license": "专有",
+      "collected_at": "2026-12-07",
+      "id": "barbee",
+      "name": "Barbee",
+      "official_url": "https://apps.apple.com/us/app/barbee-hide-menu-bar-items/id1548711022",
+      "pricing_model": "免费试用后付费",
+      "latest_release": "5.0",
+      "latest_release_date": "2026-09-10",
+      "summary": "整理和折叠菜单栏图标，支持刘海屏、间距与布局配置。",
+      "price_summary": "内购公示：中国大陆 ¥38/年或 ¥88 终身；美国 US$4.99/年或 US$12.99 终身。美国商店简介另写 US$2.99/年，以实际内购页为准。",
+      "free_tier_limits": "商店标注 macOS 11+，每个 Apple ID 可试用 VIP 3 天。不限次数的图标显隐属于 VIP；试用后的免费次数未核实。",
+      "prices": [
+        {
+          "plan": "中国大陆年付 VIP",
+          "price": "38",
+          "currency": "CNY",
+          "period": "年"
+        },
+        {
+          "plan": "中国大陆终身版",
+          "price": "88",
+          "currency": "CNY",
+          "period": "一次性"
+        },
+        {
+          "plan": "美国年付 VIP",
+          "price": "4.99",
+          "currency": "USD",
+          "period": "年"
+        },
+        {
+          "plan": "美国终身版",
+          "price": "12.99",
+          "currency": "USD",
+          "period": "一次性"
+        }
+      ],
+      "features": {
+        "window_switch": {
+          "value": "na"
+        },
+        "menu_hide": {
+          "value": "yes",
+          "note": "图标隐藏与排序属于此工具的主要功能，VIP 可不限次数显示和隐藏。"
+        },
+        "menu_search": {
+          "value": "unknown",
+          "note": "商店描述未明确核实按图标名称搜索。"
+        },
+        "system_monitor": {
+          "value": "na"
+        }
+      },
+      "sources": [
+        "https://apps.apple.com/us/app/barbee-hide-menu-bar-items/id1548711022",
+        "https://apps.apple.com/cn/app/barbee-hide-menu-bar-items/id1548711022"
+      ]
     }
   ]
 }
