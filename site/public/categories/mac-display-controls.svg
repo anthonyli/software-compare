@@ -4,17 +4,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none" aria-hidden="true">
   <rect width="480" height="260" fill="#F0E9F9"/>
   <defs>
-    <linearGradient id="wash" x1="0" x2="480" y1="0" y2="260" gradientUnits="userSpaceOnUse">
+    <linearGradient id="wash-mac-display-controls" x1="0" x2="480" y1="0" y2="260" gradientUnits="userSpaceOnUse">
       <stop stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#C9B6E2" stop-opacity=".38"/>
     </linearGradient>
-    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#111111" opacity=".18"/></pattern>
-    <filter id="soft" x="-25%" y="-25%" width="150%" height="155%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#221936" flood-opacity=".13"/></filter>
+    <pattern id="dots-mac-display-controls" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#111111" opacity=".18"/></pattern>
+    <filter id="soft-mac-display-controls" x="-25%" y="-25%" width="150%" height="155%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#221936" flood-opacity=".13"/></filter>
   </defs>
-  <rect width="480" height="260" fill="url(#wash)"/>
+  <rect width="480" height="260" fill="url(#wash-mac-display-controls)"/>
   <ellipse cx="48" cy="205" rx="77" ry="42" fill="#FFFFFF" opacity=".65"/>
   <ellipse cx="434" cy="45" rx="74" ry="47" fill="#FFFFFF" opacity=".62"/>
-  <rect width="480" height="260" fill="url(#dots)"/>
-  <g filter="url(#soft)" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="480" height="260" fill="url(#dots-mac-display-controls)"/>
+  <g filter="url(#soft-mac-display-controls)" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
     <rect x="220" y="48" width="170" height="111" rx="14" fill="#FFFFFF"/>
     <rect x="230" y="58" width="150" height="85" rx="7" fill="#E6DBF4" stroke="none"/>
     <path d="M296 160v13m-21 0h42"/>
