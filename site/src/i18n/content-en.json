@@ -4241,5 +4241,14 @@
   "工作区含终端与 diff 查看器，可在同一界面查看和审查改动。": "Workspaces include a terminal and diff viewer for reviewing changes in the same interface.",
   "Pro 或以上可经官方中继访问自有主机；主机须保持在线、唤醒并运行 Paradev。": "Pro or higher reaches a user-owned host via the vendor relay. The host must stay awake, online, and running Paradev.",
   "Team 和 Ultra 提供厂商托管工作区；自己的电脑关机后也能运行，不等同于 Pro 的远程访问。": "Team and Ultra include vendor-hosted workspaces that can run while your own computer is off. This differs from Pro remote access.",
-  "聊天可展示权限请求；部分内置终端 Agent 默认配置较宽松，不保证逐项审批。": "Chat can show permission requests, but some bundled terminal-agent defaults are permissive and do not guarantee per-action approval."
+  "聊天可展示权限请求；部分内置终端 Agent 默认配置较宽松，不保证逐项审批。": "Chat can show permission requests, but some bundled terminal-agent defaults are permissive and do not guarantee per-action approval.",
+  "免费开源的本地编程 Agent 工作台；可并行处理多个工作区，集中查看终端、改动与浏览器预览。旧版项目看板只保留导出入口。": "A free, open-source local coding-agent workbench for parallel workspaces, terminals, diffs, and browser previews. The legacy project board only offers an export entry point.",
+  "本地软件免费，编程 Agent 的订阅或 API 用量由所选服务商另计。厂商云已关闭；自托管服务器和中继的基础设施费用自理。": "The local software is free. Coding-agent subscriptions or API usage are billed separately by the selected provider. The vendor cloud has shut down; self-hosted server and relay infrastructure costs are yours.",
+  "macOS、Windows 和 Linux 均发布 x64 与 ARM64 包；使用 npx 启动需 Node.js 20.19.0 或更新。本地独立版不含在线议题和看板；这些功能需接入自托管服务。": "macOS, Windows, and Linux have x64 and ARM64 release bundles; launching via npx requires Node.js 20.19.0 or newer. The standalone local version does not include online issues or boards; these require connecting to a self-hosted server.",
+  "可并行运行多个编程 Agent 工作区；需要按各 Agent 的要求配置自己的账号或密钥。": "Run multiple coding-agent workspaces in parallel; configure your own account or key as required by each agent.",
+  "以独立 Git 工作树区分各个工作区的文件和分支；不等于系统沙箱。": "Separate workspace files and branches via Git worktrees; this is not a system sandbox.",
+  "本地工作区保留终端、差异审查和浏览器预览。": "Local workspaces retain terminals, diff review, and a browser preview.",
+  "远程打开自有主机上的工作区需自托管服务器与中继；不再提供官方托管中继。": "Remote access to workspaces on a host you own requires a self-hosted server and relay; the vendor no longer offers a hosted relay.",
+  "厂商托管云已停用。文档中的自托管看板是另一项能力，不是厂商提供的 Agent 执行环境。": "The vendor-hosted cloud has shut down. The documented self-hosted board is separate and is not a vendor-provided agent execution environment.",
+  "不同 Agent 的权限配置不同；未核实是否有统一的逐项审批。": "Permission settings vary by agent; unified per-action approval has not been verified."
 }
