@@ -9,6 +9,7 @@ function contentFallback(text: string): string {
 
 /** Category display names, keyed by slug. */
 export const categoryNames: Record<string, { zh: string; en: string }> = {
+  "mac-display-controls": { zh: "Mac 显示器控制", en: "Mac display controls" },
   "mac-utilities": { zh: "Mac 实用工具", en: "Mac utilities" },
   "webpage-archiving": { zh: "网页离线存档", en: "Offline webpage archiving" },
   "mobile-app-ui-testing": { zh: "移动应用 UI 自动化测试", en: "Mobile app UI testing" },
@@ -110,6 +111,12 @@ export const groupNames: Record<string, { zh: string; en: string }> = {
 
 /** Feature column labels keyed by "slug:key". */
 export const featureColumns: Record<string, { zh: string; en: string }> = {
+  "mac-display-controls:hardware_ddc": { zh: "硬件亮度调节（DDC）", en: "Hardware brightness (DDC)" },
+  "mac-display-controls:software_dimming": { zh: "软件调暗", en: "Software dimming" },
+  "mac-display-controls:brightness_sync": { zh: "跨屏亮度联动", en: "Cross-display brightness sync" },
+  "mac-display-controls:adaptive_brightness": { zh: "环境光自适应", en: "Ambient-light adaptation" },
+  "mac-display-controls:xdr_boost": { zh: "XDR/HDR 亮度提升", en: "XDR/HDR brightness boost" },
+  "mac-display-controls:virtual_screens": { zh: "虚拟屏幕", en: "Virtual screens" },
   "mac-utilities:window_switch": { zh: "逐窗口切换", en: "Switch individual windows" },
   "mac-utilities:menu_hide": { zh: "折叠菜单栏图标", en: "Hide menu bar icons" },
   "mac-utilities:menu_search": { zh: "搜索菜单栏图标", en: "Search menu bar icons" },

@@ -1,0 +1,204 @@
+{
+  "category_slug": "mac-display-controls",
+  "category_name_zh": "Mac 显示器控制",
+  "collected_at": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "notes": "DDC 调的是显示器本身，不等于软件压暗画面；是否可用还取决于显示器、接口和转接设备。",
+  "features": [
+    {
+      "key": "hardware_ddc",
+      "label": "硬件亮度调节（DDC）"
+    },
+    {
+      "key": "software_dimming",
+      "label": "软件调暗"
+    },
+    {
+      "key": "brightness_sync",
+      "label": "跨屏亮度联动"
+    },
+    {
+      "key": "adaptive_brightness",
+      "label": "环境光自适应"
+    },
+    {
+      "key": "xdr_boost",
+      "label": "XDR/HDR 亮度提升"
+    },
+    {
+      "key": "virtual_screens",
+      "label": "虚拟屏幕"
+    }
+  ],
+  "products": [
+    {
+      "id": "monitorcontrol",
+      "name": "MonitorControl",
+      "official_url": "https://github.com/MonitorControl/MonitorControl",
+      "github_url": "https://github.com/MonitorControl/MonitorControl",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "latest_release": "v4.4.0",
+      "latest_release_date": "2026-09-15",
+      "collected_at": "2026-12-07",
+      "summary": "免费的菜单栏亮度与音量控制，支持键盘调节和软件调暗。",
+      "price_summary": "免费，无付费档。",
+      "free_tier_limits": "原生 Apple 键盘亮度与媒体键需辅助功能权限；菜单滑杆不需要。macOS 27 需 v4.4.0 或以上。",
+      "prices": [],
+      "features": {
+        "hardware_ddc": {
+          "value": "yes",
+          "note": "显示器和连接须支持 DDC；官方列出部分 Mac 内置 HDMI 接口例外。"
+        },
+        "software_dimming": {
+          "value": "yes",
+          "note": "不支持硬件控制的连接可用软件方案，DisplayLink 使用遮罩。"
+        },
+        "brightness_sync": {
+          "value": "yes",
+          "note": "支持把内屏或原生 Apple 显示器的亮度同步到外接显示器。"
+        },
+        "adaptive_brightness": {
+          "value": "partial",
+          "note": "可间接跟随支持自动亮度的内屏；未验证独立外接传感器模式。"
+        },
+        "xdr_boost": {
+          "value": "no"
+        },
+        "virtual_screens": {
+          "value": "no"
+        }
+      },
+      "sources": [
+        "https://github.com/MonitorControl/MonitorControl",
+        "https://github.com/MonitorControl/MonitorControl/releases/tag/v4.4.0",
+        "https://lunar.fyi/lunar-vs-monitorcontrol",
+        "https://betterdisplay.pro/guide/licensing/free-and-pro-features/"
+      ]
+    },
+    {
+      "id": "betterdisplay",
+      "name": "BetterDisplay",
+      "official_url": "https://betterdisplay.pro/",
+      "github_url": "https://github.com/waydabber/BetterDisplay",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "专有",
+      "pricing_model": "免费增值",
+      "latest_release": "v5.3.3",
+      "latest_release_date": "2026-11-23",
+      "collected_at": "2026-12-07",
+      "summary": "兼顾亮度、色彩和缩放，适合还需要 HiDPI 或虚拟屏幕的用户。",
+      "price_summary": "个人可免费用基础功能；Pro 参考价 21.99 美元买断，实际价格因地区而异。",
+      "free_tier_limits": "Pro 试用 14 天；基础 DDC、软件调暗和预设虚拟屏幕可个人免费使用，商业使用需要 Pro。v5 需 macOS 26.3+。",
+      "prices": [
+        {
+          "plan": "Pro",
+          "price": "21.99",
+          "currency": "USD",
+          "period": "买断",
+          "note": "至少两年应用更新；已覆盖的版本可继续用。"
+        }
+      ],
+      "features": {
+        "hardware_ddc": {
+          "value": "yes",
+          "note": "兼容链路可免费用硬件亮度、对比度与音量控制。"
+        },
+        "software_dimming": {
+          "value": "yes",
+          "note": "个人免费支持色表、遮罩与混合调暗。"
+        },
+        "brightness_sync": {
+          "value": "yes",
+          "note": "基础亮度同步免费，高级同步能力视功能需 Pro。"
+        },
+        "adaptive_brightness": {
+          "value": "partial",
+          "note": "可同步受 macOS 环境光调节的来源显示器；独立传感器能力不作保证。"
+        },
+        "xdr_boost": {
+          "value": "yes",
+          "note": "XDR/HDR 提亮需 Pro，依显示器、Mac 和增强模式而异。"
+        },
+        "virtual_screens": {
+          "value": "yes",
+          "note": "预设虚拟屏幕个人免费；部分比例、关联和高级配置需 Pro。"
+        }
+      },
+      "sources": [
+        "https://betterdisplay.pro/guide/licensing/free-and-pro-features/",
+        "https://betterdisplay.pro/license/",
+        "https://github.com/waydabber/BetterDisplay/blob/landing/README.md",
+        "https://github.com/waydabber/BetterDisplay/releases/tag/v5.3.3",
+        "https://betterdisplay.pro/guide/interface-reference/settings/groups/group/synchronization/"
+      ]
+    },
+    {
+      "id": "lunar",
+      "name": "Lunar",
+      "official_url": "https://lunar.fyi/",
+      "github_url": "https://github.com/alin23/Lunar",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费增值",
+      "latest_release": "v6.11.3",
+      "latest_release_date": "2026-10-25",
+      "collected_at": "2026-12-07",
+      "summary": "可按内屏亮度或环境光联动外屏；官方预编译应用的高级功能需 Pro。",
+      "price_summary": "官方应用有免费档；Pro 23 美元买断，最多同时激活 5 台个人 Mac。",
+      "free_tier_limits": "稳定版 6 免费亮度和对比度每天最多调整 100 次，另有 14 天 Pro 试用。官网标注 macOS 11+。",
+      "prices": [
+        {
+          "plan": "Pro",
+          "price": "23",
+          "currency": "USD",
+          "period": "买断",
+          "note": "免费调整次数限制解除，可用高级亮度模式。"
+        }
+      ],
+      "features": {
+        "hardware_ddc": {
+          "value": "yes",
+          "note": "官方应用的免费手动控制适用于支持 DDC 的显示器与连接。"
+        },
+        "software_dimming": {
+          "value": "yes",
+          "note": "可软件调暗，也可在 DDC 失败时回退。"
+        },
+        "brightness_sync": {
+          "value": "yes",
+          "note": "自动跟随 MacBook 屏幕亮度的 Sync Mode 需要 Pro。"
+        },
+        "adaptive_brightness": {
+          "value": "yes",
+          "note": "Pro 可通过内屏同步或兼容外部环境光传感器自适应。"
+        },
+        "xdr_boost": {
+          "value": "yes",
+          "note": "需 Pro 和兼容 XDR 屏幕。"
+        },
+        "virtual_screens": {
+          "value": "unknown",
+          "note": "官方未证实可创建新虚拟屏幕；调暗既有虚拟屏不等于创建。"
+        }
+      },
+      "sources": [
+        "https://lunar.fyi/",
+        "https://lunar.fyi/pro",
+        "https://lunar.fyi/faq",
+        "https://github.com/alin23/Lunar/blob/v6.11.3/LICENSE",
+        "https://github.com/alin23/Lunar/releases/tag/v6.11.3"
+      ]
+    }
+  ]
+}
