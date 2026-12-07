@@ -164,3 +164,22 @@ test('Coolify shows its self-hosted workload and backup limits in both layouts',
   }
  }
 });
+
+test('Google AI Studio Starter Tier shows eligibility and hosting limits in both languages',async({page})=>{
+ await page.setViewportSize({width:390,height:900});
+ await page.goto('/c/web-hosting/');
+ await expect(page.locator('#card-list [data-product-id="google-ai-studio-starter-tier"]')).toBeVisible();
+ await page.goto('/p/web-hosting/google-ai-studio-starter-tier/');
+ for(const lang of ['zh-CN','en']){
+  await page.locator(`[data-lang="${lang}"]`).click();
+  const english=lang==='en',active=english?'en':'zh';
+  await expect(page.locator(`h1 .t-${active}`)).toBeVisible();
+  await expect(page.locator(`h1 .t-${active}`)).toHaveText('Google AI Studio Starter Tier');
+  const notes=page.locator('.feature-row p');await expect(notes).toHaveCount(6);
+  await expect(notes.nth(0).locator(`.t-${active}`)).toContainText(english?'Custom domains require upgrading':'自定义域名需升级');
+  await expect(notes.nth(1).locator(`.t-${active}`)).toContainText(english?'two active web apps':'2 个活跃 Web 应用');
+  await expect(notes.nth(4).locator(`.t-${active}`)).toContainText(english?'does not automatically incur charges':'不会仅因超额自动扣费');
+  await expect(page.locator(`.price-panel > .mt-5 p .t-${active}`)).toContainText(english?'past paid Cloud Billing':'历史付费 Cloud Billing');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ }
+});
