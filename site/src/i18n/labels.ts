@@ -9,6 +9,7 @@ function contentFallback(text: string): string {
 
 /** Category display names, keyed by slug. */
 export const categoryNames: Record<string, { zh: string; en: string }> = {
+  "mac-window-layouts": { zh: "Mac 窗口布局", en: "Mac window layouts" },
   "mac-display-controls": { zh: "Mac 显示器控制", en: "Mac display controls" },
   "mac-utilities": { zh: "Mac 实用工具", en: "Mac utilities" },
   "webpage-archiving": { zh: "网页离线存档", en: "Offline webpage archiving" },
@@ -111,6 +112,12 @@ export const groupNames: Record<string, { zh: string; en: string }> = {
 
 /** Feature column labels keyed by "slug:key". */
 export const featureColumns: Record<string, { zh: string; en: string }> = {
+  "mac-window-layouts:edge_snap": { zh: "拖动吸附", en: "Drag-to-snap" },
+  "mac-window-layouts:keyboard_layout": { zh: "快捷键布局", en: "Keyboard layouts" },
+  "mac-window-layouts:dynamic_tiling": { zh: "自动重排窗口", en: "Automatic reflow" },
+  "mac-window-layouts:layout_customization": { zh: "布局自定义", en: "Layout customization" },
+  "mac-window-layouts:multi_display": { zh: "跨屏移动窗口", en: "Move windows across displays" },
+  "mac-window-layouts:radial_picker": { zh: "径向菜单", en: "Radial menu" },
   "mac-display-controls:hardware_ddc": { zh: "硬件亮度调节（DDC）", en: "Hardware brightness (DDC)" },
   "mac-display-controls:software_dimming": { zh: "软件调暗", en: "Software dimming" },
   "mac-display-controls:brightness_sync": { zh: "跨屏亮度联动", en: "Cross-display brightness sync" },
