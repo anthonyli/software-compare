@@ -1,7 +1,7 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
-const c=read('categories/international-payments.json'),en={...read('site/src/i18n/content-en.json'),...read('site/src/i18n/public-content-en.json')};const p=Object.fromEntries(c.products.map(p=>[p.id,p]));
-test('payment products have complete sourced eligibility rows',()=>{assert.equal(c.products.length,9);for(const p of c.products){assert.deepEqual(Object.keys(p.features).sort(),c.features.map(f=>f.key).sort());assert.equal(p.collected_at,p.id==='polar'?'2026-12-07':p.id==='waffo-pancake'?'2026-12-05':p.id==='stripe-managed-payments'?'2026-12-01':p.id==='lemon-squeezy'?'2026-11-30':'2026-11-16');assert(p.sources.length>=5);assert.equal(p.pricing_model,'付费');assert.match(p.free_tier_limits,/买家可支付不代表卖家可开户/);assert.match(p.free_tier_limits,/所得税/);}});
+const c=read('categories/international-payments.json'),en={...read('site/src/i18n/content-en.json'),...read('site/src/i18n/public-content-en.json'),...read('site/src/i18n/lemon-migration-en.json')};const p=Object.fromEntries(c.products.map(p=>[p.id,p]));
+test('payment products have complete sourced eligibility rows',()=>{assert.equal(c.products.length,9);for(const p of c.products){assert.deepEqual(Object.keys(p.features).sort(),c.features.map(f=>f.key).sort());assert.equal(p.collected_at,p.id==='polar'?'2026-12-07':p.id==='waffo-pancake'?'2026-12-05':['stripe-managed-payments','lemon-squeezy'].includes(p.id)?'2026-12-11':'2026-11-16');assert(p.sources.length>=5);assert.equal(p.pricing_model,'付费');assert.match(p.free_tier_limits,/买家可支付不代表卖家可开户/);assert.match(p.free_tier_limits,/所得税/);}});
 test('transaction rates carry units without duplicate currency prefixes or monthly billing',()=>{for(const p of c.products.filter(p=>p.id!=='waffo-pancake')){assert.equal(p.prices.length,1);assert.equal(p.prices[0].currency,null);if(p.id==='stripe-managed-payments')assert.equal(p.prices[0].price,'3.5% + 支付处理费');else assert.match(p.prices[0].price,/% \+ (USD|HKD) /);assert.equal(p.prices[0].period,'成功交易');}assert.equal(p['dodo-payments'].prices[0].price,'4% + USD 0.40');assert.match(p['dodo-payments'].prices[0].note,/1.5%.*0.5%/);assert.match(p['dodo-payments'].prices[0].note,/PayPal\/BNPL 另加 3%/);assert.match(p['dodo-payments'].prices[0].plan,/不含PayPal\/BNPL加项/);assert.equal(p.creem.prices[0].price,'3.9% + USD 0.40');assert.match(p['stripe-payments'].prices[0].note,/香港.*不是大陆/);});
 test('mainland merchant eligibility is not inferred from buyer reach',()=>{assert.equal(p['lemon-squeezy'].features.cn_individual.value,'no');assert.equal(p['lemon-squeezy'].features.cn_business.value,'no');assert.equal(p['stripe-payments'].features.mor.value,'no');assert.match(p['stripe-payments'].features.mor.note,/Managed Payments/);for(const id of ['dodo-payments','creem','paddle'])assert.equal(p[id].features.cn_individual.value,'partial');assert.equal(p['stripe-payments'].features.cn_individual.value,'no');});
 test('payout holds, limits and supplemental fees remain explicit',()=>{assert.match(p.creem.free_tier_limits,/7–12天/);assert.match(p.creem.free_tier_limits,/50 USD\/EUR/);assert.match(p.creem.free_tier_limits,/每笔5万CNY/);assert.match(p['lemon-squeezy'].free_tier_limits,/13 天/);assert.match(p['dodo-payments'].free_tier_limits,/最低可设50/);assert.match(p.paddle.free_tier_limits,/15日前/);});
@@ -12,7 +12,10 @@ test('Lemon Squeezy separates closed sign-ups from existing-store wind-down',()=
   assert.equal(lemon.maintenance_status,'停止新注册');
   assert.equal(lemon.features.recurring.value,'partial');
   assert.match(lemon.summary,/2027 年 3 月 31 日.*订阅续费/);
-  assert.match(lemon.free_tier_limits,/计划 2026 年 12 月 2 日.*符合条件/);
+  assert.match(lemon.free_tier_limits,/已向符合条件的现有店铺开放.*1 月中旬启动.*3 月 31 日.*不延期/);
+  assert.match(lemon.features.recurring.note,/PayPal.*不能直接.*重新订阅.*印度发行的卡.*重新授权/);
+  assert.match(en[lemon.features.recurring.note],/cannot move directly.*India-issued cards need reauthorization/);
+  assert.ok(lemon.sources.includes('https://docs.lemonsqueezy.com/migration/guide/faqs'));
   assert.match(lemon.free_tier_limits,/低于通常门槛/);
   assert.ok(lemon.sources.includes('https://docs.lemonsqueezy.com/migration/faq'));
 });
@@ -25,7 +28,9 @@ test('Stripe Managed Payments is not ordinary Stripe Payments or an all-in rate'
  assert.match(managed.features.cn_business.note, /中国香港在列.*审核/);
  for (const key of ['payouts','alipay','wechat_pay']) assert.equal(managed.features[key].value, 'unknown');
  assert.match(managed.price_summary, /含适用间接税.*3\.5%.*另加.*Billing/);
- assert.match(managed.free_tier_limits, /计划于 2026 年 12 月 2 日.*PayPal 订阅需重新购买/);
+ assert.match(managed.free_tier_limits, /已向符合条件的现有店铺开放.*PayPal 订阅需重新购买.*授权密钥不会一并迁移.*旧结账链接也不会自动跳转/);
+ assert.match(en[managed.free_tier_limits], /eligible existing stores.*not transferred.*do not redirect automatically/);
+ assert.match(fs.readFileSync(new URL('../src/i18n/index.ts', import.meta.url),'utf8'), /Object.assign\(PUBLIC_CONTENT, lemonMigrationEn\)/);
 });
 
 test('Waffo Pancake separates payment charges, withdrawals and merchant eligibility',()=>{

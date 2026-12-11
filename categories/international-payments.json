@@ -279,12 +279,12 @@
           "note": "2026-11-16：美国境外交易加1.5%，PayPal交易加1.5%，订阅加0.5%；按订单总额计算，提现及部分营销费另计。"
         }
       ],
-      "free_tier_limits": "现有店铺普通提现仍按原规则，包括 USD 50 门槛及销售额常规持有 13 天；停运 FAQ 说明账户状态正常时会支付已完成交易收入，关闭账户的尾款可低于通常门槛，具体到账时间和路径以店铺通知为准。官方计划 2026 年 12 月 2 日向符合条件的店铺开放迁移工具；不能假定所有订阅、支付方式或数字交付可直接迁移。买家可支付不代表卖家可开户；MoR 代办销售税不免除卖家所得税义务。未登录商户后台或实测。",
+      "free_tier_limits": "现有店铺普通提现仍按原规则：USD 50 门槛、销售额常规持有 13 天；账户状态正常时，关闭店铺的尾款可低于通常门槛，到账以通知为准。官方 FAQ 确认迁移工具已向符合条件的现有店铺开放。建议最晚 2027 年 1 月中旬启动；3 月 31 日停止结账及续费，不延期。买家可支付不代表卖家可开户；卖家的所得税仍需自行处理。未登录商户后台验证。",
       "github_stars": null,
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": "停止新注册",
-      "collected_at": "2026-11-30",
+      "collected_at": "2026-12-11",
       "summary": "数字产品 MoR 正在退出运营：已停止新店注册，2027 年 3 月 31 日停止交易及订阅续费。",
       "features": {
         "mor": {
@@ -309,7 +309,7 @@
         },
         "recurring": {
           "value": "partial",
-          "note": "仅存量服务；2027 年 3 月 31 日起停止续费。现有订阅的迁移资格与客户授权需另行核对。"
+          "note": "仅存量服务；2027 年 3 月 31 日停止续费。旧 PayPal 订阅不能直接转到 Stripe Managed Payments，买家须用受支持的方式重新订阅；印度发行的卡迁移后需重新授权。"
         },
         "alipay": {
           "value": "partial",
@@ -331,7 +331,10 @@
         "https://www.lemonsqueezy.com/blog/saying-goodbye-to-lemon-squeezy",
         "https://docs.lemonsqueezy.com/migration",
         "https://docs.lemonsqueezy.com/migration/faq",
-        "https://docs.lemonsqueezy.com/migration/comparison"
+        "https://docs.lemonsqueezy.com/migration/comparison",
+        "https://docs.lemonsqueezy.com/migration/guide/faqs",
+        "https://docs.lemonsqueezy.com/migration/guide/eligibility",
+        "https://docs.lemonsqueezy.com/migration/digital-fulfillment"
       ]
     },
     {
@@ -430,7 +433,7 @@
           "note": "3.5% 以含税总额计算；支付方式和商户地区决定处理费。适用时另有跨境及货币转换费用，不能把 3.5% 当作总费率。"
         }
       ],
-      "free_tier_limits": "买家可支付不代表卖家可开户；卖家的所得税仍需自行处理。Lemon Squeezy 计划于 2026 年 12 月 2 日向合资格店铺提供迁移工具。多数卡订阅可迁移，PayPal 订阅需重新购买；店铺、下载文件和授权密钥不会一并迁移。",
+      "free_tier_limits": "买家可支付不代表卖家可开户；卖家的所得税仍需自行处理。Lemon Squeezy 官方已向符合条件的现有店铺开放迁移工具，订阅逐项判断资格。PayPal 订阅需重新购买；店铺、下载文件及授权密钥不会一并迁移，旧结账链接也不会自动跳转。未登录后台验证。",
       "features": {
         "mor": {
           "value": "yes",
@@ -472,9 +475,12 @@
         "https://docs.stripe.com/payments/managed-payments/how-it-works#payment-method-availability",
         "https://docs.lemonsqueezy.com/migration",
         "https://docs.lemonsqueezy.com/migration/faq",
-        "https://docs.lemonsqueezy.com/migration/comparison"
+        "https://docs.lemonsqueezy.com/migration/comparison",
+        "https://docs.lemonsqueezy.com/migration/guide/faqs",
+        "https://docs.lemonsqueezy.com/migration/guide/eligibility",
+        "https://docs.lemonsqueezy.com/migration/digital-fulfillment"
       ],
-      "collected_at": "2026-12-01",
+      "collected_at": "2026-12-11",
       "github_stars": null,
       "latest_release": null,
       "latest_release_date": null,
