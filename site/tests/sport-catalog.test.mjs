@@ -35,3 +35,18 @@ test('adding new products does not refresh older product collection dates',()=>{
  }
  assert.equal(category('outdoor-navigation').products.find(p=>p.id==='alltrails').features.cycling_routes.value,'partial');
 });
+
+test('outdoor navigation distinguishes OsmAnd versions and Organic Maps track actions', () => {
+ const rows = category('outdoor-navigation').products;
+ const osm = rows.find(p => p.id === 'osmand');
+ const organic = rows.find(p => p.id === 'organic-maps');
+ const en = JSON.parse(fs.readFileSync(new URL('../src/i18n/outdoor-navigation-en.json', import.meta.url)));
+ assert.match(osm.free_tier_limits, /Android 5\.5（Google Play）.*一个地区.*常规更新.*5／7 次.*5\.4\.8/);
+ assert.match(en[osm.free_tier_limits], /one free region.*five and seven free downloads.*5\.4\.8/);
+ for (const key of ['walking_routes', 'cycling_routes']) {
+  const note = organic.features[key].note;
+  assert.match(note, /Android 和 iOS.*录制的轨迹导航.*本次官方仅列 iOS/);
+  assert.match(en[note], /recorded tracks on Android and iOS.*for iOS only/);
+ }
+ assert.match(organic.free_tier_limits, /离线使用需先下载地图/);
+});
