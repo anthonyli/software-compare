@@ -13,3 +13,18 @@ test('Shottr capture, pins, delayed screenshots and color picking is supported i
   }
  }
 });
+
+test('Shottr documents compatibility and public cloud links in both languages',async({page})=>{
+ for(const width of [1280,390]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('/p/screenshot-tools/shottr/');
+  for(const lang of ['zh-CN','en']){
+   await page.locator(`[data-lang="${lang}"]`).click();
+   const english=lang==='en';
+   await expect(page.locator('body')).toContainText('macOS Monterey 12',{useInnerText:true});
+   const cloud=page.locator('.feature-row').nth(8);
+   await expect(cloud).toContainText(english?'public links that anyone with the URL can view':'公开链接，知道链接的人都能查看',{useInnerText:true});
+   await expect(cloud).toContainText(english?'without passing through Shottr servers':'不经过 Shottr 服务器',{useInnerText:true});
+  }
+ }
+});
