@@ -19,10 +19,14 @@ test('file backup exposes its original cover and recovery boundaries', async ({ 
     await page.goto('/c/file-backup/');
     await expect(page.locator('h1')).toContainText(title);
     const table = page.locator(width === 1280 ? '#matrix' : '#card-list');
-    for (const id of ['restic', 'kopia', 'borgbackup', 'time-machine', 'windows-file-history', 'arq-7', 'duplicati', 'deja-dup', 'pika-backup', 'vorta', 'back-in-time', 'duplicacy']) {
+    for (const id of ['restic', 'kopia', 'borgbackup', 'time-machine', 'windows-file-history', 'arq-7', 'duplicati', 'deja-dup', 'pika-backup', 'vorta', 'back-in-time', 'duplicacy', 'urbackup']) {
       await expect(table.locator(`[data-product-id="${id}"]`)).toBeVisible();
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.goto('/p/file-backup/urbackup/');
+    await expect(page.locator('h1')).toContainText('UrBackup');
+    await expect(page.locator('body')).toContainText(lang === 'en' ? 'automatically encrypted at rest' : '服务器磁盘上自动加密');
+    await expect(page.locator('body')).toContainText(lang === 'en' ? 'does not replace a restore drill' : '不代替恢复演练');
     await page.goto('/p/file-backup/restic/');
     await expect(page.locator('body')).toContainText(boundary);
     await expect(page.locator('body')).toContainText(lang === 'en' ? 'Exit code 3 still creates a snapshot' : '退出码 3 表示仍生成快照');

@@ -83,13 +83,23 @@ test('AI navigation has exactly the three requested categories and retains local
 test('file backup distinguishes default checks, external scheduling and optional Borg encryption', () => {
  const category = categories.find(c => slug(c) === 'file-backup');
  const [restic, kopia, borg] = category.products;
- assert.deepEqual(category.products.map(p => p.id), ['restic', 'kopia', 'borgbackup', 'time-machine', 'windows-file-history', 'arq-7', 'duplicati', 'deja-dup', 'pika-backup', 'vorta', 'back-in-time', 'duplicacy']);
- assert.deepEqual(category.products.map(p => p.features.backup_schedule.value), ['no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes']);
+ assert.deepEqual(category.products.map(p => p.id), ['restic', 'kopia', 'borgbackup', 'time-machine', 'windows-file-history', 'arq-7', 'duplicati', 'deja-dup', 'pika-backup', 'vorta', 'back-in-time', 'duplicacy', 'urbackup']);
+ assert.deepEqual(category.products.map(p => p.features.backup_schedule.value), ['no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes']);
  assert.match(restic.features.backup_verify.note, /默认.*--read-data/);
  assert.match(kopia.features.backup_verify.note, /默认.*--verify-files-percent=100/);
  assert.equal(borg.features.backup_encryption.value, 'partial');
  assert.match(borg.features.backup_destinations.note, /1\.4.*SSH.*不按原生 S3/);
  assert(!borg.platforms.includes('Windows'));
+});
+
+test('UrBackup separates centralized backup, disk imaging and encryption in transit', () => {
+ const p = categories.find(c => slug(c) === 'file-backup').products.find(p => p.id === 'urbackup');
+ assert.equal(p.license, 'AGPL-3.0-or-later');
+ assert.match(p.summary, /客户端支持 Windows、Linux、macOS；服务端支持 Windows、Linux、FreeBSD/);
+ assert.match(p.features.backup_snapshots.note, /Windows.*磁盘镜像.*Linux.*快照配置.*macOS.*不等于整盘镜像/);
+ assert.equal(p.features.backup_encryption.value, 'partial');
+ assert.match(p.features.backup_encryption.note, /传输加密.*不等于.*磁盘上自动加密/);
+ assert.match(p.features.backup_verify.note, /不是默认.*不代替恢复演练/);
 });
 
 test('Time Machine distinguishes local and network storage, verification and migration', () => {

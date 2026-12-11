@@ -829,6 +829,78 @@
         "https://github.com/gilbertchen/duplicacy/wiki/check",
         "https://github.com/gilbertchen/duplicacy/wiki/Prune"
       ]
+    },
+    {
+      "id": "urbackup",
+      "name": "UrBackup",
+      "official_url": "https://www.urbackup.org/",
+      "github_url": "https://github.com/uroni/urbackup_backend",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "FreeBSD"
+      ],
+      "open_source": true,
+      "license": "AGPL-3.0-or-later",
+      "pricing_model": "完全免费",
+      "price_summary": "社区版软件免费，无客户端订阅；服务器、备份磁盘和运维自备。",
+      "prices": [
+        {
+          "plan": "Community (self-hosted)",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "free_tier_limits": "支持多台电脑集中备份；实际容量取决于自有存储，不附带托管空间。",
+      "latest_release": "2.5.38",
+      "latest_release_date": "2026-08-31",
+      "collected_at": "2026-12-11",
+      "summary": "自建客户端／服务端备份系统，通过 Web 管理台集中调度多台电脑。客户端支持 Windows、Linux、macOS；服务端支持 Windows、Linux、FreeBSD。",
+      "features": {
+        "backup_snapshots": {
+          "value": "yes",
+          "note": "完整与增量文件备份；Windows 支持磁盘镜像，Linux 镜像取决于受支持的快照配置；macOS 文件快照不等于整盘镜像。"
+        },
+        "backup_encryption": {
+          "value": "partial",
+          "note": "Internet 模式支持传输加密，不等于备份在服务器磁盘上自动加密。"
+        },
+        "backup_destinations": {
+          "value": "yes",
+          "note": "由自建服务器写入备份目录，该目录需满足同一文件系统的要求；不将它标为原生 S3 直连。"
+        },
+        "backup_retention": {
+          "value": "yes",
+          "note": "可分别设置完整与增量备份的保留数量；磁盘空间不足时也会按保留规则清理。"
+        },
+        "backup_schedule": {
+          "value": "yes",
+          "note": "服务端配置文件备份和镜像备份的间隔与允许执行的时间窗口。"
+        },
+        "backup_gui": {
+          "value": "yes",
+          "note": "自建服务器提供集中 Web 管理台；不要求把数据上传到厂商云。"
+        },
+        "backup_restore": {
+          "value": "yes",
+          "note": "文件可按备份版本选择恢复；磁盘镜像恢复另走恢复介质流程。"
+        },
+        "backup_verify": {
+          "value": "yes",
+          "note": "可开启客户端与服务端逐文件哈希比对；这不是默认的全量校验，也不代替恢复演练。"
+        }
+      },
+      "sources": [
+        "https://www.urbackup.org/",
+        "https://www.urbackup.org/download.html",
+        "https://www.urbackup.org/system_support.html",
+        "https://www.urbackup.org/administration_manual.html",
+        "https://github.com/uroni/urbackup_backend/releases/tag/2.5.38",
+        "https://forums.urbackup.org/t/server-2-5-25-client-2-5-19-updated/11448",
+        "https://www.urbackup.org/client_changelog.html"
+      ]
     }
   ]
 }
