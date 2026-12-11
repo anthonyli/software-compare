@@ -14,7 +14,7 @@ export const siteConfig = {
 
 /** 首页分组：slug 必须与数据里的品类 id 一致。 */
 export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
-  { id: "cloud", name: "云服务与开发基础设施", slugs: ["transactional-email", "domain-registration", "international-payments", "web-hosting", "cdn-edge-security", "cloud-sql-databases", "backend-as-a-service", "web-analytics"] },
+  { id: "cloud", name: "云服务与开发基础设施", slugs: ["transactional-email", "domain-registration", "international-payments", "web-hosting", "cdn-edge-security", "cloud-sql-databases", "object-storage", "backend-as-a-service", "web-analytics"] },
   { id: "network", name: "网络工具", slugs: ["proxy-clients", "browsers", "network-packet-analyzers", "http-debugging", "telegram-desktop-clients"] },
   { id: "lifestyle", name: "运动与户外", slugs: ["fitness-training", "cycling-tools", "outdoor-navigation"] },
   { id: "ai", name: "AI 工具", slugs: ["ai-assistants", "ai-coding", "ai-agent-workbenches", "ai-image-workflows", "ai-memory", "personal-ai-assistants"] },
@@ -96,6 +96,7 @@ export const categoryMonograms: Record<string, string> = {
   "web-analytics": "析",
   "cdn-edge-security": "边",
   "cloud-sql-databases": "库",
+  "object-storage": "存",
   "international-payments": "付",
   "domain-registration": "域",
   "clipboard-managers": "贴",
@@ -180,6 +181,7 @@ export const categoryTints: Record<string, string> = {
   "web-hosting": "#E5EDF4",
   "cdn-edge-security": "#E4EFF4",
   "cloud-sql-databases": "#E3F0EB",
+  "object-storage": "#E6F0F5",
   "international-payments": "#F4E6EF",
   "domain-registration": "#DDEFEA",
   "clipboard-managers": "#E8F3EF",
