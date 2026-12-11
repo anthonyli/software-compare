@@ -24,8 +24,11 @@ test('AI arrival, repeated filtering, product navigation and official click shar
   await expect(page.locator('[data-recorder]:visible')).toHaveCount(3);
   await choose(page, 'need', 'watermark');
   await expect(page.locator('[data-recorder]:visible')).toHaveCount(1);
-  await page.locator('[data-recorder="obs-studio"] a[href^="/p/"]').click();
-  await expect(page).toHaveURL(/\/p\/screen-recorders\/obs-studio\//);
+  // A URL change alone does not guarantee Layout's deferred visit module has run.
+  await Promise.all([
+    page.waitForURL(/\/p\/screen-recorders\/obs-studio\//, { waitUntil: 'load' }),
+    page.locator('[data-recorder="obs-studio"] a[href^="/p/"]').click(),
+  ]);
   const ack = page.waitForResponse(r => r.url().endsWith(visitApi) && r.request().postDataJSON()?.actions.includes('visited_official'));
   await page.locator('[data-selection-official]').first().click();
   expect((await ack).status()).toBe(204);
