@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const read = file => fs.readFileSync(new URL(file, import.meta.url), 'utf8');
 const category = JSON.parse(read('../../categories/object-storage.json'));
 const dict = JSON.parse(read('../src/i18n/object-storage-en.json'));
-const [r2, b2, spaces, wasabi] = category.products;
+const [r2, b2, spaces, wasabi, scaleway] = category.products;
 
 test('object storage is grouped with cloud infrastructure and has bilingual comparison rows', () => {
   assert.match(read('../src/config.ts'), /id: "cloud"[^\n]+"object-storage"/);
@@ -23,7 +23,7 @@ test('object storage is grouped with cloud infrastructure and has bilingual comp
     }
   };
   check(category);
-  assert.deepEqual(category.products.map(p => p.id), ['cloudflare-r2', 'backblaze-b2', 'digitalocean-spaces', 'wasabi']);
+  assert.deepEqual(category.products.map(p => p.id), ['cloudflare-r2', 'backblaze-b2', 'digitalocean-spaces', 'wasabi', 'scaleway-object-storage']);
   for (const p of category.products) {
     assert.deepEqual(Object.keys(p.features).sort(), keys);
     assert.equal(p.features.s3_compat.value, 'partial');
@@ -74,4 +74,16 @@ test('Wasabi billing uses binary units and charges early deletion on top of the 
   assert.match(wasabi.price_summary, /没有活跃对象.*最低月费之外另计.*覆盖旧对象/);
   assert.match(dict[wasabi.price_summary], /no active objects.*separate from the monthly minimum.*Overwrites in unversioned buckets/);
   assert.ok(wasabi.sources.some(s => s.endsWith('/billing-for-overwrites-and-deleted-storage')));
+});
+
+test('Scaleway separates trial storage, paid egress, and Glacier restores', () => {
+  assert.equal(scaleway.features.included_storage.value, 'no');
+  assert.equal(scaleway.features.public_egress.value, 'partial');
+  assert.equal(scaleway.features.request_fees.value, 'no');
+  assert.match(scaleway.free_tier_limits, /90 天.*750 GB.*有效信用卡/);
+  assert.match(dict[scaleway.free_tier_limits], /90-day trial.*750 GB.*valid credit card/);
+  assert.match(scaleway.features.public_egress.note, /每月 75 GB.*0\.01 欧元/);
+  assert.match(scaleway.features.cold_tier.note, /巴黎、阿姆斯特丹.*华沙和米兰.*读取前需恢复/);
+  assert.equal(scaleway.prices.find(p => p.plan === 'Glacier').price, '0.000082');
+  assert.match(dict[scaleway.price_summary], /Glacier restores.*€0\.009\/GB/);
 });

@@ -50,5 +50,18 @@
   "标准按量版不单收出站费，但免费政策要求月出站不高于活跃存储量；持续超出指引可能被限制或暂停，不是无限出站。": "Standard Pay-Go has no separate egress fee under the policy for monthly egress no greater than active storage. Regularly exceeding the guideline may lead to limits or suspension; egress is not unlimited.",
   "常规 API 请求按免费合理使用政策处理；不等于高请求量用途无限制。": "Routine API calls are covered by a fair-use policy, not an unlimited allowance for request-heavy workloads.",
   "当前 S3 服务只提供一种类似 S3 Standard 的存储类别，无同产品低频层。": "The S3 service has a single class similar to S3 Standard, with no separate cold tier in the same product.",
-  "TiB·月": "TiB/month"
+  "TiB·月": "TiB/month",
+  "GB·小时": "per GB-hour",
+  "GB·日": "per GB-day",
+  "欧洲 S3 兼容对象存储，可按用途在多可用区、单可用区和 Glacier 归档之间选择。": "European S3-compatible object storage with multi-zone, single-zone, and Glacier archival classes.",
+  "巴黎税前价：多可用区约 0.01606 欧元/GB·月，单可用区约 0.00803 欧元/GB·月，Glacier 约 0.00246 欧元/GB·月；从 Glacier 恢复另收 0.009 欧元/GB。": "Paris rates before tax: about €0.01606/GB/month for Multi-AZ, €0.00803/GB/month for One Zone, and €0.00246/GB/month for Glacier. Glacier restores cost an additional €0.009/GB.",
+  "巴黎税前小时价，数据跨三个可用区存储。": "Paris hourly rate before tax; data is stored across three availability zones.",
+  "巴黎税前小时价，数据留在单个可用区。": "Paris hourly rate before tax; data stays in one availability zone.",
+  "巴黎税前日价；归档对象必须先恢复才能读取，恢复费另计。": "Paris daily rate before tax; archived objects must be restored before reading, and restores are billed separately.",
+  "符合资格的组织可手动开启 90 天试用，两种 Standard 存储在所有地区共用 750 GB；超额只按用量计费，期满恢复正常计费。注册可先不绑卡，开通资源需有效信用卡。非长期免费存储；未实测开通。": "Eligible organizations can manually activate a 90-day trial with 750 GB shared between both Standard classes across all regions. Usage over the trial allowance is billed; normal billing applies after it ends. Registration can be completed without a card, but ordering resources requires a valid credit card. This is not permanent free storage; activation was not tested.",
+  "支持 Amazon S3 API 的子集；客户端使用对应地区的 Scaleway 端点。": "Supports a subset of the Amazon S3 API; clients use the Scaleway endpoint for the bucket region.",
+  "750 GB 是符合资格的 90 天试用容量；每月 75 GB 指出站流量，不是免费存储。": "750 GB is storage for the eligible 90-day trial; 75 GB per month is egress, not free storage.",
+  "对象存储定价表列出每月 75 GB 免费出站，超出 0.01 欧元/GB（税前）；指定区域内或区域间传输的免费规则不等于公网出站无限免费。": "The object storage pricing table includes 75 GB of egress per month, then €0.01/GB before tax. Free transfers on specified regional routes do not make internet egress unlimited.",
+  "常规请求和入站已包含；Glacier 恢复单独收费。": "Routine requests and ingress are included; Glacier restores are charged separately.",
+  "Glacier 可在巴黎、阿姆斯特丹使用；华沙和米兰尚未列为已开通。归档数据存放在巴黎，读取前需恢复。": "Glacier is available in Paris and Amsterdam; Warsaw and Milan are not yet listed as live. Archived data is stored in Paris and must be restored before reading."
 }
