@@ -247,11 +247,11 @@
         },
         "workbench_owned_remote": {
           "value": "paid",
-          "note": "Pro 或以上可经官方中继访问自有主机；主机须保持在线、唤醒并运行 Paradev。"
+          "note": "Pro 或以上可经官方中继访问自有主机；主机须保持在线、唤醒并运行 Paradev，远程终端和端口流量经过中继。自有云接入支持 x64 或 arm64 Linux 主机，服务器费用自付，不占厂商托管额度。"
         },
         "workbench_managed_compute": {
           "value": "paid",
-          "note": "Team 和 Ultra 提供厂商托管工作区；自己的电脑关机后也能运行，不等同于 Pro 的远程访问。"
+          "note": "Team 和 Ultra 含厂商托管工作区，自己的电脑关机后仍可运行。每席每月分别向团队共享池增加 1,200 / 4,000 GB·小时：8 GB 规格约 150 / 500 小时，16 GB 约 75 / 250 小时。池每月重置，停止或休眠不计；可按 0.06 美元／GB·小时加购。产品文档说明达到使用上限后运行中的工作区约 10 分钟后停止，实际超额行为以账户设置为准。"
         },
         "workbench_approvals": {
           "value": "partial",
@@ -266,7 +266,8 @@
         "https://docs.paradev.com/agent-integration",
         "https://docs.paradev.com/terminal-scripts",
         "https://docs.paradev.com/supported-agents",
-        "https://github.com/ParadevAI/Paradev/releases/tag/desktop-v2.0.15"
+        "https://github.com/ParadevAI/Paradev/releases/tag/desktop-v2.0.15",
+        "https://docs.paradev.com/bring-your-own-cloud"
       ]
     },
     {
