@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import fileBackupEn from "./file-backup-en.json" with { type: "json" };
+import cyclingToolsEn from "./cycling-tools-en.json" with { type: "json" };
 import paradevCloudEn from "./paradev-cloud-en.json" with { type: "json" };
 import objectStorageEn from "./object-storage-en.json" with { type: "json" };
 import catalogLicenseNotesEn from "./catalog-license-notes-en.json" with { type: "json" };
@@ -30,7 +31,7 @@ export * from "./labels";
 const CONTENT = contentEn as Record<string, string>;
 // Explicit, reviewed translations keyed by the already-cleaned public text.
 // Never recover a translation using an unclean source: it may reintroduce removed material.
-const PUBLIC_CONTENT: Record<string, string> = { ...publicContentEn, ...macUtilitiesEn, ...macDisplayControlsEn, ...macWindowLayoutsEn, ...macKeepAwakeEn, ...screenRecordersEn, ...taoShengLicenseEn, ...catalogLicenseNotesEn, ...objectStorageEn, ...paradevCloudEn, ...fileBackupEn };
+const PUBLIC_CONTENT: Record<string, string> = { ...publicContentEn, ...macUtilitiesEn, ...macDisplayControlsEn, ...macWindowLayoutsEn, ...macKeepAwakeEn, ...screenRecordersEn, ...taoShengLicenseEn, ...catalogLicenseNotesEn, ...objectStorageEn, ...paradevCloudEn, ...fileBackupEn, ...cyclingToolsEn };
 
 const byZh: Record<string, string> = {};
 for (const rec of Object.values(categoryNames)) byZh[rec.zh] = rec.en;
