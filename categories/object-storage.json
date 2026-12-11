@@ -243,6 +243,74 @@
         "https://docs.wasabi.com/docs/how-does-wasabis-monthly-minimum-storage-charge-work",
         "https://docs.wasabi.com/docs/billing-for-overwrites-and-deleted-storage"
       ]
+    },
+    {
+      "id": "scaleway-object-storage",
+      "name": "Scaleway Object Storage",
+      "official_url": "https://www.scaleway.com/en/object-storage/",
+      "platforms": [
+        "Web"
+      ],
+      "github_url": null,
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "按量付费",
+      "summary": "欧洲 S3 兼容对象存储，可按用途在多可用区、单可用区和 Glacier 归档之间选择。",
+      "price_summary": "巴黎税前价：多可用区约 0.01606 欧元/GB·月，单可用区约 0.00803 欧元/GB·月，Glacier 约 0.00246 欧元/GB·月；从 Glacier 恢复另收 0.009 欧元/GB。",
+      "prices": [
+        {
+          "plan": "Standard Multi-AZ",
+          "price": "0.000022",
+          "currency": "EUR",
+          "period": "GB·小时",
+          "note": "巴黎税前小时价，数据跨三个可用区存储。"
+        },
+        {
+          "plan": "Standard One Zone",
+          "price": "0.000011",
+          "currency": "EUR",
+          "period": "GB·小时",
+          "note": "巴黎税前小时价，数据留在单个可用区。"
+        },
+        {
+          "plan": "Glacier",
+          "price": "0.000082",
+          "currency": "EUR",
+          "period": "GB·日",
+          "note": "巴黎税前日价；归档对象必须先恢复才能读取，恢复费另计。"
+        }
+      ],
+      "free_tier_limits": "符合资格的组织可手动开启 90 天试用，两种 Standard 存储在所有地区共用 750 GB；超额只按用量计费，期满恢复正常计费。注册可先不绑卡，开通资源需有效信用卡。非长期免费存储；未实测开通。",
+      "features": {
+        "s3_compat": {
+          "value": "partial",
+          "note": "支持 Amazon S3 API 的子集；客户端使用对应地区的 Scaleway 端点。"
+        },
+        "included_storage": {
+          "value": "no",
+          "note": "750 GB 是符合资格的 90 天试用容量；每月 75 GB 指出站流量，不是免费存储。"
+        },
+        "public_egress": {
+          "value": "partial",
+          "note": "对象存储定价表列出每月 75 GB 免费出站，超出 0.01 欧元/GB（税前）；指定区域内或区域间传输的免费规则不等于公网出站无限免费。"
+        },
+        "request_fees": {
+          "value": "no",
+          "note": "常规请求和入站已包含；Glacier 恢复单独收费。"
+        },
+        "cold_tier": {
+          "value": "yes",
+          "note": "Glacier 可在巴黎、阿姆斯特丹使用；华沙和米兰尚未列为已开通。归档数据存放在巴黎，读取前需恢复。"
+        }
+      },
+      "sources": [
+        "https://www.scaleway.com/en/pricing/storage/",
+        "https://www.scaleway.com/en/docs/object-storage/faq/",
+        "https://www.scaleway.com/en/product-availability-by-region/?categories=storage",
+        "https://www.scaleway.com/en/docs/account/setup-lifecycle/create-an-account/",
+        "https://www.scaleway.com/en/docs/object-storage/concepts/",
+        "https://www.scaleway.com/en/docs/object-storage/how-to/create-a-bucket/"
+      ]
     }
   ]
 }
