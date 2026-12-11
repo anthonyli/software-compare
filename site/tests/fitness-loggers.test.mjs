@@ -75,3 +75,12 @@ test('FitNotes 2 is a distinct Apple app with a saved-date cap and data migratio
   assert.notEqual(p.official_url, cat.products.find(({ id }) => id === 'fitnotes').official_url);
   for (const s of [p.summary,p.price_summary,p.free_tier_limits,p.prices[0].plan,p.prices[1].note,...Object.values(p.features).map(f => f.note)]) assert(appleCopy[s], s);
 });
+
+test('Hevy free chart ranges are not a retention or export guarantee', () => {
+ const p = cat.products.find(({ id }) => id === 'hevy');
+ const copy = JSON.parse(fs.readFileSync(new URL('../src/i18n/fitness-training-en.json', import.meta.url)));
+ assert.match(p.free_tier_limits, /4 个训练例程、7 个自定义动作.*近 30 天或 3 个月.*降级不会删除.*未核实免费导出的历史范围/);
+ assert.match(copy[p.free_tier_limits], /Stats charts.*Downgrading does not delete workouts stored on the server.*export history depth on the free plan is unverified/);
+ assert.match(copy[p.features.workout_routines.note], /above the free cap remain accessible/);
+ assert.match(copy[p.features.body_tracking.note], /can still be viewed, but not added/);
+});
