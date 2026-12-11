@@ -29,3 +29,14 @@ test('Tailscale price notes distinguish purchased seats from legacy monthly acti
   assert.match(en[p.price_summary], /including vacant seats; legacy plans may still bill by monthly active users/);
   assert.match(p.free_tier_limits, /最多 6 用户/);
 });
+
+test('Tailscale distinguishes signup trials and published add-on prices from overage enforcement', () => {
+  const p = read('../../categories/vpn-clients.json').products.find(({ id }) => id === 'tailscale');
+  const en = read('../src/i18n/catalog-license-notes-en.json');
+  const extra = p.prices.find(({ plan }) => plan === '额外 tagged resource');
+  assert.deepEqual([extra.price, extra.currency, extra.period], ['1', 'USD', 'month']);
+  assert.match(p.free_tier_limits, /公共邮箱域.*Personal.*自定义邮箱域.*14 天 Enterprise.*非商用.*Plans.*已有设备仍可连接/);
+  assert.match(en[p.free_tier_limits], /14-day Enterprise trial.*choose Personal.*existing devices stay connected/);
+  assert.match(en[extra.note], /50 tagged resources.*US\$1.*December 11, 2026.*not being enforced.*purchased add-ons/);
+  assert.ok(p.sources.includes('https://tailscale.com/docs/how-to/quickstart'));
+});
