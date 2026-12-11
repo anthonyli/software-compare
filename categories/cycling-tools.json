@@ -92,23 +92,31 @@
       "open_source": false,
       "license": "专有服务（未核实开源授权）",
       "pricing_model": "免费增值",
-      "price_summary": "提供免费档及付费升级；当前地区价格以官网或应用商店为准。",
+      "price_summary": "核心功能免费，无需绑卡。官网标注 Supporter 为 $4/月，含完整 Strava 历史导入和官方 MCP；实际币种、税费和续订周期以结账为准。",
       "prices": [
         {
           "plan": "免费档",
           "price": "免费",
           "currency": null,
           "period": null
+        },
+        {
+          "plan": "Supporter",
+          "price": "$4",
+          "currency": null,
+          "period": "月",
+          "note": "公开标价为 $4/月；其他币种及税费以结账为准。"
         }
       ],
-      "free_tier_limits": "核心工具免费，Supporter 提供额外功能。需账号；可手动上传文件或授权设备平台同步。隐私政策说明活动/健康数据传至德国、芬兰及欧盟云区域；默认私密不等于仅本地保存。",
+      "free_tier_limits": "免费档包含活动分析、功率曲线、训练日历、训练编排和设备集成。需账号；可上传文件或授权平台同步。活动和健康数据由云服务处理，设为私密不等于只在本地保存。",
       "github_stars": null,
       "latest_release": null,
       "latest_release_date": null,
       "summary": "云端骑行及多运动分析平台，支持活动导入、功率曲线和训练日历；适合汇总多个运动设备/平台的数据。",
       "features": {
         "activity_import": {
-          "value": "yes"
+          "value": "yes",
+          "note": "可手动上传或授权第三方同步。Supporter 可把完整 Strava 历史导入平台；导入不代表 AI 能读到活动详情。"
         },
         "power_analysis": {
           "value": "yes"
@@ -122,13 +130,15 @@
         },
         "cloud_sync": {
           "value": "yes",
-          "note": "云端账号处理活动和健康数据，可授权第三方同步；分享与教练权限需单独检查。"
+          "note": "可选的官方 MCP 属于 Supporter，获授权的数据会提供给所连接的 AI 助手。Strava 来源活动在官方 MCP 中仅显示日期；直连设备的数据按权限提供。"
         }
       },
       "sources": [
         "https://www.intervals.icu/",
         "https://www.intervals.icu/pricing/",
-        "https://www.intervals.icu/privacy-policy/"
+        "https://www.intervals.icu/privacy-policy/",
+        "https://www.intervals.icu/connector/",
+        "https://www.intervals.icu/terms-of-service/"
       ],
       "collected_at": "2026-11-13"
     },
