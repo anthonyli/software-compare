@@ -647,6 +647,53 @@
         "https://docs.glaxnimate.org/en/formats.html"
       ],
       "collected_at": "2026-11-25"
+    },
+    {
+      "id": "rive",
+      "name": "Rive",
+      "official_url": "https://rive.app/editor",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "macOS",
+        "Windows"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "price_summary": "免费导出带 Rive 开场画面的 .riv 文件；付费可移除开场画面。MIT 许可仅覆盖开源运行时，不覆盖编辑器。",
+      "prices": [],
+      "free_tier_limits": "免费工作区含 3 个协作文件。编辑器导出次数不限，需免费账号，绑卡要求未确认。CLI 本地构建、预览和测试可离线且无需登录。CLI 签名发布 .riv 或网页与推送到编辑器共用每 UTC 月 50 次；发布由 Rive 服务器签名，达到配额后暂停 CLI 发布和推送至重置，已发布文件继续可用。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "用时间轴、状态机和数据绑定制作网页、App 和游戏界面的交互动效；导出 .riv 由对应平台的运行时播放。",
+      "features": {
+        "vector_animation": {
+          "value": "yes",
+          "note": "支持绘制和关键帧动画化矢量形状。"
+        },
+        "raster_animation": {
+          "value": "partial",
+          "note": "可导入位图并动画化，不等同于原生位图逐帧绘画。"
+        },
+        "bone_animation": {
+          "value": "yes",
+          "note": "支持骨骼、网格和反向运动学。"
+        },
+        "node_effects": {
+          "value": "unknown",
+          "note": "状态机用于交互逻辑；通用节点式特效合成未确认。"
+        }
+      },
+      "sources": [
+        "https://rive.app/editor",
+        "https://rive.app/downloads",
+        "https://rive.app/pricing",
+        "https://rive.app/docs/cli/overview",
+        "https://github.com/rive-app/rive-runtime/blob/main/LICENSE"
+      ],
+      "collected_at": "2026-12-12"
     }
   ]
 }
