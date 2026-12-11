@@ -1144,7 +1144,7 @@
       "open_source": false,
       "license": "专有软件",
       "pricing_model": "免费增值",
-      "price_summary": "可长期免费使用，30 天后会偶尔提示购买。Basic 一次性 $12（需商业使用授权）；Friends Club 一次性 $30。不是订阅。需 macOS Catalina 及以上。",
+      "price_summary": "可长期免费使用，30 天后会偶尔提示购买。Basic 一次性 $12，商用需授权；Friends Club 一次性 $30。当前版本需要 macOS Monterey 12 或更高版本；较旧系统可参考官方提供的 Shottr 1.9.1。",
       "prices": [
         {
           "plan": "Free",
@@ -1206,7 +1206,7 @@
         },
         "cloud_share": {
           "value": "yes",
-          "note": "支持 Shottr Cloud 或自有 S3 上传（首页写 S3 upload capabilities）"
+          "note": "Shottr Cloud 需要上传令牌；购证可自助领取，无许可证也可申请。云端截图是公开链接，知道链接的人都能查看，不要上传敏感内容。自有 S3 直接传到所配置的存储，不经过 Shottr 服务器。"
         },
         "history": {
           "value": "yes",
@@ -1218,7 +1218,10 @@
         "https://shottr.cc/purchase.html",
         "https://shottr.cc/kb/faq",
         "https://shottr.cc/kb/urlschemes",
-        "https://shottr.cc/kb/scrollingcapture"
+        "https://shottr.cc/kb/scrollingcapture",
+        "https://shottr.cc/kb/upload",
+        "https://shottr.cc/kb/s3",
+        "https://shottr.cc/kb/privacy"
       ]
     },
     {

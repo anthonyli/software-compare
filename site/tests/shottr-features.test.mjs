@@ -15,3 +15,11 @@ test('Shottr delayed capture and screenshot color picking have official evidence
  assert(p.sources.includes('https://shottr.cc/kb/urlschemes'));
  assert(p.sources.includes('https://shottr.cc/kb/faq'));
 });
+
+test('Shottr gives the current macOS requirement and separates public Cloud links from direct S3',()=>{
+ assert.match(p.price_summary,/macOS Monterey 12.*Shottr 1\.9\.1/);
+ assert.doesNotMatch(p.price_summary,/Catalina/);
+ assert.equal(p.features.cloud_share.value,'yes');
+ assert.match(p.features.cloud_share.note,/上传令牌.*公开链接.*敏感内容.*S3.*不经过 Shottr 服务器/);
+ for(const link of ['https://shottr.cc/kb/upload','https://shottr.cc/kb/s3','https://shottr.cc/kb/privacy']) assert(p.sources.includes(link));
+});
