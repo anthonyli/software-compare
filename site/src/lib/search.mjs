@@ -48,7 +48,12 @@ const SCROLLING_CAPTURE_QUERIES = new Set([
 
 // Only handle explicit inclusion questions, and only after normal search misses.
 function includedProductQuestion(normalized) {
-  return normalized.match(/^(?:这个\s*)?(.+?)\s*(?:这个\s*)?(?:有没有收录|有收录(?:吗|么|不)?|收录了(?:吗|么|不)?)\s*\??$/u)?.[1].trim() || '';
+  const chineseName = normalized.match(/^(?:这个\s*)?(.+?)\s*(?:这个\s*)?(?:有没有收录|有收录(?:吗|么|不)?|收录了(?:吗|么|不)?)\s*\??$/u)?.[1].trim() || '';
+  if (chineseName) return chineseName;
+  const english = normalized.match(/^is (.+?) (?:listed|included)(?: (?:in|on) (?:the|this) (?:catalog|site))?\s*\??$/u)
+    || normalized.match(/^is (.+?) in (?:the|this) catalog\s*\??$/u)
+    || normalized.match(/^does (?:the|this) (?:catalog|site) (?:list|include) (.+?)\s*\??$/u);
+  return english?.[1].trim() || '';
 }
 
 export function searchCatalog(index, query, limit = 12) {
