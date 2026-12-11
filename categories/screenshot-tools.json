@@ -1286,6 +1286,72 @@
         "https://github.com/dynobo/normcap/blob/main/LICENSE"
       ],
       "collected_at": "2026-11-15"
+    },
+    {
+      "id": "macos-screenshot",
+      "name": "macOS Screenshot",
+      "official_url": "https://support.apple.com/en-us/102646",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "完全免费",
+      "price_summary": "随 macOS 提供，无需另外购买、安装或登录即可截图。截图面板自 macOS Mojave 10.14 提供。",
+      "prices": [],
+      "free_tier_limits": "支持区域、窗口和延时截图，可保存为文件或复制到剪贴板。部分受保护的应用窗口可能不能截图。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "按 Shift–Command–5 打开 Mac 自带截图面板，基础截图和标注不必另外装工具。",
+      "features": {
+        "region_capture": {
+          "value": "yes"
+        },
+        "window_capture": {
+          "value": "yes"
+        },
+        "scrolling_capture": {
+          "value": "no",
+          "note": "截图面板可截全屏、窗口和区域，不提供通用滚动长截图。"
+        },
+        "delay_timer": {
+          "value": "yes"
+        },
+        "annotation": {
+          "value": "yes",
+          "note": "可通过截图后的浮动缩略图打开系统标注。"
+        },
+        "ocr": {
+          "value": "no",
+          "note": "可在单独的「预览」App 用实况文本识别图片文字，不算截图面板内置 OCR。"
+        },
+        "pin_to_screen": {
+          "value": "no",
+          "note": "浮动缩略图只短暂显示，不是常驻贴图。"
+        },
+        "color_picker": {
+          "value": "no",
+          "note": "系统另有「数码测色计」App，不是截图面板内的取色工具。"
+        },
+        "cloud_share": {
+          "value": "no",
+          "note": "可以唤起系统分享，但截图工具本身不托管图片或生成云端分享链接。"
+        },
+        "history": {
+          "value": "unknown",
+          "note": "会保存截图文件；未确认独立的截图历史管理器。"
+        }
+      },
+      "sources": [
+        "https://support.apple.com/en-us/102646",
+        "https://support.apple.com/guide/mac-help/mh26782/mac",
+        "https://support.apple.com/en-gb/guide/mac-mini/apdbc4019fdf/mac",
+        "https://support.apple.com/guide/preview/prvw625a5b2c/mac",
+        "https://support.apple.com/guide/digital-color-meter/welcome/mac"
+      ],
+      "collected_at": "2026-12-12"
     }
   ]
 }
