@@ -289,6 +289,66 @@
           "value": "unknown"
         }
       }
+    },
+    {
+      "id": "moom",
+      "name": "Moom",
+      "official_url": "https://manytricks.com/moom/",
+      "github_url": null,
+      "open_source": false,
+      "license": "专有",
+      "pricing_model": "买断",
+      "latest_release": "4.6.1",
+      "latest_release_date": "2026-12-10",
+      "summary": "保存并恢复多个应用的窗口位置，适合在笔记本和外接显示器之间切换。",
+      "price_summary": "官网直购 US$15 买断，至少含 1 年免费更新；许可对已授权版本永久有效，之后的新版可能需付费升级。",
+      "free_tier_limits": "试用限制为 200 次使用，不是 200 天。Moom 4.6.1 要求 macOS 10.13 或更新版本，需授予辅助功能权限。",
+      "prices": [
+        {
+          "plan": "Moom 4 官网直购",
+          "price": "15",
+          "currency": "USD",
+          "period": "一次性"
+        }
+      ],
+      "sources": [
+        "https://manytricks.com/moom/",
+        "https://manytricks.com/moom/releasenotes/",
+        "https://manytricks.com/moom/help/customactions.html",
+        "https://manytricks.com/moom/help/snap.html",
+        "https://manytricks.com/moom/help/setup.html",
+        "https://manytricks.com/moom/help/index.html"
+      ],
+      "platforms": [
+        "macOS"
+      ],
+      "collected_at": "2026-12-11",
+      "features": {
+        "edge_snap": {
+          "value": "yes",
+          "note": "支持拖至屏幕边缘或角落触发吸附。"
+        },
+        "keyboard_layout": {
+          "value": "yes",
+          "note": "可用自设快捷键触发窗口动作或布局。"
+        },
+        "dynamic_tiling": {
+          "value": "unknown",
+          "note": "可在显示器数量或配置改变时自动套用已存布局；未核实新窗口出现即自动重排。"
+        },
+        "layout_customization": {
+          "value": "yes",
+          "note": "可保存特定应用的窗口布局，也可建立不绑定应用的布局。"
+        },
+        "multi_display": {
+          "value": "yes",
+          "note": "可将窗口移动至另一显示器；连接或断开外接屏时可套用相应预设。"
+        },
+        "radial_picker": {
+          "value": "unknown",
+          "note": "官方展示的是窗口按钮弹出面板及网格，未核实径向菜单。"
+        }
+      }
     }
   ]
 }
