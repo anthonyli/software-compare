@@ -22,16 +22,17 @@ test('policies have bilingual sections, navigation, update date and private cont
   assert.match(layout, /href="\/terms\/"/);
 });
 test('privacy documents actual storage and limits, rather than promising zero collection', () => {
-  for (const text of ['compare_voter', '365', 'compare-lang', 'compare-view', 'compare-votes-changed', 'HMAC', 'Cloudflare D1', 'Web Analytics', 'search-index.json', 'sponsored noopener noreferrer']) assert.ok(privacy.includes(text), text);
+  for (const text of ['compare_voter', '365', 'compare-lang', 'compare-view', 'compare-votes-changed', 'HMAC', 'Cloudflare D1', 'Web Analytics', 'search-index.json', 'sponsored noopener noreferrer', 'Google AdSense', 'pagead2.googlesyndication.com']) assert.ok(privacy.includes(text), text);
   assert.match(privacy, /even before a like is clicked/);
   assert.match(privacy, /does not automatically delete old server-side votes/);
   assert.match(privacy, /not a private channel/);
   assert.match(privacy, /not necessarily immediately at expiry/);
   assert.match(privacy, /No automatic retention expiry/);
   assert.match(privacy, /have not been verified from source code/);
+  assert.match(privacy, /does not currently ship a CMP/);
   assert.match(file('../worker/index.js'), /const COOKIE = 'compare_voter'/);
   assert.match(file('../worker/index.js'), /const YEAR = 365/);
 });
 test('terms separate open-source code from third-party rights and promotions', () => {
-  for (const text of ['Apache License 2.0', 'PageOn', 'Promotion', 'not a guarantee', 'not a software vendor', 'applicable law']) assert.ok(terms.includes(text), text);
+  for (const text of ['Apache License 2.0', 'PageOn', 'Promotion', 'not a guarantee', 'not a software vendor', 'applicable law', 'Google AdSense', 'Advertisement']) assert.ok(terms.includes(text), text);
 });

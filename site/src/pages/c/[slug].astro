@@ -10,6 +10,7 @@ import ProductLogo from "../../components/ProductLogo.astro";
 import VoteButton from '../../components/VoteButton.astro';
 import VoteStatus from '../../components/VoteStatus.astro';
 import GitHubFreshness from '../../components/GitHubFreshness.astro';
+import AdSlot from "../../components/AdSlot.astro";
 import { siteConfig } from "../../config";
 import { loadCatalog, formatStars, featClass, sourceRepoButton, type Category } from "../../lib/load-data";
 import {
@@ -371,6 +372,7 @@ const sortedProducts = [...category.products].sort((a, b) => {
 
     <p class="mt-4 text-xs text-muted"><T zh={ui.zh.legend} en={ui.en.legend} /></p>
     <p class="mt-1 text-xs text-muted"><T zh={ui.zh.caveat} en={ui.en.caveat} /></p>
+    <AdSlot class="mt-8" />
   </div>
 </Layout>
 

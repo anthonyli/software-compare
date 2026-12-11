@@ -34,6 +34,10 @@ const sections = [
       {
         "zh": "站内 PageOn 卡片标注“推广”，点击后在新标签页打开 pageon.cc，不自动跳转。推广不属于软件评分，也不应视为独立评测。第三方网站有自己的条款、隐私规则、价格和服务责任。",
         "en": "The PageOn card is labeled “Promotion” and opens pageon.cc in a new tab only when clicked. It does not automatically redirect. A promotion is not a software score or an independent review. External sites have their own terms, privacy rules, prices and service responsibilities."
+      },
+      {
+        "zh": "当启用 Google AdSense 时，部分页面可能展示由 Google 及其广告客户提供的第三方广告，页面会显著标注「广告」。广告内容、落地页与交易由广告主和 Google 负责，不属于 Compare 的软件对比结论或背书。",
+        "en": "When Google AdSense is enabled, some pages may show third-party ads from Google and its advertisers, clearly labeled Advertisement. Ad content, landing pages and transactions are the responsibility of the advertisers and Google, and are not Compare comparison conclusions or endorsements."
       }
     ]
   },
@@ -69,10 +73,10 @@ const sections = [
   }
 ];
 ---
-<Layout title="使用条款" titleEn="Terms of use" canonicalPath="/terms/">
+<Layout title="使用条款" titleEn="Terms of use" canonicalPath="/terms/" ads={false}>
   <article class="mx-auto max-w-3xl px-6 py-12 leading-relaxed" data-policy-page>
     <h1 class="text-3xl font-semibold"><T zh="使用条款" en="Terms of use" /></h1>
-    <p class="mt-4 text-sm text-muted" data-policy-date><T zh="更新日期：2026-11-16" en="Last updated: 2026-11-16" /></p>
+    <p class="mt-4 text-sm text-muted" data-policy-date><T zh="更新日期：2026-12-11" en="Last updated: 2026-12-11" /></p>
     <p class="mt-4 text-sm text-muted"><T zh="以下说明适用于 Compare 当前提供的功能；项目源码开放不等于所有收录软件都开源。" en="This notice covers the features currently offered by Compare. Open-source project code does not mean every listed product is open-source." /></p>
     {sections.map((section) => (<section class="mt-8"><h2 class="text-xl font-semibold"><T zh={section.zh} en={section.en} /></h2>{section.paragraphs.map((p) => (<p class="mt-3"><T zh={p.zh} en={p.en} /></p>))}</section>))}
     <section class="mt-8" data-policy-contact><h2 class="text-xl font-semibold"><T zh="联系维护者" en="Contact the maintainer" /></h2><p class="mt-3"><a class="underline break-all" href="mailto:anthonyli1021@gmail.com">anthonyli1021@gmail.com</a></p><p class="mt-3"><T zh="适用于网站联系、隐私问题和数据请求。邮件不是公开 Issue；收发邮件仍由双方邮件服务提供商处理，请仅提供处理请求所必需的信息。" en="For website enquiries, privacy questions and data requests. Email is not a public Issue, but is processed by the sender's and recipient's email providers. Include only information necessary to handle the request." /></p></section>

@@ -7,6 +7,7 @@ import ProductLogo from "../../../components/ProductLogo.astro";
 import VoteButton from '../../../components/VoteButton.astro';
 import VoteStatus from '../../../components/VoteStatus.astro';
 import GitHubFreshness from '../../../components/GitHubFreshness.astro';
+import AdSlot from "../../../components/AdSlot.astro";
 import { siteConfig } from "../../../config";
 import {
   loadCatalog,
@@ -312,5 +313,6 @@ const hostNoteZh = cleanPublicText(product.source_host_note);
       />
     </p>
     {product.github_url && <GitHubFreshness url={product.github_url}/>}
+    <AdSlot class="mt-8" />
   </div>
 </Layout>
