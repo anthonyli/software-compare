@@ -19,7 +19,7 @@ test('file backup exposes its original cover and recovery boundaries', async ({ 
     await page.goto('/c/file-backup/');
     await expect(page.locator('h1')).toContainText(title);
     const table = page.locator(width === 1280 ? '#matrix' : '#card-list');
-    for (const id of ['restic', 'kopia', 'borgbackup', 'time-machine', 'windows-file-history', 'arq-7', 'duplicati', 'deja-dup', 'pika-backup', 'vorta', 'back-in-time']) {
+    for (const id of ['restic', 'kopia', 'borgbackup', 'time-machine', 'windows-file-history', 'arq-7', 'duplicati', 'deja-dup', 'pika-backup', 'vorta', 'back-in-time', 'duplicacy']) {
       await expect(table.locator(`[data-product-id="${id}"]`)).toBeVisible();
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -39,6 +39,10 @@ test('file backup exposes its original cover and recovery boundaries', async ({ 
     await expect(page.locator('h1')).toContainText('Duplicati');
     await expect(page.locator('body')).toContainText(lang === 'en' ? 'Console limits are not client limits.' : '不能把这两个监控额度当成客户端上限');
     await expect(page.locator('body')).toContainText(lang === 'en' ? 'without the original local database' : '没有原机的本地数据库');
+    await page.goto('/p/file-backup/duplicacy/');
+    await expect(page.locator('h1')).toContainText('Duplicacy');
+    await expect(page.locator('body')).toContainText(lang === 'en' ? 'does not make new backups free in the web interface' : '不等于用 Web 界面免费创建新备份');
+    await expect(page.locator('body')).toContainText(lang === 'en' ? 'Default check verifies chunk existence only' : '默认检查只确认数据块存在');
     await page.goto('/p/file-backup/deja-dup/');
     await expect(page.locator('h1')).toContainText('Déjà Dup Backups');
     await expect(page.locator('body')).toContainText(lang === 'en' ? 'Older Duplicity backups use the in-app restore UI' : '旧 Duplicity 备份使用应用内恢复界面');

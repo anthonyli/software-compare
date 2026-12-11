@@ -750,6 +750,85 @@
         "https://raw.githubusercontent.com/bit-team/backintime/v1.6.2/common/snapshots.py",
         "https://raw.githubusercontent.com/bit-team/backintime/v1.6.2/doc/ENCRYPT_TRANSITION.md"
       ]
+    },
+    {
+      "id": "duplicacy",
+      "name": "Duplicacy",
+      "official_url": "https://duplicacy.com/",
+      "github_url": "https://github.com/gilbertchen/duplicacy",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Duplicacy 自定义许可（CLI 源码可见，商用受限）",
+      "pricing_model": "免费增值",
+      "price_summary": "个人 GUI 首台首年 20 美元，之后 5 美元/年；额外设备首年 10 美元，之后 2 美元/年。商业 GUI 或 CLI 许可为 50 美元/台/年，不自动续费。备份目的地费用另计。",
+      "prices": [
+        {
+          "plan": "Personal GUI",
+          "price": "20",
+          "currency": "USD",
+          "period": "年",
+          "note": "首台首年 20 美元；首台续费 5 美元/年，额外设备首年与续费分别为 10 与 2 美元/年。"
+        },
+        {
+          "plan": "Commercial GUI / CLI",
+          "price": "50",
+          "currency": "USD",
+          "period": "年",
+          "note": "每台电脑每年；已有合用的 GUI 许可时，不需要为同一台电脑再买独立 CLI 许可。"
+        }
+      ],
+      "free_tier_limits": "家用电脑用 CLI 备份个人文件免费；非试用的商业 CLI 备份需许可。CLI 和 Web Edition 恢复、检查、复制或清理已有备份不用许可证；这不等于用 Web 界面免费创建新备份。个人 GUI 的学校和大学用户例外见官网。",
+      "latest_release": "3.3.1",
+      "latest_release_date": "2026-11-18",
+      "collected_at": "2026-12-11",
+      "summary": "版本化文件备份工具，支持多台电脑写入同一个备份存储并跨设备去重。提供 CLI 和官方 Web Edition。",
+      "features": {
+        "backup_snapshots": {
+          "value": "yes",
+          "note": "多个备份 ID 可共享同一存储并跨电脑去重。"
+        },
+        "backup_encryption": {
+          "value": "yes",
+          "note": "可为新备份仓库设置加密密码；备份加密不是默认必开。"
+        },
+        "backup_destinations": {
+          "value": "yes",
+          "note": "支持本地磁盘、SFTP、S3、Backblaze B2 等；存储由用户自行提供。"
+        },
+        "backup_retention": {
+          "value": "yes",
+          "note": "可用按年龄和间隔保留版本的规则。"
+        },
+        "backup_schedule": {
+          "value": "yes",
+          "note": "Web Edition 内置调度；CLI 本身不提供图形调度。"
+        },
+        "backup_gui": {
+          "value": "yes",
+          "note": "官方 Web Edition 有 Windows、macOS、Linux 版本；超出试用后用它新建备份须有合适许可。"
+        },
+        "backup_restore": {
+          "value": "yes",
+          "note": "通过已有备份 ID 和版本选择文件恢复，不要求恢复端购买许可。"
+        },
+        "backup_verify": {
+          "value": "yes",
+          "note": "默认检查只确认数据块存在；可另选文件哈希校验或数据块校验。"
+        }
+      },
+      "sources": [
+        "https://duplicacy.com/buy.html",
+        "https://duplicacy.com/guide.html",
+        "https://github.com/gilbertchen/duplicacy/blob/v3.3.1/LICENSE.md",
+        "https://github.com/gilbertchen/duplicacy/releases/tag/v3.3.1",
+        "https://github.com/gilbertchen/duplicacy",
+        "https://github.com/gilbertchen/duplicacy/wiki/check",
+        "https://github.com/gilbertchen/duplicacy/wiki/Prune"
+      ]
     }
   ]
 }
