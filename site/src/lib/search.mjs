@@ -46,6 +46,11 @@ const SCROLLING_CAPTURE_QUERIES = new Set([
   'scrolling screenshot', 'scrolling screenshots', 'scrolling capture',
 ]);
 
+// Only handle explicit inclusion questions, and only after normal search misses.
+function includedProductQuestion(normalized) {
+  return normalized.match(/^(?:这个\s*)?(.+?)\s*(?:这个\s*)?(?:有没有收录|有收录(?:吗|么|不)?|收录了(?:吗|么|不)?)\s*\??$/u)?.[1].trim() || '';
+}
+
 export function searchCatalog(index, query, limit = 12) {
   const normalized = normalizeSearch(query);
   if (!normalized || normalized.length > 200) return [];
@@ -56,7 +61,7 @@ export function searchCatalog(index, query, limit = 12) {
   }
   const tokens = [...new Set(normalized.split(' '))];
   const compact = compactName(normalized);
-  return index.map(entry => {
+  const ranked = index.map(entry => {
     if (entry.names.includes(normalized)) return { item: entry.item, score: -2 };
     if (entry.id === normalized || (compact && entry.compactNames.includes(compact))) {
       return { item: entry.item, score: -1 };
@@ -74,6 +79,10 @@ export function searchCatalog(index, query, limit = 12) {
       return null;
     }
     return { item: entry.item, score };
-  }).filter(Boolean).sort((a, b) => a.score - b.score || a.item.name.localeCompare(b.item.name, 'zh-CN'))
-    .slice(0, limit).map(entry => entry.item);
+  }).filter(Boolean).sort((a, b) => a.score - b.score || a.item.name.localeCompare(b.item.name, 'zh-CN'));
+  if (ranked.length) return ranked.slice(0, limit).map(entry => entry.item);
+  const name = includedProductQuestion(normalized);
+  if (!name) return [];
+  const exact = index.filter(entry => entry.id === name || entry.names.includes(name));
+  return exact.length === 1 ? [exact[0].item].slice(0, limit) : [];
 }
