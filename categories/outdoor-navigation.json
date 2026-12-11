@@ -45,11 +45,11 @@
         },
         "walking_routes": {
           "value": "yes",
-          "note": ""
+          "note": "2026 年 12 月更新后，Android 和 iOS 均可沿保存、导入或录制的轨迹导航，自选加入位置及方向。直接点地图上已有的徒步或骑行线路开始导航，本次官方仅列 iOS。"
         },
         "cycling_routes": {
           "value": "yes",
-          "note": ""
+          "note": "2026 年 12 月更新后，Android 和 iOS 均可沿保存、导入或录制的轨迹导航，自选加入位置及方向。直接点地图上已有的徒步或骑行线路开始导航，本次官方仅列 iOS。"
         },
         "track_recording": {
           "value": "yes",
@@ -68,11 +68,12 @@
       "pricing_model": "完全免费",
       "price_summary": "免费开源，接受捐赠；地图数据再分发遵循单独许可。",
       "free_tier_limits": "离线使用需先下载地图；定位依赖设备，地图详细程度因地区和 OSM 数据而异。",
-      "summary": "用于徒步和骑行的手机离线地图，支持路线规划及轨迹记录；官方声明无广告和跟踪。",
+      "summary": "用于徒步和骑行的手机离线地图，支持路线规划、轨迹记录及沿已有轨迹导航；官方声明无广告和跟踪。",
       "sources": [
         "https://organicmaps.app/",
         "https://github.com/organicmaps/organicmaps",
-        "https://organicmaps.app/faq/bookmarks/how-to-export/"
+        "https://organicmaps.app/faq/bookmarks/how-to-export/",
+        "https://organicmaps.app/news/2026-12-02/track-navigation-faster-search-avoid-difficult-trails-stairs-unpaved-roads-december-2026/"
       ],
       "collected_at": "2026-11-13"
     },
@@ -116,14 +117,18 @@
       "license": "GPL-3.0-or-later（仓库代码）；美术/UI 含 CC-BY-NC-ND 及专有许可",
       "pricing_model": "免费档 / 付费扩展",
       "price_summary": "提供免费版、Maps+ 和 Pro；平台和购买渠道影响功能及费用。",
-      "free_tier_limits": "免费地图下载及高级功能限制需查对应平台；云备份和跨平台购买涉及账号，使用云服务会改变数据去向。",
+      "free_tier_limits": "Android 5.5（Google Play）免费版可下载一个地区的全部地图，已下载地图可免费常规更新。中国的地区按省级等子区划分，并非全国。更换免费地区会移除旧地区的普通地图，免费更换次数有限。5.5 以前 iOS／Android 分别有 5／7 次免费下载，更新也计入；截至 2026 年 12 月 11 日，美国区 iOS 商店显示 5.4.8。云备份和跨平台购买涉及账号。",
       "summary": "可配置的离线地图与导航工具，支持徒步、骑行和 GPS 轨迹；功能与插件需按平台核对。",
       "sources": [
         "https://github.com/osmandapp/OsmAnd",
         "https://github.com/osmandapp/OsmAnd/blob/master/LICENSE",
         "https://osmand.net/docs/user/purchases/",
         "https://osmand.net/docs/user/plugins/trip-recording/",
-        "https://osmand.net/docs/user/personal/tracks/manage-tracks/"
+        "https://osmand.net/docs/user/personal/tracks/manage-tracks/",
+        "https://osmand.net/blog/osmand-android-5-5-released/",
+        "https://play.google.com/store/apps/details?id=net.osmand",
+        "https://www.osmand.net/docs/user/troubleshooting/purchases_payments/?current-os=ios",
+        "https://apps.apple.com/us/app/osmand-maps-travel-navigate/id934850257"
       ],
       "collected_at": "2026-11-13"
     },
