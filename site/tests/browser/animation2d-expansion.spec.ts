@@ -47,3 +47,21 @@ test('Rive is visible in desktop and mobile comparisons with bilingual publishin
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
 });
+
+test('Lottie Creator displays own-file and library quota distinctions in both languages',async({page})=>{
+ await page.setExtraHTTPHeaders({'CF-Connecting-IP':'198.51.100.170'});
+ for(const width of [1280,390]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('/c/animation-2d/');
+  await expect(page.locator(width===1280?'#matrix':'#card-list').locator('[data-product-id="lottie-creator"]')).toBeVisible();
+  await page.goto('/p/animation-2d/lottie-creator/');
+  for(const lang of ['zh-CN','en']){
+   await page.locator(`[data-lang="${lang}"]`).click();
+   const english=lang==='en';
+   await expect(page.locator('body')).toContainText(english?'Plain Lottie JSON does not carry state machines':'普通 Lottie JSON 不携带状态机',{useInnerText:true});
+   await expect(page.locator('body')).toContainText(english?'5 private uploads and 5 public-library downloads':'5 次私有上传和 5 次公共库下载',{useInnerText:true});
+   await expect(page.locator('body')).toContainText(english?'not a limit on exporting your own work':'不等于自制作品的导出限额',{useInnerText:true});
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ }
+});
