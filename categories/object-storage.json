@@ -198,14 +198,14 @@
       "license": "商业服务条款",
       "pricing_model": "按量付费",
       "summary": "适合长期保存且按需恢复的 S3 兼容对象存储；短期中转和持续高下载量要先核算。",
-      "price_summary": "直购 Pay-Go 为 7.99 美元/TB·月，账单按至少 1 TB 活跃存储起计。对象未满 90 天删除时，仍计剩余天数的存储费。",
+      "price_summary": "直购 Pay-Go 为 7.99 美元/TiB·月。付费账户的活跃存储按至少 1 TB（1 TiB）起计，即使没有活跃对象也一样。对象未满 90 天删除的费用在最低月费之外另计；未启用版本控制的桶中，覆盖旧对象也可能产生该项费用。",
       "prices": [
         {
           "plan": "Wasabi Pay-Go",
           "price": "7.99",
           "currency": "USD",
-          "period": "TB·月",
-          "note": "官方按 1 TB = 1,024 GB 换算；这里不包含预购容量合约、税费或可选服务。"
+          "period": "TiB·月",
+          "note": "Wasabi 账单写作 1 TB，实际为 1 TiB = 1,024 GiB，约 1.10 个十进制 TB。这里不包含预购容量合约、税费或可选服务。"
         }
       ],
       "free_tier_limits": "有 30 天免信用卡试用，不是常设免费档。试用容量和下载受限；试用不能公开桶或对象，付费后也只有部分账号能开启公开访问。未实测区域或账户资格。",
@@ -238,7 +238,10 @@
         "https://docs.wasabi.com/docs/trial-data-limit",
         "https://docs.wasabi.com/docs/bucket-access",
         "https://docs.wasabi.com/apidocs/operations-on-buckets-1",
-        "https://docs.wasabi.com/apidocs/operations-on-objects"
+        "https://docs.wasabi.com/apidocs/operations-on-objects",
+        "https://docs.wasabi.com/docs/does-wasabi-use-base-2-or-base-10-in-billing-calculations",
+        "https://docs.wasabi.com/docs/how-does-wasabis-monthly-minimum-storage-charge-work",
+        "https://docs.wasabi.com/docs/billing-for-overwrites-and-deleted-storage"
       ]
     }
   ]
