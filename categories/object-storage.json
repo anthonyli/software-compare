@@ -49,7 +49,7 @@
           "note": "2027-01-01 起新订或重订按量套餐改为 0.0185 美元；已存在的按量套餐从 2027-03-15 改价。合同客户按原合同执行至续约。"
         }
       ],
-      "free_tier_limits": "Standard 每月含 10 GB·月存储、100 万 A 类和 1,000 万 B 类请求。须完成 R2 订阅开通；必须绑卡与否未核实。",
+      "free_tier_limits": "Standard 每月含 10 GB·月存储、100 万 A 类和 1,000 万 B 类请求。后台须完成订阅开通；通过 CLI 开通要求邮箱已验证，账单资料已有付款方式。未实测后台各地区的付款选项。",
       "features": {
         "s3_compat": {
           "value": "partial",
@@ -76,7 +76,8 @@
         "https://developers.cloudflare.com/r2/pricing/",
         "https://developers.cloudflare.com/r2/get-started/",
         "https://developers.cloudflare.com/r2/api/s3/api/",
-        "https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/"
+        "https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/",
+        "https://developers.cloudflare.com/changelog/post/2026-11-25-activate-pay-as-you-go-cli-mcp/"
       ]
     },
     {
@@ -101,7 +102,7 @@
           "note": "十进制计量，1 TB = 1,000 GB；出站和 D 类请求另计。"
         }
       ],
-      "free_tier_limits": "前 10 GB 存储免费；直接出站免费量按月均存储的 3 倍计，不是固定赠送流量。免费用量开通是否必须绑卡未核实。",
+      "free_tier_limits": "前 10 GB 存储免费；直接出站免费量为月均存储的 3 倍。S3 注册入口无需信用卡；首个公开桶需验证邮箱，并已有付款记录，或用信用卡支付一笔计入账户余额的小额款项。",
       "features": {
         "s3_compat": {
           "value": "partial",
@@ -128,7 +129,9 @@
         "https://www.backblaze.com/cloud-storage/pricing",
         "https://www.backblaze.com/docs/cloud-storage-s3-compatible-api",
         "https://www.backblaze.com/docs/cloud-storage-native-api",
-        "https://www.backblaze.com/apidocs/introduction-to-the-s3-compatible-api"
+        "https://www.backblaze.com/apidocs/introduction-to-the-s3-compatible-api",
+        "https://www.backblaze.com/sign-up/s3",
+        "https://www.backblaze.com/docs/cloud-storage-create-and-manage-buckets#create-a-bucket"
       ]
     },
     {
@@ -153,7 +156,7 @@
           "note": "超额存储每 GiB·月 0.02 美元；超额出站每 GiB 0.01 美元。基础费从创建首个桶起算。"
         }
       ],
-      "free_tier_limits": "Standard 定价未列常设免费档。250 GiB 存储与 1,024 GiB 出站属于付费订阅；未实测开户及支付方式要求。",
+      "free_tier_limits": "无常设免费档；250 GiB 存储与 1,024 GiB 出站属于付费订阅。创建资源前需有有效付款方式；官方文档列出支付宝（0 美元授权验证），未实测各地区及账户可用性。",
       "features": {
         "s3_compat": {
           "value": "partial",
@@ -179,7 +182,8 @@
       "sources": [
         "https://docs.digitalocean.com/products/spaces/details/pricing/",
         "https://docs.digitalocean.com/products/spaces/reference/s3-compatibility/",
-        "https://docs.digitalocean.com/products/spaces/details/limits/"
+        "https://docs.digitalocean.com/products/spaces/details/limits/",
+        "https://docs.digitalocean.com/platform/billing/manage-payment-methods/#adding-a-payment-method"
       ]
     }
   ]
