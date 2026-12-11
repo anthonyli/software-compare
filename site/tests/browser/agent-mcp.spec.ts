@@ -23,6 +23,9 @@ for (const protocolVersion of ['2026-07-28', '2025-11-25']) {
       }] });
       const en = await client.callTool({ name: 'search_software', arguments: { query: 'Umami', lang: 'en', limit: 1 } });
       expect(en.structuredContent).toMatchObject({ results: [{ category: 'Web analytics' }] });
+      const included = await client.callTool({ name: 'search_software', arguments: { query: 'Is Umami listed?', lang: 'en', limit: 1 } });
+      expect(included.isError).not.toBe(true);
+      expect(included.structuredContent).toMatchObject({ results: [{ name: 'Umami', category: 'Web analytics' }] });
       const chinese = await client.callTool({ name: 'search_software', arguments: { query: '网站统计', limit: 2 } });
       expect(chinese.structuredContent).toMatchObject({ results: [{ category: '网站统计' }, { category: '网站统计' }] });
       for (const [query, lang, category] of [
