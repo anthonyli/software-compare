@@ -464,6 +464,66 @@
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": null
+    },
+    {
+      "id": "lazygit",
+      "name": "Lazygit",
+      "official_url": "https://github.com/jesseduffield/lazygit",
+      "github_url": "https://github.com/jesseduffield/lazygit",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "FreeBSD"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "以键盘操作为主的终端 Git 客户端，适合在命令行内看差异、拆分暂存、提交和整理历史。不是开发 CLI 的框架。",
+      "price_summary": "MIT 开源，客户端免费，无付费档。",
+      "free_tier_limits": "需本机安装 Git。查看本地差异、暂存和提交不需要托管服务账号；连接远端或提交 PR 时仍需对应服务的权限。",
+      "prices": [
+        {
+          "plan": "客户端全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_branches": {
+          "value": "yes",
+          "note": "可在终端面板进行本地分支切换、提交和合并。"
+        },
+        "partial_staging": {
+          "value": "yes",
+          "note": "可按差异块或单行暂存，也能撤销暂存。"
+        },
+        "interactive_rebase": {
+          "value": "yes",
+          "note": "可交互调整、压缩或丢弃提交。"
+        },
+        "merge_conflict_resolution": {
+          "value": "yes",
+          "note": "内置文本冲突面板，可选择保留一侧或两侧的片段。"
+        },
+        "pull_request_workflow": {
+          "value": "partial",
+          "note": "可从已关联上游的分支打开托管平台的 PR 创建页；浏览器里提交，不等于在终端内完成审阅。"
+        }
+      },
+      "sources": [
+        "https://github.com/jesseduffield/lazygit/tree/v0.67.0",
+        "https://github.com/jesseduffield/lazygit/blob/v0.67.0/LICENSE",
+        "https://github.com/jesseduffield/lazygit/releases/tag/v0.67.0",
+        "https://github.com/jesseduffield/lazygit/blob/v0.67.0/pkg/integration/tests/conflicts/pick_both_hunks_diff3.go",
+        "https://github.com/jesseduffield/lazygit/blob/v0.67.0/pkg/integration/tests/branch/open_pull_request_select_remote_and_target_branch.go"
+      ],
+      "github_stars": null,
+      "latest_release": "0.67.0",
+      "latest_release_date": "2026-12-02",
+      "maintenance_status": null,
+      "collected_at": "2026-12-12"
     }
   ]
 }
