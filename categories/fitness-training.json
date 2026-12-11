@@ -484,6 +484,72 @@
       "collected_at": "2026-11-22"
     },
     {
+      "id": "fitnotes-2",
+      "name": "FitNotes 2",
+      "official_url": "https://getfitnotes.com/",
+      "github_url": null,
+      "platforms": [
+        "iOS",
+        "iPadOS",
+        "Apple Watch"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "price_summary": "免费版功能齐全，但同时最多保存 12 个训练日。美国区买断 39.99 美元，也可订阅；商店网页未标明两个订阅标价的对应周期。",
+      "prices": [
+        {
+          "plan": "免费档（12 个训练日）",
+          "price": 0,
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Forever",
+          "price": 39.99,
+          "currency": "USD",
+          "period": "once",
+          "note": "美国区 App Store 标价。"
+        }
+      ],
+      "free_tier_limits": "无需 FitNotes 账号。按有训练组记录的日期计数，不是每月 12 次；删除旧记录后可继续免费使用。可导入 Android FitNotes 数据库或 CSV，CSV 保留的元数据较少；导回 Android 时部分设置和训练数据不能迁移。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "Ginger Technologies 开发的 Apple 平台训练日志，支持力量训练、模板、个人纪录和身体指标，不是 James Gay 的同名 Android 应用。",
+      "features": {
+        "workout_routines": {
+          "value": "yes",
+          "note": "可用模板规划力量训练，包括按训练最大重量的百分比设置目标。"
+        },
+        "body_tracking": {
+          "value": "yes",
+          "note": "记录体重、体脂等身体指标，可选 Apple 健康集成。"
+        },
+        "nutrition_log": {
+          "value": "unknown",
+          "note": "官方资料未核实有专门的膳食记录。"
+        },
+        "self_host": {
+          "value": "na",
+          "note": "这是 Apple 平台客户端，未提供可部署的产品服务端。"
+        },
+        "cloud_sync": {
+          "value": "unknown",
+          "note": "手动或自动 iCloud Drive 备份需 Apple 账号；另可向 Apple 健康写入训练记录。备份和健康记录不等于 FitNotes 数据库实时同步，后者未核实。"
+        }
+      },
+      "sources": [
+        "https://getfitnotes.com/",
+        "https://apps.apple.com/us/app/fitnotes-2-gym-workout-log/id1538896016",
+        "https://www.getfitnotes.com/termsofuse/",
+        "https://getfitnotes.com/docs/migrate-from-android.html",
+        "https://www.getfitnotes.com/docs/backup-export.html",
+        "https://www.getfitnotes.com/docs/workout.html"
+      ],
+      "collected_at": "2026-12-11"
+    },
+    {
       "id": "liftlog",
       "name": "LiftLog",
       "official_url": "https://liftlog.online/",
