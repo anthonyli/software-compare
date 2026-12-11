@@ -1,3 +1,14 @@
 {
-  "Restic 的退出码 3 表示仍生成快照，但部分源文件无法读取；自动任务不能仅凭有新快照就判定备份完整。": "Exit code 3 still creates a snapshot, but some source files could not be read. For scheduled jobs, a new snapshot alone does not prove the backup is complete."
+  "Restic 的退出码 3 表示仍生成快照，但部分源文件无法读取；自动任务不能仅凭有新快照就判定备份完整。": "Exit code 3 still creates a snapshot, but some source files could not be read. For scheduled jobs, a new snapshot alone does not prove the backup is complete.",
+  "社区版软件免费，无客户端订阅；服务器、备份磁盘和运维自备。": "Community software is free with no per-client subscription; provide and maintain your own server and backup storage.",
+  "支持多台电脑集中备份；实际容量取决于自有存储，不附带托管空间。": "Back up multiple computers centrally. Capacity depends on your own storage; hosted storage is not included.",
+  "自建客户端／服务端备份系统，通过 Web 管理台集中调度多台电脑。客户端支持 Windows、Linux、macOS；服务端支持 Windows、Linux、FreeBSD。": "Self-hosted client/server backup with a web console for scheduling multiple computers. Clients: Windows, Linux and macOS. Server: Windows, Linux and FreeBSD.",
+  "完整与增量文件备份；Windows 支持磁盘镜像，Linux 镜像取决于受支持的快照配置；macOS 文件快照不等于整盘镜像。": "Full and incremental file backups. Windows supports disk imaging; Linux imaging depends on the supported snapshot setup. macOS file snapshots are not whole-disk images.",
+  "Internet 模式支持传输加密，不等于备份在服务器磁盘上自动加密。": "Internet mode supports encryption in transit; it does not mean backups are automatically encrypted at rest.",
+  "由自建服务器写入备份目录，该目录需满足同一文件系统的要求；不将它标为原生 S3 直连。": "The self-hosted server writes to a backup directory on a single file system; this is not a native S3 destination.",
+  "可分别设置完整与增量备份的保留数量；磁盘空间不足时也会按保留规则清理。": "Set retention counts separately for full and incremental backups. Low storage can also trigger cleanup subject to retention limits.",
+  "服务端配置文件备份和镜像备份的间隔与允许执行的时间窗口。": "Configure file and image backup intervals and allowed time windows on the server.",
+  "自建服务器提供集中 Web 管理台；不要求把数据上传到厂商云。": "The self-hosted server provides a central web console; there is no requirement to upload data to a vendor cloud.",
+  "文件可按备份版本选择恢复；磁盘镜像恢复另走恢复介质流程。": "Restore selected files from a backup version; disk image recovery uses a separate recovery-media workflow.",
+  "可开启客户端与服务端逐文件哈希比对；这不是默认的全量校验，也不代替恢复演练。": "Optional client/server per-file hash verification is available. Full verification is not enabled by default and does not replace a restore drill."
 }
