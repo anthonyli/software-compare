@@ -88,11 +88,13 @@ D1 继续复用原数据库，已有票数保留；Cookie 属于各自域名，�
 
 ## Google AdSense
 
-不需要国内 ICP。在 [AdSense](https://www.google.com/adsense/start/) 用 Google 账号申请，网站填写 `https://compare.sangmu.me`。
+不需要国内 ICP。生产构建使用发布商 ID `ca-pub-9713065574581924`（写在 `.github/workflows/deploy.yml` 的 `PUBLIC_ADSENSE_CLIENT`）。本地可在 `site/.env` 设置同名变量做预览。
 
-通过后把发布商 ID（`ca-pub-…`）写入 GitHub Actions Variable `PUBLIC_ADSENSE_CLIENT`（也可本地 `.env`）。未配置时不加载广告脚本、`/ads.txt` 返回 404。配置后构建会输出 `/ads.txt`，并在 Layout 注入 AdSense 脚本。
+配置后构建会输出 `/ads.txt`，并在 Layout 注入官方脚本
+`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=…`。
+未配置时不加载广告脚本，也不生成 `/ads.txt`。
 
-可选：在 AdSense 创建展示广告单元，把广告位 ID 写入 Variable `PUBLIC_ADSENSE_SLOT_INLINE`；分类页与产品页底部会渲染标注「广告」的单元。也可只配 Client、在 AdSense 控制台开启自动广告。隐私说明与使用条款页不加载广告脚本。
+可选：在 AdSense 创建展示广告单元，把广告位数字 ID 写入 GitHub Variable `PUBLIC_ADSENSE_SLOT_INLINE`；分类页与产品页底部会渲染标注「广告」的单元。也可只依赖 Client，在 AdSense 控制台开启自动广告。隐私说明与使用条款页不加载广告脚本。
 
 ## 每日 GitHub 同步
 

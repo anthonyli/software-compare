@@ -58,7 +58,7 @@ test("AdSense components gate on config and label ads", () => {
   const terms = file("../src/pages/terms.astro");
   const ui = file("../src/i18n/ui.ts");
 
-  assert.match(loader, /pagead2\.googlesyndication\.com\/pagead\/adsbygoogle\.js/);
+  assert.match(loader, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/);
   assert.match(loader, /data-adsense-loader/);
   assert.match(slot, /data-adsense-slot/);
   assert.match(slot, /adsbygoogle/);
@@ -80,10 +80,10 @@ test("deploy workflow and README document AdSense variables", () => {
   const workflow = file("../../.github/workflows/deploy.yml");
   const readme = file("../README.md");
   const prepare = file("../scripts/prepare-pages.mjs");
-  assert.match(workflow, /PUBLIC_ADSENSE_CLIENT/);
+  assert.match(workflow, /PUBLIC_ADSENSE_CLIENT:\s*ca-pub-9713065574581924/);
   assert.match(workflow, /PUBLIC_ADSENSE_SLOT_INLINE/);
   assert.match(readme, /Google AdSense/);
-  assert.match(readme, /PUBLIC_ADSENSE_CLIENT/);
+  assert.match(readme, /ca-pub-9713065574581924/);
   assert.match(prepare, /adsTxtBody/);
   assert.match(prepare, /readAdSenseConfig/);
 });
