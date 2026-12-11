@@ -18,6 +18,9 @@ jobs:
     env:
       PUBLIC_SITE_URL: https://compare.sangmu.me
       CLOUDFLARE_D1_DATABASE_ID: ${{ vars.CLOUDFLARE_D1_DATABASE_ID }}
+      # Optional AdSense (ca-pub-…). Pub ID is public in page HTML; store as a Variable.
+      PUBLIC_ADSENSE_CLIENT: ${{ vars.PUBLIC_ADSENSE_CLIENT }}
+      PUBLIC_ADSENSE_SLOT_INLINE: ${{ vars.PUBLIC_ADSENSE_SLOT_INLINE }}
     steps:
       - uses: actions/checkout@v4
         with:
