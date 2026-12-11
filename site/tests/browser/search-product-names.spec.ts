@@ -14,6 +14,8 @@ test('product search finds familiar short names and separator variants', async (
       ['Tailscale 这个有收录吗', '/p/vpn-clients/tailscale/'],
       ['Orca 有收录？', '/p/ai-agent-workbenches/orca/'],
       ['这个 umami 收录了不', '/p/web-analytics/umami/'],
+      ['Is Tailscale listed?', '/p/vpn-clients/tailscale/'],
+      ['Does the catalog include Orca?', '/p/ai-agent-workbenches/orca/'],
       ['VS Code', '/p/code-editors/vscode/'],
     ] as const) {
       await input.fill(query);

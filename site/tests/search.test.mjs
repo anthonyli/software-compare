@@ -83,6 +83,15 @@ test('explicit inclusion questions fall back to one exact product without guessi
   assert.deepEqual(find('Orca 有收录？', index), []);
   assert.deepEqual(find('Orc 有收录？'), []);
   assert.deepEqual(find('请介绍 Tailscale'), []);
+  assert.deepEqual(find('Is Tailscale listed?'), ['tailscale']);
+  assert.deepEqual(find('Is Orca in the catalog?'), ['orca']);
+  assert.deepEqual(find('Does this site list orcaslicer?'), ['orcaslicer']);
+  assert.deepEqual(find('Is Umami included in the catalog?'), ['umami']);
+  assert.deepEqual(find('Does the catalog include Orca?', index), []);
+  assert.deepEqual(find('Is Orc listed?'), []);
+  assert.deepEqual(find('Is Tailscale not listed?'), []);
+  assert.deepEqual(find('Is Tailscale listed for Android?'), []);
+  assert.deepEqual(find('Does the catalog include Orca and Umami?'), []);
   assert.equal(find('Orca')[0], 'orca');
   assert.deepEqual(searchCatalog(unique, 'Tailscale 这个有收录吗', 0), []);
 });
