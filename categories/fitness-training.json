@@ -100,7 +100,7 @@
           "period": null
         }
       ],
-      "free_tier_limits": "官方功能指南列免费档最多 4 个训练例程、7 个自定义动作、3 个月历史查看；Pro 放宽限制。账号跨设备同步不是纯本地保存，需检查个人资料/训练分享设置与隐私政策。",
+      "free_tier_limits": "免费档可新建最多 4 个训练例程、7 个自定义动作；统计图可选近 30 天或 3 个月，Pro 另有近一年和全部时间。降级不会删除服务器上的历史训练、既有例程或自定义动作。官方提供训练与身体测量的表格导出，但未核实免费导出的历史范围；账号同步与社交分享不是纯本地保存。",
       "github_stars": null,
       "latest_release": null,
       "latest_release_date": null,
@@ -108,11 +108,11 @@
       "features": {
         "workout_routines": {
           "value": "partial",
-          "note": "免费档最多 4 个例程，Pro 不限例程数。"
+          "note": "免费档最多新建 4 个例程，Pro 不限。降级后超过免费上限的既有例程仍可访问，但不能继续新建。"
         },
         "body_tracking": {
           "value": "partial",
-          "note": "免费记录体重和腰围，更多测量需 Pro。"
+          "note": "免费可记录体重和腰围，更多测量需 Pro。降级后仍可查看已有的其他身体测量，但不能新增同类记录。"
         },
         "nutrition_log": {
           "value": "unknown"
@@ -129,7 +129,10 @@
         "https://www.hevyapp.com/",
         "https://help.hevyapp.com/hc/en-us/articles/33106320824727-Everything-You-Need-to-Know-About-the-Hevy-App-2026-Features-Guide",
         "https://www.hevyapp.com/legal/privacy-policy",
-        "https://www.iubenda.com/privacy-policy/75379905"
+        "https://www.iubenda.com/privacy-policy/75379905",
+        "https://help.hevyapp.com/hc/en-us/articles/38279350428695-What-will-happen-to-my-account-if-I-switch-from-Pro-to-the-free-version",
+        "https://help.hevyapp.com/hc/en-us/articles/35119778922263-Hevy-Pro-Subscription-How-to-get-Pro-and-What-Does-It-Include",
+        "https://help.hevyapp.com/hc/en-us/articles/43708290987415-Exporting-Your-Data-from-Hevy"
       ],
       "collected_at": "2026-11-13"
     },

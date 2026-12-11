@@ -74,3 +74,14 @@ test('FitNotes 2 shows the free saved-date limit in Chinese and English', async 
   await expect(body).toContainText('12 workout dates at a time', { useInnerText: true });
   await expect(body).toContainText('Some settings and workout data do not transfer', { useInnerText: true });
 });
+
+test('Hevy distinguishes its stats range from retention after downgrade', async ({page}) => {
+  await page.goto('/p/fitness-training/hevy/');
+  const body = page.locator('body');
+  await page.locator('[data-lang="zh-CN"]').click();
+  await expect(body).toContainText('统计图可选近 30 天或 3 个月', { useInnerText: true });
+  await expect(body).toContainText('降级不会删除服务器上的历史训练', { useInnerText: true });
+  await page.locator('[data-lang="en"]').click();
+  await expect(body).toContainText('Stats charts show the last 30 days or three months', { useInnerText: true });
+  await expect(body).toContainText('export history depth on the free plan is unverified', { useInnerText: true });
+});
