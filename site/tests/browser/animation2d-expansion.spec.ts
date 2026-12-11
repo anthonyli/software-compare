@@ -29,3 +29,21 @@ test('Moho shows its trial and bitmap asset boundaries in both layouts and langu
   }
  }
 });
+
+test('Rive is visible in desktop and mobile comparisons with bilingual publishing limits',async({page})=>{
+ await page.setExtraHTTPHeaders({'CF-Connecting-IP':'198.51.100.169'});
+ for(const width of [1280,390]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('/c/animation-2d/');
+  await expect(page.locator(width===1280?'#matrix':'#card-list').locator('[data-product-id="rive"]')).toBeVisible();
+  await page.goto('/p/animation-2d/rive/');
+  for(const lang of ['zh-CN','en']){
+   await page.locator(`[data-lang="${lang}"]`).click();
+   const english=lang==='en';
+   await expect(page.locator('body')).toContainText(english?'share 50 CLI actions per UTC month':'共用每 UTC 月 50 次',{useInnerText:true});
+   await expect(page.locator('body')).toContainText(english?'not the editor':'不覆盖编辑器',{useInnerText:true});
+   await expect(page.locator('.feature-row').nth(3)).toContainText(english?'general-purpose node-based effects compositing is unconfirmed':'通用节点式特效合成未确认',{useInnerText:true});
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ }
+});

@@ -22,3 +22,20 @@ test('Moho distinguishes Debut and Pro assets, rigging, and trial limits',()=>{
  const clean=new Function(leak+fn+';return cleanPublicText;')();
  for(const raw of [p.summary,p.pricing_model,p.price_summary,p.free_tier_limits,...p.prices.map(r=>r.note),...Object.values(p.features).map(f=>f.note)]){const key=clean(raw);assert(key);assert(en[key],key);assert.doesNotMatch(en[key],/[\u4e00-\u9fff]/);}
 });
+
+test('Rive separates editor exports, CLI limits and runtime licensing',()=>{
+ const p=cat.products.find(p=>p.id==='rive');
+ assert(p);
+ assert.deepEqual(p.platforms,['Web','macOS','Windows']);
+ assert.equal(p.open_source,false);
+ assert.equal(p.license,'Proprietary');
+ assert.match(p.price_summary,/开场画面.*MIT 许可仅覆盖开源运行时/);
+ assert.match(p.free_tier_limits,/编辑器导出次数不限.*CLI 本地.*每 UTC 月 50 次.*暂停 CLI 发布和推送至重置/);
+ assert.equal(p.features.raster_animation.value,'partial');
+ assert.equal(p.features.node_effects.value,'unknown');
+ const delta=JSON.parse(fs.readFileSync(new URL('../src/i18n/animation-2d-en.json',import.meta.url)));
+ for(const s of [p.pricing_model,p.price_summary,p.free_tier_limits,p.summary,...Object.values(p.features).map(f=>f.note)]) {
+  assert(delta[s],s);
+  assert.doesNotMatch(delta[s],/[\u4e00-\u9fff]/);
+ }
+});
