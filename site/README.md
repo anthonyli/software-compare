@@ -86,6 +86,16 @@ D1 继续复用原数据库，已有票数保留；Cookie 属于各自域名，�
 原 `compare.pageon.cc` 手动统计站点保留用于查看历史数据，不删除其记录。
 部署后检查线上 HTML 只包含一份 `https://static.cloudflareinsights.com/beacon.min.js`。
 
+## Google AdSense
+
+不需要国内 ICP。生产构建使用发布商 ID `ca-pub-9713065574581924`（写在 `.github/workflows/deploy.yml` 的 `PUBLIC_ADSENSE_CLIENT`）。本地可在 `site/.env` 设置同名变量做预览。
+
+配置后构建会输出 `/ads.txt`，并在 Layout 注入官方脚本
+`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=…`。
+未配置时不加载广告脚本，也不生成 `/ads.txt`。
+
+可选：在 AdSense 创建展示广告单元，把广告位数字 ID 写入 GitHub Variable `PUBLIC_ADSENSE_SLOT_INLINE`；分类页与产品页底部会渲染标注「广告」的单元。也可只依赖 Client，在 AdSense 控制台开启自动广告。隐私说明与使用条款页不加载广告脚本。
+
 ## 每日 GitHub 同步
 
 - `.github/workflows/deploy.yml` 每天 **09:17 Asia/Shanghai（01:17 UTC）**执行，

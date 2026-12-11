@@ -9,6 +9,7 @@ import CategoryMenu from "../components/CategoryMenu.astro";
 import LangSwitch from "../components/LangSwitch.astro";
 import T from "../components/T.astro";
 import FloatingFeedback from "../components/FloatingFeedback.astro";
+import AdSenseLoader from "../components/AdSenseLoader.astro";
 import { loadCatalog } from "../lib/load-data";
 import { ui, uiT, tr, catPair, groupPair } from "../i18n";
 
@@ -19,6 +20,8 @@ interface Props {
   descriptionEn?: string;
   canonicalPath?: string;
   home?: boolean;
+  /** When false, skip AdSense script (privacy/terms pages). */
+  ads?: boolean;
 }
 
 const {
@@ -28,6 +31,7 @@ const {
   descriptionEn = ui.en.description,
   canonicalPath = "/",
   home = false,
+  ads = true,
 } = Astro.props;
 
 const contactHref = "mailto:anthonyli1021@gmail.com";
@@ -141,6 +145,7 @@ if (ungrouped.length) {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/noto-sans-sc.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="generator" content={Astro.generator} />
+    <AdSenseLoader enabled={ads} />
   </head>
   <body class:list={["min-h-screen bg-paper text-ink antialiased", home && "is-home"]}>
     <a href={home ? "#categories" : "#main"} class="skip-link"><T zh={ui.zh.skip} en={ui.en.skip} /></a>

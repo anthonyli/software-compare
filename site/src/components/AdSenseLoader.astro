@@ -1,0 +1,25 @@
+---
+// SPDX-License-Identifier: Apache-2.0
+import { readAdSenseConfig } from "../lib/adsense.mjs";
+
+interface Props {
+  enabled?: boolean;
+}
+
+const { enabled = true } = Astro.props;
+const adsense = readAdSenseConfig({
+  PUBLIC_ADSENSE_CLIENT: import.meta.env.PUBLIC_ADSENSE_CLIENT,
+  PUBLIC_ADSENSE_SLOT_INLINE: import.meta.env.PUBLIC_ADSENSE_SLOT_INLINE,
+});
+const active = enabled && adsense.enabled && adsense.client;
+---
+
+{active && (
+  <script
+    is:inline
+    async
+    src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsense.client}`}
+    crossorigin="anonymous"
+    data-adsense-loader
+  ></script>
+)}
