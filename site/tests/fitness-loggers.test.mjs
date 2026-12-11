@@ -63,3 +63,15 @@ test('Nike Training Club and Caliber keep training, nutrition and region boundar
   assert.equal(caliber.features.nutrition_log.value, 'partial');
   assert.match(caliber.features.nutrition_log.note, /导入营养数据.*未核实可逐餐手动录入/);
 });
+
+test('FitNotes 2 is a distinct Apple app with a saved-date cap and data migration', () => {
+  const p = cat.products.find(({ id }) => id === 'fitnotes-2');
+  const appleCopy = JSON.parse(fs.readFileSync(new URL('../src/i18n/fitness-training-en.json', import.meta.url)));
+  assert.deepEqual(p.platforms, ['iOS', 'iPadOS', 'Apple Watch']);
+  assert.deepEqual(p.prices.map(({price, period}) => [price, period]), [[0, null], [39.99, 'once']]);
+  assert.match(p.free_tier_limits, /按有训练组记录的日期计数，不是每月 12 次/);
+  assert.match(p.free_tier_limits, /CSV 保留的元数据较少.*部分设置和训练数据不能迁移/);
+  assert.match(p.features.cloud_sync.note, /iCloud Drive 备份需 Apple 账号.*实时同步.*未核实/);
+  assert.notEqual(p.official_url, cat.products.find(({ id }) => id === 'fitnotes').official_url);
+  for (const s of [p.summary,p.price_summary,p.free_tier_limits,p.prices[0].plan,p.prices[1].note,...Object.values(p.features).map(f => f.note)]) assert(appleCopy[s], s);
+});

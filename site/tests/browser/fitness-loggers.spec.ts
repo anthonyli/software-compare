@@ -63,3 +63,14 @@ for (const width of [1280, 390]) {
     }
   });
 }
+
+test('FitNotes 2 shows the free saved-date limit in Chinese and English', async ({page}) => {
+  await page.goto('/p/fitness-training/fitnotes-2/');
+  const body = page.locator('body');
+  await page.locator('[data-lang="zh-CN"]').click();
+  await expect(body).toContainText('同时最多保存 12 个训练日', { useInnerText: true });
+  await expect(body).toContainText('不是每月 12 次', { useInnerText: true });
+  await page.locator('[data-lang="en"]').click();
+  await expect(body).toContainText('12 workout dates at a time', { useInnerText: true });
+  await expect(body).toContainText('Some settings and workout data do not transfer', { useInnerText: true });
+});
