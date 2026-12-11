@@ -66,3 +66,12 @@ test('Wasabi distinguishes hot storage minimums, fair use, and public access', (
   assert.match(wasabi.features.public_egress.note, /月出站不高于活跃存储量.*限制或暂停/);
   assert.equal(wasabi.features.cold_tier.value, 'no');
 });
+
+test('Wasabi billing uses binary units and charges early deletion on top of the minimum', () => {
+  assert.equal(wasabi.prices[0].period, 'TiB·月');
+  assert.match(wasabi.prices[0].note, /1 TiB = 1,024 GiB/);
+  assert.match(dict[wasabi.prices[0].note], /1 TiB \(1,024 GiB\).*decimal TB/);
+  assert.match(wasabi.price_summary, /没有活跃对象.*最低月费之外另计.*覆盖旧对象/);
+  assert.match(dict[wasabi.price_summary], /no active objects.*separate from the monthly minimum.*Overwrites in unversioned buckets/);
+  assert.ok(wasabi.sources.some(s => s.endsWith('/billing-for-overwrites-and-deleted-storage')));
+});

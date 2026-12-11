@@ -41,13 +41,14 @@
   "同产品低频层": "Lower-frequency storage class",
   "按量付费": "Usage-based",
   "适合长期保存且按需恢复的 S3 兼容对象存储；短期中转和持续高下载量要先核算。": "S3-compatible object storage for keeping data and restoring it when needed. Check costs for short-lived transfers or sustained heavy downloads.",
-  "直购 Pay-Go 为 7.99 美元/TB·月，账单按至少 1 TB 活跃存储起计。对象未满 90 天删除时，仍计剩余天数的存储费。": "Direct Pay-Go costs US$7.99/TB/month with a 1 TB active-storage billing minimum. Deleting an object before 90 days incurs storage charges for the remaining days.",
+  "直购 Pay-Go 为 7.99 美元/TiB·月。付费账户的活跃存储按至少 1 TB（1 TiB）起计，即使没有活跃对象也一样。对象未满 90 天删除的费用在最低月费之外另计；未启用版本控制的桶中，覆盖旧对象也可能产生该项费用。": "Direct Pay-Go costs US$7.99/TiB/month. Paid accounts have a 1 TB (1 TiB) active-storage minimum even with no active objects. Early-deletion charges for objects deleted before 90 days are separate from the monthly minimum. Overwrites in unversioned buckets can also incur these charges.",
   "TB·月": "per TB-month",
-  "官方按 1 TB = 1,024 GB 换算；这里不包含预购容量合约、税费或可选服务。": "The vendor uses 1 TB = 1,024 GB. Reserved capacity contracts, taxes, and optional services are outside this rate.",
+  "Wasabi 账单写作 1 TB，实际为 1 TiB = 1,024 GiB，约 1.10 个十进制 TB。这里不包含预购容量合约、税费或可选服务。": "Wasabi labels 1 TiB (1,024 GiB) as 1 TB on invoices; this is about 1.10 decimal TB. Reserved capacity contracts, taxes, and optional services are outside this rate.",
   "有 30 天免信用卡试用，不是常设免费档。试用容量和下载受限；试用不能公开桶或对象，付费后也只有部分账号能开启公开访问。未实测区域或账户资格。": "A 30-day trial does not require a credit card and is not a permanent free tier. Trial capacity and downloads are limited. Public buckets or objects are unavailable on trial and only supported for certain paid accounts. Regional or account eligibility was not tested.",
   "支持 S3 工具，需换成 Wasabi endpoint；不等同于 AWS 全部能力，官方明确不支持 CloudWatch 桶指标。": "Supports S3 tools via a Wasabi endpoint; AWS feature parity is not implied. CloudWatch bucket metrics are explicitly unsupported.",
   "1 TB 是起计门槛，不是长期免费额度。": "The 1 TB figure is a billing minimum, not a recurring free allowance.",
   "标准按量版不单收出站费，但免费政策要求月出站不高于活跃存储量；持续超出指引可能被限制或暂停，不是无限出站。": "Standard Pay-Go has no separate egress fee under the policy for monthly egress no greater than active storage. Regularly exceeding the guideline may lead to limits or suspension; egress is not unlimited.",
   "常规 API 请求按免费合理使用政策处理；不等于高请求量用途无限制。": "Routine API calls are covered by a fair-use policy, not an unlimited allowance for request-heavy workloads.",
-  "当前 S3 服务只提供一种类似 S3 Standard 的存储类别，无同产品低频层。": "The S3 service has a single class similar to S3 Standard, with no separate cold tier in the same product."
+  "当前 S3 服务只提供一种类似 S3 Standard 的存储类别，无同产品低频层。": "The S3 service has a single class similar to S3 Standard, with no separate cold tier in the same product.",
+  "TiB·月": "TiB/month"
 }
