@@ -13,7 +13,7 @@
   "Web Edition 内置调度；CLI 本身不提供图形调度。": "Web Edition has a built-in scheduler; the CLI does not offer graphical scheduling.",
   "官方 Web Edition 有 Windows、macOS、Linux 版本；超出试用后用它新建备份须有合适许可。": "Official Web Edition is available on Windows, macOS, and Linux. Creating backups past the trial requires an applicable license.",
   "通过已有备份 ID 和版本选择文件恢复，不要求恢复端购买许可。": "Restore selected files by backup ID and revision without buying a license for the restore computer.",
-  "默认检查只确认数据块存在；可另选文件哈希校验或数据块校验。": "Default check verifies chunk existence only; file-hash verification and chunk verification are separate options.",
+  "默认检查只确认数据块存在；文件哈希校验（-files）会读取所选快照的数据并计算文件哈希。数据块校验（-chunks）会跳过本地已验证缓存中的块，重复运行不等于全量重读。两者都不代替实际恢复。": "Default check verifies chunk existence only. File-hash verification (-files) reads data for the selected snapshots and checks file hashes. Chunk verification (-chunks) skips chunks recorded in the local verification cache, so repeating it does not imply a full reread. Neither replaces a real restore.",
   "社区版软件免费，无客户端订阅；服务器、备份磁盘和运维自备。": "Community software is free with no per-client subscription; provide and maintain your own server and backup storage.",
   "支持多台电脑集中备份；实际容量取决于自有存储，不附带托管空间。": "Back up multiple computers centrally. Capacity depends on your own storage; hosted storage is not included.",
   "自建客户端／服务端备份系统，通过 Web 管理台集中调度多台电脑。客户端支持 Windows、Linux、macOS；服务端支持 Windows、Linux、FreeBSD。": "Self-hosted client/server backup with a web console for scheduling multiple computers. Clients: Windows, Linux and macOS. Server: Windows, Linux and FreeBSD.",
@@ -24,5 +24,6 @@
   "服务端配置文件备份和镜像备份的间隔与允许执行的时间窗口。": "Configure file and image backup intervals and allowed time windows on the server.",
   "自建服务器提供集中 Web 管理台；不要求把数据上传到厂商云。": "The self-hosted server provides a central web console; there is no requirement to upload data to a vendor cloud.",
   "文件可按备份版本选择恢复；磁盘镜像恢复另走恢复介质流程。": "Restore selected files from a backup version; disk image recovery uses a separate recovery-media workflow.",
-  "可开启客户端与服务端逐文件哈希比对；这不是默认的全量校验，也不代替恢复演练。": "Optional client/server per-file hash verification is available. Full verification is not enabled by default and does not replace a restore drill."
+  "可开启客户端与服务端逐文件哈希比对；这不是默认的全量校验，也不代替恢复演练。": "Optional client/server per-file hash verification is available. Full verification is not enabled by default and does not replace a restore drill.",
+  "比较允许恢复到时间点的文件级备份，不是双向文件同步，也不代表裸机恢复。加密、存储端不可变和恢复演练是不同的能力。 恢复演练分三步：先确认备份包含要找的文件，再看校验是否实际读取了数据，最后把少量样本恢复到空目录并打开。": "This comparison covers point-in-time file backups, not two-way sync or bare-metal recovery. Encryption, immutability and restore drills are distinct. For a restore drill, confirm your files are in the backup, check whether verification actually reads data, then restore a small sample to an empty folder and open it."
 }
