@@ -58,13 +58,14 @@
       "prices": [],
       "free_tier_limits": "需要自行管理仓库密码及备份目的地；密码遗失无法恢复，也不保证存储端阻止删除。",
       "github_stars": null,
-      "latest_release": null,
-      "latest_release_date": null,
+      "latest_release": "0.20.0",
+      "latest_release_date": "2026-11-19",
       "collected_at": "2026-11-25",
       "summary": "命令行文件备份工具，适合用系统任务调度在多平台保存加密快照。",
       "features": {
         "backup_snapshots": {
-          "value": "yes"
+          "value": "yes",
+          "note": "Restic 的退出码 3 表示仍生成快照，但部分源文件无法读取；自动任务不能仅凭有新快照就判定备份完整。"
         },
         "backup_encryption": {
           "value": "yes"
@@ -98,7 +99,8 @@
         "https://restic.readthedocs.io/en/stable/040_backup.html",
         "https://restic.readthedocs.io/en/stable/045_working_with_repos.html",
         "https://restic.readthedocs.io/en/stable/050_restore.html",
-        "https://restic.readthedocs.io/en/stable/060_forget.html"
+        "https://restic.readthedocs.io/en/stable/060_forget.html",
+        "https://github.com/restic/restic/releases/tag/v0.20.0"
       ]
     },
     {
@@ -118,8 +120,8 @@
       "prices": [],
       "free_tier_limits": "备份目的地由用户提供；加密不自动开启对象锁，兼容目的地的存储防删须另行配置。",
       "github_stars": null,
-      "latest_release": null,
-      "latest_release_date": null,
+      "latest_release": "0.23.1",
+      "latest_release_date": "2026-06-16",
       "collected_at": "2026-11-25",
       "summary": "提供官方图形界面和命令行，可在同一工具里管理加密备份、计划和恢复。",
       "features": {
@@ -157,7 +159,8 @@
         "https://kopia.io/docs/getting-started/",
         "https://kopia.io/docs/repositories/",
         "https://kopia.io/docs/advanced/consistency/",
-        "https://kopia.io/docs/reference/command-line/common/snapshot-restore/"
+        "https://kopia.io/docs/reference/command-line/common/snapshot-restore/",
+        "https://github.com/kopia/kopia/releases/tag/v0.23.1"
       ]
     },
     {
@@ -177,8 +180,8 @@
       "prices": [],
       "free_tier_limits": "Windows 的 WSL、Cygwin 在稳定版文档中标为实验性，不算原生 Windows。恢复加密仓库需要按所选模式保存密钥和口令。",
       "github_stars": null,
-      "latest_release": null,
-      "latest_release_date": null,
+      "latest_release": "1.4.5",
+      "latest_release_date": "2026-07-19",
       "collected_at": "2026-11-25",
       "summary": "适合本地磁盘或自建 SSH 仓库的命令行归档备份，按 Borg 1.4 稳定线比较。",
       "features": {
@@ -218,7 +221,8 @@
         "https://borgbackup.readthedocs.io/en/stable/usage/init.html",
         "https://borgbackup.readthedocs.io/en/stable/quickstart.html",
         "https://borgbackup.readthedocs.io/en/stable/usage/check.html",
-        "https://borgbackup.readthedocs.io/en/stable/usage/prune.html"
+        "https://borgbackup.readthedocs.io/en/stable/usage/prune.html",
+        "https://github.com/borgbackup/borg/releases/tag/1.4.5"
       ]
     },
     {
