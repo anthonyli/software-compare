@@ -25,6 +25,7 @@ test('file backup exposes its original cover and recovery boundaries', async ({ 
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.goto('/p/file-backup/restic/');
     await expect(page.locator('body')).toContainText(boundary);
+    await expect(page.locator('body')).toContainText(lang === 'en' ? 'Exit code 3 still creates a snapshot' : '退出码 3 表示仍生成快照');
     await page.goto('/p/file-backup/time-machine/');
     await expect(page.locator('h1')).toContainText('Time Machine');
     await expect(page.locator('body')).toContainText(lang === 'en' ? 'No direct S3 destination' : '不直连 S3');
