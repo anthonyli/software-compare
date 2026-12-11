@@ -6,7 +6,7 @@ const category = JSON.parse(read('../../categories/mac-window-layouts.json'));
 const english = JSON.parse(read('../src/i18n/mac-window-layouts-en.json'));
 test('manual tiling, automatic reflow and the radial picker are distinct', () => {
   const [rectangle, amethyst, loop, aerospace, magnet] = category.products;
-  assert.deepEqual(category.products.map((p) => p.id), ['rectangle', 'amethyst', 'loop', 'aerospace', 'magnet']);
+  assert.deepEqual(category.products.map((p) => p.id), ['rectangle', 'amethyst', 'loop', 'aerospace', 'magnet', 'moom']);
   assert.equal(rectangle.features.dynamic_tiling.value, 'no');
   assert.equal(amethyst.features.dynamic_tiling.value, 'yes');
   assert.equal(loop.features.radial_picker.value, 'yes');
@@ -31,4 +31,15 @@ test('category cover uses scoped IDs for dots, wash and shadow', () => {
     assert.ok(svg.includes('id="' + id + '"'));
     assert.ok(svg.includes('url(#' + id + ')'));
   }
+});
+
+test('Moom saved multi-display layouts are not verified per-window automatic tiling', () => {
+  const moom = category.products.find(p => p.id === 'moom');
+  assert.equal(moom.latest_release, '4.6.1');
+  assert.equal(moom.open_source, false);
+  assert.deepEqual(moom.prices.map(p => [p.currency, p.price, p.period]), [['USD', '15', '一次性']]);
+  assert.match(moom.free_tier_limits, /200 次/);
+  assert.equal(moom.features.multi_display.value, 'yes');
+  assert.equal(moom.features.dynamic_tiling.value, 'unknown');
+  assert.equal(moom.features.radial_picker.value, 'unknown');
 });
