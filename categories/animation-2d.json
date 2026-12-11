@@ -694,6 +694,52 @@
         "https://github.com/rive-app/rive-runtime/blob/main/LICENSE"
       ],
       "collected_at": "2026-12-12"
+    },
+    {
+      "id": "lottie-creator",
+      "name": "Lottie Creator",
+      "official_url": "https://creator.lottiefiles.com/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "price_summary": "Starter 可免费使用。导出需 LottieFiles 账号；各种导出格式在免费方案的可用性未确认。MIT 许可适用于 dotLottie Web 播放器，不是 Creator 编辑器授权。",
+      "prices": [],
+      "free_tier_limits": "Starter 每工作区有 20 MB 存储；累计 5 次私有上传和 5 次公共库下载，分别计数，不按月重置，删除不返还。通过 Creator 新建并保存的作品不计私有上传；公共库下载限额不等于自制作品的导出限额。编辑内容会同步到云端；绑卡要求未确认。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "浏览器里的矢量动效编辑器，支持时间轴与关键帧。普通 Lottie JSON 不携带状态机；要交付带状态机的交互动效，使用 dotLottie 和兼容播放器。",
+      "features": {
+        "vector_animation": {
+          "value": "yes",
+          "note": "可制作矢量形状并用关键帧调整属性。"
+        },
+        "raster_animation": {
+          "value": "partial",
+          "note": "支持导入 PNG、JPG 等作为图层并制作动画，不等同于原生位图逐帧绘画。"
+        },
+        "bone_animation": {
+          "value": "unknown",
+          "note": "骨骼绑定与反向运动学未确认。"
+        },
+        "node_effects": {
+          "value": "unknown",
+          "note": "dotLottie 状态机用于交互，不等同于节点式特效合成。"
+        }
+      },
+      "sources": [
+        "https://docs.lottiefiles.com/en/creator",
+        "https://docs.lottiefiles.com/en/creator/02_quickstart/setup-and-access",
+        "https://docs.lottiefiles.com/en/creator/04_layers-and-hierarchy/layer-types",
+        "https://docs.lottiefiles.com/en/format",
+        "https://help.lottiefiles.com/hc/en-us/articles/16240626895385-File-Upload-and-Download-Limits-on-Free-Workspace",
+        "https://github.com/LottieFiles/dotlottie-web/blob/main/LICENSE"
+      ],
+      "collected_at": "2026-12-12"
     }
   ]
 }

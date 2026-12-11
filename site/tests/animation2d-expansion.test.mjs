@@ -39,3 +39,15 @@ test('Rive separates editor exports, CLI limits and runtime licensing',()=>{
   assert.doesNotMatch(delta[s],/[\u4e00-\u9fff]/);
  }
 });
+
+test('Lottie Creator separates format, private upload, and public library download limits',()=>{
+ const p=cat.products.find(p=>p.id==='lottie-creator');
+ assert(p);
+ assert.deepEqual(p.platforms,['Web']);
+ assert.equal(p.open_source,false);
+ assert.match(p.summary,/普通 Lottie JSON 不携带状态机.*dotLottie 和兼容播放器/);
+ assert.match(p.free_tier_limits,/20 MB.*5 次私有上传和 5 次公共库下载.*不按月重置.*不计私有上传.*不等于自制作品的导出限额/);
+ assert.equal(p.features.bone_animation.value,'unknown');
+ assert.equal(p.features.node_effects.value,'unknown');
+ assert.match(p.price_summary,/免费方案的可用性未确认.*不是 Creator 编辑器授权/);
+});
