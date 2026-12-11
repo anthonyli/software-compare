@@ -83,8 +83,8 @@ test('AI navigation has exactly the three requested categories and retains local
 test('file backup distinguishes default checks, external scheduling and optional Borg encryption', () => {
  const category = categories.find(c => slug(c) === 'file-backup');
  const [restic, kopia, borg] = category.products;
- assert.deepEqual(category.products.map(p => p.id), ['restic', 'kopia', 'borgbackup', 'time-machine', 'windows-file-history', 'arq-7', 'duplicati', 'deja-dup', 'pika-backup', 'vorta', 'back-in-time']);
- assert.deepEqual(category.products.map(p => p.features.backup_schedule.value), ['no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes']);
+ assert.deepEqual(category.products.map(p => p.id), ['restic', 'kopia', 'borgbackup', 'time-machine', 'windows-file-history', 'arq-7', 'duplicati', 'deja-dup', 'pika-backup', 'vorta', 'back-in-time', 'duplicacy']);
+ assert.deepEqual(category.products.map(p => p.features.backup_schedule.value), ['no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes']);
  assert.match(restic.features.backup_verify.note, /默认.*--read-data/);
  assert.match(kopia.features.backup_verify.note, /默认.*--verify-files-percent=100/);
  assert.equal(borg.features.backup_encryption.value, 'partial');
@@ -135,6 +135,16 @@ test('Duplicati keeps the local client, hosted Console and recovery credentials 
  assert.equal(p.features.backup_encryption.value, 'partial');
  assert.match(p.features.backup_restore.note, /没有原机的本地数据库.*存储访问凭据及备份口令/);
  assert.match(p.features.backup_verify.note, /抽样验证.*不等于.*实际恢复文件/);
+});
+
+test('Duplicacy keeps free restores separate from new GUI backups and commercial CLI use', () => {
+ const p = categories.find(c => slug(c) === 'file-backup').products.find(p => p.id === 'duplicacy');
+ assert.equal(p.open_source, false);
+ assert.match(p.free_tier_limits, /家用电脑用 CLI.*商业 CLI.*恢复.*不用许可证.*不等于用 Web 界面免费创建新备份/);
+ assert.equal(p.features.backup_schedule.value, 'yes');
+ assert.match(p.features.backup_schedule.note, /Web Edition.*CLI/);
+ assert.match(p.features.backup_verify.note, /默认.*数据块存在.*文件哈希.*数据块校验/);
+ assert.match(p.price_summary, /首台首年 20 美元.*之后 5 美元\/年.*50 美元\/台\/年/);
 });
 
 test('Déjà Dup distinguishes modern Restic backups, legacy archives and subset verification', () => {
