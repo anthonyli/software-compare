@@ -7,7 +7,7 @@ const category = read('categories/git-clients.json');
 
 test('Git client products preserve price, platform and workflow boundaries', () => {
   const [desktop, fork, cola] = category.products;
-  assert.deepEqual(category.products.map(product => product.id), ['github-desktop', 'fork-git-client', 'git-cola', 'sourcetree', 'gitbutler', 'gitkraken-desktop', 'smartgit', 'tortoisegit']);
+  assert.deepEqual(category.products.map(product => product.id), ['github-desktop', 'fork-git-client', 'git-cola', 'sourcetree', 'gitbutler', 'gitkraken-desktop', 'smartgit', 'tortoisegit', 'lazygit']);
   assert.deepEqual(desktop.platforms, ['Windows', 'macOS']);
   assert.equal(desktop.license, 'MIT');
   assert.equal(desktop.features.interactive_rebase.value, 'partial');
@@ -31,7 +31,7 @@ test('Git client products preserve price, platform and workflow boundaries', () 
 });
 
 test('Git client data has English translations for all public Chinese copy', () => {
-  const en = { ...read('site/src/i18n/content-en.json'), ...read('site/src/i18n/public-content-en.json') };
+  const en = { ...read('site/src/i18n/content-en.json'), ...read('site/src/i18n/public-content-en.json'), ...read('site/src/i18n/git-clients-en.json') };
   const strings = value => typeof value === 'string'
     ? [value]
     : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : [];
@@ -92,4 +92,15 @@ test('TortoiseGit distinguishes Explorer integration, experimental staging, and 
   assert.equal(product.features.pull_request_workflow.value, 'unknown');
   assert.match(product.features.pull_request_workflow.note, /文本摘要.*不等于/);
   assert.equal(product.latest_release, null);
+});
+
+test('Lazygit remains a local terminal client with partial hosted PR workflow', () => {
+  const p = category.products.find(product => product.id === 'lazygit');
+  assert.deepEqual(p.platforms, ['macOS', 'Windows', 'Linux', 'FreeBSD']);
+  assert.equal(p.license, 'MIT');
+  assert.equal(p.features.partial_staging.value, 'yes');
+  assert.equal(p.features.interactive_rebase.value, 'yes');
+  assert.equal(p.features.pull_request_workflow.value, 'partial');
+  assert.match(p.features.pull_request_workflow.note, /上游.*浏览器里提交.*不等于在终端内完成审阅/);
+  assert(p.sources.includes('https://github.com/jesseduffield/lazygit/releases/tag/v0.67.0'));
 });

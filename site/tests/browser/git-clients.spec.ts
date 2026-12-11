@@ -14,6 +14,7 @@ for (const width of [1280, 390]) {
       ['gitkraken-desktop', 'price-panel', '访问私有远端需付费方案', 'Private remotes require a paid plan'],
       ['smartgit', 'price-panel', 'Hobby 适用个人无偿非商业用途', 'Hobby is for unpaid personal non-commercial use'],
       ['tortoisegit', 'feature-list', '片段暂存需开启实验功能', 'Partial staging requires enabling experimental support'],
+      ['lazygit', 'feature-list', '不等于在终端内完成审阅', 'not end-to-end review in the terminal'],
     ] as const;
     await page.goto('/');
     const input = page.locator('#site-search-hero');
@@ -21,7 +22,7 @@ for (const width of [1280, 390]) {
     await expect(input.locator('../..').locator('[data-search-results] a[href="/p/git-clients/github-desktop/"]')).toBeVisible();
 
     await page.goto('/c/git-clients/');
-    await expect(page.locator(width === 1280 ? '#matrix' : '#card-list').locator('[data-product-id]')).toHaveCount(8);
+    await expect(page.locator(width === 1280 ? '#matrix' : '#card-list').locator('[data-product-id]')).toHaveCount(9);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     for (const [id, panel, zh, en] of entries) {
       await page.goto('/c/git-clients/');
