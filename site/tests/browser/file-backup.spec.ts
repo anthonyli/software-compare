@@ -18,6 +18,7 @@ test('file backup exposes its original cover and recovery boundaries', async ({ 
 
     await page.goto('/c/file-backup/');
     await expect(page.locator('h1')).toContainText(title);
+    await expect(page.locator('[data-file-backup-notes]')).toContainText(lang === 'en' ? 'restore a small sample to an empty folder and open it' : '把少量样本恢复到空目录并打开');
     const table = page.locator(width === 1280 ? '#matrix' : '#card-list');
     for (const id of ['restic', 'kopia', 'borgbackup', 'time-machine', 'windows-file-history', 'arq-7', 'duplicati', 'deja-dup', 'pika-backup', 'vorta', 'back-in-time', 'duplicacy', 'urbackup']) {
       await expect(table.locator(`[data-product-id="${id}"]`)).toBeVisible();
@@ -47,6 +48,7 @@ test('file backup exposes its original cover and recovery boundaries', async ({ 
     await expect(page.locator('h1')).toContainText('Duplicacy');
     await expect(page.locator('body')).toContainText(lang === 'en' ? 'does not make new backups free in the web interface' : '不等于用 Web 界面免费创建新备份');
     await expect(page.locator('body')).toContainText(lang === 'en' ? 'Default check verifies chunk existence only' : '默认检查只确认数据块存在');
+    await expect(page.locator('body')).toContainText(lang === 'en' ? 'skips chunks recorded in the local verification cache' : '跳过本地已验证缓存中的块');
     await page.goto('/p/file-backup/deja-dup/');
     await expect(page.locator('h1')).toContainText('Déjà Dup Backups');
     await expect(page.locator('body')).toContainText(lang === 'en' ? 'Older Duplicity backups use the in-app restore UI' : '旧 Duplicity 备份使用应用内恢复界面');

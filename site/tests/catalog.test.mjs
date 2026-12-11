@@ -154,6 +154,7 @@ test('Duplicacy keeps free restores separate from new GUI backups and commercial
  assert.equal(p.features.backup_schedule.value, 'yes');
  assert.match(p.features.backup_schedule.note, /Web Edition.*CLI/);
  assert.match(p.features.backup_verify.note, /默认.*数据块存在.*文件哈希.*数据块校验/);
+ assert.match(p.features.backup_verify.note, /本地已验证缓存.*不等于全量重读.*不代替实际恢复/);
  assert.match(p.price_summary, /首台首年 20 美元.*之后 5 美元\/年.*50 美元\/台\/年/);
 });
 
