@@ -847,10 +847,10 @@
         "Android",
         "iOS 等"
       ],
-      "open_source": true,
-      "license": "BSD-3-Clause",
+      "open_source": false,
+      "license": "BSD-3-Clause（上游核心）",
       "pricing_model": "免费增值",
-      "price_summary": "Personal 0 美元，永久免费，仅限非商用：无限用户设备、最多 6 名用户、最多 3 个 ACL 组、起始 50 个 tagged resources、每月 1000 分钟临时资源。Standard 每用户每月 8 美元（无限用户）。Premium 每用户每月 18 美元。额外 tagged resource 1 美元/月；Mullvad 附加组件每 5 台设备 5 美元/月。企业为定制价。14 天企业试用。",
+      "price_summary": "Personal 免费，仅限非商用，最多 6 名用户，用户设备不限。Standard 每席位每月 8 美元，Premium 每席位每月 18 美元。当前付费套餐按已购买席位计费，空置席位也收费；旧套餐可能仍按月活用户计费。额外 tagged resource 每月 1 美元；Mullvad 附加组件每 5 台设备每月 5 美元。企业为定制价。",
       "prices": [
         {
           "plan": "Personal",
@@ -864,14 +864,14 @@
           "price": "8",
           "currency": "USD",
           "period": "month",
-          "note": "每用户每月"
+          "note": "每个已购买席位每月，空置席位也计费"
         },
         {
           "plan": "Premium",
           "price": "18",
           "currency": "USD",
           "period": "month",
-          "note": "每用户每月"
+          "note": "每个已购买席位每月，空置席位也计费"
         },
         {
           "plan": "Mullvad 附加组件",
@@ -893,10 +893,11 @@
       "latest_release": null,
       "latest_release_date": null,
       "latest_release_date_note": "本轮未拉取 GitHub Release 标签",
-      "summary": "基于 WireGuard 的组网/远程访问平台，个人非商用免费，团队按用户订阅；开源客户端。",
+      "summary": "基于 WireGuard 的私有组网工具，可远程访问 NAS、服务器和其他设备。核心组件开源，官方协调服务闭源。",
       "features": {
         "split_tunneling": {
-          "value": "unknown"
+          "value": "partial",
+          "note": "按应用分流支持 Android 1.70 及以上；可排除指定应用，仅纳入指定应用需移动设备管理（MDM）。默认仅路由组网内流量，公网流量需主动启用出口节点。"
         },
         "kill_switch": {
           "value": "unknown"
@@ -920,7 +921,8 @@
           "note": "本轮未在官网功能表中核对此项"
         },
         "open_source_client": {
-          "value": "yes"
+          "value": "partial",
+          "note": "核心守护进程、命令行、Linux 和 Android 客户端及 DERP 中继开源；Windows、macOS 和 iOS 的图形包装与官方托管协调服务闭源。"
         },
         "self_host": {
           "value": "partial",
@@ -937,11 +939,17 @@
       },
       "sources": [
         "https://tailscale.com/pricing",
-        "https://github.com/tailscale/tailscale"
+        "https://github.com/tailscale/tailscale",
+        "https://tailscale.com/opensource",
+        "https://tailscale.com/blog/opensource",
+        "https://tailscale.com/docs/features/client/android-app-split-tunneling",
+        "https://tailscale.com/docs/features/exit-nodes",
+        "https://tailscale.com/docs/account/manage-plans/modify-existing-plan"
       ],
       "archived": false,
       "last_push_at": null,
-      "maintenance_status": "活跃"
+      "maintenance_status": "活跃",
+      "source_availability": "partial"
     },
     {
       "id": "pia",
