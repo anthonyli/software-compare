@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const read = file => fs.readFileSync(new URL(file, import.meta.url), 'utf8');
 const category = JSON.parse(read('../../categories/object-storage.json'));
 const dict = JSON.parse(read('../src/i18n/object-storage-en.json'));
-const [r2, b2, spaces] = category.products;
+const [r2, b2, spaces, wasabi] = category.products;
 
 test('object storage is grouped with cloud infrastructure and has bilingual comparison rows', () => {
   assert.match(read('../src/config.ts'), /id: "cloud"[^\n]+"object-storage"/);
@@ -23,7 +23,7 @@ test('object storage is grouped with cloud infrastructure and has bilingual comp
     }
   };
   check(category);
-  assert.deepEqual(category.products.map(p => p.id), ['cloudflare-r2', 'backblaze-b2', 'digitalocean-spaces']);
+  assert.deepEqual(category.products.map(p => p.id), ['cloudflare-r2', 'backblaze-b2', 'digitalocean-spaces', 'wasabi']);
   for (const p of category.products) {
     assert.deepEqual(Object.keys(p.features).sort(), keys);
     assert.equal(p.features.s3_compat.value, 'partial');
@@ -56,4 +56,13 @@ test('object storage separates signup, public buckets, and activation requiremen
   assert.match(spaces.free_tier_limits, /无常设免费档.*有效付款方式.*支付宝（0 美元授权验证）.*未实测/);
   assert.match(dict[spaces.free_tier_limits], /valid payment method.*Alipay.*not tested/);
   assert.ok(spaces.sources.some(s => s.includes('manage-payment-methods')));
+});
+
+test('Wasabi distinguishes hot storage minimums, fair use, and public access', () => {
+  assert.equal(wasabi.prices[0].price, '7.99');
+  assert.match(wasabi.price_summary, /1 TB.*90 天/);
+  assert.match(wasabi.free_tier_limits, /30 天免信用卡.*试用不能公开桶.*部分账号/);
+  assert.equal(wasabi.features.public_egress.value, 'partial');
+  assert.match(wasabi.features.public_egress.note, /月出站不高于活跃存储量.*限制或暂停/);
+  assert.equal(wasabi.features.cold_tier.value, 'no');
 });

@@ -185,6 +185,61 @@
         "https://docs.digitalocean.com/products/spaces/details/limits/",
         "https://docs.digitalocean.com/platform/billing/manage-payment-methods/#adding-a-payment-method"
       ]
+    },
+    {
+      "id": "wasabi",
+      "name": "Wasabi Hot Cloud Storage",
+      "official_url": "https://wasabi.com/pricing",
+      "platforms": [
+        "Web"
+      ],
+      "github_url": null,
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "按量付费",
+      "summary": "适合长期保存且按需恢复的 S3 兼容对象存储；短期中转和持续高下载量要先核算。",
+      "price_summary": "直购 Pay-Go 为 7.99 美元/TB·月，账单按至少 1 TB 活跃存储起计。对象未满 90 天删除时，仍计剩余天数的存储费。",
+      "prices": [
+        {
+          "plan": "Wasabi Pay-Go",
+          "price": "7.99",
+          "currency": "USD",
+          "period": "TB·月",
+          "note": "官方按 1 TB = 1,024 GB 换算；这里不包含预购容量合约、税费或可选服务。"
+        }
+      ],
+      "free_tier_limits": "有 30 天免信用卡试用，不是常设免费档。试用容量和下载受限；试用不能公开桶或对象，付费后也只有部分账号能开启公开访问。未实测区域或账户资格。",
+      "features": {
+        "s3_compat": {
+          "value": "partial",
+          "note": "支持 S3 工具，需换成 Wasabi endpoint；不等同于 AWS 全部能力，官方明确不支持 CloudWatch 桶指标。"
+        },
+        "included_storage": {
+          "value": "no",
+          "note": "1 TB 是起计门槛，不是长期免费额度。"
+        },
+        "public_egress": {
+          "value": "partial",
+          "note": "标准按量版不单收出站费，但免费政策要求月出站不高于活跃存储量；持续超出指引可能被限制或暂停，不是无限出站。"
+        },
+        "request_fees": {
+          "value": "partial",
+          "note": "常规 API 请求按免费合理使用政策处理；不等于高请求量用途无限制。"
+        },
+        "cold_tier": {
+          "value": "no",
+          "note": "当前 S3 服务只提供一种类似 S3 Standard 的存储类别，无同产品低频层。"
+        }
+      },
+      "sources": [
+        "https://wasabi.com/pricing/faq",
+        "https://docs.wasabi.com/docs/may-2026-wasabi-pricing",
+        "https://docs.wasabi.com/docs/signing-up-for-wasabi",
+        "https://docs.wasabi.com/docs/trial-data-limit",
+        "https://docs.wasabi.com/docs/bucket-access",
+        "https://docs.wasabi.com/apidocs/operations-on-buckets-1",
+        "https://docs.wasabi.com/apidocs/operations-on-objects"
+      ]
     }
   ]
 }
