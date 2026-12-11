@@ -7,6 +7,7 @@ import macWindowLayoutsEn from "./mac-window-layouts-en.json" with { type: "json
 import macKeepAwakeEn from "./mac-keep-awake-en.json" with { type: "json" };
 import screenRecordersEn from "./screen-recorder-additions-en.json" with { type: "json" };
 import macUtilitiesEn from "./mac-utilities-en.json" with { type: "json" };
+import lemonMigrationEn from "./lemon-migration-en.json" with { type: "json" };
 import contentEn from "./content-en.json" with { type: "json" };
 import publicContentEn from "./public-content-en.json" with { type: "json" };
 import {
@@ -34,6 +35,7 @@ for (const rec of Object.values(categoryNames)) byZh[rec.zh] = rec.en;
 for (const rec of Object.values(groupNames)) byZh[rec.zh] = rec.en;
 for (const rec of Object.values(featureColumns)) byZh[rec.zh] = rec.en;
 Object.assign(byZh, pricingModels, maintenanceStatuses, platforms, sourceLabels);
+Object.assign(PUBLIC_CONTENT, lemonMigrationEn);
 
 /** English for a Chinese (or already-English) display string. Never invents facts. */
 export function tr(zh: string | null | undefined): string {
