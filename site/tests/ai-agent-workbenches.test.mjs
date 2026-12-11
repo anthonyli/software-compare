@@ -4,7 +4,10 @@ import fs from 'node:fs';
 
 const read = path => fs.readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
 const data = JSON.parse(read('categories/ai-agent-workbenches.json'));
-const en = JSON.parse(read('site/src/i18n/content-en.json'));
+const en = {
+  ...JSON.parse(read('site/src/i18n/content-en.json')),
+  ...JSON.parse(read('site/src/i18n/paradev-cloud-en.json')),
+};
 const keys = ['workbench_multi_agent','workbench_worktrees','workbench_terminal_diff','workbench_owned_remote','workbench_managed_compute','workbench_approvals'];
 
 test('agent workbenches separate worktrees, self-managed hosts, managed compute and approval', () => {

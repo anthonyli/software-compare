@@ -45,3 +45,15 @@ test('object storage separates current rates, included allowances, and egress ov
   assert.match(spaces.features.public_egress.note, /1,024 GiB.*CDN 与源站流量共用/);
   assert.match(spaces.prices[0].note, /GiB·月 0\.02.*GiB 0\.01/);
 });
+
+test('object storage separates signup, public buckets, and activation requirements', () => {
+  assert.match(r2.free_tier_limits, /后台须完成订阅开通.*通过 CLI 开通要求邮箱已验证.*付款方式/);
+  assert.match(dict[r2.free_tier_limits], /CLI activation requires a verified email.*payment method/);
+  assert.ok(r2.sources.some(s => s.includes('activate-pay-as-you-go-cli-mcp')));
+  assert.match(b2.free_tier_limits, /注册入口无需信用卡.*首个公开桶需验证邮箱.*付款记录.*计入账户余额/);
+  assert.match(dict[b2.free_tier_limits], /signup needs no credit card.*first public bucket requires a verified email/);
+  assert.ok(b2.sources.some(s => s.includes('cloud-storage-create-and-manage-buckets')));
+  assert.match(spaces.free_tier_limits, /无常设免费档.*有效付款方式.*支付宝（0 美元授权验证）.*未实测/);
+  assert.match(dict[spaces.free_tier_limits], /valid payment method.*Alipay.*not tested/);
+  assert.ok(spaces.sources.some(s => s.includes('manage-payment-methods')));
+});
