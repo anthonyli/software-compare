@@ -13,3 +13,14 @@ test('Intervals.icu distinguishes platform imports from the official AI connecto
   await expect(body).toContainText('$4/month');
   await expect(body).toContainText('Strava activities show the date only');
 });
+
+test('MyWhoosh distinguishes slot capacity from retention in both languages', async ({page}) => {
+  await page.goto('/p/cycling-tools/mywhoosh/');
+  const body = page.locator('body');
+  await page.locator('[data-lang="zh-CN"]').click();
+  await expect(body).toContainText('订阅槽位是固定容量，不按月累积', { useInnerText: true });
+  await expect(body).toContainText('不保证长期保留', { useInnerText: true });
+  await page.locator('[data-lang="en"]').click();
+  await expect(body).toContainText('does not accrue month to month', { useInnerText: true });
+  await expect(body).toContainText('long-term retention is not guaranteed', { useInnerText: true });
+});
