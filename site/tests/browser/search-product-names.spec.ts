@@ -11,6 +11,9 @@ test('product search finds familiar short names and separator variants', async (
       ['gpxstudio', '/p/outdoor-navigation/gpx-studio/'],
       ['jetbrainsrider', '/p/mobile-development-ides/jetbrains-rider/'],
       ['obsstudio', '/p/audio-recorders/obs-studio/'],
+      ['Tailscale 这个有收录吗', '/p/vpn-clients/tailscale/'],
+      ['Orca 有收录？', '/p/ai-agent-workbenches/orca/'],
+      ['这个 umami 收录了不', '/p/web-analytics/umami/'],
       ['VS Code', '/p/code-editors/vscode/'],
     ] as const) {
       await input.fill(query);

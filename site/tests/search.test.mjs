@@ -67,3 +67,22 @@ test('exact product short names and separator variants precede partial matches',
  assert.equal(searchCatalog(real,'apppro').length,0);
  assert.equal(searchCatalog(real,'riderstudio').length,0);
 });
+
+test('explicit inclusion questions fall back to one exact product without guessing', () => {
+  const index = prepareSearchIndex([
+    { id: 'orca', name: 'Orca' }, { id: 'orcaslicer', name: 'OrcaSlicer' },
+    { id: 'umami', name: 'Umami' }, { id: 'tailscale', name: 'Tailscale' },
+    { id: 'other-orca', name: 'Orca' },
+  ]);
+  const unique = index.slice(0, -1);
+  const find = (query, rows = unique) => searchCatalog(rows, query).map(({ id }) => id);
+  assert.deepEqual(find('Tailscale 这个有收录吗'), ['tailscale']);
+  assert.deepEqual(find('Orca 有收录？'), ['orca']);
+  assert.deepEqual(find('这个 umami 收录了不'), ['umami']);
+  assert.deepEqual(find('orcaslicer 有没有收录'), ['orcaslicer']);
+  assert.deepEqual(find('Orca 有收录？', index), []);
+  assert.deepEqual(find('Orc 有收录？'), []);
+  assert.deepEqual(find('请介绍 Tailscale'), []);
+  assert.equal(find('Orca')[0], 'orca');
+  assert.deepEqual(searchCatalog(unique, 'Tailscale 这个有收录吗', 0), []);
+});
