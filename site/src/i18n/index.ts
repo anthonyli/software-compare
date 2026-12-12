@@ -19,6 +19,7 @@ import screenRecordersEn from "./screen-recorder-additions-en.json" with { type:
 import macUtilitiesEn from "./mac-utilities-en.json" with { type: "json" };
 import lemonMigrationEn from "./lemon-migration-en.json" with { type: "json" };
 import cliFrameworksEn from "./cli-frameworks-en.json" with { type: "json" };
+import slicersEn from "./3d-print-slicers-en.json" with { type: "json" };
 import contentEn from "./content-en.json" with { type: "json" };
 import publicContentEn from "./public-content-en.json" with { type: "json" };
 import {
@@ -39,7 +40,7 @@ export * from "./labels";
 const CONTENT = contentEn as Record<string, string>;
 // Explicit, reviewed translations keyed by the already-cleaned public text.
 // Never recover a translation using an unclean source: it may reintroduce removed material.
-const PUBLIC_CONTENT: Record<string, string> = { ...publicContentEn, ...macUtilitiesEn, ...macDisplayControlsEn, ...macWindowLayoutsEn, ...macKeepAwakeEn, ...screenRecordersEn, ...taoShengLicenseEn, ...catalogLicenseNotesEn, ...objectStorageEn, ...paradevCloudEn, ...fileBackupEn, ...cyclingToolsEn, ...fitnessTrainingEn, ...outdoorNavigationEn, ...gitClientsEn, ...animation2dEn, ...screenshotToolsEn, ...databaseClientsEn, ...audioRecordersEn, ...cliFrameworksEn };
+const PUBLIC_CONTENT: Record<string, string> = { ...publicContentEn, ...macUtilitiesEn, ...macDisplayControlsEn, ...macWindowLayoutsEn, ...macKeepAwakeEn, ...screenRecordersEn, ...taoShengLicenseEn, ...catalogLicenseNotesEn, ...objectStorageEn, ...paradevCloudEn, ...fileBackupEn, ...cyclingToolsEn, ...fitnessTrainingEn, ...outdoorNavigationEn, ...gitClientsEn, ...animation2dEn, ...screenshotToolsEn, ...databaseClientsEn, ...audioRecordersEn, ...cliFrameworksEn, ...slicersEn };
 
 const byZh: Record<string, string> = {};
 for (const rec of Object.values(categoryNames)) byZh[rec.zh] = rec.en;

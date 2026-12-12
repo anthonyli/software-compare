@@ -9,7 +9,7 @@ for (const width of [1280, 390]) {
     await expect.poll(() => cover.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await page.goto('/c/3d-print-slicers/');
     const list = page.locator(width === 1280 ? '#matrix' : '#card-list');
-    for (const id of ['orcaslicer','prusaslicer','ultimaker-cura','bambu-studio','superslicer','creality-print','ideamaker','flashprint-5','simplify3d']) {
+    for (const id of ['orcaslicer','prusaslicer','ultimaker-cura','bambu-studio','superslicer','creality-print','ideamaker','flashprint-5','simplify3d','lychee-slicer']) {
       await expect(list.locator(`[data-product-id="${id}"]`)).toBeVisible();
     }
     await list.locator('a[href="/p/3d-print-slicers/bambu-studio/"]:visible').first().click();
@@ -36,3 +36,13 @@ for (const width of [1280, 390]) {
     }
   });
 }
+
+test('Lychee shows the free export and limited offline use in both languages', async ({page}) => {
+  for (const [width,lang] of [[1280,'zh-CN'],[390,'en']] as const) {
+    await page.setViewportSize({width,height:900});
+    await page.goto('/p/3d-print-slicers/lychee-slicer/');
+    await page.locator(`[data-lang="${lang}"]`).click();
+    await expect(page.locator('.price-panel')).toContainText(lang==='en'?'Offline use lasts up to seven days':'离线最多 7 天',{useInnerText:true});
+    await expect(page.locator('.feature-row').first()).toContainText(lang==='en'?'ads on export':'导出时有广告',{useInnerText:true});
+  }
+});
