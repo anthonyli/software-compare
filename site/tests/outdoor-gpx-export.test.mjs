@@ -5,7 +5,7 @@ const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'ut
 
 test('outdoor comparisons document GPX export and its limits for each product', () => {
   const c = read('../../categories/outdoor-navigation.json');
-  const en = read('../src/i18n/public-content-en.json');
+  const en = { ...read('../src/i18n/public-content-en.json'), ...read('../src/i18n/outdoor-navigation-en.json') };
   assert.equal(c.features.find(x => x.key === 'gpx_export').label, 'GPX 文件导出');
   const entries = new Map(c.products.map(p => [p.id, p.features.gpx_export]));
   for (const [id, entry] of entries) {
