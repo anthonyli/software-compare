@@ -754,6 +754,60 @@
         "https://packages.fedoraproject.org/pkgs/gnome-sound-recorder/gnome-sound-recorder/",
         "https://github.com/flathub/org.gnome.SoundRecorder/blob/master/org.gnome.SoundRecorder.json"
       ]
+    },
+    {
+      "id": "kde-recorder",
+      "name": "KDE Recorder (KRecorder)",
+      "official_url": "https://apps.kde.org/krecorder/",
+      "github_url": "https://github.com/KDE/krecorder",
+      "platforms": [
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0-or-later",
+      "pricing_model": "完全免费",
+      "summary": "免费开源的 Linux 语音录音器，可选一个输入设备，支持暂停与回听；录音保存到系统的音乐目录。",
+      "price_summary": "KDE Recorder 免费开源，官方 Linux 下载没有付费功能档。",
+      "free_tier_limits": "上游 26.12.0 与 Flathub 26.08.3 都能选一路输入；上游 26.12.0 会记住所选设备，不可用时回退到系统默认。可选容器及编码取决于 Qt 音频后端。",
+      "prices": [
+        {
+          "plan": "语音录制",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "github_stars": null,
+      "latest_release": "26.12.0",
+      "latest_release_date": "2026-12-10",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-12",
+      "features": {
+        "microphone": {
+          "value": "yes",
+          "note": "从可用设备中选一个输入，可暂停并回听录音。"
+        },
+        "app_audio": {
+          "value": "unknown",
+          "note": "选择输入设备不等于按应用录音；未核实应用级采集。"
+        },
+        "system_audio": {
+          "value": "unknown",
+          "note": "未核实内置的整机系统声音录制。"
+        },
+        "broadcast": {
+          "value": "unknown",
+          "note": "未核实从应用内直播或广播。"
+        }
+      },
+      "sources": [
+        "https://apps.kde.org/krecorder/",
+        "https://flathub.org/en/apps/org.kde.krecorder",
+        "https://github.com/flathub/org.kde.krecorder/blob/master/org.kde.krecorder.json",
+        "https://github.com/KDE/krecorder/blob/v26.12.0/README.md",
+        "https://github.com/KDE/krecorder/blob/v26.12.0/src/audiorecorder.cpp",
+        "https://github.com/KDE/krecorder/blob/v26.08.3/src/audiorecorder.cpp"
+      ]
     }
   ]
 }
