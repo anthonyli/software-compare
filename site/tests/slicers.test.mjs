@@ -7,7 +7,7 @@ const read = path => JSON.parse(raw(path));
 test('3D slicers compare local export, printer compatibility and optional networking separately', () => {
   const cat = read('../../categories/3d-print-slicers.json');
   const products = Object.fromEntries(cat.products.map(x=>[x.id,x]));
-  assert.deepEqual(Object.keys(products),['orcaslicer','prusaslicer','ultimaker-cura','bambu-studio','superslicer','creality-print','ideamaker','flashprint-5','simplify3d']);
+  assert.deepEqual(Object.keys(products),['orcaslicer','prusaslicer','ultimaker-cura','bambu-studio','superslicer','creality-print','ideamaker','flashprint-5','simplify3d','lychee-slicer']);
   assert.equal(products['ultimaker-cura'].license,'LGPL-3.0');
   assert.match(products['ultimaker-cura'].features.support_control.note,/支撑阻挡块.*不同于.*画笔/);
   assert.match(products['bambu-studio'].price_summary,/网络插件.*非自由库/);
@@ -19,7 +19,7 @@ test('3D slicers compare local export, printer compatibility and optional networ
   assert.equal(products['creality-print'].features.third_party_profiles.value, 'unknown');
   assert.equal(products['creality-print'].features.lan_transfer.value, 'partial');
   assert.match(products['creality-print'].free_tier_limits, /本地导出不要求使用 Creality Cloud/);
-  const en = {...read('../src/i18n/content-en.json'),...read('../src/i18n/public-content-en.json')};
+  const en = {...read('../src/i18n/content-en.json'),...read('../src/i18n/public-content-en.json'),...read('../src/i18n/3d-print-slicers-en.json')};
   assert.ok(en[cat.notes]);
   for (const p of cat.products) {
     assert.equal(p.features.local_export.value,'yes');
@@ -61,4 +61,16 @@ test('Simplify3D 6 documents annual subscription and scoped LAN separately from 
   assert.equal(p.features.lan_transfer.value, 'yes');
   assert.match(p.features.lan_transfer.note, /兼容.*Bambu Lab、Creality 和 Snapmaker.*许可证/);
   assert.match(p.free_tier_limits, /定期联网.*离线许可/);
+});
+
+test('Lychee distinguishes free export and account-gated offline use', () => {
+  const p = read('../../categories/3d-print-slicers.json').products.find(p => p.id === 'lychee-slicer');
+  const en = read('../src/i18n/3d-print-slicers-en.json');
+  assert.equal(p.latest_release, '8.0.7');
+  assert.match(p.free_tier_limits, /联网登录.*离线最多 7 天.*macOS 13/);
+  assert.match(en[p.free_tier_limits], /Offline use lasts up to seven days/);
+  assert.equal(p.features.support_control.value, 'paid');
+  assert.equal(p.features.multi_material.value, 'unknown');
+  assert.equal(p.features.lan_transfer.value, 'partial');
+  assert.deepEqual(p.prices.map(({price,period})=>[price,period]), [[0,null],[9.99,'month'],[99.9,'year']]);
 });

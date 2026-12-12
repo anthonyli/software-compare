@@ -557,6 +557,78 @@
       "latest_release": "6.0.0",
       "latest_release_date": null,
       "maintenance_status": null
+    },
+    {
+      "id": "lychee-slicer",
+      "name": "Lychee Slicer",
+      "official_url": "https://lychee.co/download-lychee-slicer",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "summary": "面向树脂和线材 3D 打印的桌面切片器，提供多品牌机型预设、支撑及本地切片文件导出。",
+      "price_summary": "Lite 免费，导出有广告。官网 Plus 标价 €9.99/月或 €99.90/年，年付总额另加适用税费；含素材库的订阅另计。",
+      "free_tier_limits": "首次需联网登录，之后可离线最多 7 天，再联网重新登录。免费多打印板受限；官方提供 30 天 Plus 试用，当前绑卡和续费流程未实测。8.0.7 要求 macOS 13 或以上。",
+      "prices": [
+        {
+          "plan": "Lite",
+          "price": 0,
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Plus",
+          "price": 9.99,
+          "currency": "EUR",
+          "period": "month"
+        },
+        {
+          "plan": "Plus",
+          "price": 99.9,
+          "currency": "EUR",
+          "period": "year"
+        }
+      ],
+      "features": {
+        "local_export": {
+          "value": "yes",
+          "note": "Lite 可以保存切片后的打印文件，导出时有广告。STL 或 OBJ 模型导出不是切片后的打印文件。"
+        },
+        "third_party_profiles": {
+          "value": "yes",
+          "note": "提供不同品牌的树脂和线材机型配置；以最新版的「添加打印机」中列出的具体型号为准。"
+        },
+        "support_control": {
+          "value": "paid",
+          "note": "Plus 提供支撑绘制以指定区域；Lite 的经典自动支撑不等于区域绘制。"
+        },
+        "multi_material": {
+          "value": "unknown",
+          "note": "支持树脂和线材机型不等于一次打印可换料；未核实当前版的多材料支持。"
+        },
+        "lan_transfer": {
+          "value": "partial",
+          "note": "兼容机型可通过 Wi-Fi 发送，例如 Halot X1-Neo 和 X1-Max；并非全部机型，具体连接或联网要求需核对。"
+        }
+      },
+      "sources": [
+        "https://lychee.co/download-lychee-slicer",
+        "https://lychee.co/pricing-and-subscription",
+        "https://lychee.co/changelogs/lychee-slicer-8-0-7",
+        "https://lychee.co/changelogs/lychee-slicer-8-0-5",
+        "https://support.mango3d.io/support/solutions/articles/79000151839-security-privacy-your-data-in-lychee-slicer",
+        "https://support.mango3d.io/support/solutions/articles/79000150649-3d-printers-compatibility-list"
+      ],
+      "collected_at": "2026-12-12",
+      "github_stars": null,
+      "latest_release": "8.0.7",
+      "latest_release_date": "2026-12-10",
+      "maintenance_status": null
     }
   ]
 }
