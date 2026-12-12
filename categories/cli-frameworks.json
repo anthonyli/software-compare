@@ -915,6 +915,56 @@
         "https://github.com/rails/thor/blob/v1.5.0/LICENSE.md",
         "https://github.com/rails/thor/blob/v1.5.0/lib/thor/shell/basic.rb"
       ]
+    },
+    {
+      "id": "cli11",
+      "name": "CLI11 (C++)",
+      "official_url": "https://github.com/CLIUtils/CLI11",
+      "github_url": "https://github.com/CLIUtils/CLI11",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "BSD-3-Clause",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-12",
+      "summary": "开源 C++ 命令行解析库，提供参数校验、子命令、自动帮助及配置文件解析。",
+      "price_summary": "CLI11 采用 BSD-3-Clause 许可，可免费使用，无订阅。",
+      "free_tier_limits": "v2.7.2 默认仅头文件，支持 C++11 及以上，也可选预编译。实验性 C++20 命名模块才要求 CMake 3.28 或更新，并非默认模式要求。",
+      "features": {
+        "argument_parsing": {
+          "value": "yes",
+          "note": "支持带类型的位置参数、选项、标志与校验器。"
+        },
+        "subcommands": {
+          "value": "yes",
+          "note": "支持嵌套子命令；子命令也能配置自己的参数和帮助。"
+        },
+        "automatic_help": {
+          "value": "yes",
+          "note": "默认生成参数帮助并提供 -h 和 --help，可自定义。"
+        },
+        "shell_completion": {
+          "value": "no",
+          "note": "v2.7.2 官方文档明确未内置 Shell 自动补全；可选的子命令前缀匹配不是补全脚本。"
+        },
+        "interactive_prompts": {
+          "value": "unknown",
+          "note": "未核实内置终端问答或确认；参数校验不等于交互提示。"
+        }
+      },
+      "sources": [
+        "https://github.com/CLIUtils/CLI11/blob/v2.7.2/README.md",
+        "https://github.com/CLIUtils/CLI11/releases/tag/v2.7.2",
+        "https://github.com/CLIUtils/CLI11/blob/v2.7.2/LICENSE"
+      ]
     }
   ]
 }
