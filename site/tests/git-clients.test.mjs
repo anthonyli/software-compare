@@ -7,7 +7,7 @@ const category = read('categories/git-clients.json');
 
 test('Git client products preserve price, platform and workflow boundaries', () => {
   const [desktop, fork, cola] = category.products;
-  assert.deepEqual(category.products.map(product => product.id), ['github-desktop', 'fork-git-client', 'git-cola', 'sourcetree', 'gitbutler', 'gitkraken-desktop', 'smartgit', 'tortoisegit', 'lazygit']);
+  assert.deepEqual(category.products.map(product => product.id), ['github-desktop', 'fork-git-client', 'git-cola', 'sourcetree', 'gitbutler', 'gitkraken-desktop', 'smartgit', 'tortoisegit', 'lazygit', 'sublime-merge']);
   assert.deepEqual(desktop.platforms, ['Windows', 'macOS']);
   assert.equal(desktop.license, 'MIT');
   assert.equal(desktop.features.interactive_rebase.value, 'partial');
@@ -103,4 +103,14 @@ test('Lazygit remains a local terminal client with partial hosted PR workflow', 
   assert.equal(p.features.pull_request_workflow.value, 'partial');
   assert.match(p.features.pull_request_workflow.note, /上游.*浏览器里提交.*不等于在终端内完成审阅/);
   assert(p.sources.includes('https://github.com/jesseduffield/lazygit/releases/tag/v0.67.0'));
+});
+
+test('Sublime Merge distinguishes evaluation, licensing, and hosted review', () => {
+  const p = category.products.find(product => product.id === 'sublime-merge');
+  assert.deepEqual(p.platforms, ['Windows', 'macOS', 'Linux']);
+  assert.equal(p.open_source, false);
+  assert.match(p.free_tier_limits, /没有强制试用时限.*持续使用须购买许可证/);
+  assert.match(p.price_summary, /三年更新.*更新期内最后版本/);
+  assert.deepEqual(p.prices.map(row => [row.price, row.currency, row.period]), [['99', 'USD', 'lifetime'], ['75', 'USD', 'year']]);
+  assert.equal(p.features.pull_request_workflow.value, 'unknown');
 });
