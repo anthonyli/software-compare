@@ -1,0 +1,10 @@
+{
+  "开源 C++ 命令行解析库，提供参数校验、子命令、自动帮助及配置文件解析。": "An open-source C++ command-line parser with validators, subcommands, automatic help, and configuration-file parsing.",
+  "CLI11 采用 BSD-3-Clause 许可，可免费使用，无订阅。": "CLI11 is free under BSD-3-Clause, with no subscription.",
+  "v2.7.2 默认仅头文件，支持 C++11 及以上，也可选预编译。实验性 C++20 命名模块才要求 CMake 3.28 或更新，并非默认模式要求。": "v2.7.2 is header-only by default and supports C++11 and newer, with optional precompilation. The experimental C++20 named module requires CMake 3.28 or newer; this is not a requirement of the default mode.",
+  "支持带类型的位置参数、选项、标志与校验器。": "Supports typed positional arguments, options, flags, and validators.",
+  "支持嵌套子命令；子命令也能配置自己的参数和帮助。": "Supports nested subcommands with their own arguments and help.",
+  "默认生成参数帮助并提供 -h 和 --help，可自定义。": "Generates help and provides -h and --help by default; the help flag is configurable.",
+  "v2.7.2 官方文档明确未内置 Shell 自动补全；可选的子命令前缀匹配不是补全脚本。": "The v2.7.2 documentation explicitly says built-in shell autocompletion is not supported; optional subcommand prefix matching is not a completion script.",
+  "未核实内置终端问答或确认；参数校验不等于交互提示。": "Built-in terminal prompts and confirmations were not verified; argument validation is not interactive prompting."
+}

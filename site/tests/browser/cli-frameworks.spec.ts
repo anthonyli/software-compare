@@ -68,3 +68,15 @@ test('Ruby Thor explains its built-in prompts in both languages',async({page})=>
   await expect(row.locator(lang==='en'?'p .t-zh':'p .t-en').filter({hasText:'yes?'})).toBeHidden();
  }
 });
+
+test('CLI11 shows toolchain and shell-completion boundaries in both languages', async ({ page }) => {
+  for (const [width, lang] of [[1280, 'zh-CN'], [390, 'en']] as const) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto('/p/cli-frameworks/cli11/');
+    await page.locator(`[data-lang="${lang}"]`).click();
+    await expect(page.locator('.price-panel')).toContainText('CMake 3.28', { useInnerText: true });
+    await expect(page.locator('.feature-row').nth(3)).toContainText(
+      lang === 'en' ? 'prefix matching is not a completion script' : '子命令前缀匹配不是补全脚本', { useInnerText: true },
+    );
+  }
+});
