@@ -107,6 +107,14 @@ const sortedProducts = [...category.products].sort((a, b) => {
       {category.slug === "image-uploaders" && category.notes && <p class="mt-3 text-sm text-muted" data-image-uploader-notes><T zh={category.notes} en={tr(category.notes)} /></p>}
       {category.slug === "cdn-edge-security" && category.notes && <p class="mt-3 text-sm text-muted" data-cdn-edge-notes><T zh={category.notes} en={tr(category.notes)} /></p>}
       {category.slug === "file-backup" && category.notes && <p class="mt-3 text-sm text-muted" data-file-backup-notes><T zh={category.notes} en={tr(category.notes)} /></p>}
+      {category.slug === "animation-2d" && <section class="mt-4 text-sm" aria-labelledby="animation-handoff-title" data-animation-handoff>
+        <h2 id="animation-handoff-title" class="font-semibold"><T zh="先想好交付什么" en="Choose the handoff first" /></h2>
+        <ol class="mt-2 space-y-2 list-decimal pl-5 text-muted">
+          <li><T zh="网页装饰动效：先试动画 SVG，再用实际的嵌入方式检查效果。" en="Decorative web motion: try animated SVG and check it in the intended embed." /> <a class="prose-link" href="https://friction.graphics/documentation/export.html#svg-animation">Friction</a> / <a class="prose-link" href="https://docs.glaxnimate.org/en/formats.html">Glaxnimate</a></li>
+          <li><T zh="点击或数据驱动的动效：用 .riv 或含状态机的 .lottie，搭配兼容播放器。素材文件本身不是独立 HTML。" en="Click- or data-driven motion: ship .riv or a state-machine .lottie with a compatible player. The asset itself is not standalone HTML." /> <a class="prose-link" href="https://community.rive.app/c/announcements/rive-cli-1-2-0"><T zh="Rive 发布说明" en="Rive publishing notes" /></a> / <a class="prose-link" href="https://github.com/LottieFiles/dotlottie-web/blob/main/packages/web/README.md"><T zh="dotLottie 播放器文档" en="dotLottie player docs" /></a></li>
+          <li><T zh="交付可离线编辑的 HTML：在无缓存的浏览器里断网打开实际交付的单个 HTML，分别验证能播放和能编辑。在线预览不算验收。" en="Editable offline HTML: in a clean browser with networking disabled, open the actual single HTML file. Verify playback and editing separately; a hosted preview is not an offline check." /></li>
+        </ol>
+      </section>}
       <GitHubFreshness/>
       {category.slug === "screen-recorders" && <p class="mt-4">
         <a class="prose-link font-semibold" href="/guides/mac-free-screen-recorders/"><T zh="Mac 免费录屏怎么选？对比系统声音、麦克风和水印" en="Choosing a free Mac screen recorder for desktop sound, narration and watermark-free exports" /></a>
