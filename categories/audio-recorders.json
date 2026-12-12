@@ -701,6 +701,59 @@
         "https://cleanfeed.net/knowledge/live-outside-broadcast",
         "https://cleanfeed.net/privacy"
       ]
+    },
+    {
+      "id": "gnome-sound-recorder",
+      "name": "GNOME Sound Recorder",
+      "official_url": "https://flathub.org/en/apps/org.gnome.SoundRecorder",
+      "github_url": null,
+      "platforms": [
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0-or-later",
+      "pricing_model": "完全免费",
+      "summary": "Linux 桌面语音备忘录，适合录下麦克风输入并自动保存，再回听录音。",
+      "price_summary": "开源免费，无单独付费功能档。",
+      "free_tier_limits": "可从 Linux 发行版或 Flathub 获取。Flathub 版为社区打包，未获 GNOME 验证；清单仍基于上游 42.0，运行时更新不是录音器新版本。",
+      "prices": [
+        {
+          "plan": "语音录制",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "github_stars": null,
+      "latest_release": "42.0",
+      "latest_release_date": "2022-03-19",
+      "maintenance_status": null,
+      "collected_at": "2026-12-12",
+      "features": {
+        "microphone": {
+          "value": "yes",
+          "note": "麦克风录音、自动保存与回听；应用页列有 Ogg Vorbis、Opus、FLAC、MP3 与 MOV。"
+        },
+        "app_audio": {
+          "value": "unknown",
+          "note": "没有核实内置的按应用选择录音。"
+        },
+        "system_audio": {
+          "value": "unknown",
+          "note": "未核实直接录取全部系统声音；Flatpak 音频权限不等于系统录音功能。"
+        },
+        "broadcast": {
+          "value": "unknown",
+          "note": "资料描述录制和回放，未核实直播或广播输出。"
+        }
+      },
+      "sources": [
+        "https://flathub.org/en/apps/org.gnome.SoundRecorder",
+        "https://gitlab.gnome.org/World/vocalis/",
+        "https://download.gnome.org/sources/gnome-sound-recorder/42/",
+        "https://packages.fedoraproject.org/pkgs/gnome-sound-recorder/gnome-sound-recorder/",
+        "https://github.com/flathub/org.gnome.SoundRecorder/blob/master/org.gnome.SoundRecorder.json"
+      ]
     }
   ]
 }
