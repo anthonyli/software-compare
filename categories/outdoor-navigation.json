@@ -845,6 +845,88 @@
         "https://github.com/gpxstudio/gpx.studio",
         "https://github.com/gpxstudio/gpx.studio/blob/12a8e4183a46eb811cb4cf63e72d35bebfd50c65/website/src/lib/components/toolbar/tools/routing/routing.ts"
       ]
+    },
+    {
+      "id": "cartograph-maps",
+      "name": "Cartograph Maps",
+      "official_url": "https://www.cartograph.eu/",
+      "github_url": null,
+      "platforms": [
+        "Android",
+        "iOS",
+        "macOS",
+        "Windows",
+        "Apple Watch",
+        "Wear OS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "github_stars": null,
+      "latest_release": "4.1.8",
+      "latest_release_date": "2026-11-29",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-12",
+      "summary": "面向徒步和骑行的地图与轨迹工具，可查看预下载的 Mapsforge 矢量地图，支持 OpenAndroMaps 主题和 GPX 文件。",
+      "price_summary": "基础版免费。美区 App Store 的 Full version 档位为 US$29.99 买断、US$2.99/月或 US$8.49/年；Apple Watch 单独内购 US$3.99。",
+      "prices": [
+        {
+          "plan": "Full version (lifetime, U.S. App Store)",
+          "price": "29.99",
+          "currency": "USD",
+          "period": "one-time"
+        },
+        {
+          "plan": "Full version (monthly, U.S. App Store)",
+          "price": "2.99",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Full version (yearly, U.S. App Store)",
+          "price": "8.49",
+          "currency": "USD",
+          "period": "year"
+        },
+        {
+          "plan": "Apple Watch (U.S. App Store)",
+          "price": "3.99",
+          "currency": "USD",
+          "period": "one-time"
+        }
+      ],
+      "free_tier_limits": "可不登录使用免费底图和在线 OSRM。跨平台解锁 Pro 需要同一个 Cartograph 账号；后台录制、离线 BRouter 与云同步属于 Pro。第三方算路服务或自定义制图可能另耗积分。其他地区价格和是否需绑卡未核实。",
+      "features": {
+        "offline_maps": {
+          "value": "yes",
+          "note": "可提前下载免费的 Mapsforge 地图并离线查看；离线地图不等于免费离线算路。"
+        },
+        "walking_routes": {
+          "value": "yes",
+          "note": "免费 OSRM 步行算路需要联网；Pro 可下载单独的路由数据，用 BRouter 在设备上离线算路。"
+        },
+        "cycling_routes": {
+          "value": "yes",
+          "note": "在线 OSRM 有骑行档；Pro 的离线 BRouter 另有山地、旅行等配置。"
+        },
+        "track_recording": {
+          "value": "partial",
+          "note": "支持后台轨迹记录，属于 Pro；未确认免费版可记录的范围。"
+        },
+        "gpx_export": {
+          "value": "yes",
+          "note": "官方支持导出 GPX。轨迹默认保存在设备；使用在线算路、实时共享或云同步时会向相关服务发送数据。"
+        }
+      },
+      "sources": [
+        "https://www.cartograph.eu/download/",
+        "https://www.cartograph.eu/help/download-maps/",
+        "https://www.cartograph.eu/help/route-planning/",
+        "https://www.cartograph.eu/features/tracks/",
+        "https://www.cartograph.eu/terms/",
+        "https://www.cartograph.eu/privacy-policy/",
+        "https://apps.apple.com/us/app/cartograph-maps-3/id1588186796"
+      ]
     }
   ]
 }
