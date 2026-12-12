@@ -813,6 +813,68 @@
         "https://help.strengthlog.com/help-article/mcp-ai-assistant/"
       ],
       "collected_at": "2026-12-01"
+    },
+    {
+      "id": "ischys",
+      "name": "Ischys",
+      "official_url": "https://ischys.app/",
+      "github_url": "https://github.com/ischys-app/Ischys",
+      "platforms": [
+        "iOS",
+        "Android",
+        "Apple Watch",
+        "Wear OS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "prices": [
+        {
+          "plan": "基础免费档",
+          "price": 0,
+          "currency": null,
+          "period": null
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-12",
+      "summary": "免费开源的离线力量训练日志，不用账号，可记录训练组、设置休息计时和查看个人纪录。",
+      "price_summary": "功能免费，无付费档、广告或订阅；可以自愿打赏。",
+      "free_tier_limits": "训练日志存在本机。JSON 可跨 iPhone 和 Android 导入训练历史，但不包含训练计划、身体测量或设置。iPhone 可使用系统设备备份；安卓系统备份目前不含训练数据库，换机前需另存 JSON。",
+      "features": {
+        "workout_routines": {
+          "value": "yes",
+          "note": "可建立计划和记录力量训练。Apple Watch 可控制手机已开始的训练；Wear OS 依赖手机，手机应用完全关闭时无法开练或记组，厂商说明目前只验证过模拟器配真实手机。"
+        },
+        "body_tracking": {
+          "value": "yes",
+          "note": "源码有腰围等身体测量记录；训练历史 JSON 不包含这些测量。"
+        },
+        "nutrition_log": {
+          "value": "unknown",
+          "note": "官方定位为力量训练日志，未核实有单独的饮食记录。"
+        },
+        "self_host": {
+          "value": "na",
+          "note": "应用无服务端，核心训练记录不需要自建服务器。"
+        },
+        "cloud_sync": {
+          "value": "no",
+          "note": "不提供账户云同步。iPhone 系统备份、手表伴侣和可选健康平台连接不等于跨手机实时同步。"
+        }
+      },
+      "sources": [
+        "https://ischys.app/",
+        "https://ischys.app/workout-tracker-no-account",
+        "https://ischys.app/android-workout-tracker",
+        "https://apps.apple.com/us/app/ischys-workout-tracker/id6790443643",
+        "https://play.google.com/store/apps/details?id=app.ischys.mobile",
+        "https://github.com/ischys-app/Ischys/blob/7db23fbb5175a8c5c6ff9bb591d4568889d628eb/LICENSE",
+        "https://github.com/ischys-app/Ischys/blob/7db23fbb5175a8c5c6ff9bb591d4568889d628eb/frontend/app/measurements.tsx"
+      ]
     }
   ]
 }
