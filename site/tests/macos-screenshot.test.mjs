@@ -19,3 +19,13 @@ test('macOS Screenshot distinguishes panel features from separate utilities', ()
  assert.match(p.features.cloud_share.note,/系统分享.*不托管/);
  for(const raw of [p.price_summary,p.free_tier_limits,p.summary,...Object.values(p.features).map(f=>f.note).filter(Boolean)]) assert(en[raw],raw);
 });
+
+test('macOS Screenshot share-copy tip distinguishes local images from PDF redaction', () => {
+ const p = c.products.find(product => product.id === 'macos-screenshot');
+ const zh = p.free_tier_limits, english = en[zh];
+ assert.match(zh, /测试窗口.*⇧⌘4.*重新打开实际要发的副本/);
+ assert.match(zh, /PDF 的覆盖和裁剪不等于删除正文/);
+ assert.match(english, /test window.*Shift–Command–4.*reopen the exact copy/);
+ assert.match(english, /Covering or cropping a PDF does not redact its underlying text/);
+ assert(p.sources.includes('https://helpx.adobe.com/acrobat/desktop/protect-documents/redact-pdfs/redacting-sanitizing.html'));
+});
