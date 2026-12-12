@@ -524,6 +524,75 @@
       "latest_release_date": "2026-12-02",
       "maintenance_status": null,
       "collected_at": "2026-12-12"
+    },
+    {
+      "id": "sublime-merge",
+      "name": "Sublime Merge",
+      "official_url": "https://www.sublimemerge.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "个人买断 / 企业订阅",
+      "summary": "桌面 Git 图形客户端，适合看差异、逐行暂存和整理提交历史。",
+      "price_summary": "个人一次购买，含三年更新；之后可继续用更新期内最后版本。个人自购许可可用于本人工作电脑，组织采购需企业订阅。",
+      "free_tier_limits": "可免费评估，没有强制试用时限；持续使用须购买许可证，不是永久免费版。",
+      "prices": [
+        {
+          "plan": "个人授权",
+          "price": "99",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "按人授权，可在本人主要使用的多台电脑上使用。"
+        },
+        {
+          "plan": "企业授权",
+          "price": "75",
+          "currency": "USD",
+          "period": "year",
+          "note": "每位用户每年；仅在订阅有效时可用。"
+        }
+      ],
+      "features": {
+        "local_branches": {
+          "value": "yes",
+          "note": "可创建本地分支并暂存和提交。"
+        },
+        "partial_staging": {
+          "value": "yes",
+          "note": "可按文件、差异块或单行暂存。"
+        },
+        "interactive_rebase": {
+          "value": "yes",
+          "note": "可交互重排、压缩或丢弃提交。"
+        },
+        "merge_conflict_resolution": {
+          "value": "yes",
+          "note": "内置三栏合并编辑器。"
+        },
+        "pull_request_workflow": {
+          "value": "unknown",
+          "note": "已核实本地差异审查，未核实客户端内创建或审阅托管平台的拉取请求。"
+        }
+      },
+      "sources": [
+        "https://www.sublimemerge.com/",
+        "https://www.sublimemerge.com/download",
+        "https://www.sublimehq.com/store/merge",
+        "https://www.sublimehq.com/sales_faq",
+        "https://www.sublimehq.com/eula",
+        "https://www.sublimemerge.com/docs/getting_started",
+        "https://www.sublimemerge.com/blog/sublime-merge-build-1092"
+      ],
+      "github_stars": null,
+      "latest_release": "Build 2136",
+      "latest_release_date": "2026-11-09",
+      "maintenance_status": null,
+      "collected_at": "2026-12-12"
     }
   ]
 }
