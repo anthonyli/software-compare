@@ -767,6 +767,83 @@
         "https://github.com/mongodb-js/compass/blob/main/LICENSE",
         "https://opensource.org/blog/the-sspl-is-not-an-open-source-license"
       ]
+    },
+    {
+      "id": "postico-2",
+      "name": "Postico 2",
+      "official_url": "https://eggerapps.at/postico2/",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "买断，提供不限时评估",
+      "prices": [
+        {
+          "plan": "Personal (direct)",
+          "price": "69",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "个人一人，最多 3 台设备，仅限 2.x。"
+        },
+        {
+          "plan": "Student (direct)",
+          "price": "29",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "一名学生、1 台设备，仅限 2.x。"
+        },
+        {
+          "plan": "Commercial (direct)",
+          "price": "99",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "组织按设备计价，适用时另加增值税。"
+        },
+        {
+          "plan": "Team (direct)",
+          "price": "799",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "组织最多 10 台设备，适用时另加增值税。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": "2.3.5",
+      "latest_release_date": "2026-10-25",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-12",
+      "summary": "面向 PostgreSQL 的原生 Mac 客户端，可编辑多份 SQL 文件、浏览和编辑数据，并查看表结构。",
+      "price_summary": "官网买断价：个人 US$69、学生 US$29、商用每台 US$99、团队最多 10 台 US$799。授权适用于 Postico 2.x，不承诺下一主版本。",
+      "free_tier_limits": "官网下载版评估不限时，但只供评估且部分功能关闭；Mac App Store 版不提供试用。当前稳定版 2.3.5 需要 macOS 14，旧版 2.2.3 支持 macOS 10.15 及以上。",
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": "多文件 SQL 编辑、格式化和查询结果浏览；连接本地或远端 PostgreSQL，也支持 SSH 隧道。"
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": "可编辑表格数据。连接启动时设为只读可减少误改，不替代数据库端只读角色。"
+        },
+        "multi_engine": {
+          "value": "partial",
+          "note": "除 PostgreSQL，还支持 Redshift、CockroachDB 和 Greenplum；其他 PostgreSQL 协议兼容产品功能可能有限，不是通用多引擎客户端。"
+        },
+        "import_export": {
+          "value": "yes",
+          "note": "支持 CSV 导入、表和查询结果 CSV 导出。导入时文档说明空字段会转成 NULL。"
+        }
+      },
+      "sources": [
+        "https://eggerapps.at/postico2/",
+        "https://releases.eggerapps.at/postico2/downloads",
+        "https://eggerapps.at/postico2/buy.html",
+        "https://eggerapps.at/postico2/documentation/mac-app-store-differences.html",
+        "https://eggerapps.at/postico2/documentation/read-only-connections.html",
+        "https://eggerapps.at/postico2/documentation/import-export.html",
+        "https://eggerapps.at/postico2/documentation/postico-url-scheme.html"
+      ]
     }
   ]
 }
