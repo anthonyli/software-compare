@@ -8,7 +8,7 @@ const en={...read('content-en'),...read('public-content-en'),...read('ai-memory-
 test('FanEar separates one-time purchase from optional provider charges and cloud data paths',()=>{
  const p=c.products.find(p=>p.id==='fanear');
  assert(p); assert.equal(p.open_source,false); assert.equal(p.github_url,null);
- assert.match(p.price_summary,/中国区 App Store 一次性 ¥1/);
+ assert.match(p.price_summary,/中国区 App Store 显示一次性 ¥1/);
  assert.match(p.price_summary,/打赏不解锁功能.*本机转写无服务费.*服务商另行计费/);
  assert.match(p.features.continuous_audio.note,/设置开启 iPhone 录音.*手腕录音需要配对 Apple Watch/);
  assert(en[p.features.continuous_audio.note]);
