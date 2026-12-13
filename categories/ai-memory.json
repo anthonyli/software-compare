@@ -253,7 +253,7 @@
     },
     {
       "id": "fanear",
-      "name": "饭耳 FanEar",
+      "name": "小耳（原饭耳 / FanEar）",
       "official_url": "https://fanear.fandao.dev/",
       "github_url": null,
       "platforms": [
@@ -264,14 +264,14 @@
       "license": "专有应用；未确认公开源代码许可",
       "pricing_model": "一次性购买 / 可选 API 费用",
       "summary": "可用 iPhone 录音或配对 Apple Watch 在手腕录音，将对话整理成可检索的记忆、待办和带原话出处的回顾。",
-      "price_summary": "2026-11-30 核对中国区 App Store 一次性 ¥1。可选打赏不解锁功能。本机转写无服务费；自选云转写和大模型由服务商另行计费。",
-      "free_tier_limits": "需 iOS 17+ 的 iPhone。可在设置开启 iPhone 录音；手腕录音需配对 watchOS 10+ Apple Watch。锁屏续录不是全天续航或抗中断保证。默认 iCloud 保存录音与文字；云转写发录音，大模型发所需文字给自选服务商，健康数据分享需另行同意。本机转写不等于全流程不出设备；NAS 和外部文件夹副本需单独删除。录制他人前取得所需同意，核对转写与待办；未安装实测。",
+      "price_summary": "中国区 App Store 显示一次性 ¥1（2026-12-14 核对，以结账为准）。可选打赏不解锁功能；本机转写无服务费，云端转写和自备 AI 账号的费用由服务商另行计费。",
+      "free_tier_limits": "需 iOS 17+ 的 iPhone。可在设置开启 iPhone 录音；手腕录音需配对 watchOS 10+ Apple Watch。锁屏续录不是续航或抗中断保证。录音和文字可存入自己的 iCloud；云转写发录音，大模型发所需文字给自选服务商。使用统计与闪退回传默认开启，可关闭；主动提交调试包前应检查是否包含文字、定位等资料。NAS 和外部文件夹副本需单独删除。录制他人前取得所需同意；未安装实测。",
       "prices": [],
       "github_stars": null,
-      "latest_release": null,
-      "latest_release_date": null,
+      "latest_release": "3.0.1",
+      "latest_release_date": "2026-12-12",
       "maintenance_status": null,
-      "collected_at": "2026-11-30",
+      "collected_at": "2026-12-14",
       "features": {
         "continuous_audio": {
           "value": "yes",
@@ -295,7 +295,7 @@
         },
         "agent_integration": {
           "value": "partial",
-          "note": "支持导出记录及自定义模型/转写服务；并非所有集成都离线或免费。"
+          "note": "支持导出记录及自选模型、转写服务。3.0 的手表语音指令要求支持机型（Series 6、SE 第二代、Ultra 或更新款）、App 在手表前台且正在录音；总结、待办和语音指令需要自备 AI 账号。"
         }
       },
       "sources": [

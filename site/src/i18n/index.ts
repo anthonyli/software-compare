@@ -1,3 +1,4 @@
+import aiMemoryEn from "./ai-memory-en.json" with { type: "json" };
 import audioRecordersEn from "./audio-recorders-en.json" with { type: "json" };
 // SPDX-License-Identifier: Apache-2.0
 import fileBackupEn from "./file-backup-en.json" with { type: "json" };
@@ -47,7 +48,7 @@ for (const rec of Object.values(categoryNames)) byZh[rec.zh] = rec.en;
 for (const rec of Object.values(groupNames)) byZh[rec.zh] = rec.en;
 for (const rec of Object.values(featureColumns)) byZh[rec.zh] = rec.en;
 Object.assign(byZh, pricingModels, maintenanceStatuses, platforms, sourceLabels);
-Object.assign(PUBLIC_CONTENT, lemonMigrationEn);
+Object.assign(PUBLIC_CONTENT, lemonMigrationEn, aiMemoryEn);
 
 /** English for a Chinese (or already-English) display string. Never invents facts. */
 export function tr(zh: string | null | undefined): string {
