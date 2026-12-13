@@ -808,6 +808,65 @@
         "https://github.com/KDE/krecorder/blob/v26.12.0/src/audiorecorder.cpp",
         "https://github.com/KDE/krecorder/blob/v26.08.3/src/audiorecorder.cpp"
       ]
+    },
+    {
+      "id": "easy-voice-recorder-android",
+      "name": "Easy Voice Recorder",
+      "official_url": "https://www.digipom.com/portfolio-items/easy-voice-recorder/",
+      "github_url": null,
+      "platforms": [
+        "Android",
+        "Wear OS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "summary": "Digipom 的 Android 录音工具，可录会议、课堂和语音备忘，支持后台录音与 Wear OS；支持的手机上可把录音转成文字。",
+      "price_summary": "免费版有广告；美国 Google Play 的独立 Pro 应用标价 US$4.99 一次性购买，另可通过付费 Play Pass 使用。其他地区、付款方式和活动价以商店为准。",
+      "free_tier_limits": "基础录音无需注册，商店未列录音时长上限；免费版限制的是每条录音的转写时长，具体分钟数未公布。端侧转写需 64 位设备，官方列出英、法、德、意、日、葡、西语，未列中文。Pro 解除转写时长限额并可对新录音自动转写；可选 Google Drive 或 Dropbox 自动上传，不等于厂商留存备份。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Pro",
+          "price": "4.99",
+          "currency": "USD",
+          "period": "once"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-14",
+      "features": {
+        "microphone": {
+          "value": "yes",
+          "note": "支持手机麦克风和 Wear OS 录音；Pro 可在兼容设备使用蓝牙麦克风并录立体声。"
+        },
+        "app_audio": {
+          "value": "unknown",
+          "note": "未核实按应用单独抓取内部声音；麦克风录到外放声不等于应用采集。"
+        },
+        "system_audio": {
+          "value": "unknown",
+          "note": "未核实整机内部音频采集；开发者明确不把它作为通话录音工具。"
+        },
+        "broadcast": {
+          "value": "unknown",
+          "note": "可分享已保存文件，Pro 可上传新录音；未核实实时直播或广播。"
+        }
+      },
+      "sources": [
+        "https://play.google.com/store/apps/details?gl=US&hl=en&id=com.coffeebeanventures.easyvoicerecorder",
+        "https://play.google.com/store/apps/details?hl=en-US&id=com.digipom.easyvoicerecorder.pro",
+        "https://www.digipom.com/easy-voice-recorder-help/",
+        "https://www.digipom.com/privacy-policy/"
+      ]
     }
   ]
 }
