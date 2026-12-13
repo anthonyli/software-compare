@@ -24,5 +24,12 @@
   "终端内编写并执行 SQL、查看数据库目录和查询结果。": "Write and run SQL, and browse the database catalog and query results in the terminal.",
   "可用 SQL 写入，权限与事务行为取决于数据库和适配器；未确认支持在结果表格内直接编辑单元格。": "Writes can be performed in SQL. Permissions and transaction behavior depend on the database and adapter; direct cell editing in the result grid was not verified.",
   "内置 DuckDB 和 SQLite；可通过额外适配器连接 PostgreSQL、MySQL / MariaDB 等。": "Includes DuckDB and SQLite. Additional adapters support PostgreSQL, MySQL / MariaDB and other databases.",
-  "可导出查询结果为 CSV、JSON、Parquet、ORC 或 Feather；未确认有通用导入或迁移向导。": "Exports query results as CSV, JSON, Parquet, ORC or Feather. A general import or migration wizard was not verified."
+  "可导出查询结果为 CSV、JSON、Parquet、ORC 或 Feather；未确认有通用导入或迁移向导。": "Exports query results as CSV, JSON, Parquet, ORC or Feather. A general import or migration wizard was not verified.",
+  "键盘操作的终端 SQL 客户端，可管理连接、浏览数据库结构、执行查询并筛选结果。PyPI 包名为 sqlit-tui。": "A keyboard-driven terminal SQL client for managing connections, browsing schemas, running queries and filtering results. Its PyPI package is sqlit-tui.",
+  "MIT 免费开源，客户端不要求订阅；连接的数据库、云服务和网络资源可能另行收费。": "Free and open source under MIT, with no client subscription required. Connected databases, cloud services and network resources may cost extra.",
+  "需要 Python 3.10 或更高版本。SQLite 内置；其他引擎按官方驱动清单安装。连接信息保存在本地配置中，密码在系统钥匙串可用时写入钥匙串；不能据此认定所有环境都会加密存储。": "Requires Python 3.10 or later. SQLite is built in; other engines need the documented drivers. Connection details are saved locally and passwords use the system keyring when available; this does not guarantee encrypted storage in every environment.",
+  "支持终端交互查询，也可从命令行运行 SQL；v1.7.0 支持顺序执行 SQLite 脚本并输出最后一个结果。": "Supports interactive terminal queries and command-line SQL. Since v1.7.0, SQLite scripts can run in order and return their final result.",
+  "可执行写入语句，效果由数据库权限和事务决定；结果查看、复制单元格不等于表格内直接编辑。": "Can run write statements subject to database permissions and transaction behavior. Viewing or copying result cells does not imply in-grid editing.",
+  "SQLite 内置；PostgreSQL、MySQL／MariaDB 等使用对应驱动，并非所有数据库驱动都随基础包装好。": "SQLite is built in; PostgreSQL, MySQL, MariaDB and other engines use their own drivers. The base package does not bundle every driver.",
+  "命令行可把查询结果输出为 CSV 或 JSON；执行 SQL 脚本不等于通用 CSV 导入或迁移向导。": "The command line can output query results as CSV or JSON. Running a SQL script is not a general CSV import or migration wizard."
 }
