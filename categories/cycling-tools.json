@@ -777,6 +777,77 @@
         "https://support.garmin.com/ja-JP/?faq=5N2nEiB3Yb5Cj5vD4Uzjy6",
         "https://www.garmin.com/en-US/privacy/connect/"
       ]
+    },
+    {
+      "id": "veloviewer",
+      "name": "VeloViewer",
+      "official_url": "https://veloviewer.com/pro",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-14",
+      "summary": "基于 Strava 数据的骑行与耐力运动分析网页，提供活动和路段图表、3D 路线以及 Explorer 探索格。",
+      "price_summary": "免费版一次同步最近 25 项活动及最多 250 个路段；官网另列最多 10 条路线。PRO 为 £10/年，PRO+ 为 £20/年；付费可同步完整 Strava 历史。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "PRO",
+          "price": "10",
+          "currency": "GBP",
+          "period": "year"
+        },
+        {
+          "plan": "PRO+",
+          "price": "20",
+          "currency": "GBP",
+          "period": "year"
+        }
+      ],
+      "free_tier_limits": "个人活动分析需要连接 Strava；免费同步不是每月重置额度，路段排名等部分功能另受 Strava 会员限制。活动数据授权后由 VeloViewer 处理，可能包括心率、功率和踏频，默认仅自己可见。公开活动分享通常 7 天后恢复私密；主动加入的某些排行榜或探索热图不自动到期。是否需绑卡未实测。",
+      "features": {
+        "activity_import": {
+          "value": "yes",
+          "note": "从 Strava 授权导入活动、路线和路段；未核实可把本地 FIT 文件直接导入为活动。"
+        },
+        "power_analysis": {
+          "value": "yes",
+          "note": "可查看有功率数据的活动图表和功率区间分布；估算功率与实测功率并不等价。"
+        },
+        "training_calendar": {
+          "value": "partial",
+          "note": "可按日期查看已完成活动；未核实可编排未来训练或安排训练课表。"
+        },
+        "indoor_trainer": {
+          "value": "unknown",
+          "note": "侧重分析导入的活动；未核实可直接配对骑行台或控制阻力。"
+        },
+        "cloud_sync": {
+          "value": "yes",
+          "note": "Strava 数据同步到 VeloViewer 云服务，不是设备端本地分析。"
+        }
+      },
+      "sources": [
+        "https://veloviewer.com/pro",
+        "https://blog.veloviewer.com/veloviewer-free-vs-pro/",
+        "https://blog.veloviewer.com/about/",
+        "https://blog.veloviewer.com/summary-view-of-heart-rate-zones-power-zones-and-general-suffering/",
+        "https://blog.veloviewer.com/strava_subscriber_vs_non-subscriber-veloviewer_differences/",
+        "https://blog.veloviewer.com/privacy-policy-2/",
+        "https://blog.veloviewer.com/update-on-strava-api-use-and-the-implications-for-veloviewer/"
+      ]
     }
   ]
 }
