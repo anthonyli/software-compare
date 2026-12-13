@@ -927,6 +927,56 @@
         "https://www.cartograph.eu/privacy-policy/",
         "https://apps.apple.com/us/app/cartograph-maps-3/id1588186796"
       ]
+    },
+    {
+      "id": "waymarked-trails",
+      "name": "Waymarked Trails",
+      "official_url": "https://hiking.waymarkedtrails.org/",
+      "github_url": "https://github.com/waymarkedtrails/waymarkedtrails-website",
+      "platforms": [
+        "Web"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "免费",
+      "prices": [],
+      "github_stars": 29,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-13",
+      "summary": "基于 OpenStreetMap 的网页路线目录，适合先找已有的徒步或骑行路线、查看高程并导出轨迹。",
+      "price_summary": "公开地图可免费浏览；网站前端源码为 GPL-3.0，OpenStreetMap 路线数据按 ODbL 授权。",
+      "free_tier_limits": "适合出发前找路线；可把相应 GPX 导入支持离线地图的导航应用。不允许批量下载 GPX。地图标线不代表当前路况或通行许可。",
+      "features": {
+        "offline_maps": {
+          "value": "no",
+          "note": "网页地图用于联网浏览；下载 GPX 不等于下载离线底图。"
+        },
+        "walking_routes": {
+          "value": "no",
+          "note": "可查 OSM 已标记的徒步路线，不是在任意起终点之间自动规划。"
+        },
+        "cycling_routes": {
+          "value": "no",
+          "note": "可查 OSM 已标记的骑行路线，不是自定义起终点的骑行规划器。"
+        },
+        "track_recording": {
+          "value": "no",
+          "note": "显示已有地图路线，不录制自己的 GPS 活动。"
+        },
+        "gpx_export": {
+          "value": "yes",
+          "note": "在路线详情的下载面板保存 GPX；导出的是地图已有路线，不是实地活动记录。"
+        }
+      },
+      "sources": [
+        "https://hiking.waymarkedtrails.org/",
+        "https://cycling.waymarkedtrails.org/",
+        "https://github.com/waymarkedtrails/waymarkedtrails-website/blob/3d91b4ea84526c7933b40b5f01c78e066d472ed1/README.md",
+        "https://github.com/waymarkedtrails/waymarkedtrails-website/blob/3d91b4ea84526c7933b40b5f01c78e066d472ed1/src/RouteDownloadView.svelte",
+        "https://github.com/waymarkedtrails/waymarkedtrails-website/blob/3d91b4ea84526c7933b40b5f01c78e066d472ed1/src/i18n/en-gb/helppages.yaml"
+      ]
     }
   ]
 }

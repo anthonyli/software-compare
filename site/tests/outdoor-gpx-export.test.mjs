@@ -18,3 +18,17 @@ test('outdoor comparisons document GPX export and its limits for each product', 
   assert.match(en[entries.get('ride-with-gps').note], /Mobile GPX export still needs a connection/);
   assert.equal(entries.get('comaps').value, 'yes');
 });
+
+test('Waymarked Trails exports mapped routes without claiming offline maps or route planning', () => {
+  const c = read('../../categories/outdoor-navigation.json');
+  const en = read('../src/i18n/outdoor-navigation-en.json');
+  const matches = c.products.filter(p => p.id === 'waymarked-trails');
+  assert.equal(matches.length, 1);
+  const [p] = matches;
+  assert.deepEqual(p.platforms, ['Web']);
+  assert.deepEqual(Object.values(p.features).map(f => f.value), ['no', 'no', 'no', 'no', 'yes']);
+  assert.match(en[p.features.gpx_export.note], /existing mapped route, not a recorded field activity/);
+  assert.match(en[p.price_summary], /GPL-3.0.*ODbL/);
+  assert.match(en[p.free_tier_limits], /Bulk GPX downloading is not allowed/);
+  for (const field of [p.summary, ...Object.values(p.features).map(f => f.note)]) assert(en[field], field);
+});
