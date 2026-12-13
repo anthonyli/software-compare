@@ -41,14 +41,14 @@ export * from "./labels";
 const CONTENT = contentEn as Record<string, string>;
 // Explicit, reviewed translations keyed by the already-cleaned public text.
 // Never recover a translation using an unclean source: it may reintroduce removed material.
-const PUBLIC_CONTENT: Record<string, string> = { ...publicContentEn, ...macUtilitiesEn, ...macDisplayControlsEn, ...macWindowLayoutsEn, ...macKeepAwakeEn, ...screenRecordersEn, ...taoShengLicenseEn, ...catalogLicenseNotesEn, ...objectStorageEn, ...paradevCloudEn, ...fileBackupEn, ...cyclingToolsEn, ...fitnessTrainingEn, ...outdoorNavigationEn, ...gitClientsEn, ...animation2dEn, ...screenshotToolsEn, ...databaseClientsEn, ...audioRecordersEn, ...cliFrameworksEn, ...slicersEn };
+const PUBLIC_CONTENT: Record<string, string> = { ...publicContentEn, ...macUtilitiesEn, ...macDisplayControlsEn, ...macWindowLayoutsEn, ...macKeepAwakeEn, ...screenRecordersEn, ...taoShengLicenseEn, ...catalogLicenseNotesEn, ...objectStorageEn, ...paradevCloudEn, ...fileBackupEn, ...cyclingToolsEn, ...fitnessTrainingEn, ...outdoorNavigationEn, ...gitClientsEn, ...animation2dEn, ...screenshotToolsEn, ...databaseClientsEn, ...audioRecordersEn, ...cliFrameworksEn, ...slicersEn, ...aiMemoryEn };
 
 const byZh: Record<string, string> = {};
 for (const rec of Object.values(categoryNames)) byZh[rec.zh] = rec.en;
 for (const rec of Object.values(groupNames)) byZh[rec.zh] = rec.en;
 for (const rec of Object.values(featureColumns)) byZh[rec.zh] = rec.en;
 Object.assign(byZh, pricingModels, maintenanceStatuses, platforms, sourceLabels);
-Object.assign(PUBLIC_CONTENT, lemonMigrationEn, aiMemoryEn);
+Object.assign(PUBLIC_CONTENT, lemonMigrationEn);
 
 /** English for a Chinese (or already-English) display string. Never invents facts. */
 export function tr(zh: string | null | undefined): string {
