@@ -965,6 +965,58 @@
         "https://github.com/CLIUtils/CLI11/releases/tag/v2.7.2",
         "https://github.com/CLIUtils/CLI11/blob/v2.7.2/LICENSE"
       ]
+    },
+    {
+      "id": "python-fire",
+      "name": "Python Fire",
+      "official_url": "https://google.github.io/python-fire/guide/",
+      "github_url": "https://github.com/google/python-fire",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "Apache-2.0",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-14",
+      "summary": "将现有 Python 函数、类或显式命令组转换为 CLI，适合给脚本快速加命令行入口。",
+      "price_summary": "Apache-2.0 开源库，可免费使用，无订阅。",
+      "free_tier_limits": "PyPI 的 0.7.1 包声明 Python 3.7 及以上。自动生成不等于每个接口都适合公开；建议显式选择要暴露的命令。",
+      "features": {
+        "argument_parsing": {
+          "value": "yes",
+          "note": "根据 Python 函数签名处理位置参数和命名选项，可将常见值解析为 Python 字面量。"
+        },
+        "subcommands": {
+          "value": "yes",
+          "note": "支持通过显式字典、类或嵌套组件组织子命令。"
+        },
+        "automatic_help": {
+          "value": "yes",
+          "note": "可根据函数签名和文档字符串生成帮助；部分命令需将帮助标志与应用参数分开。"
+        },
+        "shell_completion": {
+          "value": "yes",
+          "note": "内置生成 Bash 和 Fish 补全脚本；未核实 Zsh 的原生支持。"
+        },
+        "interactive_prompts": {
+          "value": "unknown",
+          "note": "交互模式会进入 Python REPL；没有核实内置问答表单、菜单或确认提示。"
+        }
+      },
+      "sources": [
+        "https://google.github.io/python-fire/guide/",
+        "https://github.com/google/python-fire/blob/v0.7.1/LICENSE",
+        "https://github.com/google/python-fire/releases/tag/v0.7.1",
+        "https://pypi.org/project/fire/0.7.1/",
+        "https://github.com/google/python-fire/blob/v0.7.1/fire/completion.py"
+      ]
     }
   ]
 }
