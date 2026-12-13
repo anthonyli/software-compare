@@ -977,6 +977,57 @@
         "https://github.com/waymarkedtrails/waymarkedtrails-website/blob/3d91b4ea84526c7933b40b5f01c78e066d472ed1/src/RouteDownloadView.svelte",
         "https://github.com/waymarkedtrails/waymarkedtrails-website/blob/3d91b4ea84526c7933b40b5f01c78e066d472ed1/src/i18n/en-gb/helppages.yaml"
       ]
+    },
+    {
+      "id": "brouter-web",
+      "name": "BRouter-Web",
+      "official_url": "https://brouter.de/brouter-web/",
+      "github_url": "https://github.com/nrenner/brouter-web",
+      "platforms": [
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费",
+      "prices": [],
+      "github_stars": 508,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-14",
+      "summary": "基于 OpenStreetMap 的网页路线规划器；自选起终点和途经点，可按步行或骑行配置计算路线、查看高程并导出 GPX。",
+      "price_summary": "公开网页无需注册或绑卡即可开始规划；未核实公开实例的用量上限。MIT 许可适用于网页前端，OpenStreetMap 数据另按 ODbL 授权。",
+      "free_tier_limits": "brouter.de 的公开实例在线算路，服务日志可能包含坐标及上传的自定义算路配置；官网说明日志保留两周，常规备份另保留十天。第三方地图瓦片会直接收到浏览器的 IP 和所请求地图区域。可先用非敏感的起点规划。",
+      "features": {
+        "offline_maps": {
+          "value": "no",
+          "note": "公开网页依赖联网算路与加载底图；独立 Android 组件提前下载路由数据后可离线算路，不等于网页提供离线地图。"
+        },
+        "walking_routes": {
+          "value": "yes",
+          "note": "可选择步行配置并按自定途经点算路；结果取决于地图数据和配置，不保证实际路况或通行许可。"
+        },
+        "cycling_routes": {
+          "value": "yes",
+          "note": "支持骑行配置、途经点和避开区域，可查看路线高程；适合出发前规划。"
+        },
+        "track_recording": {
+          "value": "no",
+          "note": "绘制或导入轨迹不等于实时记录 GPS 活动。"
+        },
+        "gpx_export": {
+          "value": "yes",
+          "note": "可导出 GPX、KML、GeoJSON 或 CSV；导出的是规划路线，不是已经走过的 GPS 记录。"
+        }
+      },
+      "sources": [
+        "https://brouter.de/brouter-web/",
+        "https://github.com/nrenner/brouter-web/blob/master/README.md",
+        "https://github.com/nrenner/brouter-web/blob/master/LICENSE",
+        "https://brouter.de/brouter/vianogo.html",
+        "https://zod.github.io/brouter/users/android_quickstart.html",
+        "https://brouter.de/privacypolicy.html"
+      ]
     }
   ]
 }
