@@ -6,7 +6,7 @@ const category = JSON.parse(read('../../categories/mac-window-layouts.json'));
 const english = JSON.parse(read('../src/i18n/mac-window-layouts-en.json'));
 test('manual tiling, automatic reflow and the radial picker are distinct', () => {
   const [rectangle, amethyst, loop, aerospace, magnet] = category.products;
-  assert.deepEqual(category.products.map((p) => p.id), ['rectangle', 'amethyst', 'loop', 'aerospace', 'magnet', 'moom']);
+  assert.deepEqual(category.products.map((p) => p.id), ['rectangle', 'amethyst', 'loop', 'aerospace', 'magnet', 'moom', 'yabai']);
   assert.equal(rectangle.features.dynamic_tiling.value, 'no');
   assert.equal(amethyst.features.dynamic_tiling.value, 'yes');
   assert.equal(loop.features.radial_picker.value, 'yes');

@@ -349,6 +349,60 @@
           "note": "官方展示的是窗口按钮弹出面板及网格，未核实径向菜单。"
         }
       }
+    },
+    {
+      "id": "yabai",
+      "name": "yabai",
+      "official_url": "https://github.com/asmvik/yabai",
+      "github_url": "https://github.com/asmvik/yabai",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": 29905,
+      "latest_release": "v7.1.25",
+      "latest_release_date": "2026-05-09",
+      "maintenance_status": null,
+      "collected_at": "2026-12-14",
+      "summary": "面向 macOS 的开源平铺窗口管理器，通过命令行和配置文件自动分割屏幕、重排窗口并设置应用规则。",
+      "price_summary": "MIT 开源免费，没有付费功能档。",
+      "free_tier_limits": "基础平铺需要辅助功能权限，可以保持 macOS 系统完整性保护（SIP）开启。高级原生桌面管理或窗口动效不计入基础能力；这些选项可能涉及降低系统保护，动效另外需要屏幕录制权限。",
+      "features": {
+        "edge_snap": {
+          "value": "partial",
+          "note": "可将窗口拖到另一个已平铺窗口上并重新分割或交换，不等于把普通窗口拖到屏幕边缘吸附。"
+        },
+        "keyboard_layout": {
+          "value": "partial",
+          "note": "可用 skhd 等独立快捷键工具绑定布局命令；yabai 不自带全局快捷键编辑器。"
+        },
+        "dynamic_tiling": {
+          "value": "yes",
+          "note": "默认用途是按二叉分割自动平铺和重排窗口；也可选堆叠或浮动。"
+        },
+        "layout_customization": {
+          "value": "yes",
+          "note": "可按桌面配置布局、窗口间距、边距和分割方式，也可用应用规则控制平铺与浮动。"
+        },
+        "multi_display": {
+          "value": "yes",
+          "note": "手册支持将选中窗口送到指定显示器。跨屏移动窗口不等于移动整个原生桌面。"
+        },
+        "radial_picker": {
+          "value": "unknown",
+          "note": "官方文档重点是命令与拖动，没有核实内置径向菜单。"
+        }
+      },
+      "sources": [
+        "https://github.com/asmvik/yabai/blob/v7.1.25/README.md",
+        "https://github.com/asmvik/yabai/blob/v7.1.25/LICENSE",
+        "https://github.com/asmvik/yabai/blob/v7.1.25/doc/yabai.asciidoc",
+        "https://github.com/asmvik/yabai/releases/tag/v7.1.25",
+        "https://github.com/asmvik/yabai/wiki/Configuration"
+      ]
     }
   ]
 }
