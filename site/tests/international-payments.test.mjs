@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
-const c=read('categories/international-payments.json'),en={...read('site/src/i18n/content-en.json'),...read('site/src/i18n/public-content-en.json'),...read('site/src/i18n/lemon-migration-en.json')};const p=Object.fromEntries(c.products.map(p=>[p.id,p]));
+const c=read('categories/international-payments.json'),en={...read('site/src/i18n/content-en.json'),...read('site/src/i18n/public-content-en.json'),...read('site/src/i18n/lemon-migration-en.json'),...read('site/src/i18n/international-payments-en.json')};const p=Object.fromEntries(c.products.map(p=>[p.id,p]));
 test('payment products have complete sourced eligibility rows',()=>{assert.equal(c.products.length,9);for(const p of c.products){assert.deepEqual(Object.keys(p.features).sort(),c.features.map(f=>f.key).sort());assert.equal(p.collected_at,p.id==='polar'?'2026-12-07':p.id==='waffo-pancake'?'2026-12-05':['stripe-managed-payments','lemon-squeezy'].includes(p.id)?'2026-12-11':'2026-11-16');assert(p.sources.length>=5);assert.equal(p.pricing_model,'付费');assert.match(p.free_tier_limits,/买家可支付不代表卖家可开户/);assert.match(p.free_tier_limits,/所得税/);}});
 test('transaction rates carry units without duplicate currency prefixes or monthly billing',()=>{for(const p of c.products.filter(p=>p.id!=='waffo-pancake')){assert.equal(p.prices.length,1);assert.equal(p.prices[0].currency,null);if(p.id==='stripe-managed-payments')assert.equal(p.prices[0].price,'3.5% + 支付处理费');else assert.match(p.prices[0].price,/% \+ (USD|HKD) /);assert.equal(p.prices[0].period,'成功交易');}assert.equal(p['dodo-payments'].prices[0].price,'4% + USD 0.40');assert.match(p['dodo-payments'].prices[0].note,/1.5%.*0.5%/);assert.match(p['dodo-payments'].prices[0].note,/PayPal\/BNPL 另加 3%/);assert.match(p['dodo-payments'].prices[0].plan,/不含PayPal\/BNPL加项/);assert.equal(p.creem.prices[0].price,'3.9% + USD 0.40');assert.match(p['stripe-payments'].prices[0].note,/香港.*不是大陆/);});
 test('mainland merchant eligibility is not inferred from buyer reach',()=>{assert.equal(p['lemon-squeezy'].features.cn_individual.value,'no');assert.equal(p['lemon-squeezy'].features.cn_business.value,'no');assert.equal(p['stripe-payments'].features.mor.value,'no');assert.match(p['stripe-payments'].features.mor.note,/Managed Payments/);for(const id of ['dodo-payments','creem','paddle'])assert.equal(p[id].features.cn_individual.value,'partial');assert.equal(p['stripe-payments'].features.cn_individual.value,'no');});
@@ -57,4 +57,14 @@ test('Polar separates mainland seller eligibility, buyer wallets and card renewa
   assert.match(en[v.features[key].note],/one-time purchases in CNY or USD.*subscriptions are not supported/);
  }
  assert.match(v.price_summary,/每月 20 美元.*旧 Early Member.*不能恢复旧费率/);
+});
+
+test('Dodo distinguishes live mode, payment approval and actual payout', () => {
+ const d = p['dodo-payments'];
+ assert.match(d.features.review.note, /进入正式模式，但全部必填核验表单获批后才可收正式付款.*合规监控审核/);
+ assert.match(d.features.payouts.note, /余额达到门槛且到达计划日才会发起打款.*不等于银行入账/);
+ assert.match(en[d.features.review.note], /accepting live payments requires approval.*Monitoring Review/);
+ assert.match(en[d.features.payouts.note], /scheduled payout date.*does not confirm bank receipt/);
+ assert.ok(d.sources.includes('https://docs.dodopayments.com/miscellaneous/verification-process'));
+ assert.ok(d.sources.includes('https://docs.dodopayments.com/features/payouts/payout-structure'));
 });
