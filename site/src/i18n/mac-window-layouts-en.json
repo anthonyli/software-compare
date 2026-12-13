@@ -56,5 +56,14 @@
   "可在显示器数量或配置改变时自动套用已存布局；未核实新窗口出现即自动重排。": "A saved layout can apply automatically when displays change; automatic reflow when a new window opens is unverified.",
   "可保存特定应用的窗口布局，也可建立不绑定应用的布局。": "Save window layouts for specific apps or build app-independent layouts.",
   "可将窗口移动至另一显示器；连接或断开外接屏时可套用相应预设。": "Move windows across displays and apply a preset when an external display is connected or disconnected.",
-  "官方展示的是窗口按钮弹出面板及网格，未核实径向菜单。": "Official documentation shows a window-button pop-up palette and a grid; a radial picker is unverified."
+  "官方展示的是窗口按钮弹出面板及网格，未核实径向菜单。": "Official documentation shows a window-button pop-up palette and a grid; a radial picker is unverified.",
+  "面向 macOS 的开源平铺窗口管理器，通过命令行和配置文件自动分割屏幕、重排窗口并设置应用规则。": "An open-source tiling window manager for macOS that splits screen space, rearranges windows and applies app rules using commands and configuration.",
+  "MIT 开源免费，没有付费功能档。": "Free and open source under MIT, with no paid feature tier.",
+  "基础平铺需要辅助功能权限，可以保持 macOS 系统完整性保护（SIP）开启。高级原生桌面管理或窗口动效不计入基础能力；这些选项可能涉及降低系统保护，动效另外需要屏幕录制权限。": "Basic tiling needs Accessibility permission and works with macOS System Integrity Protection (SIP) enabled. Advanced native Space management and animations are not basic features: they can require reduced system protection, and animations additionally need Screen Recording permission.",
+  "可将窗口拖到另一个已平铺窗口上并重新分割或交换，不等于把普通窗口拖到屏幕边缘吸附。": "Dropping onto another tiled window can split or swap the layout; this is not snapping a regular window to a screen edge.",
+  "可用 skhd 等独立快捷键工具绑定布局命令；yabai 不自带全局快捷键编辑器。": "Layout commands can be bound using a separate tool such as skhd. yabai does not provide its own global hotkey editor.",
+  "默认用途是按二叉分割自动平铺和重排窗口；也可选堆叠或浮动。": "Its core feature is automatic binary-split tiling and rearrangement; stacked and floating layouts are also available.",
+  "可按桌面配置布局、窗口间距、边距和分割方式，也可用应用规则控制平铺与浮动。": "Configure layouts, gaps, padding and splits by Space, and use app rules to control tiling versus floating.",
+  "手册支持将选中窗口送到指定显示器。跨屏移动窗口不等于移动整个原生桌面。": "The manual documents sending the selected window to another display. This is not moving an entire native Space.",
+  "官方文档重点是命令与拖动，没有核实内置径向菜单。": "Official documentation focuses on commands and dragging; a built-in radial menu was not verified."
 }
