@@ -32,12 +32,12 @@ const picks = [
   {
     id: "quickrecorder", needs: ["audio"],
     use: { zh: "录一个窗口，边操作边讲解", en: "Narrate a single window" },
-    audio: { zh: "macOS 13 及以上可免驱录制应用声音，也可同时录麦克风。系统声音与麦克风可以分轨保存。", en: "On macOS 13+, record app audio without a driver and capture your microphone alongside it. The two sources can be saved as separate tracks." },
+    audio: { zh: "macOS 13 及以上可免驱录制应用声音，也可同时录麦克风。两种声音都开启时，默认把麦克风混进主音轨。如果后期要分别调音，在设置里关闭「Record Microphone to Main Track」，两路会分开保存。交给只读第一条音轨的工具时，保留默认混音，或先另做一份混音副本。", en: "On macOS 13+, record app audio without a driver and capture your microphone alongside it. When both sources are enabled, QuickRecorder mixes the microphone into the main track by default. To edit the sources separately, turn off Record Microphone to Main Track in Settings. For a tool that reads only the first audio track, keep the default mix or make a separate mixed copy first." },
     limits: { zh: "开源免费下载。作者未单列导出水印和单次录制时长，长课开录前可先试导出一段。", en: "Free and open source. The publisher does not specify watermark or duration limits. Try a short export before a long session." },
     version: { zh: "macOS 12.3 至 12.x 可用兼容的 1.6.x 版。免驱内录需要 macOS 13 或更高版本。", en: "For macOS 12.3–12.x, use a compatible 1.6.x release. Driver-free app audio requires macOS 13+." },
     sources: [
       { href: "https://lihaoyun6.github.io/quickrecorder/", zh: "系统要求", en: "System requirements" },
-      { href: "https://github.com/lihaoyun6/QuickRecorder#faq", zh: "音轨说明", en: "Audio track FAQ" },
+      { href: "https://github.com/lihaoyun6/QuickRecorder/blob/main/README.md#qa", zh: "音轨说明", en: "Audio track FAQ" },
       { href: "https://github.com/lihaoyun6/QuickRecorder/releases/tag/1.6.1", zh: "旧系统版本", en: "Older macOS release" },
     ],
   },
