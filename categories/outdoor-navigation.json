@@ -1229,6 +1229,56 @@
       ],
       "maintenance_status": null,
       "collected_at": "2026-12-14"
+    },
+    {
+      "id": "offline-gpx",
+      "name": "Offline GPX",
+      "official_url": "https://f-droid.org/en/packages/dev.samuelq.gpx/",
+      "github_url": "https://github.com/Samq64/OfflineGPX",
+      "platforms": [
+        "Android"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0-or-later",
+      "pricing_model": "完全免费",
+      "prices": [],
+      "summary": "Android 上的本地徒步、骑行与跑步轨迹记录器，可暂停录制、添加路径点、裁切轨迹和看速度及海拔图。",
+      "price_summary": "免费开源；F-Droid 的 0.4.0 版要求 Android 12 或更新。",
+      "free_tier_limits": "应用未声明互联网权限；录制仍需要系统定位，不能据此推断 Android 或其他应用不收集位置。底图需自行导入，不提供地图搜索。",
+      "github_stars": null,
+      "latest_release": "v0.4.0",
+      "latest_release_date": "2026-11-24 06:21",
+      "latest_release_date_note": "GitHub 发布于 2026-11-23T22:21:32Z，已换算为北京时间；F-Droid 于 11 月 28 日上架。",
+      "features": {
+        "offline_maps": {
+          "value": "yes",
+          "note": "可导入 Mapsforge 底图离线查看；不导入时也能在空白背景上记录和查看轨迹。"
+        },
+        "walking_routes": {
+          "value": "no",
+          "note": "可记录或显示步行轨迹，但不计算步行路线。"
+        },
+        "cycling_routes": {
+          "value": "no",
+          "note": "可记录或显示骑行轨迹，但不计算骑行路线。"
+        },
+        "track_recording": {
+          "value": "yes",
+          "note": "支持在后台记录、暂停和添加路径点；0.4.0 支持在中断后最长一小时内恢复录制。"
+        },
+        "gpx_export": {
+          "value": "yes",
+          "note": "可导入标准 GPX 轨迹，也可单条或批量导出。"
+        }
+      },
+      "sources": [
+        "https://f-droid.org/en/packages/dev.samuelq.gpx/",
+        "https://github.com/Samq64/OfflineGPX/blob/v0.4.0/README.md",
+        "https://github.com/Samq64/OfflineGPX/releases/tag/v0.4.0",
+        "https://github.com/Samq64/OfflineGPX/blob/v0.4.0/app/src/main/AndroidManifest.xml"
+      ],
+      "maintenance_status": null,
+      "collected_at": "2026-12-15"
     }
   ]
 }
