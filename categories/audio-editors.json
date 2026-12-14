@@ -1671,6 +1671,71 @@
         "https://www.wooji-juice.com/products/ferrite/in-depth.html",
         "https://www.wooji-juice.com/products/compare-ferrite-hokusai"
       ]
+    },
+    {
+      "id": "audiomass",
+      "name": "AudioMass",
+      "official_url": "https://audiomass.co/",
+      "github_url": "https://github.com/pkalogiros/AudioMass",
+      "platforms": [
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "summary": "在浏览器里剪波形、录音和混多轨；适合快速剪片段、拼接旁白或做简单混音。",
+      "price_summary": "可免费使用；MIT 只覆盖 AudioMass 原始代码，打包的第三方组件仍各有许可。",
+      "free_tier_limits": "处理在浏览器中进行；作者说明页面加载后可离线工作。工程 .amss 包含音频与编辑布局，应像原音频一样妥善保存；关闭标签页前先导出工程或成品。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "features": {
+        "waveform": {
+          "value": "yes",
+          "note": "支持裁剪、剪切、粘贴和撤销。"
+        },
+        "multitrack": {
+          "value": "yes",
+          "note": "可拖动多个轨道上的片段、交叉淡化、调整音量并混出单一成品。"
+        },
+        "plugins": {
+          "value": "partial",
+          "note": "内置压缩、均衡、混响等；未核实可加载 VST 等第三方插件。"
+        },
+        "noise_reduce": {
+          "value": "unknown"
+        },
+        "spectral": {
+          "value": "unknown"
+        },
+        "record": {
+          "value": "yes",
+          "note": "可用浏览器麦克风录音，并录到选中的启用录音轨；需浏览器授权。"
+        },
+        "batch": {
+          "value": "unknown"
+        },
+        "midi": {
+          "value": "unknown"
+        },
+        "podcast": {
+          "value": "partial",
+          "note": "可剪旁白、摆放多轨和混音；不是播客托管或发布平台。"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "多轨成品导出 WAV 或 MP3；.amss 是可继续编辑的工程，不是播放格式。"
+        }
+      },
+      "sources": [
+        "https://audiomass.co/about.html",
+        "https://github.com/pkalogiros/AudioMass/blob/production/README.md",
+        "https://github.com/pkalogiros/AudioMass/blob/production/LICENSE",
+        "https://github.com/pkalogiros/AudioMass/blob/production/THIRD_PARTY_NOTICES.md"
+      ],
+      "collected_at": "2026-12-14"
     }
   ]
 }
