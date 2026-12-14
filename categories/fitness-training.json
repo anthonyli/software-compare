@@ -875,6 +875,70 @@
         "https://github.com/ischys-app/Ischys/blob/7db23fbb5175a8c5c6ff9bb591d4568889d628eb/LICENSE",
         "https://github.com/ischys-app/Ischys/blob/7db23fbb5175a8c5c6ff9bb591d4568889d628eb/frontend/app/measurements.tsx"
       ]
+    },
+    {
+      "id": "workout-cool",
+      "name": "Workout.cool",
+      "official_url": "https://www.workout.cool/",
+      "github_url": "https://github.com/Snouzy/workout-cool",
+      "platforms": [
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费增值",
+      "prices": [
+        {
+          "plan": "免费档",
+          "price": 0,
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Premium",
+          "price": 7.9,
+          "currency": "EUR",
+          "period": "month"
+        }
+      ],
+      "github_stars": 8750,
+      "latest_release": "v1.3.3",
+      "latest_release_date": "2026-12-10",
+      "maintenance_status": null,
+      "collected_at": "2026-12-14",
+      "summary": "按可用器械和目标肌群生成训练计划、查看动作示范并记录组数的健身网页。",
+      "price_summary": "托管网页版有免费档，Premium 公示 €7.90/月；年付在套餐页标 €49/年，在介绍页标 €49.90/年，实际结账金额未核实。MIT 核心可自托管，不等于含托管 Premium 或免费服务器。",
+      "free_tier_limits": "可不登录生成计划和记录训练，访客进度保存在当前浏览器。托管免费档公示可看 6 个月训练历史；未核实更早记录是否删除。Premium 公示无限历史、去广告和高级训练统计。免费基本功能不要求先订阅，付费绑卡条件未实测。",
+      "features": {
+        "workout_routines": {
+          "value": "yes",
+          "note": "可按器械与目标肌群生成训练计划并记录组数、次数和重量；高级统计及部分课程属于托管 Premium。"
+        },
+        "body_tracking": {
+          "value": "unknown",
+          "note": "有训练重量、估算 1RM 和训练量统计，未核实体重或围度的连续记录。"
+        },
+        "nutrition_log": {
+          "value": "unknown",
+          "note": "未核实饮食、热量或宏量营养素日志。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "核心代码为 MIT，官方提供自托管说明；需自备环境，不能假定第三方动作视频或托管订阅权益随代码分发。"
+        },
+        "cloud_sync": {
+          "value": "partial",
+          "note": "访客只保存在当前浏览器；登录后支持服务器保存训练记录，未实测访客历史迁移、多设备实时同步或断网使用。托管站隐私政策说明广告与统计。"
+        }
+      },
+      "sources": [
+        "https://workout.cool/en/premium",
+        "https://landing.workout.cool/",
+        "https://www.workout.cool/profile",
+        "https://workout.cool/legal/privacy",
+        "https://github.com/Snouzy/workout-cool/tree/v1.3.3",
+        "https://github.com/Snouzy/workout-cool/releases/tag/v1.3.3"
+      ]
     }
   ]
 }
