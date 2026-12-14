@@ -1017,6 +1017,57 @@
         "https://pypi.org/project/fire/0.7.1/",
         "https://github.com/google/python-fire/blob/v0.7.1/fire/completion.py"
       ]
+    },
+    {
+      "id": "cxxopts",
+      "name": "cxxopts (C++)",
+      "official_url": "https://github.com/jarro2783/cxxopts",
+      "github_url": "https://github.com/jarro2783/cxxopts",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-14",
+      "summary": "C++ 单头文件命令行解析库，适合只需要选项和位置参数、不需要子命令框架的小工具。",
+      "price_summary": "MIT 免费开源，无订阅或账户要求。",
+      "free_tier_limits": "v3.3.1 基本用法只需 cxxopts.hpp 和支持 C++11 的编译器；上游明确列出 MSVC 2013 不可用。",
+      "features": {
+        "argument_parsing": {
+          "value": "yes",
+          "note": "支持 GNU 风格长短选项、带类型的值及位置参数。"
+        },
+        "subcommands": {
+          "value": "no",
+          "note": "没有内置命令树；应用可自行处理命令名并调用独立的解析器。"
+        },
+        "automatic_help": {
+          "value": "yes",
+          "note": "可从选项定义生成帮助文字；应用需要自行注册并处理 -h 或 --help。"
+        },
+        "shell_completion": {
+          "value": "no",
+          "note": "v3.3.1 核心不生成 Shell 补全脚本；需要应用另行接入。"
+        },
+        "interactive_prompts": {
+          "value": "no",
+          "note": "这是参数解析器，没有内置终端问答或确认。"
+        }
+      },
+      "sources": [
+        "https://github.com/jarro2783/cxxopts/blob/v3.3.1/README.md",
+        "https://github.com/jarro2783/cxxopts/blob/v3.3.1/include/cxxopts.hpp",
+        "https://github.com/jarro2783/cxxopts/blob/v3.3.1/INSTALL",
+        "https://github.com/jarro2783/cxxopts/blob/v3.3.1/LICENSE"
+      ]
     }
   ]
 }
