@@ -8,12 +8,14 @@ const english = JSON.parse(read('../src/i18n/mac-display-controls-en.json'));
 const byId = Object.fromEntries(category.products.map((p) => [p.id, p]));
 
 test('display controls distinguish DDC, dimming, sync and ambient adaptation', () => {
-  assert.deepEqual(category.products.map((p) => p.id), ['monitorcontrol', 'betterdisplay', 'lunar']);
+  assert.deepEqual(category.products.map((p) => p.id), ['monitorcontrol', 'betterdisplay', 'lunar', 'brightintosh']);
   for (const { features, sources } of category.products) {
     assert.deepEqual(Object.keys(features), category.features.map((f) => f.key));
-    assert.equal(features.hardware_ddc.value, 'yes');
-    assert.equal(features.software_dimming.value, 'yes');
     assert.ok(sources.length >= 3);
+  }
+  for (const id of ['monitorcontrol', 'betterdisplay', 'lunar']) {
+    assert.equal(byId[id].features.hardware_ddc.value, 'yes');
+    assert.equal(byId[id].features.software_dimming.value, 'yes');
   }
   assert.equal(byId.monitorcontrol.features.adaptive_brightness.value, 'partial');
   assert.equal(byId.lunar.features.adaptive_brightness.value, 'yes');
@@ -42,4 +44,15 @@ test('English copy covers all new display data', () => {
     ]),
   ];
   for (const phrase of copy) assert.match(english[phrase] || '', /[a-z]/i, phrase);
+});
+
+test('BrightIntosh separates XDR support from DDC and store purchase from source', () => {
+  const app = byId.brightintosh;
+  assert.equal(app.features.xdr_boost.value, 'yes');
+  assert.equal(app.features.hardware_ddc.value, 'unknown');
+  assert.match(app.free_tier_limits, /MacBook Air M4 未列.*Studio Display XDR 为测试支持/);
+  assert.match(app.price_summary, /试用 3 天.*买断，无订阅/);
+  assert.deepEqual(app.prices.map(({price, currency, period}) => [price, currency, period]), [
+    ['15', 'CNY', '买断'], ['1.99', 'USD', '买断'],
+  ]);
 });

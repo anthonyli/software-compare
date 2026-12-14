@@ -199,6 +199,73 @@
         "https://github.com/alin23/Lunar/blob/v6.11.3/LICENSE",
         "https://github.com/alin23/Lunar/releases/tag/v6.11.3"
       ]
+    },
+    {
+      "id": "brightintosh",
+      "name": "BrightIntosh",
+      "official_url": "https://www.brightintosh.de/",
+      "github_url": "https://github.com/niklasr22/BrightIntosh",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "付费（提供试用）",
+      "latest_release": "v6.0.13",
+      "latest_release_date": "2026-12-10 20:00",
+      "collected_at": "2026-12-15",
+      "summary": "为列明的 XDR 屏幕增加可用亮度，通过菜单栏或控制中心切换；不是通用的外屏亮度管理工具。",
+      "price_summary": "Mac App Store 免费试用 3 天，之后中国大陆区 ¥15、美国区 US$1.99 买断，无订阅。源码可自行构建，不等同于商店版永久免费。",
+      "free_tier_limits": "商店安装要求 macOS 14.6 或更新。亮度增强需核对官方机型列表；MacBook Air M4 未列为支持设备，Studio Display XDR 为测试支持。全屏播放视频时增亮可能受限。",
+      "prices": [
+        {
+          "plan": "Activate BrightIntosh (CN)",
+          "price": "15",
+          "currency": "CNY",
+          "period": "买断",
+          "note": "中国大陆 Mac App Store 的一次性激活价格。"
+        },
+        {
+          "plan": "Activate BrightIntosh (US)",
+          "price": "1.99",
+          "currency": "USD",
+          "period": "买断",
+          "note": "美国 Mac App Store 的一次性激活价格。"
+        }
+      ],
+      "features": {
+        "hardware_ddc": {
+          "value": "unknown",
+          "note": "商店没有列出 DDC 调节功能；兼容某款外接 XDR 屏不等于支持通用 DDC。"
+        },
+        "software_dimming": {
+          "value": "unknown",
+          "note": "可减少或关闭额外亮度，未核实是否可压低到系统最低亮度以下。"
+        },
+        "brightness_sync": {
+          "value": "unknown",
+          "note": "未核实能否跨屏同步亮度。"
+        },
+        "adaptive_brightness": {
+          "value": "unknown",
+          "note": "低电量、拔电或定时关闭增亮不等于按环境光调节；后者未核实。"
+        },
+        "xdr_boost": {
+          "value": "yes",
+          "note": "支持官方列出的 XDR 机型；实际增亮能力随硬件和播放状态而异。"
+        },
+        "virtual_screens": {
+          "value": "unknown",
+          "note": "没有核实创建虚拟屏幕的能力。"
+        }
+      },
+      "sources": [
+        "https://apps.apple.com/cn/app/brightintosh/id6452471855?mt=12",
+        "https://apps.apple.com/us/app/brightintosh/id6452471855?mt=12",
+        "https://github.com/niklasr22/BrightIntosh/blob/v6.0.13/README.md",
+        "https://github.com/niklasr22/BrightIntosh/blob/v6.0.13/LICENSE",
+        "https://github.com/niklasr22/BrightIntosh/releases/tag/v6.0.13"
+      ]
     }
   ]
 }
