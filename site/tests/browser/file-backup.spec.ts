@@ -19,6 +19,9 @@ test('file backup exposes its original cover and recovery boundaries', async ({ 
     await page.goto('/c/file-backup/');
     await expect(page.locator('h1')).toContainText(title);
     await expect(page.locator('[data-file-backup-notes]')).toContainText(lang === 'en' ? 'restore a small sample to an empty folder and open it' : '把少量样本恢复到空目录并打开');
+    const notes = page.locator('[data-file-backup-notes]');
+    await expect(notes).toContainText(lang === 'en' ? 'excludes user home folders by default' : '默认不备份用户主目录');
+    await expect(notes).toContainText(lang === 'en' ? 'may be overwritten during rollback' : '可能在回滚时被旧版本覆盖');
     const table = page.locator(width === 1280 ? '#matrix' : '#card-list');
     for (const id of ['restic', 'kopia', 'borgbackup', 'time-machine', 'windows-file-history', 'arq-7', 'duplicati', 'deja-dup', 'pika-backup', 'vorta', 'back-in-time', 'duplicacy', 'urbackup']) {
       await expect(table.locator(`[data-product-id="${id}"]`)).toBeVisible();
