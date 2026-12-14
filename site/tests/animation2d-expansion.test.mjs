@@ -53,6 +53,7 @@ test('Lottie Creator separates format, private upload, and public library downlo
 });
 
 test('RoughAnimator separates hand drawn raster animation and per-platform purchases', () => {
+ const en = JSON.parse(fs.readFileSync(new URL('../src/i18n/animation-2d-en.json', import.meta.url), 'utf8'));
  const products = cat.products.filter(p => p.id === 'roughanimator');
  assert.equal(products.length, 1);
  const [p] = products;
