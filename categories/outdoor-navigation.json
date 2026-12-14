@@ -1131,6 +1131,53 @@
         "https://cycle.travel/about/privacy",
         "https://cycle.travel/help/route_planning/gps"
       ]
+    },
+    {
+      "id": "gpslogger",
+      "name": "GPSLogger",
+      "official_url": "https://gpslogger.app/",
+      "github_url": "https://github.com/mendhak/gpslogger",
+      "platforms": [
+        "Android"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0-only",
+      "pricing_model": "完全免费",
+      "prices": [],
+      "price_summary": "免费开源；可从 F-Droid 或项目发布页获取。F-Droid 的 138 版要求 Android 5.0 或更新。",
+      "free_tier_limits": "可只写本机轨迹文件；配置自动上传或自定义网址时，位置可能发往所选服务。仅需本地记录时不要开启这些选项。",
+      "github_stars": null,
+      "latest_release": "v138",
+      "latest_release_date": "2026-10-29 01:34",
+      "latest_release_date_note": "GitHub 发布于 2026-10-28T17:34:57Z，已转换为北京时间。",
+      "summary": "Android 轻量轨迹记录器，适合登山或骑行后把路线导入地图，也可为照片补地理位置。它负责记录，不负责导航。",
+      "features": {
+        "offline_maps": {
+          "value": "no",
+          "note": "本地记录 GPS 轨迹不等于提供离线地图底图。"
+        },
+        "walking_routes": {
+          "value": "no"
+        },
+        "cycling_routes": {
+          "value": "no"
+        },
+        "track_recording": {
+          "value": "yes",
+          "note": "支持按时间和距离过滤轨迹点，可添加地点备注；后台记录要按 Android 系统提示授予定位权限。"
+        },
+        "gpx_export": {
+          "value": "yes",
+          "note": "可直接记录为 GPX；还支持 KML、CSV 和 NMEA 文件。"
+        }
+      },
+      "sources": [
+        "https://gpslogger.app/",
+        "https://github.com/mendhak/gpslogger",
+        "https://github.com/mendhak/gpslogger/releases/tag/v138",
+        "https://f-droid.org/en/packages/com.mendhak.gpslogger/"
+      ],
+      "maintenance_status": null
     }
   ]
 }
