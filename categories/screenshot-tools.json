@@ -1354,6 +1354,80 @@
         "https://helpx.adobe.com/acrobat/desktop/protect-documents/redact-pdfs/redacting-sanitizing.html"
       ],
       "collected_at": "2026-12-12"
+    },
+    {
+      "id": "xnip",
+      "name": "Xnip",
+      "official_url": "https://xnipapp.com/",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "price_summary": "可免费下载。美区 Mac App Store 列出 Pro 为 US$4.99/年，自动续订；另有两条同名去水印与编辑窗口项目，分别为 US$9.99 和 US$7.99。未确认两条项目对新用户的购买条件，不作为当前通用买断价。",
+      "prices": [
+        {
+          "plan": "Xnip Pro",
+          "price": "4.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "美区 Mac App Store，自动续订；开发者说明 Pro 可去水印。"
+        }
+      ],
+      "summary": "面向 macOS 的截图工具，支持手动滚动长截图、截图时标注、OCR 和常驻贴图。",
+      "free_tier_limits": "当前商店版要求 macOS 13.5 或更高。Pro 可去水印；未确认免费版所有功能的限制、哪些截图带水印或购买时是否需绑卡。开发者称截图在本地处理，未独立验证网络行为。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "features": {
+        "region_capture": {
+          "value": "yes",
+          "note": "可拖选区域；也能通过快捷键或菜单栏开始截图。"
+        },
+        "window_capture": {
+          "value": "yes",
+          "note": "支持窗口阴影和一次选取多个窗口。"
+        },
+        "scrolling_capture": {
+          "value": "yes",
+          "note": "在所选区域手动滚动并自动拼接；浮动元素、动画和滚动太快都可能影响结果。"
+        },
+        "delay_timer": {
+          "value": "unknown"
+        },
+        "annotation": {
+          "value": "yes",
+          "note": "支持即时图片标注；单独编辑窗口与免费版的具体边界未核实。"
+        },
+        "ocr": {
+          "value": "yes",
+          "note": "官网列出图片文字识别；语言覆盖和免费额度未核实。"
+        },
+        "pin_to_screen": {
+          "value": "yes",
+          "note": "可把图片置顶显示，不只是短暂的截图预览。"
+        },
+        "color_picker": {
+          "value": "yes",
+          "note": "商店页列出屏幕像素取色。"
+        },
+        "cloud_share": {
+          "value": "no",
+          "note": "系统分享菜单不等于应用提供图片托管或云端链接。"
+        },
+        "history": {
+          "value": "unknown"
+        }
+      },
+      "sources": [
+        "https://xnipapp.com/",
+        "https://xnipapp.com/scrolling-capture/",
+        "https://apps.apple.com/us/app/xnip-screenshot-annotation/id1221250572?mt=12",
+        "https://xnipapp.com/terms/"
+      ],
+      "collected_at": "2026-12-14"
     }
   ]
 }
