@@ -1542,6 +1542,71 @@
         "https://github.com/qpdf/qpdf/releases/tag/v12.4.3"
       ],
       "collected_at": "2026-12-14"
+    },
+    {
+      "id": "rnote",
+      "name": "Rnote",
+      "official_url": "https://rnote.flxzt.net/",
+      "github_url": "https://github.com/flxzt/rnote",
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0-or-later",
+      "pricing_model": "完全免费",
+      "prices": [],
+      "summary": "面向手写笔记和草图的矢量画布，也能导入 PDF，在页面上用压感笔写批注，再导出成新的文件。",
+      "price_summary": "GPL-3.0-or-later 免费开源。Linux 有官方 Flatpak，Windows 有 x86-64 安装程序，macOS 使用项目文档链接的独立打包。",
+      "free_tier_limits": "项目不支持 X11。官方还提示 .rnote 工程格式可能随版本变化；长期保存时，保留原 PDF、可编辑工程及导出的 PDF 副本。",
+      "github_stars": null,
+      "latest_release": "v0.14.2",
+      "latest_release_date": "2026-05-01 19:07",
+      "latest_release_date_note": "GitHub 发布于 2026-05-01T11:07:16Z，已换算为北京时间。",
+      "maintenance_status": null,
+      "features": {
+        "read": {
+          "value": "partial",
+          "note": "可把 PDF 导入画布查看，不等同于带完整文档导航的专用阅读器。"
+        },
+        "annotate": {
+          "value": "yes",
+          "note": "面向压感手写、画形状和自由圈划；没有验证可把这些标记作为可编辑的 PDF 批注交给其他阅读器。"
+        },
+        "edit_text": {
+          "value": "unknown",
+          "note": "能在导入页面上写字或画图；未核实可编辑 PDF 原有文字或排版。"
+        },
+        "ocr": {
+          "value": "unknown"
+        },
+        "merge_split": {
+          "value": "unknown"
+        },
+        "convert": {
+          "value": "partial",
+          "note": "可把作品导为 PDF、SVG 或 XOPP，也可把页面或选区导为图像；不是通用 PDF 格式转换器。"
+        },
+        "form_fill": {
+          "value": "unknown"
+        },
+        "sign": {
+          "value": "unknown"
+        },
+        "encrypt": {
+          "value": "unknown"
+        },
+        "compress": {
+          "value": "unknown"
+        }
+      },
+      "sources": [
+        "https://github.com/flxzt/rnote/blob/v0.14.2/README.md",
+        "https://github.com/flxzt/rnote/releases/tag/v0.14.2",
+        "https://flathub.org/apps/com.github.flxzt.rnote"
+      ],
+      "collected_at": "2026-12-14"
     }
   ]
 }
