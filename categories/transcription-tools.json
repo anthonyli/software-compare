@@ -457,6 +457,59 @@
         "https://github.com/alphacep/vosk-api/tree/v0.3.45/python"
       ],
       "collected_at": "2026-12-14"
+    },
+    {
+      "id": "openai-whisper",
+      "name": "OpenAI Whisper",
+      "official_url": "https://github.com/openai/whisper",
+      "github_url": "https://github.com/openai/whisper",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "开源免费",
+      "summary": "OpenAI 的 Whisper 原版 Python 实现，通过命令行或 Python API 在本机转写文件；不是 whisper.cpp 或云端 API。",
+      "price_summary": "代码和官方模型权重均为 MIT，免费本地使用；无需 OpenAI API 账户或密钥，自备硬件。",
+      "prices": [],
+      "free_tier_limits": "需自行安装 Python、PyTorch 和 FFmpeg，并提前下载模型。turbo 只做原语言转写；要将非英语语音译成英语，请选支持翻译的多语言模型。未实测设备性能。",
+      "github_stars": null,
+      "latest_release": "v20250625",
+      "latest_release_date": "2025-06-26 09:06",
+      "latest_release_date_note": "GitHub 发布于 2025-06-26T01:06:09Z，已换算为北京时间。",
+      "maintenance_status": null,
+      "features": {
+        "offline_transcription": {
+          "value": "yes",
+          "note": "模型文件准备好后可本地推理，无需上传音频。"
+        },
+        "file_transcription": {
+          "value": "yes",
+          "note": "CLI 和 Python API 接受音频文件；使用本机 FFmpeg 解码。"
+        },
+        "live_microphone": {
+          "value": "no",
+          "note": "原版 CLI 处理文件，不提供开箱即用的实时麦克风流式转写。"
+        },
+        "transcript_export": {
+          "value": "yes",
+          "note": "CLI 可导出 TXT、VTT、SRT、TSV 和 JSON。"
+        },
+        "desktop_gui": {
+          "value": "no",
+          "note": "提供命令行和 Python 库，不提供桌面图形界面。"
+        }
+      },
+      "sources": [
+        "https://github.com/openai/whisper/blob/v20250625/README.md",
+        "https://github.com/openai/whisper/blob/v20250625/LICENSE",
+        "https://github.com/openai/whisper/blob/v20250625/whisper/transcribe.py",
+        "https://github.com/openai/whisper/blob/v20250625/whisper/__init__.py",
+        "https://github.com/openai/whisper/releases/tag/v20250625"
+      ],
+      "collected_at": "2026-12-15"
     }
   ]
 }

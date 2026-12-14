@@ -38,3 +38,21 @@ test('recording and transcription boundaries are explicit, not inferred from ope
  assert.equal(mw.open_source, false); assert.match(mw.free_tier_limits, /App Store/);
  assert.match(mw.free_tier_limits, /传出数据/);
 });
+
+test('OpenAI Whisper documents local files and English translation separately', () => {
+ const en = JSON.parse(fs.readFileSync(new URL('../src/i18n/transcription-tools-en.json', import.meta.url), 'utf8'));
+ const category = read('transcription-tools');
+ const entries = category.products.filter(p => p.id === 'openai-whisper');
+ assert.equal(entries.length, 1);
+ const [p] = entries;
+ assert.equal(p.license, 'MIT');
+ assert.deepEqual(Object.keys(p.features).sort(), category.features.map(f => f.key).sort());
+ assert.equal(p.features.offline_transcription.value, 'yes');
+ assert.equal(p.features.desktop_gui.value, 'no');
+ assert.equal(p.features.live_microphone.value, 'no');
+ assert.match(p.free_tier_limits, /turbo.*原语言.*译成英语/);
+ assert.match(p.features.transcript_export.note, /TXT.*VTT.*SRT.*TSV.*JSON/);
+ for (const text of [p.summary, p.price_summary, p.free_tier_limits, p.latest_release_date_note, ...Object.values(p.features).map(f => f.note)]) {
+  assert(en[text], text);
+ }
+});

@@ -7,5 +7,14 @@
   "Python 文件转写 CLI 依赖本机 FFmpeg 解码和重采样。": "The Python file-transcription CLI uses local FFmpeg for decoding and resampling.",
   "有实时麦克风流式示例，需要自行配置音频设备和 Python 依赖。": "A live microphone streaming example is provided; configure the audio device and Python dependency yourself.",
   "v0.3.45 的 Python CLI 支持 TXT、SRT 和 JSON 输出。": "The v0.3.45 Python CLI supports TXT, SRT and JSON output.",
-  "核心是 SDK、CLI 和示例，不提供可直接使用的桌面图形界面。": "The core package is an SDK, CLI and examples, not a ready-to-use desktop GUI."
+  "核心是 SDK、CLI 和示例，不提供可直接使用的桌面图形界面。": "The core package is an SDK, CLI and examples, not a ready-to-use desktop GUI.",
+  "OpenAI 的 Whisper 原版 Python 实现，通过命令行或 Python API 在本机转写文件；不是 whisper.cpp 或云端 API。": "OpenAI's original Python implementation of Whisper for local file transcription via the command line or Python API; not whisper.cpp or the cloud API.",
+  "代码和官方模型权重均为 MIT，免费本地使用；无需 OpenAI API 账户或密钥，自备硬件。": "Code and official model weights are MIT-licensed. Local use is free, needs your own hardware and does not require an OpenAI API account or key.",
+  "需自行安装 Python、PyTorch 和 FFmpeg，并提前下载模型。turbo 只做原语言转写；要将非英语语音译成英语，请选支持翻译的多语言模型。未实测设备性能。": "Install Python, PyTorch and FFmpeg and download the model in advance. turbo only transcribes in the original language; use a translation-capable multilingual model to translate non-English speech into English. Device performance was not tested.",
+  "模型文件准备好后可本地推理，无需上传音频。": "With the model files ready, inference runs locally without uploading audio.",
+  "CLI 和 Python API 接受音频文件；使用本机 FFmpeg 解码。": "The CLI and Python API take audio files and use local FFmpeg for decoding.",
+  "原版 CLI 处理文件，不提供开箱即用的实时麦克风流式转写。": "The upstream CLI processes files and does not provide out-of-the-box live microphone streaming.",
+  "CLI 可导出 TXT、VTT、SRT、TSV 和 JSON。": "The CLI can export TXT, VTT, SRT, TSV and JSON.",
+  "提供命令行和 Python 库，不提供桌面图形界面。": "Provides a command-line tool and Python library, not a desktop GUI.",
+  "GitHub 发布于 2025-06-26T01:06:09Z，已换算为北京时间。": "Published on GitHub at 2025-06-26T01:06:09Z, shown in Beijing time."
 }
