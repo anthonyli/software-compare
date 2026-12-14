@@ -278,6 +278,60 @@
         "https://calendar366.com/help/index.html",
         "https://apps.apple.com/us/app/calendar-366-events-tasks/id6502818600?platform=mac"
       ]
+    },
+    {
+      "id": "meetingbar",
+      "name": "MeetingBar",
+      "official_url": "https://github.com/leits/MeetingBar",
+      "github_url": "https://github.com/leits/MeetingBar",
+      "platforms": [
+        "macOS"
+      ],
+      "license": "Apache-2.0",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "v5.0.0",
+      "latest_release_date": "2026-11-08 05:13",
+      "latest_release_date_note": "GitHub 发行时间换算为北京时间。",
+      "maintenance_status": null,
+      "collected_at": "2026-12-15",
+      "summary": "在 Mac 菜单栏显示当前或下一场会议，识别日程里的链接并快捷加入。",
+      "price_summary": "应用免费开源；商店内购买用于支持开发者，不是加入会议的必付费用。",
+      "free_tier_limits": "美国 Mac App Store 列 macOS 12 或更新。可连接 macOS 日历或直接接入 Google 日历；线上会议仍需要网络和相应权限。",
+      "features": {
+        "mbcal_clock": {
+          "value": "unknown",
+          "note": "显示会议标题和时间，不等于替代系统菜单栏时钟。"
+        },
+        "mbcal_agenda": {
+          "value": "yes",
+          "note": "可以读取 macOS 日历中已有账号的日程，也可单独连接 Google 日历。"
+        },
+        "mbcal_create": {
+          "value": "unknown",
+          "note": "官方材料说明查看会议，未核实可创建或编辑系统日程。"
+        },
+        "mbcal_meeting": {
+          "value": "yes",
+          "note": "可从日程链接加入 Google Meet、Zoom、Teams 等会议；能否进入取决于会议服务。"
+        },
+        "mbcal_world": {
+          "value": "unknown",
+          "note": "未核实支持多个时区时钟。"
+        },
+        "mbcal_reminders": {
+          "value": "unknown",
+          "note": "会议通知和全屏提醒不等于显示 Apple 提醒事项；未核实后者。"
+        }
+      },
+      "sources": [
+        "https://github.com/leits/MeetingBar/blob/v5.0.0/README.md",
+        "https://github.com/leits/MeetingBar/releases/tag/v5.0.0",
+        "https://apps.apple.com/us/app/meetingbar/id1532419400?mt=12",
+        "https://github.com/leits/MeetingBar/blob/v5.0.0/LICENSE"
+      ]
     }
   ]
 }

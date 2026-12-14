@@ -15,8 +15,8 @@ test('menu-bar calendar pricing, compatible builds and privacy render in both la
       await expect(page.locator('h1')).toContainText(title);
       await expect(page.locator('[data-menu-bar-calendar-notes]').getByText(boundary, { exact: false }).filter({ visible: true })).toBeVisible();
       const products = page.locator(width === 1280 ? '#matrix' : '#card-list');
-      await expect(products.locator('[data-product-id]')).toHaveCount(4);
-      for (const id of ['top-calendar','itsycal','dato','calendar-366']) {
+      await expect(products.locator('[data-product-id]')).toHaveCount(5);
+      for (const id of ['top-calendar','itsycal','dato','calendar-366','meetingbar']) {
         await expect(products.locator(`[data-product-id="${id}"]`)).toBeVisible();
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
