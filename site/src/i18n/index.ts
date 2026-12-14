@@ -24,6 +24,7 @@ import cliFrameworksEn from "./cli-frameworks-en.json" with { type: "json" };
 import slicersEn from "./3d-print-slicers-en.json" with { type: "json" };
 import contentEn from "./content-en.json" with { type: "json" };
 import codeEditorsEn from "./code-editors-en.json" with { type: "json" };
+import orcaArtifactsEn from "./orca-artifacts-en.json" with { type: "json" };
 import audioEditorsEn from "./audio-editors-en.json" with { type: "json" };
 import pdfToolsEn from "./pdf-tools-en.json" with { type: "json" };
 import publicContentEn from "./public-content-en.json" with { type: "json" };
@@ -45,7 +46,7 @@ export * from "./labels";
 const CONTENT = contentEn as Record<string, string>;
 // Explicit, reviewed translations keyed by the already-cleaned public text.
 // Never recover a translation using an unclean source: it may reintroduce removed material.
-const PUBLIC_CONTENT: Record<string, string> = { ...codeEditorsEn, ...audioEditorsEn, ...pdfToolsEn, ...publicContentEn, ...macUtilitiesEn, ...macDisplayControlsEn, ...macWindowLayoutsEn, ...macKeepAwakeEn, ...screenRecordersEn, ...taoShengLicenseEn, ...catalogLicenseNotesEn, ...objectStorageEn, ...paradevCloudEn, ...fileBackupEn, ...cyclingToolsEn, ...fitnessTrainingEn, ...outdoorNavigationEn, ...gitClientsEn, ...animation2dEn, ...screenshotToolsEn, ...databaseClientsEn, ...audioRecordersEn, ...cliFrameworksEn, ...slicersEn, ...aiMemoryEn, ...internationalPaymentsEn };
+const PUBLIC_CONTENT: Record<string, string> = { ...orcaArtifactsEn, ...codeEditorsEn, ...audioEditorsEn, ...pdfToolsEn, ...publicContentEn, ...macUtilitiesEn, ...macDisplayControlsEn, ...macWindowLayoutsEn, ...macKeepAwakeEn, ...screenRecordersEn, ...taoShengLicenseEn, ...catalogLicenseNotesEn, ...objectStorageEn, ...paradevCloudEn, ...fileBackupEn, ...cyclingToolsEn, ...fitnessTrainingEn, ...outdoorNavigationEn, ...gitClientsEn, ...animation2dEn, ...screenshotToolsEn, ...databaseClientsEn, ...audioRecordersEn, ...cliFrameworksEn, ...slicersEn, ...aiMemoryEn, ...internationalPaymentsEn };
 
 const byZh: Record<string, string> = {};
 for (const rec of Object.values(categoryNames)) byZh[rec.zh] = rec.en;
