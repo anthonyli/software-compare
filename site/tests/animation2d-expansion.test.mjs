@@ -51,3 +51,15 @@ test('Lottie Creator separates format, private upload, and public library downlo
  assert.equal(p.features.node_effects.value,'unknown');
  assert.match(p.price_summary,/免费方案的可用性未确认.*不是 Creator 编辑器授权/);
 });
+
+test('RoughAnimator separates hand drawn raster animation and per-platform purchases', () => {
+ const products = cat.products.filter(p => p.id === 'roughanimator');
+ assert.equal(products.length, 1);
+ const [p] = products;
+ assert.deepEqual(Object.values(p.features).map(f => f.value), ['no','yes','unknown','unknown']);
+ assert.equal(p.prices.length, 4);
+ for (const price of p.prices) assert.deepEqual([price.price,price.currency,price.period], ['7.99','USD','一次性']);
+ assert.match(en[p.price_summary], /Buy each operating-system version separately/);
+ assert.match(en[p.features.raster_animation.note], /does not generate in-between frames/);
+ for (const s of [p.summary, p.price_summary, p.free_tier_limits, ...p.prices.map(x => x.note), ...Object.values(p.features).map(x => x.note)]) assert(en[s], s);
+});

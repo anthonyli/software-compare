@@ -740,6 +740,83 @@
         "https://github.com/LottieFiles/dotlottie-web/blob/main/LICENSE"
       ],
       "collected_at": "2026-12-12"
+    },
+    {
+      "id": "roughanimator",
+      "name": "RoughAnimator",
+      "official_url": "https://www.roughanimator.com/",
+      "github_url": null,
+      "platforms": [
+        "iOS",
+        "iPadOS",
+        "Android",
+        "macOS",
+        "Windows"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "一次性买断",
+      "price_summary": "官网列出 iPad、Android、Mac、Windows 各 US$7.99，一次性购买。不同系统须分别购买；地区价格及税费以结账为准。",
+      "prices": [
+        {
+          "plan": "iOS / iPadOS",
+          "price": "7.99",
+          "currency": "USD",
+          "period": "一次性",
+          "note": "官网列价，每个平台单独购买。"
+        },
+        {
+          "plan": "Android",
+          "price": "7.99",
+          "currency": "USD",
+          "period": "一次性",
+          "note": "官网列价，每个平台单独购买。"
+        },
+        {
+          "plan": "macOS",
+          "price": "7.99",
+          "currency": "USD",
+          "period": "一次性",
+          "note": "官网列价，每个平台单独购买。"
+        },
+        {
+          "plan": "Windows",
+          "price": "7.99",
+          "currency": "USD",
+          "period": "一次性",
+          "note": "官网列价，每个平台单独购买。"
+        }
+      ],
+      "free_tier_limits": "没有确认免费版、试用或付款方式要求。不同端可手动传项目文件，不等于实时同步；位图尺寸和绘图数量会影响设备性能。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "适合平板手绘的位图逐帧动画工具。可逐张调整曝光时长，支持洋葱皮、音频对口型参考和视频描摹。",
+      "features": {
+        "vector_animation": {
+          "value": "no",
+          "note": "项目采用位图，不支持原生矢量绘制；缩放或旋转可能损失画质。"
+        },
+        "raster_animation": {
+          "value": "yes",
+          "note": "手绘逐帧、图层时间轴和洋葱皮，可导出 QuickTime 视频、GIF 或图片序列；不自动生成中间帧。"
+        },
+        "bone_animation": {
+          "value": "unknown",
+          "note": "官方 FAQ 明确不提供关键帧自动补间；未把逐帧绘制标作骨骼动画。"
+        },
+        "node_effects": {
+          "value": "unknown",
+          "note": "不是完整的合成工具；是否有节点式特效工作流未核实。"
+        }
+      },
+      "sources": [
+        "https://www.roughanimator.com/",
+        "https://www.roughanimator.com/faq/",
+        "https://apps.apple.com/us/app/roughanimator-animation-app/id954718244",
+        "https://play.google.com/store/apps/details?hl=en-US&id=com.weirdhat.roughanimator"
+      ],
+      "collected_at": "2026-12-14"
     }
   ]
 }
