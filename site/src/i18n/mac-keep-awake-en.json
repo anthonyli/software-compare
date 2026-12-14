@@ -28,5 +28,13 @@
   "可让显示器正常休眠而电脑继续运行。": "Can allow display sleep while the Mac stays awake.",
   "没有内置应用触发规则；可自行用快捷指令自动化。": "No built-in app rules; use a Shortcuts automation instead.",
   "支持系统快捷指令和 URL 调用。": "Supports Apple's Shortcuts and URL actions.",
-  "开发者说明合盖只在接电源和外接显示器时有效。": "The vendor documents closed-lid operation only with power and an external display connected."
+  "开发者说明合盖只在接电源和外接显示器时有效。": "The vendor documents closed-lid operation only with power and an external display connected.",
+  "macOS 自带的终端防休眠命令，可定时保持电脑运行，或只在某个命令／进程运行时阻止闲置休眠。": "A built-in macOS command to prevent idle sleep for a set time or while a command or process runs.",
+  "随 macOS 提供，不需要额外安装、注册或付费。Apple 公布的 caffeinate 源文件按 APSL-2.0 授权，不代表 macOS 整体开源。": "Included with macOS, with no extra installation, signup or payment. The caffeinate source Apple published is under APSL-2.0; that does not make macOS as a whole open source.",
+  "不带参数时阻止电脑因闲置进入休眠，显示器仍可按系统设置熄屏。针对系统休眠的 -s 断言仅在接交流电时生效；不保证能抵消合盖或手动睡眠，也不改变锁屏设置。": "With no options it prevents idle computer sleep while allowing the display to sleep under system settings. The -s system-sleep assertion is valid on AC power only. It does not promise an override for lid closure or manual sleep and does not change screen-lock settings.",
+  "可按秒设定有效期；如果同时指定由它启动的命令，则以该命令运行时长为准，不用定时值。": "Accepts a timeout in seconds. When launching a command, the hold lasts for that command's runtime rather than using the timeout.",
+  "可只阻止电脑闲置休眠，允许屏幕休眠；需要保持屏幕亮时用单独的显示器断言。": "Can prevent idle computer sleep while the screen sleeps. A separate display assertion can keep the screen on.",
+  "可伴随指定命令，或等待已知 PID 退出后解除；没有自动监听应用启动的规则界面。": "Can hold while launching a command or until a known PID exits. It does not provide a rule interface to watch for app launches.",
+  "命令行可用于脚本，没有独立菜单栏、图形界面或原生快捷指令动作。": "The command line can be used in scripts, with no standalone menu bar, graphical interface or native Shortcuts action.",
+  "不是独立的合盖运行工具；Apple 的默认 Mac 笔记本行为是合盖进入睡眠。": "This is not a standalone closed-lid utility. Closing a Mac laptop's display normally puts it to sleep."
 }
