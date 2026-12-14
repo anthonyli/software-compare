@@ -901,6 +901,70 @@
         "https://forums.urbackup.org/t/server-2-5-25-client-2-5-19-updated/11448",
         "https://www.urbackup.org/client_changelog.html"
       ]
+    },
+    {
+      "id": "rsnapshot",
+      "name": "rsnapshot",
+      "official_url": "https://www.rsnapshot.org/",
+      "github_url": "https://github.com/rsnapshot/rsnapshot",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "FreeBSD",
+        "OpenBSD"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0-or-later",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": 3694,
+      "latest_release": "1.5.1",
+      "latest_release_date": "2025-01-27",
+      "maintenance_status": null,
+      "collected_at": "2026-12-14",
+      "summary": "基于 rsync 的命令行备份工具，按保留层级保存可直接浏览的目录快照；未变化的文件用硬链接复用。",
+      "price_summary": "GPL-2.0-or-later 免费开源，存储、主机和网络成本另计。Homebrew 提供 macOS Apple Silicon 构建，未在用户设备上安装验证。",
+      "free_tier_limits": "依赖 rsync 和支持硬链接的目标文件系统。快照是可读的普通文件，不是内置加密仓库；避免在快照目录里原地编辑文件，以免同时改到其他快照共享的内容。",
+      "features": {
+        "backup_snapshots": {
+          "value": "yes",
+          "note": "未变化的整文件用硬链接共享；变化的文件会有独立副本，不是内容块去重或原子文件系统快照。"
+        },
+        "backup_encryption": {
+          "value": "no",
+          "note": "即使从远端经 SSH 加密传输，目标路径上的普通文件仍需要独立的磁盘加密和权限控制。"
+        },
+        "backup_destinations": {
+          "value": "partial",
+          "note": "写入支持硬链接的文件系统目录，例如本地或已挂载的卷；能从远端经 SSH 拉取源数据，不代表原生支持写入对象存储。"
+        },
+        "backup_retention": {
+          "value": "yes",
+          "note": "可配置不同快照层级保留多少份；轮转频率由外部调度作业决定。"
+        },
+        "backup_schedule": {
+          "value": "no",
+          "note": "文档使用 cron 定时调用；rsnapshot 本身不是常驻调度器。"
+        },
+        "backup_gui": {
+          "value": "no",
+          "note": "官方工具采用命令行和配置文件；目录可用系统文件管理器浏览，但不是官方备份管理界面。"
+        },
+        "backup_restore": {
+          "value": "yes",
+          "note": "可以从对应快照目录复制普通文件；建议先恢复到空目录，打开样本确认内容。"
+        },
+        "backup_verify": {
+          "value": "no",
+          "note": "配置检查和目录差异不是逐文件读取校验；未提供独立仓库的全量内容校验功能。"
+        }
+      },
+      "sources": [
+        "https://github.com/rsnapshot/rsnapshot/blob/1.5.1/rsnapshot-program.pl",
+        "https://github.com/rsnapshot/rsnapshot/blob/1.5.1/docs/HOWTOs/rsnapshot-HOWTO.en.md",
+        "https://github.com/rsnapshot/rsnapshot/releases/tag/1.5.1",
+        "https://formulae.brew.sh/formula/rsnapshot"
+      ]
     }
   ]
 }
