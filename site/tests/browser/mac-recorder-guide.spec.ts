@@ -71,3 +71,18 @@ test('category links to a bilingual mobile guide and recognizes an AI referrer w
   const state = await page.evaluate(() => JSON.parse(sessionStorage.getItem('compare-ai-visit')!));
   expect(state).toMatchObject({source:'perplexity', landing:'/c/screen-recorders/'});
 });
+
+test('the Mac guide exposes the built-in recorder version limits on mobile', async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(guide);
+  const note = page.locator('[data-builtin-screen-recorder]');
+  await page.locator('[data-lang="zh-CN"]').click();
+  await expect(note).toContainText('macOS 26 起可直接录单个窗口', {useInnerText:true});
+  await expect(note).toContainText('macOS 27 起，可在「选项」中开启系统音频', {useInnerText:true});
+  await page.locator('[data-lang="en"]').click();
+  await expect(note).toContainText('On macOS 26 or later you can choose a single window', {useInnerText:true});
+  await expect(note).toContainText('From macOS 27, turn on system audio', {useInnerText:true});
+  await expect(note.getByRole('link')).toHaveAttribute('href', 'https://support.apple.com/en-us/102618#screenshot');
+  await expect(page.locator('[data-recorder]:visible')).toHaveCount(3);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

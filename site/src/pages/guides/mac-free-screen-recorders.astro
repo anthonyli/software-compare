@@ -68,6 +68,11 @@ const picks = [
       <p class="mt-4 leading-relaxed"><T zh="录带系统声音的长课，先看 OBS Studio。录一个窗口并配旁白，可以看 QuickRecorder。要给操作文档配一张动图，可以用 Kap。" en="Start with OBS Studio for a long lesson with desktop audio, QuickRecorder for a narrated window, or Kap for an animated GIF." /></p>
       <p class="mt-3 text-sm text-muted"><T zh="依据官方资料核对" en="Official sources checked" /> · <time datetime="2026-11-23">2026-11-23</time></p>
     </header>
+    <section data-builtin-screen-recorder aria-labelledby="builtin-screen-recorder-title" class="mb-6 max-w-3xl">
+      <h2 id="builtin-screen-recorder-title" class="text-xl font-bold"><T zh="只录一段演示？先试 Mac 自带录屏" en="Recording a quick demo? Try the built-in Mac recorder" /></h2>
+      <p class="mt-2 leading-relaxed"><T zh="按 Shift–Command–5 打开录屏工具栏，可录全屏或指定区域；macOS 26 起可直接录单个窗口。macOS 27 起，可在「选项」中开启系统音频，把电脑播放的声音录进视频。录进视频不等于单独保存系统音频或分轨，苹果文档未确认这两项。" en="Press Shift–Command–5 to record your whole screen or an area. On macOS 26 or later you can choose a single window. From macOS 27, turn on system audio in Options to include computer playback in the video. Apple does not document audio-only export or separate tracks for this feature." /></p>
+      <p class="mt-2 text-sm text-muted"><a class="prose-link" href="https://support.apple.com/en-us/102618#screenshot"><T zh="Apple 自带录屏说明" en="Apple’s built-in recording guide" /></a></p>
+    </section>
     <form id="guide-filters" hidden class="guide-toolbar filter-bar mb-4" aria-label="筛选" data-i18n="aria-label" data-zh="筛选" data-en="Filters">
       <div class="filter-bar-inner">
         <FilterMenu name="version" label="macOS" value="all" options={[
