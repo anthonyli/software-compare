@@ -4,18 +4,19 @@ import fs from 'node:fs';
 
 const read = path => fs.readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
 const data = JSON.parse(read('categories/menu-bar-calendars.json'));
-const en = JSON.parse(read('site/src/i18n/content-en.json'));
+const en = { ...JSON.parse(read('site/src/i18n/content-en.json')), ...JSON.parse(read('site/src/i18n/menu-bar-calendars-en.json')) };
 const [top, itsycal, dato, calendar366] = data.products;
 const keys = ['mbcal_clock','mbcal_agenda','mbcal_create','mbcal_meeting','mbcal_world','mbcal_reminders'];
 
 test('calendar integration, clock, meetings and Reminders are separate features', () => {
   assert.deepEqual(data.features.map(f => f.key), keys);
-  assert.deepEqual(data.products.map(p => p.id), ['top-calendar','itsycal','dato','calendar-366']);
+  assert.deepEqual(data.products.map(p => p.id), ['top-calendar','itsycal','dato','calendar-366','meetingbar']);
   assert.deepEqual(data.products.map(p => keys.map(k => p.features[k].value)), [
     ['yes','yes','yes','yes','unknown','unknown'],
     ['yes','yes','yes','yes','unknown','yes'],
     ['yes','yes','yes','yes','yes','yes'],
     ['partial','yes','yes','yes','unknown','yes'],
+    ['unknown','yes','unknown','yes','unknown','unknown'],
   ]);
   for (const p of data.products) {
     assert.deepEqual(Object.keys(p.features), keys);
@@ -37,6 +38,7 @@ test('current and legacy macOS downloads and publisher privacy claims stay scope
     ['MIT','0.29.0',null],
     ['专有许可','5.8.4','2026-11-05'],
     ['专有许可',null,null],
+    ['Apache-2.0','v5.0.0','2026-11-08 05:13'],
   ]);
   const prices = p => p.prices.map(x => [x.price,x.currency,x.period]);
   assert.deepEqual(prices(top), [['18','CNY','once'],['2.99','USD','once']]);
@@ -69,4 +71,12 @@ test('Calendar 366 keeps current pricing, legacy downloads and event time zones 
   assert.match(calendar366.features.mbcal_clock.note, /部分图标样式需 Pro.*未确认能替代系统时钟/);
   assert.match(calendar366.features.mbcal_world.note, /日程时区.*未确认同时/);
   assert.match(calendar366.features.mbcal_reminders.note, /需授予 macOS/);
+});
+
+test('MeetingBar distinguishes calendar accounts from meeting-service access', () => {
+  const p = data.products.find(product => product.id === 'meetingbar');
+  assert.match(p.features.mbcal_agenda.note, /macOS 日历.*Google 日历/);
+  assert.match(p.features.mbcal_meeting.note, /Google Meet.*取决于会议服务/);
+  assert.match(p.features.mbcal_reminders.note, /不等于显示 Apple 提醒事项/);
+  assert.deepEqual(p.prices, []);
 });
