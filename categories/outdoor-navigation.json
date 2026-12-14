@@ -1179,6 +1179,56 @@
       ],
       "maintenance_status": null,
       "collected_at": "2026-12-14"
+    },
+    {
+      "id": "fitotrack",
+      "name": "FitoTrack",
+      "official_url": "https://codeberg.org/jannis/FitoTrack",
+      "github_url": null,
+      "platforms": [
+        "Android"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0-or-later",
+      "pricing_model": "完全免费",
+      "prices": [],
+      "price_summary": "免费开源；F-Droid 的 16.3 版需要 Android 8.0 或更新。",
+      "free_tier_limits": "开发者说明没有广告或跟踪。离线底图需要先下载；不能从没有位置数据的运动记录批量导出 GPX。",
+      "github_stars": null,
+      "latest_release": "16.3",
+      "latest_release_date": "2026-08-26",
+      "latest_release_date_note": "2026-08-26 为 F-Droid 上架日期，未提供时分。",
+      "summary": "Android 跑步、骑行和徒步记录工具，可在地图回看已走轨迹，并查看距离、配速和速度图。展示记录的轨迹不等于规划路线。",
+      "features": {
+        "offline_maps": {
+          "value": "yes",
+          "note": "可在设置选择离线地图，并提前下载所需地区的底图。"
+        },
+        "walking_routes": {
+          "value": "unknown",
+          "note": "官方材料确认可回看徒步轨迹，未核实步行路线规划。"
+        },
+        "cycling_routes": {
+          "value": "unknown",
+          "note": "官方材料确认可记录骑行轨迹，未核实骑行路线规划。"
+        },
+        "track_recording": {
+          "value": "yes",
+          "note": "支持记录跑步、骑行和徒步，在运动详情中回看轨迹和速度图。"
+        },
+        "gpx_export": {
+          "value": "yes",
+          "note": "官方 16.3 发布说明确认可批量导出有位置数据的运动记录为 GPX。"
+        }
+      },
+      "sources": [
+        "https://f-droid.org/packages/de.tadris.fitness/",
+        "https://play.google.com/store/apps/details?id=de.tadris.fitness",
+        "https://codeberg.org/jannis/FitoTrack/wiki/Offline-Maps",
+        "https://codeberg.org/jannis/FitoTrack/releases/tag/v16.3"
+      ],
+      "maintenance_status": null,
+      "collected_at": "2026-12-14"
     }
   ]
 }
