@@ -965,6 +965,70 @@
         "https://github.com/rsnapshot/rsnapshot/releases/tag/1.5.1",
         "https://formulae.brew.sh/formula/rsnapshot"
       ]
+    },
+    {
+      "id": "kup",
+      "name": "Kup",
+      "official_url": "https://apps.kde.org/kup/",
+      "github_url": "https://github.com/KDE/kup",
+      "platforms": [
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0-or-later（KDE 应用页）",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "6.8.4",
+      "latest_release_date": "2026-12-01",
+      "maintenance_status": null,
+      "collected_at": "2026-12-15",
+      "features": {
+        "backup_snapshots": {
+          "value": "partial",
+          "note": "bup 模式保留可浏览的历史版本并增量存储；rsync 模式仅同步当前目录。"
+        },
+        "backup_encryption": {
+          "value": "unknown",
+          "note": "未核实 Kup 内建的备份仓库加密；不要把写到已加密磁盘等同于备份工具自身加密。"
+        },
+        "backup_destinations": {
+          "value": "partial",
+          "note": "支持本地目录、外接盘和已挂载的网络目录；未核实原生 S3 等对象存储后端。"
+        },
+        "backup_retention": {
+          "value": "unknown",
+          "note": "版本保留与自动清理是两回事；未核实当前发行版会按策略自动清理旧版本。"
+        },
+        "backup_schedule": {
+          "value": "yes",
+          "note": "可手动触发、按时间间隔或累计使用时长安排备份，并检测目标是否可用。"
+        },
+        "backup_gui": {
+          "value": "yes",
+          "note": "在 KDE 系统设置配置计划，并可从托盘操作；bup 另有备份浏览界面。"
+        },
+        "backup_restore": {
+          "value": "yes",
+          "note": "从 bup 历史中定位并恢复文件或目录；rsync 模式从当前镜像复制文件。"
+        },
+        "backup_verify": {
+          "value": "partial",
+          "note": "bup 模式的可选快速检查校验数据包和索引，不会证明所有备份文件都可恢复；仍需做还原演练。"
+        }
+      },
+      "sources": [
+        "https://apps.kde.org/kup/",
+        "https://download.kde.org/stable/plasma/6.8.4/",
+        "https://github.com/KDE/kup/blob/v6.8.4/README.md",
+        "https://github.com/KDE/kup/blob/v6.8.4/daemon/rsyncjob.cpp",
+        "https://github.com/KDE/kup/blob/v6.8.4/daemon/bupjob.cpp",
+        "https://github.com/bup/bup/blob/main/Documentation/bup-fsck.1.md"
+      ],
+      "summary": "KDE Plasma 的个人文件备份工具。可用 bup 保存历史版本，或用 rsync 镜像最新文件；两种模式不能混为一谈。",
+      "price_summary": "软件免费开源。由所选模式决定需安装 bup 还是 rsync；外接盘或网络存储另备。",
+      "free_tier_limits": "rsync 同步会把源文件的删除反映到目标，不能当成版本备份。需要找回旧版本时选 bup，并先试恢复几个样本文件。",
+      "latest_release_date_note": "日期来自 KDE Plasma 6.8.4 的 Kup 源码下载目录；各发行版上架时间可能不同。"
     }
   ]
 }
