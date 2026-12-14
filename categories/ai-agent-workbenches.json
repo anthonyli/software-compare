@@ -49,10 +49,10 @@
       "latest_release": "v1.4.273",
       "latest_release_date": "2026-11-24",
       "maintenance_status": null,
-      "collected_at": "2026-11-24",
+      "collected_at": "2026-12-14",
       "summary": "在一个桌面 IDE 里并行使用多个编程 Agent，按任务分开 Git 工作树、会话与浏览器预览。",
       "price_summary": "MIT 桌面应用免费；Agent 账号、模型订阅或 API 用量、远程机器及自备云资源的费用另看所用服务。Orca 是否自行提供托管沙箱及其价格均未核实。",
-      "free_tier_limits": "这里记录稳定桌面版。iOS 和 Android 是配对伴侣，不是手机上的原生执行环境；Android APK 在 GitHub 单独标为预发布。",
+      "free_tier_limits": "这里记录稳定桌面版。iOS 和 Android 是配对伴侣，不是手机上的原生执行环境；Android APK 在 GitHub 单独标为预发布。 登录 Orca 后才能发布 HTML 或 Markdown 为公开链接；新配置默认允许发布，但文件不会自动上传。拿到链接的人不用登录即可查看，链接会在 30 天内到期。关掉发布开关不会撤销已经发出的链接，要到 Artifacts 单独删除。",
       "features": {
         "workbench_multi_agent": {
           "value": "yes",
@@ -90,7 +90,9 @@
         "https://orca.dev/docs/model/agents-sessions",
         "https://orca.dev/docs/review/annotate-ai-diff",
         "https://orca.dev/docs/telemetry",
-        "https://orca.dev/privacy"
+        "https://orca.dev/privacy",
+        "https://github.com/stablyai/orca/blob/v1.4.273/docs/site/content/docs/settings.mdx",
+        "https://share.orca.dev/"
       ]
     },
     {
