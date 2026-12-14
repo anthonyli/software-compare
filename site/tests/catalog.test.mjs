@@ -177,7 +177,10 @@ test('Pika Backup separates Borg destinations and restore permissions from app v
  assert.match(p.features.backup_destinations.note, /SFTP.*不将此视为原生 S3/);
  assert.match(p.features.backup_schedule.note, /外接盘.*桌面门户/);
  assert.match(p.features.backup_restore.note, /GNOME Files.*不会保留权限/);
- assert.equal(p.features.backup_verify.value, 'unknown');
+ assert.equal(p.features.backup_verify.value, 'yes');
+ assert.match(p.features.backup_verify.note, /勾选.*--verify-data.*完整读取.*默认不勾选/);
+ assert.match(p.features.backup_verify.note, /不要勾选修复.*不代替实际恢复演练/);
+ assert.match(translations[p.features.backup_verify.note], /--verify-data.*off by default/);
 });
 
 test('Vorta separates program scheduling, archive mounting and Borg data verification', () => {

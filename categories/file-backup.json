@@ -604,8 +604,8 @@
           "note": "按归档日期浏览并复制文件；官方提醒用 GNOME Files 复制不会保留权限。也可用兼容的 Borg 工具访问归档。"
         },
         "backup_verify": {
-          "value": "unknown",
-          "note": "Borg 命令行可验证数据；Pika 0.8.4 的界面是否提供同等全读校验未核实。"
+          "value": "yes",
+          "note": "归档页可运行完整性检查；勾选「验证数据」才会用 Borg --verify-data 完整读取备份数据，默认不勾选。只想校验时不要勾选修复；完整校验也不代替实际恢复演练。"
         }
       },
       "sources": [
@@ -618,6 +618,9 @@
         "https://world.pages.gitlab.gnome.org/pika-backup/help/C/feature-schedule.html",
         "https://world.pages.gitlab.gnome.org/pika-backup/help/C/recovery-pika.html",
         "https://world.pages.gitlab.gnome.org/pika-backup/help/C/recovery-other.html",
+        "https://github.com/pika-backup/pika-backup/blob/0.8.4/pika-backup/src/widget/detail/archives.ui",
+        "https://github.com/pika-backup/pika-backup/blob/0.8.4/pika-backup/src/widget/dialog/check.ui",
+        "https://github.com/pika-backup/pika-backup/blob/0.8.4/pika-backup-common/src/borg/functions.rs",
         "https://borgbackup.readthedocs.io/en/1.4-maint/usage/check.html"
       ]
     },

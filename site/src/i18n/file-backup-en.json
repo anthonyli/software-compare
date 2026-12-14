@@ -49,5 +49,6 @@
   "在 KDE 系统设置配置计划，并可从托盘操作；bup 另有备份浏览界面。": "Configure plans in KDE System Settings and use the tray applet; bup backups have a browser.",
   "从 bup 历史中定位并恢复文件或目录；rsync 模式从当前镜像复制文件。": "Find and restore files or folders from bup history, or copy files from the current rsync mirror.",
   "bup 模式的可选快速检查校验数据包和索引，不会证明所有备份文件都可恢复；仍需做还原演练。": "The optional bup quick check verifies pack and index checksums. It does not prove every backed-up file can be restored; test a restore separately.",
-  "GPL-2.0-or-later（KDE 应用页）": "GPL-2.0-or-later (KDE app listing)"
+  "GPL-2.0-or-later（KDE 应用页）": "GPL-2.0-or-later (KDE app listing)",
+  "归档页可运行完整性检查；勾选「验证数据」才会用 Borg --verify-data 完整读取备份数据，默认不勾选。只想校验时不要勾选修复；完整校验也不代替实际恢复演练。": "On the Archives page, run an integrity check. Selecting Verify Data adds Borg --verify-data to read all backed-up data; it is off by default. Leave repair off for a check only. A full check is not a substitute for a test restore."
 }
