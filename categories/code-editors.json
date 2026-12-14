@@ -1311,6 +1311,72 @@
         "https://github.com/lite-xl/lite-xl-plugins/blob/6e4aa640d679decd67d2c0b677ede52ef70a7bf9/plugins/gitstatus.lua"
       ],
       "collected_at": "2026-11-15"
+    },
+    {
+      "id": "coteditor",
+      "name": "CotEditor",
+      "official_url": "https://coteditor.com/",
+      "github_url": "https://github.com/coteditor/CotEditor",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "price_summary": "编辑器免费；Apache-2.0 仅涵盖源码，图片资源另用 CC BY-NC-ND 4.0。",
+      "prices": [],
+      "free_tier_limits": "7.2.1 要求 macOS 26 或更新版本；旧系统可在官网归档查找兼容版。",
+      "github_stars": 8784,
+      "latest_release": "7.2.1",
+      "latest_release_date": "2026-12-10 06:40",
+      "latest_release_date_note": "GitHub 发布于 2026-12-09T22:40:29Z，已转换为北京时间。",
+      "summary": "轻量 Mac 原生纯文本编辑器，适合快速打开 README、配置文件或处理多种编码；支持正则查找替换和文件夹浏览。",
+      "features": {
+        "extensions": {
+          "value": "partial",
+          "note": "可添加自定义脚本和语法定义；不是 VS Code 式扩展市场。"
+        },
+        "lsp": {
+          "value": "unknown"
+        },
+        "git_integration": {
+          "value": "unknown"
+        },
+        "integrated_terminal": {
+          "value": "unknown"
+        },
+        "debugger": {
+          "value": "unknown"
+        },
+        "ai_assistant": {
+          "value": "unknown"
+        },
+        "multi_cursor": {
+          "value": "yes",
+          "note": "官方发行记录列明多光标与多选区编辑。"
+        },
+        "remote_dev": {
+          "value": "unknown"
+        },
+        "live_share": {
+          "value": "unknown"
+        },
+        "customizable": {
+          "value": "yes",
+          "note": "可定制语法定义、主题和脚本；也有 Unicode 字符检查和编码转换检查。"
+        }
+      },
+      "sources": [
+        "https://coteditor.com/",
+        "https://github.com/coteditor/CotEditor/tree/7.2.1",
+        "https://github.com/coteditor/CotEditor/releases/tag/7.2.1",
+        "https://github.com/coteditor/CotEditor/blob/7.2.1/LICENSE",
+        "https://coteditor.com/archives",
+        "https://apps.apple.com/us/app/coteditor/id1024640650"
+      ],
+      "archived": false,
+      "last_push_at": null,
+      "maintenance_status": "活跃"
     }
   ]
 }
