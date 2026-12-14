@@ -1471,6 +1471,77 @@
         "https://github.com/pwmt/zathura/blob/develop/LICENSE"
       ],
       "collected_at": "2026-11-15"
+    },
+    {
+      "id": "qpdf",
+      "name": "qpdf",
+      "official_url": "https://qpdf.readthedocs.io/",
+      "github_url": "https://github.com/qpdf/qpdf",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "summary": "用于本地脚本批处理的 PDF 命令行工具和 C++ 库，可拆并页面、旋转、线性化及检查结构，不是阅读器或可视编辑器。",
+      "price_summary": "Apache-2.0 免费开源；本地工具无需注册或订阅。",
+      "free_tier_limits": "官方 v12.4.3 提供 Windows、macOS 和 Linux 构建。结构检查不等于渲染验收；交付前用阅读器打开样本。处理敏感文档时，不要把重写文件或去除部分元数据当作安全涂黑。",
+      "github_stars": 5659,
+      "latest_release": "12.4.3",
+      "latest_release_date": "2026-12-05",
+      "maintenance_status": null,
+      "features": {
+        "read": {
+          "value": "no",
+          "note": "可检查 PDF 结构，但不渲染页面。"
+        },
+        "annotate": {
+          "value": "no",
+          "note": "不是可视化批注工具。"
+        },
+        "edit_text": {
+          "value": "no",
+          "note": "不提供可视原文编辑或一般文本提取。"
+        },
+        "ocr": {
+          "value": "no",
+          "note": "不识别扫描页里的文字。"
+        },
+        "merge_split": {
+          "value": "yes",
+          "note": "可选页、排序和拆并；简单逐页拆分不保留书签等文档级信息。"
+        },
+        "convert": {
+          "value": "no",
+          "note": "可重写或线性化 PDF，不是 PDF 转 Word 或图片的转换器。"
+        },
+        "form_fill": {
+          "value": "partial",
+          "note": "有表单外观处理，不是可视化填表；未确认一般交互填表能力。"
+        },
+        "sign": {
+          "value": "unknown",
+          "note": "未核实生成数字签名；改写后的文件应另行核验签名有效性。"
+        },
+        "encrypt": {
+          "value": "yes",
+          "note": "支持为自己有权限处理的 PDF 设置加密和权限。"
+        },
+        "compress": {
+          "value": "yes",
+          "note": "可压缩数据流并优化部分图像；文件是否变小取决于内容和设置。"
+        }
+      },
+      "sources": [
+        "https://github.com/qpdf/qpdf/blob/v12.4.3/README.md",
+        "https://github.com/qpdf/qpdf/blob/v12.4.3/manual/cli.rst",
+        "https://github.com/qpdf/qpdf/blob/v12.4.3/LICENSE.txt",
+        "https://github.com/qpdf/qpdf/releases/tag/v12.4.3"
+      ],
+      "collected_at": "2026-12-14"
     }
   ]
 }
