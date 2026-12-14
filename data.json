@@ -1382,7 +1382,7 @@
             },
             "system_audio": {
               "value": "yes",
-              "note": "README：可录内部音频（internal audio）"
+              "note": "Chrome 141 及以上在 Mac 上可录系统声音：扩展须启用「包含系统音频」，且 Chrome 共享窗口提供并已开启「共享系统音频」。Mac 上较早版本的 Chrome 只能录标签页声音；选择 Chrome 标签页并开启共享标签页音频。Edge 的具体版本条件未核实。"
             },
             "microphone": {
               "value": "yes",
@@ -1422,7 +1422,8 @@
             "https://github.com/alyssaxuu/screenity",
             "https://raw.githubusercontent.com/alyssaxuu/screenity/master/README.md",
             "https://screenity.io/help/introduction/what-screenity-can-do",
-            "https://screenity.io/help/account-plans/trials-and-subscriptions"
+            "https://screenity.io/help/account-plans/trials-and-subscriptions",
+            "https://screenity.io/help/troubleshooting/i-cant-hear-any-audio-on-my-recording"
           ],
           "source_repo_url": "https://github.com/alyssaxuu/screenity",
           "source_repo_label": "GitHub"
