@@ -50,3 +50,21 @@ test('outdoor navigation distinguishes OsmAnd versions and Organic Maps track ac
  }
  assert.match(organic.free_tier_limits, /离线使用需先下载地图/);
 });
+
+test('Offline GPX records and exports tracks without calculating routes', () => {
+ const rows = category('outdoor-navigation').products.filter(p => p.id === 'offline-gpx');
+ assert.equal(rows.length, 1);
+ const [p] = rows;
+ assert.equal(p.license, 'GPL-3.0-or-later');
+ assert.match(p.free_tier_limits, /未声明互联网权限.*系统定位/);
+ assert.equal(p.features.offline_maps.value, 'yes');
+ assert.match(p.features.offline_maps.note, /导入 Mapsforge/);
+ assert.equal(p.features.walking_routes.value, 'no');
+ assert.equal(p.features.cycling_routes.value, 'no');
+ assert.equal(p.features.track_recording.value, 'yes');
+ assert.equal(p.features.gpx_export.value, 'yes');
+ const en = JSON.parse(fs.readFileSync(new URL('../src/i18n/outdoor-navigation-en.json', import.meta.url)));
+ for (const line of [p.summary, p.price_summary, p.free_tier_limits, p.latest_release_date_note, ...Object.values(p.features).map(f => f.note)]) {
+  assert(en[line], line);
+ }
+});
