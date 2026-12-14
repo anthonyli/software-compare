@@ -939,6 +939,57 @@
         "https://github.com/Snouzy/workout-cool/tree/v1.3.3",
         "https://github.com/Snouzy/workout-cool/releases/tag/v1.3.3"
       ]
+    },
+    {
+      "id": "gymrun",
+      "name": "GymRun",
+      "official_url": "https://www.gymrun.app/startpage",
+      "github_url": null,
+      "platforms": [
+        "Android",
+        "Wear OS",
+        "Garmin"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "price_summary": "Google Play 可下载，含应用内购买。Garmin 商店显示可先试用，未核实具体免费项、试用时长、付费价格或绑卡要求。",
+      "prices": [],
+      "summary": "安卓健身日志，支持自定义训练、记录组数和重量；兼容手表可在训练时脱离手机记录，前后再同步。",
+      "free_tier_limits": "开发者称训练数据默认存设备本机，可本地备份与导出 CSV；云备份或健康平台共享由用户选择开启。CSV 是否在免费版开放未核实。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-14",
+      "features": {
+        "workout_routines": {
+          "value": "yes",
+          "note": "支持自定义力量、自重和有氧训练、超级组和循环训练。手表伴侣模式训练时要连接手机；独立模式是训练前后同步，不等于手表可以完全脱离手机设置。"
+        },
+        "body_tracking": {
+          "value": "yes",
+          "note": "可记录身体测量、备注和进展照片。"
+        },
+        "nutrition_log": {
+          "value": "unknown",
+          "note": "未核实独立饮食或热量摄入日志；训练消耗不是饮食记录。"
+        },
+        "self_host": {
+          "value": "unknown",
+          "note": "可导出数据，未核实可自行部署服务端。"
+        },
+        "cloud_sync": {
+          "value": "partial",
+          "note": "默认本机，用户可选 Google Drive、OneDrive 或 Dropbox 备份，并按选项与支持的健康平台共享；备份不等于训练日志实时双向同步。"
+        }
+      },
+      "sources": [
+        "https://play.google.com/store/apps/details?id=com.imperon.android.gymapp",
+        "https://apps.garmin.com/en-US/apps/a501e68d-9837-43ca-a08d-012cc85ec4db",
+        "https://www.gymrun.app/startpage/faq",
+        "https://www.gymrun.app/startpage/privacy-policy"
+      ]
     }
   ]
 }
