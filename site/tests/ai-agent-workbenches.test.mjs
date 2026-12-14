@@ -5,6 +5,7 @@ import fs from 'node:fs';
 const read = path => fs.readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
 const data = JSON.parse(read('categories/ai-agent-workbenches.json'));
 const en = {
+  ...JSON.parse(read('site/src/i18n/orca-artifacts-en.json')),
   ...JSON.parse(read('site/src/i18n/content-en.json')),
   ...JSON.parse(read('site/src/i18n/paradev-cloud-en.json')),
 };
