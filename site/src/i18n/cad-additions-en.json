@@ -1,0 +1,10 @@
+{
+  "用 Python 写尺寸和几何规则的开源三维 CAD 库。适合参数化零件和可重复生成的模型，也能用约束给装配件定位。": "An open-source 3D CAD library that uses Python to describe dimensions and geometry. Build reusable parametric parts and position assembly components with constraints.",
+  "CadQuery 本体按 Apache-2.0 免费开源；OCCT 等依赖及第三方脚本、模型有各自的许可。": "CadQuery itself is free under Apache-2.0; dependencies such as OCCT and third-party scripts or models have their own licenses.",
+  "本体是 Python 库，可另用 CQ-editor 查看和调试脚本，不等于拖拽式制图。STEP 可交换几何，STL 和 3MF 可用于切片；交换文件不保留 Python 参数和建模逻辑，需要继续改参数时保留原脚本。": "The core is a Python library; the separate CQ-editor previews and debugs scripts rather than offering drag-and-drop drafting. STEP exchanges geometry, and STL or 3MF can go to a slicer. Exchange files do not preserve Python parameters or modeling logic, so retain the original script.",
+  "可在工作平面画二维轮廓或草图，不等于原生二维工程图标注、图框和尺寸标注工作流。": "Create 2D profiles or sketches on a workplane; this is not a full drafting workflow with annotation, title blocks and dimensioned sheets.",
+  "可读入 DXF 轮廓、按层筛选，并可导出二维几何；未核实完整工程图往返保真。": "Import DXF profiles with layer filtering and export 2D geometry. Full drawing round-trip fidelity was not verified.",
+  "稳定版文档没有把 DWG 列为导入或导出格式，未核实原生 DWG。": "DWG is not listed in the stable documentation's import or export formats; native DWG support was not verified.",
+  "支持 SVG 视图投影导出；未核实直接导出带尺寸的 PDF 工程图。": "Exports projected SVG views; direct export of dimensioned PDF engineering drawings was not verified.",
+  "GitHub 发布于 2026-06-20T17:53:53Z，已换算为北京时间。": "GitHub published this release at 2026-06-20T17:53:53Z, shown here in Beijing time."
+}

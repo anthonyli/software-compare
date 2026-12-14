@@ -564,6 +564,55 @@
         "https://support.shapr3d.com/hc/en-us/articles/7873833167132-Shapr3D-Sync",
         "https://support.shapr3d.com/hc/en-us/articles/7770045712540-Shapr3D-release-updates"
       ]
+    },
+    {
+      "id": "cadquery",
+      "name": "CadQuery",
+      "official_url": "https://cadquery.readthedocs.io/en/stable/",
+      "github_url": "https://github.com/CadQuery/cadquery",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "summary": "用 Python 写尺寸和几何规则的开源三维 CAD 库。适合参数化零件和可重复生成的模型，也能用约束给装配件定位。",
+      "price_summary": "CadQuery 本体按 Apache-2.0 免费开源；OCCT 等依赖及第三方脚本、模型有各自的许可。",
+      "free_tier_limits": "本体是 Python 库，可另用 CQ-editor 查看和调试脚本，不等于拖拽式制图。STEP 可交换几何，STL 和 3MF 可用于切片；交换文件不保留 Python 参数和建模逻辑，需要继续改参数时保留原脚本。",
+      "github_stars": null,
+      "latest_release": "v2.8.0",
+      "latest_release_date": "2026-06-21 01:53",
+      "latest_release_date_note": "GitHub 发布于 2026-06-20T17:53:53Z，已换算为北京时间。",
+      "maintenance_status": null,
+      "features": {
+        "drafting_2d": {
+          "value": "partial",
+          "note": "可在工作平面画二维轮廓或草图，不等于原生二维工程图标注、图框和尺寸标注工作流。"
+        },
+        "dxf": {
+          "value": "partial",
+          "note": "可读入 DXF 轮廓、按层筛选，并可导出二维几何；未核实完整工程图往返保真。"
+        },
+        "dwg": {
+          "value": "unknown",
+          "note": "稳定版文档没有把 DWG 列为导入或导出格式，未核实原生 DWG。"
+        },
+        "vector_export": {
+          "value": "partial",
+          "note": "支持 SVG 视图投影导出；未核实直接导出带尺寸的 PDF 工程图。"
+        }
+      },
+      "sources": [
+        "https://github.com/CadQuery/cadquery/blob/v2.8.0/LICENSE",
+        "https://github.com/CadQuery/cadquery/releases/tag/v2.8.0",
+        "https://cadquery.readthedocs.io/en/stable/importexport.html",
+        "https://cadquery.readthedocs.io/en/stable/installation.html",
+        "https://cadquery.readthedocs.io/en/stable/assy.html"
+      ],
+      "collected_at": "2026-12-14"
     }
   ]
 }
