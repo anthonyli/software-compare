@@ -1028,6 +1028,109 @@
         "https://zod.github.io/brouter/users/android_quickstart.html",
         "https://brouter.de/privacypolicy.html"
       ]
+    },
+    {
+      "id": "cycle-travel",
+      "name": "cycle.travel",
+      "official_url": "https://cycle.travel/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费，未核实绑卡。"
+        },
+        {
+          "plan": "Coffee",
+          "price": "2.49",
+          "currency": "GBP",
+          "period": "month",
+          "note": "官网支持者价格；应用商店及其他渠道可能不同。"
+        },
+        {
+          "plan": "Coffee",
+          "price": "25",
+          "currency": "GBP",
+          "period": "year",
+          "note": "官网支持者价格；应用商店及其他渠道可能不同。"
+        },
+        {
+          "plan": "Cake",
+          "price": "5",
+          "currency": "GBP",
+          "period": "month",
+          "note": "官网支持者价格；应用商店及其他渠道可能不同。"
+        },
+        {
+          "plan": "Cake",
+          "price": "50",
+          "currency": "GBP",
+          "period": "year",
+          "note": "官网支持者价格；应用商店及其他渠道可能不同。"
+        },
+        {
+          "plan": "Beer",
+          "price": "9",
+          "currency": "GBP",
+          "period": "month",
+          "note": "官网支持者价格；应用商店及其他渠道可能不同。"
+        },
+        {
+          "plan": "Beer",
+          "price": "90",
+          "currency": "GBP",
+          "period": "year",
+          "note": "官网支持者价格；应用商店及其他渠道可能不同。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-14",
+      "summary": "优先选安静道路和无车小径的骑行规划器，支持网页规划与手机语音导航。",
+      "price_summary": "在支持区域内，基础规划、语音转向提示和移动端离线底图免费。官网 Coffee 支持档为 £2.49/月或 £25/年，另有更高支持档；额外地图与工具不是基础导航的必需品。",
+      "free_tier_limits": "免费账户可保存路线并在手机端读取；绑卡未核实。隐私政策称可在设置关闭路线反馈，另外可选的约 3 公里行程格上传默认关闭；不承诺完全本地。",
+      "features": {
+        "offline_maps": {
+          "value": "yes",
+          "note": "iOS 15 起、Android 8.1 起；出发前下载底图与计划路线。离线导航不等于离线算新路线；英国 OS 等授权底图不能下载。"
+        },
+        "walking_routes": {
+          "value": "unknown",
+          "note": "以骑行算路为主；未确认独立徒步模式。"
+        },
+        "cycling_routes": {
+          "value": "yes",
+          "note": "算路覆盖欧洲部分地区、美国、加拿大、墨西哥、澳大利亚及新西兰；手机可看全球底图，但不支持在中国大陆计算骑行路线。"
+        },
+        "track_recording": {
+          "value": "unknown",
+          "note": "行程格是粗略到访区域；未确认当前版本可录制并导出完整实骑轨迹。"
+        },
+        "gpx_export": {
+          "value": "yes",
+          "note": "可导出规划路线为 GPX 或 TCX；GPX 线条不是实际骑行记录，也不自带逐向提示。"
+        }
+      },
+      "sources": [
+        "https://cycle.travel/app/help",
+        "https://cycle.travel/app/help/faq",
+        "https://cycle.travel/help/route_planning/faq",
+        "https://cycle.travel/support",
+        "https://cycle.travel/about/privacy",
+        "https://cycle.travel/help/route_planning/gps"
+      ]
     }
   ]
 }
