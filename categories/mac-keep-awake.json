@@ -168,6 +168,54 @@
         "https://sindresorhus.com/lungo",
         "https://sindresorhus.com/lungo#frequently-asked-questions"
       ]
+    },
+    {
+      "id": "macos-caffeinate",
+      "name": "macOS caffeinate",
+      "official_url": "https://github.com/apple-oss-distributions/PowerManagement/blob/d415e45501842834a280930c3eed9186544a67f0/caffeinate/caffeinate.8",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "APSL-2.0",
+      "pricing_model": "系统内置免费",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-14",
+      "summary": "macOS 自带的终端防休眠命令，可定时保持电脑运行，或只在某个命令／进程运行时阻止闲置休眠。",
+      "price_summary": "随 macOS 提供，不需要额外安装、注册或付费。Apple 公布的 caffeinate 源文件按 APSL-2.0 授权，不代表 macOS 整体开源。",
+      "free_tier_limits": "不带参数时阻止电脑因闲置进入休眠，显示器仍可按系统设置熄屏。针对系统休眠的 -s 断言仅在接交流电时生效；不保证能抵消合盖或手动睡眠，也不改变锁屏设置。",
+      "features": {
+        "timed_awake": {
+          "value": "yes",
+          "note": "可按秒设定有效期；如果同时指定由它启动的命令，则以该命令运行时长为准，不用定时值。"
+        },
+        "display_sleep": {
+          "value": "yes",
+          "note": "可只阻止电脑闲置休眠，允许屏幕休眠；需要保持屏幕亮时用单独的显示器断言。"
+        },
+        "app_trigger": {
+          "value": "partial",
+          "note": "可伴随指定命令，或等待已知 PID 退出后解除；没有自动监听应用启动的规则界面。"
+        },
+        "automation": {
+          "value": "yes",
+          "note": "命令行可用于脚本，没有独立菜单栏、图形界面或原生快捷指令动作。"
+        },
+        "closed_lid": {
+          "value": "no",
+          "note": "不是独立的合盖运行工具；Apple 的默认 Mac 笔记本行为是合盖进入睡眠。"
+        }
+      },
+      "sources": [
+        "https://github.com/apple-oss-distributions/PowerManagement/blob/d415e45501842834a280930c3eed9186544a67f0/caffeinate/caffeinate.8",
+        "https://github.com/apple-oss-distributions/PowerManagement/blob/d415e45501842834a280930c3eed9186544a67f0/caffeinate/caffeinate.c",
+        "https://support.apple.com/en-euro/guide/mac-help/mh10330/27/mac/27"
+      ]
     }
   ]
 }
