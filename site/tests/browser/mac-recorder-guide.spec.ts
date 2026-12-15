@@ -86,3 +86,19 @@ test('the Mac guide exposes the built-in recorder version limits on mobile', asy
   await expect(page.locator('[data-recorder]:visible')).toHaveCount(3);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('QuickRecorder explains the default mixed track and when to split it', async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(guide);
+  const pick = page.locator('[data-recorder="quickrecorder"]');
+  await page.locator('[data-lang="zh-CN"]').click();
+  await expect(pick).toContainText('默认把麦克风混进主音轨', {useInnerText:true});
+  await expect(pick).toContainText('关闭「Record Microphone to Main Track」', {useInnerText:true});
+  await expect(pick).toContainText('只读第一条音轨', {useInnerText:true});
+  await page.locator('[data-lang="en"]').click();
+  await expect(pick).toContainText('mixes the microphone into the main track by default', {useInnerText:true});
+  await expect(pick).toContainText('turn off Record Microphone to Main Track in Settings', {useInnerText:true});
+  await expect(pick).toContainText('reads only the first audio track', {useInnerText:true});
+  await expect(pick.getByRole('link', {name:'Audio track FAQ'})).toHaveAttribute('href', 'https://github.com/lihaoyun6/QuickRecorder/blob/main/README.md#qa');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
