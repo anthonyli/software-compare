@@ -19,6 +19,9 @@ interface Props {
   description?: string;
   descriptionEn?: string;
   canonicalPath?: string;
+  /** The same page is published under canonicalPath and /en + canonicalPath. */
+  localized?: boolean;
+  noindex?: boolean;
   home?: boolean;
   /** When false, skip AdSense script (privacy/terms pages). */
   ads?: boolean;
@@ -30,13 +33,17 @@ const {
   description = ui.zh.description,
   descriptionEn = ui.en.description,
   canonicalPath = "/",
+  localized = false,
+  noindex = false,
   home = false,
   ads = true,
 } = Astro.props;
 
 const contactHref = "mailto:anthonyli1021@gmail.com";
 const publicFeedbackHref = "https://github.com/anthonyli/software-compare/issues";
-const canonical = new URL(canonicalPath, siteConfig.siteUrl).toString();
+const paths = localized ? { zh: canonicalPath, en: `/en${canonicalPath}` } : undefined;
+const english = Boolean(paths && Astro.url.pathname.startsWith("/en/"));
+const canonical = new URL(english && paths ? paths.en : canonicalPath, siteConfig.siteUrl).href;
 const socialImage = new URL("/social/compare-preview.png", siteConfig.siteUrl).toString();
 const socialImageAlt = "Compare 软件对比：免费浏览与比较，无需注册 / Free-to-use software discovery and comparison";
 const fullTitle = title.includes(siteConfig.name) || title.includes("Compare")
@@ -45,6 +52,8 @@ const fullTitle = title.includes(siteConfig.name) || title.includes("Compare")
 const fullTitleEn = (titleEn || title).includes("Compare")
   ? (titleEn || title)
   : `${titleEn || title} · Compare`;
+const pageTitle = english ? fullTitleEn : fullTitle;
+const pageDescription = english ? descriptionEn : description;
 
 const authorProducts = [
   { name: "PageOn", href: "https://pageon.cc" },
@@ -94,7 +103,8 @@ if (ungrouped.length) {
 
 <!doctype html>
 <html
-  lang={siteConfig.lang}
+  lang={english ? "en" : siteConfig.lang}
+  data-localized={localized || undefined}
   data-title-zh={fullTitle}
   data-title-en={fullTitleEn}
   data-desc-zh={description}
@@ -103,18 +113,26 @@ if (ungrouped.length) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline>
-      (function () {
-        try {
-          var l = localStorage.getItem("compare-lang");
-          if (l === "en" || l === "zh-CN") document.documentElement.lang = l;
-        } catch (e) {}
-      })();
-    </script>
-    <title>{fullTitle}</title>
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {paths && <>
+      <link rel="alternate" hreflang="zh-CN" href={new URL(paths.zh, siteConfig.siteUrl).href} />
+      <link rel="alternate" hreflang="en" href={new URL(paths.en, siteConfig.siteUrl).href} />
+    </>}
     <script is:inline>
       (function () {
         var el = document.documentElement;
+        try {
+          // A shared guide link must open in its own language, even on a return visit.
+          if (el.hasAttribute("data-localized")) {
+            localStorage.setItem("compare-lang", el.lang);
+            return;
+          }
+          var l = localStorage.getItem("compare-lang");
+          if (l === "en" || l === "zh-CN") el.lang = l;
+        } catch (e) {}
         if (el.lang === "en" && el.getAttribute("data-title-en")) {
           document.title = el.getAttribute("data-title-en") || document.title;
         }
@@ -123,13 +141,11 @@ if (ungrouped.length) {
         if (meta && desc) meta.setAttribute("content", desc);
       })();
     </script>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale" content={english ? "en_US" : "zh_CN"} />
     <meta property="og:site_name" content="Compare" />
     <meta property="og:image" content={socialImage} />
     <meta property="og:image:secure_url" content={socialImage} />
@@ -140,8 +156,8 @@ if (ungrouped.length) {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={socialImage} />
     <meta name="twitter:image:alt" content={socialImageAlt} />
-    <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/noto-sans-sc.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="generator" content={Astro.generator} />
@@ -164,7 +180,7 @@ if (ungrouped.length) {
           <a class="header-github" href="https://github.com/anthonyli/software-compare" target="_blank" rel="noopener noreferrer" aria-label="GitHub 项目仓库（新标签页）" title="GitHub" data-i18n="aria-label" data-zh="GitHub 项目仓库（新标签页）" data-en="GitHub repository (opens in a new tab)"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
           <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.68 7.68 0 0 1 8 4.14c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
         </svg></a>
-          <LangSwitch />
+          <LangSwitch paths={paths} english={english} />
           <nav class="flex shrink-0 items-center gap-2" aria-label={ui.zh.mainNav} data-i18n="aria-label" data-zh={ui.zh.mainNav} data-en={ui.en.mainNav}>
             <a class="cat-menu-btn section-link" href="/#role-workflows"><T zh="角色" en="Roles" /></a>
             <CategoryMenu groups={groups} />

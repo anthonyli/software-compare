@@ -1367,7 +1367,8 @@ html[lang="en"] .cat-mono { display: none; }
   cursor: pointer;
   line-height: 1.2;
 }
-.lang-btn[aria-pressed="true"] {
+.lang-btn[aria-pressed="true"],
+.lang-btn[aria-current="page"] {
   background: #111;
   color: #fff;
 }

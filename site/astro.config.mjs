@@ -5,7 +5,7 @@ import { siteConfig } from "./src/config.ts";
 
 export default defineConfig({
   site: siteConfig.siteUrl,
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (url) => !/^\/search\/?$/.test(new URL(url).pathname) })],
   vite: {
     plugins: [tailwindcss()],
   },

@@ -1,23 +1,35 @@
 ---
 // SPDX-License-Identifier: Apache-2.0
+interface Props {
+  paths?: { zh: string; en: string };
+  english?: boolean;
+}
+const { paths, english } = Astro.props;
 ---
 
-<div class="lang-switch" data-lang-switch>
-  <span class="sr-only">
-    <span class="t-zh">语言</span>
-    <span class="t-en">Language</span>
-  </span>
-  <button
-    type="button"
-    disabled
-    class="lang-btn"
-    data-lang="zh-CN"
-    lang="zh-CN"
-    aria-pressed="true"
-  >
-    中文
-  </button>
-  <button type="button" disabled class="lang-btn" data-lang="en" lang="en" aria-pressed="false">
-    EN
-  </button>
-</div>
+{paths ? (
+  <nav class="lang-switch" aria-label={english ? "Language" : "语言"}>
+    <a href={paths.zh} class="lang-btn" lang="zh-CN" data-lang="zh-CN" aria-current={!english ? "page" : undefined}>中文</a>
+    <a href={paths.en} class="lang-btn" lang="en" data-lang="en" aria-current={english ? "page" : undefined}>EN</a>
+  </nav>
+) : (
+  <div class="lang-switch" data-lang-switch>
+    <span class="sr-only">
+      <span class="t-zh">语言</span>
+      <span class="t-en">Language</span>
+    </span>
+    <button
+      type="button"
+      disabled
+      class="lang-btn"
+      data-lang="zh-CN"
+      lang="zh-CN"
+      aria-pressed="true"
+    >
+      中文
+    </button>
+    <button type="button" disabled class="lang-btn" data-lang="en" lang="en" aria-pressed="false">
+      EN
+    </button>
+  </div>
+)}

@@ -3,7 +3,9 @@ import FilterMenu from "../../components/FilterMenu.astro";
 import Layout from "../../layouts/Layout.astro";
 import T from "../../components/T.astro";
 import { getCategory } from "../../lib/load-data";
+import { hubPath } from "../../lib/guides";
 
+const en = Astro.url.pathname.startsWith("/en/");
 const category = getCategory("screen-recorders")!;
 const title = { zh: "Mac 免费录屏软件怎么选？", en: "Which free Mac screen recorder fits?" };
 const description = {
@@ -58,9 +60,11 @@ const picks = [
   return { ...pick, product };
 });
 ---
-<Layout title={title.zh} titleEn={title.en} description={description.zh} descriptionEn={description.en} canonicalPath="/guides/mac-free-screen-recorders/">
+<Layout localized title={title.zh} titleEn={title.en} description={description.zh} descriptionEn={description.en} canonicalPath="/guides/mac-free-screen-recorders/">
   <article class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-    <nav class="text-sm text-muted" aria-label="Breadcrumb">
+    <nav class="flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted" aria-label={en ? "Related pages" : "相关页面"}>
+      <a class="prose-link" href={(en ? "/en" : "") + hubPath}>{en ? "Free software alternatives" : "免费软件替代方案"}</a>
+      <span aria-hidden="true">/</span>
       <a class="prose-link" href={category.href}><T zh="电脑录屏软件" en="Screen recorders" /></a>
     </nav>
     <header class="my-6 max-w-3xl">
@@ -89,8 +93,8 @@ const picks = [
       </div>
     </form>
     <div class="divide-y divide-line rounded-xl border border-line bg-cream px-5 sm:px-7">
-      {picks.map(({ product, needs, use, audio, limits, version, sources }) => (
-        <section data-recorder={product.id} data-needs={needs.join(" ")} class="py-6">
+      {picks.map(({ product, needs, use, audio, limits, version, sources }, i) => (
+        <section id={`task-${i + 1}`} data-recorder={product.id} data-needs={needs.join(" ")} class="scroll-mt-44 py-6">
           <h2 class="text-2xl font-bold">{product.name}</h2>
           <p class="mt-1 text-base font-medium"><T {...use} /></p>
           <dl class="my-4 grid gap-3 leading-relaxed sm:grid-cols-[9rem_1fr] sm:gap-y-2">
@@ -110,6 +114,9 @@ const picks = [
         <button type="reset" form="guide-filters" class="btn btn-secondary btn-sm mt-3"><T zh="清除筛选" en="Clear filters" /></button>
       </div>
     </div>
+    <p class="mt-6"><a class="prose-link" href={`${en ? "/en" : ""}/guides/video-to-gif-or-mp3/`}>
+      {en ? "Already have a recording? Turn it into a GIF or MP3" : "已经录好视频？把它做成 GIF 或提取 MP3"} →
+    </a></p>
   </article>
 </Layout>
 

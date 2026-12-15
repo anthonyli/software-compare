@@ -69,7 +69,7 @@ async function readBody(request) {
 }
 const aiSources = new Set(['chatgpt', 'perplexity', 'claude', 'gemini', 'copilot', 'deepseek', 'doubao', 'kimi', 'yuanbao']);
 const selectionActions = new Set(['filtered', 'opened_product', 'visited_official']);
-const landingPath = /^\/(?:|(?:terms|privacy)\/|(?:c|guides)\/[a-z0-9-]+\/|p\/[a-z0-9-]+\/[a-z0-9-]+\/)$/;
+const landingPath = /^\/(?:|(?:terms|privacy)\/|c\/[a-z0-9-]+\/|(?:en\/)?(?:free-alternatives|guides\/[a-z0-9-]+)\/|p\/[a-z0-9-]+\/[a-z0-9-]+\/)$/;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 async function recordAiVisit(request, env, url) {
