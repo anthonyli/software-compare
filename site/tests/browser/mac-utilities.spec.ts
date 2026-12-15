@@ -46,3 +46,13 @@ test('Thaw distinguishes the macOS 14 legacy release from current platform prere
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });
+
+test('OnlySwitch separates macOS 27 icon permissions from monitoring', async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/p/mac-utilities/onlyswitch/');
+  await page.locator('[data-lang="zh-CN"]').click();
+  await expect(page.getByText('macOS 27 第一次折叠会请求辅助功能授权', {exact:false}).filter({visible:true}).first()).toBeVisible();
+  await page.locator('[data-lang="en"]').click();
+  await expect(page.getByText('the first collapse requests Accessibility access', {exact:false}).filter({visible:true}).first()).toBeVisible();
+  await expect(page.getByText('System Monitor shows CPU, GPU, memory, disk, and network usage', {exact:false}).filter({visible:true}).first()).toBeVisible();
+});
