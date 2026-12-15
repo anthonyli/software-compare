@@ -112,7 +112,7 @@
         },
         "mobile": {
           "value": "partial",
-          "note": "官方 Android 应用已停更，不代表 Android 上所有社区方案消失；社区客户端需另行评估，iOS 情况未核实。"
+          "note": "官方 Android 应用已停更。社区维护的 Syncthing-Fork 可从 F-Droid 或 researchxxl 的 GitHub 获取，不是官方客户端。F-Droid 建议 2.2.0.0（Android 6+），GitHub 已发布 v2.2.0.1。F-Droid 包名与旧官方应用不同，不能当成原应用直接升级；迁移前备份配置并核对来源。iOS 情况未核实。"
         },
         "share_link": {
           "value": "no",
@@ -132,6 +132,8 @@
         "https://github.com/syncthing/syncthing",
         "https://docs.syncthing.net/users/relaying.html",
         "https://forum.syncthing.net/t/discontinuing-syncthing-android/23002",
+        "https://f-droid.org/en/packages/com.github.catfriend1.syncthingfork/",
+        "https://github.com/researchxxl/syncthing-android/releases/tag/v2.2.0.1",
         "https://syncthing.net/downloads/"
       ]
     },
