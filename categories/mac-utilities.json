@@ -429,6 +429,49 @@
         "https://apps.apple.com/us/app/barbee-hide-menu-bar-items/id1548711022",
         "https://apps.apple.com/cn/app/barbee-hide-menu-bar-items/id1548711022"
       ]
+    },
+    {
+      "id": "onlyswitch",
+      "name": "OnlySwitch",
+      "official_url": "https://www.jacklandrin.com/work/onlyswitch/",
+      "github_url": "https://github.com/jacklandrin/OnlySwitch",
+      "platforms": [
+        "macOS"
+      ],
+      "license": "MIT",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "latest_release": "3.9.1",
+      "latest_release_date": "2026-12-13 05:19",
+      "collected_at": "2026-12-15",
+      "summary": "把防休眠、外观切换和隐藏桌面图标放进菜单栏，也能折叠菜单栏图标、查看系统负载。",
+      "price_summary": "Mac 端可从 GitHub 免费下载，源码为 MIT。",
+      "free_tier_limits": "3.9.1 需要 macOS 14 或更新，支持 Apple Silicon 和 Intel。macOS 27 的折叠依赖系统未公开接口，系统升级后可能失效。",
+      "features": {
+        "window_switch": {
+          "value": "unknown",
+          "note": "未核实提供 AltTab 式的逐窗口切换。"
+        },
+        "menu_hide": {
+          "value": "partial",
+          "note": "可折叠分隔线左侧的图标。macOS 27 第一次折叠会请求辅助功能授权，拒绝则菜单栏不变；开启后也可能隐藏部分系统图标。"
+        },
+        "menu_search": {
+          "value": "unknown",
+          "note": "未核实可按菜单栏图标名称搜索。"
+        },
+        "system_monitor": {
+          "value": "yes",
+          "note": "System Monitor 显示 CPU、GPU、内存、磁盘和网络负载，可选菜单栏指标。"
+        }
+      },
+      "sources": [
+        "https://www.jacklandrin.com/work/onlyswitch/",
+        "https://github.com/jacklandrin/OnlySwitch/blob/release_3.9.1/README.md",
+        "https://github.com/jacklandrin/OnlySwitch/releases/tag/release_3.9.1",
+        "https://github.com/jacklandrin/OnlySwitch/blob/release_3.9.1/LICENSE"
+      ]
     }
   ]
 }
