@@ -50,5 +50,16 @@
   "从 bup 历史中定位并恢复文件或目录；rsync 模式从当前镜像复制文件。": "Find and restore files or folders from bup history, or copy files from the current rsync mirror.",
   "bup 模式的可选快速检查校验数据包和索引，不会证明所有备份文件都可恢复；仍需做还原演练。": "The optional bup quick check verifies pack and index checksums. It does not prove every backed-up file can be restored; test a restore separately.",
   "GPL-2.0-or-later（KDE 应用页）": "GPL-2.0-or-later (KDE app listing)",
-  "归档页可运行完整性检查；勾选「验证数据」才会用 Borg --verify-data 完整读取备份数据，默认不勾选。只想校验时不要勾选修复；完整校验也不代替实际恢复演练。": "On the Archives page, run an integrity check. Selecting Verify Data adds Borg --verify-data to read all backed-up data; it is off by default. Leave repair off for a check only. A full check is not a substitute for a test restore."
+  "归档页可运行完整性检查；勾选「验证数据」才会用 Borg --verify-data 完整读取备份数据，默认不勾选。只想校验时不要勾选修复；完整校验也不代替实际恢复演练。": "On the Archives page, run an integrity check. Selecting Verify Data adds Borg --verify-data to read all backed-up data; it is off by default. Leave repair off for a check only. A full check is not a substitute for a test restore.",
+  "从 U 盘启动的图形化磁盘镜像工具，适合给磁盘或分区留一份镜像后做整盘恢复，不是日常增量文件备份。": "A graphical USB-bootable disk imaging tool for saving and restoring disks or partitions, rather than daily incremental file backup.",
+  "官方 ISO 可免费下载，项目以 GPL v3 发布，捐助可选。": "The official ISO is free to download. The project is released under GPL v3; donations are optional.",
+  "2.6.2 官方启动镜像未提供 ARM64 版；在 Mac 上制作启动 U 盘不代表能在 Apple Silicon Mac 上启动。整盘恢复会覆盖目标盘。": "The official 2.6.2 boot image has no ARM64 build. Creating the USB drive on a Mac does not mean it can boot an Apple Silicon Mac. Restoring a disk overwrites the target.",
+  "以磁盘或分区镜像为主，不是增量快照或去重仓库。": "Captures disk or partition images rather than incremental snapshots or a deduplicated repository.",
+  "未核实原生加密镜像仓库；网络共享鉴权不等于备份加密。": "Native encrypted image repositories were not verified; network share authentication is not backup encryption.",
+  "可将镜像放到独立本地磁盘或 SMB 共享；不将连接共享视为原生对象存储。": "Save images to a separate local disk or an SMB share; share access is not native object storage.",
+  "按需启动和运行，未核实自动清理历史镜像的保留规则。": "Boot and run on demand; automated image-retention policies were not verified.",
+  "从启动盘手动备份或恢复，不是常驻的自动调度服务。": "Back up or restore manually from the boot media; it is not an always-running scheduler.",
+  "启动后的图形界面可操作备份、恢复、验证与浏览镜像。": "The graphical live environment covers backup, restore, verification and browsing images.",
+  "可恢复磁盘或分区；Image Explorer 可从部分兼容的镜像找出单个文件，并非所有格式都能浏览。": "Restores disks or partitions. Image Explorer can recover individual files from some compatible images, not every format.",
+  "Partclone 镜像可读取校验；校验不支持 raw dd、PartImage 及 swap 镜像，不代替真实恢复演练。": "Partclone images can be read and verified. Verification does not support raw dd, PartImage or swap images and is not a substitute for a test restore."
 }

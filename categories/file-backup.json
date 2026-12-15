@@ -1032,6 +1032,68 @@
       "price_summary": "软件免费开源。由所选模式决定需安装 bup 还是 rsync；外接盘或网络存储另备。",
       "free_tier_limits": "rsync 同步会把源文件的删除反映到目标，不能当成版本备份。需要找回旧版本时选 bup，并先试恢复几个样本文件。",
       "latest_release_date_note": "日期来自 KDE Plasma 6.8.4 的 Kup 源码下载目录；各发行版上架时间可能不同。"
+    },
+    {
+      "id": "rescuezilla",
+      "name": "Rescuezilla",
+      "official_url": "https://rescuezilla.com/",
+      "github_url": "https://github.com/rescuezilla/rescuezilla",
+      "platforms": [
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "price_summary": "官方 ISO 可免费下载，项目以 GPL v3 发布，捐助可选。",
+      "free_tier_limits": "2.6.2 官方启动镜像未提供 ARM64 版；在 Mac 上制作启动 U 盘不代表能在 Apple Silicon Mac 上启动。整盘恢复会覆盖目标盘。",
+      "github_stars": null,
+      "latest_release": "2.6.2",
+      "latest_release_date": "2026-05-17 04:04",
+      "summary": "从 U 盘启动的图形化磁盘镜像工具，适合给磁盘或分区留一份镜像后做整盘恢复，不是日常增量文件备份。",
+      "features": {
+        "backup_snapshots": {
+          "value": "no",
+          "note": "以磁盘或分区镜像为主，不是增量快照或去重仓库。"
+        },
+        "backup_encryption": {
+          "value": "unknown",
+          "note": "未核实原生加密镜像仓库；网络共享鉴权不等于备份加密。"
+        },
+        "backup_destinations": {
+          "value": "yes",
+          "note": "可将镜像放到独立本地磁盘或 SMB 共享；不将连接共享视为原生对象存储。"
+        },
+        "backup_retention": {
+          "value": "unknown",
+          "note": "按需启动和运行，未核实自动清理历史镜像的保留规则。"
+        },
+        "backup_schedule": {
+          "value": "no",
+          "note": "从启动盘手动备份或恢复，不是常驻的自动调度服务。"
+        },
+        "backup_gui": {
+          "value": "yes",
+          "note": "启动后的图形界面可操作备份、恢复、验证与浏览镜像。"
+        },
+        "backup_restore": {
+          "value": "partial",
+          "note": "可恢复磁盘或分区；Image Explorer 可从部分兼容的镜像找出单个文件，并非所有格式都能浏览。"
+        },
+        "backup_verify": {
+          "value": "partial",
+          "note": "Partclone 镜像可读取校验；校验不支持 raw dd、PartImage 及 swap 镜像，不代替真实恢复演练。"
+        }
+      },
+      "sources": [
+        "https://rescuezilla.com/download",
+        "https://rescuezilla.com/help",
+        "https://github.com/rescuezilla/rescuezilla/releases/tag/2.6.2",
+        "https://github.com/rescuezilla/rescuezilla/blob/2.6.2/LICENSE",
+        "https://github.com/rescuezilla/rescuezilla/blob/2.6.2/src/apps/rescuezilla/rescuezilla/usr/lib/python3/dist-packages/rescuezilla/verify_manager.py"
+      ],
+      "maintenance_status": null,
+      "collected_at": "2026-12-15"
     }
   ]
 }

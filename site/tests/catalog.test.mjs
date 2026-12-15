@@ -83,8 +83,8 @@ test('AI navigation has exactly the three requested categories and retains local
 test('file backup distinguishes default checks, external scheduling and optional Borg encryption', () => {
  const category = categories.find(c => slug(c) === 'file-backup');
  const [restic, kopia, borg] = category.products;
- assert.deepEqual(category.products.map(p => p.id), ['restic', 'kopia', 'borgbackup', 'time-machine', 'windows-file-history', 'arq-7', 'duplicati', 'deja-dup', 'pika-backup', 'vorta', 'back-in-time', 'duplicacy', 'urbackup', 'rsnapshot', 'kup']);
- assert.deepEqual(category.products.map(p => p.features.backup_schedule.value), ['no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'yes']);
+ assert.deepEqual(category.products.map(p => p.id), ['restic', 'kopia', 'borgbackup', 'time-machine', 'windows-file-history', 'arq-7', 'duplicati', 'deja-dup', 'pika-backup', 'vorta', 'back-in-time', 'duplicacy', 'urbackup', 'rsnapshot', 'kup', 'rescuezilla']);
+ assert.deepEqual(category.products.map(p => p.features.backup_schedule.value), ['no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'no']);
  assert.match(restic.features.backup_verify.note, /默认.*--read-data/);
  assert.match(kopia.features.backup_verify.note, /默认.*--verify-files-percent=100/);
  assert.equal(borg.features.backup_encryption.value, 'partial');
@@ -235,4 +235,14 @@ test('Back In Time distinguishes file-level reuse, SSH transport and full verifi
  assert.match(p.features.backup_encryption.note, /SSH 保护传输.*不建议新建本地 gocryptfs/);
  assert.match(p.features.backup_schedule.note, /系统 cron/);
  assert.equal(p.features.backup_verify.value, 'unknown');
+});
+
+test('Rescuezilla distinguishes whole-disk imaging from daily file backup', () => {
+ const p = categories.find(c => slug(c) === 'file-backup').products.find(p => p.id === 'rescuezilla');
+ assert.equal(p.features.backup_snapshots.value, 'no');
+ assert.equal(p.features.backup_restore.value, 'partial');
+ assert.equal(p.features.backup_verify.value, 'partial');
+ assert.match(p.free_tier_limits, /未提供 ARM64.*Apple Silicon.*覆盖目标盘/);
+ assert.match(p.features.backup_verify.note, /Partclone.*raw dd.*不代替真实恢复演练/);
+ for (const line of [p.summary,p.price_summary,p.free_tier_limits,...Object.values(p.features).map(f=>f.note)]) assert(translations[line], line);
 });
