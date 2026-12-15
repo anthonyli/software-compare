@@ -117,6 +117,9 @@ if (ungrouped.length) {
     <meta name="description" content={pageDescription} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
+    {home && canonical === "https://compare.sangmu.me/" && (
+      <meta name="google-site-verification" content="C4WS_JFJKKPiRsI_5rhDNLgo5P7PG-KtjcBRadPHXHc" />
+    )}
     {paths && <>
       <link rel="alternate" hreflang="zh-CN" href={new URL(paths.zh, siteConfig.siteUrl).href} />
       <link rel="alternate" hreflang="en" href={new URL(paths.en, siteConfig.siteUrl).href} />
