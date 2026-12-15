@@ -2074,6 +2074,86 @@
           "note": "提供适配手机的网页和可安装 PWA；不把社区原生客户端算作官方应用。"
         }
       }
+    },
+    {
+      "id": "silverbullet-server",
+      "name": "SilverBullet Server",
+      "official_url": "https://silverbullet.md/",
+      "github_url": "https://github.com/silverbulletmd/silverbullet",
+      "platforms": [
+        "Web",
+        "PWA"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "price_summary": "Server 为 MIT 开源，可免费自托管；服务器、域名与备份成本另计。Desktop 和厂商托管不是本条目的免费承诺。",
+      "prices": [],
+      "free_tier_limits": "用浏览器或安装为 PWA。离线编辑需先在 HTTPS 等安全来源完成同步；普通局域网 HTTP 只支持在线使用，附件另设缓存策略。",
+      "github_stars": null,
+      "latest_release": "3.0.1",
+      "latest_release_date": "2026-11-26 19:02",
+      "summary": "把普通 Markdown 文件当作笔记库的自托管网页应用，可用标签、查询和 Space Lua 组织资料。此条目仅比较 Server。",
+      "sources": [
+        "https://docs.silverbullet.md/Administration/Server",
+        "https://docs.silverbullet.md/Features/Sync",
+        "https://docs.silverbullet.md/Administration/Server/TLS",
+        "https://docs.silverbullet.md/Administration/Server/Client%20Encryption",
+        "https://docs.silverbullet.md/Features/Collaboration",
+        "https://silverbullet.md/features",
+        "https://github.com/silverbulletmd/silverbullet/releases/tag/3.0.1"
+      ],
+      "collected_at": "2026-12-15",
+      "features": {
+        "markdown": {
+          "value": "yes",
+          "note": "笔记是服务器磁盘上的普通 Markdown 文件。"
+        },
+        "rich_text": {
+          "value": "partial",
+          "note": "Live Preview 边写边呈现格式，文件仍是 Markdown，不是独立富文本格式。"
+        },
+        "folders": {
+          "value": "yes",
+          "note": "Space 对应服务器目录，文件可放在子文件夹。"
+        },
+        "tags": {
+          "value": "yes",
+          "note": "可按 Markdown 标签分类和查询。"
+        },
+        "web_clipper": {
+          "value": "unknown",
+          "note": "官网未核实专用网页剪藏器。"
+        },
+        "sync": {
+          "value": "yes",
+          "note": "在线时在浏览器与自托管 Server 间同步；浏览器关闭或降速时不能保证后台持续同步。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "先完成初始同步，缓存的页面才可离线阅读和编辑；重连后与服务端协调。"
+        },
+        "e2e_encrypt": {
+          "value": "no",
+          "note": "可选加密浏览器缓存，不是端到端加密；服务器上的文件与浏览器本地加密不是一回事。"
+        },
+        "attachments": {
+          "value": "yes",
+          "note": "支持图片和文档等附件；是否可离线访问受独立缓存设置影响。"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "支持 plugs 和 Space Lua；3.0.1 只从 Library 载入 .plug.js 文件。"
+        },
+        "collaboration": {
+          "value": "partial",
+          "note": "多个账号可分享 Space；同文件并发按版本合并，有冲突时需处理，不等于同光标实时协作。"
+        },
+        "mobile": {
+          "value": "partial",
+          "note": "手机可用浏览器或 PWA；不把它算成原生 App。"
+        }
+      }
     }
   ]
 }

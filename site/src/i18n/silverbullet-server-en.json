@@ -1,0 +1,17 @@
+{
+  "把普通 Markdown 文件当作笔记库的自托管网页应用，可用标签、查询和 Space Lua 组织资料。此条目仅比较 Server。": "A self-hosted web app that uses ordinary Markdown files for notes, with tags, queries and Space Lua. This entry covers Server only.",
+  "Server 为 MIT 开源，可免费自托管；服务器、域名与备份成本另计。Desktop 和厂商托管不是本条目的免费承诺。": "MIT-licensed Server can be self-hosted free of software fees; hosting, domains and backups cost separately. This does not describe Desktop or managed hosting prices.",
+  "用浏览器或安装为 PWA。离线编辑需先在 HTTPS 等安全来源完成同步；普通局域网 HTTP 只支持在线使用，附件另设缓存策略。": "Use a browser or install as a PWA. Offline editing requires an initial sync on a secure origin such as HTTPS. Ordinary LAN HTTP is online-only; attachments have separate cache settings.",
+  "笔记是服务器磁盘上的普通 Markdown 文件。": "Notes are ordinary Markdown files on the server's disk.",
+  "Live Preview 边写边呈现格式，文件仍是 Markdown，不是独立富文本格式。": "Live Preview renders formatting as you type, but files remain Markdown rather than a separate rich-text format.",
+  "Space 对应服务器目录，文件可放在子文件夹。": "A Space maps to a server folder, with files in subfolders.",
+  "可按 Markdown 标签分类和查询。": "Supports organizing and querying Markdown tags.",
+  "官网未核实专用网页剪藏器。": "A dedicated web clipper was not verified.",
+  "在线时在浏览器与自托管 Server 间同步；浏览器关闭或降速时不能保证后台持续同步。": "Syncs between browser and self-hosted Server while online; ongoing background sync is not guaranteed when the browser is closed or throttled.",
+  "先完成初始同步，缓存的页面才可离线阅读和编辑；重连后与服务端协调。": "After initial sync, cached pages can be read and edited offline and reconcile with the server on reconnect.",
+  "可选加密浏览器缓存，不是端到端加密；服务器上的文件与浏览器本地加密不是一回事。": "Optional browser-cache encryption is not end-to-end encryption and does not encrypt files on the server.",
+  "支持图片和文档等附件；是否可离线访问受独立缓存设置影响。": "Supports images and documents as attachments; offline access depends on separate cache settings.",
+  "支持 plugs 和 Space Lua；3.0.1 只从 Library 载入 .plug.js 文件。": "Supports plugs and Space Lua; 3.0.1 only loads .plug.js files from Library.",
+  "多个账号可分享 Space；同文件并发按版本合并，有冲突时需处理，不等于同光标实时协作。": "Multiple accounts can share a Space. Concurrent file changes merge by version and may require conflict resolution; this is not shared-cursor editing.",
+  "手机可用浏览器或 PWA；不把它算成原生 App。": "Use a mobile browser or PWA; this does not count as a native app."
+}
