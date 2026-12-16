@@ -612,3 +612,20 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 - `rouvy`：[官方符号指南](https://brand.rouvy.com/logos/symbol)提供的浅底 RGB 图形，保留形状和配色；透明留白与白底图标容器满足最小符号尺寸及净空要求。
 
 按源图比例缩为 96 px 内的本地 WebP，不重绘或改色。仅用于指认对应产品，不暗示合作或背书。其余未核实产品继续使用站标占位。
+
+### 2026-12-17 产品标识批次
+
+- [qpdf](https://github.com/qpdf/qpdf/blob/ef1d5e746fff340928cbc8ee4dffe82074abbbc7/logo/qpdf.svg)：Jay Berkenbilt。来源、许可与转换说明见 `site/public/licenses/product-logos/qpdf/`。
+- [offline-gpx](https://github.com/Samq64/OfflineGPX/blob/f72a335d001a76d3dc1b500a6932f2fca8174390/fastlane/metadata/android/en-US/images/icon.png)：Samq64。来源、许可与转换说明见 `site/public/licenses/product-logos/offline-gpx/`。
+- [waymarked-trails](https://github.com/waymarkedtrails/waymarkedtrails-website/blob/3d91b4ea84526c7933b40b5f01c78e066d472ed1/public/img/waymarked_trails_logo.svg)：Sarah Hoffmann, upstream site header asset introduced in 13fb418. The upstream website distributes its source under GPLv3. Original SVG and COPYING retained。来源、许可与转换说明见 `site/public/licenses/product-logos/waymarked-trails/`。
+- [onlyswitch](https://github.com/jacklandrin/OnlySwitch/blob/dde524711fe4f1348fa8fbfbfd5f47292827f1bd/OnlySwitch/Assets.xcassets/AppIcon.appiconset/icon_128x128.png)：Zabriskije (upstream pull request #100)。来源、许可与转换说明见 `site/public/licenses/product-logos/onlyswitch/`。
+- [rescuezilla](https://github.com/rescuezilla/rescuezilla/blob/9977c32fc11b8788e10e40db3cd84de650311dad/src/apps/rescuezilla/rescuezilla/usr/share/pixmaps/rescuezilla.svg)：Rescuezilla contributors。来源、许可与转换说明见 `site/public/licenses/product-logos/rescuezilla/`。
+- [rnote](https://github.com/flxzt/rnote/blob/eef04cab5fcafd5eedabb0d71dab80372745d32d/crates/rnote-ui/data/icons/scalable/apps/rnote.svg)：flxzt and design feedback from bertob (upstream issue #114)。来源、许可与转换说明见 `site/public/licenses/product-logos/rnote/`。
+- [silverbullet-server](https://github.com/silverbulletmd/silverbullet/blob/5072ac870dcfdf37c5af68fe16fbd905786b1b47/client/images/logo.png)：Original mark by Zef, updated by Peter Coyne (upstream PR #177)。来源、许可与转换说明见 `site/public/licenses/product-logos/silverbullet-server/`。
+- [sqlit-tui](https://github.com/Maxteabag/sqlit/blob/e1d3a3f6623cb4f174eb2dd0feca69b4a8452e8f/assets/favorites/logo_sqlit.png)：Maxteabag / Peter, MIT, copyright 2025。来源、许可与转换说明见 `site/public/licenses/product-logos/sqlit-tui/`。
+- [cadquery](https://github.com/CadQuery/cadquery/blob/037c089c891b346ef7522dafad7cbea5d933f960/doc/_static/logo/cadquery_logo_light.svg)：CadQuery contributors。来源、许可与转换说明见 `site/public/licenses/product-logos/cadquery/`。
+- [brightintosh](https://github.com/niklasr22/BrightIntosh/blob/bab8f8fbef8831b75a1d7bcc83809b223b03843d/BrightIntosh/Assets.xcassets/LogoBordered.imageset/BrightIntosh-iOS-Default-40x40@2x.png)：Niklas Rousset。来源、许可与转换说明见 `site/public/licenses/product-logos/brightintosh/`。
+- [meetingbar](https://github.com/leits/MeetingBar/blob/c8deee4907933883ba2bd08f5f425844d5611efd/MeetingBar/Assets.xcassets/AppIcon.appiconset/128x128.png)：Miroslav Rajkovic。来源、许可与转换说明见 `site/public/licenses/product-logos/meetingbar/`。
+- [gpslogger](https://github.com/mendhak/gpslogger/blob/9d31dcd2f11f8b9c996bc295fa41cf2ede177723/gpslogger/src/main/res/mipmap-xhdpi/gpsloggericon3.png)：mendhak, GPLv2。来源、许可与转换说明见 `site/public/licenses/product-logos/gpslogger/`。
+
+仅指认对应产品。展示用无损 WebP 已在浅底 24 px 预览核对，不调整页面布局或站标占位。

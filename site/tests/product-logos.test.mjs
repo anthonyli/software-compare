@@ -65,3 +65,14 @@ test('Ghostty uses the site fallback until a reusable official product mark is c
   assert.ok(!Object.hasOwn(sources, 'ghostty'));
   assert.ok(!readdirSync(assetDir).some(file => /^ghostty\./.test(file)));
 });
+
+test('the 2026-12-17 software batch uses local WebP marks', () => {
+  const ids = ["qpdf","offline-gpx","waymarked-trails","onlyswitch","rescuezilla","rnote","silverbullet-server","sqlit-tui","cadquery","brightintosh","meetingbar","gpslogger"];
+  for (const id of ids) {
+    assert.ok(Object.hasOwn(sources, id), id);
+    assert.equal(extensionOf(id), 'webp', id);
+    assert.ok(readFileSync(new URL(id + '.webp', assetDir)).length <= 24 * 1024, id);
+    const notice = readFileSync(new URL('site/public/licenses/product-logos/' + id + '/ATTRIBUTION.txt', root), 'utf8');
+    assert.ok(notice.includes(sources[id]), id);
+  }
+});
