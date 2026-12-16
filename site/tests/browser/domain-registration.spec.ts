@@ -27,7 +27,7 @@ test('domain registrars render bilingually at desktop and mobile widths',async({
   await expect(aliyun.locator('dt a')).toHaveAttribute('href','https://wanwang.aliyun.com/help/price.html');
   await expect(aliyun.getByRole('link',{name:'计费说明'})).toHaveAttribute('href','https://help.aliyun.com/zh/dws/user-guide/redeem-a-domain-name');
   const list=page.locator(width===1280?'#matrix':'#card-list');
-  for(const id of ['cloudflare-registrar','porkbun','namecheap-domains','aliyun-domains','tencent-domains'])await expect(list.locator(`[data-product-id="${id}"]`)).toBeVisible();
+  for(const id of ['cloudflare-registrar','porkbun','namecheap-domains','aliyun-domains','tencent-domains','spaceship-domains'])await expect(list.locator(`[data-product-id="${id}"]`)).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await page.locator('[data-lang="en"]').click();await expect(page.locator('body')).toContainText('Domain registration');
   await expect(recovery.locator('h2 .t-en')).toBeVisible();
@@ -46,6 +46,9 @@ test('domain registrars render bilingually at desktop and mobile widths',async({
  for(const [id,name] of [['aliyun-domains','Alibaba Cloud Wanwang Domains'],['tencent-domains','Tencent Cloud Domains']]){
   await page.goto(`/p/domain-registration/${id}/`);await expect(page.locator('h1 .t-en')).toBeVisible();await expect(page.locator('h1 .t-en')).toHaveText(name);await expect(page).toHaveTitle(new RegExp(name));
  }
+ await page.goto('/p/domain-registration/spaceship-domains/');
+ await expect(page.locator('h1')).toContainText('Spaceship');
+ await expect(page.getByText('Standard .com: USD 9.68', {exact:false}).first()).toBeVisible();
  await page.goto('/p/domain-registration/cloudflare-registrar/');await expect(page.locator('body')).toContainText('Cloudflare authoritative DNS is mandatory');
  await expect(page.locator('body')).not.toContainText('$未知');
 });
