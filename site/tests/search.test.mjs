@@ -108,3 +108,16 @@ test('Chinese inclusion questions can put the exact product name after the verb'
   assert.deepEqual(searchCatalog(prepareSearchIndex([wise, { name: 'Wise', id: 'other-wise' }]), '有收录Wise吗？'), []);
   assert.deepEqual(searchCatalog(index, '有收录Wise吗？', 0), []);
 });
+
+test('name-first Chinese inclusion questions accept the spoken particle 嘛', () => {
+  const wise = { id: 'wise', name: 'Wise' };
+  const index = prepareSearchIndex([wise, { id: 'payoneer', name: 'Payoneer' }, { id: 'wise-helper', name: 'Wise Helper' }]);
+  for (const query of ['Wise 有收录嘛？', '这个 Wise 收录了嘛？', 'Wise 这个有收录嘛']) {
+    assert.deepEqual(searchCatalog(index, query), [wise], query);
+  }
+  for (const query of ['Wis 有收录嘛？', 'Wise 没有收录嘛？', 'Wise 和 Payoneer 有收录嘛？', 'Wise 国内版收录了嘛？']) {
+    assert.deepEqual(searchCatalog(index, query), [], query);
+  }
+  assert.deepEqual(searchCatalog(prepareSearchIndex([wise, { name: 'Wise', id: 'other-wise' }]), 'Wise 有收录嘛？'), []);
+  assert.deepEqual(searchCatalog(index, 'Wise 有收录嘛？', 0), []);
+});

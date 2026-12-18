@@ -18,6 +18,8 @@ test('product search finds familiar short names and separator variants', async (
       ['Does the catalog include Orca?', '/p/ai-agent-workbenches/orca/'],
       ['有收录Wise吗？', '/p/cross-border-transfers/wise/'],
       ['这个有收录wise嘛', '/p/cross-border-transfers/wise/'],
+      ['Wise 有收录嘛？', '/p/cross-border-transfers/wise/'],
+      ['这个 Wise 收录了嘛？', '/p/cross-border-transfers/wise/'],
       ['VS Code', '/p/code-editors/vscode/'],
     ] as const) {
       await input.fill(query);
