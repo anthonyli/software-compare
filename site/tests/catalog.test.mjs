@@ -254,6 +254,7 @@ test('cross-border account pricing stays distinct from payment gateways and merc
  assert(c.products.every(p => p.features.mor.value === 'no'));
  assert(!categories.find(category => slug(category) === 'international-payments').products.some(p => c.products.some(account => account.id === p.id)));
  assert.match(wise.features.local_details.note, /未提供本地 USD 或本地 CNY/);
+ assert.match(wise.features.local_details.note, /GBP 国际收款资料.*SWIFT 收入 USD 余额.*不是美国本地 ACH/);
  assert.deepEqual([wise.prices[0].price, wise.prices[0].currency, wise.prices[0].period], ['21', 'GBP', 'once']);
  assert.match(payoneer.price_summary, /12 个月收款低于 6,000 美元/);
  assert.equal(payoneer.prices[0].period, 'year');
