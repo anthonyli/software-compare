@@ -4,10 +4,10 @@ import fs from 'node:fs';
 const root = new URL('../../', import.meta.url);
 const read = file => JSON.parse(fs.readFileSync(new URL(file, root), 'utf8'));
 const categories = [...read('data.json').categories, ...fs.readdirSync(new URL('categories/', root)).filter(f => f.endsWith('.json')).map(f => read(`categories/${f}`))];
-const added = ['ai-assistants','image-editors','vector-graphics','photo-management','desktop-publishing','ai-coding','ai-image-workflows','animation-3d','animation-2d','compositing','database-clients','api-clients','audio-recorders','transcription-tools','fitness-training','cycling-tools','outdoor-navigation','file-backup'];
+const added = ['ai-assistants','image-editors','vector-graphics','photo-management','desktop-publishing','ai-coding','ai-image-workflows','animation-3d','animation-2d','compositing','database-clients','api-clients','audio-recorders','transcription-tools','fitness-training','cycling-tools','outdoor-navigation','file-backup','cross-border-transfers'];
 const slug = c => c.category_slug || c.id;
 const config = fs.readFileSync(new URL('site/src/config.ts', root), 'utf8');
-const translations = { ...read('site/src/i18n/transcription-tools-en.json'), ...read('site/src/i18n/content-en.json'), ...read('site/src/i18n/public-content-en.json'), ...read('site/src/i18n/catalog-license-notes-en.json'), ...read('site/src/i18n/file-backup-en.json'), ...read('site/src/i18n/cycling-tools-en.json'), ...read('site/src/i18n/fitness-training-en.json'), ...read('site/src/i18n/outdoor-navigation-en.json'), ...read('site/src/i18n/animation-2d-en.json'), ...read('site/src/i18n/database-clients-en.json'), ...read('site/src/i18n/audio-recorders-en.json') };
+const translations = { ...read('site/src/i18n/transcription-tools-en.json'), ...read('site/src/i18n/content-en.json'), ...read('site/src/i18n/public-content-en.json'), ...read('site/src/i18n/catalog-license-notes-en.json'), ...read('site/src/i18n/file-backup-en.json'), ...read('site/src/i18n/cycling-tools-en.json'), ...read('site/src/i18n/fitness-training-en.json'), ...read('site/src/i18n/outdoor-navigation-en.json'), ...read('site/src/i18n/animation-2d-en.json'), ...read('site/src/i18n/database-clients-en.json'), ...read('site/src/i18n/audio-recorders-en.json'), ...read('site/src/i18n/cross-border-transfers-en.json') };
 test('catalog category and product routes are unique', () => {
  assert.equal(new Set(categories.map(slug)).size, categories.length);
  for (const c of categories) {
@@ -245,4 +245,19 @@ test('Rescuezilla distinguishes whole-disk imaging from daily file backup', () =
  assert.match(p.free_tier_limits, /未提供 ARM64.*Apple Silicon.*覆盖目标盘/);
  assert.match(p.features.backup_verify.note, /Partclone.*raw dd.*不代替真实恢复演练/);
  for (const line of [p.summary,p.price_summary,p.free_tier_limits,...Object.values(p.features).map(f=>f.note)]) assert(translations[line], line);
+});
+
+test('cross-border account pricing stays distinct from payment gateways and merchant-of-record services', () => {
+ const c = categories.find(category => slug(category) === 'cross-border-transfers');
+ const [wise, payoneer, airwallex] = c.products;
+ assert.deepEqual(c.products.map(p => p.id), ['wise', 'payoneer', 'airwallex']);
+ assert(c.products.every(p => p.features.mor.value === 'no'));
+ assert(!categories.find(category => slug(category) === 'international-payments').products.some(p => c.products.some(account => account.id === p.id)));
+ assert.match(wise.features.local_details.note, /未提供本地 USD 或本地 CNY/);
+ assert.match(wise.features.local_details.note, /GBP 国际收款资料.*SWIFT 收入 USD 余额.*不是美国本地 ACH/);
+ assert.deepEqual([wise.prices[0].price, wise.prices[0].currency, wise.prices[0].period], ['21', 'GBP', 'once']);
+ assert.match(payoneer.price_summary, /12 个月收款低于 6,000 美元/);
+ assert.equal(payoneer.prices[0].period, 'year');
+ assert.equal(airwallex.features.cn_personal.value, 'no');
+ assert.match(airwallex.free_tier_limits, /仅适用于非中国主体/);
 });
