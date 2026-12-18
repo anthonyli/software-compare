@@ -23,6 +23,7 @@ import screenRecordersEn from "./screen-recorder-additions-en.json" with { type:
 import macUtilitiesEn from "./mac-utilities-en.json" with { type: "json" };
 import domainRegistrationEn from "./domain-registration-en.json" with { type: "json" };
 import internationalPaymentsEn from "./international-payments-en.json" with { type: "json" };
+import crossBorderTransfersEn from "./cross-border-transfers-en.json" with { type: "json" };
 import lemonMigrationEn from "./lemon-migration-en.json" with { type: "json" };
 import cliFrameworksEn from "./cli-frameworks-en.json" with { type: "json" };
 import slicersEn from "./3d-print-slicers-en.json" with { type: "json" };
@@ -52,7 +53,7 @@ export * from "./labels";
 const CONTENT = contentEn as Record<string, string>;
 // Explicit, reviewed translations keyed by the already-cleaned public text.
 // Never recover a translation using an unclean source: it may reintroduce removed material.
-const PUBLIC_CONTENT: Record<string, string> = { ...cadAdditionsEn, ...transcriptionToolsEn, ...orcaArtifactsEn, ...codeEditorsEn, ...audioEditorsEn, ...pdfToolsEn, ...publicContentEn, ...macUtilitiesEn, ...macDisplayControlsEn, ...menuBarCalendarsEn, ...macWindowLayoutsEn, ...macKeepAwakeEn, ...screenRecordersEn, ...taoShengLicenseEn, ...catalogLicenseNotesEn, ...objectStorageEn, ...paradevCloudEn, ...fileBackupEn, ...cyclingToolsEn, ...fitnessTrainingEn, ...outdoorNavigationEn, ...silverBulletServerEn, ...syncthingAndroidEn, ...gitClientsEn, ...animation2dEn, ...screenshotToolsEn, ...databaseClientsEn, ...audioRecordersEn, ...cliFrameworksEn, ...slicersEn, ...aiMemoryEn, ...internationalPaymentsEn, ...domainRegistrationEn };
+const PUBLIC_CONTENT: Record<string, string> = { ...cadAdditionsEn, ...transcriptionToolsEn, ...orcaArtifactsEn, ...codeEditorsEn, ...audioEditorsEn, ...pdfToolsEn, ...publicContentEn, ...macUtilitiesEn, ...macDisplayControlsEn, ...menuBarCalendarsEn, ...macWindowLayoutsEn, ...macKeepAwakeEn, ...screenRecordersEn, ...taoShengLicenseEn, ...catalogLicenseNotesEn, ...objectStorageEn, ...paradevCloudEn, ...fileBackupEn, ...cyclingToolsEn, ...fitnessTrainingEn, ...outdoorNavigationEn, ...silverBulletServerEn, ...syncthingAndroidEn, ...gitClientsEn, ...animation2dEn, ...screenshotToolsEn, ...databaseClientsEn, ...audioRecordersEn, ...cliFrameworksEn, ...slicersEn, ...aiMemoryEn, ...internationalPaymentsEn, ...crossBorderTransfersEn, ...domainRegistrationEn };
 
 const byZh: Record<string, string> = {};
 for (const rec of Object.values(categoryNames)) byZh[rec.zh] = rec.en;

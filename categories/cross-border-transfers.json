@@ -1,0 +1,253 @@
+{
+  "category_slug": "cross-border-transfers",
+  "category_name_zh": "跨境汇款与多币种账户",
+  "collected_at": "2026-12-18",
+  "collected_at_timezone": "Asia/Shanghai (UTC+8)",
+  "notes": "以大陆主体的跨境收付需求为主。能向大陆汇款不等于大陆主体能申请同款账户；收款资料也不等于当地银行存款账户或网站结账。费用会随主体、币种、渠道和金额变化，不是同一笔交易的总成本报价。仅核对官方资料，未开户或实测。",
+  "features": [
+    {
+      "key": "cn_personal",
+      "label": "大陆个人"
+    },
+    {
+      "key": "cn_business",
+      "label": "大陆企业申请"
+    },
+    {
+      "key": "local_details",
+      "label": "外币本地收款资料"
+    },
+    {
+      "key": "balances",
+      "label": "多币种余额与换汇"
+    },
+    {
+      "key": "mainland_routes",
+      "label": "汇入或提现到大陆"
+    },
+    {
+      "key": "marketplace",
+      "label": "平台结算收款"
+    },
+    {
+      "key": "mor",
+      "label": "法定销售方 MoR"
+    }
+  ],
+  "products": [
+    {
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "付费",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-18",
+      "id": "wise",
+      "name": "Wise",
+      "official_url": "https://wise.com/cn/business/",
+      "summary": "提供个人跨境汇款与企业多币种账户；大陆版 Wise Business 的本地收款资料与其他地区不同。",
+      "price_summary": "大陆 Wise Business 免费注册，开通可用收款资料一次性 21 英镑；汇款费视币种和路径而定，官方标示 0.58% 起。",
+      "free_tier_limits": "持有受支持币种余额免费；定价页列 AUD、CAD、EUR、GBP、HUF、NZD、PHP、SGD 的合格本地收款免费，不含 SWIFT 或电汇。费用表不是币种开通保证。",
+      "prices": [
+        {
+          "plan": "大陆企业收款资料开通",
+          "price": "21",
+          "currency": "GBP",
+          "period": "once",
+          "note": "一次性开通费，不是月费；交易另计。"
+        },
+        {
+          "plan": "合格英镑 SWIFT 收款",
+          "price": "2.16",
+          "currency": "GBP",
+          "period": "每笔",
+          "note": "须先具备对应收款资料，中转行可能另收费。"
+        }
+      ],
+      "features": {
+        "cn_personal": {
+          "value": "partial",
+          "note": "Wise 将中国列在可持有余额的地区。个人汇款、收款资料和发卡各看单独地区资格；个人账户不按企业收款账户比较。"
+        },
+        "cn_business": {
+          "value": "partial",
+          "note": "有面向中国的 Wise Business，须符合主体类型和资料审核；不要沿用英国、美国或香港的能力清单。"
+        },
+        "local_details": {
+          "value": "partial",
+          "note": "符合条件可取得 EUR、GBP 等本地资料。大陆企业版未提供本地 USD 或本地 CNY 收款资料；SWIFT 路径另核。"
+        },
+        "balances": {
+          "value": "yes",
+          "note": "持有和兑换受支持币种；以账户及即时换汇报价为准，不按可汇出币种推断可持有。"
+        },
+        "mainland_routes": {
+          "value": "partial",
+          "note": "合格个人收款可走银联、支付宝或微信；企业汇入走符合要求的大陆人民币企业银行账户。钱包路径不等于商户结账。"
+        },
+        "marketplace": {
+          "value": "partial",
+          "note": "可将合格收款资料提交给接受该账户和转账路径的平台；不保证平台接受或可用任何币种。"
+        },
+        "mor": {
+          "value": "no",
+          "note": "这里只比较汇款和账户，Wise 不是替卖家承接销售及销售税义务的 MoR。"
+        }
+      },
+      "sources": [
+        "https://wise.com/cn/pricing/business",
+        "https://wise.com/gb/blog/best-business-account-for-freelancers-in-china",
+        "https://wise.com/help/articles/2813542/where-do-i-need-to-live-to-hold-money-with-wise",
+        "https://wise.com/help/articles/2978028/how-do-i-open-account-details-to-receive-money",
+        "https://wise.com/help/articles/2955298/guide-to-cny-transfers",
+        "https://wise.com/help/articles/5ndADC6KmFdLDyaLq5kI64/how-to-send-cny-for-china-businesses",
+        "https://wise.com/help/articles/2968914/how-do-i-receive-money-from-amazon-with-wise"
+      ]
+    },
+    {
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "付费",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-18",
+      "id": "payoneer",
+      "name": "Payoneer",
+      "official_url": "https://www.payoneer.com/zh-hans/freelancer/",
+      "summary": "派安盈面向自由职业者、企业和跨境卖家，支持符合条件的平台结算、外币收款及银行提现，不是个人亲友汇款产品。",
+      "price_summary": "标准账户年费 29.95 美元，适用于定价页所列连续 12 个月收款低于 6,000 美元或等值金额的账户；以注册及账户内费用表为准。",
+      "free_tier_limits": "从其他 Payoneer 用户余额收款可免该项手续费，不代表平台结算、换汇或提取免费。卡片年费和账户年费是两项；部分账户有单独年度计划。",
+      "prices": [
+        {
+          "plan": "条件式标准账户年费",
+          "price": "29.95",
+          "currency": "USD",
+          "period": "year",
+          "note": "具体账户适用年费、年度计划或其他费用，以开户提示及账户费用表为准。"
+        }
+      ],
+      "features": {
+        "cn_personal": {
+          "value": "partial",
+          "note": "有大陆个人申请指引，面向真实跨境经营或自由职业业务，须验证身份，不是无商业用途的个人汇款账户。"
+        },
+        "cn_business": {
+          "value": "partial",
+          "note": "提供大陆公司账户及指定外贸收结汇路径，申请和收款方类型受具体方案与审核约束。"
+        },
+        "local_details": {
+          "value": "partial",
+          "note": "合格账户可取得部分币种的本地收款资料，例如美元 ACH 或英镑本地转账。收款来源、网络和币种以账户显示为准。"
+        },
+        "balances": {
+          "value": "yes",
+          "note": "管理受支持的外币余额，可在已开通币种间换汇；汇率和费用按账户报价。"
+        },
+        "mainland_routes": {
+          "value": "partial",
+          "note": "可按资格提取到已绑定且审核通过的大陆银行账户；适用币种、费用及所需文件依交易路径。"
+        },
+        "marketplace": {
+          "value": "yes",
+          "note": "可连接支持 Payoneer 的电商及自由职业平台收取结算，平台可收取自己的费用。"
+        },
+        "mor": {
+          "value": "no",
+          "note": "本条目是收款账户。收款请求或平台结算不是替卖家承担销售税的 MoR 服务。"
+        }
+      },
+      "sources": [
+        "https://www.payoneer.com/zh-hans/about/pricing/",
+        "https://www.payoneer.com/receiving-accounts/",
+        "https://www.payoneer.com/zh-hans/resources/how-to-use-payoneer/how-to-register-an-individual-account/",
+        "https://www.payoneer.com/zh-hans/b2b/",
+        "https://www.payoneer.com/zh-hans/resources/how-to-use-payoneer/how-to-add-multiple-partners-to-one-payoneer-account-zh-hans/"
+      ]
+    },
+    {
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "付费",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-18",
+      "id": "airwallex",
+      "name": "Airwallex",
+      "official_url": "https://www.airwallex.com/cn/pricing",
+      "summary": "空中云汇全球企业账户提供企业多币种收款、资金管理、换汇和付款；不把单独的全球收单服务或海外主体权益算入大陆账户。",
+      "price_summary": "中国大陆定价页：Explore 无月费，Accelerate 每企业主体每月 2,499 元起；换汇与转账等仍可能收费。Grow 暂未在大陆开放。",
+      "free_tier_limits": "Explore 的零订阅费不等于零交易费。中国定价页将列出的全球支出管理、全球收单及指定会计集成注明仅适用于非中国主体。",
+      "prices": [
+        {
+          "plan": "Explore 基础版订阅",
+          "price": "0",
+          "currency": "CNY",
+          "period": "month",
+          "note": "换汇、转账及其他交易费用另计。"
+        },
+        {
+          "plan": "Accelerate 加速版订阅",
+          "price": "2499",
+          "currency": "CNY",
+          "period": "month",
+          "note": "起步价，按单个企业主体计费；以适用报价为准。"
+        }
+      ],
+      "features": {
+        "cn_personal": {
+          "value": "no",
+          "note": "这是企业账户，不提供面向非经营个人的汇款账户。已注册的个体经营者可查看企业申请要求。"
+        },
+        "cn_business": {
+          "value": "partial",
+          "note": "大陆申请指南列出公司、合伙和个体经营主体，需要营业执照及身份等资料审核，获批不代表所有产品均可开通。"
+        },
+        "local_details": {
+          "value": "partial",
+          "note": "全球企业账户支持收取和管理多种币种；本地账户资料与 SWIFT 路径须按具体币种、区域和企业资格查。"
+        },
+        "balances": {
+          "value": "yes",
+          "note": "企业账户管理受支持的多币种余额并可换汇；实际汇率和交易费用以适用报价为准。"
+        },
+        "mainland_routes": {
+          "value": "partial",
+          "note": "官方区分 SWIFT 与本地 CNY。后者需要对应资格、开通及申报资料，不代表任意大陆账户均可接收。"
+        },
+        "marketplace": {
+          "value": "partial",
+          "note": "符合条件的全球账户资料可用于支持的平台结算，需分别核对平台接受的地区、主体和账户类型。"
+        },
+        "mor": {
+          "value": "no",
+          "note": "本条目仅比较全球企业账户，不把单独的收单和税务工具当作 MoR。"
+        }
+      },
+      "sources": [
+        "https://www.airwallex.com/cn/pricing",
+        "https://www.airwallex.com/global/business-account/borderless-cash",
+        "https://help.airwallex.com/hc/en-gb/articles/900001756926-Apply-for-an-Airwallex-account-businesses-registered-in-mainland-China",
+        "https://help.airwallex.com/hc/en-gb/articles/4633986370447-Guide-to-making-payments-to-China",
+        "https://help.airwallex.com/hc/en-gb/articles/13917985506959-How-to-Link-Your-Airwallex-Global-Account-to-Amazon"
+      ]
+    }
+  ]
+}
