@@ -50,6 +50,8 @@ const SCROLLING_CAPTURE_QUERIES = new Set([
 function includedProductQuestion(normalized) {
   const chineseName = normalized.match(/^(?:这个\s*)?(.+?)\s*(?:这个\s*)?(?:有没有收录|有收录(?:吗|么|不)?|收录了(?:吗|么|不)?)\s*\??$/u)?.[1].trim() || '';
   if (chineseName) return chineseName;
+  const postposedName = normalized.match(/^(?:这个\s*)?有收录\s*(.+?)\s*(?:吗|嘛|么)\s*\??$/u)?.[1].trim() || '';
+  if (postposedName) return postposedName;
   const english = normalized.match(/^is (.+?) (?:listed|included)(?: (?:in|on) (?:the|this) (?:catalog|site))?\s*\??$/u)
     || normalized.match(/^is (.+?) in (?:the|this) catalog\s*\??$/u)
     || normalized.match(/^does (?:the|this) (?:catalog|site) (?:list|include) (.+?)\s*\??$/u);
