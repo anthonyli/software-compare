@@ -95,3 +95,16 @@ test('explicit inclusion questions fall back to one exact product without guessi
   assert.equal(find('Orca')[0], 'orca');
   assert.deepEqual(searchCatalog(unique, 'Tailscale 这个有收录吗', 0), []);
 });
+
+test('Chinese inclusion questions can put the exact product name after the verb', () => {
+  const wise = { id: 'wise', name: 'Wise' };
+  const index = prepareSearchIndex([wise, { id: 'payoneer', name: 'Payoneer' }, { id: 'wise-helper', name: 'Wise Helper' }]);
+  for (const query of ['有收录Wise吗？', '这个有收录 Ｗｉｓｅ 嘛？', '有收录wise么', 'Wise 有收录吗？']) {
+    assert.deepEqual(searchCatalog(index, query), [wise], query);
+  }
+  for (const query of ['有收录Wis吗？', '没有收录Wise吗？', '有收录Wise和Payoneer吗？', '有收录Wise国内版吗？']) {
+    assert.deepEqual(searchCatalog(index, query), [], query);
+  }
+  assert.deepEqual(searchCatalog(prepareSearchIndex([wise, { name: 'Wise', id: 'other-wise' }]), '有收录Wise吗？'), []);
+  assert.deepEqual(searchCatalog(index, '有收录Wise吗？', 0), []);
+});
