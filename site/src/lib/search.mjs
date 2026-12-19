@@ -48,7 +48,7 @@ const SCROLLING_CAPTURE_QUERIES = new Set([
 
 // Only handle explicit inclusion questions, and only after normal search misses.
 function includedProductQuestion(normalized) {
-  const chineseName = normalized.match(/^(?:这个\s*)?(.+?)\s*(?:这个\s*)?(?:有没有收录|有收录(?:吗|么|不)?|收录了(?:吗|么|不)?)\s*\??$/u)?.[1].trim() || '';
+  const chineseName = normalized.match(/^(?:这个\s*)?(.+?)\s*(?:这个\s*)?(?:有没有收录|有收录(?:吗|嘛|么|不)?|收录了(?:吗|嘛|么|不)?)\s*\??$/u)?.[1].trim() || '';
   if (chineseName) return chineseName;
   const postposedName = normalized.match(/^(?:这个\s*)?有收录\s*(.+?)\s*(?:吗|嘛|么)\s*\??$/u)?.[1].trim() || '';
   if (postposedName) return postposedName;
