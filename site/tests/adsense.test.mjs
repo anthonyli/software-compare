@@ -67,8 +67,11 @@ test("AdSense components gate on config and label ads", () => {
   assert.match(adsTxt, /adsTxtBody/);
   assert.match(category, /<AdSlot/);
   assert.match(product, /<AdSlot/);
-  assert.match(privacy, /ads=\{false\}/);
-  assert.match(terms, /ads=\{false\}/);
+  for (const page of ["404", "search", "workflows/index", "privacy", "terms"]) {
+    const source = file(`../src/pages/${page}.astro`);
+    assert.match(source, /<Layout\b[^>]*\bads=\{false\}/, page);
+    assert.doesNotMatch(source, /<AdSlot\b/, page);
+  }
   assert.match(privacy, /Google AdSense/);
   assert.match(privacy, /pagead2\.googlesyndication\.com/);
   assert.match(terms, /Google AdSense/);

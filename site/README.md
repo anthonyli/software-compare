@@ -94,7 +94,7 @@ D1 继续复用原数据库，已有票数保留；Cookie 属于各自域名，�
 `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=…`。
 未配置时不加载广告脚本，也不生成 `/ads.txt`。
 
-可选：在 AdSense 创建展示广告单元，把广告位数字 ID 写入 GitHub Variable `PUBLIC_ADSENSE_SLOT_INLINE`；分类页与产品页底部会渲染标注「广告」的单元。也可只依赖 Client，在 AdSense 控制台开启自动广告。隐私说明与使用条款页不加载广告脚本。
+可选：在 AdSense 创建展示广告单元，把广告位数字 ID 写入 GitHub Variable `PUBLIC_ADSENSE_SLOT_INLINE`；分类页与产品页底部会渲染标注「广告」的单元。也可只依赖 Client，在 AdSense 控制台开启自动广告。404、搜索、角色目录、隐私说明和使用条款页不加载广告脚本。
 
 ## 每日 GitHub 同步
 
