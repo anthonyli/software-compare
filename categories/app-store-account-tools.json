@@ -1,0 +1,165 @@
+{
+  "category_slug": "app-store-account-tools",
+  "category_name_zh": "App Store 账号工具",
+  "collected_at": "2026-12-22",
+  "timezone": "Asia/Shanghai (UTC+8)",
+  "notes": "切换店面、切换系统账号和下载应用包不是同一件事。偶尔切换可直接使用苹果系统商店的退出和登录，不必交出主力账号凭据。",
+  "features": [
+    {
+      "key": "system_switch",
+      "label": "切换系统商店账号"
+    },
+    {
+      "key": "saved_accounts",
+      "label": "图形界面管理多个账号"
+    },
+    {
+      "key": "storefront_browse",
+      "label": "不切系统账号浏览其他店面"
+    },
+    {
+      "key": "package_download",
+      "label": "下载应用包"
+    }
+  ],
+  "products": [
+    {
+      "id": "storeswitch",
+      "name": "StoreSwitch",
+      "official_url": "https://github.com/jackljp/StoreSwitch",
+      "github_url": "https://github.com/jackljp/StoreSwitch",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "price_summary": "工具本身免费开源；不包含付费应用或订阅。",
+      "prices": [],
+      "latest_release": "v0.2.1",
+      "latest_release_date": null,
+      "maintenance_status": "活跃",
+      "archived": false,
+      "collected_at": "2026-12-22",
+      "verified_at": "2026-12-22",
+      "summary": "原生 Mac 工具，在多个 Apple ID 之间切换系统 App Store 登录，不影响 iCloud 主账号。",
+      "free_tier_limits": "macOS 15+，支持 Apple Silicon 和 Intel。项目说明凭据保存于本机钥匙串；需辅助功能与自动化权限，验证码、条款及安全核验由用户处理。官方公开构建未获 Apple 公证。",
+      "features": {
+        "system_switch": {
+          "value": "yes",
+          "note": "自动退出并填写目标账号；不切换 iCloud。"
+        },
+        "saved_accounts": {
+          "value": "yes",
+          "note": "可保存多组账号，并加上地区和备注。"
+        },
+        "storefront_browse": {
+          "value": "no",
+          "note": "通过切换系统商店登录来换账号，不是独立商店客户端。"
+        },
+        "package_download": {
+          "value": "no",
+          "note": "工具只做账号切换；应用由 Apple 的 App Store 下载。"
+        }
+      },
+      "sources": [
+        "https://github.com/jackljp/StoreSwitch",
+        "https://github.com/jackljp/StoreSwitch/releases/tag/v0.2.1",
+        "https://support.apple.com/zh-cn/guide/app-store/fir6253293d/mac"
+      ]
+    },
+    {
+      "id": "asspp",
+      "name": "Asspp",
+      "official_url": "https://github.com/Lakr233/Asspp",
+      "github_url": "https://github.com/Lakr233/Asspp",
+      "platforms": [
+        "macOS",
+        "iOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "price_summary": "工具本身免费开源；不包含付费应用或订阅。",
+      "prices": [],
+      "latest_release": "4.2.2",
+      "latest_release_date": null,
+      "maintenance_status": "已归档",
+      "archived": true,
+      "collected_at": "2026-12-22",
+      "verified_at": "2026-12-22",
+      "summary": "在独立客户端里管理多个 Apple ID、跨区浏览 App Store 和下载应用包，系统 App Store 登录保持不变。",
+      "free_tier_limits": "原项目于 2026-11-18 归档。要求 macOS 15+ 或 iOS 17+；官方 iOS 发行包未签名。作者明确建议不要登录主力 Apple ID。",
+      "features": {
+        "system_switch": {
+          "value": "no",
+          "note": "账号由 Asspp 自己管理，系统商店账号不变。"
+        },
+        "saved_accounts": {
+          "value": "yes",
+          "note": "在客户端中添加与选择多个账号。"
+        },
+        "storefront_browse": {
+          "value": "yes",
+          "note": "可浏览不同国家或地区的商店；能浏览不代表可以下载。"
+        },
+        "package_download": {
+          "value": "yes",
+          "note": "支持下载应用包；下载不等于系统安装。"
+        }
+      },
+      "sources": [
+        "https://github.com/Lakr233/Asspp",
+        "https://github.com/Lakr233/Asspp/releases/tag/4.2.2",
+        "https://github.com/Lakr233/Asspp/blob/main/Resources/i18n/zh-Hans/README.md"
+      ]
+    },
+    {
+      "id": "ipatool",
+      "name": "IPATool",
+      "official_url": "https://github.com/majd/ipatool",
+      "github_url": "https://github.com/majd/ipatool",
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows",
+        "iOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "price_summary": "工具本身免费开源；不包含付费应用或订阅。",
+      "prices": [],
+      "latest_release": "v2.8.3",
+      "latest_release_date": null,
+      "maintenance_status": "活跃",
+      "archived": false,
+      "collected_at": "2026-12-22",
+      "verified_at": "2026-12-22",
+      "summary": "命令行工具，用于查询 App Store 和下载当前账号可取得的应用包；不是系统商店账号切换器。",
+      "free_tier_limits": "需要已启用 App Store 的 Apple 账户。项目列出 macOS、Linux、Windows 和 iOS；具体发行包和运行环境以官方说明为准。",
+      "features": {
+        "system_switch": {
+          "value": "no",
+          "note": "使用命令行自己的登录状态，不操作系统 App Store 界面。"
+        },
+        "saved_accounts": {
+          "value": "no",
+          "note": "只有命令行接口，不是图形化账号管理器。"
+        },
+        "storefront_browse": {
+          "value": "unknown",
+          "note": "官方文档确认可搜索 App Store，未核实独立的多地区浏览选择器。"
+        },
+        "package_download": {
+          "value": "yes",
+          "note": "可下载 App Store 的 IPA 或 macOS PKG 包，未包含安装流程。"
+        }
+      },
+      "sources": [
+        "https://github.com/majd/ipatool",
+        "https://github.com/majd/ipatool/releases/tag/v2.8.3"
+      ]
+    }
+  ]
+}
