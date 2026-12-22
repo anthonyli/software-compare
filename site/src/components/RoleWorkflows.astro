@@ -1,0 +1,29 @@
+---
+// SPDX-License-Identifier: Apache-2.0
+import T from "./T.astro";
+import RoleGrid from "./RoleGrid.astro";
+import { roleWorkflows } from "../lib/role-workflows";
+
+const featured = [
+  "indie-developer", "content-creator", "visual-designer", "educator",
+  "podcaster", "data-analyst", "photographer", "mobile-developer",
+  "ai-developer", "researcher", "site-operator", "field-guide",
+];
+const roles = featured.map((slug) => roleWorkflows.find((role) => role.slug === slug)!);
+---
+<section id="role-workflows" class="mx-auto max-w-6xl scroll-mt-32 px-4 pb-8 pt-9 sm:px-5" aria-labelledby="role-workflows-title">
+  <div class="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+    <h2 id="role-workflows-title" class="text-2xl font-extrabold tracking-tight"><T zh="按角色找工具" en="Find tools for your workflow" /></h2>
+    <a class="text-sm font-semibold underline underline-offset-4" href="/workflows/"><T zh={`查看全部 ${roleWorkflows.length} 个角色 →`} en={`Browse all ${roleWorkflows.length} roles →`} /></a>
+  </div>
+  <RoleGrid roles={roles} />
+</section>
+
+<style>
+  @media (width < 640px) {
+    #role-workflows :global([data-role]:nth-child(n+4)) { display: none; }
+  }
+  @media (640px <= width < 1024px) {
+    #role-workflows :global([data-role]:nth-child(n+7)) { display: none; }
+  }
+</style>

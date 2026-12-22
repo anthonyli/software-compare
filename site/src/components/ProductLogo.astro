@@ -1,0 +1,58 @@
+---
+// SPDX-License-Identifier: Apache-2.0
+import CompareMark from "./CompareMark.astro";
+import sources from "../lib/product-logo-sources.json";
+import originalPng from "../lib/product-logo-original-png.json";
+
+interface Props {
+  id: string;
+  size?: 24 | 28 | 44;
+}
+
+const { id, size = 24 } = Astro.props;
+const verified = /^[a-z0-9-]+$/.test(id) && Object.hasOwn(sources, id);
+const verifiedSizes = { 24: 32, 28: 40, 44: 64 } as const;
+const displaySize = verified ? verifiedSizes[size] : size;
+// Memos specifies its compact mark for images at 32px or smaller.
+const memosRegular = id === "memos" && (displaySize - 2) * 0.82 > 32;
+const src = !verified ? null : memosRegular
+  ? "/product-logo-variants/memos-regular.webp"
+  : `/product-logos/${id}.${Object.hasOwn(originalPng, id) ? "png" : "webp"}`;
+---
+<span
+  class="product-logo"
+  data-product-logo={src ? "verified" : "placeholder"}
+  aria-hidden="true"
+  style={`--product-logo-size: ${displaySize}px`}
+>
+  {src
+    ? <img src={src} alt="" width={displaySize} height={displaySize} loading="eager" decoding="async" />
+    : <CompareMark class="product-logo-mark" />}
+</span>
+
+<style>
+  .product-logo {
+    display: inline-grid;
+    width: var(--product-logo-size);
+    height: var(--product-logo-size);
+    flex: 0 0 var(--product-logo-size);
+    place-items: center;
+    border: 1px solid var(--color-line);
+    border-radius: 24%;
+    background: #fff;
+    vertical-align: middle;
+    overflow: hidden;
+  }
+  .product-logo :global(.product-logo-mark) {
+    display: block;
+    width: 66%;
+    height: 66%;
+    color: var(--color-muted);
+  }
+  img {
+    display: block;
+    width: 82%;
+    height: 82%;
+    object-fit: contain;
+  }
+</style>

@@ -1,0 +1,316 @@
+{
+  "category_slug": "object-storage",
+  "category_name_zh": "对象存储",
+  "collected_at": "2026-12-11",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "这里比较存储、API 请求和公网出站三笔账。GB 是十进制，GiB 是二进制（1 GiB ≈ 1.074 GB）；各家的免费量或订阅额度不能直接相加。标价为美元，未实测上传、下载或开户。",
+  "features": [
+    {
+      "key": "s3_compat",
+      "label": "S3 API 兼容"
+    },
+    {
+      "key": "included_storage",
+      "label": "包含存储"
+    },
+    {
+      "key": "public_egress",
+      "label": "公网出站优惠"
+    },
+    {
+      "key": "request_fees",
+      "label": "请求计费"
+    },
+    {
+      "key": "cold_tier",
+      "label": "同产品低频层"
+    }
+  ],
+  "products": [
+    {
+      "id": "cloudflare-r2",
+      "name": "Cloudflare R2",
+      "official_url": "https://developers.cloudflare.com/r2/",
+      "platforms": [
+        "Web"
+      ],
+      "github_url": null,
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "summary": "面向网页素材、下载文件等场景的托管对象存储；可通过 S3 兼容 API 或 Workers 绑定访问。",
+      "price_summary": "以 Standard 为准：截至 2026-12-11，按量存储每 GB·月 0.015 美元；之后分批调至 0.0185 美元。公网出站免费，请求单独计量。",
+      "prices": [
+        {
+          "plan": "Standard",
+          "price": "0.015",
+          "currency": "USD",
+          "period": "GB·月",
+          "note": "2027-01-01 起新订或重订按量套餐改为 0.0185 美元；已存在的按量套餐从 2027-03-15 改价。合同客户按原合同执行至续约。"
+        }
+      ],
+      "free_tier_limits": "Standard 每月含 10 GB·月存储、100 万 A 类和 1,000 万 B 类请求。后台须完成订阅开通；通过 CLI 开通要求邮箱已验证，账单资料已有付款方式。未实测后台各地区的付款选项。",
+      "features": {
+        "s3_compat": {
+          "value": "partial",
+          "note": "可使用 S3 兼容 SDK，但部分 AWS S3 操作及参数未实现。"
+        },
+        "included_storage": {
+          "value": "yes",
+          "note": "10 GB·月仅限 Standard；按存储量与存储时间计量。"
+        },
+        "public_egress": {
+          "value": "yes",
+          "note": "R2 不收公网出站费；配套服务、请求或低频层读取可另外收费。"
+        },
+        "request_fees": {
+          "value": "yes",
+          "note": "Standard 超出免费量：A 类每百万次 4.50 美元，B 类每百万次 0.36 美元。"
+        },
+        "cold_tier": {
+          "value": "yes",
+          "note": "Infrequent Access 不享 Standard 免费额度，另有读取费和 30 天最短存储计费。"
+        }
+      },
+      "sources": [
+        "https://developers.cloudflare.com/r2/pricing/",
+        "https://developers.cloudflare.com/r2/get-started/",
+        "https://developers.cloudflare.com/r2/api/s3/api/",
+        "https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/",
+        "https://developers.cloudflare.com/changelog/post/2026-11-25-activate-pay-as-you-go-cli-mcp/"
+      ]
+    },
+    {
+      "id": "backblaze-b2",
+      "name": "Backblaze B2",
+      "official_url": "https://www.backblaze.com/cloud-storage",
+      "platforms": [
+        "Web"
+      ],
+      "github_url": null,
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "summary": "适合备份和应用素材的托管对象存储；这里比较按量版，不是容量合同或 B2 Overdrive。",
+      "price_summary": "按量存储每 TB／30 天 6.95 美元，前 10 GB 存储免费。超出直接出站免费额度后，每 GB 0.01 美元。",
+      "prices": [
+        {
+          "plan": "B2 Pay-as-you-go",
+          "price": "6.95",
+          "currency": "USD",
+          "period": "TB·30 天",
+          "note": "十进制计量，1 TB = 1,000 GB；出站和 D 类请求另计。"
+        }
+      ],
+      "free_tier_limits": "前 10 GB 存储免费；直接出站免费量为月均存储的 3 倍。S3 注册入口无需信用卡；首个公开桶需验证邮箱，并已有付款记录，或用信用卡支付一笔计入账户余额的小额款项。",
+      "features": {
+        "s3_compat": {
+          "value": "partial",
+          "note": "兼容常见 S3 对象操作；应用密钥管理使用原生 API，不是 S3 API。"
+        },
+        "included_storage": {
+          "value": "yes",
+          "note": "按量版前 10 GB 存储免费。"
+        },
+        "public_egress": {
+          "value": "partial",
+          "note": "直接出站在每月 3 倍月均存储内免费，超额每 GB 0.01 美元；符合条件的合作方路线另计。"
+        },
+        "request_fees": {
+          "value": "partial",
+          "note": "按量版 A／B／C 类免费；D 类每天前 2,500 次免费，之后每 10,000 次 0.004 美元。"
+        },
+        "cold_tier": {
+          "value": "no",
+          "note": "此处比较始终在线的 B2 按量存储，不包含其它 Backblaze 产品。"
+        }
+      },
+      "sources": [
+        "https://www.backblaze.com/cloud-storage/pricing",
+        "https://www.backblaze.com/docs/cloud-storage-s3-compatible-api",
+        "https://www.backblaze.com/docs/cloud-storage-native-api",
+        "https://www.backblaze.com/apidocs/introduction-to-the-s3-compatible-api",
+        "https://www.backblaze.com/sign-up/s3",
+        "https://www.backblaze.com/docs/cloud-storage-create-and-manage-buckets#create-a-bucket"
+      ]
+    },
+    {
+      "id": "digitalocean-spaces",
+      "name": "DigitalOcean Spaces",
+      "official_url": "https://docs.digitalocean.com/products/spaces/",
+      "platforms": [
+        "Web"
+      ],
+      "github_url": null,
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "订阅",
+      "summary": "带可选内置 CDN 的托管对象存储；这里比较 Standard，Cold Storage 另计。",
+      "price_summary": "Standard 基础费 5 美元/月，包含跨桶共享的 250 GiB 存储和 1,024 GiB 出站；超额按 GiB 计费。",
+      "prices": [
+        {
+          "plan": "Spaces Standard",
+          "price": "5",
+          "currency": "USD",
+          "period": "月",
+          "note": "超额存储每 GiB·月 0.02 美元；超额出站每 GiB 0.01 美元。基础费从创建首个桶起算。"
+        }
+      ],
+      "free_tier_limits": "无常设免费档；250 GiB 存储与 1,024 GiB 出站属于付费订阅。创建资源前需有有效付款方式；官方文档列出支付宝（0 美元授权验证），未实测各地区及账户可用性。",
+      "features": {
+        "s3_compat": {
+          "value": "partial",
+          "note": "支持 S3 兼容工具和 SDK，AWS S3 功能仅部分兼容。"
+        },
+        "included_storage": {
+          "value": "paid",
+          "note": "订阅内含 250 GiB，多个桶共享；不是免费档。"
+        },
+        "public_egress": {
+          "value": "partial",
+          "note": "订阅内含 1,024 GiB 出站；CDN 与源站流量共用额度，不是无限免费。部分 Droplet 路线和经 VPC 本地 DNS 的私网请求不计入。"
+        },
+        "request_fees": {
+          "value": "unknown",
+          "note": "Standard 官方定价页未列单独的 API 调用费；这不代表没有技术限流。"
+        },
+        "cold_tier": {
+          "value": "yes",
+          "note": "另有按存储和读取计量的 Cold Storage；不包含在此 Standard 价格内。"
+        }
+      },
+      "sources": [
+        "https://docs.digitalocean.com/products/spaces/details/pricing/",
+        "https://docs.digitalocean.com/products/spaces/reference/s3-compatibility/",
+        "https://docs.digitalocean.com/products/spaces/details/limits/",
+        "https://docs.digitalocean.com/platform/billing/manage-payment-methods/#adding-a-payment-method"
+      ]
+    },
+    {
+      "id": "wasabi",
+      "name": "Wasabi Hot Cloud Storage",
+      "official_url": "https://wasabi.com/pricing",
+      "platforms": [
+        "Web"
+      ],
+      "github_url": null,
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "按量付费",
+      "summary": "适合长期保存且按需恢复的 S3 兼容对象存储；短期中转和持续高下载量要先核算。",
+      "price_summary": "直购 Pay-Go 为 7.99 美元/TiB·月。付费账户的活跃存储按至少 1 TB（1 TiB）起计，即使没有活跃对象也一样。对象未满 90 天删除的费用在最低月费之外另计；未启用版本控制的桶中，覆盖旧对象也可能产生该项费用。",
+      "prices": [
+        {
+          "plan": "Wasabi Pay-Go",
+          "price": "7.99",
+          "currency": "USD",
+          "period": "TiB·月",
+          "note": "Wasabi 账单写作 1 TB，实际为 1 TiB = 1,024 GiB，约 1.10 个十进制 TB。这里不包含预购容量合约、税费或可选服务。"
+        }
+      ],
+      "free_tier_limits": "有 30 天免信用卡试用，不是常设免费档。试用容量和下载受限；试用不能公开桶或对象，付费后也只有部分账号能开启公开访问。未实测区域或账户资格。",
+      "features": {
+        "s3_compat": {
+          "value": "partial",
+          "note": "支持 S3 工具，需换成 Wasabi endpoint；不等同于 AWS 全部能力，官方明确不支持 CloudWatch 桶指标。"
+        },
+        "included_storage": {
+          "value": "no",
+          "note": "1 TB 是起计门槛，不是长期免费额度。"
+        },
+        "public_egress": {
+          "value": "partial",
+          "note": "标准按量版不单收出站费，但免费政策要求月出站不高于活跃存储量；持续超出指引可能被限制或暂停，不是无限出站。"
+        },
+        "request_fees": {
+          "value": "partial",
+          "note": "常规 API 请求按免费合理使用政策处理；不等于高请求量用途无限制。"
+        },
+        "cold_tier": {
+          "value": "no",
+          "note": "当前 S3 服务只提供一种类似 S3 Standard 的存储类别，无同产品低频层。"
+        }
+      },
+      "sources": [
+        "https://wasabi.com/pricing/faq",
+        "https://docs.wasabi.com/docs/may-2026-wasabi-pricing",
+        "https://docs.wasabi.com/docs/signing-up-for-wasabi",
+        "https://docs.wasabi.com/docs/trial-data-limit",
+        "https://docs.wasabi.com/docs/bucket-access",
+        "https://docs.wasabi.com/apidocs/operations-on-buckets-1",
+        "https://docs.wasabi.com/apidocs/operations-on-objects",
+        "https://docs.wasabi.com/docs/does-wasabi-use-base-2-or-base-10-in-billing-calculations",
+        "https://docs.wasabi.com/docs/how-does-wasabis-monthly-minimum-storage-charge-work",
+        "https://docs.wasabi.com/docs/billing-for-overwrites-and-deleted-storage"
+      ]
+    },
+    {
+      "id": "scaleway-object-storage",
+      "name": "Scaleway Object Storage",
+      "official_url": "https://www.scaleway.com/en/object-storage/",
+      "platforms": [
+        "Web"
+      ],
+      "github_url": null,
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "按量付费",
+      "summary": "欧洲 S3 兼容对象存储，可按用途在多可用区、单可用区和 Glacier 归档之间选择。",
+      "price_summary": "巴黎税前价：多可用区约 0.01606 欧元/GB·月，单可用区约 0.00803 欧元/GB·月，Glacier 约 0.00246 欧元/GB·月；从 Glacier 恢复另收 0.009 欧元/GB。",
+      "prices": [
+        {
+          "plan": "Standard Multi-AZ",
+          "price": "0.000022",
+          "currency": "EUR",
+          "period": "GB·小时",
+          "note": "巴黎税前小时价，数据跨三个可用区存储。"
+        },
+        {
+          "plan": "Standard One Zone",
+          "price": "0.000011",
+          "currency": "EUR",
+          "period": "GB·小时",
+          "note": "巴黎税前小时价，数据留在单个可用区。"
+        },
+        {
+          "plan": "Glacier",
+          "price": "0.000082",
+          "currency": "EUR",
+          "period": "GB·日",
+          "note": "巴黎税前日价；归档对象必须先恢复才能读取，恢复费另计。"
+        }
+      ],
+      "free_tier_limits": "符合资格的组织可手动开启 90 天试用，两种 Standard 存储在所有地区共用 750 GB；超额只按用量计费，期满恢复正常计费。注册可先不绑卡，开通资源需有效信用卡。非长期免费存储；未实测开通。",
+      "features": {
+        "s3_compat": {
+          "value": "partial",
+          "note": "支持 Amazon S3 API 的子集；客户端使用对应地区的 Scaleway 端点。"
+        },
+        "included_storage": {
+          "value": "no",
+          "note": "750 GB 是符合资格的 90 天试用容量；每月 75 GB 指出站流量，不是免费存储。"
+        },
+        "public_egress": {
+          "value": "partial",
+          "note": "对象存储定价表列出每月 75 GB 免费出站，超出 0.01 欧元/GB（税前）；指定区域内或区域间传输的免费规则不等于公网出站无限免费。"
+        },
+        "request_fees": {
+          "value": "no",
+          "note": "常规请求和入站已包含；Glacier 恢复单独收费。"
+        },
+        "cold_tier": {
+          "value": "yes",
+          "note": "Glacier 可在巴黎、阿姆斯特丹使用；华沙和米兰尚未列为已开通。归档数据存放在巴黎，读取前需恢复。"
+        }
+      },
+      "sources": [
+        "https://www.scaleway.com/en/pricing/storage/",
+        "https://www.scaleway.com/en/docs/object-storage/faq/",
+        "https://www.scaleway.com/en/product-availability-by-region/?categories=storage",
+        "https://www.scaleway.com/en/docs/account/setup-lifecycle/create-an-account/",
+        "https://www.scaleway.com/en/docs/object-storage/concepts/",
+        "https://www.scaleway.com/en/docs/object-storage/how-to/create-a-bucket/"
+      ]
+    }
+  ]
+}

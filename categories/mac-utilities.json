@@ -1,0 +1,477 @@
+{
+  "category_slug": "mac-utilities",
+  "category_name_zh": "Mac 实用工具",
+  "collected_at": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "notes": "按窗口切换、菜单栏整理和系统监控比较。不同用途的工具可以同时使用，不适用不等于不支持同类功能。",
+  "features": [
+    {
+      "key": "window_switch",
+      "label": "逐窗口切换"
+    },
+    {
+      "key": "menu_hide",
+      "label": "折叠菜单栏图标"
+    },
+    {
+      "key": "menu_search",
+      "label": "搜索菜单栏图标"
+    },
+    {
+      "key": "system_monitor",
+      "label": "系统状态监测"
+    }
+  ],
+  "products": [
+    {
+      "id": "alttab",
+      "name": "AltTab",
+      "official_url": "https://alt-tab.app/",
+      "github_url": "https://github.com/lwouis/alt-tab-macos",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "免费开源",
+      "price_summary": "官方直接下载免费。",
+      "free_tier_limits": "macOS 12+。切换窗口需辅助功能权限；不授予屏幕录制权限仍可切换，但没有缩略图。",
+      "prices": [],
+      "github_stars": 16623,
+      "latest_release": "v11.11.0",
+      "latest_release_date": "2026-12-04",
+      "collected_at": "2026-12-06",
+      "summary": "在 Mac 上按窗口切换，同一应用的多个窗口也能分别选。",
+      "features": {
+        "window_switch": {
+          "value": "yes",
+          "note": "可选择最小化、隐藏和其他空间的窗口。"
+        },
+        "menu_hide": {
+          "value": "na"
+        },
+        "menu_search": {
+          "value": "na"
+        },
+        "system_monitor": {
+          "value": "na"
+        }
+      },
+      "sources": [
+        "https://alt-tab.app/",
+        "https://github.com/lwouis/alt-tab-macos/releases/tag/v11.11.0",
+        "https://alt-tab.app/faq"
+      ]
+    },
+    {
+      "id": "ice-menubar",
+      "name": "Ice",
+      "official_url": "https://icemenubar.app/",
+      "github_url": "https://github.com/jordanbaird/Ice",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "免费开源",
+      "price_summary": "官方直接下载免费。",
+      "free_tier_limits": "macOS 14+。稳定版 0.11.12 不授予屏幕录制权限时可有限使用；未核实该稳定版在 macOS 27 的完整兼容性。",
+      "prices": [],
+      "github_stars": 30162,
+      "latest_release": "0.11.12",
+      "latest_release_date": "2024-10-30",
+      "collected_at": "2026-12-06",
+      "summary": "分区整理菜单栏图标，可搜索图标或在单独一栏显示隐藏项。",
+      "features": {
+        "window_switch": {
+          "value": "na"
+        },
+        "menu_hide": {
+          "value": "yes",
+          "note": "支持隐藏和始终隐藏分区。"
+        },
+        "menu_search": {
+          "value": "yes",
+          "note": "官方说明支持菜单栏图标搜索。"
+        },
+        "system_monitor": {
+          "value": "na"
+        }
+      },
+      "sources": [
+        "https://icemenubar.app/",
+        "https://github.com/jordanbaird/Ice/releases/tag/0.11.12",
+        "https://github.com/jordanbaird/Ice"
+      ]
+    },
+    {
+      "id": "hidden-bar",
+      "name": "Hidden Bar",
+      "official_url": "https://github.com/consolelabs/hidden",
+      "github_url": "https://github.com/consolelabs/hidden",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "price_summary": "官方直接下载免费。",
+      "free_tier_limits": "macOS 13+。macOS 27 上 App Store 版无法隐藏图标；可用 GitHub 或 Homebrew 发行版，并按设置提示配置辅助功能权限。",
+      "prices": [],
+      "github_stars": 15732,
+      "latest_release": "v1.13.4",
+      "latest_release_date": "2026-11-23",
+      "collected_at": "2026-12-06",
+      "summary": "用箭头或快捷键折叠菜单栏图标，当前由 Console Labs 维护。",
+      "features": {
+        "window_switch": {
+          "value": "na"
+        },
+        "menu_hide": {
+          "value": "yes",
+          "note": "可以用箭头折叠；macOS 27 需用直接发行版。"
+        },
+        "menu_search": {
+          "value": "partial",
+          "note": "图标搜索仅在 macOS 27 的直接发行版提供，需先设置快捷键。"
+        },
+        "system_monitor": {
+          "value": "na"
+        }
+      },
+      "sources": [
+        "https://github.com/consolelabs/hidden",
+        "https://github.com/consolelabs/hidden/releases/tag/v1.13.4",
+        "https://github.com/consolelabs/hidden/blob/develop/docs/MANUAL.md"
+      ]
+    },
+    {
+      "id": "mac-stats",
+      "name": "Stats",
+      "official_url": "https://mac-stats.com/",
+      "github_url": "https://github.com/exelban/stats",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "price_summary": "官方直接下载免费。",
+      "free_tier_limits": "macOS 12+，仅支持稳定版系统。传感器因机型而异；读取 Wi-Fi 名称需要定位权限，macOS 26 起可能需要在系统中允许显示菜单栏项目。",
+      "prices": [],
+      "github_stars": 43853,
+      "latest_release": "v3.1.2",
+      "latest_release_date": "2026-11-29",
+      "collected_at": "2026-12-06",
+      "summary": "把 CPU、GPU、内存、网络和电池等实时信息放进 Mac 菜单栏。",
+      "features": {
+        "window_switch": {
+          "value": "na"
+        },
+        "menu_hide": {
+          "value": "na"
+        },
+        "menu_search": {
+          "value": "na"
+        },
+        "system_monitor": {
+          "value": "yes",
+          "note": "含 CPU、GPU、内存、磁盘、网络、电池及传感器模块。"
+        }
+      },
+      "sources": [
+        "https://mac-stats.com/",
+        "https://github.com/exelban/stats/releases/tag/v3.1.2",
+        "https://github.com/exelban/stats"
+      ]
+    },
+    {
+      "id": "thaw",
+      "name": "Thaw",
+      "official_url": "https://www.getthaw.app/",
+      "github_url": "https://github.com/thaw-app/Thaw",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "免费开源",
+      "price_summary": "官方直接下载免费，无账号或订阅。项目称不含追踪。",
+      "free_tier_limits": "macOS 14 可用旧版 1.2.0；macOS 26 对应稳定版 2.1.0。macOS 15 的 2.2 和 macOS 27 的 3.0 仍是预发行。移动菜单栏图标需辅助功能；屏幕录制可选，不授权也能搜索和整理，但没有实时图标预览。",
+      "prices": [],
+      "latest_release": "2.1.0",
+      "latest_release_date": "2026-10-15",
+      "collected_at": "2026-12-07",
+      "summary": "整理 Mac 菜单栏：可隐藏、搜索或分组图标，也可按显示器或空间切换布局。",
+      "features": {
+        "window_switch": {
+          "value": "na"
+        },
+        "menu_hide": {
+          "value": "yes",
+          "note": "可折叠隐藏项目，相关图标可成组一起移动或隐藏。"
+        },
+        "menu_search": {
+          "value": "yes",
+          "note": "支持用快捷键搜索菜单栏项目；不开放屏幕录制仍可用。"
+        },
+        "system_monitor": {
+          "value": "na"
+        }
+      },
+      "sources": [
+        "https://www.getthaw.app/",
+        "https://www.getthaw.app/faq",
+        "https://github.com/thaw-app/Thaw/releases/tag/2.1.0",
+        "https://github.com/thaw-app/Thaw/releases/tag/1.2.0",
+        "https://github.com/thaw-app/Thaw/releases"
+      ]
+    },
+    {
+      "id": "istat-menus",
+      "name": "iStat Menus 7",
+      "official_url": "https://bjango.com/mac/istatmenus/",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "专有",
+      "pricing_model": "买断",
+      "latest_release": "7.5",
+      "latest_release_date": "2026-09-14",
+      "collected_at": "2026-12-07",
+      "summary": "菜单栏显示处理器、内存、磁盘、网络、电池和兼容硬件传感器，可设状态通知。",
+      "price_summary": "Mac App Store 中国大陆 ¥88、美国 US$11.99 一次性购买。中国大陆天气另选 ¥8/月或 ¥38/年；不买天气也可用系统监控。",
+      "free_tier_limits": "官网直装 7.5 版支持 macOS 13.5+，提供 14 天试用；商店版标注 macOS 14+，不要把官网试用或版本号套到商店版。官网直接购买的现价未核实。",
+      "prices": [
+        {
+          "plan": "中国大陆 Mac App Store",
+          "price": "88",
+          "currency": "CNY",
+          "period": "一次性"
+        },
+        {
+          "plan": "美国 Mac App Store",
+          "price": "11.99",
+          "currency": "USD",
+          "period": "一次性"
+        },
+        {
+          "plan": "天气（中国大陆，可选）",
+          "price": "38",
+          "currency": "CNY",
+          "period": "年",
+          "note": "也可按月付 ¥8。"
+        }
+      ],
+      "features": {
+        "window_switch": {
+          "value": "na"
+        },
+        "menu_hide": {
+          "value": "na"
+        },
+        "menu_search": {
+          "value": "na"
+        },
+        "system_monitor": {
+          "value": "yes",
+          "note": "可监测 CPU、GPU、内存、磁盘和网络；温度、风扇等具体指标依 Mac 硬件而异。"
+        }
+      },
+      "sources": [
+        "https://bjango.com/mac/istatmenus/",
+        "https://register.bjango.com/mac/istatmenus/versionhistory/",
+        "https://apps.apple.com/cn/app/istat-menus-7/id6499559693",
+        "https://apps.apple.com/us/app/istat-menus-7/id6499559693"
+      ]
+    },
+    {
+      "id": "menumeters",
+      "name": "MenuMeters",
+      "official_url": "https://member.ipmu.jp/yuji.tachikawa/MenuMetersElCapitan/",
+      "github_url": "https://github.com/yujitach/MenuMeters",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0",
+      "pricing_model": "免费开源",
+      "latest_release": "2.1.7",
+      "latest_release_date": "2026-10-28",
+      "collected_at": "2026-12-07",
+      "summary": "经典菜单栏监视器的 macOS 移植版，保留 CPU、内存、磁盘和网络的基础读数。",
+      "price_summary": "官方 GitHub 安装包免费，GPL-2.0 开源。",
+      "free_tier_limits": "2.1.7 修复缺少 PPP 组件时的崩溃；维护者建议新系统用户优先试 Stats。老系统兼容请按发行版核对，未做实机测试。",
+      "prices": [],
+      "features": {
+        "window_switch": {
+          "value": "na"
+        },
+        "menu_hide": {
+          "value": "na"
+        },
+        "menu_search": {
+          "value": "na"
+        },
+        "system_monitor": {
+          "value": "yes",
+          "note": "提供 CPU、内存、磁盘活动和网络速率菜单栏计量。"
+        }
+      },
+      "sources": [
+        "https://github.com/yujitach/MenuMeters",
+        "https://github.com/yujitach/MenuMeters/releases/tag/2.1.7",
+        "https://member.ipmu.jp/yuji.tachikawa/MenuMetersElCapitan/releases.html"
+      ]
+    },
+    {
+      "platforms": [
+        "macOS"
+      ],
+      "github_url": null,
+      "open_source": false,
+      "license": "专有",
+      "collected_at": "2026-12-07",
+      "id": "bartender-7",
+      "name": "Bartender 7",
+      "official_url": "https://www.macbartender.com/",
+      "pricing_model": "买断或订阅",
+      "latest_release": "7.3.0",
+      "latest_release_date": null,
+      "summary": "按需显示、隐藏、分组和搜索菜单栏图标，可按场景切换布局。",
+      "price_summary": "Bartender 7 买断含本大版本更新；Pro 按年订阅，Mega 终身含未来大版本。官网金额动态加载，当前金额未核实。",
+      "free_tier_limits": "官网提供试用；Pro 标注 14 天试用。发布说明确认 7.1 起支持 macOS 26 Tahoe；也支持 macOS 27。关闭屏幕录制权限仍可用，但会改用应用图标。",
+      "prices": [],
+      "features": {
+        "window_switch": {
+          "value": "na"
+        },
+        "menu_hide": {
+          "value": "yes",
+          "note": "支持隐藏、分组和按需展开溢出的图标。"
+        },
+        "menu_search": {
+          "value": "yes",
+          "note": "官方套餐表列出可按名称搜索菜单栏项。"
+        },
+        "system_monitor": {
+          "value": "na"
+        }
+      },
+      "sources": [
+        "https://www.macbartender.com/",
+        "https://www.macbartender.com/purchase/",
+        "https://www.macbartender.com/Bartender7/release_notes/"
+      ]
+    },
+    {
+      "platforms": [
+        "macOS"
+      ],
+      "github_url": null,
+      "open_source": false,
+      "license": "专有",
+      "collected_at": "2026-12-07",
+      "id": "barbee",
+      "name": "Barbee",
+      "official_url": "https://apps.apple.com/us/app/barbee-hide-menu-bar-items/id1548711022",
+      "pricing_model": "免费试用后付费",
+      "latest_release": "5.0",
+      "latest_release_date": "2026-09-10",
+      "summary": "整理和折叠菜单栏图标，支持刘海屏、间距与布局配置。",
+      "price_summary": "内购公示：中国大陆 ¥38/年或 ¥88 终身；美国 US$4.99/年或 US$12.99 终身。美国商店简介另写 US$2.99/年，以实际内购页为准。",
+      "free_tier_limits": "商店标注 macOS 11+，每个 Apple ID 可试用 VIP 3 天。不限次数的图标显隐属于 VIP；试用后的免费次数未核实。",
+      "prices": [
+        {
+          "plan": "中国大陆年付 VIP",
+          "price": "38",
+          "currency": "CNY",
+          "period": "年"
+        },
+        {
+          "plan": "中国大陆终身版",
+          "price": "88",
+          "currency": "CNY",
+          "period": "一次性"
+        },
+        {
+          "plan": "美国年付 VIP",
+          "price": "4.99",
+          "currency": "USD",
+          "period": "年"
+        },
+        {
+          "plan": "美国终身版",
+          "price": "12.99",
+          "currency": "USD",
+          "period": "一次性"
+        }
+      ],
+      "features": {
+        "window_switch": {
+          "value": "na"
+        },
+        "menu_hide": {
+          "value": "yes",
+          "note": "图标隐藏与排序属于此工具的主要功能，VIP 可不限次数显示和隐藏。"
+        },
+        "menu_search": {
+          "value": "unknown",
+          "note": "商店描述未明确核实按图标名称搜索。"
+        },
+        "system_monitor": {
+          "value": "na"
+        }
+      },
+      "sources": [
+        "https://apps.apple.com/us/app/barbee-hide-menu-bar-items/id1548711022",
+        "https://apps.apple.com/cn/app/barbee-hide-menu-bar-items/id1548711022"
+      ]
+    },
+    {
+      "id": "onlyswitch",
+      "name": "OnlySwitch",
+      "official_url": "https://www.jacklandrin.com/work/onlyswitch/",
+      "github_url": "https://github.com/jacklandrin/OnlySwitch",
+      "platforms": [
+        "macOS"
+      ],
+      "license": "MIT",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "latest_release": "3.9.1",
+      "latest_release_date": "2026-12-13 05:19",
+      "collected_at": "2026-12-15",
+      "summary": "把防休眠、外观切换和隐藏桌面图标放进菜单栏，也能折叠菜单栏图标、查看系统负载。",
+      "price_summary": "Mac 端可从 GitHub 免费下载，源码为 MIT。",
+      "free_tier_limits": "3.9.1 需要 macOS 14 或更新，支持 Apple Silicon 和 Intel。macOS 27 的折叠依赖系统未公开接口，系统升级后可能失效。",
+      "features": {
+        "window_switch": {
+          "value": "unknown",
+          "note": "未核实提供 AltTab 式的逐窗口切换。"
+        },
+        "menu_hide": {
+          "value": "partial",
+          "note": "可折叠分隔线左侧的图标。macOS 27 第一次折叠会请求辅助功能授权，拒绝则菜单栏不变；开启后也可能隐藏部分系统图标。"
+        },
+        "menu_search": {
+          "value": "unknown",
+          "note": "未核实可按菜单栏图标名称搜索。"
+        },
+        "system_monitor": {
+          "value": "yes",
+          "note": "System Monitor 显示 CPU、GPU、内存、磁盘和网络负载，可选菜单栏指标。"
+        }
+      },
+      "sources": [
+        "https://www.jacklandrin.com/work/onlyswitch/",
+        "https://github.com/jacklandrin/OnlySwitch/blob/release_3.9.1/README.md",
+        "https://github.com/jacklandrin/OnlySwitch/releases/tag/release_3.9.1",
+        "https://github.com/jacklandrin/OnlySwitch/blob/release_3.9.1/LICENSE"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1817 @@
+{
+  "category_slug": "audio-editors",
+  "category_name_zh": "音频编辑",
+  "collected_at": "2026-11-15",
+  "collected_at_timezone": "Asia/Shanghai (UTC+8)",
+  "features": [
+    {
+      "key": "waveform",
+      "label": "波形编辑"
+    },
+    {
+      "key": "multitrack",
+      "label": "多轨混音"
+    },
+    {
+      "key": "plugins",
+      "label": "效果器/插件"
+    },
+    {
+      "key": "noise_reduce",
+      "label": "降噪"
+    },
+    {
+      "key": "spectral",
+      "label": "频谱编辑"
+    },
+    {
+      "key": "record",
+      "label": "录音"
+    },
+    {
+      "key": "batch",
+      "label": "批量处理"
+    },
+    {
+      "key": "midi",
+      "label": "MIDI/音序"
+    },
+    {
+      "key": "podcast",
+      "label": "播客工具"
+    },
+    {
+      "key": "export_formats",
+      "label": "多格式导出"
+    }
+  ],
+  "products": [
+    {
+      "id": "audacity",
+      "name": "Audacity",
+      "official_url": "https://www.audacityteam.org",
+      "github_url": "https://github.com/audacity/audacity",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "完全免费",
+      "price_summary": "Audacity 4.0.2 发布程序采用 GPLv3，可依许可商用、修改和分发；个别源文件可能采用 GPLv2-or-later 等其他许可，文档采用 CC-BY 3.0，应分别核对。主程序免费，第三方插件及可选云服务不包含在此许可或免费承诺内。",
+      "prices": [
+        {
+          "plan": "软件本身",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源/免费分发，无强制订阅"
+        }
+      ],
+      "free_tier_limits": "软件免费。MuseHub 插件、云存储等为可选增值，本次未打开其价目。",
+      "github_stars": 19036,
+      "latest_release": "4.0.2",
+      "latest_release_date": "2026-11-02 18:01",
+      "latest_release_date_note": "GitHub 标签 Audacity-4.0.2，已转换为 Asia/Shanghai。官网提供 Download Audacity 4.0.2，并可选 MuseHub 或 Download without MuseHub。",
+      "maintenance_status": "活跃",
+      "summary": "全球使用最广的开源音频编辑器，4.x 换了新界面；插件和云存储可能走 MuseHub，需自行区分。",
+      "features": {
+        "waveform": {
+          "value": "yes",
+          "note": "波形编辑器"
+        },
+        "multitrack": {
+          "value": "partial",
+          "note": "可多轨排列，但不是完整 DAW 调音台"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "效果器；MuseHub 上另有付费插件促销，软件本身含效果"
+        },
+        "noise_reduce": {
+          "value": "yes"
+        },
+        "spectral": {
+          "value": "yes"
+        },
+        "record": {
+          "value": "yes",
+          "note": "官网：audio editing and recording app"
+        },
+        "batch": {
+          "value": "unknown",
+          "note": "首页未确认"
+        },
+        "midi": {
+          "value": "no",
+          "note": "不是 MIDI 音序 DAW"
+        },
+        "podcast": {
+          "value": "partial",
+          "note": "常用于语音清理，但不是专门播客制作套件"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "多格式导出是标准能力"
+        }
+      },
+      "sources": [
+        "https://www.audacityteam.org",
+        "https://github.com/audacity/audacity",
+        "https://github.com/audacity/audacity/blob/Audacity-4.0.2/LICENSE.txt",
+        "https://www.audacityteam.org/features/noise-reduction/",
+        "https://www.audacityteam.org/manual/effects/noise-removal-and-repair/noise-reduction/",
+        "https://www.audacityteam.org/manual/effects/spectral-tools/"
+      ]
+    },
+    {
+      "id": "ardour",
+      "name": "Ardour",
+      "official_url": "https://ardour.org",
+      "github_url": "https://github.com/Ardour/ardour",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "未知（GitHub 返回 NOASSERTION；项目为开源 DAW）",
+      "pricing_model": "完全免费",
+      "price_summary": "开源 DAW，可自行编译或从官网获取。官网另有付费下载/支持选项，本次首页未列出具体美元价格，故付费获取渠道价格未知。",
+      "prices": [
+        {
+          "plan": "软件本身",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源/免费分发，无强制订阅"
+        }
+      ],
+      "free_tier_limits": "可免费使用开源版本。付费官方安装包/支持的价格未知。",
+      "github_stars": 5421,
+      "latest_release": "9.10",
+      "latest_release_date": "未知",
+      "latest_release_date_note": "官网写 Ardour 9.10 is out，并介绍该版本新特性。GitHub 镜像无典型 Releases 页，故无精确 published_at 转换。",
+      "maintenance_status": "活跃",
+      "summary": "面向录音、编辑、缩混和母带的开源专业 DAW，功能深度接近商业工作站。",
+      "features": {
+        "waveform": {
+          "value": "yes",
+          "note": "录音与编辑"
+        },
+        "multitrack": {
+          "value": "yes",
+          "note": "完整多轨混音架构"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "插入效果、动态、EQ 等，支持插件"
+        },
+        "noise_reduce": {
+          "value": "unknown",
+          "note": "可通过插件实现，官网未单列"
+        },
+        "spectral": {
+          "value": "unknown",
+          "note": "未确认专用频谱编辑器"
+        },
+        "record": {
+          "value": "yes",
+          "note": "官网：Record, Edit, and Mix；Press record"
+        },
+        "batch": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "midi": {
+          "value": "yes",
+          "note": "明确支持 MIDI 编辑与量化等"
+        },
+        "podcast": {
+          "value": "partial",
+          "note": "可用于播客后期，但定位是通用专业 DAW"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "可 master 并导出"
+        }
+      },
+      "sources": [
+        "https://ardour.org",
+        "https://github.com/Ardour/ardour"
+      ]
+    },
+    {
+      "id": "lmms",
+      "name": "LMMS",
+      "official_url": "https://lmms.io",
+      "github_url": "https://github.com/LMMS/lmms",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0",
+      "pricing_model": "完全免费",
+      "price_summary": "完全免费开源。",
+      "prices": [
+        {
+          "plan": "软件本身",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源/免费分发，无强制订阅"
+        }
+      ],
+      "free_tier_limits": "无付费墙。",
+      "github_stars": 10644,
+      "latest_release": "1.2.2",
+      "latest_release_date": "2020-07-04 20:35",
+      "latest_release_date_note": "GitHub 最近正式版标签 v1.2.2 发布于 2020-07-04（已转换时区）。仓库 pushed_at 为 2026-11-10，开发仍在继续，但稳定版已多年未发。",
+      "maintenance_status": "活跃",
+      "summary": "免费开源的编曲/制作工具，内置合成器和音序器，更像制作人 DAW 而不是播客波形编辑器。稳定版停留在 1.2.2。",
+      "features": {
+        "waveform": {
+          "value": "partial",
+          "note": "偏音序与采样，不是 Audacity 式波形编辑器"
+        },
+        "multitrack": {
+          "value": "yes",
+          "note": "多轨编曲与混音"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "内置多种合成器/效果，Windows 上支持 VST"
+        },
+        "noise_reduce": {
+          "value": "no",
+          "note": "不是修复型编辑器"
+        },
+        "spectral": {
+          "value": "no",
+          "note": "未作为频谱编辑器宣传"
+        },
+        "record": {
+          "value": "partial",
+          "note": "可用 MIDI/键鼠演奏；音频录音不是主卖点，未确认"
+        },
+        "batch": {
+          "value": "no",
+          "note": "未宣传批处理"
+        },
+        "midi": {
+          "value": "yes",
+          "note": "钢琴卷帘、MIDI 导入、音序是核心"
+        },
+        "podcast": {
+          "value": "no",
+          "note": "面向音乐制作"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "可导出歌曲/混音"
+        }
+      },
+      "sources": [
+        "https://lmms.io",
+        "https://github.com/LMMS/lmms"
+      ]
+    },
+    {
+      "id": "tenacity",
+      "name": "Tenacity",
+      "official_url": "https://github.com/tenacityteam/tenacity",
+      "github_url": "https://github.com/tenacityteam/tenacity",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0-or-later",
+      "pricing_model": "完全免费",
+      "price_summary": "完全免费开源。",
+      "prices": [
+        {
+          "plan": "软件本身",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源/免费分发，无强制订阅"
+        }
+      ],
+      "free_tier_limits": "无付费墙。",
+      "github_stars": 828,
+      "latest_release": "未知",
+      "latest_release_date": "未知",
+      "latest_release_date_note": "GitHub 无典型 Releases 列表页；pushed_at 2026-11-11，仍有提交。",
+      "maintenance_status": "活跃",
+      "summary": "Audacity 的开源分支，目标是保持社区驱动的音频编辑器；星标和发布信息不如主项目完整。",
+      "features": {
+        "waveform": {
+          "value": "yes",
+          "note": "音频编辑器分支"
+        },
+        "multitrack": {
+          "value": "partial",
+          "note": "与 Audacity 类似的多轨"
+        },
+        "plugins": {
+          "value": "yes"
+        },
+        "noise_reduce": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "spectral": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "record": {
+          "value": "yes",
+          "note": "作为录音编辑器继承该能力"
+        },
+        "batch": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "midi": {
+          "value": "no",
+          "note": "不是 DAW 音序器"
+        },
+        "podcast": {
+          "value": "partial",
+          "note": "可用于语音"
+        },
+        "export_formats": {
+          "value": "yes"
+        }
+      },
+      "sources": [
+        "https://github.com/tenacityteam/tenacity",
+        "https://tenacityaudio.org/",
+        "https://tenacityaudio.org/docs/index.html",
+        "https://tenacityaudio.org/docs/_content/Effects_Plugins_and_Modules.html",
+        "https://tenacityaudio.org/docs/_content/Preferences.html",
+        "https://tenacityaudio.org/docs/_content/Importing_and_Exporting.html",
+        "https://tenacityaudio.org/docs/"
+      ]
+    },
+    {
+      "id": "qtractor",
+      "name": "Qtractor",
+      "official_url": "https://github.com/rncbc/qtractor",
+      "github_url": "https://github.com/rncbc/qtractor",
+      "platforms": [
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0",
+      "pricing_model": "完全免费",
+      "price_summary": "完全免费开源。",
+      "prices": [
+        {
+          "plan": "软件本身",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源/免费分发，无强制订阅"
+        }
+      ],
+      "free_tier_limits": "无付费墙。",
+      "github_stars": 607,
+      "latest_release": "未知",
+      "latest_release_date": "未知",
+      "latest_release_date_note": "GitHub 无典型 Releases 页；pushed_at 2026-11-12，维护活跃。",
+      "maintenance_status": "活跃",
+      "summary": "Linux 上的开源多轨 DAW，面向 JACK/LV2 生态的音频与 MIDI 制作。",
+      "features": {
+        "waveform": {
+          "value": "yes",
+          "note": "音频轨编辑"
+        },
+        "multitrack": {
+          "value": "yes",
+          "note": "多轨 DAW"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "Linux 插件生态（LV2 等），细节见项目文档"
+        },
+        "noise_reduce": {
+          "value": "unknown",
+          "note": "可通过插件，未单列"
+        },
+        "spectral": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "record": {
+          "value": "yes",
+          "note": "DAW 录音"
+        },
+        "batch": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "midi": {
+          "value": "yes",
+          "note": "音频+MIDI DAW"
+        },
+        "podcast": {
+          "value": "partial",
+          "note": "通用 DAW"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "可导出工程/混音"
+        }
+      },
+      "sources": [
+        "https://github.com/rncbc/qtractor"
+      ]
+    },
+    {
+      "id": "reaper",
+      "name": "REAPER",
+      "official_url": "https://www.reaper.fm/purchase.php",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "付费",
+      "price_summary": "单一完整版本。折扣许可 $60，商业许可 $225。个人使用、年营业额不超过 2 万美元的商业使用，或教育/非营利组织可买 $60。含免费升级至 8.99。60 天全功能评估，无功能限制。许可可装多台电脑但同一时间只用一台。",
+      "prices": [
+        {
+          "plan": "Discounted license",
+          "price": "60",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "官网 purchase.php：$60 discounted license。个人，或年收入不超过 USD $20,000 的商业使用，或教育/非营利"
+        },
+        {
+          "plan": "Commercial license",
+          "price": "225",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "$225 commercial license。价格不含 VAT/地方税"
+        }
+      ],
+      "free_tier_limits": "60 天全功能评估，过期后需购买。无功能阉割的免费档。",
+      "github_stars": null,
+      "latest_release": "7.85",
+      "latest_release_date": "2026-11-05",
+      "latest_release_date_note": "官网：DOWNLOAD REAPER VERSION 7.85: November 5, 2026，无时钟时间",
+      "maintenance_status": "活跃",
+      "summary": "价格相对友好的专业 DAW，一个版本包含全部功能，有 60 天试用，$60 或 $225 买断。",
+      "features": {
+        "waveform": {
+          "value": "yes",
+          "note": "完整音频编辑"
+        },
+        "multitrack": {
+          "value": "yes",
+          "note": "完整多轨"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "广泛插件支持，可扩展脚本"
+        },
+        "noise_reduce": {
+          "value": "yes"
+        },
+        "spectral": {
+          "value": "yes"
+        },
+        "record": {
+          "value": "yes",
+          "note": "完整录音工具集"
+        },
+        "batch": {
+          "value": "yes"
+        },
+        "midi": {
+          "value": "yes",
+          "note": "完整 MIDI 录音与编辑"
+        },
+        "podcast": {
+          "value": "partial",
+          "note": "可做播客后期，但是通用 DAW"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "广泛格式与渲染"
+        }
+      },
+      "sources": [
+        "https://www.reaper.fm",
+        "https://www.reaper.fm/purchase.php",
+        "https://dlz.reaper.fm/userguide/ReaperUserGuide726c.pdf",
+        "https://www.reaper.fm/userguide.php",
+        "https://www.reaper.fm/download.php",
+        "https://www.reaper.fm/about.php",
+        "https://www.reaper.fm/reaplugs/"
+      ]
+    },
+    {
+      "id": "ocenaudio",
+      "name": "ocenaudio",
+      "official_url": "https://www.ocenaudio.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "专有软件（免费）",
+      "pricing_model": "完全免费",
+      "price_summary": "官网提供 Free Download，版本 3.22.2。闭源免费音频编辑器。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "ocenaudio.com：Free Download Windows 10+ (64-bit) Other Platforms"
+        }
+      ],
+      "free_tier_limits": "官网未列出付费档。是否完全无限制本次首页未详细说明。",
+      "github_stars": null,
+      "latest_release": "3.22.2",
+      "latest_release_date": "未知",
+      "latest_release_date_note": "首页写 ocenaudio 3.22.2，无发布时钟时间",
+      "maintenance_status": "活跃",
+      "summary": "跨平台免费（闭源）音频编辑器，界面相对现代，适合轻度波形编辑和录音。",
+      "features": {
+        "waveform": {
+          "value": "yes",
+          "note": "音频编辑器"
+        },
+        "multitrack": {
+          "value": "unknown",
+          "note": "首页仅写 Easy, fast and powerful audio editor，未确认多轨"
+        },
+        "plugins": {
+          "value": "yes"
+        },
+        "noise_reduce": {
+          "value": "yes"
+        },
+        "spectral": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "record": {
+          "value": "yes"
+        },
+        "batch": {
+          "value": "yes"
+        },
+        "midi": {
+          "value": "no",
+          "note": "不是 DAW"
+        },
+        "podcast": {
+          "value": "partial",
+          "note": "可用于语音"
+        },
+        "export_formats": {
+          "value": "yes"
+        }
+      },
+      "sources": [
+        "https://www.ocenaudio.com/",
+        "https://www.ocenaudio.com/features",
+        "https://www.ocenaudio.com/changelog"
+      ]
+    },
+    {
+      "id": "adobe-audition",
+      "name": "Adobe Audition",
+      "official_url": "https://www.adobe.com/products/audition.html",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "订阅",
+      "price_summary": "Adobe Creative Cloud 订阅应用。本次未能从 Adobe 页面读取精确美元标价。",
+      "prices": [
+        {
+          "plan": "Creative Cloud 订阅",
+          "price": "未知",
+          "currency": "USD",
+          "period": "month",
+          "note": "请以 Adobe 计划页为准"
+        }
+      ],
+      "free_tier_limits": "通常有试用，无长期完整免费档。",
+      "github_stars": null,
+      "latest_release": "未知",
+      "latest_release_date": "未知",
+      "latest_release_date_note": "未采集",
+      "maintenance_status": "活跃",
+      "summary": "专业波形与多轨音频工作站，适合播客、修复和后期，价格需看 Adobe 官网。",
+      "features": {
+        "waveform": {
+          "value": "yes",
+          "note": "专业波形编辑"
+        },
+        "multitrack": {
+          "value": "yes",
+          "note": "多轨会话"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "效果器与第三方插件"
+        },
+        "noise_reduce": {
+          "value": "yes",
+          "note": "产品长期以修复/降噪为卖点；本次未重新打开功能页复核"
+        },
+        "spectral": {
+          "value": "yes",
+          "note": "产品长期提供频谱频率修复；本次未重新打开功能页复核"
+        },
+        "record": {
+          "value": "yes",
+          "note": "录音"
+        },
+        "batch": {
+          "value": "yes"
+        },
+        "midi": {
+          "value": "no",
+          "note": "不是作曲 DAW"
+        },
+        "podcast": {
+          "value": "yes",
+          "note": "面向播客与对白"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "多格式"
+        }
+      },
+      "sources": [
+        "https://www.adobe.com/products/audition.html",
+        "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html"
+      ]
+    },
+    {
+      "id": "garageband",
+      "name": "GarageBand",
+      "official_url": "https://www.apple.com/mac/garageband/",
+      "github_url": null,
+      "platforms": [
+        "macOS",
+        "iOS"
+      ],
+      "open_source": false,
+      "license": "专有软件（免费）",
+      "pricing_model": "完全免费",
+      "price_summary": "苹果免费提供的音乐创作应用。本次未重新抓取产品页正文。",
+      "prices": [
+        {
+          "plan": "GarageBand",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "通过 App Store 免费获取，以苹果页面为准"
+        }
+      ],
+      "free_tier_limits": "仅限苹果设备；功能比 Logic Pro 少，但应用本身免费。",
+      "github_stars": null,
+      "latest_release": "未知",
+      "latest_release_date": "未知",
+      "latest_release_date_note": "未采集",
+      "maintenance_status": "活跃",
+      "summary": "Mac 和 iOS 上的免费入门 DAW，适合作曲和播客录音，不是专业修复工具。",
+      "features": {
+        "waveform": {
+          "value": "partial",
+          "note": "以音轨和乐段为主"
+        },
+        "multitrack": {
+          "value": "yes",
+          "note": "多轨"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "自带乐器和效果"
+        },
+        "noise_reduce": {
+          "value": "partial",
+          "note": "Noise Gate"
+        },
+        "spectral": {
+          "value": "no",
+          "note": "不是频谱修复器"
+        },
+        "record": {
+          "value": "yes",
+          "note": "音频与 MIDI 录音"
+        },
+        "batch": {
+          "value": "no",
+          "note": "未作为批处理工具"
+        },
+        "midi": {
+          "value": "yes",
+          "note": "软件乐器与 MIDI"
+        },
+        "podcast": {
+          "value": "partial",
+          "note": "可录播客，功能相对基础"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "可分享/导出"
+        }
+      },
+      "sources": [
+        "https://www.apple.com/mac/garageband/",
+        "https://support.apple.com/en-ae/102011",
+        "https://support.apple.com/en-az/guide/garageband-iphone/chs39283a21/ios"
+      ]
+    },
+    {
+      "id": "logic-pro",
+      "name": "Logic Pro",
+      "official_url": "https://www.apple.com/logic-pro/",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "付费",
+      "price_summary": "苹果专业 DAW，通常为 App Store 买断。本次未抓取当前标价，价格未知。",
+      "prices": [
+        {
+          "plan": "Logic Pro",
+          "price": "未知",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "请以 Mac App Store / apple.com/logic-pro 为准"
+        }
+      ],
+      "free_tier_limits": "可能有试用，未核实。无长期免费完整版。",
+      "github_stars": null,
+      "latest_release": "未知",
+      "latest_release_date": "未知",
+      "latest_release_date_note": "未采集",
+      "maintenance_status": "活跃",
+      "summary": "Mac 上的专业音乐制作工作站，功能远超 GarageBand，售价需看 App Store。",
+      "features": {
+        "waveform": {
+          "value": "yes",
+          "note": "专业音频编辑"
+        },
+        "multitrack": {
+          "value": "yes",
+          "note": "完整多轨"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "大量自带插件与乐器"
+        },
+        "noise_reduce": {
+          "value": "unknown",
+          "note": "未打开功能页"
+        },
+        "spectral": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "record": {
+          "value": "yes",
+          "note": "专业录音"
+        },
+        "batch": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "midi": {
+          "value": "yes",
+          "note": "完整 MIDI 与作曲工具"
+        },
+        "podcast": {
+          "value": "partial",
+          "note": "可用于后期，定位是音乐 DAW"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "专业交付"
+        }
+      },
+      "sources": [
+        "https://www.apple.com/logic-pro/"
+      ]
+    },
+    {
+      "id": "fl-studio",
+      "name": "FL Studio",
+      "official_url": "https://www.image-line.com/fl-studio/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "付费",
+      "price_summary": "按版本档买断（含后续版本更新是其传统政策）。本次未打开商店页读取各版本美元价格。",
+      "prices": [
+        {
+          "plan": "各版本许可",
+          "price": "未知",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "请以 image-line.com 商店为准"
+        }
+      ],
+      "free_tier_limits": "有试用，通常保存/导出受限，精确限制未核实。",
+      "github_stars": null,
+      "latest_release": "未知",
+      "latest_release_date": "未知",
+      "latest_release_date_note": "未采集",
+      "maintenance_status": "活跃",
+      "summary": "流行的编曲 DAW，以音序器和插件生态见长，不是播客修复工具，具体售价需看官网。",
+      "features": {
+        "waveform": {
+          "value": "partial",
+          "note": "有 Edison 等波形编辑，但主界面是音序器"
+        },
+        "multitrack": {
+          "value": "yes",
+          "note": "混音台与多轨"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "大量内置与第三方插件"
+        },
+        "noise_reduce": {
+          "value": "paid"
+        },
+        "spectral": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "record": {
+          "value": "yes",
+          "note": "音频与 MIDI"
+        },
+        "batch": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "midi": {
+          "value": "yes",
+          "note": "核心能力"
+        },
+        "podcast": {
+          "value": "no",
+          "note": "面向电子音乐制作"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "可渲染导出"
+        }
+      },
+      "sources": [
+        "https://www.image-line.com/fl-studio/",
+        "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/editortool_clean.htm",
+        "https://www.image-line.com/fl-studio/editions/producer-edition"
+      ]
+    },
+    {
+      "id": "izotope-rx",
+      "name": "iZotope RX",
+      "official_url": "https://www.izotope.com/en/products/rx.html",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "付费",
+      "price_summary": "专业音频修复套件，有多个档位。本次未打开商店页读取价格。",
+      "prices": [
+        {
+          "plan": "RX 各档",
+          "price": "未知",
+          "currency": "USD",
+          "period": null,
+          "note": "请以 izotope.com 产品页为准，可能为买断或订阅"
+        }
+      ],
+      "free_tier_limits": "可能有试用或 Elements 入门档，未核实。",
+      "github_stars": null,
+      "latest_release": "未知",
+      "latest_release_date": "未知",
+      "latest_release_date_note": "未采集",
+      "maintenance_status": "活跃",
+      "summary": "业界常用的音频修复和降噪套件，偏对白和录音修复，不是通用作曲 DAW。",
+      "features": {
+        "waveform": {
+          "value": "yes",
+          "note": "修复型波形编辑"
+        },
+        "multitrack": {
+          "value": "partial",
+          "note": "以模块/独立应用为主，不是完整 DAW 调音台"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "可作为插件插在其他 DAW 中"
+        },
+        "noise_reduce": {
+          "value": "yes",
+          "note": "核心卖点"
+        },
+        "spectral": {
+          "value": "yes",
+          "note": "频谱修复是核心卖点"
+        },
+        "record": {
+          "value": "partial",
+          "note": "Standard / Advanced"
+        },
+        "batch": {
+          "value": "partial",
+          "note": "Standard / Advanced"
+        },
+        "midi": {
+          "value": "no",
+          "note": "不是音序器"
+        },
+        "podcast": {
+          "value": "yes",
+          "note": "广泛用于播客和影视对白修复"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "可导出处理后的音频"
+        }
+      },
+      "sources": [
+        "https://www.izotope.com/en/products/rx.html",
+        "https://www.izotope.com/products/rx-standard",
+        "https://www.izotope.com/pages/rx-compare"
+      ]
+    },
+    {
+      "id": "zrythm",
+      "name": "Zrythm",
+      "official_url": "https://www.zrythm.org/",
+      "github_url": "https://github.com/zrythm/zrythm",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "未知（GitHub 返回 NOASSERTION；可获取源码。官方安装包分免费档与付费档）",
+      "pricing_model": "免费增值",
+      "price_summary": "官方下载页提供源码和安装包。Basic 免费，限 25 轨和基础插件，仅 v1.0.0。Snapshot 展示价 $18（无限轨、含 Z Series 插件、仅 v1.0.0）。Bundle 展示价 $31（含全部 v1 与 v2）。Subscription 展示价 $50/年（全部发行版和 nightly）。页面声明这些货币价格为估算，实际以日元结算。另有 v2 Alpha 可供测试。采集日期 2026-11-12。",
+      "prices": [
+        {
+          "plan": "Basic 安装包",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "官网 Download：Up to 25 tracks，Basic plugins，Web user manual，Access to v1.0.0"
+        },
+        {
+          "plan": "Snapshot",
+          "price": "18",
+          "currency": "USD",
+          "period": "once",
+          "note": "展示价 $18；无限轨；Basic & Z Series plugins；仅 v1.0.0。页面：Prices in this currency are estimates. All purchases are in Japanese Yen."
+        },
+        {
+          "plan": "Bundle",
+          "price": "31",
+          "currency": "USD",
+          "period": "once",
+          "note": "展示价 $31；含全部 v1 与 v2 发行版。同样是日元结算的估算美元价。"
+        },
+        {
+          "plan": "Subscription",
+          "price": "50",
+          "currency": "USD",
+          "period": "year",
+          "note": "展示价 $50/year；全部发行版与 nightly。日元结算的估算美元价。"
+        }
+      ],
+      "free_tier_limits": "Basic 安装包限 25 轨、基础插件、网页手册，且仅访问 v1.0.0。源码可从 Git 获取。",
+      "github_stars": 3200,
+      "latest_release": "1.0.0",
+      "latest_release_date": "2024-11-21 22:23",
+      "latest_release_date_note": "GitHub 正式版 v1.0.0，published_at 2024-11-21T14:23:39Z，已转换为 Asia/Shanghai。官网另有 v2 Alpha available for testing。仓库 pushed_at 为 2026-11-12，开发活跃。",
+      "maintenance_status": "活跃",
+      "summary": "界面较新的开源 DAW，可免费使用基础安装包（限 25 轨），完整安装包按日元收费，源码公开。",
+      "features": {
+        "waveform": {
+          "value": "yes",
+          "note": "音频轨编辑的 DAW"
+        },
+        "multitrack": {
+          "value": "yes",
+          "note": "多轨工作站；免费档限 25 轨"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "基础插件免费；Z Series 插件在付费安装包"
+        },
+        "noise_reduce": {
+          "value": "unknown",
+          "note": "未打开功能页"
+        },
+        "spectral": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "record": {
+          "value": "yes",
+          "note": "DAW 录音"
+        },
+        "batch": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "midi": {
+          "value": "yes",
+          "note": "MIDI 与自动化是产品方向"
+        },
+        "podcast": {
+          "value": "partial",
+          "note": "通用 DAW，不是播客套件"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "可导出/交付工程"
+        }
+      },
+      "sources": [
+        "https://www.zrythm.org/en/download.html",
+        "https://github.com/zrythm/zrythm"
+      ]
+    },
+    {
+      "id": "hydrogen",
+      "name": "Hydrogen",
+      "official_url": "http://www.hydrogen-music.org",
+      "github_url": "https://github.com/hydrogen-music/hydrogen",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0",
+      "pricing_model": "完全免费",
+      "price_summary": "完全免费开源的鼓机/节奏制作工具。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "GPL-2.0 开源"
+        }
+      ],
+      "free_tier_limits": "无付费墙。定位是鼓机，不是通用波形编辑器或完整 DAW。",
+      "github_stars": 1354,
+      "latest_release": "1.2.7",
+      "latest_release_date": "2026-10-02 21:08",
+      "latest_release_date_note": "GitHub 标签 1.2.7 Patch Release，published_at 2026-10-02T13:08:22Z，已转换为 Asia/Shanghai。说明含面向即将到来的 2.0 的兼容性改进。仓库 pushed_at 2026-11-09。",
+      "maintenance_status": "活跃",
+      "summary": "跨平台开源鼓机，适合做节奏和 MIDI 鼓组，不是用来修人声或做播客降噪的编辑器。",
+      "features": {
+        "waveform": {
+          "value": "partial",
+          "note": "以步进编曲和采样鼓为主，不是通用波形编辑器"
+        },
+        "multitrack": {
+          "value": "partial",
+          "note": "多声部/鼓轨，不是完整缩混 DAW"
+        },
+        "plugins": {
+          "value": "unknown",
+          "note": "未打开功能页确认插件宿主能力"
+        },
+        "noise_reduce": {
+          "value": "no",
+          "note": "不是修复工具"
+        },
+        "spectral": {
+          "value": "no",
+          "note": "不是频谱编辑器"
+        },
+        "record": {
+          "value": "partial",
+          "note": "可录制模式/MIDI，不是多轨录音棚"
+        },
+        "batch": {
+          "value": "no",
+          "note": "未作为批处理工具"
+        },
+        "midi": {
+          "value": "yes",
+          "note": "鼓机与 MIDI 是核心，GitHub 描述含 midi"
+        },
+        "podcast": {
+          "value": "no",
+          "note": "面向节奏制作"
+        },
+        "export_formats": {
+          "value": "yes"
+        }
+      },
+      "sources": [
+        "http://www.hydrogen-music.org",
+        "https://github.com/hydrogen-music/hydrogen",
+        "https://github.com/hydrogen-music/hydrogen/blob/712c25f5bd42942edcb927cd3668f21991efbee2/src/gui/src/ExportSongDialog.cpp"
+      ]
+    },
+    {
+      "id": "soundcraft",
+      "name": "SoundCraft",
+      "official_url": "https://github.com/storytold/soundcraft",
+      "github_url": "https://github.com/storytold/soundcraft",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT OR Apache-2.0",
+      "pricing_model": "开源免费",
+      "price_summary": "源码采用 MIT OR Apache-2.0；未核实任何附加服务价格。",
+      "prices": [],
+      "free_tier_limits": "仅核实官方文档，未安装实测；代码可按 MIT 或 Apache-2.0 使用，品牌与第三方素材授权另计。 官方仍列出音频接口/缓冲区选择和 AAF/OMF 会话交换等缺口。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "Rust 多轨录音、编辑和混音工具，处于 pre-alpha；不是成熟 DAW 的完整替代。",
+      "features": {
+        "waveform": {
+          "value": "yes",
+          "note": "官方 README 列出该能力；仅文档核实，未实测。"
+        },
+        "multitrack": {
+          "value": "yes",
+          "note": "官方 README 列出该能力；仅文档核实，未实测。"
+        },
+        "plugins": {
+          "value": "partial",
+          "note": "官方列出内置效果器及 CLAP、VST3、Audio Units 接口；各平台和具体插件兼容性未实测。"
+        },
+        "noise_reduce": {
+          "value": "unknown",
+          "note": "本次官方资料未确认；不代表不支持。"
+        },
+        "spectral": {
+          "value": "unknown",
+          "note": "本次官方资料未确认；不代表不支持。"
+        },
+        "record": {
+          "value": "yes",
+          "note": "官方 README 列出该能力；仅文档核实，未实测。"
+        },
+        "batch": {
+          "value": "unknown",
+          "note": "本次官方资料未确认；不代表不支持。"
+        },
+        "midi": {
+          "value": "partial",
+          "note": "有 MIDI 轨道和钢琴卷帘，但官方仍列出控制器 MIDI 录制缺口。"
+        },
+        "podcast": {
+          "value": "unknown",
+          "note": "本次官方资料未确认；不代表不支持。"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "官方 README 列出该能力；仅文档核实，未实测。"
+        }
+      },
+      "sources": [
+        "https://github.com/storytold/soundcraft/blob/main/README.md",
+        "https://github.com/storytold/soundcraft/blob/main/LICENSE-MIT",
+        "https://github.com/storytold/soundcraft/blob/main/LICENSE-APACHE"
+      ],
+      "collected_at": "2026-11-14"
+    },
+    {
+      "id": "waveform-free",
+      "name": "Waveform Free",
+      "official_url": "https://www.tracktion.com/products/waveform-free",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "专有软件；不是开源 Tracktion Engine",
+      "pricing_model": "免费核心 + 可选付费扩展",
+      "price_summary": "核心免费、无试用期限或轨道数限制；可选扩展与第三方插件另计。",
+      "prices": [
+        {
+          "plan": "Waveform Free",
+          "price": "0",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "free_tier_limits": "不能把 Free 当成所有平台的 Pro：官网称 Linux 14 自动解锁 Pro 功能。macOS 13+ 支持 Intel/Apple Silicon；Windows 10/11；Linux 测试于 Ubuntu 24.04。未实测 M4 16GB、插件兼容或大型工程。 官方手册解锁流程涉及 Tracktion 账户登录；不承诺完全离线激活。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "面向音乐和播客的多轨录音、剪辑与 MIDI 制作；不是专用频谱修复工具的等价替代。",
+      "features": {
+        "waveform": {
+          "value": "yes"
+        },
+        "multitrack": {
+          "value": "yes"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "官网列出 VST、VST3 和 AU；具体平台与插件兼容需另核实。"
+        },
+        "noise_reduce": {
+          "value": "unknown"
+        },
+        "spectral": {
+          "value": "unknown"
+        },
+        "record": {
+          "value": "yes"
+        },
+        "batch": {
+          "value": "unknown"
+        },
+        "midi": {
+          "value": "yes"
+        },
+        "podcast": {
+          "value": "partial",
+          "note": "通用 DAW 可做播客录制与剪辑；未核实托管发布功能。"
+        },
+        "export_formats": {
+          "value": "yes"
+        }
+      },
+      "sources": [
+        "https://www.tracktion.com/products/waveform-free",
+        "https://www.tracktion.com/terms-of-use",
+        "https://tracktion.github.io/waveform_manual/latest/quick-start/",
+        "https://www.tracktion.com/products/waveform-free-features"
+      ],
+      "collected_at": "2026-11-15"
+    },
+    {
+      "id": "helio",
+      "name": "Helio",
+      "official_url": "https://helio.fm/",
+      "github_url": "https://github.com/helio-fm/helio-sequencer",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "iOS",
+        "Android"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "完全免费",
+      "price_summary": "免费开源；GPL v3 允许商用，分发修改版需履行开源义务。音色库、插件和图标等资产有各自许可，第三方插件可能收费。",
+      "prices": [],
+      "free_tier_limits": "项目文件只保存乐器引用，乐器设置保存在应用工作区；备份或换机不能仅复制项目就假定音色与路由完整恢复。官方文档称不支持插件沙箱，也不能混用 32/64 位插件；只加载可信插件。提供桌面与移动构建，不保证各平台插件相同。文档未版本化，部分功能可能仅在开发版；当前 M4 原生包、16GB 性能和云端数据行为未实测或完整核实，不作全离线隐私保证。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "偏重 MIDI、钢琴卷帘和乐句编排的音乐草稿工具，适合旋律、和弦与微分音实验；不是 Audition 波形修复或完整录音 DAW 的等价替代。",
+      "features": {
+        "waveform": {
+          "value": "unknown"
+        },
+        "multitrack": {
+          "value": "partial",
+          "note": "多轨 MIDI/乐句编排，不据此确认完整多轨音频混音。"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "支持乐器插件与音频/MIDI 路由；位数、平台和插件兼容性需分别核实。"
+        },
+        "noise_reduce": {
+          "value": "unknown"
+        },
+        "spectral": {
+          "value": "unknown"
+        },
+        "record": {
+          "value": "unknown"
+        },
+        "batch": {
+          "value": "unknown"
+        },
+        "midi": {
+          "value": "yes"
+        },
+        "podcast": {
+          "value": "unknown"
+        },
+        "export_formats": {
+          "value": "unknown"
+        }
+      },
+      "sources": [
+        "https://github.com/helio-fm/helio-sequencer",
+        "https://github.com/helio-fm/helio-sequencer/blob/develop/LICENSE",
+        "https://helio.fm/",
+        "https://docs.helio.fm/",
+        "https://docs.helio.fm/getting-started.html"
+      ],
+      "collected_at": "2026-11-15"
+    },
+    {
+      "id": "hindenburg-pro",
+      "name": "Hindenburg PRO 2",
+      "official_url": "https://hindenburg.com/products/radio-podcast/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "订阅/买断",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "summary": "面向采访、广播与播客的多轨音频编辑器，侧重人声剪辑、自动响度和发布。",
+      "price_summary": "个人订阅分 Standard、Plus、Premium，按月或年付。Plus 和 Premium 分别含每月 20、50 小时转录；Standard 不含额度。另有第 2 版一次性许可，附首月 30 小时转录，不是永久转录额度。当地价格以官方商店为准。",
+      "prices": [],
+      "free_tier_limits": "30 天试用含 30 小时转录。需创建账号，无需绑卡，到期自动结束。",
+      "features": {
+        "waveform": {
+          "value": "yes",
+          "note": "支持非破坏性波形剪辑，可在稿件与音频之间定位。"
+        },
+        "multitrack": {
+          "value": "yes",
+          "note": "可在多轨编辑采访、人声、环境声与配乐。"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "第三方插件在 Windows 上使用 VST3，在 macOS 上使用 AU。"
+        },
+        "noise_reduce": {
+          "value": "yes",
+          "note": "提供降噪、语音配置、EQ 与压缩等处理。"
+        },
+        "spectral": {
+          "value": "unknown"
+        },
+        "record": {
+          "value": "yes",
+          "note": "可录制多轨访谈与圆桌谈话。"
+        },
+        "batch": {
+          "value": "partial",
+          "note": "可以一次向多个发布目标输出同一项目，不等同于多文件批量编辑。"
+        },
+        "midi": {
+          "value": "unknown"
+        },
+        "podcast": {
+          "value": "yes",
+          "note": "提供按稿剪辑、响度规格和播客发布工作流；转录额度按方案计算。"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "支持 WAV、MP3、AIFF、FLAC、Opus 等音频格式。"
+        }
+      },
+      "sources": [
+        "https://hindenburg.com/products/radio-podcast/",
+        "https://hindenburg.com/products/radio-podcast/features/",
+        "https://hindenburg.com/products/radio-podcast/specs/",
+        "https://hindenburg.com/products/radio-podcast/perpetual/",
+        "https://hindenburg.com/academy/trial/"
+      ]
+    },
+    {
+      "id": "wavepad",
+      "name": "WavePad",
+      "official_url": "https://www.nch.com.au/wavepad/index.html",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "iOS",
+        "iPadOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-01",
+      "summary": "用于剪辑、降噪、频谱修整和批量转换的音频编辑器，适合处理单个录音或素材文件。",
+      "price_summary": "桌面提供非商用免费版，也有 Standard 和 Master’s 付费版。具体价格和付款周期以官方商店为准，移动版另看应用商店。",
+      "prices": [],
+      "free_tier_limits": "NCH 明确标注免费版仅供非商用。不要把免费版当作商用许可，桌面和移动端功能也不一定相同。",
+      "features": {
+        "waveform": {
+          "value": "yes",
+          "note": "支持选择波形区段并裁剪、分割或应用效果。"
+        },
+        "multitrack": {
+          "value": "partial",
+          "note": "Paste Mix 可以把另一个文件叠加进当前文件；独立多轨录制和混音属于另一个产品 MixPad。"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "Windows 手册记录了 VST DLL 效果插件；不据此推断移动端兼容。"
+        },
+        "noise_reduce": {
+          "value": "yes",
+          "note": "可对录音应用背景噪声减弱。"
+        },
+        "spectral": {
+          "value": "yes",
+          "note": "Windows 频谱图可选中指定时间和频率区段，进行剪切、删除或应用效果，不只是 FFT 分析。"
+        },
+        "record": {
+          "value": "yes",
+          "note": "可以单独录制语音文件，再将它混入现有素材。"
+        },
+        "batch": {
+          "value": "yes",
+          "note": "批量转换器用于多文件处理和格式转换。"
+        },
+        "midi": {
+          "value": "unknown"
+        },
+        "podcast": {
+          "value": "partial",
+          "note": "可剪采访和口播，并做降噪；这不等同于播客托管或发布平台。"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "支持 WAV、MP3、FLAC 等常见音频格式；具体编码选项因平台而异。"
+        }
+      },
+      "sources": [
+        "https://www.nch.com.au/wavepad/index.html",
+        "https://www.nch.com.au/wavepad/free-version.html",
+        "https://www.nch.com.au/wavepad/kb/977.html",
+        "https://help.nchsoftware.com/help/en/wavepad/win/spectrogram.html",
+        "https://help.nchsoftware.com/help/en/wavepad/windowsstore/vst.html",
+        "https://www.nch.com.au/wavepad/tutorial.html",
+        "https://secure.nch.com.au/register/wavepad.html?software=wavepad"
+      ]
+    },
+    {
+      "id": "goldwave",
+      "name": "GoldWave",
+      "official_url": "https://www.goldwave.com/goldwave.php",
+      "github_url": null,
+      "platforms": [
+        "Windows"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "付费",
+      "github_stars": null,
+      "latest_release": "7.09",
+      "latest_release_date": "2026-09-29",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-01",
+      "summary": "Windows 单文件音频编辑器，适合修复旧录音、批量应用效果或转换音频。7.09 需要 64 位 Windows 10 或更新版本及支持 AVX2 的处理器；跨平台的 GoldWave Infinity 是另一版本。",
+      "price_summary": "官网常规标价：一年授权 19 美元，不自动续费；终身授权 59 美元，含后续升级。活动价和地区价格以实际结账为准。",
+      "prices": [
+        {
+          "plan": "一年期授权（不自动续费）",
+          "price": 19,
+          "currency": "USD",
+          "period": "year",
+          "note": "期满恢复到试用模式。"
+        },
+        {
+          "plan": "终身授权（含后续升级）",
+          "price": 59,
+          "currency": "USD",
+          "period": "one-time"
+        }
+      ],
+      "free_tier_limits": "没有永久免费版。Windows 手册注明试用每次启动 200 条命令、累计 2500 条；单次用尽后弹出提醒，达到总量上限后停止运行。",
+      "features": {
+        "waveform": {
+          "value": "yes",
+          "note": "可裁剪和拼接波形，并可放大到样本级手工修复局部杂音。"
+        },
+        "multitrack": {
+          "value": "partial",
+          "note": "Mix 可把剪贴板音频叠加到当前文件，不是独立多轨时间线；同厂的 VideoMeld 才是多轨编辑器。"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "内置效果可叠加，支持 DirectX 效果插件；官网将 VST 效果标为测试阶段。"
+        },
+        "noise_reduce": {
+          "value": "yes",
+          "note": "可削弱持续底噪，并提供爆音和咔嗒声修复滤镜。"
+        },
+        "spectral": {
+          "value": "partial",
+          "note": "提供频谱图和频谱滤镜；这不等于可在频谱图上框选任意时频区域直接修补。"
+        },
+        "record": {
+          "value": "yes",
+          "note": "支持麦克风录音，也可使用兼容设备的回环输入。"
+        },
+        "batch": {
+          "value": "yes",
+          "note": "可对文件夹批量转换格式、套用效果或裁除首尾静音，也提供命令行批处理入口。"
+        },
+        "midi": {
+          "value": "unknown"
+        },
+        "podcast": {
+          "value": "partial",
+          "note": "可录制采访、剪辑口播并加背景音乐；不据此视为多人分轨录制或节目托管。"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "支持保存或转换为 WAV、MP3、FLAC 等音频格式。"
+        }
+      },
+      "sources": [
+        "https://www.goldwave.com/goldwave.php",
+        "https://www.goldwave.com/release.php",
+        "https://www.goldwave.com/gwbuy.php",
+        "https://goldwave.com/help/desktop/Introduction.html",
+        "https://goldwave.com/help/desktop/EditingOverview.html",
+        "https://goldwave.com/help/desktop/ControlVisualProperties.html",
+        "https://goldwave.com/help/desktop/FileBatch.html",
+        "https://www.goldwave.com/faq.php",
+        "https://www.goldwave.com/about.php"
+      ]
+    },
+    {
+      "id": "ferrite-recording-studio",
+      "name": "Ferrite Recording Studio",
+      "official_url": "https://www.wooji-juice.com/products/ferrite/index",
+      "github_url": null,
+      "platforms": [
+        "iOS",
+        "iPadOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "github_stars": null,
+      "latest_release": "3.3.2",
+      "latest_release_date": "2026-11-21",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-01",
+      "summary": "面向 iPhone 和 iPad 的采访、播客和口播剪辑工具。录到重点可以先加书签，剪辑时跳回该处；完稿可导出成品，也能交给桌面软件继续处理。",
+      "price_summary": "免费下载安装。Ferrite 3 Pro 一次性完整解锁：中国大陆 App Store ¥198，美国 App Store US$29.99。旧版 Pro 用户优惠升级另计。",
+      "prices": [
+        {
+          "plan": "基础版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "录音和剪辑工程均有时长限制，公开资料未列具体上限。"
+        },
+        {
+          "plan": "Ferrite 3 Pro（中国大陆 App Store）",
+          "price": 198,
+          "currency": "CNY",
+          "period": "one-time"
+        },
+        {
+          "plan": "Ferrite 3 Pro（美国 App Store）",
+          "price": 29.99,
+          "currency": "USD",
+          "period": "one-time"
+        }
+      ],
+      "free_tier_limits": "免费版的录音和剪辑工程有时长上限。两区 App Store 的当前版本要求 iOS/iPadOS 26.6 或更新版本，未列简体中文界面。App Store 显示开发者自报不收集数据；主动分享到第三方存储不在此承诺内。",
+      "features": {
+        "waveform": {
+          "value": "yes",
+          "note": "在波形时间线上裁剪、切分、淡入淡出和交叉淡化；不改动原始音频。"
+        },
+        "multitrack": {
+          "value": "yes",
+          "note": "多轨可以调音量、声像以及静音或独奏；Pro 最多 32 轨、单个剪辑工程最长 24 小时。"
+        },
+        "plugins": {
+          "value": "paid",
+          "note": "Pro 内置均衡器、噪声门和动态压缩；可使用设备上另行安装的 AUv3 效果。"
+        },
+        "noise_reduce": {
+          "value": "paid",
+          "note": "Pro 提供录音降噪和音量平衡。降噪不等于可以在频谱图上修补。"
+        },
+        "spectral": {
+          "value": "unknown",
+          "note": "官方指南描述波形时间线和降噪，未确认可在频谱上选区编辑。"
+        },
+        "record": {
+          "value": "yes",
+          "note": "可以用内置或外接麦克风边录边加书签；Pro 配合兼容音频接口最多录 8 个通道。"
+        },
+        "batch": {
+          "value": "unknown",
+          "note": "支持归档多个音频文件，未确认批量套用效果或批量转换。"
+        },
+        "midi": {
+          "value": "unknown",
+          "note": "已核实功能聚焦录音剪辑，未确认有 MIDI 音序。"
+        },
+        "podcast": {
+          "value": "yes",
+          "note": "录音书签带入剪辑时间线。Pro 支持章节和模板；章节文本或 JSON 不是语音转写。"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "官方完整功能页列出 M4A、MP3、WAV 和 CAF。分轨归档每轨一个音频文件，不是可编辑工程；免费版可用格式未逐项确认。"
+        }
+      },
+      "sources": [
+        "https://apps.apple.com/cn/app/ferrite-recording-studio/id1018780185",
+        "https://apps.apple.com/us/app/ferrite-recording-studio/id1018780185",
+        "https://www.wooji-juice.com/products/ferrite/index",
+        "https://www.wooji-juice.com/products/ferrite/in-depth.html",
+        "https://www.wooji-juice.com/products/compare-ferrite-hokusai"
+      ]
+    },
+    {
+      "id": "audiomass",
+      "name": "AudioMass",
+      "official_url": "https://audiomass.co/",
+      "github_url": "https://github.com/pkalogiros/AudioMass",
+      "platforms": [
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "prices": [],
+      "summary": "在浏览器里剪波形、录音和混多轨；适合快速剪片段、拼接旁白或做简单混音。",
+      "price_summary": "可免费使用；MIT 只覆盖 AudioMass 原始代码，打包的第三方组件仍各有许可。",
+      "free_tier_limits": "处理在浏览器中进行；作者说明页面加载后可离线工作。工程 .amss 包含音频与编辑布局，应像原音频一样妥善保存；关闭标签页前先导出工程或成品。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "features": {
+        "waveform": {
+          "value": "yes",
+          "note": "支持裁剪、剪切、粘贴和撤销。"
+        },
+        "multitrack": {
+          "value": "yes",
+          "note": "可拖动多个轨道上的片段、交叉淡化、调整音量并混出单一成品。"
+        },
+        "plugins": {
+          "value": "partial",
+          "note": "内置压缩、均衡、混响等；未核实可加载 VST 等第三方插件。"
+        },
+        "noise_reduce": {
+          "value": "unknown"
+        },
+        "spectral": {
+          "value": "unknown"
+        },
+        "record": {
+          "value": "yes",
+          "note": "可用浏览器麦克风录音，并录到选中的启用录音轨；需浏览器授权。"
+        },
+        "batch": {
+          "value": "unknown"
+        },
+        "midi": {
+          "value": "unknown"
+        },
+        "podcast": {
+          "value": "partial",
+          "note": "可剪旁白、摆放多轨和混音；不是播客托管或发布平台。"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "多轨成品导出 WAV 或 MP3；.amss 是可继续编辑的工程，不是播放格式。"
+        }
+      },
+      "sources": [
+        "https://audiomass.co/about.html",
+        "https://github.com/pkalogiros/AudioMass/blob/production/README.md",
+        "https://github.com/pkalogiros/AudioMass/blob/production/LICENSE",
+        "https://github.com/pkalogiros/AudioMass/blob/production/THIRD_PARTY_NOTICES.md"
+      ],
+      "collected_at": "2026-12-14"
+    },
+    {
+      "id": "auphonic",
+      "name": "Auphonic",
+      "official_url": "https://auphonic.com/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "prices": [
+        {
+          "plan": "Auphonic Free",
+          "price": "免费",
+          "currency": null,
+          "period": "month",
+          "note": "未用额度不结转；免费成品带品牌提示音，多轨项目每次须少于 20 分钟。"
+        }
+      ],
+      "summary": "面向播客、访谈和口播的云端后期工具，上传录好的音频后自动拉齐音量、降噪和混音。",
+      "price_summary": "免费账户每月可处理 2 小时，注册无需绑卡。需要更多时长可另购一次性额度或订阅。",
+      "free_tier_limits": "每个作品最低按 3 分钟扣额度。上传的素材在云端处理；隐私政策列出常规音频作品保留 21 天，视频和 API 作品 7 天，但选中的音视频或片段可能被另留作改进算法。付费账号可在设置中关闭训练和微调。敏感录音优先用本地工具。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "features": {
+        "waveform": {
+          "value": "unknown",
+          "note": "有基于转写文本剪音频的编辑器；免费版不含内置转写，未核实通用波形时间线编辑。"
+        },
+        "multitrack": {
+          "value": "partial",
+          "note": "可上传分开的音轨，自动处理串音和音量后混出成品；免费多轨项目每次少于 20 分钟。"
+        },
+        "plugins": {
+          "value": "unknown"
+        },
+        "noise_reduce": {
+          "value": "yes",
+          "note": "提供降噪和减混响；免费版也可用。"
+        },
+        "spectral": {
+          "value": "unknown"
+        },
+        "record": {
+          "value": "unknown",
+          "note": "此处评估 Web 后期服务的上传工作流；未核实网页内直接录音。"
+        },
+        "batch": {
+          "value": "paid",
+          "note": "官方批量处理不在免费额度内；同一作品选多个输出格式不等于批量提交多个作品。"
+        },
+        "midi": {
+          "value": "unknown"
+        },
+        "podcast": {
+          "value": "yes",
+          "note": "可归一化响度、生成章节元数据并对接发布服务；自动生成节目笔记和章节需要付费。"
+        },
+        "export_formats": {
+          "value": "yes",
+          "note": "可为同一作品选择多个输出格式，如 MP3、AAC（M4A）、WAV。"
+        }
+      },
+      "sources": [
+        "https://auphonic.com/",
+        "https://auphonic.com/pricing",
+        "https://auphonic.com/help/web/pricing_faq.html",
+        "https://auphonic.com/privacy",
+        "https://auphonic.com/blog/2026/12/08/edit-your-audio-in-the-text/",
+        "https://auphonic.com/help/web/production.html"
+      ],
+      "collected_at": "2026-12-14"
+    }
+  ]
+}

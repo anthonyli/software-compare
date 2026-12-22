@@ -1,0 +1,946 @@
+{
+  "category_slug": "database-clients",
+  "category_name_zh": "数据库客户端",
+  "collected_at": "2026-11-14",
+  "timezone": "Asia/Shanghai",
+  "notes": "用于查询和编辑数据库，不是备份服务；写入前确认连接环境及权限。仅核实官方文档，未实测。",
+  "features": [
+    {
+      "key": "sql",
+      "label": "SQL 查询"
+    },
+    {
+      "key": "data_edit",
+      "label": "数据编辑"
+    },
+    {
+      "key": "multi_engine",
+      "label": "多种数据库引擎"
+    },
+    {
+      "key": "import_export",
+      "label": "数据导入导出"
+    }
+  ],
+  "products": [
+    {
+      "id": "dbeaver-community",
+      "name": "DBeaver Community",
+      "official_url": "https://dbeaver.io/",
+      "github_url": "https://github.com/dbeaver/dbeaver",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "price_summary": "Community 免费；PRO 是单独付费产品，不将 PRO 功能算入社区版。",
+      "prices": [],
+      "free_tier_limits": "不同驱动与数据库支持有差异；部分企业、云服务和高级管理能力属于 PRO。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "面向开发者和分析人员的多数据库桌面客户端，支持 SQL、数据编辑及导入导出。",
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": ""
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": ""
+        },
+        "multi_engine": {
+          "value": "yes",
+          "note": ""
+        },
+        "import_export": {
+          "value": "yes",
+          "note": ""
+        }
+      },
+      "sources": [
+        "https://github.com/dbeaver/dbeaver",
+        "https://dbeaver.io/download/"
+      ],
+      "collected_at": "2026-11-13"
+    },
+    {
+      "id": "db-browser-sqlite",
+      "name": "DB Browser for SQLite",
+      "official_url": "https://sqlitebrowser.org/",
+      "github_url": "https://github.com/sqlitebrowser/sqlitebrowser",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MPL-2.0 OR GPL-3.0-or-later",
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "price_summary": "免费开源桌面应用。",
+      "prices": [],
+      "free_tier_limits": "仅面向 SQLite 兼容数据库文件，不是 MySQL/PostgreSQL 服务器客户端，也不是电子表格替代品。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "以表格界面创建和编辑 SQLite 文件，可执行 SQL 与导入导出 CSV。",
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": ""
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": ""
+        },
+        "multi_engine": {
+          "value": "no",
+          "note": ""
+        },
+        "import_export": {
+          "value": "yes",
+          "note": ""
+        }
+      },
+      "sources": [
+        "https://github.com/sqlitebrowser/sqlitebrowser",
+        "https://github.com/sqlitebrowser/sqlitebrowser/blob/master/LICENSE"
+      ],
+      "collected_at": "2026-11-13"
+    },
+    {
+      "id": "beekeeper-community",
+      "name": "Beekeeper Studio Community",
+      "official_url": "https://www.beekeeperstudio.io/",
+      "github_url": "https://github.com/beekeeper-studio/beekeeper-studio",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "price_summary": "Community 免费；高级数据库与导入导出等能力属于付费方案。",
+      "prices": [],
+      "free_tier_limits": "此行只比较社区功能；仓库另含商业许可代码。连接和查询通常保存在本机，云工作区会同步数据；仍会连接目标数据库及更新服务。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "提供多数据库 SQL 编辑和表格数据修改，适合希望使用简洁桌面客户端的开发者。",
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": ""
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": "可编辑表格数据；直接编辑 SQL 查询结果属于付费功能。"
+        },
+        "multi_engine": {
+          "value": "yes",
+          "note": "包括 PostgreSQL、MySQL 和 SQLite；部分其他引擎需付费。"
+        },
+        "import_export": {
+          "value": "paid",
+          "note": "官方套餐表将导入导出与备份恢复列入付费版。"
+        }
+      },
+      "sources": [
+        "https://github.com/beekeeper-studio/beekeeper-studio",
+        "https://www.beekeeperstudio.io/pricing/"
+      ],
+      "collected_at": "2026-11-14"
+    },
+    {
+      "id": "heidisql",
+      "name": "HeidiSQL",
+      "official_url": "https://www.heidisql.com/",
+      "github_url": "https://github.com/HeidiSQL/HeidiSQL",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0",
+      "pricing_model": "完全免费",
+      "price_summary": "免费开源，可自愿捐赠。",
+      "prices": [],
+      "free_tier_limits": "Windows 经典版与 Linux/macOS 新代码库并非完全相同；官网已有 macOS arm64 下载，驱动及系统依赖需按版本核对。连接或导出可能包含数据库敏感数据。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "支持多个数据库引擎，可执行 SQL、修改表格数据和导入导出。",
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": ""
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": ""
+        },
+        "multi_engine": {
+          "value": "yes",
+          "note": ""
+        },
+        "import_export": {
+          "value": "yes",
+          "note": ""
+        }
+      },
+      "sources": [
+        "https://www.heidisql.com/",
+        "https://www.heidisql.com/download.php",
+        "https://github.com/HeidiSQL/HeidiSQL"
+      ],
+      "collected_at": "2026-11-14"
+    },
+    {
+      "id": "pgadmin",
+      "name": "pgAdmin 4",
+      "official_url": "https://www.pgadmin.org/",
+      "github_url": "https://github.com/pgadmin-org/pgadmin4",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "PostgreSQL",
+      "pricing_model": "完全免费",
+      "price_summary": "免费开源；自行部署服务器的费用另计。",
+      "prices": [],
+      "free_tier_limits": "专注 PostgreSQL 及兼容衍生版本，不是通用多引擎客户端。服务器模式需要自行管理身份验证、网络暴露和数据库凭证。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "PostgreSQL 管理与开发工具，提供桌面和服务器模式、查询编辑及维护功能。",
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": ""
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": ""
+        },
+        "multi_engine": {
+          "value": "no",
+          "note": "面向 PostgreSQL 及支持的衍生版本。"
+        },
+        "import_export": {
+          "value": "yes",
+          "note": "支持 CSV 等表格数据导入导出；权限与文件路径取决于运行模式。"
+        }
+      },
+      "sources": [
+        "https://www.pgadmin.org/features/",
+        "https://www.pgadmin.org/licence/",
+        "https://www.pgadmin.org/docs/pgadmin4/latest/import_export_data.html"
+      ],
+      "collected_at": "2026-11-14"
+    },
+    {
+      "id": "tableplus",
+      "name": "TablePlus",
+      "official_url": "https://tableplus.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "price_summary": "桌面版一次买断，含一年更新与支持。到期不自动续费；不续更仍可长期使用更新期内发布的最后版本。标价为美元，税费以结账为准。",
+      "prices": [
+        {
+          "plan": "Basic",
+          "price": "99",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "1 台桌面设备。"
+        },
+        {
+          "plan": "Standard",
+          "price": "129",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "2 台桌面设备；为官网当前挂牌价。"
+        },
+        {
+          "plan": "Team",
+          "price": "237",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "每台 $79，至少 3 台；下列金额为 3 台合计。"
+        }
+      ],
+      "free_tier_limits": "免费版可长期使用。最多同时打开 2 个标签页、2 个工作区窗口并使用 2 个高级筛选条件；免费 Windows 版没有高级筛选。许可文档另列 1 块指标面板，关闭崩溃报告需许可证。iOS 不纳入本行桌面功能比较；桌面许可附带的 iOS 激活权益仅在含更新期间有效。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "原生多数据库客户端，可执行 SQL、编辑表数据及导入导出；GitHub 问题跟踪仓库不代表客户端开源。",
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": ""
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": ""
+        },
+        "multi_engine": {
+          "value": "yes",
+          "note": ""
+        },
+        "import_export": {
+          "value": "yes",
+          "note": ""
+        }
+      },
+      "sources": [
+        "https://tableplus.com/",
+        "https://tableplus.com/pricing",
+        "https://tableplus.com/docs/overview",
+        "https://tableplus.com/privacy",
+        "https://tableplus.com/docs/utilities/licensing"
+      ],
+      "collected_at": "2026-12-12"
+    },
+    {
+      "id": "datagrip",
+      "name": "DataGrip",
+      "official_url": "https://www.jetbrains.com/datagrip/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费受限 / 商业授权",
+      "price_summary": "个人非商业用途可免费；商业用途需付费订阅，另有 30 天试用。不是对所有工作场景免费。",
+      "prices": [],
+      "free_tier_limits": "非商用许可需联网登录 JetBrains 账号激活，2025.2.4 之前版本不支持；计划获得商业收益的项目应使用商业许可。数据库驱动、平台和版本影响支持范围。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "面向开发者的跨平台数据库 IDE，提供 SQL 辅助、数据表编辑和多格式导入导出；不是数据库服务器或自动备份服务。",
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": ""
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": ""
+        },
+        "multi_engine": {
+          "value": "yes",
+          "note": ""
+        },
+        "import_export": {
+          "value": "yes",
+          "note": ""
+        }
+      },
+      "sources": [
+        "https://www.jetbrains.com/datagrip/",
+        "https://www.jetbrains.com/help/datagrip/register.html",
+        "https://www.jetbrains.com/help/datagrip/installation-guide.html",
+        "https://sales.jetbrains.com/hc/en-gb/articles/18950890312210-The-free-non-commercial-licensing-FAQ"
+      ],
+      "collected_at": "2026-11-14"
+    },
+    {
+      "id": "sequel-ace",
+      "name": "Sequel Ace",
+      "official_url": "https://sequel-ace.com/",
+      "github_url": "https://github.com/Sequel-Ace/Sequel-Ace",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源 / 自愿赞助",
+      "price_summary": "MIT 许可允许商业使用；分发须保留版权和许可声明。数据库托管等外部服务另计。",
+      "prices": [],
+      "free_tier_limits": "当前文档要求 macOS 13.5+，支持 Intel 与 Apple Silicon；MySQL 5.7+ 或 MariaDB 10+。沙盒会限制本地 socket 与 SSH 配置文件访问，不能假定终端能连就一定能直连。M4 16GB 性能尚未核实。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "面向 Mac 的 MySQL/MariaDB 客户端，可编写 SQL、管理表结构；保存连接的密码存于 Keychain。查询发往所选数据库，不是数据库服务器。可选 MCP 默认关闭；文档的只读过滤不替代数据库只读账号，连接 AI 后的数据去向还取决于所用客户端和模型。",
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": ""
+        },
+        "data_edit": {
+          "value": "yes"
+        },
+        "multi_engine": {
+          "value": "partial",
+          "note": "专注 MySQL 与 MariaDB，不作为 PostgreSQL/SQLite 通用客户端比较。"
+        },
+        "import_export": {
+          "value": "yes",
+          "note": "SQL / CSV"
+        }
+      },
+      "sources": [
+        "https://sequel-ace.com/",
+        "https://github.com/Sequel-Ace/Sequel-Ace/blob/main/LICENSE",
+        "https://sequel-ace.com/get-started/",
+        "https://sequel-ace.com/queries.html",
+        "https://sequel-ace.com/ref/features.html",
+        "https://sequel-ace.com/get-started/mcp-server.html",
+        "https://github.com/Sequel-Ace/Sequel-Ace/blob/91c3339b0908a1166a116886264b41188cb40ac6/Source/Controllers/MainViewControllers/TableContent/SPTableContent.m",
+        "https://github.com/Sequel-Ace/Sequel-Ace/blob/91c3339b0908a1166a116886264b41188cb40ac6/Source/Controllers/DataImport/SPDataImport.m",
+        "https://github.com/Sequel-Ace/Sequel-Ace/blob/91c3339b0908a1166a116886264b41188cb40ac6/Source/Controllers/DataExport/SPExportController.m"
+      ],
+      "collected_at": "2026-11-15"
+    },
+    {
+      "id": "letos",
+      "name": "Letos (SQLiteStudio)",
+      "official_url": "https://letos.org/",
+      "github_url": "https://github.com/pawelsalawa/letos",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0 with OpenSSL exception",
+      "pricing_model": "免费开源 / 可选捐助",
+      "price_summary": "免费用于商业或个人用途，无付费版。代码按 GPL-3.0（含 OpenSSL 链接例外）分发；修改或再分发须遵守许可。",
+      "prices": [],
+      "free_tier_limits": "官方 4.0.1 起的二进制包含专有 Icons8 图标，仅获准用于 Letos，不能据代码许可提取复用；公开源码使用另一套自由图标。具体系统最低版本、M4 16GB 原生兼容与性能尚未核实。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "原名 SQLiteStudio，独立于 SQLite 官方的桌面数据库管理工具；支持 SQL、表数据操作及 ERD。官网声明无遥测，但不代表经过隐私审计；插件与自定义脚本应另行评估，执行写入前备份数据库。",
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": ""
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": ""
+        },
+        "multi_engine": {
+          "value": "partial",
+          "note": "SQLite 及支持的加密变体；多个数据库文件不等于支持 MySQL/PostgreSQL。"
+        },
+        "import_export": {
+          "value": "yes",
+          "note": "导入 CSV 或正则匹配文本；可导出 SQL、CSV、HTML、XML、PDF、JSON，不表示所有格式均可双向转换。"
+        }
+      },
+      "sources": [
+        "https://letos.org/",
+        "https://letos.org/features/",
+        "https://github.com/pawelsalawa/letos",
+        "https://github.com/pawelsalawa/letos/blob/master/LICENSE",
+        "https://github.com/pawelsalawa/letos/wiki/Icons8-icon-set"
+      ],
+      "collected_at": "2026-11-15"
+    },
+    {
+      "id": "antares",
+      "name": "Antares SQL",
+      "official_url": "https://antares-sql.app/",
+      "github_url": "https://github.com/antares-sql/antares",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "price_summary": "免费开源桌面客户端；官方声明无付费高级功能或订阅。数据库托管和运维费用不属于客户端免费范围。",
+      "prices": [
+        {
+          "plan": "桌面客户端",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MIT；使用和再分发须保留许可与版权声明。"
+        }
+      ],
+      "free_tier_limits": "README 勾选 x64 Windows/Linux/macOS，ARM 仅 Linux；不据目标宣言承诺原生 Apple Silicon 或 Windows ARM。项目仍标开发/Beta阶段；系统最低版本、M4 16GB兼容与性能未实测。写入前确认连接、权限和备份，未安装或连接数据库。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "面向开发者的桌面 SQL 客户端，提供查询自动完成、历史及表格数据编辑；支持范围不等于所有数据库均有完整导入导出。",
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": "提供 SQL 查询自动完成、历史和已保存查询。"
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": "官方源码含单元格更新与删除所选行的界面到SQL执行链路；可编辑性受引擎、结果集及数据库权限限制，非实测保证。"
+        },
+        "multi_engine": {
+          "value": "yes",
+          "note": "MySQL/MariaDB、PostgreSQL、SQLite、Firebird SQL；README 的 DuckDB/SQL Server 未勾选，不算已支持。"
+        },
+        "import_export": {
+          "value": "partial",
+          "note": "SQL dump 导入/导出工作线程明确实现 MySQL/MariaDB 与 PostgreSQL；其他引擎及格式不作相同承诺，不等于通用备份恢复。"
+        }
+      },
+      "sources": [
+        "https://antares-sql.app/",
+        "https://github.com/antares-sql/antares/blob/1a9ccc7ba957cc435ad4beb86b56c1f19c2c830e/README.md",
+        "https://github.com/antares-sql/antares/blob/1a9ccc7ba957cc435ad4beb86b56c1f19c2c830e/LICENSE",
+        "https://github.com/antares-sql/antares/blob/1a9ccc7ba957cc435ad4beb86b56c1f19c2c830e/src/renderer/composables/useResultTables.ts",
+        "https://github.com/antares-sql/antares/blob/1a9ccc7ba957cc435ad4beb86b56c1f19c2c830e/src/main/ipc-handlers/tables.ts",
+        "https://github.com/antares-sql/antares/blob/1a9ccc7ba957cc435ad4beb86b56c1f19c2c830e/src/main/workers/importer.ts",
+        "https://github.com/antares-sql/antares/blob/1a9ccc7ba957cc435ad4beb86b56c1f19c2c830e/src/main/workers/exporter.ts"
+      ],
+      "collected_at": "2026-11-16"
+    },
+    {
+      "id": "dbx",
+      "name": "DBX",
+      "official_url": "https://dbxio.com/en",
+      "github_url": "https://github.com/t8y2/dbx",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "price_summary": "DBX 软件免费开源，采用 Apache-2.0；数据库托管、外部 AI API 和自托管基础设施费用不包含在内。",
+      "prices": [],
+      "free_tier_limits": "各引擎与驱动能力不同，数据编辑取决于可识别行和数据库权限；Web 文件路径属于服务器。启用 AI 或 MCP 前核对目标、权限及传出的上下文，不把开源等同完全离线或自动只读。",
+      "github_stars": null,
+      "latest_release": "v0.6.76",
+      "latest_release_date": "2026-11-28",
+      "maintenance_status": null,
+      "summary": "跨平台数据库客户端，提供 SQL 查询、数据网格、结构查看及导入导出，可选择桌面或自托管 Web。",
+      "features": {
+        "sql": {
+          "value": "yes"
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": "桌面版 v0.6.76 可把已应用的筛选和排序保存为该表的默认值，普通重开自动应用，也可清除。默认值保存在当前客户端，按连接和表隔离；带显式条件的跳转优先。"
+        },
+        "multi_engine": {
+          "value": "yes",
+          "note": "除了 SQL 数据库，还提供独立的 MongoDB 工作区，按集合与文档组织，支持表格和完整 JSON 查看及编辑；旧版驱动的管理和写入能力可能较少。"
+        },
+        "import_export": {
+          "value": "yes",
+          "note": "MongoDB 集合支持 CSV、JSON、NDJSON 和 BSON 导入，导出为 CSV、NDJSON 或 BSON，不支持 JSON 数组导出。集合级 BSON 不包含索引等元数据。"
+        }
+      },
+      "sources": [
+        "https://github.com/t8y2/dbx",
+        "https://github.com/t8y2/dbx/blob/main/LICENSE",
+        "https://dbxio.com/en/docs/getting-started",
+        "https://dbxio.com/en/docs/query-editor",
+        "https://dbxio.com/en/docs/data-grid",
+        "https://dbxio.com/en/docs/table-import",
+        "https://dbxio.com/en/docs/database-export",
+        "https://dbxio.com/en/docs/ai-assistant",
+        "https://github.com/t8y2/dbx/releases/tag/v0.6.76",
+        "https://github.com/t8y2/dbx/pull/15772",
+        "https://dbxio.com/en/docs/mongodb"
+      ],
+      "collected_at": "2026-11-30",
+      "latest_release_date_note": "GitHub 桌面版发行页日期，不代表 Web 镜像或工具包版本。"
+    },
+    {
+      "id": "dbgate-community",
+      "name": "DbGate Community",
+      "official_url": "https://www.dbgate.io/download-community/",
+      "github_url": "https://github.com/dbgate/dbgate",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "collected_at": "2026-11-30",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "支持 SQL 和 NoSQL 的数据库客户端，可用桌面版，也可用 Docker 或 npm 自建 Web 版。",
+      "price_summary": "Community 免费开源，可用于商业场景；Premium 和 Team Premium 是独立付费版。",
+      "prices": [],
+      "free_tier_limits": "社区版可选的 DbGate Cloud 同步最多保存 5 个连接或文件。此额度属于云同步，不是本地连接上限。高级批量导入导出、编辑查询结果及部分云引擎属于付费版。",
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": "可在受支持的 SQL 引擎中执行查询；图形查询设计器属于付费版。"
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": "社区版可编辑表数据；直接编辑任意查询结果属于付费功能。"
+        },
+        "multi_engine": {
+          "value": "yes",
+          "note": "支持 PostgreSQL、MySQL、SQLite、MongoDB 和 Redis 等；不把 Premium 的额外引擎算入社区版。"
+        },
+        "import_export": {
+          "value": "yes",
+          "note": "支持基础导入导出；高级配置和批量能力依版本区分。"
+        }
+      },
+      "sources": [
+        "https://docs.dbgate.io/dbgate/",
+        "https://github.com/dbgate/dbgate/blob/master/LICENSE",
+        "https://github.com/dbgate/dbgate/blob/master/README.md",
+        "https://docs.dbgate.io/dbgate/working-with-data/export-import/index.html",
+        "https://www.dbgate.io/compare/"
+      ]
+    },
+    {
+      "id": "adminer",
+      "name": "Adminer",
+      "official_url": "https://www.adminer.org/en/",
+      "github_url": "https://github.com/vrana/adminer",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0 OR GPL 2.0",
+      "pricing_model": "免费开源",
+      "collected_at": "2026-11-30",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "轻量数据库管理工具，有可自托管的单 PHP 文件，也有附带 PHP 的 Windows、macOS 和 Linux 分发。",
+      "price_summary": "Adminer 本体免费，商业及非商业使用均可；可选择 Apache 2.0 或 GPL 2.0 许可证。",
+      "prices": [],
+      "free_tier_limits": "自托管浏览器版需自行提供 PHP 环境及对应数据库连接；桌面分发已带 PHP。数据库账号、服务器和部分插件所需外部服务不包含在工具中。",
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": "可从输入框或 SQL 文件执行命令，操作受数据库账号权限限制。"
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": "可浏览、插入、更新和删除记录，具体能力依引擎和权限而定。"
+        },
+        "multi_engine": {
+          "value": "yes",
+          "note": "官方列出 MySQL、MariaDB、PostgreSQL、CockroachDB、SQLite、SQL Server 和 Oracle；MongoDB、Redis 等走插件。"
+        },
+        "import_export": {
+          "value": "yes",
+          "note": "支持执行导入的 SQL 文件，并可导出 SQL 或 CSV；用 CSV 建表另有插件。"
+        }
+      },
+      "sources": [
+        "https://www.adminer.org/en/",
+        "https://github.com/vrana/adminer/blob/main/LICENSE",
+        "https://www.adminer.org/en/plugins/"
+      ]
+    },
+    {
+      "id": "navicat-premium-lite",
+      "name": "Navicat Premium Lite",
+      "official_url": "https://www.navicat.com/en/products/navicat-premium-lite",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费（组织限额）",
+      "collected_at": "2026-11-30",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "桌面数据库客户端，适合在一个界面查询、编辑 SQL 数据库及 MongoDB、Redis。",
+      "price_summary": "Lite 版可免费用于商业和非商业场景；每个组织最多 5 个免费用户账户。",
+      "free_tier_limits": "5 个账户是组织用户限额，不是数据库连接数。结构同步、数据同步和跨服务器数据传输工具不包含在 Lite 版。",
+      "prices": [],
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": "内置 SQL 编辑器，可编写和运行查询。"
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": "有关系数据库表格编辑，以及 MongoDB 和 Redis 的专用数据编辑器。"
+        },
+        "multi_engine": {
+          "value": "yes",
+          "note": "官网列出 MySQL、MariaDB、PostgreSQL、SQL Server、Oracle、Snowflake，以及 MongoDB、Redis。"
+        },
+        "import_export": {
+          "value": "yes",
+          "note": "支持 TXT、CSV、XML 和 JSON；功能矩阵未将 Excel 导入或导出列入 Lite。"
+        }
+      },
+      "sources": [
+        "https://www.navicat.com/en/products/navicat-premium-lite",
+        "https://help.navicat.com/hc/en-us/articles/34528864643609-Is-Navicat-Premium-Lite-can-be-used-in-commercial",
+        "https://www.navicat.com/en/products/navicat-premium-feature-matrix",
+        "https://www.navicat.com/en/download/navicat-premium-lite"
+      ]
+    },
+    {
+      "id": "mongodb-compass",
+      "name": "MongoDB Compass",
+      "official_url": "https://www.mongodb.com/docs/compass/",
+      "github_url": "https://github.com/mongodb-js/compass",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "SSPL-1.0",
+      "pricing_model": "免费，源码可查看",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-30",
+      "summary": "MongoDB 官方桌面客户端，支持文档浏览与编辑、聚合管道和可视化查询计划。可连接本地 MongoDB 或 Atlas。",
+      "price_summary": "客户端免费，源码采用 SSPL v1，不属于 OSI 认可的开源许可。数据库托管另计，不因客户端免费而免费。",
+      "free_tier_limits": "Isolated 版保留文档编辑、聚合和内置 shell，不含 AI、错误报告和使用统计或自动更新。只读界面选项不限制 shell 权限；需用数据库的 read 角色落实只读。",
+      "features": {
+        "sql": {
+          "value": "no",
+          "note": "使用 MongoDB 查询条件和聚合管道，不提供通用 SQL 编辑器。"
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": "可插入、编辑及删除文档，实际能否写入取决于数据库用户权限。"
+        },
+        "multi_engine": {
+          "value": "no",
+          "note": "只比较 MongoDB 本地或 Atlas 部署，不支持多种数据库引擎。"
+        },
+        "import_export": {
+          "value": "yes",
+          "note": "支持集合级 CSV 和 JSON 导入导出；官方明确说不能代替数据库备份。"
+        }
+      },
+      "sources": [
+        "https://www.mongodb.com/docs/compass/",
+        "https://www.mongodb.com/docs/compass/editions/",
+        "https://www.mongodb.com/docs/compass/import-export/",
+        "https://github.com/mongodb-js/compass/blob/main/LICENSE",
+        "https://opensource.org/blog/the-sspl-is-not-an-open-source-license"
+      ]
+    },
+    {
+      "id": "postico-2",
+      "name": "Postico 2",
+      "official_url": "https://eggerapps.at/postico2/",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "买断，提供不限时评估",
+      "prices": [
+        {
+          "plan": "Personal (direct)",
+          "price": "69",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "个人一人，最多 3 台设备，仅限 2.x。"
+        },
+        {
+          "plan": "Student (direct)",
+          "price": "29",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "一名学生、1 台设备，仅限 2.x。"
+        },
+        {
+          "plan": "Commercial (direct)",
+          "price": "99",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "组织按设备计价，适用时另加增值税。"
+        },
+        {
+          "plan": "Team (direct)",
+          "price": "799",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "组织最多 10 台设备，适用时另加增值税。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": "2.3.5",
+      "latest_release_date": "2026-10-25",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-12",
+      "summary": "面向 PostgreSQL 的原生 Mac 客户端，可编辑多份 SQL 文件、浏览和编辑数据，并查看表结构。",
+      "price_summary": "官网买断价：个人 US$69、学生 US$29、商用每台 US$99、团队最多 10 台 US$799。授权适用于 Postico 2.x，不承诺下一主版本。",
+      "free_tier_limits": "官网下载版评估不限时，但只供评估且部分功能关闭；Mac App Store 版不提供试用。当前稳定版 2.3.5 需要 macOS 14，旧版 2.2.3 支持 macOS 10.15 及以上。",
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": "多文件 SQL 编辑、格式化和查询结果浏览；连接本地或远端 PostgreSQL，也支持 SSH 隧道。"
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": "可编辑表格数据。连接启动时设为只读可减少误改，不替代数据库端只读角色。"
+        },
+        "multi_engine": {
+          "value": "partial",
+          "note": "除 PostgreSQL，还支持 Redshift、CockroachDB 和 Greenplum；其他 PostgreSQL 协议兼容产品功能可能有限，不是通用多引擎客户端。"
+        },
+        "import_export": {
+          "value": "yes",
+          "note": "支持 CSV 导入、表和查询结果 CSV 导出。导入时文档说明空字段会转成 NULL。"
+        }
+      },
+      "sources": [
+        "https://eggerapps.at/postico2/",
+        "https://releases.eggerapps.at/postico2/downloads",
+        "https://eggerapps.at/postico2/buy.html",
+        "https://eggerapps.at/postico2/documentation/mac-app-store-differences.html",
+        "https://eggerapps.at/postico2/documentation/read-only-connections.html",
+        "https://eggerapps.at/postico2/documentation/import-export.html",
+        "https://eggerapps.at/postico2/documentation/postico-url-scheme.html"
+      ]
+    },
+    {
+      "id": "harlequin",
+      "name": "Harlequin",
+      "official_url": "https://harlequin.sh/",
+      "github_url": "https://github.com/tconbeer/harlequin",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费，MIT 开源",
+      "prices": [],
+      "github_stars": 6566,
+      "latest_release": "2.18.0",
+      "latest_release_date": "2026-11-26",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-13",
+      "summary": "终端 SQL 客户端，可写查询、浏览数据库目录和结果，并把查询结果导出到文件。",
+      "price_summary": "客户端本身免费下载和使用，不要求购买订阅；所连接的数据库或云服务可能另外收费。",
+      "free_tier_limits": "基础安装内置 DuckDB 和 SQLite；PostgreSQL、MySQL 等通常需另装适配器，部分发行包预装常用适配器。",
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": "终端内编写并执行 SQL、查看数据库目录和查询结果。"
+        },
+        "data_edit": {
+          "value": "partial",
+          "note": "可用 SQL 写入，权限与事务行为取决于数据库和适配器；未确认支持在结果表格内直接编辑单元格。"
+        },
+        "multi_engine": {
+          "value": "yes",
+          "note": "内置 DuckDB 和 SQLite；可通过额外适配器连接 PostgreSQL、MySQL / MariaDB 等。"
+        },
+        "import_export": {
+          "value": "partial",
+          "note": "可导出查询结果为 CSV、JSON、Parquet、ORC 或 Feather；未确认有通用导入或迁移向导。"
+        }
+      },
+      "sources": [
+        "https://github.com/tconbeer/harlequin/tree/v2.18.0",
+        "https://github.com/tconbeer/harlequin/releases/tag/v2.18.0",
+        "https://harlequin.sh/docs/getting-started",
+        "https://harlequin.sh/docs/adapters",
+        "https://harlequin.sh/docs/export",
+        "https://harlequin.sh/docs/transactions"
+      ]
+    },
+    {
+      "id": "sqlit-tui",
+      "name": "sqlit",
+      "official_url": "https://github.com/Maxteabag/sqlit",
+      "github_url": "https://github.com/Maxteabag/sqlit",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费，MIT 开源",
+      "prices": [],
+      "github_stars": 5029,
+      "latest_release": "v1.7.0",
+      "latest_release_date": "2026-11-28",
+      "maintenance_status": null,
+      "collected_at": "2026-12-14",
+      "summary": "键盘操作的终端 SQL 客户端，可管理连接、浏览数据库结构、执行查询并筛选结果。PyPI 包名为 sqlit-tui。",
+      "price_summary": "MIT 免费开源，客户端不要求订阅；连接的数据库、云服务和网络资源可能另行收费。",
+      "free_tier_limits": "需要 Python 3.10 或更高版本。SQLite 内置；其他引擎按官方驱动清单安装。连接信息保存在本地配置中，密码在系统钥匙串可用时写入钥匙串；不能据此认定所有环境都会加密存储。",
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": "支持终端交互查询，也可从命令行运行 SQL；v1.7.0 支持顺序执行 SQLite 脚本并输出最后一个结果。"
+        },
+        "data_edit": {
+          "value": "partial",
+          "note": "可执行写入语句，效果由数据库权限和事务决定；结果查看、复制单元格不等于表格内直接编辑。"
+        },
+        "multi_engine": {
+          "value": "yes",
+          "note": "SQLite 内置；PostgreSQL、MySQL／MariaDB 等使用对应驱动，并非所有数据库驱动都随基础包装好。"
+        },
+        "import_export": {
+          "value": "partial",
+          "note": "命令行可把查询结果输出为 CSV 或 JSON；执行 SQL 脚本不等于通用 CSV 导入或迁移向导。"
+        }
+      },
+      "sources": [
+        "https://github.com/Maxteabag/sqlit/blob/v1.7.0/README.md",
+        "https://github.com/Maxteabag/sqlit/blob/v1.7.0/LICENSE",
+        "https://github.com/Maxteabag/sqlit/blob/v1.7.0/pyproject.toml",
+        "https://github.com/Maxteabag/sqlit/releases/tag/v1.7.0",
+        "https://pypi.org/project/sqlit-tui/"
+      ]
+    }
+  ]
+}

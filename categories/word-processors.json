@@ -1,0 +1,434 @@
+{
+  "category_slug": "word-processors",
+  "category_name_zh": "文字处理",
+  "collected_at": "2026-11-14",
+  "collected_at_timezone": "Asia/Shanghai (UTC+8)",
+  "features": [
+    {
+      "key": "styles",
+      "label": "样式与长文结构"
+    },
+    {
+      "key": "tables",
+      "label": "表格与图片"
+    },
+    {
+      "key": "office_files",
+      "label": "DOCX 交换"
+    },
+    {
+      "key": "pdf_export",
+      "label": "PDF 输出"
+    }
+  ],
+  "products": [
+    {
+      "id": "wordcraft",
+      "name": "WordCraft",
+      "official_url": "https://github.com/storytold/wordcraft",
+      "github_url": "https://github.com/storytold/wordcraft",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "FreeBSD",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT OR Apache-2.0",
+      "pricing_model": "开源免费",
+      "price_summary": "代码开源，可免费获取和使用；第三方服务另依其条款。",
+      "prices": [],
+      "free_tier_limits": "真实 DOCX 的图表、SmartArt 和分页保真仍待改进，原生打印仍在计划中。保留原件，不将格式支持等同于无损往返。 平台为官方构建声明；Web 指 WebAssembly 版本，不代表现成托管服务。代码许可不涵盖所有第三方素材和品牌。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "Rust 文字处理器，处于 alpha；提供样式、表格、修订及文档输出。",
+      "features": {
+        "styles": {
+          "value": "yes",
+          "note": "官方文档列出该能力；本轮未安装实测。"
+        },
+        "tables": {
+          "value": "yes",
+          "note": "官方文档列出该能力；本轮未安装实测。"
+        },
+        "office_files": {
+          "value": "partial",
+          "note": "可读写 DOCX，但复杂对象与分页保真尚未完备。"
+        },
+        "pdf_export": {
+          "value": "yes",
+          "note": "官方文档列出该能力；本轮未安装实测。"
+        }
+      },
+      "sources": [
+        "https://github.com/storytold/wordcraft/blob/main/README.md",
+        "https://github.com/storytold/wordcraft/blob/main/LICENSE-MIT",
+        "https://github.com/storytold/wordcraft/blob/main/LICENSE-APACHE"
+      ],
+      "collected_at": "2026-11-14"
+    },
+    {
+      "id": "libreoffice-writer",
+      "name": "LibreOffice® Writer",
+      "official_url": "https://www.libreoffice.org/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MPL-2.0（含其他开源许可组件）",
+      "pricing_model": "开源免费",
+      "price_summary": "软件可免费使用；可选支持、捐赠和外部服务另计。",
+      "prices": [],
+      "free_tier_limits": "支持 Office 文件不保证无损往返；复杂排版、字体及宏需用自己的文件验证。桌面编辑不等于所有插件和联网功能都不传输数据，本轮未做网络审计。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "用于文档和长篇写作的桌面文字处理器，提供样式、表格、目录及 PDF 输出。",
+      "features": {
+        "styles": {
+          "value": "yes",
+          "note": "官方文档列出该能力；本轮未安装实测。"
+        },
+        "tables": {
+          "value": "yes",
+          "note": "官方文档列出该能力；本轮未安装实测。"
+        },
+        "office_files": {
+          "value": "partial",
+          "note": "支持 Office 文件导入导出，复杂格式与宏不保证完整兼容。"
+        },
+        "pdf_export": {
+          "value": "yes",
+          "note": "官方文档列出该能力；本轮未安装实测。"
+        }
+      },
+      "sources": [
+        "https://www.libreoffice.org/",
+        "https://www.libreoffice.org/download/",
+        "https://www.libreoffice.org/licenses/",
+        "https://help.libreoffice.org/latest/en-US/text/shared/guide/ms_user.html",
+        "https://help.libreoffice.org/latest/en-US/text/swriter/main0503.html",
+        "https://books.libreoffice.org/en/"
+      ],
+      "collected_at": "2026-11-14"
+    },
+    {
+      "id": "pages",
+      "name": "Pages",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-14",
+      "official_url": "https://support.apple.com/pages",
+      "github_url": null,
+      "platforms": [
+        "macOS",
+        "iOS",
+        "iPadOS",
+        "Web"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "price_summary": "基础应用免费，Creator Studio 提供付费增值；不把高级 AI 和素材算作永久免费。",
+      "free_tier_limits": "未授权的 Content Hub 素材导出可能带水印。基础编辑免费；Creator Studio 的高级内容和智能功能需订阅，功能有设备、系统、地区和用量限制。iCloud 同步/协作会上传文件，AI 功能另核对服务商与数据条款。浏览器版不等同原生版，Office 文件转换需复核排版、字体和特殊功能；未实测 M4 16GB。",
+      "summary": "适合 Apple 用户撰写报告与文档排版，支持样式、表格图片和 PDF 输出。",
+      "features": {
+        "styles": {
+          "value": "yes"
+        },
+        "tables": {
+          "value": "yes"
+        },
+        "office_files": {
+          "value": "partial",
+          "note": "支持导入导出，格式转换后需核对字体、布局与不支持的功能。"
+        },
+        "pdf_export": {
+          "value": "yes"
+        }
+      },
+      "sources": [
+        "https://support.apple.com/pages",
+        "https://support.apple.com/en-gb/105050",
+        "https://support.apple.com/en-gb/125029"
+      ]
+    },
+    {
+      "id": "onlyoffice-document",
+      "name": "ONLYOFFICE Document Editor (Desktop)",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-14",
+      "official_url": "https://www.onlyoffice.com/desktop",
+      "github_url": "https://github.com/ONLYOFFICE/DesktopEditors",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "AGPL-3.0",
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "price_summary": "桌面编辑器免费供个人和商业使用；云服务、支持与模型服务可能另收费。",
+      "free_tier_limits": "本条仅比较免费桌面编辑器模块，不等于云服务或企业服务器版。可本地离线编辑；协作需连接云平台，AI 为可选模块，内容可能发送到所选服务商并产生费用。Office 格式支持不代表所有宏、字体、动画或复杂文档完全保真，交付前重新打开验证；未实测硬件性能。",
+      "summary": "同一 ONLYOFFICE 桌面套件中的文字编辑模块，适合离线处理办公文档。",
+      "features": {
+        "styles": {
+          "value": "yes"
+        },
+        "tables": {
+          "value": "yes"
+        },
+        "office_files": {
+          "value": "yes",
+          "note": "官方声明支持 Office Open XML；未实测复杂文件的往返保真。"
+        },
+        "pdf_export": {
+          "value": "yes"
+        }
+      },
+      "sources": [
+        "https://www.onlyoffice.com/desktop",
+        "https://github.com/ONLYOFFICE/DesktopEditors",
+        "https://www.onlyoffice.com/word-processor"
+      ]
+    },
+    {
+      "id": "microsoft-word",
+      "name": "Microsoft Word",
+      "official_url": "https://www.microsoft.com/en-us/microsoft-365/word",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费基础版 / 付费方案",
+      "price_summary": "Word 网页基础版免费；桌面版需相应 Microsoft 365 或单独购买授权，不能把免费网页等同完整桌面版。",
+      "prices": [],
+      "free_tier_limits": "网页与桌面功能不同：高级排版、宏等能力须按版本核对。网页协作使用云端文件；桌面可处理本地文件，不能据此承诺所有功能均离线。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "主流文字处理工具，支持样式、目录、表格图片与 DOCX；适合办公文档协作和较复杂排版，跨平台与版本仍有差异。",
+      "features": {
+        "styles": {
+          "value": "yes"
+        },
+        "tables": {
+          "value": "yes"
+        },
+        "office_files": {
+          "value": "yes"
+        },
+        "pdf_export": {
+          "value": "yes"
+        }
+      },
+      "sources": [
+        "https://www.microsoft.com/en-us/microsoft-365/word",
+        "https://support.microsoft.com/en-us/word/word-features-comparison-word-for-the-web-vs-desktop",
+        "https://support.microsoft.com/en-us/accounts-billing/subscriptions/compare-microsoft-365-and-office-plans"
+      ],
+      "collected_at": "2026-11-14"
+    },
+    {
+      "id": "google-docs",
+      "name": "Google Docs",
+      "official_url": "https://workspace.google.com/products/docs/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费基础版 / 付费方案",
+      "price_summary": "个人 Google 账号可使用基础文档功能；Workspace 管理、高级协作及部分 AI 功能按付费方案提供。",
+      "prices": [],
+      "free_tier_limits": "以云端协作为主；电脑离线需提前联网启用，使用 Chrome/Edge、离线扩展及本地存储，不支持无痕模式。DOCX 交换不保证复杂版式完全保真。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "浏览器协作文档，支持标题目录、表格图片及 Word 文件交换和 PDF 输出；适合多人共同撰写，不是原生桌面 Word 的完全替代。",
+      "features": {
+        "styles": {
+          "value": "yes"
+        },
+        "tables": {
+          "value": "yes"
+        },
+        "office_files": {
+          "value": "partial",
+          "note": "可编辑和下载 DOCX；复杂格式、字体或高级 Word 特性需回归核对。"
+        },
+        "pdf_export": {
+          "value": "yes"
+        }
+      },
+      "sources": [
+        "https://workspace.google.com/products/docs/",
+        "https://support.google.com/docs/answer/7068618?hl=en",
+        "https://support.google.com/docs/answer/6388102?hl=en",
+        "https://support.google.com/drive/answer/2423534?hl=en",
+        "https://support.google.com/docs/answer/9406611?hl=en",
+        "https://support.google.com/docs/answer/1696711?hl=en",
+        "https://support.google.com/docs/answer/97447?hl=en"
+      ],
+      "collected_at": "2026-11-14"
+    },
+    {
+      "id": "lyx",
+      "name": "LyX",
+      "official_url": "https://www.lyx.org/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0-or-later",
+      "pricing_model": "免费开源",
+      "price_summary": "GPL 第 2 版或更新版本许可，可用于商业写作；软件修改及再分发需遵守许可。TeX、字体和其他组件各有条款。",
+      "prices": [],
+      "free_tier_limits": "依赖 TeX 发行版；macOS 还需可用 Python。官方提供 Intel/Apple Silicon 通用包，但 M4 16GB 性能未实测。Word 格式交换依赖转换器，不能视作原生 DOCX 无损编辑；陌生文档的外部转换器和 TeX 执行需谨慎。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "面向论文、书籍与数学内容的结构化文档编辑器，通过图形界面使用 LaTeX，提供引用、目录、索引及公式。强调文档语义结构而非逐像素页面设计；本地编辑不代表所有外部工具均不联网。",
+      "features": {
+        "styles": {
+          "value": "yes",
+          "note": ""
+        },
+        "tables": {
+          "value": "yes",
+          "note": ""
+        },
+        "office_files": {
+          "value": "partial",
+          "note": "官方列出通过可配置转换器交换 MS Word 等格式；具体 DOCX 往返效果需验证。"
+        },
+        "pdf_export": {
+          "value": "yes",
+          "note": "通过排版工具链生成 PDF，需要相应 TeX 环境。"
+        }
+      },
+      "sources": [
+        "https://www.lyx.org/",
+        "https://www.lyx.org/Features",
+        "https://www.lyx.org/Download",
+        "https://www.lyx.org/License"
+      ],
+      "collected_at": "2026-11-15"
+    },
+    {
+      "id": "manuskript",
+      "name": "Manuskript",
+      "official_url": "https://www.theologeek.ch/manuskript/",
+      "github_url": "https://github.com/olivierkes/manuskript",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0-or-later",
+      "pricing_model": "免费开源写作工具",
+      "price_summary": "软件按 GPL-3.0-or-later 免费提供，可按许可商用；分发修改版须遵守相应许可义务，外部字体和素材另行核实。",
+      "prices": [],
+      "summary": "偏重小说与长篇写作规划：组织大纲、章节、场景、人物和情节，适合先搭结构再写初稿，不是以 Word 版式保真为目标的办公套件。",
+      "free_tier_limits": "Python 3/PyQt5 工具；DOCX 等转换依赖 Pandoc，官方旧版导出指南列 PDF 还需 LaTeX，具体版本需验证。格式转换不等于无损往返。官网提醒仍需充分测试，应保留备份；M4 16GB 原生安装包、性能及网络数据流尚未核实，不将本地文件格式等同于加密。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "features": {
+        "styles": {
+          "value": "partial",
+          "note": "支持章节和场景大纲；不据此保证 Word 样式与分页兼容。"
+        },
+        "tables": {
+          "value": "unknown"
+        },
+        "office_files": {
+          "value": "partial",
+          "note": "README 列 DOCX 导入导出；转换依赖与格式保真需验证。"
+        },
+        "pdf_export": {
+          "value": "partial",
+          "note": "旧官方指南列 Pandoc 与 LaTeX 输出路线，未实测当前组合。"
+        }
+      },
+      "sources": [
+        "https://github.com/olivierkes/manuskript",
+        "https://www.theologeek.ch/manuskript/",
+        "https://github.com/olivierkes/manuskript/wiki/Import-and-Export-capabilities"
+      ],
+      "collected_at": "2026-11-15"
+    },
+    {
+      "id": "focuswriter",
+      "name": "FocusWriter",
+      "official_url": "https://gottcode.org/focuswriter/",
+      "github_url": "https://github.com/gottcode/focuswriter",
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0-or-later",
+      "pricing_model": "开源免费",
+      "price_summary": "免费开源，可自愿捐赠；源码按 GPL-3.0-or-later，分发修改版需履行相应许可义务，依赖另有许可。",
+      "prices": [],
+      "free_tier_limits": "官网当前提供 Linux 与 Windows 10 x64 包；README 的 macOS 路径说明不等于现成受支持 Mac 安装包，M4 16GB 未验证。使用 Qt、hunspell 等依赖。适合专注起草，不承诺复杂 Office 排版或无损往返。文档与会话可在本机保存，但未审计联网行为或插件，不能据此宣称零外发；未安装实测。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "专注写作的桌面文字处理器，隐藏式界面、每日目标、即时统计与拼写检查适合起草长文。",
+      "features": {
+        "styles": {
+          "value": "partial",
+          "note": "提供写作目标和场景列表；复杂样式、目录与排版能力未完整核实。"
+        },
+        "tables": {
+          "value": "unknown",
+          "note": "未核实当前发行版的表格及图片编辑边界。"
+        },
+        "office_files": {
+          "value": "unknown",
+          "note": "当前 main 源码引用 DOCX 读写器，但发行版格式保真与完整文件往返未验证。"
+        },
+        "pdf_export": {
+          "value": "unknown",
+          "note": "源码有打印路径，未核实独立 PDF 导出与各系统打印到 PDF 的差异。"
+        }
+      },
+      "sources": [
+        "https://gottcode.org/focuswriter/",
+        "https://github.com/gottcode/focuswriter",
+        "https://github.com/gottcode/focuswriter/blob/main/src/document.cpp",
+        "https://github.com/gottcode/focuswriter/blob/main/COPYING"
+      ],
+      "collected_at": "2026-11-15"
+    }
+  ]
+}

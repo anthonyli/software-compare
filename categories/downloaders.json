@@ -1,0 +1,1139 @@
+{
+  "category_slug": "downloaders",
+  "category_name_zh": "下载器（多线程/BT）",
+  "collected_at": "2026-11-12",
+  "collected_at_timezone": "Asia/Shanghai (UTC+8)",
+  "features": [
+    {
+      "key": "http_multi",
+      "label": "HTTP 多线程下载"
+    },
+    {
+      "key": "bittorrent",
+      "label": "BitTorrent/磁力"
+    },
+    {
+      "key": "ed2k",
+      "label": "电驴/eD2k"
+    },
+    {
+      "key": "stream_m3u8",
+      "label": "流媒体/M3U8"
+    },
+    {
+      "key": "video_site",
+      "label": "视频网站解析下载"
+    },
+    {
+      "key": "schedule",
+      "label": "定时任务"
+    },
+    {
+      "key": "speed_limit",
+      "label": "限速"
+    },
+    {
+      "key": "rss",
+      "label": "RSS 订阅下载"
+    },
+    {
+      "key": "remote_webui",
+      "label": "远程 Web 界面"
+    },
+    {
+      "key": "browser_ext",
+      "label": "浏览器扩展"
+    }
+  ],
+  "products": [
+    {
+      "id": "qbittorrent",
+      "name": "qBittorrent",
+      "official_url": "https://www.qbittorrent.org/",
+      "github_url": "https://github.com/qbittorrent/qBittorrent",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "源码 GPL-2.0-or-later；二进制 GPL-3.0-or-later，含 OpenSSL 链接例外",
+      "pricing_model": "完全免费",
+      "price_summary": "免费开源。官方 COPYING 区分源码 GPL-2.0-or-later 与含 GPLv3+ 素材的二进制 GPL-3.0-or-later，两者附 OpenSSL 链接例外。商业使用不等于可忽略再分发、源码提供与素材许可义务；修改者是否延用例外须看相应文件声明。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源免费，无广告"
+        }
+      ],
+      "free_tier_limits": "无。主业是 BT，不是通用 HTTP 加速器。",
+      "github_stars": 41547,
+      "latest_release": "5.3.0",
+      "latest_release_date": "2026-10-20 20:57",
+      "latest_release_date_note": "GitHub 标签 release-5.3.0，已转换为 Asia/Shanghai。官网同步写 v5.3.0。",
+      "maintenance_status": "活跃",
+      "summary": "最常用的开源 BT 客户端之一，有搜索、RSS 和 Web 界面，无广告。",
+      "features": {
+        "http_multi": {
+          "value": "no",
+          "note": "定位是 BT 客户端，不是 HTTP 多线程下载器"
+        },
+        "bittorrent": {
+          "value": "yes",
+          "note": "核心"
+        },
+        "ed2k": {
+          "value": "no",
+          "note": "不支持电驴"
+        },
+        "stream_m3u8": {
+          "value": "no",
+          "note": "不是流媒体下载器"
+        },
+        "video_site": {
+          "value": "no",
+          "note": "无"
+        },
+        "schedule": {
+          "value": "unknown",
+          "note": "可能有调度，首页未点名"
+        },
+        "speed_limit": {
+          "value": "yes",
+          "note": "BT 客户端标准能力"
+        },
+        "rss": {
+          "value": "yes",
+          "note": "官网能力：RSS"
+        },
+        "remote_webui": {
+          "value": "yes",
+          "note": "官网能力：WebUI"
+        },
+        "browser_ext": {
+          "value": "no",
+          "note": "不是浏览器扩展型下载器"
+        }
+      },
+      "sources": [
+        "https://www.qbittorrent.org/",
+        "https://github.com/qbittorrent/qBittorrent",
+        "https://github.com/qbittorrent/qBittorrent/blob/master/COPYING"
+      ]
+    },
+    {
+      "id": "transmission",
+      "name": "Transmission",
+      "official_url": "https://transmissionbt.com/",
+      "github_url": "https://github.com/transmission/transmission",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "未知（GitHub 返回 NOASSERTION；项目为开源）",
+      "pricing_model": "完全免费",
+      "price_summary": "完全免费开源的轻量 BitTorrent 客户端。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "transmissionbt.com 开源免费"
+        }
+      ],
+      "free_tier_limits": "无。主业是 BT。",
+      "github_stars": 15409,
+      "latest_release": "4.1.4",
+      "latest_release_date": "2026-10-24 08:28",
+      "latest_release_date_note": "GitHub 标签 4.1.4，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "summary": "轻量、界面干净的开源 BT 客户端，常用于 NAS 和桌面，功能相对克制。",
+      "features": {
+        "http_multi": {
+          "value": "no",
+          "note": "BT 客户端"
+        },
+        "bittorrent": {
+          "value": "yes",
+          "note": "核心"
+        },
+        "ed2k": {
+          "value": "no",
+          "note": "无"
+        },
+        "stream_m3u8": {
+          "value": "no",
+          "note": "无"
+        },
+        "video_site": {
+          "value": "no",
+          "note": "无"
+        },
+        "schedule": {
+          "value": "partial",
+          "note": "支持按时段和星期切换备用限速，默认关闭；此处不等同任意下载任务的定时启动或停止。"
+        },
+        "speed_limit": {
+          "value": "yes",
+          "note": "标准能力"
+        },
+        "rss": {
+          "value": "unknown",
+          "note": "未在本次摘录确认"
+        },
+        "remote_webui": {
+          "value": "yes",
+          "note": "有 Web 界面，常用于远程管理"
+        },
+        "browser_ext": {
+          "value": "no",
+          "note": "无"
+        }
+      },
+      "sources": [
+        "https://transmissionbt.com/",
+        "https://github.com/transmission/transmission",
+        "https://github.com/transmission/transmission/blob/4.0.6/docs/Editing-Configuration-Files.md#scheduling"
+      ]
+    },
+    {
+      "id": "aria2",
+      "name": "aria2",
+      "official_url": "https://aria2.github.io/",
+      "github_url": "https://github.com/aria2/aria2",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0",
+      "pricing_model": "完全免费",
+      "price_summary": "完全免费开源的命令行下载工具，支持 HTTP/FTP/SFTP/BitTorrent。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "GPL-2.0 开源 CLI"
+        }
+      ],
+      "free_tier_limits": "无官方 GUI，需自行搭配前端。",
+      "github_stars": 43492,
+      "latest_release": "1.37.0",
+      "latest_release_date": "2023-11-15 20:07",
+      "latest_release_date_note": "GitHub 正式标签 release-1.37.0 发布于 2023-11-15（已转换时区）。仓库 pushed_at 为 2026-06-25，代码仍有活动，但正式版较旧。",
+      "maintenance_status": "活跃",
+      "summary": "强大的开源命令行下载引擎，HTTP 多线程和 BT 都支持，常被 Motrix 等图形前端调用。最近正式版仍是 1.37.0。",
+      "features": {
+        "http_multi": {
+          "value": "yes",
+          "note": "多连接/分段下载是核心"
+        },
+        "bittorrent": {
+          "value": "yes",
+          "note": "支持 BT"
+        },
+        "ed2k": {
+          "value": "no",
+          "note": "不支持电驴网络"
+        },
+        "stream_m3u8": {
+          "value": "partial",
+          "note": "可通过参数下载部分流，不是专门 M3U8 工具"
+        },
+        "video_site": {
+          "value": "no",
+          "note": "不解析视频网站"
+        },
+        "schedule": {
+          "value": "partial",
+          "note": "可配合 cron/脚本"
+        },
+        "speed_limit": {
+          "value": "yes",
+          "note": "可限速"
+        },
+        "rss": {
+          "value": "no",
+          "note": "自身无 RSS 订阅器"
+        },
+        "remote_webui": {
+          "value": "partial",
+          "note": "有 RPC，第三方 WebUI 很多，官方不以图形 Web 为产品"
+        },
+        "browser_ext": {
+          "value": "partial",
+          "note": "有社区扩展对接 RPC，非官方标配"
+        }
+      },
+      "sources": [
+        "https://aria2.github.io/",
+        "https://github.com/aria2/aria2"
+      ]
+    },
+    {
+      "id": "motrix",
+      "name": "Motrix",
+      "official_url": "https://motrix.app/",
+      "github_url": "https://github.com/agalwood/Motrix",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT (project code; third-party components separately licensed)",
+      "pricing_model": "完全免费",
+      "price_summary": "完全免费开源的图形下载器，底层使用 aria2。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源桌面下载器"
+        }
+      ],
+      "free_tier_limits": "无。",
+      "github_stars": 58180,
+      "latest_release": "2.4.1",
+      "latest_release_date": "2026-11-10 01:07",
+      "latest_release_date_note": "GitHub 标签 v2.4.1，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "summary": "好看的开源图形下载器，封装了 aria2，适合不想用命令行的用户。",
+      "features": {
+        "http_multi": {
+          "value": "yes",
+          "note": "基于 aria2 的多线程"
+        },
+        "bittorrent": {
+          "value": "yes",
+          "note": "支持 BT/磁力"
+        },
+        "ed2k": {
+          "value": "no",
+          "note": "不支持电驴"
+        },
+        "stream_m3u8": {
+          "value": "unknown",
+          "note": "未打开功能页"
+        },
+        "video_site": {
+          "value": "no",
+          "note": "不是视频解析器"
+        },
+        "schedule": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "speed_limit": {
+          "value": "yes",
+          "note": "可限速"
+        },
+        "rss": {
+          "value": "no",
+          "note": "未作为 RSS 客户端宣传"
+        },
+        "remote_webui": {
+          "value": "partial",
+          "note": "本身是桌面 GUI；底层 aria2 可开 RPC"
+        },
+        "browser_ext": {
+          "value": "unknown",
+          "note": "未确认是否有官方扩展"
+        }
+      },
+      "sources": [
+        "https://motrix.app/",
+        "https://github.com/agalwood/Motrix",
+        "https://github.com/agalwood/Motrix/blob/6a5d6efd2dc72a00f3cc2adfa76056c16336ce0c/LICENSE",
+        "https://github.com/agalwood/Motrix/blob/6a5d6efd2dc72a00f3cc2adfa76056c16336ce0c/THIRD_PARTY_NOTICES.md"
+      ]
+    },
+    {
+      "id": "gopeed",
+      "name": "Gopeed",
+      "official_url": "https://gopeed.com/",
+      "github_url": "https://github.com/GopeedLab/gopeed",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iOS",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "完全免费",
+      "price_summary": "完全免费开源的跨平台下载器。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "GPL-3.0 开源"
+        }
+      ],
+      "free_tier_limits": "无。",
+      "github_stars": 27620,
+      "latest_release": "1.9.3",
+      "latest_release_date": "2026-03-18 20:54",
+      "latest_release_date_note": "GitHub 标签 v1.9.3 发布于 2026-03-18（已转换时区）。仓库 pushed_at 为 2026-11-12，开发仍活跃。",
+      "maintenance_status": "活跃",
+      "summary": "较新的开源跨平台下载器，桌面、手机和 Web 都能用，支持 HTTP 和 BT。",
+      "features": {
+        "http_multi": {
+          "value": "yes",
+          "note": "HTTP 下载"
+        },
+        "bittorrent": {
+          "value": "yes",
+          "note": "支持 BT"
+        },
+        "ed2k": {
+          "value": "yes"
+        },
+        "stream_m3u8": {
+          "value": "unknown",
+          "note": "未打开功能页"
+        },
+        "video_site": {
+          "value": "unknown",
+          "note": "未确认是否有网站解析插件"
+        },
+        "schedule": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "speed_limit": {
+          "value": "unknown",
+          "note": "未打开设置说明"
+        },
+        "rss": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "remote_webui": {
+          "value": "partial",
+          "note": "有 Web 端"
+        },
+        "browser_ext": {
+          "value": "yes"
+        }
+      },
+      "sources": [
+        "https://gopeed.com/",
+        "https://github.com/GopeedLab/gopeed",
+        "https://github.com/GopeedLab/gopeed/blob/v1.9.3/README.md",
+        "https://github.com/GopeedLab/browser-extension",
+        "https://gopeed.com/docs"
+      ]
+    },
+    {
+      "id": "xdm",
+      "name": "Xtreme Download Manager (XDM)",
+      "official_url": "https://xtremedownloadmanager.com/",
+      "github_url": "https://github.com/subhra74/xdm",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "完全免费",
+      "price_summary": "完全免费开源的下载管理器，带浏览器集成和视频捕获。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "GPL-3.0 开源"
+        }
+      ],
+      "free_tier_limits": "免费使用。从 XDM 8 升级至 XDM 9 不会迁移旧设置和下载列表；已下载的文件不等于下载列表。",
+      "github_stars": 8433,
+      "latest_release": "9.0.12",
+      "latest_release_date": "2026-11-22",
+      "latest_release_date_note": "GitHub 的 9.0.12 稳定版发布日。",
+      "maintenance_status": "活跃",
+      "summary": "开源下载管理器，强调浏览器接管和视频下载，是 IDM 的常见免费替代。",
+      "features": {
+        "http_multi": {
+          "value": "yes",
+          "note": "多线程下载管理器"
+        },
+        "bittorrent": {
+          "value": "yes",
+          "note": "桌面版 9.0.12 支持 .torrent 文件和磁力链接，可选择文件，并按分享率或时长限制做种。"
+        },
+        "ed2k": {
+          "value": "no",
+          "note": "通常不支持"
+        },
+        "stream_m3u8": {
+          "value": "yes",
+          "note": "视频捕获/流下载是卖点"
+        },
+        "video_site": {
+          "value": "partial",
+          "note": "可捕获浏览器中的视频流，不是针对每个站点的解析器"
+        },
+        "schedule": {
+          "value": "yes"
+        },
+        "speed_limit": {
+          "value": "yes"
+        },
+        "rss": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "remote_webui": {
+          "value": "no",
+          "note": "桌面应用"
+        },
+        "browser_ext": {
+          "value": "yes",
+          "note": "浏览器集成是核心卖点"
+        }
+      },
+      "sources": [
+        "https://xtremedownloadmanager.com/",
+        "https://github.com/subhra74/xdm",
+        "https://xtremedownloadmanager.com/guide/schedule-downloads/",
+        "https://xtremedownloadmanager.com/help/slow-downloads/",
+        "https://github.com/subhra74/xdm/releases/tag/9.0.12",
+        "https://github.com/subhra74/xdm/blob/9.0.12/README.md",
+        "https://xtremedownloadmanager.com/guide/update-and-migrate/"
+      ]
+    },
+    {
+      "id": "ab-download-manager",
+      "name": "AB Download Manager",
+      "official_url": "https://abdownloadmanager.com/",
+      "github_url": "https://github.com/amir1376/ab-download-manager",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "price_summary": "完全免费开源的现代下载管理器。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Apache-2.0 开源"
+        }
+      ],
+      "free_tier_limits": "无。",
+      "github_stars": 19222,
+      "latest_release": "1.11.4",
+      "latest_release_date": "2026-11-03 10:26",
+      "latest_release_date_note": "GitHub 标签 v1.11.4，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "summary": "较新的开源下载管理器，界面现代，带浏览器扩展，适合替代老旧的 IDM 风格工具。",
+      "features": {
+        "http_multi": {
+          "value": "yes",
+          "note": "下载管理器"
+        },
+        "bittorrent": {
+          "value": "unknown",
+          "note": "未打开功能页"
+        },
+        "ed2k": {
+          "value": "no",
+          "note": "未宣传电驴"
+        },
+        "stream_m3u8": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "video_site": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "schedule": {
+          "value": "yes"
+        },
+        "speed_limit": {
+          "value": "yes"
+        },
+        "rss": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "remote_webui": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "browser_ext": {
+          "value": "yes",
+          "note": "官方强调浏览器集成"
+        }
+      },
+      "sources": [
+        "https://abdownloadmanager.com/",
+        "https://github.com/amir1376/ab-download-manager",
+        "https://github.com/amir1376/ab-download-manager/blob/b1d067c9b3c2f069c3b75fae631da9bd1793191e/README.md",
+        "https://github.com/amir1376/ab-download-manager/blob/b1d067c9b3c2f069c3b75fae631da9bd1793191e/downloader/core/src/commonMain/kotlin/ir/amirab/downloader/queue/DownloadQueue.kt",
+        "https://github.com/amir1376/ab-download-manager/blob/b1d067c9b3c2f069c3b75fae631da9bd1793191e/desktop/app/src/main/kotlin/com/abdownloadmanager/desktop/ui/configurable/comon/renderer/ToggleableSpeedLimitConfigurableRenderer.kt",
+        "https://github.com/amir1376/ab-download-manager/blob/b1d067c9b3c2f069c3b75fae631da9bd1793191e/downloader/core/src/commonMain/kotlin/ir/amirab/downloader/DownloadManager.kt"
+      ]
+    },
+    {
+      "id": "yt-dlp",
+      "name": "yt-dlp",
+      "official_url": "https://github.com/yt-dlp/yt-dlp",
+      "github_url": "https://github.com/yt-dlp/yt-dlp",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Unlicense",
+      "pricing_model": "完全免费",
+      "price_summary": "完全免费开源的命令行视频网站下载工具。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Unlicense 开源"
+        }
+      ],
+      "free_tier_limits": "无官方 GUI。依赖网站兼容性，部分站点可能失效。",
+      "github_stars": 207134,
+      "latest_release": "2026.10.26",
+      "latest_release_date": "2026-10-27 06:25",
+      "latest_release_date_note": "GitHub 标签 2026.10.26，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "summary": "目前最强的开源视频网站下载工具，支持站点极多，但需要命令行或第三方界面。",
+      "features": {
+        "http_multi": {
+          "value": "partial",
+          "note": "可多连接下载单个媒体，不是通用下载管理器"
+        },
+        "bittorrent": {
+          "value": "no",
+          "note": "不是 BT 客户端"
+        },
+        "ed2k": {
+          "value": "no",
+          "note": "无"
+        },
+        "stream_m3u8": {
+          "value": "yes",
+          "note": "可处理 HLS 等流"
+        },
+        "video_site": {
+          "value": "yes",
+          "note": "核心能力"
+        },
+        "schedule": {
+          "value": "partial",
+          "note": "可配合脚本/定时任务"
+        },
+        "speed_limit": {
+          "value": "yes",
+          "note": "有限速参数"
+        },
+        "rss": {
+          "value": "partial",
+          "note": "可配合频道/播放列表定期拉取，不是通用 RSS 客户端"
+        },
+        "remote_webui": {
+          "value": "no",
+          "note": "官方为 CLI，存在第三方 Web 前端"
+        },
+        "browser_ext": {
+          "value": "partial",
+          "note": "有社区包装，非官方核心产品"
+        }
+      },
+      "sources": [
+        "https://github.com/yt-dlp/yt-dlp"
+      ]
+    },
+    {
+      "id": "idm",
+      "name": "Internet Download Manager (IDM)",
+      "official_url": "https://www.internetdownloadmanager.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "付费",
+      "price_summary": "Windows 上经典付费下载器。购买页 secure.internetdownloadmanager.com/buy_idm.html 本次提取文本未见美元金额（可能由脚本渲染），价格未知。",
+      "prices": [
+        {
+          "plan": "IDM 许可证",
+          "price": "未知",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "购买页本次未解析出标价，请以官网购买页为准"
+        }
+      ],
+      "free_tier_limits": "有试用，精确天数与限制未在本次核实。",
+      "github_stars": null,
+      "latest_release": "未知",
+      "latest_release_date": "未知",
+      "latest_release_date_note": "未采集",
+      "maintenance_status": "活跃",
+      "summary": "Windows 上最知名的付费多线程下载器，浏览器集成成熟，但这次没抓到官方售价。",
+      "features": {
+        "http_multi": {
+          "value": "yes",
+          "note": "核心卖点"
+        },
+        "bittorrent": {
+          "value": "no",
+          "note": "不是 BT 客户端"
+        },
+        "ed2k": {
+          "value": "no",
+          "note": "无"
+        },
+        "stream_m3u8": {
+          "value": "partial",
+          "note": "浏览器下载面板支持部分流媒体，但不支持带有复制保护的流，也不保证支持所有 M3U8 链接。"
+        },
+        "video_site": {
+          "value": "partial",
+          "note": "在已集成的浏览器中播放受支持的视频时，可用视频下载面板；仅添加网页地址不会下载视频。"
+        },
+        "schedule": {
+          "value": "yes"
+        },
+        "speed_limit": {
+          "value": "yes",
+          "note": "可限速"
+        },
+        "rss": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "remote_webui": {
+          "value": "no",
+          "note": "桌面应用"
+        },
+        "browser_ext": {
+          "value": "yes",
+          "note": "浏览器集成是核心"
+        }
+      },
+      "sources": [
+        "https://www.internetdownloadmanager.com/",
+        "https://secure.internetdownloadmanager.com/buy_idm.html",
+        "https://www.internetdownloadmanager.com/support/idm-scheduler/idm_scheduler.html",
+        "https://www.internetdownloadmanager.com/register/new_faq/video5.html",
+        "https://www.internetdownloadmanager.com/register/new_faq/video7.html"
+      ]
+    },
+    {
+      "id": "fdm",
+      "name": "Free Download Manager",
+      "official_url": "https://www.freedownloadmanager.org/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "专有软件（免费；部分历史版本曾开源，当前产品以免费闭源为主）",
+      "pricing_model": "完全免费",
+      "price_summary": "免费下载管理器。本次未打开关于页确认是否仍有开源版本或增值服务。",
+      "prices": [
+        {
+          "plan": "FDM",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "官网提供免费下载"
+        }
+      ],
+      "free_tier_limits": "免费使用。闭源，需注意捆绑/推广，本次未安装验证。",
+      "github_stars": null,
+      "latest_release": "未知",
+      "latest_release_date": "未知",
+      "latest_release_date_note": "未采集",
+      "maintenance_status": "活跃",
+      "summary": "跨平台免费下载管理器，支持 HTTP 和 BT，不是开源软件。",
+      "features": {
+        "http_multi": {
+          "value": "yes",
+          "note": "下载管理器"
+        },
+        "bittorrent": {
+          "value": "yes",
+          "note": "产品长期支持 BitTorrent；本次未重新打开功能页复核"
+        },
+        "ed2k": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "stream_m3u8": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "video_site": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "schedule": {
+          "value": "yes"
+        },
+        "speed_limit": {
+          "value": "yes"
+        },
+        "rss": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "remote_webui": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "browser_ext": {
+          "value": "yes"
+        }
+      },
+      "sources": [
+        "https://www.freedownloadmanager.org/",
+        "https://www.freedownloadmanager.org/features.htm",
+        "https://www.freedownloadmanager.org/landing.htm?from=b_si_version",
+        "https://addons.mozilla.org/en-US/firefox/addon/free-download-manager-addon/"
+      ]
+    },
+    {
+      "id": "xunlei",
+      "name": "迅雷",
+      "official_url": "https://www.xunlei.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Android",
+        "iOS"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "免费增值",
+      "price_summary": "国内常用下载器，有会员加速。本次未打开会员价目页，价格未知。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "可免费下载使用"
+        },
+        {
+          "plan": "会员加速",
+          "price": "未知",
+          "currency": "CNY",
+          "period": "month",
+          "note": "请以 xunlei.com / 迅雷会员页为准"
+        }
+      ],
+      "free_tier_limits": "免费可下，速度和云盘空间通常受会员限制，精确限制未核实。",
+      "github_stars": null,
+      "latest_release": "未知",
+      "latest_release_date": "未知",
+      "latest_release_date_note": "未采集",
+      "maintenance_status": "活跃",
+      "summary": "国内使用最广的下载器之一，免费能用，会员加速和云盘是主要付费点，具体价格需看官网。",
+      "features": {
+        "http_multi": {
+          "value": "yes",
+          "note": "多资源下载"
+        },
+        "bittorrent": {
+          "value": "yes",
+          "note": "支持 BT/磁力"
+        },
+        "ed2k": {
+          "value": "yes",
+          "note": "传统支持电驴链接"
+        },
+        "stream_m3u8": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "video_site": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "schedule": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "speed_limit": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "rss": {
+          "value": "no",
+          "note": "不是 RSS 客户端"
+        },
+        "remote_webui": {
+          "value": "no",
+          "note": "以客户端为主"
+        },
+        "browser_ext": {
+          "value": "unknown",
+          "note": "未确认"
+        }
+      },
+      "sources": [
+        "https://www.xunlei.com/"
+      ]
+    },
+    {
+      "id": "utorrent",
+      "name": "µTorrent / uTorrent",
+      "official_url": "https://www.utorrent.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "免费增值",
+      "price_summary": "有免费版和 Plus/广告移除等付费档。本次未打开定价页，价格未知。需注意免费版广告和捆绑软件历史。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "有广告的免费客户端"
+        },
+        {
+          "plan": "Plus 等付费档",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "请以 utorrent.com 为准"
+        }
+      ],
+      "free_tier_limits": "免费版通常带广告，部分功能在付费档。精确限制未核实。",
+      "github_stars": null,
+      "latest_release": "未知",
+      "latest_release_date": "未知",
+      "latest_release_date_note": "未采集",
+      "maintenance_status": "活跃",
+      "summary": "早期非常流行的 BT 客户端，现在免费版广告较多，付费档价格这次没抓到。",
+      "features": {
+        "http_multi": {
+          "value": "no",
+          "note": "BT 客户端"
+        },
+        "bittorrent": {
+          "value": "yes",
+          "note": "核心"
+        },
+        "ed2k": {
+          "value": "no",
+          "note": "无"
+        },
+        "stream_m3u8": {
+          "value": "no",
+          "note": "无"
+        },
+        "video_site": {
+          "value": "no",
+          "note": "无"
+        },
+        "schedule": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "speed_limit": {
+          "value": "yes",
+          "note": "标准能力"
+        },
+        "rss": {
+          "value": "unknown",
+          "note": "未确认当前版本"
+        },
+        "remote_webui": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "browser_ext": {
+          "value": "no",
+          "note": "无"
+        }
+      },
+      "sources": [
+        "https://www.utorrent.com/"
+      ]
+    },
+    {
+      "id": "4k-video-downloader",
+      "name": "4K Video Downloader",
+      "official_url": "https://www.4kdownload.com/downloads/34",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "免费增值",
+      "price_summary": "此条目仅指已停更的经典版。未核实其历史免费额度、付费价格或目前是否仍可购买；Plus 的定价不适用。",
+      "prices": [],
+      "free_tier_limits": "厂商仍列出经典版安装包，但不再提供更新和修复；第三方视频网站目前是否还兼容未实测。",
+      "github_stars": null,
+      "latest_release": "4.33.5.0172",
+      "latest_release_date": "2025-01-16",
+      "latest_release_date_note": "官方下载安装页的经典版栏目列出此日期，未提供具体时间或时区。",
+      "maintenance_status": "停更",
+      "summary": "经典桌面版，已于 2025 年 1 月停止支持；与仍在更新的 4K Video Downloader Plus 是不同产品。",
+      "features": {
+        "http_multi": {
+          "value": "partial",
+          "note": "主要用于视频下载，不是通用下载管理器"
+        },
+        "bittorrent": {
+          "value": "no",
+          "note": "无"
+        },
+        "ed2k": {
+          "value": "no",
+          "note": "无"
+        },
+        "stream_m3u8": {
+          "value": "unknown",
+          "note": "视频网站下载不等于支持直接粘贴通用 M3U8 地址；经典版未核实。"
+        },
+        "video_site": {
+          "value": "yes",
+          "note": "为经典版原有用途，未验证当前站点兼容性。"
+        },
+        "schedule": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "speed_limit": {
+          "value": "unknown",
+          "note": "未确认"
+        },
+        "rss": {
+          "value": "unknown",
+          "note": "可能有频道订阅，未确认"
+        },
+        "remote_webui": {
+          "value": "no",
+          "note": "桌面应用"
+        },
+        "browser_ext": {
+          "value": "unknown",
+          "note": "未确认"
+        }
+      },
+      "sources": [
+        "https://www.4kdownload.com/downloads/34",
+        "https://www.4kdownload.com/blog/2023/08/03/4k-video-downloader-vs-4k-video-downloader-plus/"
+      ],
+      "collected_at": "2026-11-30"
+    },
+    {
+      "id": "persepolis",
+      "name": "Persepolis Download Manager",
+      "official_url": "https://persepolisdm.github.io/",
+      "github_url": "https://github.com/persepolisdm/persepolis",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "BSD"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0-or-later",
+      "pricing_model": "开源免费",
+      "price_summary": "免费开源，应用源码为 GPL-3.0-or-later；分发修改版需遵守许可，第三方依赖和内容使用权另计。",
+      "prices": [],
+      "free_tier_limits": "当前依赖包含 Python、PySide6、requests 与 yt-dlp，不能从旧 aria2 前端描述推断 BT/eD2k 支持。视频站点可用性随站点和 yt-dlp 改动，不保证登录内容、DRM 或任意 M3U8；仅下载有权获取的内容。网络请求会到目标站点，启用代理或浏览器扩展后数据路径还受其配置影响。macOS 为官方支持声明，Apple Silicon 原生包、M4 16GB 性能及隐私未审计；未安装或下载媒体验证。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "跨平台图形下载管理器，适合把多个下载链接组织为队列并安排时间，支持分段下载。",
+      "features": {
+        "http_multi": {
+          "value": "yes",
+          "note": "官方 README 列多分段下载；连接数不等于实际速度保证。"
+        },
+        "bittorrent": {
+          "value": "unknown",
+          "note": "未核实当前版本支持该功能，不从历史引擎推断。"
+        },
+        "ed2k": {
+          "value": "unknown",
+          "note": "未核实当前版本支持该功能，不从历史引擎推断。"
+        },
+        "stream_m3u8": {
+          "value": "unknown",
+          "note": "未核实当前版本的具体范围。"
+        },
+        "video_site": {
+          "value": "partial",
+          "note": "官方列视频网站下载，当前依赖 yt-dlp；站点、登录及版本会影响可用性。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "官方文档列队列与定时下载。"
+        },
+        "speed_limit": {
+          "value": "unknown",
+          "note": "未核实当前版本的具体范围。"
+        },
+        "rss": {
+          "value": "unknown",
+          "note": "未核实当前版本的具体范围。"
+        },
+        "remote_webui": {
+          "value": "unknown",
+          "note": "未核实当前版本的具体范围。"
+        },
+        "browser_ext": {
+          "value": "partial",
+          "note": "官网提供 Firefox、Chrome/Chromium 等集成指南；需单独配置扩展与权限。"
+        }
+      },
+      "sources": [
+        "https://github.com/persepolisdm/persepolis",
+        "https://persepolisdm.github.io/",
+        "https://github.com/persepolisdm/persepolis/blob/master/requirements.txt",
+        "https://github.com/persepolisdm/persepolis/blob/master/persepolis/__main__.py"
+      ],
+      "collected_at": "2026-11-15"
+    }
+  ]
+}

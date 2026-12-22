@@ -1,0 +1,718 @@
+{
+  "category_slug": "international-payments",
+  "category_name_zh": "国外支付平台",
+  "collected_at": "2026-11-16",
+  "collected_at_timezone": "UTC",
+  "features": [
+    {
+      "key": "mor",
+      "label": "法定销售方 MoR"
+    },
+    {
+      "key": "cn_individual",
+      "label": "大陆个人申请边界"
+    },
+    {
+      "key": "cn_business",
+      "label": "大陆企业申请边界"
+    },
+    {
+      "key": "review",
+      "label": "网站与身份审核"
+    },
+    {
+      "key": "payouts",
+      "label": "提现渠道与限制"
+    },
+    {
+      "key": "recurring",
+      "label": "订阅收款"
+    },
+    {
+      "key": "alipay",
+      "label": "支付宝（大陆钱包）"
+    },
+    {
+      "key": "wechat_pay",
+      "label": "微信支付"
+    }
+  ],
+  "products": [
+    {
+      "id": "dodo-payments",
+      "name": "Dodo Payments",
+      "official_url": "https://dodopayments.com/pricing",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "付费",
+      "price_summary": "数字产品 MoR；中国在商户名单中，但个人证件国、企业注册地及所有董事/实益拥有人证件均影响资格。",
+      "prices": [
+        {
+          "plan": "美国国内卡及标准钱包基准（不含PayPal/BNPL加项）",
+          "price": "4% + USD 0.40",
+          "currency": null,
+          "period": "成功交易",
+          "note": "2026-11-16 标准基准；国际交易另加 1.5%，订阅另加 0.5%，PayPal/BNPL 另加 3%，适用加项不能忽略。ACH/SEPA 借记为独立规则，不能套用本卡费率；不是月租。"
+        }
+      ],
+      "free_tier_limits": "无固定月费不等于免费交易。提现默认每月两次：上半月销售于当月18日、下半月于次月4日发起；USD 默认门槛100、最低可设50，须全部核验完成。定价页 FAQ 列低于USD 1000提现收5、非美USD SWIFT收25；具体大陆银行/币种路线及银行附费须确认。 买家可支付不代表卖家可开户；所有资格均受产品、身份、地区与风控审核，不保证批准或到账。MoR 代办销售税/VAT 不免除卖家的所得税等义务。未开户、提交 KYC、连接银行或实测。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-11-16",
+      "summary": "数字产品 MoR；中国在商户名单中，但个人证件国、企业注册地及所有董事/实益拥有人证件均影响资格。",
+      "features": {
+        "mor": {
+          "value": "yes",
+          "note": "平台作为 MoR 处理适用销售税与结算；不等于承担卖家全部税务。"
+        },
+        "cn_individual": {
+          "value": "partial",
+          "note": "China 在接受名单；个人须使用受支持国家签发的政府证件，另审产品与银行。"
+        },
+        "cn_business": {
+          "value": "partial",
+          "note": "企业注册地及每位董事/实益拥有人政府证件国均需符合规则；仅注册海外公司不足以获批。"
+        },
+        "review": {
+          "value": "yes",
+          "note": "注册后可进入正式模式，但全部必填核验表单获批后才可收正式付款。提现还需完成合规监控审核（Monitoring Review）。上线前准备公开的价格周期、条款、隐私、退款取消政策和支持入口。"
+        },
+        "payouts": {
+          "value": "partial",
+          "note": "提现开通后，符合条件的余额达到门槛且到达计划日才会发起打款；发起不等于银行入账。默认 USD 门槛 100，最低可设 50；低额、SWIFT、外汇和中间行费用须分别核对，不承诺大陆任意银行卡可用。"
+        },
+        "recurring": {
+          "value": "yes",
+          "note": "订阅、附加项及按用量计费另加0.5%，不代表所有支付方式均支持订阅。"
+        },
+        "alipay": {
+          "value": "unknown",
+          "note": "官方列出 Alipay HK（结账显示 AlipayHK），仅限香港账单地址、港币（HKD）单次付款，最低 HKD 4，需启用 Adaptive Currency。不能等同大陆支付宝，大陆钱包支持尚待确认；钱包费率须另核。"
+        },
+        "wechat_pay": {
+          "value": "partial",
+          "note": "微信支付仅一次性，支持 USD/CNY；最低 USD 0.50 或 CNY 4，最高 CNY 1000 或动态等值 USD。CNY 须启用 Adaptive Currency；钱包费率另核，不自动套用卡支付基准。"
+        }
+      },
+      "sources": [
+        "https://dodopayments.com/pricing",
+        "https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories",
+        "https://docs.dodopayments.com/miscellaneous/verification-process",
+        "https://docs.dodopayments.com/features/payouts/payout-structure",
+        "https://docs.lemonsqueezy.com/help/payments/sales-tax-vat",
+        "https://docs.dodopayments.com/features/payment-methods",
+        "https://docs.dodopayments.com/features/payment-methods/wechat",
+        "https://docs.dodopayments.com/features/payment-methods/asia-pacific"
+      ]
+    },
+    {
+      "id": "creem",
+      "name": "Creem",
+      "official_url": "https://www.creem.io/pricing",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "付费",
+      "price_summary": "面向数字产品的 MoR；商户国家名单列China，但出金路径不保证开户审核通过，需自有域名和真实可用产品。",
+      "prices": [
+        {
+          "plan": "标准交易费",
+          "price": "3.9% + USD 0.40",
+          "currency": null,
+          "period": "成功交易",
+          "note": "2026-11-16：按订单总额计费；无设置/月费，提现另收费，非全包净到账费率。"
+        }
+      ],
+      "free_tier_limits": "无月费不等于免费收款。每月1/15日出金，最低50 USD/EUR，需申请排队；资金可能风控暂扣7–12天。银行出金收7 USD/EUR或1%取较高；中国个人Alipay每笔5万CNY、每年30–60万CNY，企业本地银行，实际资格/限额另核。 买家可支付不代表卖家可开户；所有资格均受产品、身份、地区与风控审核，不保证批准或到账。MoR 代办销售税/VAT 不免除卖家的所得税等义务。未开户、提交 KYC、连接银行或实测。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-11-16",
+      "summary": "面向数字产品的 MoR；商户国家名单列China，但出金路径不保证开户审核通过，需自有域名和真实可用产品。",
+      "features": {
+        "mor": {
+          "value": "yes",
+          "note": "平台作为 MoR 处理适用销售税与结算；不等于承担卖家全部税务。"
+        },
+        "cn_individual": {
+          "value": "partial",
+          "note": "商户名单列China；文档给个人Alipay出金路径，仍须KYC和店铺审核，非无条件开放。"
+        },
+        "cn_business": {
+          "value": "partial",
+          "note": "中国企业列本地银行路径；需KYB/账户审核，不能由出金表推定所有企业获批。"
+        },
+        "review": {
+          "value": "yes",
+          "note": "自有域名的已上线产品、清晰价格、条款/隐私及支持邮箱；KYC/KYB。免费托管子域名不合要求；AI图像/视频产品另有审核接口要求。"
+        },
+        "payouts": {
+          "value": "partial",
+          "note": "中国个人Alipay、企业本地银行；限额与提现费另计，余额需可提且达到门槛，窗口不是到账保证。"
+        },
+        "recurring": {
+          "value": "yes",
+          "note": "提供订阅及用量计费；不能据此推定任何高风险业务均可接入。"
+        },
+        "alipay": {
+          "value": "partial",
+          "note": "官方将标准支付宝列为全球单次付款方式，不支持订阅付款或续费；另列香港 Alipay HK。是否显示取决于买家及交易条件，不保证每笔可用，也不代表大陆卖家获准开户。"
+        },
+        "wechat_pay": {
+          "value": "unknown",
+          "note": "当前官方资料未确认本产品的微信支付支持；不以其他平台的介绍推导支持或不支持。"
+        }
+      },
+      "sources": [
+        "https://www.creem.io/pricing",
+        "https://docs.creem.io/merchant-of-record/supported-countries",
+        "https://docs.creem.io/merchant-of-record/finance/payouts",
+        "https://docs.creem.io/merchant-of-record/finance/payout-accounts",
+        "https://docs.creem.io/merchant-of-record/account-reviews/account-reviews",
+        "https://docs.lemonsqueezy.com/help/payments/sales-tax-vat",
+        "https://www.creem.io/blog/introducing-creem-2-0",
+        "https://docs.creem.io/merchant-of-record/finance/payment-methods#currently-supported-payment-methods"
+      ]
+    },
+    {
+      "id": "paddle",
+      "name": "Paddle",
+      "official_url": "https://www.paddle.com/pricing",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "付费",
+      "price_summary": "软件与数字产品 MoR；商户禁用国家清单未列中国大陆，但仍须域名、身份及适用企业审核，不能只凭买家覆盖开户。",
+      "prices": [
+        {
+          "plan": "按Checkout交易",
+          "price": "5% + USD 0.50",
+          "currency": null,
+          "period": "成功交易",
+          "note": "2026-11-16公开按交易价；无月费。特殊报价、银行/SWIFT与换汇成本另核，不等于每笔净到账成本固定。"
+        }
+      ],
+      "free_tier_limits": "没有免费交易额度承诺。满足最低100 USD/EUR/GBP后，每月1日生成、15日前发送；银行电汇或Payoneer，入账另需时间。部分跨境SWIFT收15 USD/EUR/GBP，非余额币种换汇最多加1.5%；中国具体收款行与账户资格需确认。 买家可支付不代表卖家可开户；所有资格均受产品、身份、地区与风控审核，不保证批准或到账。MoR 代办销售税/VAT 不免除卖家的所得税等义务。未开户、提交 KYC、连接银行或实测。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-11-16",
+      "summary": "软件与数字产品 MoR；商户禁用国家清单未列中国大陆，但仍须域名、身份及适用企业审核，不能只凭买家覆盖开户。",
+      "features": {
+        "mor": {
+          "value": "yes",
+          "note": "平台作为 MoR 处理适用销售税与结算；不等于承担卖家全部税务。"
+        },
+        "cn_individual": {
+          "value": "partial",
+          "note": "个人/sole trader免企业核验，不免域名和身份审核；大陆不在商户禁用清单不代表必过。"
+        },
+        "cn_business": {
+          "value": "partial",
+          "note": "大陆不在商户禁用清单；企业及身份验证、产品可接受性和提现路径仍需通过。"
+        },
+        "review": {
+          "value": "yes",
+          "note": "HTTPS活网站须展示产品、价格、条款、退款及隐私；提交结账域名审核，身份验证，企业另核经营资料。"
+        },
+        "payouts": {
+          "value": "partial",
+          "note": "银行电汇或Payoneer；最低100 USD/EUR/GBP，月度窗口，跨境和换汇费不是基础交易费的一部分。"
+        },
+        "recurring": {
+          "value": "yes",
+          "note": "包含订阅计费；受账户与产品审核约束。"
+        },
+        "alipay": {
+          "value": "partial",
+          "note": "须经 Paddle 审批；买家地区 CN、币种 CNY、桌面及手机。支持一次性及订阅；订阅续费及扣款（charges）最高 CNY 1600，临时折扣前金额也受限。买家可用不代表大陆卖家可开户。"
+        },
+        "wechat_pay": {
+          "value": "partial",
+          "note": "买家地区 CN，币种 CNY/USD，仅桌面；只支持一次性，不支持订阅。买家可用不代表大陆卖家可开户。"
+        }
+      },
+      "sources": [
+        "https://www.paddle.com/pricing",
+        "https://www.paddle.com/help/start/account-verification/what-is-account-verification",
+        "https://www.paddle.com/help/start/account-verification/what-is-domain-verification",
+        "https://www.paddle.com/help/legal/sanctions/which-countries-are-supported-by-paddle",
+        "https://www.paddle.com/help/start/intro-to-paddle/when-and-how-do-i-get-paid",
+        "https://www.paddle.com/help/manage/get-paid/is-there-a-fee-taken-for-payouts",
+        "https://docs.lemonsqueezy.com/help/payments/sales-tax-vat",
+        "https://developer.paddle.com/concepts/payment-methods/alipay/",
+        "https://developer.paddle.com/concepts/payment-methods/wechat/"
+      ]
+    },
+    {
+      "id": "lemon-squeezy",
+      "name": "Lemon Squeezy",
+      "official_url": "https://docs.lemonsqueezy.com/migration",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "付费",
+      "price_summary": "原交易费仅供现有店铺参考，不代表仍能注册或适用于 Stripe Managed Payments。结账与续费于 2027 年 3 月 31 日停止。",
+      "prices": [
+        {
+          "plan": "基础平台交易费",
+          "price": "5% + USD 0.50",
+          "currency": null,
+          "period": "成功交易",
+          "note": "2026-11-16：美国境外交易加1.5%，PayPal交易加1.5%，订阅加0.5%；按订单总额计算，提现及部分营销费另计。"
+        }
+      ],
+      "free_tier_limits": "现有店铺普通提现仍按原规则：USD 50 门槛、销售额常规持有 13 天；账户状态正常时，关闭店铺的尾款可低于通常门槛，到账以通知为准。官方 FAQ 确认迁移工具已向符合条件的现有店铺开放。建议最晚 2027 年 1 月中旬启动；3 月 31 日停止结账及续费，不延期。买家可支付不代表卖家可开户；卖家的所得税仍需自行处理。未登录商户后台验证。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "停止新注册",
+      "collected_at": "2026-12-11",
+      "summary": "数字产品 MoR 正在退出运营：已停止新店注册，2027 年 3 月 31 日停止交易及订阅续费。",
+      "features": {
+        "mor": {
+          "value": "yes",
+          "note": "平台作为 MoR 处理适用销售税与结算；不等于承担卖家全部税务。"
+        },
+        "cn_individual": {
+          "value": "no",
+          "note": "已停止新商户注册，包括中国大陆个人；现有店铺的提现资格不能由此推断。"
+        },
+        "cn_business": {
+          "value": "no",
+          "note": "已停止新商户注册，包括中国大陆企业；现有商户不自动取得 Stripe Managed Payments 资格。"
+        },
+        "review": {
+          "value": "no",
+          "note": "新店不再受理；现有店铺仍需符合账户正常状态等条件。"
+        },
+        "payouts": {
+          "value": "partial",
+          "note": "支持名单内银行或已验证PayPal；大陆银行不在名单，PayPal可用性未知，不保证首个窗口可提。"
+        },
+        "recurring": {
+          "value": "partial",
+          "note": "仅存量服务；2027 年 3 月 31 日停止续费。旧 PayPal 订阅不能直接转到 Stripe Managed Payments，买家须用受支持的方式重新订阅；印度发行的卡迁移后需重新授权。"
+        },
+        "alipay": {
+          "value": "partial",
+          "note": "官方列出 Alipay，结账是否出现取决于买家地点及设备；不适用于订阅。具体地区与币种清单尚待确认，不能保证每位买家均可用。"
+        },
+        "wechat_pay": {
+          "value": "partial",
+          "note": "官方列出 WeChat Pay，结账是否出现取决于买家地点及设备；不适用于订阅。具体地区与币种清单尚待确认。"
+        }
+      },
+      "sources": [
+        "https://www.lemonsqueezy.com/pricing",
+        "https://docs.lemonsqueezy.com/help/getting-started/fees",
+        "https://docs.lemonsqueezy.com/help/getting-started/getting-paid",
+        "https://docs.lemonsqueezy.com/help/getting-started/supported-countries",
+        "https://docs.lemonsqueezy.com/help/getting-started/activate-your-store",
+        "https://docs.lemonsqueezy.com/help/payments/sales-tax-vat",
+        "https://docs.lemonsqueezy.com/help/checkout/payment-methods",
+        "https://www.lemonsqueezy.com/blog/saying-goodbye-to-lemon-squeezy",
+        "https://docs.lemonsqueezy.com/migration",
+        "https://docs.lemonsqueezy.com/migration/faq",
+        "https://docs.lemonsqueezy.com/migration/comparison",
+        "https://docs.lemonsqueezy.com/migration/guide/faqs",
+        "https://docs.lemonsqueezy.com/migration/guide/eligibility",
+        "https://docs.lemonsqueezy.com/migration/digital-fulfillment"
+      ]
+    },
+    {
+      "id": "stripe-payments",
+      "name": "Stripe Payments",
+      "official_url": "https://stripe.com/global",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "付费",
+      "price_summary": "仅比较普通 Stripe Payments 支付处理；商户自己是法定销售方，不含另行提供的 Managed Payments MoR。大陆未开放普通商户，香港在支持名单。",
+      "prices": [
+        {
+          "plan": "香港商户本地卡示例",
+          "price": "3.4% + HKD 2.35",
+          "currency": null,
+          "period": "成功交易",
+          "note": "2026-11-16香港标准价，不是大陆开户报价或全球统一价。国际卡加0.5%，需换汇加2%；Billing按量方案另收计费额0.7%，不含于Payments基础费。"
+        }
+      ],
+      "free_tier_limits": "无月费不代表零交易费或代缴全部税。须符合支持地区的真实业务、身份及银行要求；香港个人须HKID，企业代表可用其他政府证件。银行出金首笔通常7–14天，之后按账户计划及结算速度；香港最低出金额及具体提现费用未知。 买家可支付不代表卖家可开户；所有资格均受产品、身份、地区与风控审核，不保证批准或到账。MoR 代办销售税/VAT 不免除卖家的所得税等义务。未开户、提交 KYC、连接银行或实测。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-11-16",
+      "summary": "仅比较普通 Stripe Payments 支付处理；商户自己是法定销售方，不含另行提供的 Managed Payments MoR。大陆未开放普通商户，香港在支持名单。",
+      "features": {
+        "mor": {
+          "value": "no",
+          "note": "普通Payments由商户承担销售方责任；Stripe Managed Payments 是另一个MoR产品，未混入本条。"
+        },
+        "cn_individual": {
+          "value": "no",
+          "note": "中国大陆不在普通Payments商户开放地区；香港个人账号不能使用非HKID号码注册。"
+        },
+        "cn_business": {
+          "value": "no",
+          "note": "大陆企业不能直接按大陆地区开通；真实香港等受支持地区企业须另按当地业务/KYC/银行规则核验，不是规避教程。"
+        },
+        "review": {
+          "value": "yes",
+          "note": "验证业务、代表人及适用的实益拥有人；具体文件随地区/业务类型变化，网站与禁售要求适用。"
+        },
+        "payouts": {
+          "value": "partial",
+          "note": "仅合资格账户的银行出金；不要把Connect跨境收款名单当作普通Payments开户名单。"
+        },
+        "recurring": {
+          "value": "paid",
+          "note": "通过另行计费的Stripe Billing；香港按量价为计费额0.7%，Payments处理费仍适用。"
+        },
+        "alipay": {
+          "value": "partial",
+          "note": "仅限官方商户地区名单（含香港，不含中国大陆），币种依商户地区；标准公开能力为单次支付；循环付款仅限邀测并须 Alipay 单独批准，不保证开通。须有符合要求的公开网站；买家付款不改变大陆开户限制。钱包费率另核，不自动套用卡基准。"
+        },
+        "wechat_pay": {
+          "value": "partial",
+          "note": "仅限官方商户地区名单（含香港，不含中国大陆），币种依商户地区；B2C，非 B2B；标准能力为单次，循环付款仅私测且只限 off-session，不保证资格。Checkout 不支持订阅/setup 模式。须有运营网站及有效结账；钱包费率另核，不自动套用卡基准。"
+        }
+      },
+      "sources": [
+        "https://stripe.com/global",
+        "https://stripe.com/en-hk/pricing",
+        "https://support.stripe.com/questions/requirements-for-hong-kong-based-businesses",
+        "https://support.stripe.com/questions/what-do-i-need-to-do-to-verify-my-stripe-account/",
+        "https://docs.stripe.com/payouts",
+        "https://docs.stripe.com/payments/managed-payments",
+        "https://docs.lemonsqueezy.com/help/payments/sales-tax-vat",
+        "https://docs.stripe.com/payments/alipay",
+        "https://docs.stripe.com/payments/wechat-pay"
+      ]
+    },
+    {
+      "id": "stripe-managed-payments",
+      "name": "Stripe Managed Payments",
+      "official_url": "https://docs.stripe.com/payments/managed-payments",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "付费",
+      "summary": "Stripe 为合资格数字产品提供的 MoR 服务，与普通 Stripe Payments 分开。中国香港在卖家地区名单内，中国大陆不在列。",
+      "price_summary": "每笔成功交易按含适用间接税的总额收 3.5% MoR 费，另加对应支付处理费；订阅可能另收 Stripe Billing 费用。",
+      "prices": [
+        {
+          "plan": "Managed Payments 标准费",
+          "price": "3.5% + 支付处理费",
+          "currency": null,
+          "period": "成功交易",
+          "note": "3.5% 以含税总额计算；支付方式和商户地区决定处理费。适用时另有跨境及货币转换费用，不能把 3.5% 当作总费率。"
+        }
+      ],
+      "free_tier_limits": "买家可支付不代表卖家可开户；卖家的所得税仍需自行处理。Lemon Squeezy 官方已向符合条件的现有店铺开放迁移工具，订阅逐项判断资格。PayPal 订阅需重新购买；店铺、下载文件及授权密钥不会一并迁移，旧结账链接也不会自动跳转。未登录后台验证。",
+      "features": {
+        "mor": {
+          "value": "yes",
+          "note": "仅对符合产品与交易条件的订单担任法定销售方，并处理适用的销售税等间接税。"
+        },
+        "cn_individual": {
+          "value": "no",
+          "note": "以中国大陆作为商家所在地不在当前名单内；买家的所在地并不是个人卖家的开户资格。"
+        },
+        "cn_business": {
+          "value": "no",
+          "note": "中国大陆商家所在地不在当前名单内；中国香港在列，但仍须符合资格并通过审核。"
+        },
+        "review": {
+          "value": "yes",
+          "note": "Stripe 审核商家所在地、业务类型和数字商品资格。仅限直接接入，不支持 Connect 平台、Express 或由平台控制的账号。"
+        },
+        "payouts": {
+          "value": "unknown",
+          "note": "不能从中国香港商家资格或普通 Stripe 提现规则推断此服务可结算到中国大陆银行；相关路径未核实。"
+        },
+        "recurring": {
+          "value": "yes",
+          "note": "合资格订阅使用 Stripe Billing，买家地区、币种和付款方式会影响可用性；PayPal 旧订阅不能直接迁移。"
+        },
+        "alipay": {
+          "value": "unknown",
+          "note": "Managed Payments 专用付款方式表未列支付宝；不能沿用普通 Stripe Payments 的钱包支持。"
+        },
+        "wechat_pay": {
+          "value": "unknown",
+          "note": "Stripe 的介绍举例提到微信支付，但该产品的专用付款方式表未列出，实际可用范围尚未核实。"
+        }
+      },
+      "sources": [
+        "https://docs.stripe.com/payments/managed-payments",
+        "https://docs.stripe.com/payments/managed-payments/eligibility",
+        "https://support.stripe.com/questions/stripe-managed-payments-pricing-and-payment-methods",
+        "https://docs.stripe.com/payments/managed-payments/how-it-works#payment-method-availability",
+        "https://docs.lemonsqueezy.com/migration",
+        "https://docs.lemonsqueezy.com/migration/faq",
+        "https://docs.lemonsqueezy.com/migration/comparison",
+        "https://docs.lemonsqueezy.com/migration/guide/faqs",
+        "https://docs.lemonsqueezy.com/migration/guide/eligibility",
+        "https://docs.lemonsqueezy.com/migration/digital-fulfillment"
+      ],
+      "collected_at": "2026-12-11",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知"
+    },
+    {
+      "id": "paypal-china",
+      "name": "PayPal（中国大陆卖家）",
+      "official_url": "https://www.paypal.cn/portal/landing/individual-seller-baidu",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "付费",
+      "price_summary": "中国大陆卖家全球收单方案；个人及企业可有条件申请，人民币结算另行审核，不等同于全球所有PayPal账户。",
+      "prices": [
+        {
+          "plan": "美元国际商业收款示例",
+          "price": "4.4% + USD 0.30",
+          "currency": null,
+          "period": "成功交易",
+          "note": "2026-11-16：仅限《中国跨境支付服务用户协议》及《全球服务条款》适用路径的美元国际商业收款；固定费随收款币种变化。不是全球统一价，不含换汇、争议、退单及适用税费；退款不退原收款手续费。"
+        }
+      ],
+      "free_tier_limits": "付费支付处理，不是MoR代缴税方案。人民币结算标准费率1%，另按服务费金额收取当前6%增值税，非本金6%；限时优惠及换汇成本须另查费用中心。USD 35仅为相应大陆银行电汇提现路线，不是人民币结算统一费。冻结、准备金、交易核验及银行处理可能延迟出金。仅核查公开资料，未开户、提交证件、绑定银行或实测；不保证批准、额度或到账。 买家可支付不代表卖家可开户；卖家的所得税等义务仍需自行履行。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-11-16",
+      "summary": "中国大陆卖家全球收单方案；个人及企业可有条件申请，人民币结算另行审核，不等同于全球所有PayPal账户。",
+      "features": {
+        "mor": {
+          "value": "no",
+          "note": "支付服务提供商，不作为本条商户的MoR；卖家负责判断、计算、收取及申报缴纳交易税款。"
+        },
+        "cn_individual": {
+          "value": "partial",
+          "note": "新版个人卖家属于个人类别企业用户，非消费者个人账户。须为18岁以上中国居民；账户所有人仅为中国税收居民，不得为美国税收居民或需遵守美国税法。大陆身份证、邮箱、手机号及身份审核等要求适用，不保证获批。"
+        },
+        "cn_business": {
+          "value": "partial",
+          "note": "中国境内法律实体可申请；持个体工商户营业执照者官方建议企业卖家账户。营业执照、法代身份证、受益人身份证或护照等、邮箱手机及税务资料须审核；主体及控制人须仅为中国税收居民，不得为美国税收居民或需遵守美国税法，具体资格按协议审核。"
+        },
+        "review": {
+          "value": "yes",
+          "note": "个人卖家注册指南要求身份验证、职业、商业名称、客服号码、MCC及月销售额；付款链接/账单可无需独立站，但仍须真实业务、商品描述、退款及隐私政策。另行申请人民币结算的材料含有效店铺URL，不能与全球收单开户混同。"
+        },
+        "payouts": {
+          "value": "partial",
+          "note": "全球服务提现按账户可用路线；人民币结算须另行审核有效交易并关联境内银行，服务额度不等于余额。该人民币路线北京时间工作日13:00前一般当天、之后或非工作日一般下一工作日处理，不保证时效；费用与电汇路线分开。"
+        },
+        "recurring": {
+          "value": "unknown",
+          "note": "存在订阅产品不等于本条大陆个人及企业账户均获开通；具体账户、集成和支付方式适用性未核实。"
+        },
+        "alipay": {
+          "value": "unknown",
+          "note": "未确认本条中国卖家统一协议及全球收单方案可用大陆支付宝；通用 APM 宣传或 Braintree 的支持不能替代本账户方案证据。"
+        },
+        "wechat_pay": {
+          "value": "unknown",
+          "note": "未确认本条中国卖家统一协议及全球收单方案可用微信支付；不套用 Braintree 或其他地区账户的支付方式清单。"
+        }
+      },
+      "sources": [
+        "https://www.paypal.cn/portal/paypal-unified-account-ua",
+        "https://www.paypal.cn/portal/paypal-worldwide-services-terms-and-conditions",
+        "https://www.paypal.cn/portal/landing/individual-seller-baidu",
+        "https://www.paypal.cn/portal/help/article/441",
+        "https://www.paypal.cn/portal/help/article/439",
+        "https://objects.paypal.cn/ppcn-martech-infostore/assets/PayPal%E4%B8%AD%E5%9B%BD%E4%B8%AA%E4%BA%BA%E5%8D%96%E5%AE%B6%E6%B3%A8%E5%86%8C%E6%8C%87%E5%8D%97.pdf",
+        "https://objects.paypal.cn/ppcn-martech-infostore/tscp-onboarding-tutorial-guide-biz-account.pdf",
+        "https://www.paypal.com/c2/business/paypal-business-fees?locale.x=en_C2",
+        "https://www.paypal.cn/portal/fees",
+        "https://www.paypal.cn/portal/rmb-withdrawal-terms-and-conditions",
+        "https://www.paypal.cn/portal/help/article/286",
+        "https://www.paypal.cn/portal/help/article/321",
+        "https://www.paypal.cn/portal/merchant/online-checkout"
+      ]
+    },
+    {
+      "id": "waffo-pancake",
+      "name": "Waffo Pancake",
+      "official_url": "https://www.waffo.ai/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "付费",
+      "summary": "面向软件、SaaS 和数字商品的法定销售方服务，提供一次性收款、订阅和商户结算。",
+      "price_summary": "银行卡及普通数字钱包每笔成功交易 3.9% + 0.50 美元；微信支付与支付宝收 3.9%，不加固定费用。提现另收 1%，每次手续费最低 10 美元。",
+      "free_tier_limits": "无月费不等于免费收款。销售款通常约 10 个香港工作日后可提现，单笔申请须超过 10 美元。买家可支付不代表卖家可开户；卖家自身所得税另行处理。",
+      "prices": [
+        {
+          "plan": "微信支付与支付宝",
+          "price": "3.9%",
+          "currency": null,
+          "period": "成功交易",
+          "note": "仅限符合条件的一次性订单。退款处理不加费，但原交易手续费不退。"
+        },
+        {
+          "plan": "银行卡与普通数字钱包",
+          "price": "3.9% + USD 0.50",
+          "currency": null,
+          "period": "成功交易",
+          "note": "成功续订同费率；部分触发 3DS 的失败尝试收费 0.30 美元。卡及普通钱包退款每次 1 美元，原交易手续费不退。"
+        }
+      ],
+      "features": {
+        "mor": {
+          "value": "yes",
+          "note": "对符合条件的数字商品订单担任法定销售方，并处理适用的交易间接税。"
+        },
+        "cn_individual": {
+          "value": "partial",
+          "note": "中国大陆个人可持大陆身份证做实名验证。审核通过后，可使用同名的受支持银行卡或支付宝账户提现。"
+        },
+        "cn_business": {
+          "value": "partial",
+          "note": "中国大陆企业银行账户提现处于测试阶段，须申请开通并另交企业资料；不代表所有企业均可开户。"
+        },
+        "review": {
+          "value": "yes",
+          "note": "需完成身份审核；商户及商品还受资格和限制清单约束，储值卡在限制清单内。"
+        },
+        "payouts": {
+          "value": "yes",
+          "note": "支持合资格商户提现到中国大陆银行卡或支付宝，后台以美元结算；汇率和实际到账金额视渠道。"
+        },
+        "recurring": {
+          "value": "yes",
+          "note": "支持符合条件的支付方式续扣，例如银行卡。支付宝和微信支付不支持订阅扣款。"
+        },
+        "alipay": {
+          "value": "partial",
+          "note": "符合条件的人民币或美元一次性订单可用大陆支付宝，单笔最高 30 万元人民币，不支持订阅扣款；买家付款与商户提现是两件事。"
+        },
+        "wechat_pay": {
+          "value": "partial",
+          "note": "符合条件的人民币或美元一次性订单可用微信支付，每位买家每自然月累计最多 1,000 元人民币，不支持订阅扣款。"
+        }
+      },
+      "sources": [
+        "https://www.waffo.ai/en/features/mor",
+        "https://docs.waffo.ai/mor/fees",
+        "https://docs.waffo.ai/payments/methods",
+        "https://docs.waffo.ai/merchant/identity-kyc",
+        "https://docs.waffo.ai/merchant/payout-flow",
+        "https://docs.waffo.ai/mor/supported-countries",
+        "https://docs.waffo.ai/mor/prohibited-products"
+      ],
+      "collected_at": "2026-12-05",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    },
+    {
+      "id": "polar",
+      "name": "Polar",
+      "official_url": "https://polar.sh/",
+      "github_url": "https://github.com/polarsource/polar",
+      "platforms": [
+        "Web"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "付费",
+      "summary": "面向软件和数字产品的法定销售方服务。Apache-2.0 是源码许可证，不代表自行部署就能使用 Polar 的收款或代税服务。",
+      "price_summary": "Starter 无月费，每笔 5% + 0.50 美元；Pro 每月 20 美元，每笔 3.8% + 0.40 美元。非美国发行的银行卡加 1.5%，提现费用另计。旧 Early Member 组织升级付费档后不能恢复旧费率。",
+      "free_tier_limits": "无月费不等于免费收款。买家可支付不代表卖家可开户。法定销售方处理交易间接税，不免除卖家自身所得税。未开户或实际付款。",
+      "prices": [
+        {
+          "plan": "Starter 基础交易费",
+          "price": "5% + USD 0.50",
+          "currency": null,
+          "period": "成功交易",
+          "note": "无月费；非美国卡、提现及争议等可能另计。"
+        }
+      ],
+      "features": {
+        "mor": {
+          "value": "yes",
+          "note": "Polar 在符合条件的数字产品交易中担任法定销售方并处理交易间接税。"
+        },
+        "cn_individual": {
+          "value": "no",
+          "note": "中国大陆不在官方卖家提现名单内；香港、澳门在列，仍须满足审核要求。"
+        },
+        "cn_business": {
+          "value": "no",
+          "note": "中国大陆不在官方卖家提现名单内；面向大陆消费者销售不等于大陆注册企业可开通。"
+        },
+        "review": {
+          "value": "yes",
+          "note": "需通过 Polar 的账户与产品审核，并完成 Stripe Connect Express 验证；申请不保证获批。"
+        },
+        "payouts": {
+          "value": "yes",
+          "note": "合资格地区通过 Stripe Connect Express 提现至银行。新组织默认 7 天才进入可提现余额，USD 最低余额 10 美元；手动申请后银行到账通常还需 4–7 个工作日。审核及提现费用另计。"
+        },
+        "recurring": {
+          "value": "yes",
+          "note": "信用卡和借记卡支持订阅。支付宝、微信支付仅支持一次性购买，不可用于自动续费。"
+        },
+        "alipay": {
+          "value": "partial",
+          "note": "大陆、香港和澳门买家的合资格 CNY 或 USD 一次性购买可用支付宝。美元订单最低 0.50 美元，不支持订阅。"
+        },
+        "wechat_pay": {
+          "value": "partial",
+          "note": "大陆、香港和澳门买家的合资格 CNY 或 USD 一次性购买可用微信支付。美元订单最低 0.50 美元，不支持订阅。"
+        }
+      },
+      "sources": [
+        "https://polar.sh/docs/merchant-of-record/supported-countries",
+        "https://polar.sh/docs/features/checkout/payment-methods",
+        "https://polar.sh/docs/features/finance/payouts",
+        "https://polar.sh/resources/pricing",
+        "https://polar.sh/legal/master-services-terms",
+        "https://github.com/polarsource/polar/blob/main/LICENSE"
+      ],
+      "collected_at": "2026-12-07",
+      "github_stars": 10540,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null
+    }
+  ]
+}

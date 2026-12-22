@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="5" r="1" fill="#111" opacity=".13"/>
+    </pattern>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#181818" flood-opacity=".1"/>
+    </filter>
+  </defs>
+  <rect width="480" height="260" fill="#ffebe7"/>
+  <ellipse cx="26" cy="33" rx="78" ry="48" fill="#fff" opacity=".32"/>
+  <ellipse cx="457" cy="225" rx="85" ry="44" fill="#fff" opacity=".3"/>
+  <rect width="480" height="260" fill="url(#dots)"/>
+  <g filter="url(#shadow)">
+    <g transform="translate(81 70) rotate(-4) scale(1.78)">
+      <rect x="0" y="0" width="110" height="72" rx="7" fill="#fff"/>
+      <circle cx="9" cy="9" r="2" fill="#191a19"/>
+      <circle cx="16" cy="9" r="2" fill="#deafa4"/>
+      <circle cx="23" cy="9" r="2" fill="#deafa4"/>
+      <path d="M10 30h90" fill="none" stroke="#deafa4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 40h90" fill="none" stroke="#deafa4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 50h90" fill="none" stroke="#deafa4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 60h90" fill="none" stroke="#deafa4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M38 21v40 M70 21v40" fill="none" stroke="#deafa4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="11" y="21" width="86" height="6" rx="1" fill="#f6d5cd"/>
+    </g>
+    <g transform="translate(215 94) rotate(3) scale(1.63)">
+      <rect x="0" y="0" width="110" height="72" rx="7" fill="#fff"/>
+      <circle cx="9" cy="9" r="2" fill="#191a19"/>
+      <circle cx="16" cy="9" r="2" fill="#deafa4"/>
+      <circle cx="23" cy="9" r="2" fill="#deafa4"/>
+      <rect x="15" y="44" width="10" height="16" rx="2" fill="#deafa4"/>
+      <rect x="32" y="35" width="10" height="25" rx="2" fill="#f6d5cd"/>
+      <rect x="49" y="40" width="10" height="20" rx="2" fill="#191a19"/>
+      <rect x="66" y="24" width="10" height="36" rx="2" fill="#deafa4"/>
+      <rect x="83" y="19" width="10" height="41" rx="2" fill="#f6d5cd"/>
+    </g>
+  </g>
+</svg>

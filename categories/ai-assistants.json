@@ -1,0 +1,990 @@
+{
+  "category_slug": "ai-assistants",
+  "category_name_zh": "AI 聊天助手",
+  "collected_at": "2026-11-14",
+  "timezone": "Asia/Shanghai",
+  "notes": "按产品形态与场景比较，不是模型质量排名。云端助手通常即开即用；本地聊天客户端与模型运行器需先配置模型。离线仅限本地模型与本地操作，云模型、搜索与插件会改变数据去向。代码许可不覆盖模型权重；订阅不等于 API 额度。硬件需求取决于模型、量化与上下文，不能保证 M4 16GB 运行所有模型。仅核实官方资料，未安装实测。",
+  "features": [
+    {
+      "key": "chat",
+      "label": "文本对话"
+    },
+    {
+      "key": "web_research",
+      "label": "联网搜索/研究"
+    },
+    {
+      "key": "document_chat",
+      "label": "文档问答"
+    },
+    {
+      "key": "image_generation",
+      "label": "图像生成"
+    },
+    {
+      "key": "free_plan",
+      "label": "免费档"
+    },
+    {
+      "key": "local_inference",
+      "label": "本地离线推理"
+    },
+    {
+      "key": "cloud_models",
+      "label": "可选云模型"
+    },
+    {
+      "key": "local_api",
+      "label": "本地 API 服务"
+    },
+    {
+      "key": "model_download",
+      "label": "模型下载管理"
+    }
+  ],
+  "products": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "official_url": "https://chatgpt.com/pricing/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "专有服务条款（非开源）",
+      "pricing_model": "免费增值",
+      "price_summary": "提供 Free 与付费订阅。当前公开页面未返回可核实的本地化金额，具体价格以账户所在地区结算页为准。",
+      "prices": [],
+      "free_tier_limits": "免费档上传、图像、语音和深度研究有使用限制；不将订阅视为无限使用或 API 额度。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "面向写作、资料整理和日常问答的云端 AI 助手；不是可离线运行的本地模型。",
+      "features": {
+        "chat": {
+          "value": "yes",
+          "note": "支持文本对话"
+        },
+        "web_research": {
+          "value": "partial",
+          "note": "免费档深度研究有额度限制"
+        },
+        "image_generation": {
+          "value": "partial",
+          "note": "免费档图像生成有限额"
+        },
+        "local_inference": {
+          "value": "no",
+          "note": "本条收录的是托管服务，不是本地部署模型"
+        },
+        "free_plan": {
+          "value": "yes",
+          "note": "提供 Free 档"
+        },
+        "local_api": {
+          "value": "unknown",
+          "note": "迁移保留原始资料；此项尚未核实，不视为不支持。"
+        },
+        "model_download": {
+          "value": "unknown",
+          "note": "迁移保留原始资料；此项尚未核实，不视为不支持。"
+        },
+        "document_chat": {
+          "value": "unknown",
+          "note": "迁移保留原始资料；此项尚未核实，不视为不支持。"
+        },
+        "cloud_models": {
+          "value": "unknown",
+          "note": "迁移保留原始资料；此项尚未核实，不视为不支持。"
+        }
+      },
+      "sources": [
+        "https://chatgpt.com/pricing/"
+      ]
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "official_url": "https://claude.com/pricing",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "专有服务条款（非开源）",
+      "pricing_model": "免费增值",
+      "price_summary": "提供 Free、Pro 等订阅；不同档位的额度和附加服务不同，价格、税费以官网结算为准。",
+      "prices": [],
+      "free_tier_limits": "Free 有周期性额度限制；对话长度、文件大小和模型影响额度消耗。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "面向写作、代码及文件工作的云端助手，支持 Artifacts；需要核对所选套餐的使用限额。",
+      "features": {
+        "chat": {
+          "value": "yes",
+          "note": "官网列出网页对话"
+        },
+        "web_research": {
+          "value": "yes",
+          "note": "Free 包含网页搜索；深度研究能力与额度需按套餐核对"
+        },
+        "image_generation": {
+          "value": "unknown",
+          "note": "本次未核实通用图像生成能力"
+        },
+        "local_inference": {
+          "value": "no",
+          "note": "本条收录的是 Claude 托管服务"
+        },
+        "free_plan": {
+          "value": "yes",
+          "note": "提供 Free 档"
+        },
+        "local_api": {
+          "value": "unknown",
+          "note": "迁移保留原始资料；此项尚未核实，不视为不支持。"
+        },
+        "model_download": {
+          "value": "unknown",
+          "note": "迁移保留原始资料；此项尚未核实，不视为不支持。"
+        },
+        "document_chat": {
+          "value": "unknown",
+          "note": "迁移保留原始资料；此项尚未核实，不视为不支持。"
+        },
+        "cloud_models": {
+          "value": "unknown",
+          "note": "迁移保留原始资料；此项尚未核实，不视为不支持。"
+        }
+      },
+      "sources": [
+        "https://claude.com/pricing"
+      ]
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "official_url": "https://gemini.google/subscriptions/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "专有服务条款（非开源）",
+      "pricing_model": "免费增值",
+      "price_summary": "提供免费档及 Google AI 订阅；官网按地区显示套餐，具体价格以所在地页面和结算为准。",
+      "prices": [],
+      "free_tier_limits": "免费档需要 Google 账户；模型、创作和研究额度按套餐变化，部分服务有地区限制。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "Google 的云端 AI 助手，适合问答、研究与图像创作；功能可用性依地区和套餐而变。",
+      "features": {
+        "chat": {
+          "value": "yes",
+          "note": "Gemini app 提供 AI 助手"
+        },
+        "web_research": {
+          "value": "yes",
+          "note": "免费档列出 Deep Research；仍受用量限制"
+        },
+        "image_generation": {
+          "value": "yes",
+          "note": "免费档列出图像生成与编辑"
+        },
+        "local_inference": {
+          "value": "no",
+          "note": "本条是 Gemini 云端应用，不是可下载模型"
+        },
+        "free_plan": {
+          "value": "yes",
+          "note": "提供使用 Google 账户的免费档"
+        },
+        "local_api": {
+          "value": "unknown",
+          "note": "迁移保留原始资料；此项尚未核实，不视为不支持。"
+        },
+        "model_download": {
+          "value": "unknown",
+          "note": "迁移保留原始资料；此项尚未核实，不视为不支持。"
+        },
+        "document_chat": {
+          "value": "unknown",
+          "note": "迁移保留原始资料；此项尚未核实，不视为不支持。"
+        },
+        "cloud_models": {
+          "value": "unknown",
+          "note": "迁移保留原始资料；此项尚未核实，不视为不支持。"
+        }
+      },
+      "sources": [
+        "https://gemini.google/subscriptions/"
+      ]
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "official_url": "https://ollama.com",
+      "github_url": "https://github.com/ollama/ollama",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT（运行时；模型许可证另计）",
+      "pricing_model": "本地免费 / 云服务另计",
+      "price_summary": "本地开源运行时可免费使用；自备模型与硬件，云模型或外部服务的价格另查。",
+      "prices": [],
+      "free_tier_limits": "本地可运行的模型受内存、显存及上下文长度限制；模型权重的商用条件需单独核对。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "适合开发者在本机管理和调用模型，通过 CLI 与 REST API 接入自己的应用。",
+      "features": {
+        "local_inference": {
+          "value": "yes",
+          "note": "下载模型后可在本机运行；可禁用云功能"
+        },
+        "local_api": {
+          "value": "yes",
+          "note": "提供运行和管理模型的 REST API"
+        },
+        "model_download": {
+          "value": "yes",
+          "note": "提供模型库及拉取能力"
+        },
+        "document_chat": {
+          "value": "partial",
+          "note": "可由上层应用接入文档检索；不等同于内置完整知识库"
+        },
+        "cloud_models": {
+          "value": "yes",
+          "note": "支持云模型；选择云服务时请求需发送到远端"
+        },
+        "chat": {
+          "value": "yes",
+          "note": "支持聊天；需先选择和配置本地或云模型。"
+        },
+        "web_research": {
+          "value": "unknown",
+          "note": "迁移保留原始资料；此项尚未核实，不视为不支持。"
+        },
+        "image_generation": {
+          "value": "unknown",
+          "note": "迁移保留原始资料；此项尚未核实，不视为不支持。"
+        },
+        "free_plan": {
+          "value": "unknown",
+          "note": "迁移保留原始资料；此项尚未核实，不视为不支持。"
+        }
+      },
+      "sources": [
+        "https://github.com/ollama/ollama",
+        "https://github.com/ollama/ollama/blob/main/LICENSE",
+        "https://docs.ollama.com/faq",
+        "https://docs.ollama.com/quickstart"
+      ]
+    },
+    {
+      "id": "lm-studio",
+      "name": "LM Studio",
+      "official_url": "https://lmstudio.ai/docs/app",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "专有软件（LM Studio App Terms；模型许可证另计）",
+      "pricing_model": "免费增值",
+      "price_summary": "本地模型功能提供免费档；官网另有 Bionic 云服务付费方案，云端用量可能产生费用。",
+      "prices": [],
+      "free_tier_limits": "Apple Silicon Mac 需 macOS 14+，官方推荐 16GB+ 内存；实际可运行模型取决于权重大小和上下文。许可允许个人及内部业务使用，其他用途需核对条款。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "图形化本地模型工具，支持聊天、离线文档问答及本地 API；不要把免费客户端误认为开源。",
+      "features": {
+        "local_inference": {
+          "value": "yes",
+          "note": "先下载模型和运行时，可离线聊天"
+        },
+        "local_api": {
+          "value": "yes",
+          "note": "支持本机及局域网 OpenAI 风格端点"
+        },
+        "model_download": {
+          "value": "yes",
+          "note": "可搜索和下载 Hugging Face 模型，需要联网"
+        },
+        "document_chat": {
+          "value": "yes",
+          "note": "文档 RAG 可在本地离线处理"
+        },
+        "cloud_models": {
+          "value": "yes",
+          "note": "当前 Bionic 产品另提供可选云端推理，不能一概称数据不离机"
+        },
+        "chat": {
+          "value": "yes",
+          "note": "支持聊天；需先选择和配置本地或云模型。"
+        },
+        "web_research": {
+          "value": "unknown",
+          "note": "迁移保留原始资料；此项尚未核实，不视为不支持。"
+        },
+        "image_generation": {
+          "value": "unknown",
+          "note": "迁移保留原始资料；此项尚未核实，不视为不支持。"
+        },
+        "free_plan": {
+          "value": "unknown",
+          "note": "迁移保留原始资料；此项尚未核实，不视为不支持。"
+        }
+      },
+      "sources": [
+        "https://lmstudio.ai/docs/app",
+        "https://lmstudio.ai/docs/app/offline",
+        "https://lmstudio.ai/docs/app/system-requirements",
+        "https://lmstudio.ai/app-terms",
+        "https://lmstudio.ai/pricing"
+      ]
+    },
+    {
+      "id": "jan",
+      "name": "Jan",
+      "official_url": "https://jan.ai",
+      "github_url": "https://github.com/janhq/jan",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0（应用；模型许可证另计）",
+      "pricing_model": "本地免费 / API 另计",
+      "price_summary": "开源应用可免费使用；本地模型需自备硬件，接入云模型的 API 费用由供应商另行收取。",
+      "prices": [],
+      "free_tier_limits": "离线仅适用于本地模型与本地操作；选择云供应商后请求发送到该供应商。模型商用条件与内存需求另计。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "开源本地 AI 聊天应用，也能连接第三方云模型，适合希望自己选择模型的用户。",
+      "features": {
+        "local_inference": {
+          "value": "yes",
+          "note": "支持从 Hugging Face 下载模型后本地运行"
+        },
+        "local_api": {
+          "value": "yes",
+          "note": "提供 OpenAI 兼容的本地服务"
+        },
+        "model_download": {
+          "value": "yes",
+          "note": "支持本地模型下载"
+        },
+        "document_chat": {
+          "value": "unknown",
+          "note": "本次 README 未核实完整文档检索能力"
+        },
+        "cloud_models": {
+          "value": "yes",
+          "note": "可连接 OpenAI、Anthropic 等供应商"
+        },
+        "chat": {
+          "value": "yes",
+          "note": "支持聊天；需先选择和配置本地或云模型。"
+        },
+        "web_research": {
+          "value": "unknown",
+          "note": "迁移保留原始资料；此项尚未核实，不视为不支持。"
+        },
+        "image_generation": {
+          "value": "unknown",
+          "note": "迁移保留原始资料；此项尚未核实，不视为不支持。"
+        },
+        "free_plan": {
+          "value": "unknown",
+          "note": "迁移保留原始资料；此项尚未核实，不视为不支持。"
+        }
+      },
+      "sources": [
+        "https://github.com/janhq/jan"
+      ]
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "official_url": "https://chat.deepseek.com/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "专有应用/服务条款（非开源）；模型权重许可另计",
+      "pricing_model": "免费聊天 / API 另计",
+      "price_summary": "官方下载页说明聊天可免费使用；API 平台按独立规则收费，不将聊天权益视作 API 额度。",
+      "prices": [],
+      "free_tier_limits": "会处理提示词、上传文件与聊天历史。免费服务不代表无限容量；文件大小、联网额度及图像生成本轮未充分核实。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "DeepSeek 官方云端聊天助手；与开放模型权重及独立 API 平台区分收录。",
+      "features": {
+        "chat": {
+          "value": "yes",
+          "note": "云端文本对话。"
+        },
+        "web_research": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "image_generation": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "local_inference": {
+          "value": "no",
+          "note": "本条为托管聊天服务，不是本地模型运行器。"
+        },
+        "free_plan": {
+          "value": "yes",
+          "note": "官方下载页提供免费聊天。"
+        },
+        "local_api": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "model_download": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "document_chat": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "cloud_models": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        }
+      },
+      "sources": [
+        "https://www.deepseek.com/",
+        "https://www.deepseek.com/en/download/",
+        "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+      ]
+    },
+    {
+      "id": "doubao",
+      "name": "豆包",
+      "official_url": "https://www.doubao.com/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "专有应用/服务条款（非开源）；模型权重许可另计",
+      "pricing_model": "以官方当前方案为准",
+      "price_summary": "本轮未取得完整公开价格与额度表；以产品内当前方案为准，不标为永久无限免费。",
+      "prices": [],
+      "free_tier_limits": "对话、上传资料由服务端处理，生成文件可存云盘；图片发布会改变可见范围。各端版本功能不同，操作电脑需另外授权。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "字节跳动云端助手，结合文本/语音对话、搜索、图片生成及文件处理。",
+      "features": {
+        "chat": {
+          "value": "yes",
+          "note": "云端文本对话。"
+        },
+        "web_research": {
+          "value": "yes",
+          "note": "隐私政策确认支持实时搜索请求。"
+        },
+        "image_generation": {
+          "value": "yes",
+          "note": "政策明确提供 AI 生图，额度需另查。"
+        },
+        "local_inference": {
+          "value": "no",
+          "note": "本条为托管聊天服务，不是本地模型运行器。"
+        },
+        "free_plan": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "local_api": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "model_download": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "document_chat": {
+          "value": "partial",
+          "note": "支持文件输入与文档处理，各端功能存在差异。"
+        },
+        "cloud_models": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        }
+      },
+      "sources": [
+        "https://www.doubao.com/legal/privacy",
+        "https://www.doubao.com/legal/terms",
+        "https://www.doubao.com/download"
+      ]
+    },
+    {
+      "id": "qianwen",
+      "name": "千问",
+      "official_url": "https://www.qianwen.com/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "iOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "专有应用/服务条款（非开源）；模型权重许可另计",
+      "pricing_model": "以官方当前方案为准",
+      "price_summary": "本轮未核实当前价格及免费用量；不把开放模型权重或 API 试用额度视为聊天产品权益。",
+      "prices": [],
+      "free_tier_limits": "输入文本、图片、语音与文件加密上传服务端；少量去标识输入可能用于模型优化，可联系退出。知识库内容未经单独授权不用于训练。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "阿里云端 AI 助手，提供文档阅读、翻译、PPT 与知识库问答；不是本地 Qwen 模型运行器。",
+      "features": {
+        "chat": {
+          "value": "yes",
+          "note": "云端文本对话。"
+        },
+        "web_research": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "image_generation": {
+          "value": "yes",
+          "note": "政策明确提供 AI 生图，各版本功能可能不同。"
+        },
+        "local_inference": {
+          "value": "no",
+          "note": "本条为托管聊天服务，不是本地模型运行器。"
+        },
+        "free_plan": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "local_api": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "model_download": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "document_chat": {
+          "value": "yes",
+          "note": "支持文档阅读及基于云端知识库的问答。"
+        },
+        "cloud_models": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        }
+      },
+      "sources": [
+        "https://www.qianwen.com/",
+        "https://terms.alicdn.com/legal-agreement/terms/privacy_policy_full/20231011201849846/20231011201849846.html"
+      ]
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi",
+      "official_url": "https://www.kimi.com/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "专有应用/服务条款（非开源）；模型权重许可另计",
+      "pricing_model": "会员 / 用量额度",
+      "price_summary": "提供会员权益和按用量消耗的 Agent 额度池；API 与会员额度不可默认互通，具体金额以当前会员页为准。",
+      "prices": [],
+      "free_tier_limits": "Agent、深度研究及文档功能消耗额度；创意生成可能需安装插件。上传资料受隐私政策约束；普通对话不具备桌面操作权限，Work 的授权另计。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "月之暗面（Moonshot AI）开发的云端 AI 助手，面向资料处理与研究，支持联网搜索、文件理解及 PPT/文档/表格 Agent。",
+      "features": {
+        "chat": {
+          "value": "yes",
+          "note": "云端文本对话。"
+        },
+        "web_research": {
+          "value": "yes",
+          "note": "内置搜索，可按问题联网检索。"
+        },
+        "image_generation": {
+          "value": "partial",
+          "note": "需要相应创意设计插件，受额度与权限限制。"
+        },
+        "local_inference": {
+          "value": "no",
+          "note": "本条为托管聊天服务，不是本地模型运行器。"
+        },
+        "free_plan": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "local_api": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "model_download": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "document_chat": {
+          "value": "yes",
+          "note": "官方支持 PDF、Word、Excel、PPT、TXT 等文件理解。"
+        },
+        "cloud_models": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        }
+      },
+      "sources": [
+        "https://www.kimi.com/help/others/capability",
+        "https://www.kimi.com/help/features/search",
+        "https://www.kimi.com/help/membership/membership-update-rules",
+        "https://www.kimi.com/user/agreement/userPrivacy?version=v2"
+      ]
+    },
+    {
+      "id": "tencent-yuanbao",
+      "name": "腾讯元宝",
+      "official_url": "https://yuanbao.tencent.com/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "专有应用/服务条款（非开源）；模型权重许可另计",
+      "pricing_model": "以官方当前方案为准",
+      "price_summary": "本轮未核实完整当前收费与免费额度规则；不把腾讯云元宝搜索 API 定价套用到消费端助手。",
+      "prices": [],
+      "free_tier_limits": "能力依据腾讯发布的官方 App 介绍，Web 与移动端可能有差异。数据保留、训练设置和详细隐私政策本轮未取得可核实正文；避免上传未经授权的敏感资料。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "结合微信及腾讯内容生态的云端助手，提供搜索、文档精读与图片创作。",
+      "features": {
+        "chat": {
+          "value": "yes",
+          "note": "云端文本对话。"
+        },
+        "web_research": {
+          "value": "yes",
+          "note": "腾讯官方 App 介绍确认联网搜索及微信内容信源。"
+        },
+        "image_generation": {
+          "value": "yes",
+          "note": "官方 App 介绍提供 AI 绘图与图片编辑。"
+        },
+        "local_inference": {
+          "value": "no",
+          "note": "本条为托管聊天服务，不是本地模型运行器。"
+        },
+        "free_plan": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "local_api": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "model_download": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "document_chat": {
+          "value": "yes",
+          "note": "官方 App 介绍提供文档精读；各端限制另查。"
+        },
+        "cloud_models": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        }
+      },
+      "sources": [
+        "https://yuanbao.tencent.com/",
+        "https://apps.apple.com/cn/app/%E5%85%83%E5%AE%9D-%E8%85%BE%E8%AE%AF%E5%85%A8%E8%83%BDai%E5%8A%A9%E6%89%8B/id6480446430"
+      ]
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "official_url": "https://www.perplexity.ai/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "专有应用/服务条款（非开源）；模型权重许可另计",
+      "pricing_model": "免费增值",
+      "price_summary": "提供免费及付费订阅；Pro 扩展 Research、上传、模型与生成能力，具体金额以地区结算页为准。",
+      "prices": [],
+      "free_tier_limits": "高级查询、文件上传与生成能力受套餐额度影响；个人方案可在设置退出数据训练，企业规则不同。引用来源仍须人工核实。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "以带来源的搜索研究为重点，可上传资料并按套餐选择不同云端模型。",
+      "features": {
+        "chat": {
+          "value": "yes",
+          "note": "云端文本对话。"
+        },
+        "web_research": {
+          "value": "yes",
+          "note": "搜索与带引用的研究为核心功能。"
+        },
+        "image_generation": {
+          "value": "partial",
+          "note": "高级图像生成权益依套餐。"
+        },
+        "local_inference": {
+          "value": "no",
+          "note": "本条为托管聊天服务，不是本地模型运行器。"
+        },
+        "free_plan": {
+          "value": "yes",
+          "note": "官方套餐对照列有 Free 方案。"
+        },
+        "local_api": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "model_download": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "document_chat": {
+          "value": "partial",
+          "note": "支持文件上传，套餐决定上传额度。"
+        },
+        "cloud_models": {
+          "value": "partial",
+          "note": "可用模型及高级访问次数取决于套餐。"
+        }
+      },
+      "sources": [
+        "https://www.perplexity.ai/help-center/en/articles/10352901-what-is-perplexity-pro",
+        "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you",
+        "https://www.perplexity.ai/en-GB/hub/legal/privacy-notice"
+      ]
+    },
+    {
+      "id": "duck-ai",
+      "name": "Duck.ai",
+      "official_url": "https://duck.ai/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "专有应用/服务条款（非开源）；模型权重许可另计",
+      "pricing_model": "免费增值",
+      "price_summary": "免费版有使用限制；DuckDuckGo 订阅提供更高额度及额外模型，非无限免费。",
+      "prices": [],
+      "free_tier_limits": "官方称默认不存储聊天、不用于训练；请求仍发送至模型提供商，短期处理和缓存依供应商规则，不能视为离线或绝对零留存。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "summary": "DuckDuckGo 提供的多模型云端聊天入口，重视数据隔离与隐私控制。",
+      "features": {
+        "chat": {
+          "value": "yes",
+          "note": "云端文本对话。"
+        },
+        "web_research": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "image_generation": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "local_inference": {
+          "value": "no",
+          "note": "本条为托管聊天服务，不是本地模型运行器。"
+        },
+        "free_plan": {
+          "value": "yes",
+          "note": "提供有使用限制的免费版。"
+        },
+        "local_api": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "model_download": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "document_chat": {
+          "value": "unknown",
+          "note": "本轮官方资料未充分核实，不等于不支持。"
+        },
+        "cloud_models": {
+          "value": "yes",
+          "note": "可在支持的云端聊天模型中选择。"
+        }
+      },
+      "sources": [
+        "https://duckduckgo.com/duckduckgo-help-pages/duckai",
+        "https://duckduckgo.com/duckduckgo-help-pages/duckai/usage-limits",
+        "https://duckduckgo.com/duckduckgo-help-pages/duckai/ai-chat-privacy"
+      ]
+    },
+    {
+      "id": "open-webui",
+      "name": "Open WebUI",
+      "official_url": "https://openwebui.com/",
+      "github_url": "https://github.com/open-webui/open-webui",
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "Open WebUI License",
+      "pricing_model": "自托管 / 外部服务另计",
+      "summary": "源码可见的自托管多模型聊天界面，可连接 Ollama 或兼容 API，整合文档、搜索和图像工具；不是独立模型引擎。",
+      "price_summary": "可按自定义许可自托管；服务器、模型/API 和可选企业服务另计。不可当作无附加条件的 BSD/MIT 软件。",
+      "free_tier_limits": "当前许可要求保留品牌；滚动30天内不超过50名终端用户的部署/分发、事先书面许可或明确允许的企业许可有例外。50人不是免费使用人数上限。支持 Docker/Python 等部署；本条比较自托管 Web 服务，不覆盖独立桌面封装。 可自托管不代表数据不会外传：云模型、搜索、嵌入和图像服务会接收相应内容。需配置模型、认证及备份，工具执行应限制权限。模型权重另有许可；M4 16GB 的可用性取决于模型、上下文和其他服务，未部署或实测。",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "collected_at": "2026-11-14",
+      "features": {
+        "chat": {
+          "value": "yes"
+        },
+        "web_research": {
+          "value": "partial",
+          "note": "需管理员配置相应模型、检索或工具服务，可能产生额外费用。"
+        },
+        "document_chat": {
+          "value": "partial",
+          "note": "需管理员配置相应模型、检索或工具服务，可能产生额外费用。"
+        },
+        "image_generation": {
+          "value": "partial",
+          "note": "需管理员配置相应模型、检索或工具服务，可能产生额外费用。"
+        },
+        "free_plan": {
+          "value": "partial",
+          "note": "软件可自托管，但不附带无限免费模型、硬件或服务额度。"
+        },
+        "local_inference": {
+          "value": "partial",
+          "note": "需另接本地模型运行服务，并将相关依赖配置为本地；界面自身不提供模型推理。"
+        },
+        "cloud_models": {
+          "value": "yes"
+        },
+        "local_api": {
+          "value": "unknown"
+        },
+        "model_download": {
+          "value": "unknown"
+        }
+      },
+      "sources": [
+        "https://github.com/open-webui/open-webui",
+        "https://github.com/open-webui/open-webui/blob/main/LICENSE",
+        "https://docs.openwebui.com/getting-started/quick-start/",
+        "https://docs.openwebui.com/features/"
+      ]
+    },
+    {
+      "id": "librechat",
+      "name": "LibreChat",
+      "official_url": "https://www.librechat.ai/",
+      "github_url": "https://github.com/LibreChat-AI/LibreChat",
+      "platforms": [
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "自托管 / 外部服务另计",
+      "summary": "开源多模型聊天与 Agent 界面，支持自托管、文档检索和工具集成，适合需要统一多个模型供应商的小团队。",
+      "price_summary": "MIT 代码可免费使用和商用，保留许可声明；托管、模型/API、搜索和可选外部服务另计，不包含免费模型额度。",
+      "free_tier_limits": "官方快速部署使用 Docker Compose；运行界面后仍需账号及模型连接，不能把安装成功视为已具备推理能力。通过本地端点可接入 Ollama 等，本条不是模型下载器。 可自托管不代表数据不会外传：云模型、搜索、嵌入和图像服务会接收相应内容。需配置模型、认证及备份，工具执行应限制权限。模型权重另有许可；M4 16GB 的可用性取决于模型、上下文和其他服务，未部署或实测。",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "collected_at": "2026-11-14",
+      "features": {
+        "chat": {
+          "value": "yes"
+        },
+        "web_research": {
+          "value": "partial",
+          "note": "需管理员配置相应模型、检索或工具服务，可能产生额外费用。"
+        },
+        "document_chat": {
+          "value": "partial",
+          "note": "需管理员配置相应模型、检索或工具服务，可能产生额外费用。"
+        },
+        "image_generation": {
+          "value": "partial",
+          "note": "需管理员配置相应模型、检索或工具服务，可能产生额外费用。"
+        },
+        "free_plan": {
+          "value": "partial",
+          "note": "软件可自托管，但不附带无限免费模型、硬件或服务额度。"
+        },
+        "local_inference": {
+          "value": "partial",
+          "note": "需另接本地模型运行服务，并将相关依赖配置为本地；界面自身不提供模型推理。"
+        },
+        "cloud_models": {
+          "value": "yes"
+        },
+        "local_api": {
+          "value": "unknown"
+        },
+        "model_download": {
+          "value": "unknown"
+        }
+      },
+      "sources": [
+        "https://github.com/LibreChat-AI/LibreChat",
+        "https://github.com/LibreChat-AI/LibreChat/blob/main/LICENSE",
+        "https://www.librechat.ai/docs/quick_start/local_setup",
+        "https://www.librechat.ai/docs/features"
+      ]
+    }
+  ]
+}

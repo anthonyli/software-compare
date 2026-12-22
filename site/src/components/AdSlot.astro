@@ -1,0 +1,66 @@
+---
+// SPDX-License-Identifier: Apache-2.0
+import { readAdSenseConfig } from "../lib/adsense.mjs";
+import { ui } from "../i18n";
+import T from "./T.astro";
+
+interface Props {
+  /** Optional override; defaults to PUBLIC_ADSENSE_SLOT_INLINE. */
+  slot?: string | null;
+  class?: string;
+}
+
+const { slot = null, class: className = "" } = Astro.props;
+const adsense = readAdSenseConfig({
+  PUBLIC_ADSENSE_CLIENT: import.meta.env.PUBLIC_ADSENSE_CLIENT,
+  PUBLIC_ADSENSE_SLOT_INLINE: import.meta.env.PUBLIC_ADSENSE_SLOT_INLINE,
+});
+const slotId = (slot && /^\d{6,20}$/.test(slot) ? slot : null) || adsense.slotInline;
+const active = adsense.enabled && adsense.client && slotId;
+---
+
+{active && (
+  <aside
+    class:list={["adsense-slot", className]}
+    data-adsense-slot={slotId}
+    aria-label={ui.zh.adLabel}
+    data-i18n="aria-label"
+    data-zh={ui.zh.adLabel}
+    data-en={ui.en.adLabel}
+  >
+    <p class="adsense-label"><T zh={ui.zh.adLabel} en={ui.en.adLabel} /></p>
+    <ins
+      class="adsbygoogle"
+      style="display:block"
+      data-ad-client={adsense.client}
+      data-ad-slot={slotId}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    ></ins>
+    <script is:inline>
+      (function () {
+        try {
+          (window.adsbygoogle = window.adsbygoogle || []).push({});
+        } catch (e) {}
+      })();
+    </script>
+  </aside>
+)}
+
+<style>
+  .adsense-slot {
+    margin: 1.5rem 0 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .adsense-label {
+    margin: 0 0 0.4rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--color-muted, #6b7280);
+  }
+  .adsense-slot :global(ins.adsbygoogle) {
+    min-height: 90px;
+  }
+</style>

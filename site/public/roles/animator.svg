@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="5" r="1" fill="#111" opacity=".13"/>
+    </pattern>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#181818" flood-opacity=".1"/>
+    </filter>
+  </defs>
+  <rect width="480" height="260" fill="#efebfa"/>
+  <ellipse cx="26" cy="33" rx="78" ry="48" fill="#fff" opacity=".32"/>
+  <ellipse cx="457" cy="225" rx="85" ry="44" fill="#fff" opacity=".3"/>
+  <rect width="480" height="260" fill="url(#dots)"/>
+  <g filter="url(#shadow)">
+    <g transform="translate(102 65) rotate(0) scale(1.67)">
+      <g transform="translate(0 0) rotate(-9) scale(1)">
+        <rect x="0" y="0" width="68" height="60" rx="3" fill="#fff"/>
+        <rect x="5" y="5" width="58" height="43" rx="1" fill="#ded7ed"/>
+        <path d="M5 48l22-30 11 15 10-12 15 27Z" fill="#bbafd6" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="53" cy="14" r="5" fill="#fff"/>
+      </g>
+      <g transform="translate(17 -6) rotate(0) scale(1)">
+        <rect x="0" y="0" width="66" height="83" rx="4" fill="#fff"/>
+        <path d="M10 59q12-23 20-10t24-14" fill="none" stroke="#191a19" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="9" y="12" width="34" height="3" rx="1.5" fill="#191a19"/>
+        <rect x="9" y="21" width="45" height="3" rx="1.5" fill="#bbafd6"/>
+      </g>
+    </g>
+    <g transform="translate(233 54) rotate(9) scale(1.83)">
+      <path d="M4 66l8-24 48-40 12 13-46 41Z" fill="#bbafd6" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4 66l8-24 14 14Z" fill="#fff" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4 66l4-10 5 5Z" fill="#191a19" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 44l41-34" fill="none" stroke="#191a19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

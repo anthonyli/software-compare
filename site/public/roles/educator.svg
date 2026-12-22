@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="5" r="1" fill="#111" opacity=".13"/>
+    </pattern>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#181818" flood-opacity=".1"/>
+    </filter>
+  </defs>
+  <rect width="480" height="260" fill="#f7e7f0"/>
+  <ellipse cx="26" cy="33" rx="78" ry="48" fill="#fff" opacity=".32"/>
+  <ellipse cx="457" cy="225" rx="85" ry="44" fill="#fff" opacity=".3"/>
+  <rect width="480" height="260" fill="url(#dots)"/>
+  <g filter="url(#shadow)">
+    <g transform="translate(96 47) rotate(0) scale(1.98)">
+      <rect x="0" y="0" width="103" height="65" rx="3" fill="#fff"/>
+      <rect x="-3" y="-3" width="109" height="5" rx="2" fill="#191a19"/>
+      <path d="M51 66v9l-20 10 M51 75l20 10" fill="none" stroke="#191a19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="12" y="13" width="37" height="32" rx="4" fill="#ead1e0"/>
+      <path d="M12 45l13-17 11 12 6-6 7 11Z" fill="#ccabc2" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="58" y="17" width="33" height="3" rx="1.5" fill="#191a19"/>
+      <rect x="58" y="26" width="24" height="3" rx="1.5" fill="#ccabc2"/>
+      <rect x="58" y="35" width="28" height="3" rx="1.5" fill="#ccabc2"/>
+    </g>
+    <g transform="translate(257 135) rotate(6) scale(1.28)">
+      <path d="M0 8Q21 0 44 9Q67 0 88 8V64Q69 57 44 66Q23 57 0 64Z" fill="#fff" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M44 10v53" fill="none" stroke="#ccabc2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="8" y="21" width="25" height="3" rx="1.5" fill="#191a19"/>
+      <rect x="8" y="30" width="23" height="3" rx="1.5" fill="#ccabc2"/>
+      <rect x="8" y="39" width="19" height="3" rx="1.5" fill="#ccabc2"/>
+      <rect x="53" y="21" width="25" height="3" rx="1.5" fill="#191a19"/>
+      <rect x="53" y="30" width="22" height="3" rx="1.5" fill="#ccabc2"/>
+      <rect x="53" y="39" width="17" height="3" rx="1.5" fill="#ccabc2"/>
+    </g>
+  </g>
+</svg>

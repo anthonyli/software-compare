@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="5" r="1" fill="#111" opacity=".13"/>
+    </pattern>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#181818" flood-opacity=".1"/>
+    </filter>
+  </defs>
+  <rect width="480" height="260" fill="#f7e7f0"/>
+  <ellipse cx="26" cy="33" rx="78" ry="48" fill="#fff" opacity=".32"/>
+  <ellipse cx="457" cy="225" rx="85" ry="44" fill="#fff" opacity=".3"/>
+  <rect width="480" height="260" fill="url(#dots)"/>
+  <g filter="url(#shadow)">
+    <g transform="translate(212 53) rotate(4) scale(1.58)">
+      <rect x="0" y="0" width="110" height="72" rx="7" fill="#fff"/>
+      <circle cx="9" cy="9" r="2" fill="#191a19"/>
+      <circle cx="16" cy="9" r="2" fill="#ccabc2"/>
+      <circle cx="23" cy="9" r="2" fill="#ccabc2"/>
+      <rect x="15" y="44" width="10" height="16" rx="2" fill="#ccabc2"/>
+      <rect x="32" y="35" width="10" height="25" rx="2" fill="#ead1e0"/>
+      <rect x="49" y="40" width="10" height="20" rx="2" fill="#191a19"/>
+      <rect x="66" y="24" width="10" height="36" rx="2" fill="#ccabc2"/>
+      <rect x="83" y="19" width="10" height="41" rx="2" fill="#ead1e0"/>
+    </g>
+    <g transform="translate(82 85) rotate(-4) scale(2.12)">
+      <path d="M16 38l13-22 19 23H16l17-17h17l7-11 M29 16l-4-7 M18 9h13 M48 39l10-27 6 26 M52 10h10" fill="none" stroke="#191a19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="16" cy="39" r="15" fill="none" stroke="#ccabc2" stroke-width="4"/>
+      <circle cx="64" cy="39" r="15" fill="none" stroke="#ccabc2" stroke-width="4"/>
+    </g>
+  </g>
+</svg>

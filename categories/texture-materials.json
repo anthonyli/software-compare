@@ -1,0 +1,354 @@
+{
+  "category_slug": "texture-materials",
+  "category_name_zh": "纹理与材质",
+  "collected_at": "2026-11-15",
+  "collected_at_timezone": "Asia/Shanghai (UTC+8)",
+  "features": [
+    {
+      "key": "node_graph",
+      "label": "节点式程序材质"
+    },
+    {
+      "key": "pbr",
+      "label": "PBR 材质"
+    },
+    {
+      "key": "painting_3d",
+      "label": "三维模型贴图绘制"
+    },
+    {
+      "key": "texture_export",
+      "label": "纹理贴图输出"
+    }
+  ],
+  "products": [
+    {
+      "id": "texturecraft",
+      "name": "TextureCraft",
+      "official_url": "https://github.com/storytold/texturecraft",
+      "github_url": "https://github.com/storytold/texturecraft",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "FreeBSD",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT OR Apache-2.0",
+      "pricing_model": "开源免费",
+      "price_summary": "代码开源，可免费获取和使用；第三方服务另依其条款。",
+      "prices": [],
+      "free_tier_limits": "官方仍把各平台首次签名发布列为待办；不能仅据下载模板认定正式包已可用。Mac、Linux 和桌面浏览器暂不支持笔压，笔倾斜尚缺；没有本轮性能实测。 平台为官方构建声明；Web 指 WebAssembly 版本，不代表现成托管服务。代码许可不涵盖所有第三方素材和品牌。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "Rust 三维贴图绘制工具，包含图层、遮罩、烘焙和 PBR 预览；侧重在模型上绘制。",
+      "features": {
+        "node_graph": {
+          "value": "unknown",
+          "note": "本次官方资料未确认；不代表不支持。"
+        },
+        "pbr": {
+          "value": "yes",
+          "note": "官方文档列出该能力；本轮未安装实测。"
+        },
+        "painting_3d": {
+          "value": "yes",
+          "note": "官方文档列出该能力；本轮未安装实测。"
+        },
+        "texture_export": {
+          "value": "yes",
+          "note": "官方文档列出该能力；本轮未安装实测。"
+        }
+      },
+      "sources": [
+        "https://github.com/storytold/texturecraft/blob/main/README.md",
+        "https://github.com/storytold/texturecraft/blob/main/LICENSE-MIT",
+        "https://github.com/storytold/texturecraft/blob/main/LICENSE-APACHE"
+      ],
+      "collected_at": "2026-11-14"
+    },
+    {
+      "id": "materialcraft",
+      "name": "MaterialCraft",
+      "official_url": "https://github.com/storytold/materialcraft",
+      "github_url": "https://github.com/storytold/materialcraft",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "FreeBSD",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT OR Apache-2.0",
+      "pricing_model": "开源免费",
+      "price_summary": "代码开源，可免费获取和使用；第三方服务另依其条款。",
+      "prices": [],
+      "free_tier_limits": "参考应用的渲染一致性与完整 SBS 素材库加载仍待完成；不能视为 Substance Designer 工程无损替代。三维绘制需结合 TextureCraft，未确认本体具备独立绘制工具。 平台为官方构建声明；Web 指 WebAssembly 版本，不代表现成托管服务。代码许可不涵盖所有第三方素材和品牌。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "Rust 节点式程序材质编辑器，侧重生成与输出贴图，可与 TextureCraft 交换材质。",
+      "features": {
+        "node_graph": {
+          "value": "yes",
+          "note": "官方文档列出该能力；本轮未安装实测。"
+        },
+        "pbr": {
+          "value": "yes",
+          "note": "官方文档列出该能力；本轮未安装实测。"
+        },
+        "painting_3d": {
+          "value": "unknown",
+          "note": "本次官方资料未确认；不代表不支持。"
+        },
+        "texture_export": {
+          "value": "yes",
+          "note": "官方文档列出该能力；本轮未安装实测。"
+        }
+      },
+      "sources": [
+        "https://github.com/storytold/materialcraft/blob/main/README.md",
+        "https://github.com/storytold/materialcraft/blob/main/LICENSE-MIT",
+        "https://github.com/storytold/materialcraft/blob/main/LICENSE-APACHE"
+      ],
+      "collected_at": "2026-11-14"
+    },
+    {
+      "id": "material-maker",
+      "name": "Material Maker",
+      "official_url": "https://rodzilla.itch.io/material-maker",
+      "github_url": "https://github.com/RodZill4/material-maker",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "开源免费",
+      "price_summary": "软件可免费使用；可选支持、捐赠和外部服务另计。",
+      "prices": [],
+      "free_tier_limits": "itch.io 可选择免费或自愿付费；Steam 价格未核实。三维绘制仍属实验性；Unreal 4 需手动设置材质，Unreal 5 需执行生成脚本。在线分享会上传素材，外部素材授权另核。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "基于 Godot 的节点式程序纹理与 PBR 材质工具，也提供实验性三维绘制。",
+      "features": {
+        "node_graph": {
+          "value": "yes",
+          "note": "官方文档列出该能力；本轮未安装实测。"
+        },
+        "pbr": {
+          "value": "yes",
+          "note": "官方文档列出该能力；本轮未安装实测。"
+        },
+        "painting_3d": {
+          "value": "partial",
+          "note": "官方标为实验性，不能视为成熟绘制工作流保证。"
+        },
+        "texture_export": {
+          "value": "yes",
+          "note": "官方文档列出该能力；本轮未安装实测。"
+        }
+      },
+      "sources": [
+        "https://github.com/RodZill4/material-maker/blob/master/README.md",
+        "https://rodzilla.itch.io/material-maker",
+        "https://rodzill4.github.io/material-maker/doc/"
+      ],
+      "collected_at": "2026-11-14"
+    },
+    {
+      "id": "substance-3d-painter",
+      "name": "Adobe Substance 3D Painter",
+      "official_url": "https://www.adobe.com/products/substance3d/apps/painter.html",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "订阅",
+      "price_summary": "付费订阅；实际价格和许可范围以地区、个人或团队方案为准。",
+      "prices": [],
+      "free_tier_limits": "本条按 Adobe 订阅方案比较；其他购买渠道另核。Linux 有渠道与发行版要求：Enterprise 为 RHEL 8/9，Steam 为 Ubuntu 22.04。Substance 3D 不自动包含在普通 Creative Cloud 套餐中，教育权益另核。专有许可，商业使用及素材须遵守对应条款。桌面编辑与联网激活、资产下载不能混为完全离线；未审计数据传输。M4 16GB 未实测，不保证大型材质性能。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "面向三维美术的模型贴图绘制工具，使用图层、材质和遮罩并导出纹理。",
+      "features": {
+        "node_graph": {
+          "value": "unknown",
+          "note": "官方资料未确认该独立工作流；未知不代表不支持。"
+        },
+        "pbr": {
+          "value": "yes",
+          "note": ""
+        },
+        "painting_3d": {
+          "value": "yes",
+          "note": ""
+        },
+        "texture_export": {
+          "value": "yes",
+          "note": ""
+        }
+      },
+      "sources": [
+        "https://www.adobe.com/products/substance3d/apps/painter.html",
+        "https://helpx.adobe.com/substance-3d/substance-3d-faq.html",
+        "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/getting-started/system-requirements"
+      ],
+      "collected_at": "2026-11-14"
+    },
+    {
+      "id": "substance-3d-designer",
+      "name": "Adobe Substance 3D Designer",
+      "official_url": "https://www.adobe.com/products/substance3d/apps/designer.html",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "订阅",
+      "price_summary": "付费订阅；实际价格和许可范围以地区、个人或团队方案为准。",
+      "prices": [],
+      "free_tier_limits": "本条按 Adobe 订阅方案比较；其他购买渠道另核。Linux 有渠道与发行版要求：Enterprise 为 RHEL 8/9，Steam 为 Ubuntu 22.04。Substance 3D 不自动包含在普通 Creative Cloud 套餐中，教育权益另核。专有许可，商业使用及素材须遵守对应条款。桌面编辑与联网激活、资产下载不能混为完全离线；未审计数据传输。M4 16GB 未实测，不保证大型材质性能。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "面向材质技术美术的非破坏节点编辑器，程序化生成材质与纹理。",
+      "features": {
+        "node_graph": {
+          "value": "yes",
+          "note": ""
+        },
+        "pbr": {
+          "value": "yes",
+          "note": ""
+        },
+        "painting_3d": {
+          "value": "unknown",
+          "note": "官方资料未确认该独立工作流；未知不代表不支持。"
+        },
+        "texture_export": {
+          "value": "yes",
+          "note": ""
+        }
+      },
+      "sources": [
+        "https://www.adobe.com/products/substance3d/apps/designer.html",
+        "https://helpx.adobe.com/substance-3d/substance-3d-faq.html",
+        "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/getting-started/system-requirements"
+      ],
+      "collected_at": "2026-11-14"
+    },
+    {
+      "id": "armorpaint",
+      "name": "ArmorPaint",
+      "official_url": "https://armorpaint.org/",
+      "github_url": "https://github.com/armory3d/armorpaint",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Zlib",
+      "pricing_model": "源码开放，官方构建付费",
+      "price_summary": "源码可自行构建；官方桌面预编译包 US$19，下载页称更新免费。",
+      "prices": [],
+      "free_tier_limits": "zlib/libpng 代码许可允许商用，保留许可并标明修改；素材与模型许可另核。macOS 包为 Apple Silicon；移动版为早期/实验版本，本条只比较桌面。稳定下载为 1.0，手册为 1.1，功能细节需按版本核对。官方称不收集数据，未经独立审计；M4 16GB 未实测，不承诺 Substance 工程无损迁移。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "面向三维美术的 GPU 贴图绘制与节点式材质工具，支持 PBR 和纹理导出。",
+      "features": {
+        "node_graph": {
+          "value": "yes",
+          "note": ""
+        },
+        "pbr": {
+          "value": "yes",
+          "note": ""
+        },
+        "painting_3d": {
+          "value": "yes",
+          "note": ""
+        },
+        "texture_export": {
+          "value": "yes",
+          "note": ""
+        }
+      },
+      "sources": [
+        "https://armorpaint.org/",
+        "https://armorpaint.org/download",
+        "https://armorpaint.org/manual",
+        "https://git.armorpaint.org/blob/license.md",
+        "https://armorpaint.org/privacy"
+      ],
+      "collected_at": "2026-11-14"
+    },
+    {
+      "id": "blender",
+      "name": "Blender",
+      "official_url": "https://www.blender.org/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0-or-later",
+      "pricing_model": "完全免费",
+      "price_summary": "官方提供免费开源软件；可选素材、插件与培训可能另收费。",
+      "prices": [
+        {
+          "plan": "软件本身",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "free_tier_limits": "贴图修改需显式保存图像，不要只保存 .blend 就假定外部贴图已写盘。图像烘焙需 UV 和目标图像节点；不承诺 Substance 原生工程无损往返。GPL 约束软件分发，不自动约束你的作品；素材与插件另核。大纹理和场景增加内存需求，M4 16GB 未实测；本地工作流与可选联网扩展分开考虑。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "同一 Blender 的材质工作流：节点着色、PBR、模型贴图绘制与烘焙，适合把建模和贴图放在一起，不是新增独立软件。",
+      "features": {
+        "node_graph": {
+          "value": "yes"
+        },
+        "pbr": {
+          "value": "yes"
+        },
+        "painting_3d": {
+          "value": "yes"
+        },
+        "texture_export": {
+          "value": "yes"
+        }
+      },
+      "sources": [
+        "https://docs.blender.org/manual/en/5.0/render/shader_nodes/shader/principled.html",
+        "https://docs.blender.org/manual/en/5.0/sculpt_paint/texture_paint/introduction.html",
+        "https://docs.blender.org/manual/en/5.0/render/cycles/baking.html",
+        "https://www.blender.org/about/license/",
+        "https://github.com/blender/blender/blob/main/release/license/license.md"
+      ],
+      "source_url": "https://projects.blender.org/blender/blender",
+      "source_repo_label": "Blender Projects",
+      "collected_at": "2026-11-15"
+    }
+  ]
+}

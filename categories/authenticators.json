@@ -1,0 +1,324 @@
+{
+  "category_slug": "authenticators",
+  "category_name_zh": "身份验证器",
+  "collected_at": "2026-11-15",
+  "timezone": "Asia/Shanghai",
+  "features": [
+    {
+      "key": "totp",
+      "label": "离线动态验证码"
+    },
+    {
+      "key": "no_account",
+      "label": "无需账号使用"
+    },
+    {
+      "key": "cloud_backup",
+      "label": "云备份/同步"
+    },
+    {
+      "key": "encrypted_export",
+      "label": "密码加密文件导出"
+    },
+    {
+      "key": "desktop",
+      "label": "原生桌面应用"
+    }
+  ],
+  "products": [
+    {
+      "id": "2fas-auth",
+      "name": "2FAS Auth",
+      "official_url": "https://2fas.com/auth/",
+      "github_url": "https://github.com/twofas/2fas-android",
+      "platforms": [
+        "Android",
+        "iOS"
+      ],
+      "open_source": true,
+      "license": "代码 GPL-3.0；图形资产另有许可",
+      "pricing_model": "免费",
+      "price_summary": "验证器应用免费；云账户或组织服务另受对应条款约束。",
+      "prices": [],
+      "free_tier_limits": "官方称备份端到端加密，并建议另设备份密码；同系统云同步，跨 iOS/Android 使用文件迁移。浏览器扩展需配合手机，不是独立桌面密码库。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "手机端验证器，可选 iCloud 或 Google Drive 备份。",
+      "features": {
+        "totp": {
+          "value": "yes"
+        },
+        "no_account": {
+          "value": "yes"
+        },
+        "cloud_backup": {
+          "value": "yes",
+          "note": "官方称备份端到端加密，并建议另设备份密码；同系统云同步，跨 iOS/Android 使用文件迁移。浏览器扩展需配合手机，不是独立桌面密码库。"
+        },
+        "encrypted_export": {
+          "value": "yes"
+        },
+        "desktop": {
+          "value": "no"
+        }
+      },
+      "sources": [
+        "https://2fas.com/support/2fas-auth-security-privacy/is-2fas-backup-safe/",
+        "https://2fas.com/support/2fas-auth-mobile-app/how-to-use-sync-more-devices-with-2fas/",
+        "https://github.com/twofas/2fas-android",
+        "https://github.com/twofas/2fas-ios",
+        "https://2fas.com/auth/"
+      ],
+      "notes": "官方称备份端到端加密，并建议另设备份密码；同系统云同步，跨 iOS/Android 使用文件迁移。浏览器扩展需配合手机，不是独立桌面密码库。",
+      "collected_at": "2026-11-15",
+      "maintenance_status": "未评估"
+    },
+    {
+      "id": "ente-auth",
+      "name": "Ente Auth",
+      "official_url": "https://ente.com/auth/",
+      "github_url": null,
+      "platforms": [
+        "Android",
+        "iOS",
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "AGPL-3.0",
+      "pricing_model": "免费",
+      "price_summary": "验证器应用免费；云账户或组织服务另受对应条款约束。",
+      "prices": [],
+      "free_tier_limits": "同步时加密数据存储于 Ente 服务；离线模式不提供云恢复。支持密码加密导出，导出密码独立于账号密码且遗失不可恢复。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "提供跨平台端到端加密同步，也可不注册账号离线使用。",
+      "features": {
+        "totp": {
+          "value": "yes"
+        },
+        "no_account": {
+          "value": "yes"
+        },
+        "cloud_backup": {
+          "value": "yes",
+          "note": "同步时加密数据存储于 Ente 服务；离线模式不提供云恢复。支持密码加密导出，导出密码独立于账号密码且遗失不可恢复。"
+        },
+        "encrypted_export": {
+          "value": "yes"
+        },
+        "desktop": {
+          "value": "yes"
+        }
+      },
+      "sources": [
+        "https://ente.com/auth/",
+        "https://help-content.ente.io/help/auth/migration/export",
+        "https://github.com/ente/ente"
+      ],
+      "notes": "同步时加密数据存储于 Ente 服务；离线模式不提供云恢复。支持密码加密导出，导出密码独立于账号密码且遗失不可恢复。",
+      "collected_at": "2026-11-15",
+      "maintenance_status": "未评估",
+      "source_repo_url": "https://github.com/ente/ente"
+    },
+    {
+      "id": "aegis",
+      "name": "Aegis Authenticator",
+      "official_url": "https://getaegis.app/",
+      "github_url": "https://github.com/beemdevelopment/Aegis",
+      "platforms": [
+        "Android"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "免费",
+      "price_summary": "验证器应用免费；云账户或组织服务另受对应条款约束。",
+      "prices": [],
+      "free_tier_limits": "加密库使用 AES-256-GCM；可导出明文或加密文件并自动备份至选定位置。没有内置跨设备云同步，外部备份位置不等于实时同步。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "Android 本地验证器，支持 HOTP/TOTP 和加密备份。",
+      "features": {
+        "totp": {
+          "value": "yes"
+        },
+        "no_account": {
+          "value": "yes"
+        },
+        "cloud_backup": {
+          "value": "partial",
+          "note": "加密库使用 AES-256-GCM；可导出明文或加密文件并自动备份至选定位置。没有内置跨设备云同步，外部备份位置不等于实时同步。"
+        },
+        "encrypted_export": {
+          "value": "yes"
+        },
+        "desktop": {
+          "value": "no"
+        }
+      },
+      "sources": [
+        "https://github.com/beemdevelopment/Aegis",
+        "https://github.com/beemdevelopment/Aegis/blob/master/FAQ.md"
+      ],
+      "notes": "加密库使用 AES-256-GCM；可导出明文或加密文件并自动备份至选定位置。没有内置跨设备云同步，外部备份位置不等于实时同步。",
+      "collected_at": "2026-11-15",
+      "maintenance_status": "未评估"
+    },
+    {
+      "id": "google-authenticator",
+      "name": "Google Authenticator",
+      "official_url": "https://support.google.com/accounts/answer/1066447",
+      "github_url": null,
+      "platforms": [
+        "Android",
+        "iOS"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "免费",
+      "price_summary": "验证器应用免费；云账户或组织服务另受对应条款约束。",
+      "prices": [],
+      "free_tier_limits": "官方只在所核实资料中说明传输和静态加密，不据此标成端到端加密。不登录时密钥仅保存在设备；手动迁移需要原设备。当前应用不以历史开源代码库代表。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "支持离线验证码、可选 Google 账号同步及设备间二维码迁移。",
+      "features": {
+        "totp": {
+          "value": "yes"
+        },
+        "no_account": {
+          "value": "yes"
+        },
+        "cloud_backup": {
+          "value": "yes",
+          "note": "官方只在所核实资料中说明传输和静态加密，不据此标成端到端加密。不登录时密钥仅保存在设备；手动迁移需要原设备。当前应用不以历史开源代码库代表。"
+        },
+        "encrypted_export": {
+          "value": "unknown"
+        },
+        "desktop": {
+          "value": "no"
+        }
+      },
+      "sources": [
+        "https://support.google.com/accounts/answer/1066447",
+        "https://apps.apple.com/us/app/google-authenticator/id388497605"
+      ],
+      "notes": "官方只在所核实资料中说明传输和静态加密，不据此标成端到端加密。不登录时密钥仅保存在设备；手动迁移需要原设备。当前应用不以历史开源代码库代表。",
+      "collected_at": "2026-11-15",
+      "maintenance_status": "未评估"
+    },
+    {
+      "id": "microsoft-authenticator",
+      "name": "Microsoft Authenticator",
+      "official_url": "https://www.microsoft.com/security/mobile-authenticator-app",
+      "github_url": null,
+      "platforms": [
+        "Android",
+        "iOS"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "免费",
+      "price_summary": "验证器应用免费；云账户或组织服务另受对应条款约束。",
+      "prices": [],
+      "free_tier_limits": "备份仅同系统恢复，iOS 备份不能恢复到 Android。工作/学校账户与无密码凭据仅保留名称，恢复后需重新登录注册；不是全部凭据无损迁移。微软文档预告 Android 备份将在 2027 年 1 月改用 Google One，未来需重新核实。 中国地区：Android 不支持推送设置，iOS 推送仅支持扫码设置；两平台官方表均不支持 passkeys。工作/学校验证码需管理员启用相应方法。不能套用全球功能说明。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "支持动态验证码及符合地区、账号条件的微软推送与无密码登录。",
+      "features": {
+        "totp": {
+          "value": "yes"
+        },
+        "no_account": {
+          "value": "partial"
+        },
+        "cloud_backup": {
+          "value": "yes",
+          "note": "备份仅同系统恢复，iOS 备份不能恢复到 Android。工作/学校账户与无密码凭据仅保留名称，恢复后需重新登录注册；不是全部凭据无损迁移。微软文档预告 Android 备份将在 2027 年 1 月改用 Google One，未来需重新核实。"
+        },
+        "encrypted_export": {
+          "value": "unknown"
+        },
+        "desktop": {
+          "value": "no"
+        }
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/authenticator/back-up-your-accounts-in-microsoft-authenticator",
+        "https://support.microsoft.com/en-au/authenticator/about-microsoft-authenticator",
+        "https://support.microsoft.com/en-us/authenticator/download-microsoft-authenticator.",
+        "https://support.microsoft.com/en-us/authenticator/download-microsoft-authenticator-in-china"
+      ],
+      "notes": "备份仅同系统恢复，iOS 备份不能恢复到 Android。工作/学校账户与无密码凭据仅保留名称，恢复后需重新登录注册；不是全部凭据无损迁移。微软文档预告 Android 备份将在 2027 年 1 月改用 Google One，未来需重新核实。",
+      "collected_at": "2026-11-15",
+      "maintenance_status": "未评估"
+    },
+    {
+      "id": "bitwarden-authenticator",
+      "name": "Bitwarden Authenticator",
+      "official_url": "https://bitwarden.com/products/authenticator/",
+      "github_url": null,
+      "platforms": [
+        "Android",
+        "iOS"
+      ],
+      "open_source": true,
+      "license": "当前 Android 与 iOS 代码仓库的 LICENSE.txt 均为 GPL-3.0。两仓库同时包含 Password Manager；已归档的独立仓库 README 指向上述仓库。没有单独确认第三方依赖和图形资产许可。",
+      "pricing_model": "免费",
+      "price_summary": "独立验证器应用免费，本地使用不要求 Bitwarden 账号。可选金库同步依赖 Password Manager 账号；Password Manager 内置验证码生成仍是另一项付费功能。",
+      "prices": [],
+      "free_tier_limits": "帮助中心写明不要求 Password Manager 账号即可使用。本地验证码默认保存在设备上的未加密数据库，不同步到 Bitwarden 服务器。产品页的端到端加密表述不覆盖这一说明。可选同步需在同一设备安装两端、登录 Password Manager，并按账号打开 Allow authenticator syncing；该功能官方要求 iOS 或 Android 12+。登出 Password Manager 后，已同步验证码在 Authenticator 中不可用。保护 Bitwarden 账号本身的验证码应存为本地验证码，避免只放在受其保护的同一金库里造成锁出。文件导出仅为 .json 或 .csv，官方示例把 encrypted 标为 false，并包含明文 otpauth 密钥，导出步骤没有密码；已同步到金库的验证码不在这份导出里。不能导入带密码的 2FAS 备份或加密的 Aegis JSON。自托管账号能否同步、当前 iOS 工程的最低系统版本，以及生物识别是否改变本地库加密，尚未确认。帮助中心安装说明为 iOS 15+、Android 9+，当前 Android Authenticator 模块使用的 minSdk 为 29（Android 10），两边不一致。没有安装应用、没有登录，也没有导入真实验证码。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "免费开源的独立手机验证器，默认可离线生成动态验证码，并可与密码管理器分开保存验证码。",
+      "features": {
+        "totp": {
+          "value": "yes",
+          "note": "帮助中心写明生成 TOTP，默认 SHA-1、30 秒、6 位，也可为 5-10 位。产品页称验证码可离线生成。没有在设备上实测。"
+        },
+        "no_account": {
+          "value": "yes",
+          "note": "本地使用不要求 Bitwarden 账号。保存到 Bitwarden 或开启金库同步需要 Password Manager 账号。"
+        },
+        "cloud_backup": {
+          "value": "partial",
+          "note": "不是默认把全部验证码同步到 Bitwarden。本地验证码留在设备；可选同步受账号、Allow authenticator syncing 和 iOS 或 Android 12+ 限制，且登出后已同步验证码不可用。系统 iCloud 或 Google One 备份是另一条路径，不等于 Authenticator 自己的跨端实时同步。自托管是否可用尚未确认。"
+        },
+        "encrypted_export": {
+          "value": "no",
+          "note": "当前文档的 Authenticator 导出只有 .json 和 .csv。官方示例 JSON 将 encrypted 标为 false，并写入 otpauth 密钥字符串；步骤中没有导出密码。金库加密导出属于 Password Manager，且已同步验证码不包含在 Authenticator 导出中。"
+        },
+        "desktop": {
+          "value": "no",
+          "note": "帮助中心对比表写明仅 iOS 与 Android。没有看到独立桌面客户端的官方说明。"
+        }
+      },
+      "sources": [
+        "https://bitwarden.com/products/authenticator/",
+        "https://bitwarden.com/help/bitwarden-authenticator/",
+        "https://bitwarden.com/help/totp-sync/",
+        "https://bitwarden.com/help/authenticator-import-export/",
+        "https://github.com/bitwarden/android/blob/main/LICENSE.txt",
+        "https://github.com/bitwarden/ios/blob/main/LICENSE.txt",
+        "https://github.com/bitwarden/android/blob/main/authenticator/build.gradle.kts",
+        "https://github.com/bitwarden/android/blob/main/gradle/libs.versions.toml",
+        "https://github.com/bitwarden/authenticator-android",
+        "https://github.com/bitwarden/authenticator-ios"
+      ],
+      "notes": "本地验证码与可选金库同步必须分开看。保护 Bitwarden 账号的验证码应保留为本地验证码，避免同步进同一受保护金库后锁出。产品页的端到端加密表述不覆盖帮助中心写明的本地未加密数据库。文件导出不是密码加密导出。",
+      "collected_at": "2026-11-24",
+      "maintenance_status": "未评估",
+      "source_host_note": "现行代码在 bitwarden/android 与 bitwarden/ios，两个仓库都同时包含 Password Manager，因此不把任一仓库的星标或 Release 当作本应用版本。旧的 authenticator-android 与 authenticator-ios 已归档并指向上述仓库。"
+    }
+  ],
+  "notes": "身份验证器与密码管理器分开比较。动态验证码不等于抗钓鱼通行密钥；备份是否加密、谁能恢复及跨系统迁移需分别判断。资料核实不等于安全审计或实测，不处理任何真实验证码、密钥或恢复码。"
+}

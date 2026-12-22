@@ -1,0 +1,386 @@
+{
+  "category_slug": "presentation-tools",
+  "category_name_zh": "演示文稿",
+  "collected_at": "2026-11-14",
+  "collected_at_timezone": "Asia/Shanghai (UTC+8)",
+  "features": [
+    {
+      "key": "slide_editing",
+      "label": "幻灯片编辑"
+    },
+    {
+      "key": "animations",
+      "label": "动画与切换"
+    },
+    {
+      "key": "office_files",
+      "label": "PPTX 交换"
+    },
+    {
+      "key": "pdf_export",
+      "label": "PDF 输出"
+    }
+  ],
+  "products": [
+    {
+      "id": "deckcraft",
+      "name": "DeckCraft",
+      "official_url": "https://github.com/storytold/deckcraft",
+      "github_url": "https://github.com/storytold/deckcraft",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "FreeBSD",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT OR Apache-2.0",
+      "pricing_model": "开源免费",
+      "price_summary": "代码开源，可免费获取和使用；第三方服务另依其条款。",
+      "prices": [],
+      "free_tier_limits": "官方说明仍有功能深度和文件兼容差距；复杂动画、多媒体、字体和 PPTX 往返须用自己的文稿验证。 平台为官方构建声明；Web 指 WebAssembly 版本，不代表现成托管服务。代码许可不涵盖所有第三方素材和品牌。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "Rust 幻灯片编辑与播放工具，处于 alpha；提供母版、图表、动画及演讲者视图。",
+      "features": {
+        "slide_editing": {
+          "value": "yes",
+          "note": "官方文档列出该能力；本轮未安装实测。"
+        },
+        "animations": {
+          "value": "yes",
+          "note": "官方文档列出该能力；本轮未安装实测。"
+        },
+        "office_files": {
+          "value": "partial",
+          "note": "可读写 PPTX，不保证复杂文稿无损往返。"
+        },
+        "pdf_export": {
+          "value": "yes",
+          "note": "官方文档列出该能力；本轮未安装实测。"
+        }
+      },
+      "sources": [
+        "https://github.com/storytold/deckcraft/blob/main/README.md",
+        "https://github.com/storytold/deckcraft/blob/main/LICENSE-MIT",
+        "https://github.com/storytold/deckcraft/blob/main/LICENSE-APACHE"
+      ],
+      "collected_at": "2026-11-14"
+    },
+    {
+      "id": "libreoffice-impress",
+      "name": "LibreOffice® Impress",
+      "official_url": "https://www.libreoffice.org/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MPL-2.0（含其他开源许可组件）",
+      "pricing_model": "开源免费",
+      "price_summary": "软件可免费使用；可选支持、捐赠和外部服务另计。",
+      "prices": [],
+      "free_tier_limits": "支持 Office 文件不保证无损往返；复杂排版、字体及宏需用自己的文件验证。桌面编辑不等于所有插件和联网功能都不传输数据，本轮未做网络审计。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "桌面幻灯片制作与播放工具，提供模板、图表、动画与切换。",
+      "features": {
+        "slide_editing": {
+          "value": "yes",
+          "note": "官方文档列出该能力；本轮未安装实测。"
+        },
+        "animations": {
+          "value": "yes",
+          "note": "官方文档列出该能力；本轮未安装实测。"
+        },
+        "office_files": {
+          "value": "partial",
+          "note": "支持 Office 文件导入导出，复杂格式与宏不保证完整兼容。"
+        },
+        "pdf_export": {
+          "value": "yes",
+          "note": "官方文档列出该能力；本轮未安装实测。"
+        }
+      },
+      "sources": [
+        "https://www.libreoffice.org/",
+        "https://www.libreoffice.org/download/",
+        "https://www.libreoffice.org/licenses/",
+        "https://help.libreoffice.org/latest/en-US/text/shared/guide/ms_user.html",
+        "https://help.libreoffice.org/latest/en-US/text/simpress/main0503.html",
+        "https://books.libreoffice.org/en/"
+      ],
+      "collected_at": "2026-11-14"
+    },
+    {
+      "id": "keynote",
+      "name": "Keynote",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-14",
+      "official_url": "https://support.apple.com/keynote",
+      "github_url": null,
+      "platforms": [
+        "macOS",
+        "iOS",
+        "iPadOS",
+        "Web"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "price_summary": "基础应用免费，Creator Studio 提供付费增值；不把高级 AI 和素材算作永久免费。",
+      "free_tier_limits": "未授权的 Content Hub 素材导出可能带水印。基础编辑免费；Creator Studio 的高级内容和智能功能需订阅，功能有设备、系统、地区和用量限制。iCloud 同步/协作会上传文件，AI 功能另核对服务商与数据条款。浏览器版不等同原生版，Office 文件转换需复核排版、字体和特殊功能；未实测 M4 16GB。",
+      "summary": "面向演示稿设计与讲解，支持幻灯片、对象动画、切换和 PDF 输出。",
+      "features": {
+        "slide_editing": {
+          "value": "yes"
+        },
+        "animations": {
+          "value": "yes"
+        },
+        "office_files": {
+          "value": "partial",
+          "note": "支持导入导出，格式转换后需核对字体、布局与不支持的功能。"
+        },
+        "pdf_export": {
+          "value": "yes"
+        }
+      },
+      "sources": [
+        "https://support.apple.com/keynote",
+        "https://support.apple.com/en-gb/105050",
+        "https://support.apple.com/en-gb/125029"
+      ]
+    },
+    {
+      "id": "onlyoffice-presentation",
+      "name": "ONLYOFFICE Presentation Editor (Desktop)",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-14",
+      "official_url": "https://www.onlyoffice.com/desktop",
+      "github_url": "https://github.com/ONLYOFFICE/DesktopEditors",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "AGPL-3.0",
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "price_summary": "桌面编辑器免费供个人和商业使用；云服务、支持与模型服务可能另收费。",
+      "free_tier_limits": "本条仅比较免费桌面编辑器模块，不等于云服务或企业服务器版。可本地离线编辑；协作需连接云平台，AI 为可选模块，内容可能发送到所选服务商并产生费用。Office 格式支持不代表所有宏、字体、动画或复杂文档完全保真，交付前重新打开验证；未实测硬件性能。",
+      "summary": "同一 ONLYOFFICE 桌面套件中的演示模块，适合制作和编辑幻灯片。",
+      "features": {
+        "slide_editing": {
+          "value": "yes"
+        },
+        "animations": {
+          "value": "yes"
+        },
+        "office_files": {
+          "value": "yes",
+          "note": "官方声明支持 Office Open XML；未实测复杂文件的往返保真。"
+        },
+        "pdf_export": {
+          "value": "yes"
+        }
+      },
+      "sources": [
+        "https://www.onlyoffice.com/desktop",
+        "https://github.com/ONLYOFFICE/DesktopEditors",
+        "https://www.onlyoffice.com/slides"
+      ]
+    },
+    {
+      "id": "reveal-js",
+      "name": "reveal.js",
+      "official_url": "https://revealjs.com/",
+      "github_url": "https://github.com/hakimel/reveal.js",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "price_summary": "工具本身免费；托管、素材和扩展可能另收费，许可需分别核实。",
+      "prices": [],
+      "free_tier_limits": "PDF 文档仅确认 Chrome/Chromium 打印，结果为静态页面；Slides.com 是另一个托管编辑服务，不等于免费框架本身。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "HTML 演示框架，适合前端开发者用源码制作交互演示；不是内置拖拽编辑器或任意 HTML 转 PPTX 工具。",
+      "features": {
+        "slide_editing": {
+          "value": "partial",
+          "note": "编辑 HTML/Markdown 源码，不是同等可视化编辑界面。"
+        },
+        "animations": {
+          "value": "yes"
+        },
+        "office_files": {
+          "value": "unknown",
+          "note": "官方核心文档未核实原生 PPTX 导入导出。"
+        },
+        "pdf_export": {
+          "value": "partial",
+          "note": "通过专用打印样式和 Chrome/Chromium 输出。"
+        }
+      },
+      "sources": [
+        "https://github.com/hakimel/reveal.js",
+        "https://revealjs.com/installation/",
+        "https://revealjs.com/pdf-export/",
+        "https://revealjs.com/auto-animate/"
+      ],
+      "collected_at": "2026-11-14"
+    },
+    {
+      "id": "marp-cli",
+      "name": "Marp (CLI)",
+      "official_url": "https://marp.app/",
+      "github_url": "https://github.com/marp-team/marp-cli",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "price_summary": "工具本身免费；托管、素材和扩展可能另收费，许可需分别核实。",
+      "prices": [],
+      "free_tier_limits": "默认 PPTX 是预渲染背景图片，不可直接编辑其中的文字；实验可编辑导出另需浏览器和 LibreOffice Impress，可能失真且不支持演讲备注。未核实 PPTX 导入。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "Markdown 演示工具链，适合版本管理、技术分享和批量生成；本行比较 CLI，不是完整可视化编辑器。",
+      "features": {
+        "slide_editing": {
+          "value": "partial",
+          "note": "用 Markdown 与 CSS 编写，CLI 本身不是拖拽编辑器。"
+        },
+        "animations": {
+          "value": "partial",
+          "note": "HTML bespoke 转场依赖 View Transition API，不代表 PDF/PPTX 保留动画。"
+        },
+        "office_files": {
+          "value": "partial",
+          "note": "默认图片式导出；实验可编辑模式有额外依赖与保真限制。"
+        },
+        "pdf_export": {
+          "value": "yes",
+          "note": "导出需兼容浏览器；独立二进制包含 Node.js。"
+        }
+      },
+      "sources": [
+        "https://marp.app/",
+        "https://github.com/marp-team/marp-cli",
+        "https://github.com/marp-team/marp-cli/blob/main/LICENSE"
+      ],
+      "collected_at": "2026-11-14"
+    },
+    {
+      "id": "microsoft-powerpoint",
+      "name": "Microsoft PowerPoint",
+      "official_url": "https://www.microsoft.com/en-us/microsoft-365/powerpoint",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费基础版 / 付费方案",
+      "summary": "用于幻灯片制作、演讲和 PPTX 交换的主流工具；桌面版与网页版的动画、媒体和高级编辑能力有差异。",
+      "price_summary": "个人可使用免费网页版；完整桌面应用需适用的 Microsoft 365 或 Office 许可证，Copilot 等能力依方案和额度。未核实当地结算价。",
+      "free_tier_limits": "免费 Web 不等于免费桌面版。网页版通过微软云服务处理文稿；桌面可使用本地文件，但协作、同步和 AI 功能会改变数据去向。不同平台支持的动画和导出能力不同，PDF 为静态输出，不保留播放效果。未安装或实测复杂 PPTX 往返。",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "collected_at": "2026-11-14",
+      "features": {
+        "slide_editing": {
+          "value": "yes"
+        },
+        "animations": {
+          "value": "yes",
+          "note": "支持动画与切换，但 Web 和移动端不具备所有桌面特性。"
+        },
+        "office_files": {
+          "value": "yes"
+        },
+        "pdf_export": {
+          "value": "yes"
+        }
+      },
+      "sources": [
+        "https://www.microsoft.com/en-us/microsoft-365/powerpoint",
+        "https://support.microsoft.com/en-us/powerpoint/compare-powerpoint-features-on-different-platforms"
+      ]
+    },
+    {
+      "id": "google-slides",
+      "name": "Google Slides",
+      "official_url": "https://workspace.google.com/products/slides/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费基础版 / 付费方案",
+      "summary": "以浏览器协作为核心的演示文稿工具，支持多人编辑、动画、PPTX 交换和 PDF 下载，适合团队在线制作。",
+      "price_summary": "个人 Google 账号可使用基础功能；Workspace、存储和部分 AI/高级功能可能需付费，按地区与方案核对。",
+      "free_tier_limits": "文稿通常存于 Google 云端，分享权限应单独检查。电脑离线编辑需提前联网启用，在 Chrome 或 Edge 安装离线扩展，不支持无痕模式；不是独立桌面应用。PPTX 的字体、动画和媒体不保证无损往返，部分浏览器可能不播放某些动画。未安装、上传文稿或实测。",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "collected_at": "2026-11-14",
+      "features": {
+        "slide_editing": {
+          "value": "yes"
+        },
+        "animations": {
+          "value": "yes"
+        },
+        "office_files": {
+          "value": "partial",
+          "note": "可编辑并保存 Office 文件，但不保证复杂 PPTX 完全保真。"
+        },
+        "pdf_export": {
+          "value": "yes"
+        }
+      },
+      "sources": [
+        "https://workspace.google.com/products/slides/",
+        "https://support.google.com/docs/answer/1689475?hl=en",
+        "https://support.google.com/docs/answer/6388102?hl=en",
+        "https://support.google.com/docs/answer/9406611?hl=en",
+        "https://support.google.com/a/users/answer/9310270?hl=en"
+      ]
+    }
+  ]
+}

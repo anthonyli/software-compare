@@ -1,0 +1,308 @@
+{
+  "category_slug": "backend-as-a-service",
+  "category_name_zh": "后端即服务（BaaS）",
+  "collected_at": "2026-11-16",
+  "collected_at_timezone": "UTC",
+  "features": [
+    {
+      "key": "free_quota",
+      "label": "免费额度与范围"
+    },
+    {
+      "key": "overage",
+      "label": "超额与费用控制"
+    },
+    {
+      "key": "always_on",
+      "label": "免费项目持续运行"
+    },
+    {
+      "key": "managed_backups",
+      "label": "免费托管备份"
+    },
+    {
+      "key": "commercial",
+      "label": "免费商用许可"
+    },
+    {
+      "key": "no_card",
+      "label": "免费免绑卡"
+    }
+  ],
+  "products": [
+    {
+      "id": "supabase-cloud",
+      "name": "Supabase Cloud",
+      "official_url": "https://supabase.com/pricing",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "price_summary": "托管PostgreSQL、认证、文件存储、Edge Functions与Realtime；比较Cloud托管后端，不与纯SQL数据库混比。",
+      "prices": [
+        {
+          "plan": "Free云方案",
+          "price": "0",
+          "currency": "USD",
+          "period": "月",
+          "note": "2026-11-16：有限额的免费托管方案，不等于开源自托管或无限量服务。"
+        },
+        {
+          "plan": "Pro组织基础费",
+          "price": "25",
+          "currency": "USD",
+          "period": "月",
+          "note": "起价；含每月USD10计算抵扣。额外项目计算资源、超额与附加项另计，不是所有项目打包USD25；Compute Hours不受Spend Cap保护。"
+        }
+      ],
+      "free_tier_limits": "数据库500MB/项目、文件存储1GB/组织是容量，不是每月新增容量。组织每月另含500,000次Edge Function调用、200万条Realtime消息，Realtime峰值连接200。API请求不限不等于带宽、数据库或函数不限。仅比较Cloud服务，商用与免绑卡未核实；未开户、绑卡、创建项目、调用服务或实测。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-11-16",
+      "summary": "托管PostgreSQL、认证、文件存储、Edge Functions与Realtime；比较Cloud托管后端，不与纯SQL数据库混比。",
+      "features": {
+        "free_quota": {
+          "value": "partial",
+          "note": "最多2个免费活跃项目，跨用户为Owner或Admin的所有组织计算，暂停项目不计。数据库每项目500MB；组织共享50,000 MAU、1GB文件存储及每月5GB非缓存流量和5GB缓存流量，缓存额度仅适用Storage。"
+        },
+        "overage": {
+          "value": "partial",
+          "note": "Free超额先通知，持续超额可暂停项目、数据库只读或API返回402；不是自动按量收费。额度型限制通常在下个账期恢复。升级付费后，Compute Hours不受Spend Cap保护。"
+        },
+        "always_on": {
+          "value": "no",
+          "note": "Free项目连续一周不活跃会暂停；不能保证免费项目始终在线。"
+        },
+        "managed_backups": {
+          "value": "no",
+          "note": "免费方案不包含付费方案的每日备份权益；官方建议自行定期导出并保存异地副本。数据库备份也不包含Storage中的文件对象。"
+        },
+        "commercial": {
+          "value": "unknown",
+          "note": "本轮未找到明确覆盖Free方案的一般商业生产用途说明；按具体使用方式与现行合同确认，不推断禁止或全面允许。"
+        },
+        "no_card": {
+          "value": "unknown",
+          "note": "公开账单文档仅明确付费方案要求信用卡在档；本轮未核实Free开户是否要求绑卡，未注册验证。"
+        }
+      },
+      "sources": [
+        "https://supabase.com/pricing",
+        "https://supabase.com/docs/guides/platform/billing-on-supabase",
+        "https://supabase.com/docs/guides/platform/manage-your-usage/egress",
+        "https://supabase.com/docs/guides/platform/billing-faq",
+        "https://supabase.com/docs/guides/platform/backups",
+        "https://supabase.com/docs/guides/platform/manage-your-usage/compute",
+        "https://supabase.com/docs/guides/platform/get-set-up-for-billing",
+        "https://supabase.com/terms"
+      ]
+    },
+    {
+      "id": "neon-cloud",
+      "name": "Neon Cloud",
+      "official_url": "https://neon.com/pricing",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "price_summary": "托管PostgreSQL、Managed Better Auth、Object Storage、Functions和Data API；按当前完整云后端比较，Realtime仍为Beta。",
+      "prices": [
+        {
+          "plan": "Neon Free云方案",
+          "price": "0",
+          "currency": "USD",
+          "period": "月",
+          "note": "有限额的免费云后端；AI Gateway需要支付卡及预付额度，不包含免费模型调用承诺。"
+        }
+      ],
+      "free_tier_limits": "数据库与对象存储是容量限制，不是每月新增容量。Functions另含每项目每月10 active Capacity-Hours、400 waiting Capacity-Hours和100万次调用，不与数据库CU-hours混算。对象存储容量跨项目内所有分支合计；仅部分区域可用。未开户、绑卡、创建项目、调用服务或实测。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-11-16",
+      "summary": "托管PostgreSQL、Managed Better Auth、Object Storage、Functions和Data API；按当前完整云后端比较，Realtime仍为Beta。",
+      "features": {
+        "free_quota": {
+          "value": "partial",
+          "note": "100个项目，每项目10分支；每项目每月100 CU-hours、60,000 MAU及5GB出站流量。PostgreSQL容量每项目1GB且账户总计20GB；对象存储另有每项目5GB，出站额度由项目内数据库、对象存储及函数共享。"
+        },
+        "overage": {
+          "value": "partial",
+          "note": "计算或出站月额度用尽会暂停计算，等待下一账期或升级，连接及pg_dump可能返回SQLSTATE 53000。数据库容量超限会使增加存储的操作失败，查询与导出仍可用；这些限制不会删除数据。对象存储容量超限的具体阻断方式未确认。"
+        },
+        "always_on": {
+          "value": "no",
+          "note": "Free计算空闲5分钟自动缩容至零，不能关闭；新查询自动唤醒。这是按需休眠，不是长期闲置后需人工恢复的项目暂停，也不同于月额度用尽后的暂停。"
+        },
+        "managed_backups": {
+          "value": "partial",
+          "note": "即时恢复仅适用根分支，最长6小时且最多保留每项目1GB变更历史，不保证完整6小时。Free列有1个手动快照额度，无定时备份；快照文档另列存储计价，不承诺无限期免费快照存储或对象文件恢复。"
+        },
+        "commercial": {
+          "value": "unknown",
+          "note": "Neon平台条款引用的主协议允许客户业务用途，但尚未确认专门覆盖Free一般商业生产用途的声明；按现行合同与实际用途确认，不推断仅限非商业或任意商用均允许。"
+        },
+        "no_card": {
+          "value": "partial",
+          "note": "Free入门明确无需信用卡；AI Gateway例外，需要添加支付卡并购买预付额度，即使方案仍为Free。"
+        }
+      },
+      "sources": [
+        "https://neon.com/pricing",
+        "https://neon.com/docs/introduction/plans",
+        "https://neon.com/docs/introduction/scale-to-zero",
+        "https://neon.com/docs/guides/backup-restore",
+        "https://neon.com/docs/storage/overview",
+        "https://neon.com/docs/storage/troubleshooting",
+        "https://neon.com/platform-terms",
+        "https://www.databricks.com/legal/mcsa"
+      ]
+    },
+    {
+      "id": "appwrite-cloud",
+      "name": "Appwrite Cloud",
+      "official_url": "https://appwrite.io/pricing",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "price_summary": "提供认证、数据库、文件存储、函数与Realtime的托管后端；仅比较Appwrite Cloud，不将开源自托管许可视为云服务许可。",
+      "prices": [
+        {
+          "plan": "Appwrite Free云方案",
+          "price": "0",
+          "currency": "USD",
+          "period": "月",
+          "note": "有限额的免费托管方案，不能购买额外资源；不代表无限量服务或永久免费保存闲置项目。"
+        }
+      ],
+      "free_tier_limits": "Free使用默认512MB内存、0.5 CPU；Functions和Sites的15分钟上限仅指构建，不是函数执行或网站请求超时。构建与执行共用每月100 GB-hours，不能各算一份。存储容量不是每月新增容量。未开户、绑卡、创建项目、调用服务或实测。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-11-16",
+      "summary": "提供认证、数据库、文件存储、函数与Realtime的托管后端；仅比较Appwrite Cloud，不将开源自托管许可视为云服务许可。",
+      "features": {
+        "free_quota": {
+          "value": "partial",
+          "note": "每账户最多1个免费组织、2个项目；免费资源跨项目共享，含75,000 MAU及每月100 GB-hours构建与执行共用额度。每项目最多2个函数。当前存储容量、带宽及执行次数的完整额度待确认，不引用旧缓存数字。"
+        },
+        "overage": {
+          "value": "partial",
+          "note": "Free超限可冻结项目，Console只读；升级、移除超限资源或等待适用额度下一账期恢复。存储超额禁止上传且跨账期持续，不能靠月度重置解除；Free不能购买额外资源，不套用付费自动超额收费规则。"
+        },
+        "always_on": {
+          "value": "no",
+          "note": "连续7天没有Console开发活动会暂停，期间用户不可访问，后台任务不运行；可在Console恢复。持续暂停90天会删除项目及全部资源，删除前邮件预警；不能推断API请求即可保活。"
+        },
+        "managed_backups": {
+          "value": "no",
+          "note": "用户可配置的备份策略、手动备份与恢复功能要求Pro或以上。平台内部灾难恢复备份不等于Free用户可自主恢复的备份权益。"
+        },
+        "commercial": {
+          "value": "unknown",
+          "note": "普通Free方案的一般商用许可尚未明确确认；Education方案的禁止商用条款不能套用到普通Free，不以开源许可推断Cloud商用权益。"
+        },
+        "no_card": {
+          "value": "unknown",
+          "note": "尚未确认现行官方明确要求或免除Free开户绑卡；支持信用卡或借记卡付款不等于免费开户必须绑卡。未注册验证。"
+        }
+      },
+      "sources": [
+        "https://appwrite.io/pricing",
+        "https://appwrite.io/docs/advanced/billing/free",
+        "https://appwrite.io/docs/advanced/billing/compute",
+        "https://appwrite.io/alternative-to/clerk",
+        "https://appwrite.io/changelog/entry/2026-01-08",
+        "https://appwrite.io/changelog/entry/2026-02-20-1",
+        "https://appwrite.io/changelog/entry/2026-06-29",
+        "https://appwrite.io/docs/advanced/security/backups",
+        "https://appwrite.io/terms"
+      ]
+    },
+    {
+      "id": "firebase",
+      "name": "Firebase",
+      "official_url": "https://firebase.google.com/pricing",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "price_summary": "Google 托管应用后端：提供登录、Firestore、文件存储和云函数。常规认证与 Firestore 可免绑卡起步，存储和部署函数需 Blaze。",
+      "prices": [
+        {
+          "plan": "Spark 免费方案",
+          "price": "0",
+          "currency": "USD",
+          "period": "月",
+          "note": "无需付款方式。常规认证和 Firestore Standard 有免费额度；不包含 Cloud Storage、部署 Cloud Functions 或手机号短信认证。"
+        },
+        {
+          "plan": "Blaze 按量方案",
+          "price": null,
+          "currency": "USD",
+          "period": null,
+          "note": "关联带付款方式的 Cloud Billing；各服务分别计量，免费用量不等于免绑卡。手机号认证按发送的短信收费。"
+        }
+      ],
+      "free_tier_limits": "Firestore Standard 每项目仅一个数据库享免费额度：1 GiB 是存储容量，每月出站 10 GiB。每日读 50,000、写 20,000、删 20,000，约在美国太平洋时间午夜重置。这里比较普通 Firebase 项目，不包括资格受限的 Google Cloud Starter Tier；未创建项目或实测。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-07",
+      "summary": "Google 托管应用后端：提供登录、Firestore、文件存储和云函数。常规认证与 Firestore 可免绑卡起步，存储和部署函数需 Blaze。",
+      "features": {
+        "free_quota": {
+          "value": "partial",
+          "note": "Spark 支持常规认证和 Firestore Standard；Cloud Storage（含默认存储桶）与部署 Cloud Functions 均需 Blaze，即使实际使用量在免收费额度内。"
+        },
+        "overage": {
+          "value": "partial",
+          "note": "Spark 超限可停用对应服务，不自动收超额费；Blaze 按量计费。普通预算提醒不会停服务；支出控制仍在预览，仅覆盖指定服务且执行有延迟，期间超额照常计费。"
+        },
+        "always_on": {
+          "value": "unknown",
+          "note": "未核实 Spark 对闲置项目持续在线的承诺；用量达到上限导致停用是另一项限制。"
+        },
+        "managed_backups": {
+          "value": "no",
+          "note": "Firestore 的托管备份、恢复和时间点恢复（PITR）不含免费使用额度，须启用计费。"
+        },
+        "commercial": {
+          "value": "partial",
+          "note": "官方列明部分免费功能可用于生产应用；具体 Firebase 服务适用各自条款，不等于免费功能全面商用、无地域限制或包含服务保障。"
+        },
+        "no_card": {
+          "value": "yes",
+          "note": "Spark 不要求付款方式。使用需要 Blaze 的功能前，必须关联带付款方式的 Cloud Billing。"
+        }
+      },
+      "sources": [
+        "https://firebase.google.com/pricing",
+        "https://firebase.google.com/docs/projects/billing/firebase-pricing-plans",
+        "https://firebase.google.com/docs/firestore/pricing",
+        "https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024",
+        "https://firebase.google.com/docs/projects/billing/spend-caps",
+        "https://firebase.google.com/terms",
+        "https://docs.cloud.google.com/docs/starter-tier"
+      ]
+    }
+  ]
+}

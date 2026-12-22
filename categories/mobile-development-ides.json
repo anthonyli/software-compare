@@ -1,0 +1,238 @@
+{
+  "category_slug": "mobile-development-ides",
+  "category_name_zh": "移动开发 IDE",
+  "collected_at": "2026-11-19",
+  "timezone": "Asia/Shanghai",
+  "notes": "比较原生移动应用开发环境，不混入跨平台框架。平台字段表示运行 IDE 的电脑系统，不是应用目标系统；模拟器、SDK 和设备支持随版本与硬件变化。免费开发工具不等于免费商店分发或无限云服务。",
+  "features": [
+    {
+      "key": "virtual_device",
+      "label": "移动设备模拟运行"
+    },
+    {
+      "key": "device_debug",
+      "label": "真机应用调试"
+    },
+    {
+      "key": "ui_preview",
+      "label": "原生界面预览"
+    },
+    {
+      "key": "profiling",
+      "label": "应用性能分析"
+    },
+    {
+      "key": "testing",
+      "label": "集成应用测试"
+    }
+  ],
+  "products": [
+    {
+      "prices": [],
+      "github_url": null,
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-19",
+      "id": "android-studio",
+      "name": "Android Studio",
+      "official_url": "https://developer.android.com/studio",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "ChromeOS"
+      ],
+      "open_source": true,
+      "license": "开源组件 / Android SDK 条款",
+      "pricing_model": "免费 IDE / 可选付费服务",
+      "summary": "Google 官方 Android IDE，基于 IntelliJ，集成 Gradle 构建、Android 模拟器、界面预览及调试测试工具。",
+      "price_summary": "本地 IDE 可免费下载使用；Gemini 等服务存在免费与付费档，Google Play 发布账号及其他云服务不包含在 IDE 免费范围内。",
+      "free_tier_limits": "面向 Android，而非本地 iOS 构建工具链。ChromeOS 需 Linux 环境，官方安装页当前仅支持部署到连接的真机；模拟器有额外硬件要求。开源 IDE 组件不代表 SDK、Google API 或云服务均为同一开源许可。",
+      "features": {
+        "virtual_device": {
+          "value": "partial"
+        },
+        "device_debug": {
+          "value": "yes"
+        },
+        "ui_preview": {
+          "value": "yes"
+        },
+        "profiling": {
+          "value": "yes"
+        },
+        "testing": {
+          "value": "yes"
+        }
+      },
+      "sources": [
+        "https://developer.android.com/studio/intro",
+        "https://developer.android.com/studio/install",
+        "https://developer.android.com/studio/profile",
+        "https://developer.android.com/studio/gemini/feature-comparison",
+        "https://android.googlesource.com/platform/tools/base/+/refs/heads/mirror-goog-studio-main/source.md"
+      ]
+    },
+    {
+      "prices": [],
+      "github_url": null,
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-19",
+      "id": "xcode",
+      "name": "Xcode",
+      "official_url": "https://developer.apple.com/xcode/",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "免费 IDE / 可选付费服务",
+      "summary": "Apple 官方开发环境，在 Mac 上为 iOS、iPadOS 等 Apple 平台开发应用，包含 Simulator、界面预览、调试器和测试工具。",
+      "price_summary": "Xcode 可从 Mac App Store 免费获取；App Store 分发通常需付费开发者计划，Xcode Cloud 与第三方 AI 服务另有资格、额度或收费规则。",
+      "free_tier_limits": "宿主仅 macOS，不能据此认定 Windows/Linux 可本地构建 iOS。免费账号真机测试有签名与功能限制；部分 SDK、模拟器和 AI 功能要求特定 Mac 硬件及系统版本。Xcode 本体为专有软件，不等同开源 Swift。",
+      "features": {
+        "virtual_device": {
+          "value": "yes"
+        },
+        "device_debug": {
+          "value": "yes"
+        },
+        "ui_preview": {
+          "value": "yes"
+        },
+        "profiling": {
+          "value": "yes"
+        },
+        "testing": {
+          "value": "yes"
+        }
+      },
+      "sources": [
+        "https://developer.apple.com/xcode/",
+        "https://developer.apple.com/xcode/resources/",
+        "https://developer.apple.com/help/account/basics/about-your-developer-account",
+        "https://developer.apple.com/support/terms/",
+        "https://developer.apple.com/documentation/safari-developer-tools/installing-xcode-and-simulators"
+      ]
+    },
+    {
+      "prices": [],
+      "github_url": null,
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-11-25",
+      "id": "jetbrains-rider",
+      "name": "JetBrains Rider",
+      "official_url": "https://www.jetbrains.com/rider/",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "个人非商业免费 / 商业订阅",
+      "summary": "面向 .NET MAUI 的跨平台 IDE，可在配置相应 SDK 后运行和调试 Android、iOS 应用；不是 MAUI 框架本身。",
+      "price_summary": "个人非商业用途免费，商用需购买订阅；官方提供 30 天试用。商业结算价因地区和授权类型而异，本条未核实。",
+      "free_tier_limits": "Android 需要 SDK 和 Rider Android Support 插件，虚拟设备另需配置 Android Emulator。iOS 本地运行需要 Mac 和 Xcode；Linux 上的 MAUI 移动开发限 Android。个人非商业许可不适用于公司或组织。",
+      "features": {
+        "virtual_device": {
+          "value": "partial",
+          "note": "可使用 Android Emulator；在 Mac 上可使用 Xcode 的 iOS 模拟器。Rider 并不自带这两套平台工具。"
+        },
+        "device_debug": {
+          "value": "yes",
+          "note": "可调试 Android 真机；在 Mac 上调试 iOS 真机还需 Xcode 配置和签名。"
+        },
+        "ui_preview": {
+          "value": "no",
+          "note": "没有内置 MAUI XAML 设计器或预览器；XAML Hot Reload 是在模拟器或真机上查看运行中的界面变化。"
+        },
+        "profiling": {
+          "value": "partial",
+          "note": "官方 MAUI 指南的集成 profiling 指桌面 Mac Catalyst 和 Windows；未核实等价的移动端集成性能分析。Android Logcat 不等于性能分析。"
+        },
+        "testing": {
+          "value": "partial",
+          "note": "集成常规 .NET 单元测试；不把它等同于开箱即用的 MAUI 真机 UI 测试。"
+        }
+      },
+      "sources": [
+        "https://www.jetbrains.com/rider/",
+        "https://www.jetbrains.com/rider/buy/",
+        "https://www.jetbrains.com/help/rider/MAUI.html",
+        "https://www.jetbrains.com/help/rider/Unit_Testing__Index.html",
+        "https://www.jetbrains.com/guide/dotnet/tutorials/maui-development/debug-maui-apps/",
+        "https://sales.jetbrains.com/hc/en-gb/articles/18950890312210-The-free-non-commercial-licensing-FAQ"
+      ]
+    },
+    {
+      "id": "visual-studio-2026",
+      "name": "Visual Studio 2026",
+      "official_url": "https://visualstudio.microsoft.com/downloads/",
+      "github_url": null,
+      "platforms": [
+        "Windows"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "个人免费 / 组织授权受限",
+      "price_summary": "Community 允许个人开发免费或付费应用；组织使用有条件。官网列出 Professional 月付 US$45/用户，其他套餐和地区另计。",
+      "prices": [
+        {
+          "plan": "Professional",
+          "price": "45",
+          "currency": "USD",
+          "period": "month",
+          "note": "按用户按月计费；仅记录月付 Professional，不等同于 Standard 年订阅。"
+        }
+      ],
+      "summary": "Windows 上用于 .NET MAUI 的 IDE，可从同一项目运行与调试 Android、iOS。不是 Visual Studio Code，也不是在 Mac 上运行的 Visual Studio。",
+      "free_tier_limits": "非企业组织一般最多 5 人；企业组织的免费用途限开源贡献、学术研究和课堂教学等许可场景。Windows 是 IDE 宿主，iOS 仍需要 Mac 和兼容的 Xcode。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "features": {
+        "virtual_device": {
+          "value": "partial",
+          "note": "支持 Android Emulator，但 Windows on Arm 不支持 Android 模拟器；iOS 模拟器由配对的 Mac 运行。"
+        },
+        "device_debug": {
+          "value": "yes",
+          "note": "可部署和调试 Android 真机；iOS 真机开发需配对 Mac，并满足 Apple 的签名和设备设置要求。"
+        },
+        "ui_preview": {
+          "value": "partial",
+          "note": "支持 .NET MAUI 的 XAML Live Preview，官方列出 Android 真机和模拟器；不把它当作各平台通用的拖拽设计器。"
+        },
+        "profiling": {
+          "value": "partial",
+          "note": "Microsoft 有 Android 和 iOS 的 dotnet-trace 工作流，不把外部命令行采样算作 IDE 内置移动性能分析。"
+        },
+        "testing": {
+          "value": "partial",
+          "note": "Visual Studio 可运行配置好的 .NET 单元测试；这不等于内置、免配置的真机 UI 自动化。"
+        }
+      },
+      "sources": [
+        "https://visualstudio.microsoft.com/downloads/",
+        "https://visualstudio.microsoft.com/vs/community/",
+        "https://visualstudio.microsoft.com/vs/pricing/?tab=paid-subscriptions",
+        "https://learn.microsoft.com/en-us/dotnet/maui/android/device/setup",
+        "https://learn.microsoft.com/en-us/dotnet/maui/ios/pair-to-mac",
+        "https://learn.microsoft.com/visualstudio/xaml-tools/xaml-live-preview",
+        "https://learn.microsoft.com/en-us/dotnet/maui/deployment/performance",
+        "https://learn.microsoft.com/en-us/dotnet/maui/deployment/unit-testing"
+      ],
+      "collected_at": "2026-11-25"
+    }
+  ]
+}

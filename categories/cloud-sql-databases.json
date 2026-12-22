@@ -1,0 +1,221 @@
+{
+  "category_slug": "cloud-sql-databases",
+  "category_name_zh": "云 SQL 数据库",
+  "collected_at": "2026-11-16",
+  "collected_at_timezone": "UTC",
+  "features": [
+    {
+      "key": "capacity",
+      "label": "免费数据库与容量"
+    },
+    {
+      "key": "reads",
+      "label": "免费读行与周期"
+    },
+    {
+      "key": "writes",
+      "label": "免费写行与周期"
+    },
+    {
+      "key": "transfer",
+      "label": "同步与出站边界"
+    },
+    {
+      "key": "recovery",
+      "label": "免费恢复窗口"
+    },
+    {
+      "key": "card_required",
+      "label": "免费档需绑卡"
+    }
+  ],
+  "products": [
+    {
+      "id": "turso",
+      "name": "Turso",
+      "official_url": "https://turso.tech/pricing",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "price_summary": "云托管 SQL 免费档：100 库合计 5 GB，读写与同步按月；不是包含认证和对象存储的整套后端。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "0",
+          "currency": "USD",
+          "period": "月",
+          "note": "仅列免费档；付费档价格及超额单价另核，不自动升级或推定收费。"
+        }
+      ],
+      "free_tier_limits": "Free 任一指标超额会阻断其他使用，不自动扣费；存储是容量，不是每月累加赠送。商用范围条款有歧义，标未知；闲置暂停政策未知。开源数据库引擎不等于云服务免费无限或可自行托管本服务。未开户、迁移、建库或性能实测。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-11-16",
+      "summary": "云托管 SQL 免费档：100 库合计 5 GB，读写与同步按月；不是包含认证和对象存储的整套后端。",
+      "features": {
+        "capacity": {
+          "value": "partial",
+          "note": "Free 最多 100 个数据库，共享 5 GB 总存储，不是每库 5 GB。"
+        },
+        "reads": {
+          "value": "partial",
+          "note": "每月 5 亿读行；按扫描行计量，不是查询次数或最终返回行数。免费任一指标超额会阻断使用。"
+        },
+        "writes": {
+          "value": "partial",
+          "note": "每月 1000 万写行；更新等操作也消耗额度，不能当作 1000 万次任意查询。"
+        },
+        "transfer": {
+          "value": "partial",
+          "note": "每月 3 GB sync；这是嵌入式副本同步额度，不等于所有网络流量均免费无限。"
+        },
+        "recovery": {
+          "value": "partial",
+          "note": "Free 时间点恢复窗口 1 天；不能据此保证已删除数据库可恢复。"
+        },
+        "card_required": {
+          "value": "no",
+          "note": "官方定价页明确 Free 无需信用卡；此列“否”表示不要求绑卡。"
+        }
+      },
+      "sources": [
+        "https://turso.tech/pricing",
+        "https://docs.turso.tech/help/usage-and-billing",
+        "https://turso.tech/terms-of-use"
+      ]
+    },
+    {
+      "id": "cloudflare-d1",
+      "name": "Cloudflare D1",
+      "official_url": "https://developers.cloudflare.com/d1/platform/pricing/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "price_summary": "Workers 生态的云 SQL 数据库；免费 10 库，每库 500 MB、账户合计 5 GB，读写按日重置。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "0",
+          "currency": "USD",
+          "period": "月",
+          "note": "仅列免费档；付费档价格及超额单价另核，不自动升级或推定收费。"
+        }
+      ],
+      "free_tier_limits": "免费读或写额度到限后查询失败，UTC 00:00 重置。存储到限后，新增数据、创建或修改表、创建索引和触发器受阻，须清理或升级。Workers 调用有独立额度；无 D1 出站费不等于全应用无限免费。免费商用范围、闲置暂停及绑卡要求未知。未开户、迁移、建库或性能实测。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-11-16",
+      "summary": "Workers 生态的云 SQL 数据库；免费 10 库，每库 500 MB、账户合计 5 GB，读写按日重置。",
+      "features": {
+        "capacity": {
+          "value": "partial",
+          "note": "Free 最多 10 库，每库 500 MB，账户合计 5 GB；表与索引都占空间。"
+        },
+        "reads": {
+          "value": "partial",
+          "note": "每天 500 万读行，UTC 00:00 重置；统计扫描行而非返回行，到限查询失败。"
+        },
+        "writes": {
+          "value": "partial",
+          "note": "每天 10 万写行，UTC 00:00 重置；INSERT/UPDATE/DELETE 计入，索引可能增加写行。"
+        },
+        "transfer": {
+          "value": "partial",
+          "note": "D1 数据出站及带宽不另收费；不是 Turso 嵌入式同步额度，也不免除 Workers 调用额度或费用。"
+        },
+        "recovery": {
+          "value": "partial",
+          "note": "Free Time Travel 时间点恢复窗口 7 天；不是无限保留或替代独立备份。"
+        },
+        "card_required": {
+          "value": "unknown",
+          "note": "本次官方 D1 定价和限制资料未确认免费档是否要求绑卡，不推断无需信用卡。"
+        }
+      },
+      "sources": [
+        "https://developers.cloudflare.com/d1/platform/pricing/",
+        "https://developers.cloudflare.com/d1/platform/limits/"
+      ]
+    },
+    {
+      "id": "aurora-dsql",
+      "name": "Amazon Aurora DSQL",
+      "official_url": "https://aws.amazon.com/rds/aurora/dsql/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "price_summary": "每月免费 100,000 DPU 和 1 GiB 存储；超额按地区计价。美国东部（俄亥俄）示例为每百万 DPU 8 美元、每 GiB·月 0.33 美元，不是全球报价。",
+      "prices": [
+        {
+          "plan": "DSQL 每月免费用量",
+          "price": "0",
+          "currency": "USD",
+          "period": "月",
+          "note": "每月免费用量不同于 AWS 新账户试用抵扣金。备份与其他 AWS 服务另计。"
+        }
+      ],
+      "free_tier_limits": "AWS 新账户 Free plan 最长 6 个月，或抵扣金用完时提前结束；合资格抵扣金可覆盖每月免费额度以外的用量。Paid plan 超出适用抵扣金后按地区用量计费，不把抵扣金当作每月赠额。未开户、建库、迁移或实测。",
+      "summary": "AWS 托管的无服务器分布式 SQL 数据库，兼容 PostgreSQL 协议与部分功能，不等同于普通 Aurora PostgreSQL。",
+      "features": {
+        "capacity": {
+          "value": "partial",
+          "note": "每月含 1 GiB 存储；存储按 GiB·月计量，不是每个数据库都单独赠送。"
+        },
+        "reads": {
+          "value": "partial",
+          "note": "读取按 Read DPU 计量，与写入、计算等共用每月 100,000 DPU；没有独立免费读行配额。"
+        },
+        "writes": {
+          "value": "partial",
+          "note": "写入按 Write DPU 计量，与读取、计算等共用每月 100,000 DPU；没有独立免费写行配额。"
+        },
+        "transfer": {
+          "value": "partial",
+          "note": "同区发往 AWS 服务及跨可用区复制不另收传输费；跨区集群复制加计写入 DPU、各区存储另计，不收单独复制传输费。发往其他区域 AWS 服务走标准传输计费。公网出站每月 100 GB 为 AWS 跨服务和区域共享额度（中国区与 GovCloud 不适用），超量按标准费率。AWS 新注册流程的账户不支持跨区或多区域功能。"
+        },
+        "recovery": {
+          "value": "no",
+          "note": "AWS Backup 提供付费整集群快照，恢复会创建新集群。DSQL 不支持 AWS Backup 连续备份或时间点恢复，不套用普通 Aurora 的免费 PITR 窗口。"
+        },
+        "card_required": {
+          "value": "partial",
+          "note": "AWS 新注册流程大多数新客户无需提交支付方式，但可能需要额外验证；高级注册或不符合免费资格时须提交支付方式，不保证免绑卡。"
+        }
+      },
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "sources": [
+        "https://aws.amazon.com/rds/aurora/dsql/pricing/",
+        "https://aws.amazon.com/rds/free/",
+        "https://docs.aws.amazon.com/aurora-dsql/latest/userguide/billing-metering.html",
+        "https://aws.amazon.com/blogs/database/monitor-amazon-aurora-dsql-costs-with-the-aurora-dsql-console-and-cloudwatch-alarms/",
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html",
+        "https://aws.amazon.com/start-here/",
+        "https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html",
+        "https://docs.aws.amazon.com/accounts/latest/reference/getting-started.html",
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html",
+        "https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-auroradsql.html",
+        "https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-postgresql-compatibility-migration-guide.html"
+      ],
+      "collected_at": "2026-11-22"
+    }
+  ]
+}

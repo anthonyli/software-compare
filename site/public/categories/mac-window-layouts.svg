@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Original Compare illustration, with no third-party marks. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none" aria-hidden="true">
+  <rect width="480" height="260" fill="#E6F0DF"/>
+  <defs>
+    <linearGradient id="wash-mac-window-layouts" x1="0" x2="480" y1="0" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#BBCDB2" stop-opacity=".38"/>
+    </linearGradient>
+    <pattern id="dots-mac-window-layouts" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#111111" opacity=".18"/></pattern>
+    <filter id="soft-mac-window-layouts" x="-25%" y="-25%" width="150%" height="155%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#293728" flood-opacity=".14"/></filter>
+  </defs>
+  <rect width="480" height="260" fill="url(#wash-mac-window-layouts)"/>
+  <ellipse cx="44" cy="57" rx="76" ry="43" fill="#FFFFFF" opacity=".66"/>
+  <ellipse cx="438" cy="217" rx="69" ry="46" fill="#FFFFFF" opacity=".62"/>
+  <rect width="480" height="260" fill="url(#dots-mac-window-layouts)"/>
+  <g filter="url(#soft-mac-window-layouts)" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="94" y="59" width="152" height="142" rx="14" fill="#FFFFFF"/>
+    <rect x="259" y="59" width="112" height="65" rx="13" fill="#FFFFFF"/>
+    <rect x="259" y="136" width="112" height="65" rx="13" fill="#FFFFFF"/>
+    <path d="M95 85h150m15-4h110m-110 77h110"/>
+    <path d="M109 73h1m8 0h1m8 0h1m143-3h1m8 0h1m-10 77h1m8 0h1"/>
+    <rect x="110" y="102" width="120" height="81" rx="8" fill="#E7F1E4" stroke="none"/>
+    <rect x="274" y="92" width="81" height="20" rx="6" fill="#E7F1E4" stroke="none"/>
+    <rect x="274" y="169" width="81" height="20" rx="6" fill="#E7F1E4" stroke="none"/>
+    <path d="M356 178l39 18-17 4-5 17z" fill="#FFFFFF"/>
+  </g>
+</svg>

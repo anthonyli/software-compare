@@ -1,0 +1,133 @@
+---
+/* SPDX-License-Identifier: Apache-2.0 */
+import T from "./T.astro";
+
+interface Props {
+  href: string;
+}
+const { href } = Astro.props;
+const bubble = "M20 11.5a7.5 7.5 0 0 1-7.5 7.5H4l1.55-3.1A7.5 7.5 0 1 1 20 11.5ZM9 11.5h5";
+---
+
+<div class="feedback-float" data-feedback-float hidden>
+  <a class="feedback-launch feedback-launch--pointer" href={href}
+    aria-label="查看公开反馈" data-i18n="aria-label" data-zh="查看公开反馈" data-en="View public feedback">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={bubble} /></svg>
+  </a>
+  <button class="feedback-launch feedback-launch--touch" type="button" data-feedback-toggle
+    aria-controls="compare-feedback-actions" aria-expanded="false"
+    aria-label="反馈选项" data-i18n="aria-label" data-zh="反馈选项" data-en="Feedback options">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={bubble} /></svg>
+  </button>
+  <div class="feedback-actions" id="compare-feedback-actions" data-feedback-actions>
+    <a class="feedback-link" href={href}><T zh="联系反馈" en="Contact & feedback" /></a>
+    <button class="feedback-close" type="button" data-feedback-close
+      aria-label="关闭悬浮反馈入口" data-i18n="aria-label" data-zh="关闭悬浮反馈入口" data-en="Hide floating feedback">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="m4.5 4.5 7 7m0-7-7 7" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  const storageKey = "compare-feedback-dismissed";
+  const feedback = document.querySelector<HTMLElement>("[data-feedback-float]");
+  if (feedback) {
+    let dismissed = false;
+    try {
+      dismissed = localStorage.getItem(storageKey) === "1";
+    } catch {
+      // Browsing modes which disallow storage can still dismiss this instance.
+    }
+    feedback.hidden = dismissed;
+    const toggle = feedback.querySelector<HTMLButtonElement>("[data-feedback-toggle]");
+    toggle?.addEventListener("click", () => {
+      const open = feedback.toggleAttribute("data-feedback-open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+    feedback.querySelector("[data-feedback-close]")?.addEventListener("click", () => {
+      feedback.hidden = true;
+      try {
+        localStorage.setItem(storageKey, "1");
+      } catch {
+        // Do not let restricted storage undo the dismissal.
+      }
+    });
+  }
+</script>
+
+<style>
+  .feedback-float {
+    position: fixed;
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    z-index: 25;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 0.4rem;
+    max-width: calc(100vw - 1.5rem - env(safe-area-inset-left) - env(safe-area-inset-right));
+    color: var(--color-ink);
+  }
+  .feedback-float[hidden] { display: none; }
+  .feedback-launch, .feedback-actions {
+    border: 1px solid var(--color-line-strong);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgb(17 17 17 / 9%);
+  }
+  .feedback-launch {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    color: inherit;
+    cursor: pointer;
+  }
+  .feedback-launch--touch, .feedback-actions { display: none; }
+  .feedback-actions { align-items: stretch; }
+  @media (hover: hover) and (pointer: fine) {
+    .feedback-float:is(:hover, :focus-within) .feedback-actions { display: flex; }
+  }
+  @media (hover: none), (pointer: coarse) {
+    .feedback-launch--pointer { display: none; }
+    .feedback-launch--touch { display: grid; }
+    .feedback-float[data-feedback-open] .feedback-actions { display: flex; }
+  }
+  .feedback-link, .feedback-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    color: inherit;
+  }
+  .feedback-link {
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px 0 0 999px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 650;
+  }
+  .feedback-close {
+    flex: none;
+    min-width: 44px;
+    border: 0;
+    border-inline-start: 1px solid var(--color-line);
+    border-radius: 0 999px 999px 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .feedback-launch:hover, .feedback-link:hover, .feedback-close:hover { background: var(--color-paper); }
+  .feedback-launch:focus-visible, .feedback-link:focus-visible, .feedback-close:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+  }
+  /* Keep the first screen's carousel controls clear on narrow homepages. */
+  @media (max-width: 800px) {
+    :global(body.is-home:not(.is-scrolled)) .feedback-float { display: none; }
+  }
+  @media print { .feedback-float { display: none; } }
+</style>
