@@ -9,6 +9,7 @@ import ExtLinks from "../../components/ExtLinks.astro";
 import FilterMenu from "../../components/FilterMenu.astro";
 import T from "../../components/T.astro";
 import ProductLogo from "../../components/ProductLogo.astro";
+import PricingReview from "../../components/PricingReview.astro";
 import VoteButton from '../../components/VoteButton.astro';
 import VoteStatus from '../../components/VoteStatus.astro';
 import GitHubFreshness from '../../components/GitHubFreshness.astro';
@@ -251,6 +252,7 @@ const sortedProducts = [...category.products].sort((a, b) => {
                   </td>
                   <td class="price-cell" title={priceZh.caveat} data-i18n="title" data-zh={priceZh.caveat} data-en={priceEn.caveat}>
                     <T zh={priceZh.tableCell} en={priceEn.tableCell} />
+                    <PricingReview verifiedAt={p.verified_at} compact />
                     {showContext && <p class="ai-cell-note"><T zh={p.price_summary} en={tr(p.price_summary)}/></p>}
                   </td>
                   {showContext && <td class="ai-context">
@@ -327,6 +329,7 @@ const sortedProducts = [...category.products].sort((a, b) => {
               {warn && <span class="chip chip-warn"><T zh={warn} en={maintenanceEn(warn)} /></span>}
             </div>
             <p class="mt-2 text-sm text-ink-soft"><T zh={priceZh.tableCell} en={priceEn.tableCell} /></p>
+            <PricingReview verifiedAt={p.verified_at} compact />
             {(category.slug === "agent-browser-tools" || category.slug === "browsers") && <p class="mt-1 text-xs text-muted"><T zh={p.price_summary} en={tr(p.price_summary)} /></p>}
             {p.platforms.length > 0 && (
               <p class="mt-1 text-xs text-muted">

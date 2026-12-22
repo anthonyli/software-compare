@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { categoryGroups, siteConfig } from "../config";
 import { githubEntry, syncTime } from './github-data';
+import { pricingReviewDate } from './data-review.mjs';
 
 export type FeatureDef = { key: string; label: string };
 export type FeatureVal = { value: string; note: string };
@@ -43,6 +44,7 @@ export type Product = {
   archived: boolean | null;
   last_push_at: string | null;
   collected_at: string;
+  verified_at: string | null;
   category_slug: string;
   category_name: string;
   href: string;
@@ -168,6 +170,7 @@ function normalizeProduct(
     archived: synced?.repository?.archived ?? (typeof raw.archived === "boolean" ? raw.archived : null),
     last_push_at: synced?.repository ? synced.repository.pushed_at : asStrOrNull(raw.last_push_at),
     collected_at: asStr(raw.collected_at, cat.collected_at),
+    verified_at: pricingReviewDate(raw.verified_at),
     category_slug: cat.slug,
     category_name: cat.name,
     href: `/p/${cat.slug}/${id}/`,
