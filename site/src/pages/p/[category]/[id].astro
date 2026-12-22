@@ -6,6 +6,7 @@ import { topics } from "../../../lib/guides";
 import ExtLinks from "../../../components/ExtLinks.astro";
 import T from "../../../components/T.astro";
 import ProductLogo from "../../../components/ProductLogo.astro";
+import PricingReview from "../../../components/PricingReview.astro";
 import VoteButton from '../../../components/VoteButton.astro';
 import VoteStatus from '../../../components/VoteStatus.astro';
 import GitHubFreshness from '../../../components/GitHubFreshness.astro';
@@ -119,6 +120,7 @@ const hostNoteZh = cleanPublicText(product.source_host_note);
           </div>
         )}
       </div>
+      {heroPriceZh && <PricingReview verifiedAt={product.verified_at} />}
       <div class="mt-6">
         <ExtLinks
           official={product.official_url}

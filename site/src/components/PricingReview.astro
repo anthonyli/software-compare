@@ -1,0 +1,27 @@
+---
+// SPDX-License-Identifier: Apache-2.0
+import T from "./T.astro";
+import { pricingReview } from "../lib/data-review.mjs";
+
+interface Props {
+  verifiedAt: string | null;
+  compact?: boolean;
+}
+
+const { verifiedAt, compact = false } = Astro.props;
+const { state, date } = pricingReview(verifiedAt);
+---
+
+{(!compact || state === "overdue") && (
+  <p class="mt-1 text-xs leading-relaxed text-muted" data-pricing-review={state}>
+    {state === "undated" ? (
+      <T zh="价格与免费档尚无复核记录，请以官网为准。" en="No pricing or free-tier review is recorded. Check the official site." />
+    ) : (
+      <>
+        <T zh={state === "overdue" ? "待复核 · 上次核对：" : "价格与免费档核对于 "} en={state === "overdue" ? "Review due · Last checked: " : "Pricing and free tier checked on "} />
+        <time datetime={date}>{date}</time>
+        {state === "overdue" && <T zh="，价格与免费档可能已变化。" en=". Pricing and free-tier terms may have changed." />}
+      </>
+    )}
+  </p>
+)}
