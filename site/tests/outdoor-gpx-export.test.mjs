@@ -12,7 +12,12 @@ test('outdoor comparisons document GPX export and its limits for each product', 
     assert.ok(entry?.note && en[entry.note], `Missing bilingual GPX export evidence for ${id}`);
   }
   assert.equal(entries.get('alltrails').value, 'partial');
-  assert.match(en[entries.get('alltrails').note], /own activities.*verified trails requires Plus or Peak/);
+  const alltrailsGpx = entries.get('alltrails').note;
+  assert.match(alltrailsGpx, /免费 Base 可在网页导出自己记录的活动；在网页或手机导出自定义路线或官方核实路线需 Plus 或 Peak/);
+  assert.match(en[alltrailsGpx], /Base can export your own recorded activities on the website only\./);
+  assert.match(en[alltrailsGpx], /Exporting custom routes or verified trails requires Plus or Peak, on the web or in the mobile app\./);
+  assert.match(en[alltrailsGpx], /10 files per rolling 24 hours and 50 per rolling 7 days/);
+  assert.match(c.products.find(p => p.id === 'alltrails').features.walking_routes.note, /网页路线创建与编辑向所有会员开放；手机端创建与编辑需要 Peak/);
   assert.equal(entries.get('komoot').value, 'partial');
   assert.match(en[entries.get('komoot').note], /starting region is unlocked/);
   assert.match(en[entries.get('ride-with-gps').note], /Mobile GPX export still needs a connection/);
