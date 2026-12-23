@@ -201,8 +201,12 @@ test('Koyeb separates new paid deployment, existing free instance, verification 
 test('Dokploy separates Apache core, DSAL modules and three hosting modes',()=>{
  const p=c.products.find(p=>p.id==='dokploy');assert(p);assert.equal(p.latest_release,'v0.31.8');
  assert.match(p.license,/Apache-2\.0.*DSAL 1\.0/);
- assert.deepEqual(p.prices.map(x=>x.price),['0','4.50','19.99']);
- assert.match(p.price_summary,/4\.50.*服务器另计.*19\.99.*不需另购 Connect/);
+ assert.deepEqual(p.prices.map(x=>x.price),['0','4.50','43.20','15','144','4.50','43.20','19.99','39.99','79.99','159.99']);
+ assert.match(p.price_summary,/4\.50.*43\.20.*144.*43\.20.*服务器另计.*19\.99.*不需另购 Connect/);
+ assert.equal(p.verified_at,'2026-12-24');
+ assert.deepEqual(p.prices.slice(1,7).map(x=>[x.price,x.period]),[['4.50','month'],['43.20','year'],['15','month'],['144','year'],['4.50','month'],['43.20','year']]);
+ assert.match(p.free_tier_limits,/明确无免费试用/);
+ assert.match(en[p.price_summary],/US\$43\.20 per server yearly.*US\$144\/year for three.*US\$43\.20\/year each.*monthly only/);
  assert.match(p.features.commercial.note,/DSAL 1\.0.*生产使用需商业协议/);
  assert.match(p.features.overage.note,/每月 2 TB.*USD 0\.03\/GB/);
  assert.equal(p.features.functions.value,'no');assert.equal(p.features.card_required.value,'no');

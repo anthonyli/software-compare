@@ -221,6 +221,8 @@ test('Dokploy shows open-core scope and separate cloud prices in both languages'
   await expect(notes.nth(3).locator(`.t-${active}`)).toContainText(english?'commercial agreement for production use':'生产使用需商业协议');
   await expect(notes.nth(4).locator(`.t-${active}`)).toContainText(english?'2 TB of monthly outbound transfer':'每月 2 TB 出站');
   await expect(page.locator('body')).toContainText('19.99');
+  await expect(page.locator('.price-panel')).toContainText('43.20');
+  await expect(page.locator('.price-panel')).toContainText('144');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
 });
