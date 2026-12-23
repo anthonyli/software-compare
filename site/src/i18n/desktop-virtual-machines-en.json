@@ -1,0 +1,23 @@
+{
+  "GPL-3.0（基础包）": "GPL-3.0 (base package)",
+  "跨平台桌面虚拟化工具；此分类比较 Mac 宿主，免费基础包与可选闭源扩展包是不同授权。": "Cross-platform desktop virtualization. This category compares the Mac host; the free base package and optional closed-source extension are separately licensed.",
+  "GPLv3 基础包和 Guest Additions 免费（含商用）。可选 Extension Pack 的 PUEL 仅适用于合格个人非商用或教学用途；企业许可另购，价格未核实。": "The GPLv3 base package and Guest Additions are free, including commercial use. The optional Extension Pack PUEL covers qualifying noncommercial personal or curricular educational use only; commercial licensing is separate and pricing is unverified.",
+  "基础包官网下载；来宾系统许可另计。7.2.24 扩展包内附 PUEL 第 12 版：个人仅限一台宿主、最多一个远程观看客户端，教学限课程；企业评估 30 天须通过 Oracle Software Delivery Cloud 的独立渠道，普通 PUEL 不含试用。扩展包具体描述为 OCI 集成与 PXE ROM；企业报价、评估账号与付款条件未核实。": "Download the base package from Oracle; guest OS licensing is separate. The 7.2.24 Extension Pack contains PUEL v12: personal use is limited to one host and at most one remote viewing client, and educational use is curricular. A separate 30-day commercial evaluation channel is Oracle Software Delivery Cloud, not the ordinary PUEL. The pack describes OCI integration and PXE ROM; enterprise pricing and evaluation account/payment conditions are unverified.",
+  "7.2.24 官网页面提供 Intel Mac 安装包，运行匹配架构的来宾。": "Oracle provides an Intel Mac installer for 7.2.24; matching guest architectures are supported.",
+  "7.2.24 提供 Apple 芯片 Mac 安装包；声音、存储、图形及 Guest Additions 有平台限制。": "An Apple silicon Mac installer is available for 7.2.24; audio, storage, graphics and Guest Additions have platform limitations.",
+  "Apple 芯片 Mac 支持 Arm64 Linux 和 Windows 11 Arm 来宾；不支持 32 位 Arm 来宾。": "Apple silicon Macs can run Arm64 Linux and Windows 11 Arm guests; 32-bit Arm guests are unsupported.",
+  "Arm 宿主不支持 x86 操作系统来宾；Windows 11 Arm 内运行部分 x86 应用不是 x86 来宾。": "Arm hosts do not run x86 operating-system guests. Running some x86 applications within Windows 11 Arm is not an x86 guest.",
+  "7.2 在 Apple 芯片 Mac 上的 DXMT 3D 加速为实验功能；Intel Mac 宿主不再支持 3D 加速，未实测软件兼容。": "DXMT 3D acceleration on Apple silicon Mac hosts is experimental in 7.2. Intel Mac hosts no longer support 3D acceleration; application compatibility is untested.",
+  "支持虚拟机快照，但 7.1 Arm 来宾含保存状态的快照与 7.2 不兼容；升级前先关闭来宾。": "VM snapshots are available, but 7.1 Arm snapshots with saved states are incompatible with 7.2. Shut down guests before upgrading.",
+  "通过 Guest Additions 实现共享文件夹等；7.2 为 Windows Arm 来宾增加共享文件夹，其他能力因来宾而异。": "Guest Additions provide shared folders and other integration. Version 7.2 adds shared folders for Windows Arm guests; other capabilities depend on the guest.",
+  "面向 Apple 芯片 Mac 的原生虚拟机界面，适合测试不同 macOS 版本和部分 Arm Linux，不是 Windows 虚拟机。": "Native VM interface for Apple silicon Macs, designed for testing macOS versions and selected Arm Linux distributions rather than Windows.",
+  "官方 GitHub 发布版免费，按 BSD-2-Clause 开源许可；Gumroad 购买与 GitHub 赞助为可选支持。": "Official GitHub releases are free, under BSD-2-Clause. Optional Gumroad purchases and GitHub sponsorship support development.",
+  "2.2 系列发布说明明确宿主 macOS 14+（旧 README 的 13+ 已过时）；支持 macOS 12 起的来宾及部分 Arm Linux。较新 macOS 来宾可能需要兼容的 Apple 设备支持组件；未安装或运行。": "The 2.2 release notes specify macOS 14+ for the host (the older README says 13+). Supports macOS guests from version 12 and selected Arm Linux. Newer macOS guests may require compatible Apple device-support components. Not installed or run.",
+  "仅支持 Apple 芯片 Mac。": "Apple silicon Macs only.",
+  "2.2.1 当前稳定版要求 Apple 芯片 Mac，宿主 macOS 14+。": "The current stable 2.2.1 requires an Apple silicon Mac on macOS 14 or later.",
+  "支持符合系统要求的 macOS 和部分 Arm Linux 来宾，例如 Ubuntu；不包含 Windows Arm。": "Supports compatible macOS and selected Arm Linux guests such as Ubuntu, not Windows Arm.",
+  "是同架构 Apple 虚拟化工具，不提供 x86 操作系统模拟。": "Uses Apple same-architecture virtualization rather than x86 OS emulation.",
+  "官方支持的来宾不含 Windows，因此不提供 Windows 3D 图形能力。": "Windows is not a supported guest, so there is no Windows 3D feature.",
+  "2.2 可保存恢复符合条件的 macOS 运行状态，要求磁盘在虚拟机包内、卷支持克隆并断开 USB；也可用 APFS 复制干净虚拟机。不等于已核实的多分支快照。": "Version 2.2 saves and resumes eligible macOS VM states: disks must be bundled, the volume must support cloning, and USB must be detached. APFS duplication can preserve clean VMs; branching snapshots are unverified.",
+  "宿主和 macOS 来宾均为 13+ 可配置直接目录共享；当前 Guest app 在 macOS 14+ 支持自动挂载和剪贴板，13 旧版只自动挂载。": "Direct folder sharing requires macOS 13+ on both host and guest. The current guest app supports mounting and clipboard sharing on macOS 14+; the legacy macOS 13 app only auto-mounts."
+}
