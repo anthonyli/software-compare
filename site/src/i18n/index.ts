@@ -28,6 +28,7 @@ import crossBorderTransfersEn from "./cross-border-transfers-en.json" with { typ
 import lemonMigrationEn from "./lemon-migration-en.json" with { type: "json" };
 import cliFrameworksEn from "./cli-frameworks-en.json" with { type: "json" };
 import slicersEn from "./3d-print-slicers-en.json" with { type: "json" };
+import remoteDesktopEn from "./remote-desktop-en.json" with { type: "json" };
 import contentEn from "./content-en.json" with { type: "json" };
 import codeEditorsEn from "./code-editors-en.json" with { type: "json" };
 import orcaArtifactsEn from "./orca-artifacts-en.json" with { type: "json" };
@@ -54,7 +55,7 @@ export * from "./labels";
 const CONTENT = contentEn as Record<string, string>;
 // Explicit, reviewed translations keyed by the already-cleaned public text.
 // Never recover a translation using an unclean source: it may reintroduce removed material.
-const PUBLIC_CONTENT: Record<string, string> = { ...cadAdditionsEn, ...transcriptionToolsEn, ...orcaArtifactsEn, ...codeEditorsEn, ...audioEditorsEn, ...pdfToolsEn, ...publicContentEn, ...macUtilitiesEn, ...appStoreAccountToolsEn, ...macDisplayControlsEn, ...menuBarCalendarsEn, ...macWindowLayoutsEn, ...macKeepAwakeEn, ...screenRecordersEn, ...taoShengLicenseEn, ...catalogLicenseNotesEn, ...objectStorageEn, ...paradevCloudEn, ...fileBackupEn, ...cyclingToolsEn, ...fitnessTrainingEn, ...outdoorNavigationEn, ...silverBulletServerEn, ...syncthingAndroidEn, ...gitClientsEn, ...animation2dEn, ...screenshotToolsEn, ...databaseClientsEn, ...audioRecordersEn, ...cliFrameworksEn, ...slicersEn, ...aiMemoryEn, ...internationalPaymentsEn, ...crossBorderTransfersEn, ...domainRegistrationEn };
+const PUBLIC_CONTENT: Record<string, string> = { ...cadAdditionsEn, ...transcriptionToolsEn, ...orcaArtifactsEn, ...codeEditorsEn, ...audioEditorsEn, ...pdfToolsEn, ...publicContentEn, ...macUtilitiesEn, ...appStoreAccountToolsEn, ...macDisplayControlsEn, ...menuBarCalendarsEn, ...macWindowLayoutsEn, ...macKeepAwakeEn, ...screenRecordersEn, ...taoShengLicenseEn, ...catalogLicenseNotesEn, ...objectStorageEn, ...paradevCloudEn, ...fileBackupEn, ...cyclingToolsEn, ...fitnessTrainingEn, ...outdoorNavigationEn, ...silverBulletServerEn, ...syncthingAndroidEn, ...gitClientsEn, ...animation2dEn, ...screenshotToolsEn, ...databaseClientsEn, ...audioRecordersEn, ...cliFrameworksEn, ...slicersEn, ...aiMemoryEn, ...internationalPaymentsEn, ...crossBorderTransfersEn, ...domainRegistrationEn, ...remoteDesktopEn };
 
 const byZh: Record<string, string> = {};
 for (const rec of Object.values(categoryNames)) byZh[rec.zh] = rec.en;
