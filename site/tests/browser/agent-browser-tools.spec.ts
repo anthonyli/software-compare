@@ -5,7 +5,7 @@ test('agent browser tools remain a separate bilingual category at desktop and mo
  for(const width of [1280,390]){
   await page.setViewportSize({width,height:900});await page.goto('/c/agent-browser-tools/');
   const list=page.locator(width===1280?'#matrix':'#card-list');
-  for(const id of ['agent-browser','browser-use','stagehand','playwright-mcp'])await expect(list.locator(`[data-product-id="${id}"]`)).toBeVisible();
+  for(const id of ['agent-browser','browser-use','stagehand','playwright-mcp','chrome-devtools-mcp','skyvern'])await expect(list.locator(`[data-product-id="${id}"]`)).toBeVisible();
   await expect(page.locator('[data-agent-browser-notes]')).toContainText('不是人用浏览器');
   const bu=list.locator('[data-product-id="browser-use"]');
   await expect(bu).toContainText('不含云浏览器和代理费用');
@@ -17,6 +17,8 @@ test('agent browser tools remain a separate bilingual category at desktop and mo
   await expect(list).toContainText('Local browser execution');
   await expect(page.locator('[data-agent-browser-notes]')).toContainText('separately from consumer browsers');
   await expect(bu).toContainText('excludes cloud browser and proxy charges');
+  await expect(list.locator('[data-product-id="chrome-devtools-mcp"]')).toContainText('BSD-3-Clause');
+  await expect(list.locator('[data-product-id="skyvern"]')).toContainText('US$29/month');
   await expect(mcp.locator('details[open]')).toContainText('persistent profile retains logins');
   await expect(mcp.locator('details[open]')).toContainText('not security boundaries');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -28,7 +30,7 @@ test('agent browser tools remain a separate bilingual category at desktop and mo
 });
 test('agent tool search and source-backed detail navigation work',async({page,request})=>{
  const response=await request.get('/search-index.json');const data=await response.json();
- for(const id of ['agent-browser','browser-use','stagehand','playwright-mcp'])expect(data.products.some(p=>p.href===`/p/agent-browser-tools/${id}/`)).toBe(true);
+ for(const id of ['agent-browser','browser-use','stagehand','playwright-mcp','chrome-devtools-mcp','skyvern'])expect(data.products.some(p=>p.href===`/p/agent-browser-tools/${id}/`)).toBe(true);
  await page.goto('/');await page.locator('#site-search-hero').fill('Stagehand');
  await page.locator('.search-hit[href="/p/agent-browser-tools/stagehand/"]').click();
  await expect(page.getByRole('heading',{name:'Stagehand',exact:true})).toBeVisible();

@@ -228,6 +228,136 @@
         "https://github.com/microsoft/playwright-mcp/blob/main/README.md"
       ],
       "collected_at": "2026-11-17"
+    },
+    {
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "open_source": true,
+      "github_stars": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "id": "chrome-devtools-mcp",
+      "name": "Chrome DevTools MCP",
+      "official_url": "https://developer.chrome.com/docs/devtools/agents/get-started/",
+      "github_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "license": "BSD-3-Clause",
+      "pricing_model": "开源代码免费；模型与浏览器资源另计",
+      "latest_release": "1.17.0",
+      "latest_release_date": "2026-12-17",
+      "summary": "Chrome DevTools 官方 Agent 工具，含 MCP、CLI 和调试技能。提供页面操作、控制台、网络检查与性能分析；不是独立自主 Agent 或新浏览器。",
+      "price_summary": "工具代码免费。1.17.0 仓库根许可证为 BSD-3-Clause；已发布的 1.16.0 为 Apache-2.0；第三方组件另看对应许可。模型和远程浏览器另计。",
+      "prices": [],
+      "free_tier_limits": "需 Node.js LTS、npm 与当前稳定版或更新的 Chrome；官方仅支持 Chrome 和 Chrome for Testing。默认统计会收集调用和环境信息，性能工具可能向 CrUX 发送页面 URL，两者可分别关闭；本地浏览器仍可能向所用模型发送页面信息。会话需授权，建议隔离测试账号和敏感数据；未安装或实测。",
+      "features": {
+        "local_browser": {
+          "value": "yes",
+          "note": "默认启动 Chrome，本地也可无界面运行。"
+        },
+        "existing_session": {
+          "value": "yes",
+          "note": "支持连接经授权的既有 Chrome 会话；自动连接需 Chrome 144+ 且同意浏览器提示，继承账号登录及 Cookie 权限。"
+        },
+        "structured_snapshot": {
+          "value": "yes",
+          "note": "可读取无障碍树文本快照与元素引用，并支持截图。"
+        },
+        "natural_language": {
+          "value": "partial",
+          "note": "MCP 和 CLI 提供操作工具，任务规划由调用它的模型或 Agent 负责。"
+        },
+        "hosted_browser": {
+          "value": "yes",
+          "note": "可连接有权限的远程 Chrome 会话；不包含远程托管服务。"
+        }
+      },
+      "sources": [
+        "https://developer.chrome.com/docs/devtools/agents/get-started/",
+        "https://developer.chrome.com/docs/devtools/agents/get-started/configuration",
+        "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/chrome-devtools-mcp-v1.17.0/LICENSE",
+        "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/chrome-devtools-mcp-v1.16.0/LICENSE",
+        "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.17.0",
+        "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md"
+      ]
+    },
+    {
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "open_source": true,
+      "github_stars": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "id": "skyvern",
+      "name": "Skyvern",
+      "official_url": "https://www.skyvern.com/",
+      "github_url": "https://github.com/Skyvern-AI/skyvern",
+      "license": "AGPL-3.0",
+      "pricing_model": "免费增值",
+      "latest_release": null,
+      "latest_release_date": null,
+      "summary": "面向网页业务流程的模型驱动自动化框架，有 Python SDK、CLI、MCP、自建服务和可视工作流；适合经授权的重复操作与数据提取。",
+      "price_summary": "AGPL-3.0 开源核心可自建，基础设施及模型另计；Cloud Hobby USD 29/月（30,000 积分），Pro USD 149/月（150,000 积分），企业版询价。托管服务不等同开源核心。",
+      "prices": [
+        {
+          "plan": "自建核心",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "不含服务器、模型和厂商托管专用服务。"
+        },
+        {
+          "plan": "Cloud Hobby",
+          "price": "29",
+          "currency": "USD",
+          "period": "month",
+          "note": "每账单月 30,000 积分，最多 10 个并发 Agent。"
+        },
+        {
+          "plan": "Cloud Pro",
+          "price": "149",
+          "currency": "USD",
+          "period": "month",
+          "note": "每账单月 150,000 积分，最多 25 个并发 Agent。"
+        }
+      ],
+      "free_tier_limits": "Cloud 14 天试用共 30,000 积分，需合格银行卡；用完积分或试用结束且未付费即停止运行。若账单页显示预定订阅日期，则可能到期扣款，应先核对。常规动作 30 积分，缓存动作 15 积分，浏览器每小时 200 积分；耗尽需升级或额外购买，非无限免费。CLI 支持 Windows、WSL、macOS、Linux；自建需 Python 3.11.5-3.14、浏览器、数据库和模型，完整 Web UI 可用 Docker。默认遥测含任务起始 URL，可关闭；云模型仍会接收所需数据。未注册、绑卡或运行。",
+      "features": {
+        "local_browser": {
+          "value": "yes",
+          "note": "自建 API、浏览器及数据库可在自有环境运行。"
+        },
+        "existing_session": {
+          "value": "yes",
+          "note": "支持经授权的既有 Chrome 会话；复用会话意味着相应账号权限，不等同隔离。"
+        },
+        "structured_snapshot": {
+          "value": "partial",
+          "note": "支持结构化数据提取；同类元素引用式无障碍快照接口未核实。"
+        },
+        "natural_language": {
+          "value": "yes",
+          "note": "模型根据自然语言运行多步任务和工作流。"
+        },
+        "hosted_browser": {
+          "value": "yes",
+          "note": "有付费 Cloud 托管工作流和浏览器；自建核心不附送专用托管服务。"
+        }
+      },
+      "sources": [
+        "https://github.com/Skyvern-AI/skyvern",
+        "https://github.com/Skyvern-AI/skyvern/blob/main/LICENSE",
+        "https://github.com/Skyvern-AI/skyvern/blob/main/docs/developers/self-hosted/overview.mdx",
+        "https://www.skyvern.com/pricing",
+        "https://www.skyvern.com/docs/cloud/account"
+      ]
     }
   ]
 }
