@@ -1082,6 +1082,88 @@
         "https://docs.dokploy.com/docs/core/cloud"
       ],
       "verified_at": "2026-12-24"
+    },
+    {
+      "id": "edgeone-makers",
+      "name": "EdgeOne Makers",
+      "official_url": "https://pages.edgeone.ai/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "price_summary": "免费版适用于非商用探索与原型；国际 Pro 挂牌 USD 20/月，当前限时 USD 10/月，含 140,000 MU/月及独立安全加速和边缘函数额度。支持年付，但年付订单总额未核实；Business 定制报价。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "0",
+          "currency": "USD",
+          "period": "month",
+          "note": "激活 Makers 自动获得，无需单独领取安全加速免费内测套餐；无 SLA。"
+        },
+        {
+          "plan": "Pro 国际站挂牌价",
+          "price": "20",
+          "currency": "USD",
+          "period": "month",
+          "note": "含 140,000 MU/月，折扣活动以官网为准；绑定自定义域名适用服务 SLA。"
+        },
+        {
+          "plan": "Pro 国际站限时优惠",
+          "price": "10",
+          "currency": "USD",
+          "period": "month",
+          "note": "官网目前显示五折；不承诺长期优惠或年付价格。"
+        }
+      ],
+      "free_tier_limits": "免费套餐按激活时点逐月重置计算额度；项目数量、域名数与实际存储不随周期增加或清零。免费版无 SLA，不能用于承诺生产商用服务。中国大陆或含大陆的全球加速自定义域名须 ICP 备案；仅海外加速不要求此备案。公开静态 Drop 与 Agent 部署说明无需信用卡；通用账户当前付款方式及实际年付金额未独立核实。未开户、绑卡、部署或实测。",
+      "summary": "腾讯 EdgeOne Makers（原 EdgeOne Pages）是静态网站、全栈应用、函数及 Agent 部署平台；与连接已有源站的 EdgeOne 安全加速 CDN 分开。",
+      "features": {
+        "static_hosting": {
+          "value": "yes",
+          "note": "支持 Git、直接上传和 SDK 部署、自定义域名与 HTTPS。Free 最多 40 项目、200 域名、项目存储合计 5 GB，单文件 25 MB、单次构建 20,000 文件。安全加速流量和请求不限量但无 SLA，不等于所有函数和存储免费无限。"
+        },
+        "build_limits": {
+          "value": "partial",
+          "note": "现行商业化套餐表 Free 每月 300 分钟构建时长（非 500 次旧版构建数），1 个并发、单次 20 分钟、4 vCPU/6 GB；按激活时点逐月重置。Pro 实际构建按 0.2 MU/vCPU-s 扣除共享 MU。"
+        },
+        "functions": {
+          "value": "partial",
+          "note": "Free 边缘函数每月 300 万次及 300 万 CPU 毫秒；Cloud Functions 每月 100 万次、50,000 GB-s 内存时长、5 GB 传输，单次最长 120 秒。分别计量，不沿用已结束的 50 万 GB-s 过渡额度。"
+        },
+        "commercial": {
+          "value": "no",
+          "note": "现行官方定价 FAQ 明确 Free 适合个人探索、原型及非商用场景；专业开发、自由职业与企业用途建议 Pro，不能把免费档标成无条件商用许可。"
+        },
+        "overage": {
+          "value": "partial",
+          "note": "免费档到限相应功能暂停本周期，不转为自动按量计费；Pro 140,000 MU/月用完后按量计费。Pro 200 GB 加速流量、1000 万加速请求、1000 万边缘函数调用及 1000 万 CPU 毫秒为独立额度，超额另计、不扣 MU；存储超额按日扣 MU。"
+        },
+        "card_required": {
+          "value": "partial",
+          "note": "官方静态 Drop 与 Agent 部署说明无需信用卡；免费计划激活时自动获得，但现行通用账户注册付款要求未单独核实。付费套餐需要支付。"
+        }
+      },
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "sources": [
+        "https://pages.edgeone.ai/pricing",
+        "https://pages.edgeone.ai/document/billing-plan-comparison",
+        "https://pages.edgeone.ai/document/billing-free-plan",
+        "https://pages.edgeone.ai/document/billing-pro-plan",
+        "https://pages.edgeone.ai/document/billing-overview",
+        "https://pages.edgeone.ai/document/faqs",
+        "https://pages.edgeone.ai/document/domain-overview",
+        "https://pages.edgeone.ai/resources/announcing-pages-drop-free-static-website-hosting",
+        "https://pages.edgeone.ai/use-cases/ai-deployment",
+        "https://cloud.tencent.com/announce/detail/2541"
+      ]
     }
   ]
 }
