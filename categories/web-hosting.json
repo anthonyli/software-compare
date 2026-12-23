@@ -1164,6 +1164,92 @@
         "https://pages.edgeone.ai/use-cases/ai-deployment",
         "https://cloud.tencent.com/announce/detail/2541"
       ]
+    },
+    {
+      "id": "gitlab-pages",
+      "name": "GitLab Pages",
+      "official_url": "https://docs.gitlab.com/user/project/pages/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "price_summary": "GitLab.com 的 Free、Premium、Ultimate 均含 Pages 静态托管，无独立 Pages 费用；Free 实例 Runner 每顶级命名空间 400 计算分钟/月，购买额外 1,000 分钟 USD 10。Premium USD 348/用户/年（按年付折合 USD 29/月）；Ultimate 定制。",
+      "prices": [
+        {
+          "plan": "GitLab.com Free",
+          "price": "0",
+          "currency": "USD",
+          "period": "month",
+          "note": "Pages 静态托管包含在免费套餐；计算分钟、用户、存储及产物限制独立适用。"
+        },
+        {
+          "plan": "Premium",
+          "price": "348",
+          "currency": "USD",
+          "period": "year",
+          "note": "每用户每年，按年订阅；非 Pages 独立价格。"
+        },
+        {
+          "plan": "额外 1,000 计算分钟",
+          "price": "10",
+          "currency": "USD",
+          "period": "一次性",
+          "note": "实例 Runner 超出计划额度后可另购，不是 Pages 流量包。未用完的购入分钟可转到下月。"
+        }
+      ],
+      "free_tier_limits": "GitLab.com 每站最大 1 GB（实际受 CI artifact 大小限制）、150 个自定义域名、200,000 个文件条目（含目录和符号链接）；月流量额度未核实，不能称为不限量。Git 仓库及 LFS 每项目 10 GiB，与 Pages 站点大小不同。Free 私有顶级组最多 5 人，超限只读；公开顶级组与个人命名空间例外。2026-01-27 后新 Free 账号最多 3 个顶级组，个人命名空间不计。Free 标价无需卡，但注册或托管 CI 可能因风险验证需要手机号或支付方式，验证不收费。未开户、绑卡、部署或实测。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "summary": "GitLab 仓库与 CI/CD 驱动的静态站点托管，支持私有源仓库和 Pages 成员访问控制。此条比较 GitLab.com 云托管；公开 MIT Pages daemon 可用于自建 GitLab，不代表整套托管服务或企业版均为 MIT。",
+      "features": {
+        "static_hosting": {
+          "value": "yes",
+          "note": "支持静态 HTML、CSS、JavaScript、Wasm 以及自定义域名和 TLS；Free 可设 Pages 成员身份验证，源仓库私有不等于自动私有发布。"
+        },
+        "build_limits": {
+          "value": "partial",
+          "note": "每顶级命名空间每月 400 计算分钟，所有项目共享，按运行秒数折算分钟 × Runner/项目成本系数；每月首日重置。GitLab 托管 Runner 单任务最长 3 小时；自备项目/组 Runner 独立承担资源成本。"
+        },
+        "functions": {
+          "value": "no",
+          "note": "仅发布静态产物；CI 可以执行构建脚本，但站点不能运行 PHP、ASP 等动态服务端代码或函数。"
+        },
+        "commercial": {
+          "value": "unknown",
+          "note": "Pages 文档列个人、企业及项目文档场景；Free 定价面向个人与开源项目，未核实所有商业用途均允许，按实际服务及可接受使用条款。"
+        },
+        "overage": {
+          "value": "partial",
+          "note": "实例 Runner 耗尽额度后停止新任务，待运行/重试取消；已运行任务可持续至命名空间总体超额 1,000 计算分钟再取消。项目/组 Runner 不受该额度影响。可另购计算分钟，不是自动给 Pages 流量加费。"
+        },
+        "card_required": {
+          "value": "partial",
+          "note": "Free 定价标明无需信用卡；GitLab.com 注册及 Free 托管 Runner 风险身份验证可能要求手机号或支付方式，验证不收费且与群组账单分离。"
+        }
+      },
+      "sources": [
+        "https://docs.gitlab.com/user/project/pages/",
+        "https://docs.gitlab.com/user/project/pages/pages_access_control/",
+        "https://docs.gitlab.com/user/gitlab_com/",
+        "https://docs.gitlab.com/administration/instance_limits/",
+        "https://about.gitlab.com/pricing/",
+        "https://docs.gitlab.com/ci/pipelines/compute_minutes/",
+        "https://docs.gitlab.com/ci/pipelines/instance_runner_compute_minutes/",
+        "https://docs.gitlab.com/ci/runners/hosted_runners/",
+        "https://docs.gitlab.com/user/storage_usage_quotas/",
+        "https://docs.gitlab.com/user/free_user_limit/",
+        "https://docs.gitlab.com/security/identity_verification/",
+        "https://docs.gitlab.com/ci/debugging/",
+        "https://gitlab.com/gitlab-org/gitlab-pages/-/blob/master/LICENSE",
+        "https://docs.gitlab.com/administration/pages/",
+        "https://about.gitlab.com/terms/"
+      ]
     }
   ]
 }
