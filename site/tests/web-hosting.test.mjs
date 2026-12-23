@@ -1,7 +1,7 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
 const c=read('categories/web-hosting.json'),en={...read('site/src/i18n/content-en.json'),...read('site/src/i18n/web-hosting-pricing-en.json'),...read('site/src/i18n/edgeone-makers-en.json')},[v,f]=c.products;
-test('website deployment has sixteen sourced complete bilingual products',()=>{assert.deepEqual(c.products.map(p=>p.id),['vercel','cloudflare-pages','render','netlify','cloudflare-workers','firebase-hosting','railway','digitalocean-app-platform','aws-amplify-hosting','github-pages','firebase-app-hosting','coolify','google-ai-studio-starter-tier','koyeb','dokploy','edgeone-makers']);for(const p of c.products){assert.deepEqual(Object.keys(p.features).sort(),c.features.map(f=>f.key).sort());assert.equal(p.collected_at,({'cloudflare-workers':'2026-11-17','firebase-hosting':'2026-11-22','railway':'2026-11-22','digitalocean-app-platform':'2026-11-22','aws-amplify-hosting':'2026-11-22','github-pages':'2026-11-22','firebase-app-hosting':'2026-11-25','coolify':'2026-12-07','google-ai-studio-starter-tier':'2026-12-07','koyeb':'2026-12-07','dokploy':'2026-12-07','edgeone-makers':'2026-12-24'})[p.id]||'2026-11-16');assert(p.sources.length>=4);assert.match(p.free_tier_limits,/未开户、绑卡、部署或实测/);}const strings=v=>typeof v==='string'?[v]:v&&typeof v==='object'?Object.values(v).flatMap(strings):[];for(const s of strings(c).filter(s=>/[\u4e00-\u9fff]/.test(s)))assert(en[s],s);});
+test('website deployment has seventeen sourced complete bilingual products',()=>{assert.deepEqual(c.products.map(p=>p.id),['vercel','cloudflare-pages','render','netlify','cloudflare-workers','firebase-hosting','railway','digitalocean-app-platform','aws-amplify-hosting','github-pages','firebase-app-hosting','coolify','google-ai-studio-starter-tier','koyeb','dokploy','edgeone-makers','gitlab-pages']);for(const p of c.products){assert.deepEqual(Object.keys(p.features).sort(),c.features.map(f=>f.key).sort());assert.equal(p.collected_at,({'cloudflare-workers':'2026-11-17','firebase-hosting':'2026-11-22','railway':'2026-11-22','digitalocean-app-platform':'2026-11-22','aws-amplify-hosting':'2026-11-22','github-pages':'2026-11-22','firebase-app-hosting':'2026-11-25','coolify':'2026-12-07','google-ai-studio-starter-tier':'2026-12-07','koyeb':'2026-12-07','dokploy':'2026-12-07','edgeone-makers':'2026-12-24','gitlab-pages':'2026-12-24'})[p.id]||'2026-11-16');assert(p.sources.length>=4);assert.match(p.free_tier_limits,/未开户、绑卡、部署或实测/);}const strings=v=>typeof v==='string'?[v]:v&&typeof v==='object'?Object.values(v).flatMap(strings):[];for(const s of strings(c).filter(s=>/[\u4e00-\u9fff]/.test(s)))assert(en[s],s);});
 test('Hobby scope, quota periods and overage are distinct from paid Pro',()=>{assert.equal(v.features.card_required.value,'unknown');assert.equal(v.features.commercial.value,'partial');assert.match(v.features.commercial.note,/个人或非商业.*personal or non-commercial/);assert.match(v.features.overage.note,/30天.*7天.*自动按量计费/);assert.match(v.features.functions.note,/每月.*4小时.*360GB/);assert.equal(v.prices[1].price,'20');assert.match(v.prices[1].note,/额外部署席位.*超抵扣/);});
 test('Pages free static requests do not imply unlimited builds or Functions',()=>{assert.equal(f.features.card_required.value,'no');assert.equal(f.features.commercial.value,'unknown');assert.match(f.features.build_limits.note,/每月500.*1个并发.*20分钟/);assert.match(f.features.functions.note,/共享每天10万.*UTC零点/);assert.match(f.features.static_hosting.note,/不调用Functions/);assert.match(f.features.overage.note,/fail open.*fail closed/);assert.match(f.free_tier_limits,/2万文件.*25MiB/);});
 
@@ -240,4 +240,16 @@ test('EdgeOne Makers uses current noncommercial free and paid quotas rather than
  assert.match(p.free_tier_limits,/激活时点逐月.*不随周期增加或清零.*ICP 备案/);
  assert.equal(p.features.commercial.value,'no');assert.match(p.features.overage.note,/免费档到限.*不转为自动按量计费.*超额另计、不扣 MU/);
  assert.equal(p.features.card_required.value,'partial');
+});
+
+test('GitLab Pages keeps static hosting, CI quotas, private site access and identity verification separate',()=>{
+ const p=c.products.find(p=>p.id==='gitlab-pages');assert(p);assert.equal(p.open_source,false);
+ assert.equal(p.features.functions.value,'no');assert.equal(p.features.card_required.value,'partial');assert.equal(p.features.commercial.value,'unknown');
+ assert.match(p.free_tier_limits,/每站最大 1 GB.*150 个自定义域名.*200,000 个文件条目.*月流量额度未核实.*10 GiB/);
+ assert.match(p.features.static_hosting.note,/Free 可设 Pages 成员身份验证.*不等于自动私有发布/);
+ assert.match(p.features.build_limits.note,/每月 400 计算分钟.*共享.*每月首日重置.*3 小时/);
+ assert.match(p.features.overage.note,/停止新任务.*超额 1,000 计算分钟.*项目\/组 Runner/);
+ assert.match(p.features.card_required.note,/无需信用卡.*风险身份验证.*验证不收费/);
+ assert.equal(p.prices[1].price,'348');assert.equal(p.prices[1].period,'year');assert.equal(p.prices[2].price,'10');
+ assert.match(p.summary,/MIT Pages daemon.*不代表整套托管服务/);
 });
