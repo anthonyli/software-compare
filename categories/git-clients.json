@@ -593,6 +593,126 @@
       "latest_release_date": "2026-11-09",
       "maintenance_status": null,
       "collected_at": "2026-12-12"
+    },
+    {
+      "id": "gitui",
+      "name": "GitUI",
+      "official_url": "https://github.com/gitui-org/gitui",
+      "github_url": "https://github.com/gitui-org/gitui",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "使用 Rust 编写的键盘驱动终端 Git 客户端，擅长查看差异、拆分暂存、提交、分支、stash 与历史。",
+      "price_summary": "MIT 开源，客户端免费，无单独账户、订阅或绑卡；远端托管服务费用另计。",
+      "free_tier_limits": "此条比较最新正式标签 v0.28.1；项目仍自述 beta，官方提供 Windows、macOS 与 Linux 安装方式，Android Termux 仅为终端环境中的可选安装。交互 rebase 仍列路线图，Git LFS 和 sparse repo 尚不支持，HTTPS 认证需要明确配置 credential.helper。远端访问仍需对应仓库权限；本地日志、命令及提交内容可能含敏感信息。历史基准不代表当前设备性能，未实际安装测试。",
+      "prices": [
+        {
+          "plan": "客户端全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_branches": {
+          "value": "yes",
+          "note": "终端支持分支新建、重命名、删除、切换，以及检查、提交和 amend。"
+        },
+        "partial_staging": {
+          "value": "yes",
+          "note": "可以按文件、差异块或单行暂存、取消暂存与还原。"
+        },
+        "interactive_rebase": {
+          "value": "no",
+          "note": "v0.28.1 README 将交互 rebase 列为未来 1.0 路线图。"
+        },
+        "merge_conflict_resolution": {
+          "value": "unknown",
+          "note": "完整内置冲突解决面板未确认，不把查看差异或外部 Git 命令当作该功能。"
+        },
+        "pull_request_workflow": {
+          "value": "unknown",
+          "note": "支持远端 push/fetch，但托管平台 PR 创建、审阅与合并未确认。"
+        }
+      },
+      "sources": [
+        "https://github.com/gitui-org/gitui/releases/tag/v0.28.1",
+        "https://github.com/gitui-org/gitui/blob/v0.28.1/LICENSE.md",
+        "https://github.com/gitui-org/gitui/blob/v0.28.1/README.md",
+        "https://github.com/gitui-org/gitui/blob/v0.28.1/KEY_CONFIG.md",
+        "https://github.com/gitui-org/gitui/issues/32"
+      ],
+      "github_stars": null,
+      "latest_release": "v0.28.1",
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-24"
+    },
+    {
+      "id": "tig",
+      "name": "Tig",
+      "official_url": "https://jonas.github.io/tig/",
+      "github_url": "https://github.com/jonas/tig",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "FreeBSD"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0-or-later",
+      "pricing_model": "完全免费",
+      "summary": "基于 ncurses 的文字界面 Git 浏览器，支持日志、提交图、blame、差异、暂存与 Git 命令输出浏览。",
+      "price_summary": "GPL-2.0-or-later 开源客户端免费，无单独订阅或绑卡；再分发须遵守许可证。",
+      "free_tier_limits": "需本地 Git，官方安装说明覆盖 macOS、Linux、FreeBSD，Windows 可通过 Git for Windows（Git Bash）或 Cygwin 使用。2.6.1 官方发布说明修复仅影响 2.6.0 的编辑器命令注入问题，建议使用已修复版本。高级工作流通常借助外部 Git 或自定义键位；远端操作仍需服务账号和权限。使用 readline 构建时命令及搜索历史可能持久保存，注意敏感数据；未实际测试各平台性能。",
+      "prices": [
+        {
+          "plan": "客户端全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_branches": {
+          "value": "yes",
+          "note": "默认键位支持从分支引用视图切换分支及从状态视图调用 Git 提交。"
+        },
+        "partial_staging": {
+          "value": "yes",
+          "note": "暂存视图支持按差异块、单行或块内片段选择暂存及取消暂存。"
+        },
+        "interactive_rebase": {
+          "value": "partial",
+          "note": "手册给出自定义键位调用 git rebase -i 的示例，不等于内置交互式历史编辑面板。"
+        },
+        "merge_conflict_resolution": {
+          "value": "partial",
+          "note": "状态视图可调用已配置的外部 git-mergetool，不是内置三栏冲突编辑器。"
+        },
+        "pull_request_workflow": {
+          "value": "unknown",
+          "note": "内置托管平台 PR 工作流未确认；自定义外部命令并不等同内置创建、审阅或合并。"
+        }
+      },
+      "sources": [
+        "https://github.com/jonas/tig/releases/tag/tig-2.6.1",
+        "https://github.com/jonas/tig/blob/tig-2.6.1/doc/tig.1.adoc",
+        "https://github.com/jonas/tig/blob/tig-2.6.1/tigrc",
+        "https://github.com/jonas/tig/blob/tig-2.6.1/doc/manual.adoc",
+        "https://github.com/jonas/tig/blob/tig-2.6.1/INSTALL.adoc",
+        "https://jonas.github.io/tig/"
+      ],
+      "github_stars": null,
+      "latest_release": "tig-2.6.1",
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-24"
     }
   ]
 }
