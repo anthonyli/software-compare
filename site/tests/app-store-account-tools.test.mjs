@@ -7,10 +7,11 @@ const slug = 'app-store-account-tools';
 const catalog = JSON.parse(read(`../../categories/${slug}.json`));
 const translations = JSON.parse(read(`../src/i18n/${slug}-en.json`));
 const config = read('../src/config.ts');
-const [store, asspp, cli] = catalog.products;
+const byId = Object.fromEntries(catalog.products.map(p => [p.id, p]));
+const { storeswitch: store, asspp, ipatool: cli } = byId;
 
 test('compares system sign-in, GUI account profiles, storefront browsing and package download independently', () => {
-  assert.deepEqual(catalog.products.map(p => p.id), ['storeswitch', 'asspp', 'ipatool']);
+  assert.equal(Object.keys(byId).length, catalog.products.length);
   assert.deepEqual([store, asspp, cli].map(p => p.features.system_switch.value), ['yes','no','no']);
   assert.deepEqual([store, asspp, cli].map(p => p.features.saved_accounts.value), ['yes','yes','no']);
   assert.deepEqual([store, asspp, cli].map(p => p.features.package_download.value), ['no','yes','yes']);
@@ -24,6 +25,28 @@ test('compares system sign-in, GUI account profiles, storefront browsing and pac
       assert.notEqual(translations[s], undefined, `${p.id}: ${s}`);
     }
   }
+});
+
+test('separates iPhone clients, the archived upstream, and unverified downloads', () => {
+  for (const id of ['appstorm', 'asspp-xuniv', 'dlipa', 'ipadown', 'nvd-apple-id-download']) {
+    const p = byId[id];
+    assert.ok(p.platforms.includes('iOS'));
+    assert.equal(p.features.iphone_gui.value, 'yes');
+    assert.equal(p.features.system_switch.value, 'no');
+    assert.equal(p.features.saved_accounts.value, 'yes');
+    assert.ok(p.sources.includes(p.official_url + '/releases/tag/' + p.latest_release));
+  }
+  assert.equal(cli.features.iphone_gui.value, 'no');
+  assert.equal(store.features.iphone_gui.value, 'no');
+  assert.notEqual(asspp.github_url, byId['asspp-xuniv'].github_url);
+  assert.equal(byId['asspp-xuniv'].archived, false);
+  assert.equal(byId.dlipa.open_source, false);
+  assert.equal(byId.ipadown.features.package_download.value, 'partial');
+  assert.equal(byId.ipadown.features.older_versions.value, 'unknown');
+  assert.equal(byId.appstorm.features.older_versions.value, 'yes');
+  assert.ok(byId.appstorm.sources.includes('https://github.com/tirls/AppStorm/pull/1'));
+  const index = prepareSearchIndex(catalog.products);
+  assert.equal(searchCatalog(index, 'AppStorm')[0]?.id, 'appstorm');
 });
 
 test('lists the category under system tools and finds each product name in the search index', () => {

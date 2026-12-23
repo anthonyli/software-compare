@@ -13,6 +13,7 @@ import PricingReview from "../../components/PricingReview.astro";
 import VoteButton from '../../components/VoteButton.astro';
 import VoteStatus from '../../components/VoteStatus.astro';
 import GitHubFreshness from '../../components/GitHubFreshness.astro';
+import AppStoreAccountGuide from '../../components/AppStoreAccountGuide.astro';
 import AdSlot from "../../components/AdSlot.astro";
 import { siteConfig } from "../../config";
 import { loadCatalog, formatStars, featClass, sourceRepoButton, type Category } from "../../lib/load-data";
@@ -53,7 +54,7 @@ const statuses = [...new Set(category.products.map((p) => p.maintenance_status).
 const desc = uiT("categoryDesc", "zh", { name: catNames.zh, n: category.products.length });
 const descEn = uiT("categoryDesc", "en", { name: catNames.en, n: category.products.length });
 const isAi = category.groupId === "ai";
-const showContext = isAi || category.slug === "authenticators" || category.slug === "international-payments" || category.slug === "web-hosting" || category.slug === "cloud-sql-databases" || category.slug === "backend-as-a-service" || category.slug === "transactional-email" || category.slug === "agent-browser-tools" || category.slug === "browsers";
+const showContext = isAi || category.slug === "authenticators" || category.slug === "international-payments" || category.slug === "web-hosting" || category.slug === "cloud-sql-databases" || category.slug === "backend-as-a-service" || category.slug === "transactional-email" || category.slug === "agent-browser-tools" || category.slug === "browsers" || category.slug === "app-store-account-tools";
 const isCdnBilling = (key: string) => category.slug === "cdn-edge-security" && key === "cdn_overage";
 const mobileFeatures = category.slug === "cdn-edge-security" ? [
   ...category.features.filter(f => !isCdnBilling(f.key)),
@@ -119,6 +120,7 @@ const sortedProducts = [...category.products].sort((a, b) => {
           <li><T zh="交付可离线编辑的 HTML：在无缓存的浏览器里断网打开实际交付的单个 HTML，分别验证能播放和能编辑。在线预览不算验收。" en="Editable offline HTML: in a clean browser with networking disabled, open the actual single HTML file. Verify playback and editing separately; a hosted preview is not an offline check." /></li>
         </ol>
       </section>}
+      {category.slug === "app-store-account-tools" && <AppStoreAccountGuide />}
       <GitHubFreshness/>
       {guide && <p class="mt-4"><GuideLink path={guide.path} title={guide.title} /></p>}
       <AiComparisonGuide slug={category.slug}/>
