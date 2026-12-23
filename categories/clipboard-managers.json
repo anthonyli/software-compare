@@ -188,6 +188,179 @@
         "https://github.com/sabrogden/Ditto/blob/81a667c790f5a6c9b6b63f187eb75e79bf159670/src/QPasteWnd.cpp"
       ],
       "collected_at": "2026-11-15"
+    },
+    {
+      "github_url": null,
+      "open_source": false,
+      "license": "Proprietary",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "id": "paste-app",
+      "name": "Paste",
+      "official_url": "https://pasteapp.io/",
+      "platforms": [
+        "macOS",
+        "iOS",
+        "iPadOS"
+      ],
+      "pricing_model": "订阅或买断",
+      "price_summary": "官网个人版每月 US$3.99、每年 US$29.99 或 US$89.99 买断（含未来更新）；美国 App Store 同价，家庭版 US$59.99/年最多 6 人。官网价格未含税，各地区可能不同。",
+      "prices": [
+        {
+          "plan": "个人月付",
+          "price": "3.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "官网及美国 App Store"
+        },
+        {
+          "plan": "个人年付",
+          "price": "29.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "按年一次支付"
+        },
+        {
+          "plan": "个人买断",
+          "price": "89.99",
+          "currency": "USD",
+          "period": "once",
+          "note": "含后续更新；同一 Apple 账户的 Mac、iPhone、iPad"
+        },
+        {
+          "plan": "家庭年付（美国商店）",
+          "price": "59.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "最多 6 人，仅 App Store"
+        }
+      ],
+      "summary": "Apple 多端的可视化剪贴板历史与收藏板，支持筛选、快速粘贴、iCloud 同步和主动连接 AI 工具。",
+      "free_tier_limits": "官网 Mac 版全功能试用 7 天，无需信用卡，不会自动扣款；首次 App Store 订阅试用也是 7 天，如不购买需至少提前 24 小时取消自动续订。试用到期后历史保留，继续使用需付费。美国商店要求 macOS 14、iOS/iPadOS 26 或更高。Mac 后台记录，iPhone 普通后台无法监听，需通过打开应用、分享扩展或键盘保存；快速复制多项可能只保留最后一项。厂家称历史存于设备和可选的私人 iCloud；不保证识别所有密码。使用共享收藏板或 MCP 时，应核对访问对象、范围及 AI 服务的数据处理政策。",
+      "features": {
+        "history_search": {
+          "value": "yes",
+          "note": "可按来源应用、设备、日期与内容类型筛选历史。"
+        },
+        "rich_clipboard": {
+          "value": "yes",
+          "note": "支持文字、链接、图片与文件等；移动端捕获方式受系统限制。"
+        },
+        "organization": {
+          "value": "yes",
+          "note": "收藏板可固定常用项目，另有共享收藏板及访问控制。"
+        },
+        "hotkeys": {
+          "value": "yes",
+          "note": "Mac 快捷键打开历史并粘贴；自动粘贴需相应系统权限。"
+        },
+        "ignore_rules": {
+          "value": "yes",
+          "note": "可排除应用、暂停捕获及忽略可识别的敏感内容，旧历史需另行删除；不保证过滤所有秘密。"
+        },
+        "scripting": {
+          "value": "yes",
+          "note": "支持 Siri 快捷指令及 Mac MCP；连接后 AI 工具可读取历史及管理收藏板。请保管访问令牌，连接的工具可能向模型服务传送内容。"
+        },
+        "cross_device": {
+          "value": "yes",
+          "note": "可选 iCloud 同步，需各设备同一 Apple 账户；不等于 iOS 始终后台捕获。"
+        }
+      },
+      "sources": [
+        "https://pasteapp.io/pricing",
+        "https://pasteapp.io/help/choose-a-plan",
+        "https://pasteapp.io/help/what-paste-captures",
+        "https://pasteapp.io/help/paste-on-mac",
+        "https://pasteapp.io/help/clipboard-history-on-iphone",
+        "https://pasteapp.io/help/exclude-apps",
+        "https://pasteapp.io/help/paste-mcp",
+        "https://apps.apple.com/us/app/paste-limitless-clipboard/id967805235"
+      ]
+    },
+    {
+      "github_url": null,
+      "open_source": false,
+      "license": "Proprietary",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "id": "pastepal",
+      "name": "PastePal",
+      "official_url": "https://indiegoodies.com/pastepal",
+      "platforms": [
+        "macOS",
+        "iOS",
+        "iPadOS"
+      ],
+      "pricing_model": "免费增值，买断",
+      "price_summary": "美国 App Store Pro US$14.99 一次性，Mac、iPhone、iPad 通用购买并支持家庭共享；官网独立 Mac 版同为 US$14.99，但不含移动版和 iCloud 同步。无订阅，地区价格另核。",
+      "prices": [
+        {
+          "plan": "App Store Pro（美国商店）",
+          "price": "14.99",
+          "currency": "USD",
+          "period": "once",
+          "note": "同一 Apple 账户多端使用，支持家庭共享"
+        },
+        {
+          "plan": "官网独立 Mac 版",
+          "price": "14.99",
+          "currency": "USD",
+          "period": "once",
+          "note": "仅 Mac，不含 iCloud 同步或移动版"
+        }
+      ],
+      "summary": "剪贴板记录、集合、图片文字搜索、侧边窗口和顺序粘贴，适合偏好一次性付费的 Apple 多端用户。",
+      "free_tier_limits": "基础版可记录历史、搜索、管理集合、导入导出、识别图片中文字；无限复制粘贴、高级允许/忽略规则、同步、区域取字、变换和附近设备分享需 Pro，免费粘贴次数上限未获明确说明。手动开启 3 天全功能试用，到期回到免费模式，不会自动订阅。美国商店列出 macOS 14、iOS/iPadOS 17 或更高。iOS 普通后台不能监听，需打开应用、可见画中画或扩展；键盘读取剪贴板需完整访问权限。谨慎保存敏感内容；同步及分享的加密范围未独立验证。",
+      "features": {
+        "history_search": {
+          "value": "yes",
+          "note": "免费支持历史记录、搜索及图片文字识别。"
+        },
+        "rich_clipboard": {
+          "value": "yes",
+          "note": "识别文字、链接、图片及文件等；同步范围另有条件。"
+        },
+        "organization": {
+          "value": "yes",
+          "note": "免费集合管理与历史整理，命名或锁定的项目可保留。"
+        },
+        "hotkeys": {
+          "value": "yes",
+          "note": "Mac 可用快捷键和 Quick Mode，自动粘贴需系统权限；不限次数需 Pro。"
+        },
+        "ignore_rules": {
+          "value": "partial",
+          "note": "可暂停记录并排除应用或匹配模式；高级允许/忽略规则需 Pro，不保证识别全部敏感内容。"
+        },
+        "scripting": {
+          "value": "yes",
+          "note": "Pro 支持 JavaScript 自定义变换；App Store 更新说明另列 MCP 搜索、新建及编辑条目和集合管理，MCP 付费档与权限粒度未确认。连接 AI 可能将历史传往模型服务。"
+        },
+        "cross_device": {
+          "value": "partial",
+          "note": "App Store Pro 支持同一 iCloud 账户跨端同步；官网独立版不支持，粘贴图片可同步，但从 Finder 拖入的图片文件不在该范围。"
+        }
+      },
+      "sources": [
+        "https://indiegoodies.com/pastepal",
+        "https://docs.indiegoodies.com/pastepal/purchase",
+        "https://docs.indiegoodies.com/pastepal/faq",
+        "https://docs.indiegoodies.com/pastepal/standalone",
+        "https://docs.indiegoodies.com/pastepal/icloud-sync",
+        "https://docs.indiegoodies.com/pastepal/iOS/background-monitoring",
+        "https://docs.indiegoodies.com/pastepal/Mac/settings",
+        "https://docs.indiegoodies.com/pastepal/Mac/permissions",
+        "https://apps.apple.com/us/app/clipboard-manager-pastepal/id1503446680?platform=mac"
+      ]
     }
   ]
 }
