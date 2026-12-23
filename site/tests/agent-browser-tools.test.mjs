@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const root=new URL('../../',import.meta.url);
 const c=JSON.parse(fs.readFileSync(new URL('categories/agent-browser-tools.json',root)));
-const en=JSON.parse(fs.readFileSync(new URL('site/src/i18n/content-en.json',root)));
+const en={...JSON.parse(fs.readFileSync(new URL('site/src/i18n/content-en.json',root))),...JSON.parse(fs.readFileSync(new URL('site/src/i18n/agent-browser-additions-en.json',root)))};
 const strings=v=>typeof v==='string'?[v]:v&&typeof v==='object'?Object.values(v).flatMap(strings):[];
 test('independent agent browser tools have sources, bilingual text and complete features',()=>{
- assert.deepEqual(c.products.map(p=>p.id),['agent-browser','browser-use','stagehand','playwright-mcp']);
- for(const p of c.products){assert.deepEqual(Object.keys(p.features),c.features.map(f=>f.key));assert(p.sources.length>=3);assert.equal(p.collected_at,'2026-11-17');assert.equal(p.open_source,true);}
+ assert.deepEqual(c.products.map(p=>p.id),['agent-browser','browser-use','stagehand','playwright-mcp','chrome-devtools-mcp','skyvern']);
+ for(const p of c.products){assert.deepEqual(Object.keys(p.features),c.features.map(f=>f.key));assert(p.sources.length>=3);assert.equal(p.collected_at,['chrome-devtools-mcp','skyvern'].includes(p.id)?'2026-12-24':'2026-11-17');assert.equal(p.open_source,true);}
  for(const s of strings(c).filter(s=>/[\u4e00-\u9fff]/.test(s)))assert(en[s],s);
  const config=fs.readFileSync(new URL('site/src/config.ts',root),'utf8');assert.match(config,/"database-clients", "api-clients", "agent-browser-tools"/);
 });
@@ -25,4 +25,15 @@ test('category renders boundaries and costs rather than only capability badges',
  assert.match(source,/const showContext = .*category.slug === "agent-browser-tools"/);
  assert.match(source,/data-agent-browser-notes/);
  assert.match(source,/category.slug === "agent-browser-tools" \|\| category.slug === "browsers"\) && <p[^>]*><T zh=\{p.price_summary\}/);
+});
+
+test('Chrome DevTools pinned licensing and Skyvern self-hosted/cloud costs are distinct',()=>{
+ const chrome=c.products.find(p=>p.id==='chrome-devtools-mcp'),sky=c.products.find(p=>p.id==='skyvern');
+ assert.equal(chrome.license,'BSD-3-Clause');assert.equal(chrome.latest_release,'1.17.0');
+ assert.match(chrome.price_summary,/1.16.0 为 Apache-2.0/);assert.match(chrome.free_tier_limits,/CrUX.*URL/);
+ assert.equal(chrome.features.natural_language.value,'partial');assert.equal(sky.license,'AGPL-3.0');
+ assert.deepEqual(sky.prices.map(x=>x.price),['免费','29','149']);
+ assert.match(sky.free_tier_limits,/14 天试用共 30,000 积分，需合格银行卡/);
+ assert.match(sky.free_tier_limits,/预定订阅日期.*可能到期扣款/);
+ assert.match(sky.free_tier_limits,/遥测含任务起始 URL/);assert.equal(sky.features.structured_snapshot.value,'partial');
 });
