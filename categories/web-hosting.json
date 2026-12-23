@@ -739,14 +739,50 @@
       "open_source": true,
       "license": "Apache-2.0",
       "pricing_model": "免费增值",
-      "prices": [],
+      "prices": [
+        {
+          "plan": "自托管软件",
+          "price": "0",
+          "currency": "USD",
+          "period": null,
+          "note": "无平台订阅费；服务器和基础设施另计。"
+        },
+        {
+          "plan": "Cloud 基础（月付）",
+          "price": "5",
+          "currency": "USD",
+          "period": "month",
+          "note": "每个订阅含 2 台连接服务器。"
+        },
+        {
+          "plan": "Cloud 基础（年付）",
+          "price": "48",
+          "currency": "USD",
+          "period": "year",
+          "note": "含 2 台连接服务器，折合 4 美元/月。"
+        },
+        {
+          "plan": "Cloud 额外服务器（月付）",
+          "price": "3",
+          "currency": "USD",
+          "period": "month",
+          "note": "基础额度之外，每多一台连接服务器的附加费用。"
+        },
+        {
+          "plan": "Cloud 额外服务器（年付）",
+          "price": "32.40",
+          "currency": "USD",
+          "period": "year",
+          "note": "每台额外服务器折合 2.70 美元/月，不是基础价的八折。"
+        }
+      ],
       "github_stars": 67957,
       "latest_release": "v4.7.10",
       "latest_release_date": "2026-11-29",
       "collected_at": "2026-12-07",
       "summary": "在自己的 Linux 服务器上部署网站、应用、数据库与服务。Coolify Cloud 只托管管理面，不提供运行应用的服务器。",
-      "price_summary": "自托管软件免费，服务器费用另计。Cloud 月付 5 美元包含 2 台连接服务器，每多一台加 3 美元/月。年付页面标注八折，结算金额未确认。",
-      "free_tier_limits": "自托管无平台订阅费，使用自己的服务器和资源。Cloud 只负责备份自身管理面，不自动备份你的应用、数据库或数据卷。未开户、绑卡、部署或实测。",
+      "price_summary": "自托管软件免费，服务器费用另计。Cloud 月付 5 美元包含 2 台连接服务器，每多一台加 3 美元/月。年付基础 48 美元/年（含 2 台），额外每台 32.40 美元/年；按公示价 3 台共 80.40 美元/年。基础年付优惠 20%，额外服务器年付优惠 10%；实际结算金额未确认。",
+      "free_tier_limits": "自托管无平台订阅费，使用自己的服务器和资源。Cloud 目前无试用；每个独立团队需单独订阅，团队成员不限。Cloud 只负责备份自身管理面，不自动备份你的应用、数据库或数据卷。未开户、绑卡、部署或实测。",
       "features": {
         "static_hosting": {
           "value": "yes",
@@ -776,13 +812,15 @@
       "sources": [
         "https://coolify.io/pricing",
         "https://coolify.io/docs/core/selfhosted-cloud-comparison",
+        "https://coolify.io/docs/start-with-cloud",
         "https://coolify.io/docs/core/backup-and-recovery/instance-backup",
         "https://coolify.io/docs/applications/builds/static",
         "https://coolify.io/docs/core/build-deployment-model",
         "https://coolify.io/docs/start-with-self-hosted",
         "https://github.com/coollabsio/coolify/releases/tag/v4.7.10",
         "https://github.com/coollabsio/coolify"
-      ]
+      ],
+      "verified_at": "2026-12-23"
     },
     {
       "id": "google-ai-studio-starter-tier",
