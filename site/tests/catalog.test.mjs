@@ -7,7 +7,7 @@ const categories = [...read('data.json').categories, ...fs.readdirSync(new URL('
 const added = ['ai-assistants','image-editors','vector-graphics','photo-management','desktop-publishing','ai-coding','ai-image-workflows','animation-3d','animation-2d','compositing','database-clients','api-clients','audio-recorders','transcription-tools','fitness-training','cycling-tools','outdoor-navigation','file-backup','cross-border-transfers'];
 const slug = c => c.category_slug || c.id;
 const config = fs.readFileSync(new URL('site/src/config.ts', root), 'utf8');
-const translations = { ...read('site/src/i18n/transcription-tools-en.json'), ...read('site/src/i18n/content-en.json'), ...read('site/src/i18n/public-content-en.json'), ...read('site/src/i18n/catalog-license-notes-en.json'), ...read('site/src/i18n/file-backup-en.json'), ...read('site/src/i18n/cycling-tools-en.json'), ...read('site/src/i18n/fitness-training-en.json'), ...read('site/src/i18n/outdoor-navigation-en.json'), ...read('site/src/i18n/animation-2d-en.json'), ...read('site/src/i18n/database-clients-en.json'), ...read('site/src/i18n/audio-recorders-en.json'), ...read('site/src/i18n/cross-border-transfers-en.json') };
+const translations = { ...read('site/src/i18n/transcription-tools-en.json'), ...read('site/src/i18n/content-en.json'), ...read('site/src/i18n/public-content-en.json'), ...read('site/src/i18n/catalog-license-notes-en.json'), ...read('site/src/i18n/file-backup-en.json'), ...read('site/src/i18n/cycling-tools-en.json'), ...read('site/src/i18n/fitness-training-en.json'), ...read('site/src/i18n/outdoor-navigation-en.json'), ...read('site/src/i18n/animation-2d-en.json'), ...read('site/src/i18n/database-clients-en.json'), ...read('site/src/i18n/audio-recorders-en.json'), ...read('site/src/i18n/cross-border-transfers-en.json'), ...read('site/src/i18n/remote-desktop-en.json') };
 test('catalog category and product routes are unique', () => {
  assert.equal(new Set(categories.map(slug)).size, categories.length);
  for (const c of categories) {
@@ -263,4 +263,15 @@ test('cross-border account pricing stays distinct from payment gateways and merc
  assert.equal(payoneer.prices[0].period, 'year');
  assert.equal(airwallex.features.cn_personal.value, 'no');
  assert.match(airwallex.free_tier_limits, /仅适用于非中国主体/);
+});
+
+test('NoMachine v10 distinguishes paid remote hosts from free clients and legacy v9', () => {
+ const p = categories.find(c => slug(c) === 'remote-desktop').products.find(p => p.id === 'nomachine');
+ assert.equal(p.pricing_model, '订阅');
+ assert.equal(p.verified_at, '2026-12-23');
+ assert.deepEqual(p.prices.map(({price,currency,period}) => [price,currency,period]), [['24.50','USD','year'],['44.50','USD','year']]);
+ assert.match(p.free_tier_limits, /v10 服务端无长期免费档.*14 天试用.*v9.*免费安装可继续使用.*移动客户端免费.*Machine ID.*单独订阅/);
+ assert.equal(p.features.free_for_commercial.value, 'no');
+ assert(p.sources.includes('https://kb.nomachine.com/AR03P00972'));
+ for (const s of [p.price_summary,p.free_tier_limits,p.summary,p.prices[0].note,p.prices[1].plan,p.prices[1].note,p.features.free_for_commercial.note]) assert(translations[s], s);
 });

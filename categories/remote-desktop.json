@@ -1187,30 +1187,30 @@
       ],
       "open_source": false,
       "license": "专有软件",
-      "pricing_model": "免费增值",
-      "price_summary": "官网区分 Everybody（含 Personal Edition）与企业产品（Enterprise Desktop、Terminal Server、Cloud Server 等）。个人版可免费下载；企业订阅价本轮未从首页提取到具体金额。页面提到个人使用也可免费（并有试用或使用限制相关表述，需看购买页）。",
+      "pricing_model": "订阅",
+      "price_summary": "NoMachine 10 已停止原免费服务端版本。Personal Edition 官方标价 24.50 美元/台被控机器/年，支持个人及商用；Enterprise Desktop 官方起价 44.50 美元/台/年。按年订阅，实际结账未验证。",
       "prices": [
         {
           "plan": "NoMachine Personal Edition",
-          "price": "未知",
-          "currency": null,
-          "period": null,
-          "note": "可免费下载；是否完全无限制免费需看官方许可，本轮未打开购买页读出金额或限制全文"
+          "price": "24.50",
+          "currency": "USD",
+          "period": "year",
+          "note": "单台被控主机；1 路桌面连接、同客户端 4 路终端连接。官方购买页标价，页面提示暂未开放在线购买，未实购。"
         },
         {
-          "plan": "企业产品线",
-          "price": "未知",
-          "currency": null,
-          "period": null,
-          "note": "产品众多，首页未给出统一标价"
+          "plan": "Enterprise Desktop（起价）",
+          "price": "44.50",
+          "currency": "USD",
+          "period": "year",
+          "note": "单台被控主机；其他企业产品按具体产品和许可计费。"
         }
       ],
-      "free_tier_limits": "个人版可免费使用的具体连接数/时间限制未在首页摘录中完整确认",
+      "free_tier_limits": "v10 服务端无长期免费档；创建账号可申请 14 天试用，是否需绑卡未核实。已有 v9 或更早的免费安装可继续使用。NoMachine Player 与移动客户端免费；IP 连接已激活的被控端无需 Network 订阅，使用 Machine ID 经 Network 连接则需单独订阅。",
       "github_stars": null,
       "latest_release": null,
       "latest_release_date": null,
       "latest_release_date_note": "专有软件，本轮未记录客户端版本号",
-      "summary": "以高画质远程桌面著称的商业软件，个人版可下载使用，企业版按产品线收费，具体价未在本轮核实。",
+      "summary": "高画质远程桌面商业软件。NoMachine 10 的 Personal Edition 取代旧免费服务端；免费客户端不等于被控端免费。企业产品按功能和许可收费。",
       "features": {
         "unattended_access": {
           "value": "unknown"
@@ -1242,7 +1242,8 @@
           "note": "产品导航含 NoMachine for Mobile"
         },
         "free_for_commercial": {
-          "value": "no"
+          "value": "no",
+          "note": "v10 Personal Edition 允许商用，但须付费或在有效试用范围内使用。"
         },
         "session_recording": {
           "value": "unknown",
@@ -1254,11 +1255,18 @@
         }
       },
       "sources": [
-        "https://www.nomachine.com/"
+        "https://www.nomachine.com/",
+        "https://kb.nomachine.com/AR03P00972",
+        "https://kb.nomachine.com/AR08X01390",
+        "https://www.nomachine.com/everybody",
+        "https://www.nomachine.com/everybody/compare-features",
+        "https://store.nomachine.com/product/personal-edition-subscription/?products=personal-edition",
+        "https://www.nomachine.com/support/faq"
       ],
       "archived": false,
       "last_push_at": null,
-      "maintenance_status": "活跃"
+      "maintenance_status": "活跃",
+      "verified_at": "2026-12-23"
     },
     {
       "id": "uu-remote",

@@ -64,3 +64,21 @@ test('screen recorder detail pages distinguish annual billing, FocuSee 2.x acces
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await expect(main).toContainText('links remain public for 90 days');
 });
+
+test('NoMachine v10 is a subscription despite free client software', async ({ page }) => {
+  await page.goto('/c/remote-desktop/');
+  const row = page.locator('#matrix [data-product-id="nomachine"]');
+  await expect(row).toContainText('$24.50');
+  await expect(row).not.toContainText('免费增值');
+  await page.goto('/p/remote-desktop/nomachine/');
+  const main = page.locator('main');
+  await expect(main).toContainText('v10 服务端无长期免费档');
+  await expect(main).toContainText('14 天试用');
+  await expect(main).toContainText('v9 或更早的免费安装可继续使用');
+  await expect(main.getByRole('row').filter({hasText:'NoMachine Personal Edition'})).toContainText('$24.50');
+  await page.getByRole('button', {name: 'EN', exact: true}).click();
+  await expect(main).toContainText('No permanent free server tier in v10');
+  await expect(main).toContainText('Existing free v9 or earlier installations may continue to be used');
+  await expect(main).toContainText('requires a separate subscription');
+  await expect(main.getByRole('row').filter({hasText:'Enterprise Desktop (starting price)'})).toContainText('$44.50');
+});
