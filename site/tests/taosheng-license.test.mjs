@@ -9,7 +9,9 @@ test("TaoSheng separates current source-available license from historical MIT", 
   const en = JSON.parse(read("../src/i18n/taosheng-license-en.json"));
   assert.equal(p.open_source, false);
   assert.equal(p.license, "FSL-1.1-MIT");
-  assert.equal(p.latest_release, "v0.8.2");
+  assert.equal(p.latest_release, "v0.9.0");
+  assert.equal(p.latest_release_date, "2026-12-23");
+  assert.ok(p.sources.includes("https://github.com/0xCoach/TaoSheng/blob/v0.9.0/LICENSE.md"));
   assert.match(p.price_summary, /v0\.3\.1 及之前为 MIT/);
   assert.match(p.price_summary, /满两年/);
   assert.match(p.price_summary, /竞争性用途/);

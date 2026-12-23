@@ -37,18 +37,19 @@
       "official_url": "https://github.com/0xCoach/TaoSheng",
       "github_url": "https://github.com/0xCoach/TaoSheng",
       "platforms": [
-        "Android"
+        "Android",
+        "iOS"
       ],
       "open_source": false,
       "license": "FSL-1.1-MIT",
       "pricing_model": "源码可见；模型服务另计",
-      "summary": "安卓语音生活记录助手：持续收音、转写和声纹区分，整理待办并按原话检索记忆。",
-      "price_summary": "已核对 v0.8.2：v0.3.1 及之前为 MIT；此后各版本先用 FSL-1.1-MIT，发布满两年后额外获得 MIT 许可。FSL 限制竞争性用途，不等于禁止一切商业使用。云转写、大模型、存储和推送服务可能另收费，第三方模型与组件许可另核。",
+      "summary": "手机端语音生活记录助手。以下主要功能为 Android 版：持续收音、转写、声纹区分、整理待办与问答；iPhone 版为 iOS 26+ 开放测试，功能不完全相同。",
+      "price_summary": "Android v0.9.0 的仓库许可为 FSL-1.1-MIT：v0.3.1 及之前为 MIT；此后各版本先用 FSL-1.1-MIT，发布满两年后额外获得 MIT 许可。FSL 限制竞争性用途，不等于禁止一切商业使用；iOS 测试版许可未核实。云转写、大模型、存储和推送可能另收费。智能体连接仅供有效期内的官方服务会员或体验点用户使用，此连接不额外扣点，具体套餐价格未核实。",
       "prices": [],
-      "free_tier_limits": "需 Android 10+、arm64；不是原生 Mac 应用。早期验证版，后台稳定性依机型。支持本地 SenseVoice 与局域网模型，但云转写/LLM、推送和云备份会发送所需数据；不能概括为任何配置都不出设备。录音前告知并取得所需同意，核对保存期限；未实测。",
+      "free_tier_limits": "Android 10+、arm64；iPhone 需 iOS 26+ 且仅测试版，不是原生 Mac 应用。Android 后台稳定性依机型，iOS 功能与测试资格以官方为准。支持本地 SenseVoice 与局域网模型；云转写/LLM、推送、云备份及可选智能体连接涉及数据传输，不能概括为任何配置都不出设备。录音前告知并取得所需同意，核对保存期限；未实测。",
       "github_stars": null,
-      "latest_release": "v0.8.2",
-      "latest_release_date": "2026-12-06 11:40",
+      "latest_release": "v0.9.0",
+      "latest_release_date": "2026-12-23",
       "maintenance_status": null,
       "features": {
         "continuous_audio": {
@@ -73,7 +74,7 @@
         },
         "agent_integration": {
           "value": "yes",
-          "note": "Markdown/JSON 推送与自定义 Webhook"
+          "note": "Android 支持 Markdown/JSON 推送与自定义 Webhook。v0.9.0 新增官方智能体连接：记录加密后由官方中继，开发者称不保留内容；最多 5 个智能体，首次默认同步近 3 个月，可调范围。读取新记录需手动开放 30 分钟；原话默认不共享，位置、睡眠和屏幕时间可关闭；该连接不发送原录音、声纹或问问聊天。提示词含解密密钥，仅给可信智能体。未核实 MCP 协议支持。"
         }
       },
       "sources": [
@@ -81,7 +82,10 @@
         "https://github.com/0xCoach/TaoSheng/releases/tag/v0.8.2",
         "https://github.com/0xCoach/TaoSheng/blob/c1f25f2cb1eaf63cccb14c15f977e39210e60b0b/LICENSE.md",
         "https://github.com/0xCoach/TaoSheng/blob/c1f25f2cb1eaf63cccb14c15f977e39210e60b0b/NOTICE.md",
-        "https://github.com/0xCoach/TaoSheng/blob/main/README.md"
+        "https://github.com/0xCoach/TaoSheng/blob/main/README.md",
+        "https://github.com/0xCoach/TaoSheng/releases/tag/v0.9.0",
+        "https://github.com/0xCoach/TaoSheng/blob/v0.9.0/LICENSE.md",
+        "https://github.com/0xCoach/TaoSheng/blob/v0.9.0/NOTICE.md"
       ],
       "collected_at": "2026-11-14"
     },
