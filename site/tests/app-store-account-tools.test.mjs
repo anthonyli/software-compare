@@ -63,3 +63,15 @@ test('shows Apple’s iPhone and iPad account-switching steps separately from Ma
   assert.match(catalog.notes, /iPhone／iPad.*媒体与购买项目.*不用退出 iCloud.*不用迁移购买项目.*StoreSwitch 只支持 Mac.*不代表能下载/);
   assert.match(translations[catalog.notes], /iPhone or iPad.*Media & Purchases.*sign out of iCloud or migrate purchases.*StoreSwitch is Mac-only.*Browsing another storefront does not change your system sign-in/);
 });
+
+test('NVDAppleIDDownload distinguishes component licenses and partial source availability from free pricing', () => {
+  const p = byId['nvd-apple-id-download'];
+  assert.equal(p.open_source, false);
+  assert.equal(p.source_availability, 'partial');
+  assert.equal(p.pricing_model, '完全免费');
+  assert.match(p.license, /MIT（原 Asspp）.*GPL-3\.0（签名模块）.*GPL-2\.0-or-later（iPadn 登录与商店核心）.*SAPRuntime.*完整授权尚未确认/);
+  assert.match(translations[p.license], /MIT \(original Asspp\).*GPL-3\.0 \(signing module\).*GPL-2\.0-or-later \(iPadn sign-in and store core\).*SAPRuntime.*unconfirmed/);
+  assert.match(translations[p.price_summary], /tool is free.*Some code is open source.*not established/);
+  assert.ok(p.sources.includes('https://github.com/nvd29u1/NVDAppleIDDownload/blob/v3.0.7/LICENSES.md'));
+  assert.match(p.free_tier_limits, /妥善保管个人签名证书/);
+});
