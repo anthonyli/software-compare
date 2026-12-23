@@ -629,3 +629,7 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 - [gpslogger](https://github.com/mendhak/gpslogger/blob/9d31dcd2f11f8b9c996bc295fa41cf2ede177723/gpslogger/src/main/res/mipmap-xhdpi/gpsloggericon3.png)：mendhak, GPLv2。来源、许可与转换说明见 `site/public/licenses/product-logos/gpslogger/`。
 
 仅指认对应产品。展示用无损 WebP 已在浅底 24 px 预览核对，不调整页面布局或站标占位。
+
+### 2026-12-23 健身工具
+
+- [FitNotes 2](https://www.getfitnotes.com/)（`fitnotes-2`）：采用官网指向的[媒体包](https://impresskit.net/4f7ab21e-bc6a-4e0c-866c-1657bb8c844e/files)内专用 Logo PNG，保持原比例与颜色，转换为最长边 96 px 的无损 WebP；与 James Gay 的 Android FitNotes（`fitnotes`）分开。原稿哈希、用途、转换说明见 `site/public/licenses/product-logos/fitnotes-2.txt`。仅用于独立软件对比指认，不暗示合作或背书。

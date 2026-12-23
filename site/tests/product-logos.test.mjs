@@ -76,3 +76,14 @@ test('the 2026-12-17 software batch uses local WebP marks', () => {
     assert.ok(notice.includes(sources[id]), id);
   }
 });
+
+test('FitNotes 2 has a distinct local iOS product logo and media source', () => {
+  const ids = read('categories/fitness-training.json').products.map(p => p.id);
+  assert.ok(ids.includes('fitnotes-2') && ids.includes('fitnotes'));
+  assert.equal(sources['fitnotes-2'], 'https://impresskit.net/file-download/6e00fb32-23f2-4979-8b09-3cd13121466a');
+  assert.notEqual(sources['fitnotes'], sources['fitnotes-2']);
+  const logo = readFileSync(new URL('fitnotes-2.webp', assetDir));
+  assert.equal(createHash('sha256').update(logo).digest('hex'), '2e21c77466e4e59987d8ee236d581c41f732493d1bc1e08b101820b702591287');
+  const notice = readFileSync(new URL('site/public/licenses/product-logos/fitnotes-2.txt', root), 'utf8');
+  assert.ok(notice.includes(sources['fitnotes-2']));
+});
