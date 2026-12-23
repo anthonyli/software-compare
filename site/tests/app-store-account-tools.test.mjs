@@ -75,3 +75,12 @@ test('NVDAppleIDDownload distinguishes component licenses and partial source ava
   assert.ok(p.sources.includes('https://github.com/nvd29u1/NVDAppleIDDownload/blob/v3.0.7/LICENSES.md'));
   assert.match(p.free_tier_limits, /妥善保管个人签名证书/);
 });
+
+
+test('Japanese alternative iPhone marketplaces do not switch the Apple account', () => {
+  const guide = read('../src/components/AppStoreAccountGuide.astro');
+  assert.match(guide, /data-japan-marketplace-note[\s\S]*?不切换系统 App Store 登录.*日区 Apple 账户、实际位于日本.*iPhone（iOS 26\.2/);
+  assert.match(guide, /do not switch the system App Store sign-in.*Japanese Apple Account region, physical presence in Japan.*iPhone running iOS 26\.2/);
+  assert.match(guide, /https:\/\/support\.apple\.com\/ja-jp\/118110/);
+  assert.match(guide, /https:\/\/developer\.apple\.com\/documentation\/marketplacekit\/participating-in-alternative-distribution-for-specific-regions\//);
+});
