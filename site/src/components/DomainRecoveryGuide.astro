@@ -7,6 +7,9 @@ const fees = [
   { id: 'namecheap', name: 'Namecheap', zh: 'USD 89.98 含续费；价目表另标注 USD 0.20 ICANN 费用。', en: 'USD 89.98 includes renewal; the price table separately flags a USD 0.20 ICANN fee.', url: 'https://www.namecheap.com/domains/redemption-pricing/' },
   { id: 'tencent', name: 'Tencent Cloud', zh: '中国站标价 CNY 1,000；是否包含续费未核实。', en: 'CNY 1,000 on the China price list; renewal inclusion not verified.', url: 'https://buy.cloud.tencent.com/domain/price' },
   { id: 'aliyun', name: 'Alibaba Cloud', zh: '中国站公开表价 CNY 1,200，含一年续费。', en: 'CNY 1,200 on the public China price list, including one year of renewal.', url: 'https://wanwang.aliyun.com/help/price.html', guide: 'https://help.aliyun.com/zh/dws/user-guide/redeem-a-domain-name' },
+  { id: 'spaceship', name: 'Spaceship', zh: 'USD 41.40，另付普通续费。', en: 'USD 41.40 plus the normal renewal fee.', url: 'https://www.spaceship.com/domains/redemption-pricing/' },
+  { id: 'dynadot', name: 'Dynadot', zh: 'USD 100.92，含一年续费；是否仍可恢复取决于域名状态。', en: 'USD 100.92 including one year of renewal; restoration depends on domain status.', url: 'https://www.dynadot.com/domain/com', guide: 'https://www.dynadot.com/help/question/what-is-a-restore' },
+  { id: 'namesilo', name: 'NameSilo', zh: '当前 .com 恢复总价未核实；拍卖未成交才可能恢复，是否含续费需核对。', en: 'Current .com restoration total unverified; recovery is possible only if unsold at auction, and renewal inclusion must be confirmed.', url: 'https://www.namesilo.com/support/v2/articles/policies/expiration-process' },
   { id: 'cloudflare', name: 'Cloudflare', zh: '金额未核实；可能在续费之外收取恢复费。', en: 'Amount not verified; a restoration fee may apply in addition to renewal.', url: 'https://developers.cloudflare.com/registrar/faq/' },
 ];
 ---
@@ -32,7 +35,7 @@ const fees = [
     ))}
   </dl>
   <p class="mt-3 text-xs text-muted">
-    <T zh="核对于 2026-11-25。仅比较普通非溢价 .com 赎回，不适用其他后缀；实际状态和结算金额以注册商为准。"
-       en="Checked 2026-11-25. This comparison covers standard, non-premium .com only. Confirm eligibility and the final amount with the registrar." />
+    <T zh="原五家核对于 2026-11-25；Spaceship、Dynadot、NameSilo 核对于 2026-12-24。仅比较普通非溢价 .com 赎回，不适用其他后缀；实际状态和结算金额以注册商为准。"
+       en="Original five checked 2026-11-25; Spaceship, Dynadot and NameSilo checked 2026-12-24. This comparison covers standard, non-premium .com only. Confirm eligibility and the final amount with the registrar." />
   </p>
 </section>
