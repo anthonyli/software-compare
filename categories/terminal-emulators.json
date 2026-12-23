@@ -464,6 +464,152 @@
         "https://docs.warp.dev/terminal/settings/",
         "https://www.warp.dev/faq"
       ]
+    },
+    {
+      "id": "windows-terminal",
+      "name": "Windows Terminal",
+      "official_url": "https://learn.microsoft.com/en-us/windows/terminal/",
+      "github_url": "https://github.com/microsoft/terminal",
+      "platforms": [
+        "Windows"
+      ],
+      "license": "MIT",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "v1.25.3551.0",
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "summary": "微软开发的 Windows 原生终端模拟器，一处运行 PowerShell、CMD 和已安装的 WSL 等 shell，支持多标签页、独立分屏与 GPU 文字渲染。",
+      "price_summary": "MIT 开源终端本身免费，无需单独订阅或绑卡；操作系统、第三方命令和云服务的费用另计。",
+      "free_tier_limits": "官方 README 要求 Windows 10 2004（build 19041）或更新版本；默认终端接管功能有单独的系统版本要求。Microsoft Store 提供自动更新，官方 GitHub 手动包可供选择，手动包可能需要安装依赖且不会自动更新。当前稳定 v1.25.3551.0 修复此前 AVX 指令集问题，1.26 系列为预览版。WSL 是另行安装的运行环境，不是原生 Linux/macOS 版；Windows 虚拟机的 GPU 可用性与性能未实测。终端历史、设置及运行命令可能涉及敏感信息；未核实遥测行为。",
+      "features": {
+        "terminal_tabs_splits": {
+          "value": "yes",
+          "note": "一个窗口可同时运行不同 shell 的标签页与独立分屏。"
+        },
+        "terminal_fonts_themes": {
+          "value": "yes",
+          "note": "支持配置文件中的字体、字号、配色方案与浅色/深色主题。"
+        },
+        "terminal_gpu": {
+          "value": "yes",
+          "note": "GPU 加速文字渲染；可在 settings.json 中启用 WARP 软件渲染，不保证虚拟机使用 GPU。"
+        },
+        "terminal_lua": {
+          "value": "no",
+          "note": "使用设置界面或 settings.json，并非 Lua 配置。"
+        }
+      },
+      "sources": [
+        "https://github.com/microsoft/terminal",
+        "https://github.com/microsoft/terminal/blob/v1.25.3551.0/LICENSE",
+        "https://github.com/microsoft/terminal/releases/tag/v1.25.3551.0",
+        "https://github.com/microsoft/terminal/releases",
+        "https://learn.microsoft.com/en-us/windows/terminal/",
+        "https://learn.microsoft.com/windows/terminal/install",
+        "https://learn.microsoft.com/windows/terminal/customize-settings/rendering",
+        "https://learn.microsoft.com/windows/terminal/customize-settings/profile-appearance",
+        "https://learn.microsoft.com/windows/terminal/distributions"
+      ]
+    },
+    {
+      "id": "macos-terminal",
+      "name": "macOS Terminal",
+      "official_url": "https://support.apple.com/guide/terminal/welcome/mac",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "license": "专有软件",
+      "open_source": false,
+      "pricing_model": "系统内置",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "summary": "苹果随 macOS 提供的原生终端应用，适合本地 shell、远程连接、脚本和基本多标签页终端工作流。",
+      "price_summary": "随 macOS 提供，无单独购买、订阅或绑卡要求。Apple 专有软件，不等同开源 shell 的许可。",
+      "free_tier_limits": "终端随操作系统提供及更新，不按独立 App Store 产品报价。支持快捷键、多标签页、配置文件、窗口组和 AppleScript 自动化；远程连接需要目标网络和服务。官方快捷键说明 Cmd+D 可分成两个窗格，但没有确认可在同一个标签页内独立运行两个 shell，因此不把分视图算作完整多会话分屏。GPU 文字渲染和具体硬件性能未确认；注意保护 shell 历史、滚动回看和导出内容中的密钥。",
+      "features": {
+        "terminal_tabs_splits": {
+          "value": "partial",
+          "note": "支持独立标签页；Cmd+D 分视图有官方说明，独立 shell 分屏未确认。"
+        },
+        "terminal_fonts_themes": {
+          "value": "yes",
+          "note": "配置文件可调整字体、字形、字号、ANSI 配色、背景与光标。"
+        },
+        "terminal_gpu": {
+          "value": "unknown",
+          "note": "官方使用指南未明确 GPU 加速文字渲染，不能据系统图形加速推断。"
+        },
+        "terminal_lua": {
+          "value": "no",
+          "note": "使用图形设置和配置文件，并可用 AppleScript 自动化，不是 Lua 配置。"
+        }
+      },
+      "sources": [
+        "https://support.apple.com/guide/terminal/welcome/mac",
+        "https://support.apple.com/guide/terminal/keyboard-shortcuts-trmlshtcts/mac",
+        "https://support.apple.com/guide/terminal/trmltxt/mac",
+        "https://support.apple.com/legal/sla/"
+      ]
+    },
+    {
+      "id": "konsole",
+      "name": "Konsole",
+      "official_url": "https://apps.kde.org/konsole/",
+      "github_url": "https://github.com/KDE/konsole",
+      "platforms": [
+        "Linux"
+      ],
+      "license": "GPL-2.0-or-later",
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "github_stars": null,
+      "latest_release": "26.12.0",
+      "latest_release_date": "2026-12-10",
+      "maintenance_status": null,
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "summary": "KDE 的开源 Linux 终端模拟器，支持多标签页、分屏布局、配置文件、书签、搜索和活动监控，适合 Plasma 或其他 Linux 桌面。",
+      "price_summary": "KDE 官方应用页列 GPL-2.0-or-later 许可，免费开源，无需订阅或绑卡；再分发遵守许可证。",
+      "free_tier_limits": "官方稳定版 26.12.0；Linux 可通过发行版包管理器或 Flathub 安装。官网列出的 Windows 与 macOS（Intel/ARM）安装包为 nightly 开发测试版，不作为此条稳定平台。分屏可保存布局，但不保证恢复原有运行进程；向多个会话同步发送输入前应核对目标会话。输出保存、历史与 profile 可能记录敏感信息；未实测 Windows/macOS nightly、GPU 加速或性能。",
+      "features": {
+        "terminal_tabs_splits": {
+          "value": "yes",
+          "note": "支持标签页、左右/上下分屏与保存加载布局，不能把布局恢复等同于进程恢复。"
+        },
+        "terminal_fonts_themes": {
+          "value": "yes",
+          "note": "支持配置文件、字体和颜色方案，各会话可使用不同配置。"
+        },
+        "terminal_gpu": {
+          "value": "unknown",
+          "note": "官方功能说明未确认 GPU 加速文字渲染，不按 Qt 框架推定。"
+        },
+        "terminal_lua": {
+          "value": "no",
+          "note": "使用 KDE 图形设置与 profile 文件，而非 Lua 配置。"
+        }
+      },
+      "sources": [
+        "https://apps.kde.org/konsole/",
+        "https://konsole.kde.org/",
+        "https://invent.kde.org/utilities/konsole",
+        "https://docs.kde.org/stable_kf6/en/konsole/konsole/commandreference.html",
+        "https://kde.org/announcements/gear/21.08.0/",
+        "https://blogs.kde.org/2024/06/11/konsole-layout-automation-part-1/",
+        "https://docs.kde.org/stable_kf6/en/konsole/konsole/commonissues.html"
+      ]
     }
   ]
 }
