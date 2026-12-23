@@ -290,6 +290,86 @@
         "https://docs.pingcap.com/tidbcloud/postgresql-compatibility/",
         "https://docs.pingcap.com/tidbcloud/import-with-psql/"
       ]
+    },
+    {
+      "id": "aiven-postgresql",
+      "name": "Aiven for PostgreSQL",
+      "official_url": "https://aiven.io/postgresql",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "price_summary": "Free 每组织一套实例，单节点 1 CPU、1 GB RAM、1 GB 磁盘，无需信用卡，不是限时试用。Developer 每月 5 美元、8 GB 磁盘；付费按运行小时计费。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "0",
+          "currency": "USD",
+          "period": "月",
+          "note": "一实例；资源固定，不能自动扩容。无单独服务支持或 99.99% SLA。"
+        },
+        {
+          "plan": "Developer",
+          "price": "5",
+          "currency": "USD",
+          "period": "月",
+          "note": "单节点 1 CPU、1 GB RAM、8 GB 磁盘；需主动付费升级。"
+        },
+        {
+          "plan": "Hobbyist",
+          "price": "12",
+          "currency": "USD",
+          "period": "月",
+          "note": "起价；地区与云提供商决定实际报价。"
+        }
+      ],
+      "free_tier_limits": "免费档不限制注册后使用期限，但初始数小时未使用或长期闲置可能停机（后者会先通知），可重新开机；不保证一直在线。不可自选具体云和地区，无 VPC、固定 IP、连接池及服务集成。另有 Agent 先建后认领模式：未认领 60 分钟停机，12 小时删除且不可恢复，认领链接最长 30 分钟；须本人用已验证的对应邮箱和有管理员权限、额度未满的组织认领，认领后继续免费。地区账号资格及免费商用条款未核实；未实际建库。",
+      "summary": "托管原生 PostgreSQL，适合学习、原型和小型应用。支持扩展、监控、日志、磁盘和传输加密；开源数据库引擎不等于云服务本身开源。",
+      "features": {
+        "capacity": {
+          "value": "partial",
+          "note": "每组织一套免费 PostgreSQL 实例，单节点 1 CPU、1 GB RAM、1 GB 磁盘；固定容量，不是月度赠送。"
+        },
+        "reads": {
+          "value": "partial",
+          "note": "按实例资源与连接限制使用，最多 20 个连接，无连接池；官方未列独立按月或按日读行配额，吞吐上限数值未核实。"
+        },
+        "writes": {
+          "value": "partial",
+          "note": "官方未列独立写行配额；磁盘空间不足会触发只读保护，阻止正常写入。需释放空间或主动升级，不自动付费扩容。"
+        },
+        "transfer": {
+          "value": "partial",
+          "note": "Aiven 网络费用包含在方案内，免费档吞吐受限；其他云提供商可能对其侧流量收费，不表示无限带宽。"
+        },
+        "recovery": {
+          "value": "no",
+          "note": "免费档仅单份用于灾难恢复的备份，不支持任意时间点恢复（PITR）或向免费档分叉恢复。可自行导出逻辑备份。"
+        },
+        "card_required": {
+          "value": "no",
+          "note": "免费开户和认领均无需支付方式；主动升级付费方案才需添加支付方式。"
+        }
+      },
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "sources": [
+        "https://aiven.io/docs/products/postgresql/concepts/pg-free-tier",
+        "https://aiven.io/pricing/postgresql",
+        "https://aiven.io/docs/platform/concepts/service-pricing",
+        "https://aiven.io/free-tier",
+        "https://aiven.io/free-postgresql-database",
+        "https://aiven.io/docs/products/postgresql/howto/prevent-full-disk",
+        "https://aiven.io/docs/platform/concepts/service_backups",
+        "https://aiven.io/docs/ai-features/claimable-postgresql"
+      ]
     }
   ]
 }
