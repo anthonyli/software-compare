@@ -7,6 +7,9 @@ test('iPhone alternatives and the scoped App Storm review work in both languages
     const list = page.locator(width === 390 ? '#card-list' : '#matrix');
     await page.locator('[data-lang="zh-CN"]').click();
     await expect(list.getByText('iPhone 图形界面', {exact:true}).first()).toBeVisible();
+    const guide = page.locator('#iphone-accounts');
+    await expect(guide.getByRole('link', {name:'App Storm'})).toHaveAttribute('href', '/p/app-store-account-tools/appstorm/');
+    await expect(guide.getByRole('link', {name:'Asspp (xuniv)'})).toHaveAttribute('href', '/p/app-store-account-tools/asspp-xuniv/');
     const review = page.locator('#appstorm-privacy');
     await review.locator('summary').click();
     await expect(review.getByText(/未做真机抓包/)).toBeVisible();
