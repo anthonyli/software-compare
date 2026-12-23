@@ -31,8 +31,21 @@ function tags(page, name) {
 }
 
 test("sitemap index covers every indexable page exactly once at its canonical address", () => {
-  assert.ok(maps.includes(origin + "/sitemap-0.xml"));
+  assert.ok(!maps.includes(origin + "/sitemap-0.xml"));
+  assert.equal(read("sitemap-0.xml"), read("sitemap-index.xml"));
+  assert.ok(maps.includes(origin + "/sitemap-pages-0.xml"));
+  assert.ok(maps.includes(origin + "/sitemap-products-0.xml"));
   assert.ok(maps.includes(origin + "/sitemap-guides.xml"));
+  for (const map of maps) {
+    const file = new URL(map).pathname.slice(1);
+    const xml = read(file);
+    assert.match(xml, /<urlset\s/, file);
+    const entries = locations(xml);
+    assert.ok(entries.length > 0 && entries.length <= 500, file);
+    for (const url of entries) {
+      assert.equal(new URL(url).pathname.startsWith("/p/"), file.startsWith("sitemap-products-"), url);
+    }
+  }
   const robots = read("robots.txt").split(/\r?\n/);
   for (const map of ["sitemap-index.xml", "sitemap-guides.xml"]) {
     assert.ok(robots.includes(`Sitemap: ${origin}/${map}`));

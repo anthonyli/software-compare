@@ -9,6 +9,12 @@ const guidePaths = new Set(guidePairs.flatMap(pair => Object.values(pair)));
 export default defineConfig({
   site: siteConfig.siteUrl,
   integrations: [sitemap({
+    // Report catalog entries separately from categories, workflows and navigation.
+    // Bounded files make a failed fetch easy to isolate in Search Console.
+    entryLimit: 500,
+    chunks: {
+      products: item => new URL(item.url).pathname.startsWith("/p/") ? item : undefined,
+    },
     customSitemaps: [new URL("/sitemap-guides.xml", siteConfig.siteUrl).href],
     filter(url) {
       const { pathname } = new URL(url);

@@ -2,6 +2,10 @@ import fs from 'node:fs/promises';
 import { build } from 'esbuild';
 import { adsTxtBody, readAdSenseConfig } from '../src/lib/adsense.mjs';
 
+// Keep existing direct submissions to the old catalog URL working after splitting it.
+// Keep the alias out of the index so every child is a flat URL set.
+await fs.copyFile('dist/sitemap-index.xml', 'dist/sitemap-0.xml');
+
 // Pages advanced mode ships one self-contained Worker for the API endpoints.
 await build({ entryPoints: ['worker/index.js'], outfile: 'dist/_worker.js',
   bundle: true, format: 'esm', platform: 'browser', conditions: ['workerd'],
