@@ -29,6 +29,7 @@ test('file backup exposes its original cover and recovery boundaries', async ({ 
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.goto('/p/file-backup/urbackup/');
     await expect(page.locator('h1')).toContainText('UrBackup');
+    await expect(page.locator('body')).toContainText(lang === 'en' ? 'server version 2.5.39 with important security fixes' : '服务端 2.5.39，包含重要安全修复');
     await expect(page.locator('body')).toContainText(lang === 'en' ? 'automatically encrypted at rest' : '服务器磁盘上自动加密');
     await expect(page.locator('body')).toContainText(lang === 'en' ? 'does not replace a restore drill' : '不代替恢复演练');
     await page.goto('/p/file-backup/restic/');

@@ -95,6 +95,9 @@ test('file backup distinguishes default checks, external scheduling and optional
 test('UrBackup separates centralized backup, disk imaging and encryption in transit', () => {
  const p = categories.find(c => slug(c) === 'file-backup').products.find(p => p.id === 'urbackup');
  assert.equal(p.license, 'AGPL-3.0-or-later');
+ assert.equal(p.latest_release, '2.5.39');
+ assert.match(p.summary, /服务端 2\.5\.39，包含重要安全修复.*不是客户端版本/);
+ assert(p.sources.includes('https://github.com/uroni/urbackup_backend/releases/tag/2.5.39'));
  assert.match(p.summary, /客户端支持 Windows、Linux、macOS；服务端支持 Windows、Linux、FreeBSD/);
  assert.match(p.features.backup_snapshots.note, /Windows.*磁盘镜像.*Linux.*快照配置.*macOS.*不等于整盘镜像/);
  assert.equal(p.features.backup_encryption.value, 'partial');
