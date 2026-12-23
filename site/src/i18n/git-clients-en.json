@@ -20,5 +20,21 @@
   "个人授权": "Personal license",
   "按人授权，可在本人主要使用的多台电脑上使用。": "Per person, across the computers on which they are the primary user.",
   "企业授权": "Business license",
-  "每位用户每年；仅在订阅有效时可用。": "Per user per year; valid only while the subscription is active."
+  "每位用户每年；仅在订阅有效时可用。": "Per user per year; valid only while the subscription is active.",
+  "终端支持分支新建、重命名、删除、切换，以及检查、提交和 amend。": "Terminal supports branch creation, rename, deletion, checkout, inspection, commits and amend.",
+  "可以按文件、差异块或单行暂存、取消暂存与还原。": "Can stage, unstage and revert files, hunks or individual lines.",
+  "v0.28.1 README 将交互 rebase 列为未来 1.0 路线图。": "The v0.28.1 README lists interactive rebase on the future 1.0 roadmap.",
+  "完整内置冲突解决面板未确认，不把查看差异或外部 Git 命令当作该功能。": "A complete built-in conflict resolution panel is unverified; viewing diffs and external Git commands are not counted as that capability.",
+  "支持远端 push/fetch，但托管平台 PR 创建、审阅与合并未确认。": "Supports remote push/fetch, but hosted PR creation, review and merge are unverified.",
+  "使用 Rust 编写的键盘驱动终端 Git 客户端，擅长查看差异、拆分暂存、提交、分支、stash 与历史。": "Keyboard-driven terminal Git client written in Rust, focused on diffs, selective staging, commits, branches, stashes and history.",
+  "MIT 开源，客户端免费，无单独账户、订阅或绑卡；远端托管服务费用另计。": "MIT open-source client is free, with no separate account, subscription or payment card; remote hosting costs are separate.",
+  "此条比较最新正式标签 v0.28.1；项目仍自述 beta，官方提供 Windows、macOS 与 Linux 安装方式，Android Termux 仅为终端环境中的可选安装。交互 rebase 仍列路线图，Git LFS 和 sparse repo 尚不支持，HTTPS 认证需要明确配置 credential.helper。远端访问仍需对应仓库权限；本地日志、命令及提交内容可能含敏感信息。历史基准不代表当前设备性能，未实际安装测试。": "This entry evaluates latest regular release v0.28.1; the project still describes itself as beta. Official installation routes exist for Windows, macOS and Linux; Android Termux is an optional terminal environment. Interactive rebase remains on the roadmap; Git LFS and sparse repositories are unsupported, and HTTPS authentication requires explicit credential.helper configuration. Remote access still requires repository permissions. Local logs, commands and commits may contain sensitive data. Historical benchmarks do not establish current-device performance; installation was not tested.",
+  "默认键位支持从分支引用视图切换分支及从状态视图调用 Git 提交。": "Default bindings support checking out branches from the refs view and invoking Git commit from the status view.",
+  "暂存视图支持按差异块、单行或块内片段选择暂存及取消暂存。": "The stage view supports staging and unstaging hunks, individual lines or parts of hunks.",
+  "手册给出自定义键位调用 git rebase -i 的示例，不等于内置交互式历史编辑面板。": "The manual shows custom key bindings invoking git rebase -i, not a built-in interactive history editor.",
+  "状态视图可调用已配置的外部 git-mergetool，不是内置三栏冲突编辑器。": "The status view can launch the configured external git-mergetool, not a built-in three-pane conflict editor.",
+  "内置托管平台 PR 工作流未确认；自定义外部命令并不等同内置创建、审阅或合并。": "A built-in hosted PR workflow is unverified; custom external commands are not built-in creation, review or merge.",
+  "基于 ncurses 的文字界面 Git 浏览器，支持日志、提交图、blame、差异、暂存与 Git 命令输出浏览。": "Ncurses text-mode Git repository browser with logs, commit graphs, blame, diffs, staging and Git command paging.",
+  "GPL-2.0-or-later 开源客户端免费，无单独订阅或绑卡；再分发须遵守许可证。": "Free GPL-2.0-or-later open-source client with no separate subscription or payment card; redistribution must follow the license.",
+  "需本地 Git，官方安装说明覆盖 macOS、Linux、FreeBSD，Windows 可通过 Git for Windows（Git Bash）或 Cygwin 使用。2.6.1 官方发布说明修复仅影响 2.6.0 的编辑器命令注入问题，建议使用已修复版本。高级工作流通常借助外部 Git 或自定义键位；远端操作仍需服务账号和权限。使用 readline 构建时命令及搜索历史可能持久保存，注意敏感数据；未实际测试各平台性能。": "Requires local Git. Official installation guidance covers macOS, Linux and FreeBSD; Windows via Git for Windows (Git Bash) or Cygwin. Official 2.6.1 release notes fix an editor command injection issue affecting only 2.6.0; use the fixed version. Advanced workflows often use external Git or custom key bindings; remote operations still require service accounts and permissions. Readline-enabled builds can persist command and search history; protect sensitive data. Platform performance was not tested."
 }
