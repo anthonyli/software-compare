@@ -1282,6 +1282,212 @@
       ],
       "maintenance_status": null,
       "collected_at": "2026-12-15"
+    },
+    {
+      "id": "yamap",
+      "name": "YAMAP",
+      "official_url": "https://yamap.com/",
+      "github_url": null,
+      "platforms": [
+        "iOS",
+        "Android",
+        "Web"
+      ],
+      "open_source": false,
+      "license": "未核实完整软件开源许可",
+      "pricing_model": "免费增值",
+      "prices": [
+        {
+          "plan": "Premium 月付",
+          "price": "780",
+          "currency": "JPY",
+          "period": "month",
+          "note": "日本官网公示月付。"
+        },
+        {
+          "plan": "Premium 年付",
+          "price": "5700",
+          "currency": "JPY",
+          "period": "year",
+          "note": "日本官网公示年付总额，网页 Stripe 年付符合条件时另有搜救费用保险。"
+        },
+        {
+          "plan": "单张基础地图租赁",
+          "price": "480",
+          "currency": "JPY",
+          "period": "30 天",
+          "note": "日本区手机 App，免费额度用完后可租符合条件的基础地图。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-23",
+      "verified_at": "2026-12-23",
+      "summary": "面向日本登山的离线 GPS 地图、登山计划与活动日记应用，结合登山路线、地形信息、社区记录和位置分享。",
+      "price_summary": "基础功能免费。日本官网 Premium 月付 ¥780、年付 ¥5,700；用完免费地图下载额度后可在手机 App 租符合条件的基础地图 ¥480/张/30 天。",
+      "free_tier_limits": "免费账号注册后的前 6 个月每自然月可下载 2 张登山地图并同时保存 2 张，第 7 个月起各 1 张；月下载额度按账号计算，同月重新下载同一张不重复计数。Premium 月下载不限，设备同时保存最多 50 张。单张租赁不占免费保存名额，不含偏航提醒、步速或高级地图，需要已登记登录方式。租赁与订阅不等同，日区外价格、实际离线表现和付款条件未核实。位置分享涉及网络及服务；出发前检查地图与电量，另备纸图和指南针。",
+      "features": {
+        "offline_maps": {
+          "value": "yes",
+          "note": "出发前下载登山地图，离线使用 GPS；免费额度和同时保存限制见价格说明。"
+        },
+        "walking_routes": {
+          "value": "yes",
+          "note": "可选登山路线的途经点创建计划；某些高级规划功能及相应权益另计，不等于离线自动算路。"
+        },
+        "cycling_routes": {
+          "value": "unknown",
+          "note": "用于日本徒步登山，未确认独立骑行算路模式。"
+        },
+        "track_recording": {
+          "value": "yes",
+          "note": "可记录活动轨迹并生成活动日记；分享功能和同步依赖服务。"
+        },
+        "gpx_export": {
+          "value": "partial",
+          "note": "自己的活动轨迹可通过电脑网页免费导出；其他用户符合条件的轨迹及登山计划的 GPX 导出需 Premium，计划导出支持手机 App 和网页。15.16.0 起手机支持将外部 GPX 导入登山计划，不等于向活动日记导入或导出。"
+        }
+      },
+      "sources": [
+        "https://yamap.com/premium",
+        "https://help.yamap.com/hc/ja/articles/900004699066",
+        "https://help.yamap.com/hc/ja/articles/4408010569753",
+        "https://apps.apple.com/jp/app/id558780450",
+        "https://help.yamap.com/hc/ja/articles/900000916666",
+        "https://help.yamap.com/hc/ja/articles/29880685840281",
+        "https://help.yamap.com/hc/ja/articles/57375738013337",
+        "https://help.yamap.com/hc/ja/articles/64534019299481",
+        "https://yamap.com/terms"
+      ]
+    },
+    {
+      "id": "yamareco",
+      "name": "Yamareco",
+      "official_url": "https://app.yamare.co/",
+      "github_url": null,
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "未核实完整软件开源许可",
+      "pricing_model": "免费增值",
+      "prices": [
+        {
+          "plan": "Premium 月付",
+          "price": "780",
+          "currency": "JPY",
+          "period": "month",
+          "note": "日本区 iOS 商店公示，自动续订。"
+        },
+        {
+          "plan": "Premium 年付",
+          "price": "4900",
+          "currency": "JPY",
+          "period": "year",
+          "note": "日本官网及 iOS 商店公示年付。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-23",
+      "verified_at": "2026-12-23",
+      "summary": "日本登山地图、计划和山行记录应用，以其他登山者经过的足迹、路线偏离提示及社区记录辅助选线。",
+      "price_summary": "基础免费，官网 Premium 年付 ¥4,900；日本区 iOS 商店另列 ¥780/月。其他地区及 Android 实际购买金额未核实。",
+      "free_tier_limits": "日区 iOS 商店说明访客可同时保存 1 个地图、登录后 2 个，每月下载总数不限，删除不用的缓存可再下载；Premium 取消这个数量限制，受设备容量约束。Android 的访客及登录限制未独立确认。实时位置分享在无信号时会延迟上传，社区足迹不保证当前道路可通行；应核对当地公告并携带备用导航。免费 GPX 下载资格未核实。",
+      "features": {
+        "offline_maps": {
+          "value": "yes",
+          "note": "提前保存日本国土地理院地图与路线资料后可离线查看 GPS 位置。"
+        },
+        "walking_routes": {
+          "value": "yes",
+          "note": "可创建登山计划，参考其他登山记录、预计路线和偏航提示；并非骑行或通用道路导航。"
+        },
+        "cycling_routes": {
+          "value": "unknown",
+          "note": "未确认独立的骑行路线规划功能。"
+        },
+        "track_recording": {
+          "value": "yes",
+          "note": "应用提供 GPS 山行记录，完成后可建立山行记录。"
+        },
+        "gpx_export": {
+          "value": "unknown",
+          "note": "其他导航应用的官方手册提到可导入 Yamareco 的 GPX；现行免费档、他人轨迹与规划路线的导出范围未取得充分官方证据。"
+        }
+      },
+      "sources": [
+        "https://app.yamare.co/",
+        "https://apps.apple.com/jp/app/id1121091790",
+        "https://play.google.com/store/apps/details?gl=jp&hl=ja&id=com.yamareco.memo",
+        "https://geographica.biz/help/track.html"
+      ]
+    },
+    {
+      "id": "geographica",
+      "name": "Geographica",
+      "official_url": "https://geographica.biz/index.html",
+      "github_url": null,
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "未核实完整软件开源许可",
+      "pricing_model": "免费增值",
+      "prices": [
+        {
+          "plan": "iOS 功能限制解除",
+          "price": "2500",
+          "currency": "JPY",
+          "period": "once",
+          "note": "日本区 App Store 公示一次性内购；Android 价格未核实。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-23",
+      "verified_at": "2026-12-23",
+      "summary": "缓存式登山 GPS，预先保存日本地形图或其他支持的地图，可离线查看、记录轨迹，手动连接标记进行路线导航。",
+      "price_summary": "免费下载安装；日区 iOS 功能限制解除 ¥2,500 买断，Android 价格未核实。",
+      "free_tier_limits": "Android 商店发行方说明免费可记录 10 次轨迹，观看一次视频广告可增加 1 次；解锁后不限次数并扩展批量缓存等功能。iOS 当前免费次数未核实，不套用 Android 配额。离线地图仅限已缓存的对应区域和缩放层级，旧缓存可能因期限或容量淘汰；不要把可查看地图等同于离线自动算路。商店数据安全说明含广告、位置等数据收集或共享；非实地测试，请出发前验证地图与设备。",
+      "features": {
+        "offline_maps": {
+          "value": "yes",
+          "note": "显示过的地图瓦片可缓存，需事先确认区域与缩放级别；不是无限永久下载。"
+        },
+        "walking_routes": {
+          "value": "partial",
+          "note": "支持手动连接标记生成路线、轨迹锁定及指引；未确认按登山道路网络自动算路。"
+        },
+        "cycling_routes": {
+          "value": "unknown",
+          "note": "未确认独立骑行算路模式，显示骑行底图不等于骑行路线规划。"
+        },
+        "track_recording": {
+          "value": "yes",
+          "note": "支持 GPS 轨迹记录，Android 免费次数及解锁范围见价格说明。"
+        },
+        "gpx_export": {
+          "value": "yes",
+          "note": "官方轨迹手册说明可选择已记录轨迹导出为 GPX 或 KML；免费档完整导出范围未核实。"
+        }
+      },
+      "sources": [
+        "https://geographica.biz/index.html",
+        "https://geographica.biz/help/map.html",
+        "https://geographica.biz/help/track.html",
+        "https://geographica.biz/help/index.html",
+        "https://apps.apple.com/jp/app/geographica/id887734855",
+        "https://play.google.com/store/apps/details?hl=ja&id=jp.keiziweb.geographica"
+      ]
     }
   ]
 }
