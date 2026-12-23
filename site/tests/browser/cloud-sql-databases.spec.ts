@@ -64,3 +64,23 @@ test('TiDB Starter shows MySQL allowance and PostgreSQL preview boundaries in ea
   }
  }
 });
+
+test('Aiven distinguishes free capacity and irreversible unclaimed deletion',async({page})=>{
+ for(const width of [1280,390]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('/c/cloud-sql-databases/');
+  await expect(page.locator(width===1280?'#matrix':'#card-list').locator('[data-product-id="aiven-postgresql"]')).toBeVisible();
+  await page.goto('/p/cloud-sql-databases/aiven-postgresql/');
+  for(const lang of ['zh-CN','en']){
+   await page.locator(`[data-lang="${lang}"]`).click();
+   const active=lang==='en'?'en':'zh';
+   const rows=page.locator('.feature-row');await expect(rows).toHaveCount(6);
+   await expect(rows.nth(0).locator(`p .t-${active}`)).toContainText(lang==='en'?'1 GB disk':'1 GB 磁盘');
+   await expect(rows.nth(1).locator(`p .t-${active}`)).toContainText(lang==='en'?'20 connections':'20 个连接');
+   await expect(rows.nth(4).locator(`p .t-${active}`)).toContainText(lang==='en'?'disaster recovery only':'单份用于灾难恢复');
+   await expect(rows.nth(5).locator(`p .t-${active}`)).toContainText(lang==='en'?'require no payment method':'无需支付方式');
+   await expect(page.locator(`.t-${active}`).filter({hasText:lang==='en'?'deleted irrecoverably after 12 hours':'12 小时删除且不可恢复'}).first()).toBeVisible();
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  }
+ }
+});
