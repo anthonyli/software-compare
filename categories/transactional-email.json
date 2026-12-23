@@ -461,6 +461,154 @@
         "https://www.twilio.com/docs/sendgrid/ui/sending-email/sender-verification",
         "https://support.sendgrid.com/hc/en-us/articles/35466138799899-Troubleshooting-Maximum-Credits-Exceeded-Errors-After-Upgrade"
       ]
+    },
+    {
+      "id": "mailgun",
+      "name": "Mailgun Send",
+      "official_url": "https://www.mailgun.com/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "price_summary": "提供事务邮件 API 与 SMTP 中继。Free 100 封/日，但未绑卡时能否向不特定真实用户发送存在官方说明差异。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "100 封/日；免卡账户不等于免卡生产发送，详见额度及收件人限制。"
+        },
+        {
+          "plan": "Basic",
+          "price": "15",
+          "currency": "USD",
+          "period": "month",
+          "note": "每月 10,000 封起，无独立日限；超额从每千封 US$1.80 起。"
+        }
+      ],
+      "free_tier_limits": "Free 无需信用卡开通，官方列 1 个自定义发送域名、1 日日志及 Events API 保留、1 个入站路由。另一篇 Authorized Recipients 帮助文档写明未绑卡的 Free 或沙盒域名仅可向已授权收件人发送，沙盒最多 5 个且需收件人验证。与免费域名说明有差异，不能承诺免卡生产发送。账户需验证邮箱和手机，还可能触发商业核验或临时发送限速。额度用尽停止至次日或升级；重置时区未核实。付费计划的试用不是长期免费。US/EU 可选，实际数据保留和收件人隐私需要另行评估；大陆开户资格、当地可达性与保证投递未核实。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "summary": "提供事务邮件 API 与 SMTP 中继。Free 100 封/日，但未绑卡时能否向不特定真实用户发送存在官方说明差异。",
+      "features": {
+        "send": {
+          "value": "yes",
+          "note": "正式 API 与 SMTP 中继支持事务邮件；沙盒不等同生产。"
+        },
+        "quota": {
+          "value": "partial",
+          "note": "Free 100 封/日，日重置时区未核实；未绑卡生产发送范围存在官方说明差异。"
+        },
+        "domains": {
+          "value": "partial",
+          "note": "免费帮助列 1 个可验证自定义域名，另有默认沙盒；授权收件人帮助对未绑卡域名能力存在差异。"
+        },
+        "approval": {
+          "value": "partial",
+          "note": "需邮箱与手机激活，风险触发商业核验或限速；不能保证免生产审批。"
+        },
+        "cardless": {
+          "value": "partial",
+          "note": "免费开通无需信用卡，但未绑卡账户发送到已授权收件人的限制不能忽略。"
+        },
+        "overflow": {
+          "value": "partial",
+          "note": "达到每日限额停止发送至次日或升级；未核实错误码及精确重置时间。"
+        }
+      },
+      "sources": [
+        "https://www.mailgun.com/pricing/",
+        "https://help.mailgun.com/hc/en-us/articles/203068914-What-does-the-Free-plan-offer",
+        "https://help.mailgun.com/hc/en-us/articles/217531258-Authorized-Recipients",
+        "https://help.mailgun.com/hc/en-us/articles/203637190-How-can-I-add-or-delete-a-domain",
+        "https://help.mailgun.com/hc/en-us/articles/37182949611419-Account-Activation",
+        "https://help.mailgun.com/hc/en-us/articles/202850080-Why-did-I-receive-the-error-Business-verification-is-required",
+        "https://help.mailgun.com/hc/en-us/articles/43573657323547-Mailgun-Integration-Guide-Lovable-No-Code-Email-Setup"
+      ]
+    },
+    {
+      "id": "mailtrap-live-sending",
+      "name": "Mailtrap Email Live Sending",
+      "official_url": "https://mailtrap.io/email-api/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "price_summary": "用于真实事务邮件发送的 API/SMTP 服务。Free 收发共享 4,000 封/月和 150 封/日，域名需通过 DNS 验证和合规检查。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "4,000 封/月、150 封/日，收发共享；免信用卡，仍需域名合规检查。"
+        },
+        {
+          "plan": "Basic 10K (Global)",
+          "price": "15",
+          "currency": "USD",
+          "period": "month",
+          "note": "10,000 封/月，超额 US$1/千封且有上限；EU 定价单独。"
+        },
+        {
+          "plan": "Basic 10K (Global annual)",
+          "price": "144",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付总额 US$144；每月 10,000 封，另计超额。"
+        }
+      ],
+      "free_tier_limits": "Free 不要求信用卡，1 用户、1 发送域名，日志及发送邮件正文保留 3 日；每月及每日额度为收发共享。月额度耗尽后停止发送，下一账期恢复或升级；日重置时区和准确错误码未核实。每个新域名须 DNS 验证并通过合规检查，可能要求提交问卷，未通过前不能正式发送。Email Sandbox 免费每月 50 封测试邮件，不能当作生产额度；Email Marketing 独立。Global 与 EU 不同计费区域，正文及个人信息处理需评估；大陆开户资格、当地可达性与保证投递未核实。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "summary": "用于真实事务邮件发送的 API/SMTP 服务。Free 收发共享 4,000 封/月和 150 封/日，域名需通过 DNS 验证和合规检查。",
+      "features": {
+        "send": {
+          "value": "yes",
+          "note": "Live Sending 提供 API/SMTP 真实事务邮件；不把 Sandbox 测试邮件和营销额度计入。"
+        },
+        "quota": {
+          "value": "partial",
+          "note": "每月 4,000 封且每日 150 封，收发共享；日重置时区未核实。"
+        },
+        "domains": {
+          "value": "yes",
+          "note": "Free 1 个发送域名，需要 DNS 验证并逐域合规检查。"
+        },
+        "approval": {
+          "value": "no",
+          "note": "每个新域名在 DNS 验证后必须通过合规检查，可能要求问卷。"
+        },
+        "cardless": {
+          "value": "yes",
+          "note": "Live Sending Free 无需信用卡，仍须通过域名合规检查。"
+        },
+        "overflow": {
+          "value": "partial",
+          "note": "Free 月额度用尽停止，SMTP 535 5.7.0，等下账期或升级；付费超额按千封计费且有上限。"
+        }
+      },
+      "sources": [
+        "https://mailtrap.io/pricing/?tab=email-api",
+        "https://mailtrap.io/email-api/",
+        "https://docs.mailtrap.io/getting-started/email-live-sending.md",
+        "https://mailtrap.io/pricing/?tab=email-sandbox"
+      ]
     }
   ]
 }
