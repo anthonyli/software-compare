@@ -14,6 +14,11 @@ test('Codex CLI and Kilo Code show billing and privacy boundaries in both langua
     const active=lang==='en'?'en':'zh';
     const features=page.locator('.feature-row');
     await expect(features).toHaveCount(5);
+    if(id==='codex-cli'){
+     await expect(features.nth(0).locator('p .t-'+active)).toContainText(lang==='en'?'Official support for Intel Macs ends on 2027-01-15':'2027-01-15 起 Intel Mac 官方支持结束');
+     await expect(features.nth(0).locator('p .t-'+active)).toContainText(lang==='en'?'not scheduled for deactivation':'没有计划被停用');
+     await expect(features.nth(1).locator('p .t-'+active)).toContainText('2027-01-15');
+    }
     await expect(features.nth(2).locator('p .t-'+active)).toContainText(lang==='en'?'Ollama and LM Studio':'Ollama 与 LM Studio');
     const limitText=id==='codex-cli'?(lang==='en'?'Free and Go include limited Codex, not Codex Cloud':'均不含 Codex Cloud'):(lang==='en'?'Exhaustion returns HTTP 429':'达到限额返回 429');
     await expect(page.locator('p .t-'+active).filter({hasText:limitText})).toBeVisible();
