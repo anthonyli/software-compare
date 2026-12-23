@@ -1,7 +1,7 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
-const c=read('categories/backend-as-a-service.json'),en=read('site/src/i18n/content-en.json'),p=c.products[0];
-test('BaaS has four sourced bilingual Cloud entries',()=>{assert.equal(c.products.length,4);assert.equal(p.id,'supabase-cloud');assert.equal(p.open_source,false);assert.deepEqual(Object.keys(p.features).sort(),c.features.map(f=>f.key).sort());assert.equal(c.features.length,6);assert.equal(p.collected_at,'2026-11-16');assert.equal(p.sources.length,8);const strings=v=>typeof v==='string'?[v]:v&&typeof v==='object'?Object.values(v).flatMap(strings):[];for(const s of strings(c).filter(s=>/[\u4e00-\u9fff]/.test(s)))assert(en[s],s);assert.doesNotMatch(p.summary,/首批仅收录/);});
+const c=read('categories/backend-as-a-service.json'),en={...read('site/src/i18n/content-en.json'),...read('site/src/i18n/baas-lifecycle-en.json')},p=c.products[0];
+test('BaaS has four sourced bilingual Cloud entries',()=>{assert.equal(c.products.length,4);assert.equal(p.id,'supabase-cloud');assert.equal(p.open_source,false);assert.deepEqual(Object.keys(p.features).sort(),c.features.map(f=>f.key).sort());assert.equal(c.features.length,6);assert.equal(p.collected_at,'2026-11-16');assert.equal(p.sources.length,10);const strings=v=>typeof v==='string'?[v]:v&&typeof v==='object'?Object.values(v).flatMap(strings):[];for(const s of strings(c).filter(s=>/[\u4e00-\u9fff]/.test(s)))assert(en[s],s);assert.doesNotMatch(p.summary,/首批仅收录/);});
 test('Supabase distinguishes project capacity, shared quotas and paid compute',()=>{assert.match(p.features.free_quota.note,/Owner或Admin.*暂停项目不计.*每项目500MB.*组织共享.*每月5GB.*5GB.*仅适用Storage/);assert.match(p.free_tier_limits,/不是每月新增容量.*500,000.*200万.*200/);assert.match(p.features.overage.note,/402.*不是自动.*Compute Hours不受Spend Cap/);assert.equal(p.prices[1].price,'25');assert.match(p.prices[1].note,/不是所有项目打包USD25/);});
 test('Supabase availability backups and unknown eligibility remain explicit',()=>{assert.equal(p.features.always_on.value,'no');assert.match(p.features.always_on.note,/一周/);assert.equal(p.features.managed_backups.value,'no');assert.match(p.features.managed_backups.note,/不包含Storage/);assert.equal(p.features.commercial.value,'unknown');assert.equal(p.features.no_card.value,'unknown');assert.match(p.free_tier_limits,/未开户、绑卡、创建项目、调用服务或实测/);});
 
@@ -42,4 +42,21 @@ test('Firebase separates no-card Spark from metered Blaze and scoped spending co
  assert.match(f.features.overage.note,/仅覆盖指定服务且执行有延迟.*超额照常计费/);
  assert.equal(f.features.no_card.value,'yes');assert.equal(f.features.managed_backups.value,'no');assert.equal(f.features.always_on.value,'unknown');
  assert(f.sources.includes('https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024'));
+});
+
+test('Free project restoration and Zero claim windows are separate and do not imply indefinite storage',()=>{
+ assert.match(p.features.always_on.note,/一周内数据库活动不足.*暂停后一年内.*超过一年不能直接恢复原项目/);
+ assert.match(p.features.always_on.note,/若项目仍存在且有可下载备份.*分别导出数据库和 Storage 文件.*删除后不可恢复/);
+ assert.equal(p.features.managed_backups.value,'no');
+ assert(p.sources.includes('https://supabase.com/docs/guides/platform/free-project-pausing'));
+ assert(p.sources.includes('https://supabase.com/kb/troubleshooting/restore-project-after-90-days-pause'));
+ const a=c.products.find(p=>p.id==='appwrite-cloud');
+ assert.equal(a.features.always_on.value,'no');assert.equal(a.features.no_card.value,'unknown');
+ assert.match(a.features.always_on.note,/90天.*Appwrite Zero.*构建期60分钟.*延长3次、每次1小时.*固定25小时认领截止.*24小时.*延长不移动/);
+ assert.match(a.features.always_on.note,/未认领即删除项目及数据.*目标组织.*即时生效/);
+ assert.match(a.features.no_card.note,/普通已注册 Free 是否要求绑卡仍未确认.*Zero.*免账号、免绑卡.*独立临时入口/);
+ assert.match(a.free_tier_limits,/每 IP 每日5个项目.*每小时500次函数执行和20次部署.*地区容量限制/);
+ assert(a.sources.includes('https://appwrite.io/docs/zero'));
+ assert.equal(a.verified_at,undefined); // Partial lifecycle review is not a new price verification.
+ assert.equal(p.verified_at,undefined);
 });
