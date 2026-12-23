@@ -45,3 +45,22 @@ test('Aurora DSQL shows pooled DPU, recovery and card checks in both languages',
   }
  }
 });
+
+test('TiDB Starter shows MySQL allowance and PostgreSQL preview boundaries in each locale',async({page})=>{
+ for(const width of [1280,390]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('/c/cloud-sql-databases/');
+  await expect(page.locator(width===1280?'#matrix':'#card-list').locator('[data-product-id="tidb-cloud-starter"]')).toBeVisible();
+  await page.goto('/p/cloud-sql-databases/tidb-cloud-starter/');
+  for(const lang of ['zh-CN','en']){
+   await page.locator(`[data-lang="${lang}"]`).click();
+   const active=lang==='en'?'en':'zh';
+   const rows=page.locator('.feature-row');await expect(rows).toHaveCount(6);
+   await expect(rows.nth(0).locator(`p .t-${active}`)).toContainText(lang==='en'?'50 GiB row storage':'50 GiB 行存储');
+   await expect(rows.nth(1).locator(`p .t-${active}`)).toContainText(lang==='en'?'500 million RUs per instance per month':'每实例每月 5 亿 RU');
+   await expect(rows.nth(4).locator(`p .t-${active}`)).toContainText(lang==='en'?'does not support point-in-time recovery':'不支持任意时间点恢复');
+   await expect(rows.nth(5).locator(`p .t-${active}`)).toContainText(lang==='en'?'do not separately state whether a card is required':'未单独明确是否需要绑卡');
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  }
+ }
+});
