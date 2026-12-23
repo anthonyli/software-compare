@@ -245,6 +245,129 @@
         "https://knowledge.broadcom.com/external/article/315609/",
         "https://knowledge.broadcom.com/external/article?legacyId=1014509"
       ]
+    },
+    {
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "verified_at": "2026-12-24",
+      "collected_at": "2026-12-24",
+      "maintenance_status": null,
+      "id": "virtualbox",
+      "name": "Oracle VirtualBox (Base Package)",
+      "official_url": "https://www.oracle.com/virtualization/technologies/vm/downloads/virtualbox-downloads.html",
+      "github_url": "https://github.com/VirtualBox/virtualbox",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "Solaris"
+      ],
+      "license": "GPL-3.0（基础包）",
+      "github_stars": 1746,
+      "latest_release": "7.2.24",
+      "latest_release_date": "2026-12-15",
+      "summary": "跨平台桌面虚拟化工具；此分类比较 Mac 宿主，免费基础包与可选闭源扩展包是不同授权。",
+      "price_summary": "GPLv3 基础包和 Guest Additions 免费（含商用）。可选 Extension Pack 的 PUEL 仅适用于合格个人非商用或教学用途；企业许可另购，价格未核实。",
+      "free_tier_limits": "基础包官网下载；来宾系统许可另计。7.2.24 扩展包内附 PUEL 第 12 版：个人仅限一台宿主、最多一个远程观看客户端，教学限课程；企业评估 30 天须通过 Oracle Software Delivery Cloud 的独立渠道，普通 PUEL 不含试用。扩展包具体描述为 OCI 集成与 PXE ROM；企业报价、评估账号与付款条件未核实。",
+      "features": {
+        "vm_intel_mac_host": {
+          "value": "yes",
+          "note": "7.2.24 官网页面提供 Intel Mac 安装包，运行匹配架构的来宾。"
+        },
+        "vm_apple_silicon_host": {
+          "value": "yes",
+          "note": "7.2.24 提供 Apple 芯片 Mac 安装包；声音、存储、图形及 Guest Additions 有平台限制。"
+        },
+        "vm_arm_guest": {
+          "value": "yes",
+          "note": "Apple 芯片 Mac 支持 Arm64 Linux 和 Windows 11 Arm 来宾；不支持 32 位 Arm 来宾。"
+        },
+        "vm_x86_guest_on_apple_silicon": {
+          "value": "no",
+          "note": "Arm 宿主不支持 x86 操作系统来宾；Windows 11 Arm 内运行部分 x86 应用不是 x86 来宾。"
+        },
+        "vm_windows_3d": {
+          "value": "partial",
+          "note": "7.2 在 Apple 芯片 Mac 上的 DXMT 3D 加速为实验功能；Intel Mac 宿主不再支持 3D 加速，未实测软件兼容。"
+        },
+        "vm_snapshots": {
+          "value": "yes",
+          "note": "支持虚拟机快照，但 7.1 Arm 来宾含保存状态的快照与 7.2 不兼容；升级前先关闭来宾。"
+        },
+        "vm_host_guest_sharing": {
+          "value": "yes",
+          "note": "通过 Guest Additions 实现共享文件夹等；7.2 为 Windows Arm 来宾增加共享文件夹，其他能力因来宾而异。"
+        }
+      },
+      "sources": [
+        "https://www.oracle.com/virtualization/technologies/vm/downloads/virtualbox-downloads.html",
+        "https://download.virtualbox.org/virtualbox/7.2.24/",
+        "https://github.com/VirtualBox/virtualbox-website/blob/main/wiki/Licensing_FAQ.md",
+        "https://github.com/VirtualBox/virtualbox/blob/main/COPYING",
+        "https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/Introduction.html",
+        "https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/Troubleshooting.html",
+        "https://docs.oracle.com/en/virtualization/virtualbox/7.2/relnotes/ChangeLog.html",
+        "https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/guestadditions.html"
+      ]
+    },
+    {
+      "open_source": true,
+      "pricing_model": "免费开源",
+      "prices": [],
+      "verified_at": "2026-12-24",
+      "collected_at": "2026-12-24",
+      "maintenance_status": null,
+      "id": "virtualbuddy",
+      "name": "VirtualBuddy",
+      "official_url": "https://github.com/insidegui/VirtualBuddy",
+      "github_url": "https://github.com/insidegui/VirtualBuddy",
+      "platforms": [
+        "macOS"
+      ],
+      "license": "BSD-2-Clause",
+      "github_stars": 9202,
+      "latest_release": "2.2.1",
+      "latest_release_date": "2026-10-19",
+      "summary": "面向 Apple 芯片 Mac 的原生虚拟机界面，适合测试不同 macOS 版本和部分 Arm Linux，不是 Windows 虚拟机。",
+      "price_summary": "官方 GitHub 发布版免费，按 BSD-2-Clause 开源许可；Gumroad 购买与 GitHub 赞助为可选支持。",
+      "free_tier_limits": "2.2 系列发布说明明确宿主 macOS 14+（旧 README 的 13+ 已过时）；支持 macOS 12 起的来宾及部分 Arm Linux。较新 macOS 来宾可能需要兼容的 Apple 设备支持组件；未安装或运行。",
+      "features": {
+        "vm_intel_mac_host": {
+          "value": "no",
+          "note": "仅支持 Apple 芯片 Mac。"
+        },
+        "vm_apple_silicon_host": {
+          "value": "yes",
+          "note": "2.2.1 当前稳定版要求 Apple 芯片 Mac，宿主 macOS 14+。"
+        },
+        "vm_arm_guest": {
+          "value": "yes",
+          "note": "支持符合系统要求的 macOS 和部分 Arm Linux 来宾，例如 Ubuntu；不包含 Windows Arm。"
+        },
+        "vm_x86_guest_on_apple_silicon": {
+          "value": "no",
+          "note": "是同架构 Apple 虚拟化工具，不提供 x86 操作系统模拟。"
+        },
+        "vm_windows_3d": {
+          "value": "no",
+          "note": "官方支持的来宾不含 Windows，因此不提供 Windows 3D 图形能力。"
+        },
+        "vm_snapshots": {
+          "value": "partial",
+          "note": "2.2 可保存恢复符合条件的 macOS 运行状态，要求磁盘在虚拟机包内、卷支持克隆并断开 USB；也可用 APFS 复制干净虚拟机。不等于已核实的多分支快照。"
+        },
+        "vm_host_guest_sharing": {
+          "value": "yes",
+          "note": "宿主和 macOS 来宾均为 13+ 可配置直接目录共享；当前 Guest app 在 macOS 14+ 支持自动挂载和剪贴板，13 旧版只自动挂载。"
+        }
+      },
+      "sources": [
+        "https://github.com/insidegui/VirtualBuddy/releases/tag/2.2.1",
+        "https://github.com/insidegui/VirtualBuddy/releases/tag/2.2",
+        "https://github.com/insidegui/VirtualBuddy/blob/2.2.1/README.md",
+        "https://github.com/insidegui/VirtualBuddy/blob/2.2.1/LICENSE"
+      ]
     }
   ]
 }

@@ -14,15 +14,15 @@ test('desktop VM comparisons preserve bilingual architecture and plan boundaries
       await page.locator(locale).click();
       await expect(page.locator('h1')).toContainText(heading);
       const products = page.locator(width === 1280 ? '#matrix' : '#card-list');
-      await expect(products.locator('[data-product-id]')).toHaveCount(3);
-      for (const id of ['parallels-desktop','utm','vmware-fusion']) {
+      await expect(products.locator('[data-product-id]')).toHaveCount(5);
+      for (const id of ['parallels-desktop','utm','vmware-fusion','virtualbox','virtualbuddy']) {
         await expect(products.locator(`[data-product-id="${id}"]`)).toBeVisible();
       }
       const utm = products.locator('[data-product-id="utm"]');
       await expect(utm.getByText(utmPlanLabel, { exact: true }).filter({ visible: true })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
-      for (const [id, note] of [['vmware-fusion', fusionNote], ['utm', utmNote], ['parallels-desktop', paidNote]] as const) {
+      for (const [id, note] of [['vmware-fusion', fusionNote], ['utm', utmNote], ['parallels-desktop', paidNote], ['virtualbox', lang==='en' ? 'optional Extension Pack PUEL' : '可选 Extension Pack 的 PUEL'], ['virtualbuddy',lang==='en' ? 'The 2.2 release notes specify macOS 14+ for the host' : '2.2 系列发布说明明确宿主 macOS 14+']] as const) {
         await page.goto(`/p/desktop-virtual-machines/${id}/`);
         await page.locator(locale).click();
         await expect(page.getByText(note, { exact: false }).filter({ visible: true })).toBeVisible();
