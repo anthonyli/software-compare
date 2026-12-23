@@ -7,7 +7,7 @@ const category = read('categories/git-clients.json');
 
 test('Git client products preserve price, platform and workflow boundaries', () => {
   const [desktop, fork, cola] = category.products;
-  assert.deepEqual(category.products.map(product => product.id), ['github-desktop', 'fork-git-client', 'git-cola', 'sourcetree', 'gitbutler', 'gitkraken-desktop', 'smartgit', 'tortoisegit', 'lazygit', 'sublime-merge']);
+  assert.deepEqual(category.products.map(product => product.id), ['github-desktop', 'fork-git-client', 'git-cola', 'sourcetree', 'gitbutler', 'gitkraken-desktop', 'smartgit', 'tortoisegit', 'lazygit', 'sublime-merge', 'gitui', 'tig']);
   assert.deepEqual(desktop.platforms, ['Windows', 'macOS']);
   assert.equal(desktop.license, 'MIT');
   assert.equal(desktop.features.interactive_rebase.value, 'partial');
@@ -113,4 +113,26 @@ test('Sublime Merge distinguishes evaluation, licensing, and hosted review', () 
   assert.match(p.price_summary, /三年更新.*更新期内最后版本/);
   assert.deepEqual(p.prices.map(row => [row.price, row.currency, row.period]), [['99', 'USD', 'lifetime'], ['75', 'USD', 'year']]);
   assert.equal(p.features.pull_request_workflow.value, 'unknown');
+});
+
+test('GitUI and Tig retain terminal client, roadmap, external-workflow and license boundaries',()=>{
+ const find=id=>category.products.find(p=>p.id===id), a=find('gitui'),b=find('tig');
+ for(const p of [a,b]) {
+  assert.equal(p.open_source,true);
+  assert.equal(p.pricing_model,'完全免费');
+  assert.equal(p.features.local_branches.value,'yes');
+  assert.equal(p.features.partial_staging.value,'yes');
+  assert.equal(p.features.pull_request_workflow.value,'unknown');
+  assert.equal(p.collected_at,'2026-12-24');
+ }
+ assert.equal(a.license,'MIT');
+ assert.equal(a.features.interactive_rebase.value,'no');
+ assert.equal(a.features.merge_conflict_resolution.value,'unknown');
+ assert.match(a.free_tier_limits,/Git LFS 和 sparse repo 尚不支持/);
+ assert.equal(b.license,'GPL-2.0-or-later');
+ assert.equal(b.features.interactive_rebase.value,'partial');
+ assert.match(b.features.interactive_rebase.note,/git rebase -i/);
+ assert.equal(b.features.merge_conflict_resolution.value,'partial');
+ assert.match(b.features.merge_conflict_resolution.note,/外部 git-mergetool/);
+ assert.match(b.free_tier_limits,/2.6.1.*2.6.0/);
 });

@@ -23,7 +23,7 @@ for (const width of [1280, 390]) {
     await expect(input.locator('../..').locator('[data-search-results] a[href="/p/git-clients/github-desktop/"]')).toBeVisible();
 
     await page.goto('/c/git-clients/');
-    await expect(page.locator(width === 1280 ? '#matrix' : '#card-list').locator('[data-product-id]')).toHaveCount(10);
+    await expect(page.locator(width === 1280 ? '#matrix' : '#card-list').locator('[data-product-id]')).toHaveCount(12);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     for (const [id, panel, zh, en] of entries) {
       await page.goto('/c/git-clients/');
