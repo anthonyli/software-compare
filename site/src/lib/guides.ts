@@ -2,18 +2,18 @@
 import { pdfGuide } from "./guide-pdf";
 import { convertersGuide } from "./guide-converters";
 import { getCategory } from "./load-data";
-
-export const guides = [pdfGuide, convertersGuide];
-export const hubPath = "/free-alternatives/";
+import { macSlug } from "./guide-routes";
+export { guides, hubPath } from "./guide-routes";
 
 // The Mac guide has its own interactive comparison. The other two use the task template.
-const mac = {
+export const mac = {
   category: "screen-recorders",
-  slug: "mac-free-screen-recorders",
+  slug: macSlug,
+  shortcut: { zh: "Mac 录屏带声音", en: "Mac screen recording" },
   topic: { zh: "Mac 录屏", en: "Mac screen recording" },
   title: {
     zh: "Mac 免费录屏怎么选？对比系统声音、麦克风和水印",
-    en: "Free Mac screen recorders for desktop audio, narration and GIFs",
+    en: "Free Mac screen recorders with system audio and microphone support",
   },
   relatedIds: ["loom", "obs-studio", "quickrecorder", "kap"],
   picks: [
@@ -32,7 +32,7 @@ export const topics = [pdfGuide, mac, convertersGuide].map(guide => {
     return { product, task: pick.task };
   });
   return {
-    category, choices, title: guide.title, topic: guide.topic,
+    category, choices, shortcut: guide.shortcut, title: guide.title, topic: guide.topic,
     path: `/guides/${guide.slug}/`, relatedIds: guide.relatedIds,
   };
 });

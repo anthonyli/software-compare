@@ -1,12 +1,32 @@
 ---
-import T from "./T.astro";
-
 interface Props {
   path: string;
   title: { zh: string; en: string };
+  compact?: boolean;
 }
-const { path, title } = Astro.props;
+const { path, title, compact = false } = Astro.props;
 ---
-<a class="prose-link font-semibold" href={path} data-i18n="href" data-zh={path} data-en={`/en${path}`}>
-  <T {...title} />
-</a>
+<span class:list={["guide-link", { compact }]}>
+  <a href={path} lang="zh-CN" hreflang="zh-CN" class="zh" aria-label={title.zh}>
+    <span class="t-zh">{title.zh}</span><span class="t-en">中文</span>
+  </a>
+  <a href={`/en${path}`} lang="en" hreflang="en" class="en" aria-label={title.en}>
+    <span class="t-en">{title.en}</span><span class="t-zh">EN</span>
+  </a>
+</span>
+
+<style>
+  .guide-link { display: inline-flex; align-items: baseline; gap: .55rem; max-width: 100%; }
+  a { font-weight: 600; text-underline-offset: 3px; text-decoration: underline; }
+  :global(html[lang="en"]) .zh, :global(html[lang="zh-CN"]) .en {
+    order: 1;
+    flex: none;
+    color: var(--color-muted);
+    font-size: .75rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding-inline: .2rem;
+  }
+  :global(html[lang="en"]) .compact .zh, :global(html[lang="zh-CN"]) .compact .en { display: none; }
+  a:hover, a:focus-visible { text-decoration: underline; color: var(--color-ink); }
+</style>

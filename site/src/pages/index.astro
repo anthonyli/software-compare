@@ -6,7 +6,7 @@ import Layout from "../layouts/Layout.astro";
 import HomePromotion from "../components/HomePromotion.astro";
 import SearchBox from "../components/SearchBox.astro";
 import GuideLink from "../components/GuideLink.astro";
-import { hubPath } from "../lib/guides";
+import { hubPath, topics } from "../lib/guides";
 import T from "../components/T.astro";
 import { siteConfig, categoryGroups, categoryTints } from "../config";
 import { loadCatalog } from "../lib/load-data";
@@ -68,7 +68,6 @@ const ossCount = categories.reduce(
           </p>
           <div class="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-sm text-ink-soft">
             <p data-free-access><T zh="免费浏览与比较，无需注册；第三方软件可能收费。" en="Free to browse and compare, no registration required. Third-party software may charge separately." /></p>
-            <GuideLink path={hubPath} title={{ zh: "找免费替代工具", en: "Find free software alternatives" }} />
             <details data-home-details>
               <summary class="cursor-pointer rounded underline decoration-dotted underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"><T zh="关于 Compare" en="About Compare" /></summary>
               <div class="mt-2 border-l-2 border-current pl-3">
@@ -102,6 +101,15 @@ const ossCount = categories.reduce(
         </div>
         <div class="w-full">
           <SearchBox id="site-search-hero" />
+          <nav aria-label="免费软件指南" data-i18n="aria-label" data-zh="免费软件指南" data-en="Free software guides"
+            class="mt-4 text-sm leading-relaxed" data-guide-nav>
+            <GuideLink path={hubPath} title={{ zh: "免费软件替代方案", en: "Free software alternatives" }} />
+            <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-ink-soft">
+              {topics.map(({path, shortcut}) => (
+                <li><GuideLink path={path} title={shortcut} compact /></li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     </div>

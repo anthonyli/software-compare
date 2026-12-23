@@ -64,7 +64,7 @@ test('category links to a bilingual mobile guide and recognizes an AI referrer w
   expect((await write).status()).toBe(204);
   await page.locator(`a[href="${guide}"]`).click();
   await page.locator('[data-lang="en"]').click();
-  await expect(page.getByRole('heading', {name:'Which free Mac screen recorder fits?'})).toBeVisible();
+  await expect(page.getByRole('heading', {name:'Free Mac screen recorders with system audio and microphone support'})).toBeVisible();
   await page.getByRole('button', {name:/Recording need/}).click();
   await expect(page.getByRole('option', {name:/without drivers/})).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

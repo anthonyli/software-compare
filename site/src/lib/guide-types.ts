@@ -8,12 +8,13 @@ export interface Guide {
   description: Copy;
   intro: Copy;
   topic: Copy;
+  shortcut: Copy;
   relatedIds: string[];
   picks: {
     id: string;
     task: Copy;
     how: Copy;
-    command?: string;
+    command?: "gif" | "mp3";
     limit: Copy;
     source: string;
   }[];

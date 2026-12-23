@@ -1,14 +1,21 @@
 // Run after Astro builds the static pages: node --test scripts/check-seo-guides.mjs
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { sep } from "node:path";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 
 const dist = new URL("../dist/", import.meta.url);
 const read = (file) => readFileSync(new URL(file, dist), "utf8");
 const html = (path) => read(path.slice(1) + "index.html");
 const title = (page) => page.match(/<title>([^<]+)<\/title>/)?.[1].trim() ?? "";
-const sitemap = [...read("sitemap-0.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-const origin = new URL(sitemap[0]).origin;
+const locations = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+const origin = new URL(process.env.PUBLIC_SITE_URL || "http://localhost:4321").origin;
+const maps = locations(read("sitemap-index.xml"));
+const sitemap = maps.flatMap(url => {
+  assert.equal(new URL(url).origin, origin);
+  return locations(read(new URL(url).pathname.slice(1)));
+});
+const guideMap = read("sitemap-guides.xml");
 const hub = "/free-alternatives/";
 const guides = [
   "/guides/mac-free-screen-recorders/",
@@ -23,6 +30,49 @@ function tags(page, name) {
   );
 }
 
+test("sitemap index covers every indexable page exactly once at its canonical address", () => {
+  assert.ok(maps.includes(origin + "/sitemap-0.xml"));
+  assert.ok(maps.includes(origin + "/sitemap-guides.xml"));
+  const robots = read("robots.txt").split(/\r?\n/);
+  for (const map of ["sitemap-index.xml", "sitemap-guides.xml"]) {
+    assert.ok(robots.includes(`Sitemap: ${origin}/${map}`));
+  }
+  const expected = [];
+  for (const name of readdirSync(dist, { recursive: true })) {
+    const file = name.split(sep).join("/");
+    if (!/(^|\/)index\.html$/.test(file)) continue;
+    const head = read(file).split("</head>")[0];
+    if (tags(head, "meta").some(m => m.name === "robots" && /\bnoindex\b/i.test(m.content))) continue;
+    const url = origin + "/" + file.slice(0, -"index.html".length);
+    assert.deepEqual(tags(head, "link").filter(l => l.rel === "canonical").map(l => l.href), [url], file);
+    expected.push(url);
+  }
+  assert.deepEqual([...sitemap].sort(), expected.sort());
+});
+
+test("the homepage, categories and matching products link to both language URLs without scripts", () => {
+  const entryPoints = [
+    ["/", [hub, ...guides]],
+    ["/c/screen-recorders/", [guides[0]]],
+    ["/c/pdf-tools/", [guides[1]]],
+    ["/c/converters/", [guides[2]]],
+    ["/p/screen-recorders/obs-studio/", [guides[0]]],
+    ["/p/pdf-tools/libreoffice/", [guides[1]]],
+    ["/p/converters/ffmpeg/", [guides[2]]],
+    ["/p/converters/cloudconvert/", [guides[2]]],
+  ];
+  for (const [from, routes] of entryPoints) {
+    const links = tags(html(from).split("<main")[1].split("</main>")[0], "a");
+    for (const route of routes) {
+      for (const [lang, path] of [["zh-CN", route], ["en", "/en" + route]]) {
+        assert.ok(links.some(l => l.href === path && l.hreflang === lang), from + " → " + path);
+      }
+    }
+  }
+  const expected = [hub, ...guides].flatMap(path => [origin + path, origin + "/en" + path]);
+  assert.deepEqual(locations(guideMap).sort(), expected.sort());
+});
+
 for (const path of [hub, ...guides]) {
   test(path + " has discoverable Chinese and English pages without JavaScript", () => {
     const variants = { "zh-CN": path, en: "/en" + path };
@@ -33,9 +83,14 @@ for (const path of [hub, ...guides]) {
       const url = origin + route;
       assert.ok(sitemap.includes(url), "Missing sitemap entry for " + route);
       assert.equal(tags(page, "html")[0].lang, lang);
+      const entry = guideMap.split("<url>").find(xml => xml.startsWith(`<loc>${url}</loc>`));
+      assert.ok(entry, "Missing guide sitemap entry for " + route);
+      const alternates = tags(entry.split("</url>")[0], "xhtml:link");
+      assert.equal(alternates.length, 2);
       assert.deepEqual(links.filter((l) => l.rel === "canonical").map((l) => l.href), [url]);
       for (const [locale, target] of Object.entries(variants)) {
         const refs = links.filter((l) => l.rel === "alternate" && l.hreflang === locale);
+        assert.ok(alternates.some(l => l.rel === "alternate" && l.hreflang === locale && l.href === origin + target));
         assert.deepEqual(refs.map((l) => l.href), [origin + target], route + " → " + locale);
       }
       const descriptions = meta.filter((m) => m.name === "description");
@@ -48,6 +103,10 @@ for (const path of [hub, ...guides]) {
 
       const main = page.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
       assert.ok(main, "Missing main content for " + route);
+      assert.match(main, /schema\.org\/BreadcrumbList/);
+      const headings = [...main.matchAll(/<h1\b[^>]*>(.*?)<\/h1>/gs)];
+      assert.equal(headings.length, 1);
+      assert.equal(/\p{Script=Han}/u.test(headings[0][1]), lang === "zh-CN");
       const anchors = tags(main, "a").filter((a) => a.href).map((a) => new URL(a.href, url));
       const internal = new Set(anchors.filter((a) => a.origin === origin).map((a) => a.pathname));
       for (const target of path === hub ? guides : [hub]) {

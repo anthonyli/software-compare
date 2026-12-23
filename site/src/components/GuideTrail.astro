@@ -1,0 +1,24 @@
+---
+import { hubPath } from "../lib/guide-routes";
+
+interface Props { en: boolean; topic?: string }
+const { en, topic } = Astro.props;
+const crumbs = [
+  { path: "/", label: en ? "Compare" : "软件对比" },
+  { path: (en ? "/en" : "") + hubPath, label: en ? "Free software alternatives" : "免费软件替代方案" },
+];
+if (topic) crumbs.push({ path: Astro.url.pathname, label: topic });
+---
+<nav aria-label={en ? "Breadcrumb" : "当前位置"} class="mb-6 text-sm text-muted">
+  <ol class="flex flex-wrap items-baseline gap-x-2 gap-y-1" itemscope itemtype="https://schema.org/BreadcrumbList">
+    {crumbs.map(({ path, label }, i) => (
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        {i > 0 && <span aria-hidden="true" class="mr-2">/</span>}
+        {i === crumbs.length - 1
+          ? <span aria-current="page" itemprop="name">{label}</span>
+          : <a class="prose-link" href={path} itemprop="item"><span itemprop="name">{label}</span></a>}
+        <meta itemprop="position" content={String(i + 1)} />
+      </li>
+    ))}
+  </ol>
+</nav>

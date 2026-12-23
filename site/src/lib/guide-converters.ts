@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import type { Guide } from './guide-types';
 
-const gifCommand = 'ffmpeg -i "input.mp4" -t 4 -vf "fps=10,scale=480:-1" -loop 0 demo.gif';
-
 export const convertersGuide: Guide = {
   slug: 'video-to-gif-or-mp3',
   category: 'converters',
@@ -11,35 +9,37 @@ export const convertersGuide: Guide = {
     en: 'How to convert video to GIF or MP3 offline for free',
   },
   description: {
-    zh: '用 FFmpeg 把录屏片段做成循环 GIF，或用 Shutter Encoder 将视频里的声音保存为 MP3。两种方法都能在本地完成，无需上传视频。',
-    en: 'Try free alternatives to Ezgif and FreeConvert. Turn a screen recording into a GIF with FFmpeg or save its audio as MP3 with Shutter Encoder.',
+    zh: '自定义起点、时长和宽度，生成 FFmpeg 视频转 GIF 命令。也可以用 Shutter Encoder 或 FFmpeg 提取 MP3，全程无需上传视频。',
+    en: 'Build an FFmpeg command to convert a video clip to GIF, or extract MP3 audio with FFmpeg or Shutter Encoder. No upload required.',
   },
   intro: {
     zh: '要展示一次点击或拖动，可以把几秒录屏做成 GIF。只想回听讲解，就把声音存为 MP3。想找 Ezgif 或 FreeConvert 的本地替代工具，下面两种方法都无需上传原片。',
     en: 'Looking for a local alternative to Ezgif or FreeConvert? Use a looping GIF to show a click or a drag, or export an MP3 to replay the narration. Both methods keep the recording on your computer.',
   },
+  shortcut: { zh: "视频转 GIF 或 MP3", en: "Video to GIF or MP3" },
   topic: { zh: '视频转换', en: 'Video conversion' },
-  relatedIds: ['ffmpeg', 'shutter-encoder'],
+  relatedIds: ['ffmpeg', 'shutter-encoder', 'handbrake', 'cloudconvert', 'permute'],
   picks: [
     {
       id: 'ffmpeg',
-      command: gifCommand,
+      command: 'gif',
       task: {
-        zh: '把录屏开头的 4 秒做成循环 GIF',
-        en: 'Make a four-second looping GIF',
+        zh: '将一段录屏做成循环 GIF',
+        en: 'Turn a clip into a looping GIF',
       },
       how: {
-        zh: '安装 FFmpeg 后，在视频所在的文件夹打开终端。把命令里的 input.mp4 换成实际文件名，保留双引号。运行后会在当前文件夹生成 demo.gif。',
-        en: 'Install FFmpeg and open a terminal in the folder with your video. Replace input.mp4 with your filename, keeping the quotes. Run the command to create demo.gif in that folder.',
+        zh: '安装 FFmpeg 后，在视频所在的文件夹打开终端。把 MP4 文件的副本命名为 input.mp4。默认取开头 4 秒，运行后在同一文件夹生成 demo.gif。',
+        en: 'Install FFmpeg and open a terminal in the folder with your video. Save a copy of your MP4 as input.mp4. The default command saves the first four seconds as demo.gif in that folder.',
       },
       limit: {
-        zh: 'GIF 没有声音。示例每秒取 10 帧，宽度为 480 像素。如果小字看不清，试着把 480 改成 720，文件通常也会变大。',
-        en: 'GIFs have no sound. This example uses 10 frames per second at 480 pixels wide. If small text is hard to read, try 720 instead of 480 and expect a larger file.',
+        zh: 'GIF 没有声音。每秒取 10 帧。小字看不清时可将宽度调至 720 像素。文件过大时，先缩短时长。',
+        en: 'GIFs have no sound. At 10 frames per second, try a width of 720 pixels for small text. Shorten the clip to reduce file size.',
       },
       source: 'https://ffmpeg.org/ffmpeg-formats.html#gif-2',
     },
     {
       id: 'shutter-encoder',
+      command: 'mp3',
       task: {
         zh: '用图形界面把视频里的讲解存为 MP3',
         en: 'Save narration as an MP3',

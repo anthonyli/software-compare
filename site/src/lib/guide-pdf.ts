@@ -5,19 +5,20 @@ export const pdfGuide: Guide = {
   slug: "free-pdf-alternatives",
   category: "pdf-tools",
   title: {
-    zh: "4 款免费工具替代 Acrobat 和 PDF Candy",
-    en: "4 Free Alternatives to Adobe Acrobat and PDF Candy",
+    zh: "编辑、合并、OCR 与压缩，4 款免费 PDF 工具怎么选？",
+    en: "4 Free PDF Tools to Edit, Merge, Run OCR and Compress",
   },
   description: {
-    zh: "改 PDF 原文、合并指定页、识别扫描件或压缩附件，按任务对比 PDFgear、PDFsam Basic、NAPS2 和 PDF24，看看哪些操作能离线完成。",
-    en: "Compare PDFgear, PDFsam Basic, NAPS2 and PDF24 for editing text, merging pages, running OCR and compressing PDFs. See which tasks work offline.",
+    zh: "寻找 Acrobat 或 PDF Candy 的免费替代品？按任务对比 PDFgear、PDFsam Basic、NAPS2 和 PDF24，看看哪些操作能离线完成。",
+    en: "Find free alternatives to Adobe Acrobat and PDF Candy. Compare PDFgear, PDFsam Basic, NAPS2 and PDF24 and see which tasks work offline.",
   },
   intro: {
     zh: "如果只需批注、填表或签名，免费的 Acrobat Reader 就够用。要改一行字，先试试能否选中原文。整页都是扫描图片时，先看下面的文字识别方案。",
     en: "Free Acrobat Reader covers comments, forms and signatures. To fix a line of text, try selecting the words first. If the whole page is a scanned image, start with the OCR option below.",
   },
+  shortcut: { zh: "编辑与合并 PDF", en: "Edit or merge PDFs" },
   topic: { zh: "PDF 工具", en: "PDF tools" },
-  relatedIds: ["adobe-acrobat", "pdfgear", "pdfsam", "naps2", "pdf24"],
+  relatedIds: ["adobe-acrobat", "pdfgear", "pdfsam", "naps2", "pdf24", "libreoffice", "ilovepdf"],
   picks: [
     {
       id: "pdfgear",
