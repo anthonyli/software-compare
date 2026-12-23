@@ -137,6 +137,8 @@ export const featureColumns: Record<string, { zh: string; en: string }> = {
   "app-store-account-tools:saved_accounts": { zh: "图形界面管理多个账号", en: "Manage multiple accounts in a GUI" },
   "app-store-account-tools:storefront_browse": { zh: "不切系统账号浏览其他店面", en: "Browse other storefronts without switching the system account" },
   "app-store-account-tools:package_download": { zh: "下载应用包", en: "Download app packages" },
+  "app-store-account-tools:iphone_gui": { zh: "iPhone 图形界面", en: "iPhone interface" },
+  "app-store-account-tools:older_versions": { zh: "选择旧版下载", en: "Download older versions" },
   "mac-utilities:window_switch": { zh: "逐窗口切换", en: "Switch individual windows" },
   "mac-utilities:menu_hide": { zh: "折叠菜单栏图标", en: "Hide menu bar icons" },
   "mac-utilities:menu_search": { zh: "搜索菜单栏图标", en: "Search menu bar icons" },

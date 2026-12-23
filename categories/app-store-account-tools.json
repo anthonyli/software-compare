@@ -1,7 +1,7 @@
 {
   "category_slug": "app-store-account-tools",
   "category_name_zh": "App Store 账号工具",
-  "collected_at": "2026-12-22",
+  "collected_at": "2026-12-23",
   "timezone": "Asia/Shanghai (UTC+8)",
   "notes": "iPhone／iPad 要换系统 App Store 账号：打开「设置 → 你的姓名 → 媒体与购买项目」，退出后再登录另一个 Apple 账户。不用退出 iCloud，也不用迁移购买项目。StoreSwitch 只支持 Mac；浏览其他国家或地区的店面不等于切换系统登录，也不代表能下载当地应用。",
   "features": [
@@ -20,6 +20,14 @@
     {
       "key": "package_download",
       "label": "下载应用包"
+    },
+    {
+      "key": "iphone_gui",
+      "label": "iPhone 图形界面"
+    },
+    {
+      "key": "older_versions",
+      "label": "选择旧版下载"
     }
   ],
   "products": [
@@ -60,6 +68,14 @@
         "package_download": {
           "value": "no",
           "note": "工具只做账号切换；应用由 Apple 的 App Store 下载。"
+        },
+        "iphone_gui": {
+          "value": "no",
+          "note": "仅支持 Mac。"
+        },
+        "older_versions": {
+          "value": "no",
+          "note": "只能切换账号，无法选择应用版本。"
         }
       },
       "sources": [
@@ -83,7 +99,7 @@
       "price_summary": "工具本身免费开源；不包含付费应用或订阅。",
       "prices": [],
       "latest_release": "4.2.2",
-      "latest_release_date": null,
+      "latest_release_date": "2026-10-20",
       "maintenance_status": "已归档",
       "archived": true,
       "collected_at": "2026-12-22",
@@ -106,6 +122,14 @@
         "package_download": {
           "value": "yes",
           "note": "支持下载应用包；下载不等于系统安装。"
+        },
+        "iphone_gui": {
+          "value": "yes",
+          "note": "iOS 17 起可用，原版已归档。"
+        },
+        "older_versions": {
+          "value": "yes",
+          "note": "原版提供历史版本列表，当前下载可用性未经实测。"
         }
       },
       "sources": [
@@ -131,7 +155,7 @@
       "price_summary": "工具本身免费开源；不包含付费应用或订阅。",
       "prices": [],
       "latest_release": "v2.8.3",
-      "latest_release_date": null,
+      "latest_release_date": "2026-12-22",
       "maintenance_status": "活跃",
       "archived": false,
       "collected_at": "2026-12-22",
@@ -154,11 +178,289 @@
         "package_download": {
           "value": "yes",
           "note": "可下载 App Store 的 IPA 或 macOS PKG 包，未包含安装流程。"
+        },
+        "iphone_gui": {
+          "value": "no",
+          "note": "iOS 发行包需要命令行环境。"
+        },
+        "older_versions": {
+          "value": "yes",
+          "note": "用 list-versions 查看版本，再指定 external-version-id。"
         }
       },
       "sources": [
         "https://github.com/majd/ipatool",
-        "https://github.com/majd/ipatool/releases/tag/v2.8.3"
+        "https://github.com/majd/ipatool/releases/tag/v2.8.3",
+        "https://github.com/majd/ipatool/blob/v2.8.3/cmd/download.go"
+      ]
+    },
+    {
+      "id": "appstorm",
+      "name": "App Storm",
+      "official_url": "https://github.com/tirls/AppStorm",
+      "github_url": "https://github.com/tirls/AppStorm",
+      "platforms": [
+        "iOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "price_summary": "工具本身免费开源；不包含付费应用或订阅。",
+      "prices": [],
+      "latest_release": "v1.0.8",
+      "latest_release_date": "2026-12-19",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "collected_at": "2026-12-23",
+      "verified_at": "2026-12-23",
+      "summary": "在 iPhone 上管理多个地区的 Apple ID，按商店地区匹配账号。沿用 Asspp 的界面设计，登录和下载使用 ipatool。",
+      "free_tier_limits": "需要 iOS 17 或更高版本和自行签名。1.0.8 正常登录后会移除原始密码，会话令牌存入本机钥匙串。部分 Cookie 另存为本地文件。分享下载的 IPA 或诊断日志可能暴露账号邮箱。",
+      "features": {
+        "system_switch": {
+          "value": "no",
+          "note": "在工具内登录，保留系统商店账号。"
+        },
+        "saved_accounts": {
+          "value": "yes",
+          "note": "自动匹配商店地区和账号。"
+        },
+        "storefront_browse": {
+          "value": "yes",
+          "note": "无需登录即可跨区搜索。"
+        },
+        "package_download": {
+          "value": "yes",
+          "note": "可下载 IPA。本机直接安装需信任本地证书。"
+        },
+        "iphone_gui": {
+          "value": "yes",
+          "note": "支持 SideStore 或自行签名安装。"
+        },
+        "older_versions": {
+          "value": "yes",
+          "note": "从历史列表选择 Apple 仍提供的版本。"
+        }
+      },
+      "sources": [
+        "https://github.com/tirls/AppStorm",
+        "https://github.com/tirls/AppStorm/releases/tag/v1.0.8",
+        "https://github.com/tirls/AppStorm/pull/1",
+        "https://github.com/tirls/AppStorm/blob/v1.0.8/IPAToolBridge/overlay/asspp/bridge/keychain.go",
+        "https://github.com/tirls/AppStorm/blob/v1.0.8/IPAToolBridge/overlay/asspp/bridge/state.go",
+        "https://github.com/tirls/AppStorm/blob/v1.0.8/AppStorm/Backend/AppStore/IPATool.swift",
+        "https://github.com/tirls/AppStorm/blob/v1.0.8/AppStorm/Backend/AppStore/AppStore.swift"
+      ]
+    },
+    {
+      "id": "asspp-xuniv",
+      "name": "Asspp (xuniv)",
+      "official_url": "https://github.com/xuniv/Asspp",
+      "github_url": "https://github.com/xuniv/Asspp",
+      "platforms": [
+        "iOS",
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "price_summary": "工具本身免费开源；不包含付费应用或订阅。",
+      "prices": [],
+      "latest_release": "4.7.0",
+      "latest_release_date": "2026-12-19",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "collected_at": "2026-12-23",
+      "verified_at": "2026-12-23",
+      "summary": "Asspp 的社区分支，保留多账号和跨区下载。4.7.0 在 iPhone 上增加了通过设备配对安装和更新的选项。",
+      "free_tier_limits": "4.7.0 发布页提供未签名的 iOS 包。iDevice 模式要求 iOS 17.4 或更高版本，需导入本机配对文件。请像保管密码一样保管它。",
+      "features": {
+        "system_switch": {
+          "value": "no",
+          "note": "在工具内登录，保留系统商店账号。"
+        },
+        "saved_accounts": {
+          "value": "yes",
+          "note": "按商店地区选择已登录账号。"
+        },
+        "storefront_browse": {
+          "value": "yes",
+          "note": "在客户端中搜索其他地区。"
+        },
+        "package_download": {
+          "value": "yes",
+          "note": "支持 OTA 安装和 iDevice 配对安装。"
+        },
+        "iphone_gui": {
+          "value": "yes",
+          "note": "4.7.0 提供普通 IPA 和 AltStore 版。"
+        },
+        "older_versions": {
+          "value": "yes",
+          "note": "可下载旧版，iDevice 更新会跳过降级。"
+        }
+      },
+      "sources": [
+        "https://github.com/xuniv/Asspp",
+        "https://github.com/xuniv/Asspp/releases/tag/4.7.0"
+      ]
+    },
+    {
+      "id": "dlipa",
+      "name": "DLiPA",
+      "official_url": "https://github.com/AhmedBafkir/DLiPA",
+      "github_url": null,
+      "platforms": [
+        "iOS"
+      ],
+      "open_source": false,
+      "license": null,
+      "pricing_model": "免费",
+      "price_summary": "项目提供免费下载的 IPA。签名与安装条件另计。",
+      "prices": [],
+      "latest_release": "v1.4",
+      "latest_release_date": "2026-08-03",
+      "maintenance_status": null,
+      "archived": false,
+      "collected_at": "2026-12-23",
+      "verified_at": "2026-12-23",
+      "summary": "支持 iOS 13 起的设备，可按版本 ID 下载。公开仓库提供了安装包和文档，未见客户端源码。",
+      "free_tier_limits": "需自行签名。用户曾反馈 1.4 登录失败。项目提示应用内直装可能影响自动更新，当前登录可用性未经实测。",
+      "features": {
+        "system_switch": {
+          "value": "no",
+          "note": "在工具内登录，保留系统商店账号。"
+        },
+        "saved_accounts": {
+          "value": "yes",
+          "note": "各账号分别保存下载记录。"
+        },
+        "storefront_browse": {
+          "value": "yes",
+          "note": "可选择商店地区。"
+        },
+        "package_download": {
+          "value": "yes",
+          "note": "支持下载、分享和在设备上安装 IPA。"
+        },
+        "iphone_gui": {
+          "value": "yes",
+          "note": "项目列明支持 iOS 13 及以上版本。"
+        },
+        "older_versions": {
+          "value": "yes",
+          "note": "支持指定版本 ID。"
+        }
+      },
+      "sources": [
+        "https://github.com/AhmedBafkir/DLiPA",
+        "https://github.com/AhmedBafkir/DLiPA/releases/tag/v1.4",
+        "https://github.com/AhmedBafkir/DLiPA/issues/62"
+      ]
+    },
+    {
+      "id": "ipadown",
+      "name": "ipaDown",
+      "official_url": "https://github.com/ShawnRn/ipaDown-for-Mac",
+      "github_url": "https://github.com/ShawnRn/ipaDown-for-Mac",
+      "platforms": [
+        "macOS",
+        "iOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "price_summary": "工具本身免费开源；不包含付费应用或订阅。",
+      "prices": [],
+      "latest_release": "v1.5.1",
+      "latest_release_date": "2026-11-11",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "collected_at": "2026-12-23",
+      "verified_at": "2026-12-23",
+      "summary": "提供 Mac 和 iPhone 客户端。1.5.1 的下载修复仅适用于 Mac，作者尚未确认 iOS 恢复下载。",
+      "free_tier_limits": "iOS 版需自行签名。项目支持查询历史版本 ID，实际下载和安装还取决于平台、授权与设备兼容性。",
+      "features": {
+        "system_switch": {
+          "value": "no",
+          "note": "在工具内登录，保留系统商店账号。"
+        },
+        "saved_accounts": {
+          "value": "yes",
+          "note": "支持多个 Apple ID。"
+        },
+        "storefront_browse": {
+          "value": "yes",
+          "note": "在工具内切换商店地区。"
+        },
+        "package_download": {
+          "value": "partial",
+          "note": "Mac 已有下载修复，iOS 仍待验证。"
+        },
+        "iphone_gui": {
+          "value": "yes",
+          "note": "发布页提供未签名的 iOS 安装包。"
+        },
+        "older_versions": {
+          "value": "unknown",
+          "note": "能查历史版本 ID，未确认 iOS 能完成旧版下载。"
+        }
+      },
+      "sources": [
+        "https://github.com/ShawnRn/ipaDown-for-Mac",
+        "https://github.com/ShawnRn/ipaDown-for-Mac/releases/tag/v1.5.1"
+      ]
+    },
+    {
+      "id": "nvd-apple-id-download",
+      "name": "NVDAppleIDDownload",
+      "official_url": "https://github.com/nvd29u1/NVDAppleIDDownload",
+      "github_url": "https://github.com/nvd29u1/NVDAppleIDDownload",
+      "platforms": [
+        "iOS",
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源",
+      "price_summary": "工具本身免费开源；不包含付费应用或订阅。",
+      "prices": [],
+      "latest_release": "v3.0.7",
+      "latest_release_date": "2026-12-05",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "collected_at": "2026-12-23",
+      "verified_at": "2026-12-23",
+      "summary": "在 iPhone 上按地区管理 Apple ID，查询已购应用、价格和历史版本。",
+      "free_tier_limits": "项目提供签名功能，可选择认证辅助服务和安装清单服务器。操作前请确认服务来源，妥善保管个人签名证书。",
+      "features": {
+        "system_switch": {
+          "value": "no",
+          "note": "在工具内登录，保留系统商店账号。"
+        },
+        "saved_accounts": {
+          "value": "yes",
+          "note": "应用详情页可自动选择对应地区的账号。"
+        },
+        "storefront_browse": {
+          "value": "yes",
+          "note": "可比较所选地区的应用价格。"
+        },
+        "package_download": {
+          "value": "yes",
+          "note": "可下载账号已获授权的应用。"
+        },
+        "iphone_gui": {
+          "value": "yes",
+          "note": "iPhone 端可查询已购记录并管理下载。"
+        },
+        "older_versions": {
+          "value": "yes",
+          "note": "能选择 Apple 仍允许下载的历史版本。"
+        }
+      },
+      "sources": [
+        "https://github.com/nvd29u1/NVDAppleIDDownload",
+        "https://github.com/nvd29u1/NVDAppleIDDownload/releases/tag/v3.0.7"
       ]
     }
   ]
