@@ -568,6 +568,187 @@
         "https://github.com/anomalyco/opencode/blob/dev/LICENSE"
       ],
       "collected_at": "2026-11-15"
+    },
+    {
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "id": "codex-cli",
+      "name": "Codex CLI",
+      "official_url": "https://learn.chatgpt.com/docs/cli",
+      "github_url": "https://github.com/openai/codex",
+      "license": "Apache-2.0",
+      "pricing_model": "免费开源客户端 / 云模型另计",
+      "price_summary": "CLI 代码 Apache-2.0；ChatGPT Free / Go 含有限 Codex 使用，付费套餐增加额度；自用 API Key 按 API 费率计费，与 ChatGPT 套餐分开。美国个人套餐 Go USD 8/月、Plus USD 20/月、Pro USD 100/200/500 每月，地区及结算渠道可能不同。",
+      "prices": [
+        {
+          "plan": "开源 CLI / ChatGPT Free",
+          "price": "0",
+          "currency": "USD",
+          "period": "month",
+          "note": "客户端不收费；Free 的云端模型使用有限，不含 Codex Cloud。未核实 Free 的固定数量、重置周期或绑卡流程。"
+        },
+        {
+          "plan": "ChatGPT Go",
+          "price": "8",
+          "currency": "USD",
+          "period": "month",
+          "note": "美国月付；月额度，不含 Codex Cloud。"
+        },
+        {
+          "plan": "ChatGPT Plus",
+          "price": "20",
+          "currency": "USD",
+          "period": "month",
+          "note": "美国月付；共享额度适用账户同时受五小时和每周限制。"
+        },
+        {
+          "plan": "ChatGPT Pro 100",
+          "price": "100",
+          "currency": "USD",
+          "period": "month",
+          "note": "美国月付；共享周额度。"
+        },
+        {
+          "plan": "ChatGPT Pro 200",
+          "price": "200",
+          "currency": "USD",
+          "period": "month",
+          "note": "美国月付；共享周额度。"
+        },
+        {
+          "plan": "ChatGPT Pro 500",
+          "price": "500",
+          "currency": "USD",
+          "period": "month",
+          "note": "美国月付；共享周额度。"
+        }
+      ],
+      "free_tier_limits": "Free / Go 可用有限 Codex，均不含 Codex Cloud；Free 固定请求数与周期未核实，Go 为月额度。Plus 共享额度账户及符合条件的 Business Standard 同时有五小时、每周限制；Pro 与 Business Premium 共享周额度。使用量取决于模型、任务和上下文，到限查看账户的重置或可购买额度选项；API 费率单独计。当地可用性、账号额度、绑卡与实际运行未实测。云模型接收任务所需上下文；个人套餐按数据控制设置处理，Business、Enterprise 与 API 默认不用于模型训练。",
+      "summary": "OpenAI 的本地终端编程 Agent，支持代码修改、命令和测试、可配置权限与沙盒、MCP 及非交互式执行。Apache-2.0 只描述开源客户端及对应公开组件，不表示托管模型或全部 Codex 服务开源。",
+      "features": {
+        "cli": {
+          "value": "yes",
+          "note": "支持交互式 CLI 和 codex exec 非交互式任务。"
+        },
+        "ide_extension": {
+          "value": "yes",
+          "note": "另有官方 VS Code 扩展，兼容多数 VS Code 分支。"
+        },
+        "local_models": {
+          "value": "yes",
+          "note": "官方 --oss / --local-provider 支持 Ollama 与 LM Studio；模型工具调用、资源需求与实际离线能力取决于配置。"
+        },
+        "code_edits": {
+          "value": "yes",
+          "note": "可修改项目文件，受所设工作区权限与审批约束。"
+        },
+        "run_tests": {
+          "value": "yes",
+          "note": "通过沙盒内的命令工具运行项目测试；不保证测试正确或任务成功。"
+        }
+      },
+      "sources": [
+        "https://github.com/openai/codex",
+        "https://github.com/openai/codex/blob/main/LICENSE",
+        "https://learn.chatgpt.com/docs/cli",
+        "https://developers.openai.com/codex/cli/reference",
+        "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+        "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits",
+        "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
+        "https://chatgpt.com/pricing/",
+        "https://chatgpt.com/plans/plus/",
+        "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+      ]
+    },
+    {
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "id": "kilo-code",
+      "name": "Kilo Code",
+      "official_url": "https://kilo.ai/",
+      "github_url": "https://github.com/Kilo-Org/kilocode",
+      "license": "MIT",
+      "pricing_model": "免费开源客户端 / 模型服务另计",
+      "price_summary": "MIT 客户端与个人平台免费；Teams USD 15/用户/月，Enterprise 定制；Kilo Gateway 按模型用量，积分购买另有处理费，Kilo Pass 从 USD 19/月，云算力另计。免费模型、BYOK 及本地模型可选；下游模型费不等于客户端价格。",
+      "prices": [
+        {
+          "plan": "个人平台 / 开源客户端",
+          "price": "0",
+          "currency": "USD",
+          "period": "month",
+          "note": "模型、可选云能力可能另收费；Auto Free 可用时无需付费模型积分。"
+        },
+        {
+          "plan": "Teams",
+          "price": "15",
+          "currency": "USD",
+          "period": "month",
+          "note": "每用户每月；模型与云算力另计。"
+        },
+        {
+          "plan": "Kilo Pass",
+          "price": "19",
+          "currency": "USD",
+          "period": "month",
+          "note": "月付起价，可选模型积分订阅。"
+        }
+      ],
+      "free_tier_limits": "Auto Free 和其他免费模型共用请求限额，登录按账号、匿名按 IP；达到限额返回 429，固定数量与重置周期未公布。会话标题、摘要等默认后台小模型可能消耗积分，需另选免费模型；云算力费用独立。Auto Free 可能发送提示和输出给记录数据或用于改善服务的提供商，不应提交个人或机密信息。个人免费模型可匿名使用，未实测绑卡、区域可用性或模型调用。",
+      "summary": "Kilo Code 的 MIT 命令行、VS Code 与 JetBrains 客户端，具备多模型、编辑和命令能力。Gateway 与 Cloud 后端仅源码可见，排除了安全与防滥用代码，不属于上述 MIT 客户端范围。",
+      "features": {
+        "cli": {
+          "value": "yes",
+          "note": "当前 CLI 1.0+ 使用 Kilo-Org/kilocode 仓库；支持 Windows、Apple Silicon / Intel macOS、Linux。"
+        },
+        "ide_extension": {
+          "value": "yes",
+          "note": "VS Code 与 JetBrains 的官方 MIT 扩展。"
+        },
+        "local_models": {
+          "value": "yes",
+          "note": "支持 Ollama 与 LM Studio；本地推理不保证完整客户端离线，产品遥测默认开启且可关闭。"
+        },
+        "code_edits": {
+          "value": "yes",
+          "note": "具备跨文件编辑，需按客户端与项目配置选择允许、询问或拒绝权限。"
+        },
+        "run_tests": {
+          "value": "yes",
+          "note": "终端工具可运行项目已有测试，自动审批模式仅适用于可信环境。"
+        }
+      },
+      "sources": [
+        "https://github.com/Kilo-Org/kilocode",
+        "https://kilo.ai/open",
+        "https://kilo.ai/pricing",
+        "https://kilo.ai/pricing/compare",
+        "https://kilo.ai/docs/code-with-ai/platforms/cli",
+        "https://kilo.ai/docs/getting-started/using-kilo-for-free",
+        "https://kilo.ai/docs/gateway/usage-and-billing",
+        "https://kilo.ai/docs/gateway/authentication",
+        "https://kilo.ai/docs/customize/agent-permissions",
+        "https://kilo.ai/docs/getting-started/settings/product-telemetry"
+      ]
     }
   ]
 }
