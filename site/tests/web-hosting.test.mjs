@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
-const c=read('categories/web-hosting.json'),en=read('site/src/i18n/content-en.json'),[v,f]=c.products;
+const c=read('categories/web-hosting.json'),en={...read('site/src/i18n/content-en.json'),...read('site/src/i18n/web-hosting-pricing-en.json')},[v,f]=c.products;
 test('website deployment has fifteen sourced complete bilingual products',()=>{assert.deepEqual(c.products.map(p=>p.id),['vercel','cloudflare-pages','render','netlify','cloudflare-workers','firebase-hosting','railway','digitalocean-app-platform','aws-amplify-hosting','github-pages','firebase-app-hosting','coolify','google-ai-studio-starter-tier','koyeb','dokploy']);for(const p of c.products){assert.deepEqual(Object.keys(p.features).sort(),c.features.map(f=>f.key).sort());assert.equal(p.collected_at,({'cloudflare-workers':'2026-11-17','firebase-hosting':'2026-11-22','railway':'2026-11-22','digitalocean-app-platform':'2026-11-22','aws-amplify-hosting':'2026-11-22','github-pages':'2026-11-22','firebase-app-hosting':'2026-11-25','coolify':'2026-12-07','google-ai-studio-starter-tier':'2026-12-07','koyeb':'2026-12-07','dokploy':'2026-12-07'})[p.id]||'2026-11-16');assert(p.sources.length>=4);assert.match(p.free_tier_limits,/未开户、绑卡、部署或实测/);}const strings=v=>typeof v==='string'?[v]:v&&typeof v==='object'?Object.values(v).flatMap(strings):[];for(const s of strings(c).filter(s=>/[\u4e00-\u9fff]/.test(s)))assert(en[s],s);});
 test('Hobby scope, quota periods and overage are distinct from paid Pro',()=>{assert.equal(v.features.card_required.value,'unknown');assert.equal(v.features.commercial.value,'partial');assert.match(v.features.commercial.note,/个人或非商业.*personal or non-commercial/);assert.match(v.features.overage.note,/30天.*7天.*自动按量计费/);assert.match(v.features.functions.note,/每月.*4小时.*360GB/);assert.equal(v.prices[1].price,'20');assert.match(v.prices[1].note,/额外部署席位.*超抵扣/);});
 test('Pages free static requests do not imply unlimited builds or Functions',()=>{assert.equal(f.features.card_required.value,'no');assert.equal(f.features.commercial.value,'unknown');assert.match(f.features.build_limits.note,/每月500.*1个并发.*20分钟/);assert.match(f.features.functions.note,/共享每天10万.*UTC零点/);assert.match(f.features.static_hosting.note,/不调用Functions/);assert.match(f.features.overage.note,/fail open.*fail closed/);assert.match(f.free_tier_limits,/2万文件.*25MiB/);});
@@ -211,4 +211,18 @@ test('Dokploy separates Apache core, DSAL modules and three hosting modes',()=>{
  const fn=source.slice(source.indexOf('export function cleanPublicText'),source.indexOf('export function parseCurrency')).replace('export function','function').replace('(input: string | null | undefined): string','(input)');
  const clean=new Function(leak+fn+';return cleanPublicText;')();
  for(const raw of [p.license,p.summary,p.price_summary,p.free_tier_limits,...p.prices.flatMap(r=>[r.plan,r.note]),...Object.values(p.features).map(x=>x.note)]){assert(en[clean(raw)],raw);assert.doesNotMatch(en[clean(raw)],/[\u4e00-\u9fff]/);}
+});
+
+test('Coolify annual rates distinguish the base and per-server charges', () => {
+  const p=c.products.find(({id})=>id==='coolify');
+  assert.equal(p.verified_at,'2026-12-23');
+  assert.deepEqual(p.prices.map(r=>[r.price,r.currency,r.period]),[
+    ['0','USD',null],['5','USD','month'],['48','USD','year'],['3','USD','month'],['32.40','USD','year'],
+  ]);
+  assert.match(p.price_summary,/48 美元\/年（含 2 台）.*32\.40 美元\/年.*80\.40 美元\/年.*20%.*10%.*实际结算金额未确认/);
+  assert.match(en[p.price_summary],/US\$48\/year.*US\$32\.40\/year.*US\$80\.40\/year.*20%.*10%.*checkout total is unverified/);
+  assert.match(p.free_tier_limits,/无试用.*每个独立团队需单独订阅.*成员不限/);
+  assert.match(en[p.free_tier_limits],/no free trial.*each team requires a separate subscription.*unlimited team members/);
+  assert.ok(p.sources.includes('https://coolify.io/docs/start-with-cloud'));
+  assert.match(fs.readFileSync(new URL('../src/i18n/index.ts',import.meta.url),'utf8'),/\.\.\.webHostingPricingEn/);
 });

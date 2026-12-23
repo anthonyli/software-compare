@@ -159,6 +159,12 @@ test('Coolify shows its self-hosted workload and backup limits in both layouts',
    const limits=page.locator(`.price-panel > .mt-5 p .t-${active}`);
    await expect(limits).toBeVisible();
    await expect(limits).toContainText(backup);
+   const priceRows=page.locator('.price-table tbody tr');
+   await expect(priceRows).toHaveCount(5);
+   const annualPeriod=active==='zh'?'年':'yr';
+   await expect(priceRows.nth(2).locator(`td:nth-child(2) .t-${active}`)).toHaveText('$48/'+annualPeriod);
+   await expect(priceRows.nth(4).locator(`td:nth-child(2) .t-${active}`)).toHaveText('$32.40/'+annualPeriod);
+   await expect(page.locator(`.price-panel > p:first-child .t-${active}`)).toContainText('80.40');
    await expect(page.locator('.feature-row').nth(2).locator(`p .t-${active}`)).toContainText(functions);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   }
