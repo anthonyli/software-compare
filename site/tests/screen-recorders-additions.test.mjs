@@ -18,3 +18,22 @@ test('OpenScreen continuation and Screenflick preserve recording and purchase bo
   for (const str of [p.summary,p.price_summary,p.free_tier_limits,...Object.values(p.features).flatMap(f=>f.note?[f.note]:[])]) assert.ok(en[str],str);
  }
 });
+
+test('documented recorder capabilities keep clip editing, source audio and exported files distinct', () => {
+ const row = id => category.products.find(p=>p.id===id);
+ const f = row('focusee');
+ const s = row('screen-studio');
+ const sf = row('screenflick');
+ for (const [p, key] of [[f,'system_audio'],[f,'microphone'],[s,'region_recording'],[s,'system_audio'],[s,'microphone'],[sf,'export_gif']]) {
+  assert.equal(p.features[key].value,'yes');
+  assert.ok(en[p.features[key].note],p.features[key].note);
+ }
+ assert.match(f.features.system_audio.note,/片段.*提取.*MP4.*未核实/);
+ assert.match(en[f.features.system_audio.note],/selected recorded clip.*original audio.*MP4 export are unverified/);
+ assert.match(f.features.microphone.note,/片段.*提取/);
+ assert.equal(s.features.cloud_share.value,'paid');
+ assert.match(s.features.cloud_share.note,/30 分钟.*未打码.*持链接者可下载.*未核实/);
+ assert.match(en[s.features.cloud_share.note],/30 minutes.*unblurred footage.*link holders/);
+ assert.ok(s.sources.includes('https://screen.studio/legal/privacy-and-cookie-policy'));
+ assert.ok(sf.sources.includes('https://www.araelium.com/documentation/screenflick/v3/exporting#gif'));
+});

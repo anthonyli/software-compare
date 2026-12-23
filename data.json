@@ -2335,11 +2335,11 @@
             },
             "system_audio": {
               "value": "yes",
-              "note": ""
+              "note": "可在选定录制片段内单独调节系统声，也可从工程提取系统声源文件；普通 MP4 是否保留独立音轨未核实。"
             },
             "microphone": {
               "value": "yes",
-              "note": ""
+              "note": "可在选定录制片段内单独调节麦克风，也可从工程提取麦克风源文件。"
             },
             "builtin_editor": {
               "value": "yes",
@@ -2374,7 +2374,9 @@
             "https://focusee.ai/",
             "https://focusee.ai/guide/basic-information.htm",
             "https://focusee.ai/pricing.htm",
-            "https://focusee.ai/guide/export-video.htm"
+            "https://focusee.ai/guide/export-video.htm",
+            "https://focusee.ai/guide/edit-the-recording.htm",
+            "https://focusee.ai/guide/audio-control.htm"
           ]
         },
         {
@@ -2426,16 +2428,16 @@
               "note": ""
             },
             "region_recording": {
-              "value": "unknown",
-              "note": ""
+              "value": "yes",
+              "note": "录制前可拖选区域，也可输入尺寸。"
             },
             "system_audio": {
-              "value": "unknown",
-              "note": ""
+              "value": "yes",
+              "note": "可录制所有 App 或指定 App 的系统声音。"
             },
             "microphone": {
-              "value": "unknown",
-              "note": ""
+              "value": "yes",
+              "note": "可选择麦克风输入设备。"
             },
             "rec_4k_60fps": {
               "value": "paid",
@@ -2451,7 +2453,7 @@
             },
             "cloud_share": {
               "value": "paid",
-              "note": "项目和录制默认保存在本机；生成分享链接才会使用云端。订阅结束后的链接保留时间未核实。"
+              "note": "录制默认在本机处理；视频分享链接需上传（最长 30 分钟）。分享可编辑工程时，含未打码原始录制的项目会上传，持链接者可下载；模糊不等同可靠脱敏。订阅到期后链接保留时长未核实。"
             },
             "free_no_watermark": {
               "value": "unknown",
@@ -2460,7 +2462,12 @@
           },
           "sources": [
             "https://screen.studio/",
-            "https://screen.studio/pricing"
+            "https://screen.studio/pricing",
+            "https://screen.studio/guide/recording-area",
+            "https://screen.studio/guide/recording-system-audio",
+            "https://screen.studio/guide/webcam-microphone",
+            "https://screen.studio/guide/shareable-links",
+            "https://screen.studio/legal/privacy-and-cookie-policy"
           ]
         },
         {
@@ -2654,8 +2661,8 @@
               "note": "内置修剪和轨道、摄像头等录后设置，不等同于有完整多段剪辑时间线。"
             },
             "export_gif": {
-              "value": "no",
-              "note": "官方列出 MOV、MP4、WebM，不含 GIF。"
+              "value": "yes",
+              "note": "Screenflick 3 内置 GIF 导出。"
             },
             "rec_4k_60fps": {
               "value": "yes",
@@ -2678,7 +2685,8 @@
           },
           "sources": [
             "https://www.araelium.com/screenflick-mac-screen-recorder",
-            "https://www.araelium.com/support/screenflick/download-previous-versions"
+            "https://www.araelium.com/support/screenflick/download-previous-versions",
+            "https://www.araelium.com/documentation/screenflick/v3/exporting#gif"
           ]
         }
       ]

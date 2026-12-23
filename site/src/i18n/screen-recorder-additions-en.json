@@ -23,9 +23,15 @@
   "录完之后可以重新摆放和缩放摄像头。": "Reposition and resize the webcam after recording.",
   "官方说明系统音频和麦克风可以录成独立轨道。": "Vendor documents separate system and microphone tracks.",
   "内置修剪和轨道、摄像头等录后设置，不等同于有完整多段剪辑时间线。": "Supports trimming and post-recording track and webcam settings; a full multi-segment editor is not established.",
-  "官方列出 MOV、MP4、WebM，不含 GIF。": "Official export list includes MOV, MP4 and WebM, not GIF.",
   "厂商列最高 5K 60 fps，具体取决于硬件、区域和设置，未实测。": "Vendor lists up to 5K at 60 fps; actual capture depends on hardware, region and settings and was not tested.",
   "可显示按键和鼠标点击；未核实图形或文字标注轨。": "Can show keystrokes and clicks; a graphics or text annotation track is unverified.",
   "试用版导出加水印。": "Trial exports carry a watermark.",
-  "Chrome 141 及以上在 Mac 上可录系统声音：扩展须启用「包含系统音频」，且 Chrome 共享窗口提供并已开启「共享系统音频」。Mac 上较早版本的 Chrome 只能录标签页声音；选择 Chrome 标签页并开启共享标签页音频。Edge 的具体版本条件未核实。": "On Mac, Chrome 141 or later can capture system audio when Include system audio is enabled in the extension and Share system audio is offered and enabled in Chrome’s sharing dialog. Older Chrome versions on Mac can only capture tab audio: select a Chrome tab and enable tab audio sharing. The equivalent Edge version requirement was not verified."
+  "Chrome 141 及以上在 Mac 上可录系统声音：扩展须启用「包含系统音频」，且 Chrome 共享窗口提供并已开启「共享系统音频」。Mac 上较早版本的 Chrome 只能录标签页声音；选择 Chrome 标签页并开启共享标签页音频。Edge 的具体版本条件未核实。": "On Mac, Chrome 141 or later can capture system audio when Include system audio is enabled in the extension and Share system audio is offered and enabled in Chrome’s sharing dialog. Older Chrome versions on Mac can only capture tab audio: select a Chrome tab and enable tab audio sharing. The equivalent Edge version requirement was not verified.",
+  "可在选定录制片段内单独调节系统声，也可从工程提取系统声源文件；普通 MP4 是否保留独立音轨未核实。": "Adjust system sound independently within a selected recorded clip or extract its original audio from the project. Separate audio tracks in a normal MP4 export are unverified.",
+  "可在选定录制片段内单独调节麦克风，也可从工程提取麦克风源文件。": "Adjust microphone audio independently within a selected recorded clip or extract its original audio from the project.",
+  "录制前可拖选区域，也可输入尺寸。": "Choose the recording area by dragging or specifying dimensions.",
+  "可录制所有 App 或指定 App 的系统声音。": "Capture audio from all apps or selected apps.",
+  "可选择麦克风输入设备。": "Select a microphone input device.",
+  "录制默认在本机处理；视频分享链接需上传（最长 30 分钟）。分享可编辑工程时，含未打码原始录制的项目会上传，持链接者可下载；模糊不等同可靠脱敏。订阅到期后链接保留时长未核实。": "Recordings are processed locally by default. Viewing links upload video (up to 30 minutes). Sharing an editable project uploads its original unblurred footage, downloadable by link holders; blur is not reliable redaction. Link retention after subscription expiry is unverified.",
+  "Screenflick 3 内置 GIF 导出。": "Screenflick 3 includes a built-in GIF exporter."
 }
