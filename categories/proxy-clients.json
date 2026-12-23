@@ -253,6 +253,60 @@
         "https://stash.wiki/en/proxy-protocols/proxy-types"
       ],
       "collected_at": "2026-11-15"
+    },
+    {
+      "id": "hiddify-app",
+      "name": "Hiddify App",
+      "official_url": "https://hiddify.com/app/",
+      "github_url": "https://github.com/hiddify/hiddify-app",
+      "platforms": [
+        "Android",
+        "iOS",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "GPL v3 附加限制（源码可见，商用受限）",
+      "pricing_model": "免费客户端（源码可见）",
+      "price_summary": "客户端免费、无广告；不包含保证可用的网络接入套餐。可导入自备配置，并提供第三方免费配置，线路、可用性及费用由对应提供者决定。",
+      "prices": [],
+      "free_tier_limits": "官网称免费开源；v5.9.15 的 LICENSE.md 在 GPL v3 正文前附加限制，含商用需书面同意、派生发布流程、署名和名称及界面限制。故保守列为源码可见，不仅凭 GitHub 的 GPL-3.0 标签认定为标准开源授权；条款效力不作法律判断。免费配置列表可变化、共享使用且无可用性保证，避免通过不可信配置提交密码或敏感数据。首启匿名统计默认关闭，开启会发送匿名崩溃和使用数据。流量及 DNS 去向取决于配置和服务器，不承诺匿名或无日志。商店部分地区不可用，具体地区未核实。",
+      "github_stars": 35349,
+      "latest_release": "v5.9.15",
+      "latest_release_date": "2026-11-19",
+      "maintenance_status": "活跃",
+      "summary": "基于 sing-box 等内核的跨平台代理客户端，支持多种订阅格式及规则分流；与独立 Hiddify Manager 服务端区分，不是提供稳定免费线路的服务商。",
+      "features": {
+        "rule_routing": {
+          "value": "yes",
+          "note": "官方说明内置与自定义规则；Android 提供按应用选择，桌面应用规则依系统与 VPN 模式。"
+        },
+        "tun": {
+          "value": "partial",
+          "note": "支持 VPN/TUN 与代理模式；系统级接管需相应权限，代理模式不会自动覆盖全系统应用。平台行为未连接实测。"
+        },
+        "config_sync": {
+          "value": "partial",
+          "note": "官方支持设置文件导出与导入，可迁移或备份，另可分享订阅配置；不等于自动云同步。完整设置文件可能含私密值，分享时须谨慎。"
+        },
+        "apple_silicon": {
+          "value": "yes",
+          "note": "稳定版 5.9.15 提供 macOS 12+ DMG，支持 Intel 和 Apple Silicon；后续版本最低系统可能变更。官网提示直接下载的安装包会遇到 macOS 验证限制，不把可下载等同于已公证或安全保证。"
+        }
+      },
+      "sources": [
+        "https://github.com/hiddify/hiddify-app",
+        "https://github.com/hiddify/hiddify-app/blob/v5.9.15/LICENSE.md",
+        "https://github.com/hiddify/hiddify-app/releases/tag/v5.9.15",
+        "https://hiddify.com/app/How-to-install-Hiddify-app/",
+        "https://hiddify.com/app/How-to-use-Hiddify-app/",
+        "https://hiddify.com/app/Routing-in-Hiddify-app/",
+        "https://hiddify.com/app/Import-export-settings-and-edit-profile/",
+        "https://hiddify.com/app/Free-profiles-in-Hiddify-app/"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
     }
   ]
 }
