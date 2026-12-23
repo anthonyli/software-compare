@@ -857,10 +857,10 @@
         }
       ],
       "free_tier_limits": "支持多台电脑集中备份；实际容量取决于自有存储，不附带托管空间。",
-      "latest_release": "2.5.38",
-      "latest_release_date": "2026-08-31",
+      "latest_release": "2.5.39",
+      "latest_release_date": "2026-12-15",
       "collected_at": "2026-12-11",
-      "summary": "自建客户端／服务端备份系统，通过 Web 管理台集中调度多台电脑。客户端支持 Windows、Linux、macOS；服务端支持 Windows、Linux、FreeBSD。",
+      "summary": "自建客户端／服务端备份系统，通过 Web 管理台集中调度多台电脑。客户端支持 Windows、Linux、macOS；服务端支持 Windows、Linux、FreeBSD。官方于 2026-12-15 公告服务端 2.5.39，包含重要安全修复，建议现有服务端立即升级；这不是客户端版本。",
       "features": {
         "backup_snapshots": {
           "value": "yes",
@@ -901,6 +901,8 @@
         "https://www.urbackup.org/system_support.html",
         "https://www.urbackup.org/administration_manual.html",
         "https://github.com/uroni/urbackup_backend/releases/tag/2.5.38",
+        "https://github.com/uroni/urbackup_backend/releases/tag/2.5.39",
+        "https://www.urbackup.org/server_changelog.html",
         "https://forums.urbackup.org/t/server-2-5-25-client-2-5-19-updated/11448",
         "https://www.urbackup.org/client_changelog.html"
       ]
