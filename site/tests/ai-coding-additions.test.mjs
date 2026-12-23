@@ -30,3 +30,11 @@ test('new coding clients have complete bilingual text and all five existing comp
  }
  assert.match(fs.readFileSync(new URL('../src/i18n/index.ts',import.meta.url),'utf8'),/\.\.\.aiCodingAdditionsEn/);
 });
+test('Codex Intel Mac support sunset is specific to macOS and not a deactivation',()=>{
+ assert.deepEqual(codex.platforms,['Windows','macOS','Linux']);
+ assert.match(codex.features.cli.note,/2027-01-15 起 Intel Mac 官方支持结束（含 codex exec）.*没有计划被停用.*不保证.*Apple Silicon/);
+ assert.match(codex.features.ide_extension.note,/Intel Mac.*IDE 扩展及 ChatGPT 桌面应用也于 2027-01-15 停止官方支持.*不是直接停用/);
+ assert.match(en[codex.features.cli.note],/Official support for Intel Macs ends on 2027-01-15.*Existing installations are not scheduled for deactivation/);
+ assert.ok(codex.sources.includes('https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex'));
+ assert.doesNotMatch(kilo.features.cli.note,/2027-01-15/);
+});

@@ -8,8 +8,6 @@
   "美国月付；共享周额度。": "US monthly price; shared weekly allowance.",
   "Free / Go 可用有限 Codex，均不含 Codex Cloud；Free 固定请求数与周期未核实，Go 为月额度。Plus 共享额度账户及符合条件的 Business Standard 同时有五小时、每周限制；Pro 与 Business Premium 共享周额度。使用量取决于模型、任务和上下文，到限查看账户的重置或可购买额度选项；API 费率单独计。当地可用性、账号额度、绑卡与实际运行未实测。云模型接收任务所需上下文；个人套餐按数据控制设置处理，Business、Enterprise 与 API 默认不用于模型训练。": "Free and Go include limited Codex, not Codex Cloud. Fixed Free request counts and reset period are unverified; Go has a monthly allowance. Shared-usage Plus accounts and eligible Business Standard seats have both five-hour and weekly limits; Pro and Business Premium share a weekly allowance. Usage depends on model, task and context; when a limit is reached, check the account for resets or available credit options. API rates are separate. Regional access, account allowance, card requirements and actual execution were not tested. Hosted models receive task context; personal-plan data follows data controls, while Business, Enterprise and API content is not used for training by default.",
   "OpenAI 的本地终端编程 Agent，支持代码修改、命令和测试、可配置权限与沙盒、MCP 及非交互式执行。Apache-2.0 只描述开源客户端及对应公开组件，不表示托管模型或全部 Codex 服务开源。": "OpenAI terminal coding agent running locally, with file edits, commands and tests, configurable approvals and sandboxing, MCP and noninteractive execution. Apache-2.0 describes the open client and applicable published components, not hosted models or all Codex services.",
-  "支持交互式 CLI 和 codex exec 非交互式任务。": "Interactive CLI and noninteractive codex exec.",
-  "另有官方 VS Code 扩展，兼容多数 VS Code 分支。": "Separate official VS Code extension compatible with most VS Code forks.",
   "官方 --oss / --local-provider 支持 Ollama 与 LM Studio；模型工具调用、资源需求与实际离线能力取决于配置。": "Official --oss / --local-provider support Ollama and LM Studio; tool use, hardware needs and actual offline operation depend on configuration.",
   "可修改项目文件，受所设工作区权限与审批约束。": "Can edit project files within configured workspace permissions and approvals.",
   "通过沙盒内的命令工具运行项目测试；不保证测试正确或任务成功。": "Runs project tests via command tools within the sandbox; correctness and task completion are not guaranteed.",
@@ -25,5 +23,7 @@
   "VS Code 与 JetBrains 的官方 MIT 扩展。": "Official MIT VS Code and JetBrains extensions.",
   "支持 Ollama 与 LM Studio；本地推理不保证完整客户端离线，产品遥测默认开启且可关闭。": "Supports Ollama and LM Studio; local inference does not guarantee the whole client is offline, and product telemetry is on by default but can be disabled.",
   "具备跨文件编辑，需按客户端与项目配置选择允许、询问或拒绝权限。": "Multi-file edits; configure allow, ask or deny permissions for the client and project.",
-  "终端工具可运行项目已有测试，自动审批模式仅适用于可信环境。": "Terminal tools can run existing project tests; auto-approval mode is only for trusted environments."
+  "终端工具可运行项目已有测试，自动审批模式仅适用于可信环境。": "Terminal tools can run existing project tests; auto-approval mode is only for trusted environments.",
+  "支持交互式 CLI 和 codex exec 非交互式任务。2027-01-15 起 Intel Mac 官方支持结束（含 codex exec）；已安装版本没有计划被停用，之后更新兼容性及问题修复不保证。Apple Silicon 原生版本仍受支持。": "Interactive CLI and noninteractive codex exec. Official support for Intel Macs ends on 2027-01-15 (including codex exec). Existing installations are not scheduled for deactivation; compatibility and fixes in later updates are not guaranteed. Native Apple Silicon versions remain supported.",
+  "另有官方 VS Code 扩展，兼容多数 VS Code 分支。Intel Mac 上的 Codex IDE 扩展及 ChatGPT 桌面应用也于 2027-01-15 停止官方支持；不是直接停用。": "Separate official VS Code extension compatible with most VS Code forks. Official support for the IDE extension and ChatGPT desktop on Intel Macs also ends on 2027-01-15, not immediate deactivation."
 }
