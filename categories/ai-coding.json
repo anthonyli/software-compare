@@ -749,6 +749,143 @@
         "https://kilo.ai/docs/customize/agent-permissions",
         "https://kilo.ai/docs/getting-started/settings/product-telemetry"
       ]
+    },
+    {
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "id": "google-antigravity",
+      "name": "Google Antigravity",
+      "official_url": "https://antigravity.google/",
+      "github_url": null,
+      "open_source": false,
+      "license": "服务条款（CLI / IDE 未核实开源许可）",
+      "pricing_model": "免费增值 / 模型服务按套餐或用量",
+      "price_summary": "个人免费版每周重置基础额度；美国 Google AI Pro USD 19.99/月、Ultra 从 USD 99.99/月起；Pro / Ultra 同时有五小时和每周限额，付费积分超额可选。个人 Gemini API Key 可按 API 费率运行 CLI 本地会话；企业另有套餐或按量计费。",
+      "prices": [
+        {
+          "plan": "Antigravity 个人免费",
+          "price": "0",
+          "currency": "USD",
+          "period": "month",
+          "note": "每周基础额度；Gemini Helium 与 Hydrogen；具体任务数随模型和工作量变化。"
+        },
+        {
+          "plan": "Google AI Pro",
+          "price": "19.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "美国月付；五小时及每周额度，标准免费试用与正式付费权益不同。"
+        },
+        {
+          "plan": "Google AI Ultra",
+          "price": "99.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "美国月付起价；最高额度分档以实际套餐为准。"
+        }
+      ],
+      "free_tier_limits": "官方个人 Free 与 Google AI Plus 的基本额度每周刷新，支持 Gemini Helium / Hydrogen 和不限量 Tab 补全；不是不限量 Agent。Pro / Ultra 还有五小时与周限制，启用 AI Credits 才使用积分超额，关闭则需等待额度恢复。个人 Gemini API Key 的 CLI 本地会话单独计费，不等于本地推理。官方支持地区包括日本、美国、香港及台湾，不含中国大陆；企业区域与付款路径不同。个人交互数据按服务条款处理，可在设置选择退出数据收集；企业计划公司数据默认不用于训练。未登录、绑卡或实际调用。",
+      "summary": "Google 的多 Agent 编程平台，提供 agy CLI、桌面与编辑器扩展。自 2026-06-18 承接 Gemini CLI 个人用户；不是旧版 Apache-2.0 Gemini CLI。使用官方运行时及支持的接口，不能把个人权益或登录凭据当作可转售的模型网关。",
+      "features": {
+        "cli": {
+          "value": "yes",
+          "note": "agy CLI 支持交互与非交互任务；另有可选云端 Agent。"
+        },
+        "ide_extension": {
+          "value": "yes",
+          "note": "官方文档支持 VS Code、JetBrains、Android Studio 等 IDE 扩展或 ACP 集成。"
+        },
+        "local_models": {
+          "value": "partial",
+          "note": "官方 Python SDK 的 LiteRT 和本地 OpenAI 兼容接口支持离线模型；CLI 可接自定义 Gemini 兼容端点，但 CLI / IDE 原生本地模型及离线全功能未核实。"
+        },
+        "code_edits": {
+          "value": "yes",
+          "note": "可修改项目文件；CLI auto 模式可读取工作区外文件，权限与沙盒依赖具体配置和系统。"
+        },
+        "run_tests": {
+          "value": "yes",
+          "note": "通过终端工具执行测试，不能保证任务完成或代码正确。"
+        }
+      },
+      "sources": [
+        "https://antigravity.google/pricing/",
+        "https://antigravity.google/docs/plans/",
+        "https://antigravity.google/docs/faq/",
+        "https://antigravity.google/terms/",
+        "https://antigravity.google/docs/getting-started/",
+        "https://antigravity.google/docs/install/",
+        "https://antigravity.google/docs/sdk/local-models/",
+        "https://antigravity.google/docs/agent-settings/",
+        "https://antigravity.google/docs/cli/features/",
+        "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/"
+      ]
+    },
+    {
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "id": "gemini-cli",
+      "name": "Gemini CLI（旧版企业 / API）",
+      "official_url": "https://geminicli.com/",
+      "github_url": "https://github.com/google-gemini/gemini-cli",
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费开源客户端 / 旧版付费服务另计",
+      "price_summary": "Apache-2.0 CLI 免费下载；自 2026-06-18 停止个人免费、Google AI Pro / Ultra 接入，个人用户迁移至 Antigravity。现有企业订阅与旧付费 Gemini / Vertex API Key 仍受支持；2026-10-09 起旧版企业套餐不再接受新购，不将此前套餐价格当新购报价。",
+      "prices": [],
+      "free_tier_limits": "现有 Gemini Code Assist Standard / Enterprise 合同支持至期满；年付自动续订可至 2027-01-31，月付可至 2027-12-31；现有 Gemini Enterprise 订阅的旧 Code Assist 权益保留至 2027-03-31。已有旧 Code Assist 订阅可增席位至 2027-01-31。旧版个人免费请求配额已失效；付费 API Key 按提供商实际使用计费与限额，非旧个人套餐。数据处理依认证方式的 Google 条款及隐私政策；CLI 使用统计可退出。未登录、绑卡或调用模型。",
+      "summary": "Google 开源终端编码 Agent，现主要维护旧企业 Code Assist 工作流。官方提醒其 harness 未针对 Gemini 4 及更高版本优化；并非 Antigravity CLI 或只调用模型 API 的 Gemini API CLI，个人新用户应比较 Antigravity。",
+      "features": {
+        "cli": {
+          "value": "yes",
+          "note": "gemini CLI 支持交互及脚本运行；认证限制见旧版过渡说明。"
+        },
+        "ide_extension": {
+          "value": "yes",
+          "note": "CLI 专用 VS Code companion 扩展提供差异审阅，并有 JetBrains / Zed 的 ACP 集成；个人旧版服务资格不因集成改变。"
+        },
+        "local_models": {
+          "value": "unknown",
+          "note": "官方主文档针对 Google 云模型；可配置 Gemini / Vertex API 端点，不代表支持 Ollama 等本地推理或离线运行。"
+        },
+        "code_edits": {
+          "value": "yes",
+          "note": "可查询、修改代码文件，由工具权限及沙盒配置约束。"
+        },
+        "run_tests": {
+          "value": "yes",
+          "note": "CLI 支持命令与非交互自动化，可运行项目测试。"
+        }
+      },
+      "sources": [
+        "https://github.com/google-gemini/gemini-cli",
+        "https://github.com/google-gemini/gemini-cli/blob/main/LICENSE",
+        "https://github.com/google-gemini/gemini-cli/discussions/28017",
+        "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/",
+        "https://docs.cloud.google.com/gemini/docs/codeassist/sunset",
+        "https://geminicli.com/docs/get-started/installation/",
+        "https://geminicli.com/docs/ide-integration/",
+        "https://geminicli.com/docs/resources/tos-privacy/",
+        "https://geminicli.com/docs/reference/configuration/"
+      ]
     }
   ]
 }
