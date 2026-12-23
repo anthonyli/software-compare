@@ -1,3 +1,4 @@
+import systemTerminalsEn from "./system-terminals-en.json" with { type: "json" };
 import googleCodingEn from "./google-coding-en.json" with { type: "json" };
 import aiCodingAdditionsEn from "./ai-coding-additions-en.json" with { type: "json" };
 import edgeoneMakersEn from "./edgeone-makers-en.json" with { type: "json" };
@@ -64,7 +65,7 @@ export * from "./labels";
 const CONTENT = contentEn as Record<string, string>;
 // Explicit, reviewed translations keyed by the already-cleaned public text.
 // Never recover a translation using an unclean source: it may reintroduce removed material.
-const PUBLIC_CONTENT: Record<string, string> = { ...cadAdditionsEn, ...transcriptionToolsEn, ...orcaArtifactsEn, ...codeEditorsEn, ...audioEditorsEn, ...pdfToolsEn, ...publicContentEn, ...macUtilitiesEn, ...appStoreAccountToolsEn, ...macDisplayControlsEn, ...menuBarCalendarsEn, ...macWindowLayoutsEn, ...macKeepAwakeEn, ...screenRecordersEn, ...taoShengLicenseEn, ...catalogLicenseNotesEn, ...objectStorageEn, ...paradevCloudEn, ...fileBackupEn, ...cyclingToolsEn, ...fitnessTrainingEn, ...outdoorNavigationEn, ...silverBulletServerEn, ...syncthingAndroidEn, ...gitClientsEn, ...animation2dEn, ...screenshotToolsEn, ...databaseClientsEn, ...audioRecordersEn, ...cliFrameworksEn, ...slicersEn, ...aiMemoryEn, ...internationalPaymentsEn, ...crossBorderTransfersEn, ...domainRegistrationEn, ...remoteDesktopEn, ...webHostingPricingEn, ...reqablePricingEn, ...agentBrowserAdditionsEn, ...desktopVirtualMachinesEn, ...cloudSqlDatabasesEn, ...cdnEdgeSecurityEn, ...edgeoneMakersEn, ...aiCodingAdditionsEn, ...googleCodingEn };
+const PUBLIC_CONTENT: Record<string, string> = { ...cadAdditionsEn, ...transcriptionToolsEn, ...orcaArtifactsEn, ...codeEditorsEn, ...audioEditorsEn, ...pdfToolsEn, ...publicContentEn, ...macUtilitiesEn, ...appStoreAccountToolsEn, ...macDisplayControlsEn, ...menuBarCalendarsEn, ...macWindowLayoutsEn, ...macKeepAwakeEn, ...screenRecordersEn, ...taoShengLicenseEn, ...catalogLicenseNotesEn, ...objectStorageEn, ...paradevCloudEn, ...fileBackupEn, ...cyclingToolsEn, ...fitnessTrainingEn, ...outdoorNavigationEn, ...silverBulletServerEn, ...syncthingAndroidEn, ...gitClientsEn, ...animation2dEn, ...screenshotToolsEn, ...databaseClientsEn, ...audioRecordersEn, ...cliFrameworksEn, ...slicersEn, ...aiMemoryEn, ...internationalPaymentsEn, ...crossBorderTransfersEn, ...domainRegistrationEn, ...remoteDesktopEn, ...webHostingPricingEn, ...reqablePricingEn, ...agentBrowserAdditionsEn, ...desktopVirtualMachinesEn, ...cloudSqlDatabasesEn, ...cdnEdgeSecurityEn, ...edgeoneMakersEn, ...aiCodingAdditionsEn, ...googleCodingEn, ...systemTerminalsEn };
 
 const byZh: Record<string, string> = {};
 for (const rec of Object.values(categoryNames)) byZh[rec.zh] = rec.en;
