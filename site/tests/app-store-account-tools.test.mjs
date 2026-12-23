@@ -56,3 +56,10 @@ test('lists the category under system tools and finds each product name in the s
   for (const p of catalog.products) assert.equal(searchCatalog(search, p.name)[0]?.id, p.id);
   assert.equal(searchCatalog(search, '切换 Apple ID')[0]?.id, 'storeswitch');
 });
+
+test('shows Apple’s iPhone and iPad account-switching steps separately from Mac and regional browsing', () => {
+  const page = read('../src/pages/c/[slug].astro');
+  assert.match(page, /category\.slug === "app-store-account-tools" && category\.notes && \([\s\S]*?data-app-store-account-notes[\s\S]*?<T zh=\{category\.notes\} en=\{tr\(category\.notes\)\}[\s\S]*?https:\/\/support\.apple\.com\/zh-cn\/117294/);
+  assert.match(catalog.notes, /iPhone／iPad.*媒体与购买项目.*不用退出 iCloud.*不用迁移购买项目.*StoreSwitch 只支持 Mac.*不代表能下载/);
+  assert.match(translations[catalog.notes], /iPhone or iPad.*Media & Purchases.*sign out of iCloud or migrate purchases.*StoreSwitch is Mac-only.*Browsing another storefront does not change your system sign-in/);
+});
