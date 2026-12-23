@@ -226,3 +226,21 @@ test('Dokploy shows open-core scope and separate cloud prices in both languages'
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
 });
+
+test('EdgeOne Makers current free limits and Pro pricing are visible in both languages',async({page})=>{
+ for(const width of [1280,390]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('/c/web-hosting/');
+  await expect(page.locator(width===1280?'#matrix':'#card-list').locator('[data-product-id="edgeone-makers"]')).toBeVisible();
+  await page.goto('/p/web-hosting/edgeone-makers/');
+  for(const lang of ['zh-CN','en']){
+   await page.locator(`[data-lang="${lang}"]`).click();const active=lang==='en'?'en':'zh';
+   const rows=page.locator('.feature-row');await expect(rows).toHaveCount(6);
+   await expect(rows.nth(1).locator(`p .t-${active}`)).toContainText(lang==='en'?'300 build minutes per month':'300 分钟构建时长');
+   await expect(rows.nth(2).locator(`p .t-${active}`)).toContainText('50,000 GB-s');
+   await expect(rows.nth(3).locator(`p .t-${active}`)).toContainText(lang==='en'?'non-commercial uses':'非商用场景');
+   await expect(rows.nth(4).locator(`p .t-${active}`)).toContainText('140,000');
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  }
+ }
+});
