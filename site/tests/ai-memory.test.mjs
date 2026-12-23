@@ -21,3 +21,16 @@ test('capture privacy and current Screenpipe license are not overstated',()=>{
  assert.equal(tao.features.screen_history.value,'no');
  assert.match(c.notes,/不用于隐蔽监控/);
 });
+
+test('TaoSheng scopes iPhone beta, Android feature matrix and relay-based agent access',()=>{
+ const p=c.products.find(({id})=>id==='taosheng');
+ assert.deepEqual(p.platforms,['Android','iOS']);
+ assert.match(p.summary,/主要功能为 Android 版.*iOS 26\+ 开放测试.*不完全相同/);
+ assert.match(en[p.summary],/describe Android.*open beta for iOS 26\+.*does not have full feature parity/);
+ assert.match(p.price_summary,/iOS 测试版许可未核实.*官方服务会员或体验点.*不额外扣点.*套餐价格未核实/);
+ assert.match(en[p.price_summary],/iOS beta license is unverified.*entitlement is active.*without an extra point charge.*prices are unverified/);
+ const note=p.features.agent_integration.note;
+ assert.match(note,/加密后由官方中继.*最多 5 个智能体.*3 个月.*30 分钟.*原话默认不共享.*不发送原录音、声纹或问问聊天.*解密密钥.*可信智能体.*未核实 MCP/);
+ assert.match(en[note],/encrypted records.*relay.*five agents.*three months.*30-minute window.*off by default.*does not send raw recordings, voiceprints or memory-chat messages.*decryption key.*trusted agent.*MCP protocol support is unverified/);
+ assert.ok(p.sources.includes('https://github.com/0xCoach/TaoSheng/releases/tag/v0.9.0'));
+});
