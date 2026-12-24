@@ -1,0 +1,344 @@
+{
+  "category_slug": "gltf-asset-tools",
+  "category_name_zh": "glTF/GLB 资源优化与验证",
+  "collected_at": "2026-12-24",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "面向 Web、游戏和实时渲染的 glTF 2.0/GLB 资源交付工具，不是 3D 建模软件。先保留原始文件，测量几何、纹理和加载瓶颈，再选择压缩方式；量化、简化、纹理有损编码可能改变显示效果与交互结构。接收方必须支持所用扩展和解码器，规范校验通过也不代表所有引擎视觉一致。只处理有权使用的资产，优先本地运行。",
+  "features": [
+    {
+      "key": "conversion",
+      "label": "GLTF/GLB 转换"
+    },
+    {
+      "key": "inspect",
+      "label": "资源检查与统计"
+    },
+    {
+      "key": "draco",
+      "label": "Draco 压缩"
+    },
+    {
+      "key": "meshopt",
+      "label": "Meshopt 压缩"
+    },
+    {
+      "key": "simplify",
+      "label": "网格简化"
+    },
+    {
+      "key": "texture",
+      "label": "纹理编码与压缩"
+    },
+    {
+      "key": "animation",
+      "label": "动画数据优化"
+    },
+    {
+      "key": "validate",
+      "label": "规范校验"
+    }
+  ],
+  "products": [
+    {
+      "id": "gltf-transform",
+      "name": "glTF Transform",
+      "official_url": "https://gltf-transform.dev/",
+      "github_url": "https://github.com/donmccurdy/glTF-Transform",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "可脚本化的 glTF 2.0 SDK 与命令行资源优化器，适合先 inspect 定位瓶颈，再选择几何、纹理或动画变换。",
+      "price_summary": "MIT 开源，CLI 与 SDK 免费；无订阅或资源数量计费，自备计算环境。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源 CLI/SDK 免费，第三方运行环境和外部工具需自行准备。"
+        }
+      ],
+      "free_tier_limits": "CLI 4.5.1 以 npm 发布为准，标签 package.json 要求 Node.js 20+，建议在受支持的 Node LTS 运行；Web 是 JS/TS SDK，不是完整浏览器 CLI。纹理处理依赖 Sharp；ETC1S/UASTC KTX2 编码需另装 KTX-Software 4.4.0+（ktx 命令）。CLI 默认不允许网络读取，可显式启用；不要将不可信模型或外部 URI 直接纳入流水线。Draco 量化有损，Meshopt、纹理与简化结果需验证，不承诺固定压缩比。",
+      "github_stars": 2208,
+      "latest_release": "4.5.1",
+      "latest_release_date": "2026-09-28 20:48",
+      "latest_release_date_note": "npm @gltf-transform/cli 发布时间 2026-09-28T12:48:27.788Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "conversion": {
+          "value": "yes",
+          "note": "copy、merge 等支持 glTF 2.0 与 GLB 打包/解包。"
+        },
+        "inspect": {
+          "value": "yes",
+          "note": "inspect 可报告场景、网格、材质、纹理及动画数据，帮助选择优化项。"
+        },
+        "draco": {
+          "value": "yes",
+          "note": "draco 命令写入 KHR_draco_mesh_compression；目标加载器需要解码支持。"
+        },
+        "meshopt": {
+          "value": "yes",
+          "note": "meshopt 支持几何与动画压缩，加载器需支持 Meshopt 扩展。"
+        },
+        "simplify": {
+          "value": "yes",
+          "note": "simplify、weld 等可减少网格复杂度，保持可接受误差需自行检查。"
+        },
+        "texture": {
+          "value": "yes",
+          "note": "Sharp 支持 WebP、AVIF 等；ETC1S/UASTC KTX2 需 KTX-Software 4.4.0+。"
+        },
+        "animation": {
+          "value": "yes",
+          "note": "resample 可去除冗余关键帧，Meshopt 可压缩动画数据。"
+        },
+        "validate": {
+          "value": "yes",
+          "note": "validate 集成 glTF Validator；有限扩展覆盖仍需目标引擎检查。"
+        }
+      },
+      "sources": [
+        "https://github.com/donmccurdy/glTF-Transform/blob/v4.5.1/LICENSE.md",
+        "https://github.com/donmccurdy/glTF-Transform/blob/v4.5.1/packages/cli/package.json",
+        "https://www.npmjs.com/package/@gltf-transform/cli/v/4.5.1",
+        "https://gltf-transform.dev/cli",
+        "https://gltf-transform.dev/modules/functions/functions/meshopt",
+        "https://gltf-transform.dev/modules/extensions/classes/KHRDracoMeshCompression",
+        "https://github.com/donmccurdy/glTF-Transform/blob/v4.5.1/packages/cli/src/transforms/toktx.ts"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "gltfpack",
+      "name": "gltfpack (meshoptimizer)",
+      "official_url": "https://github.com/zeux/meshoptimizer/tree/v1.3/gltf",
+      "github_url": "https://github.com/zeux/meshoptimizer",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "meshoptimizer 项目内的自动 glTF/GLB 优化命令行，通过量化、缓存重排、合并与可选简化减少传输和渲染开销。",
+      "price_summary": "MIT 免费开源，原生发行与 npm 包均不收费；两种发行功能不完全相同。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MIT 原生或 npm 软件免费；纹理编码优先原生发行。"
+        }
+      ],
+      "free_tier_limits": "GitHub v1.3 提供 macOS、Ubuntu、Windows 原生包，npm gltfpack 1.3.0 要求 Node.js 18+；建议原生版本处理大文件和纹理压缩，npm 版不提供同等纹理编码。默认会量化几何、合并网格、重采样动画、裁剪节点树，需兼容 KHR_mesh_quantization。-c/-cc 使用 EXT_meshopt_compression，-cz 使用 KHR_meshopt_compression；目标加载器需对应解码器。Draco 和所列交互扩展不支持，未知扩展节点会被丢弃，部分 extras 默认移除，-kn/-km/-ke 可保留特定名称或元数据但不保证全部结构；保留原资产。GitHub Star 属于整个 meshoptimizer 仓库，不是 CLI 单独计数。",
+      "github_stars": 9636,
+      "latest_release": "v1.3",
+      "latest_release_date": "2026-09-25 23:36",
+      "latest_release_date_note": "GitHub published_at 2026-09-25T15:36:13Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "conversion": {
+          "value": "yes",
+          "note": "读取 .gltf、.glb、.obj 并输出 .gltf 或 .glb，OBJ 并非通用多格式转换。"
+        },
+        "inspect": {
+          "value": "partial",
+          "note": "CLI 可报告处理信息，未确认具有与 glTF Transform inspect 同等的独立分析报告。"
+        },
+        "draco": {
+          "value": "no",
+          "note": "官方 v1.3 明确列出 Draco 扩展不支持。"
+        },
+        "meshopt": {
+          "value": "yes",
+          "note": "-c/-cc 与 -cz 选择 Meshopt 压缩扩展，需检查目标解码器。"
+        },
+        "simplify": {
+          "value": "yes",
+          "note": "-si R 可指定三角形或点数目标比例，实际精度与数量受拓扑限制。"
+        },
+        "texture": {
+          "value": "partial",
+          "note": "原生发行支持 KTX2/BasisU 与 WebP，npm 版不提供同等纹理压缩。"
+        },
+        "animation": {
+          "value": "yes",
+          "note": "默认量化和重采样动画，需检查动画与交互语义。"
+        },
+        "validate": {
+          "value": "no",
+          "note": "优化器不是 Khronos 规范校验器，输出需另行验证。"
+        }
+      },
+      "sources": [
+        "https://github.com/zeux/meshoptimizer/releases/tag/v1.3",
+        "https://github.com/zeux/meshoptimizer/blob/v1.3/LICENSE.md",
+        "https://github.com/zeux/meshoptimizer/blob/v1.3/gltf/README.md",
+        "https://www.npmjs.com/package/gltfpack/v/1.3.0",
+        "https://registry.npmjs.org/gltfpack/1.3.0"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "gltf-pipeline",
+      "name": "glTF Pipeline",
+      "official_url": "https://github.com/CesiumGS/gltf-pipeline",
+      "github_url": "https://github.com/CesiumGS/gltf-pipeline",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "Cesium 的 Node.js 命令行与模块，用于 glTF/GLB 转换、资源拆分、旧版 glTF 升级和 Draco 压缩。",
+      "price_summary": "Apache-2.0 开源 CLI/模块免费；不包含其他 Cesium 云服务或托管资源额度。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源 Node CLI/模块免费，无软件许可用量费。"
+        }
+      ],
+      "free_tier_limits": "npm 4.3.1 的 package.json 要求 Node.js 16+；应使用当前受支持的 Node LTS，不将 16 当作安全建议。无 GitHub Release，以 npm 发布时间计；仓库最近更新为 2026-06-23，维护节奏未确认。CLI 默认限制源目录之外的文件读取；库调用需明确提供 resourceDirectory，否则绝对路径可能被允许。仅对可信资产处理外部引用，并限制文件访问。Draco 有精度与加载器约束，输出应另行校验。",
+      "github_stars": 2139,
+      "latest_release": "4.3.1",
+      "latest_release_date": "2026-04-03 22:08",
+      "latest_release_date_note": "npm gltf-pipeline 发布时间 2026-04-03T14:08:49.306Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "未知",
+      "features": {
+        "conversion": {
+          "value": "yes",
+          "note": "glTF 与 GLB 双向转换，也支持从 glTF 1.0 升级到 2.0。"
+        },
+        "inspect": {
+          "value": "unknown",
+          "note": "未确认提供独立的几何/纹理体积分析报告。"
+        },
+        "draco": {
+          "value": "yes",
+          "note": "可启用 Draco 压缩并配置各属性量化精度，可选未压缩回退。"
+        },
+        "meshopt": {
+          "value": "no",
+          "note": "该 CLI 的官方压缩选项为 Draco，不提供 Meshopt 编码命令。"
+        },
+        "simplify": {
+          "value": "unknown",
+          "note": "未确认提供可指定目标比例的网格简化功能。"
+        },
+        "texture": {
+          "value": "partial",
+          "note": "能拆分和保存纹理资源；纹理重新编码为 KTX2 或 WebP 未确认。"
+        },
+        "animation": {
+          "value": "unknown",
+          "note": "未确认提供独立动画关键帧优化命令。"
+        },
+        "validate": {
+          "value": "no",
+          "note": "转换与压缩不等同 Khronos glTF 规范校验。"
+        }
+      },
+      "sources": [
+        "https://github.com/CesiumGS/gltf-pipeline/blob/4.3.1/LICENSE.md",
+        "https://github.com/CesiumGS/gltf-pipeline/blob/4.3.1/README.md",
+        "https://github.com/CesiumGS/gltf-pipeline/blob/4.3.1/package.json",
+        "https://www.npmjs.com/package/gltf-pipeline/v/4.3.1",
+        "https://github.com/CesiumGS/gltf-pipeline/blob/main/CHANGES.md"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "gltf-validator",
+      "name": "Khronos glTF Validator",
+      "official_url": "https://github.khronos.org/glTF-Validator/",
+      "github_url": "https://github.com/KhronosGroup/glTF-Validator",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "Khronos glTF 2.0 规范验证工具，提供 JSON 诊断与资源统计，可在本地 CLI、JS API 或浏览器运行，不负责修改模型。",
+      "price_summary": "Apache-2.0 开源，CLI、JS 包、浏览器校验均免费；官方网页工具在浏览器内处理模型。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费的本地/浏览器规范验证工具，不进行压缩。"
+        }
+      ],
+      "free_tier_limits": "最新 GitHub 为 2.0.0-dev.3.10 预发布（2024-10-22），npm latest 同版本，未发布稳定 Release；仓库 2026-11-24 仍有更新，但发行节奏未知。预编译发行含 Linux、macOS、Windows 和 Web，具体新架构原生二进制兼容未确认。官方网页校验在浏览器完成，无服务端处理；本地 CLI 递归校验文件夹并生成 JSON 报告，发现错误返回非零退出码。只覆盖该版本所列支持的扩展，KHR_animation_pointer 部分支持；不能保证新扩展或目标引擎的正确显示。",
+      "github_stars": 508,
+      "latest_release": "2.0.0-dev.3.10",
+      "latest_release_date": "2024-10-22 20:06",
+      "latest_release_date_note": "GitHub 预发布 published_at 2024-10-22T12:06:31Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "未知",
+      "features": {
+        "conversion": {
+          "value": "no",
+          "note": "仅验证 glTF/GLB，不转换文件。"
+        },
+        "inspect": {
+          "value": "yes",
+          "note": "JSON 报告包含发现的问题和资源统计。"
+        },
+        "draco": {
+          "value": "no",
+          "note": "不编码 Draco。"
+        },
+        "meshopt": {
+          "value": "no",
+          "note": "不编码 Meshopt。"
+        },
+        "simplify": {
+          "value": "no",
+          "note": "不执行网格简化。"
+        },
+        "texture": {
+          "value": "no",
+          "note": "检查图片和所列扩展，不做纹理重新编码。"
+        },
+        "animation": {
+          "value": "no",
+          "note": "检查动画数据合法性，不优化关键帧。"
+        },
+        "validate": {
+          "value": "partial",
+          "note": "按 2.0 规范与该版本列出的扩展检测，KHR_animation_pointer 部分支持；新扩展未必覆盖。"
+        }
+      },
+      "sources": [
+        "https://github.com/KhronosGroup/glTF-Validator/releases/tag/2.0.0-dev.3.10",
+        "https://github.com/KhronosGroup/glTF-Validator/blob/2.0.0-dev.3.10/LICENSE",
+        "https://github.com/KhronosGroup/glTF-Validator/blob/2.0.0-dev.3.10/README.md",
+        "https://github.com/KhronosGroup/glTF-Validator/blob/2.0.0-dev.3.10/ISSUES.md",
+        "https://www.npmjs.com/package/gltf-validator/v/2.0.0-dev.3.10",
+        "https://github.khronos.org/glTF-Validator/"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    }
+  ]
+}
