@@ -47,7 +47,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "dev",
     name: "开发工具",
-    slugs: ["code-editors", "documentation-site-generators", "git-clients", "git-code-hosting", "remote-desktop", "database-clients", "api-clients", "agent-browser-tools", "mcp-testing-tools", "api-mocking-tools", "mobile-development-ides", "mobile-frameworks", "mobile-app-ui-testing", "cli-frameworks", "tui-frameworks", "terminal-emulators", "terminal-multiplexers", "desktop-virtual-machines", "website-to-desktop", "local-container-environments", "container-management", "kubernetes-clients", "ci-cd-platforms", "feature-flag-platforms", "kubernetes-gitops", "oci-container-registries", "package-artifact-repositories", "software-vulnerability-scanners", "application-secrets-management", "diagrams-as-code"],
+    slugs: ["code-editors", "documentation-site-generators", "git-clients", "git-code-hosting", "remote-desktop", "database-clients", "api-clients", "agent-browser-tools", "mcp-testing-tools", "api-mocking-tools", "mobile-development-ides", "mobile-frameworks", "mobile-app-ui-testing", "cli-frameworks", "tui-frameworks", "terminal-emulators", "terminal-multiplexers", "shell-history-tools", "desktop-virtual-machines", "website-to-desktop", "local-container-environments", "container-management", "kubernetes-clients", "ci-cd-platforms", "feature-flag-platforms", "kubernetes-gitops", "oci-container-registries", "package-artifact-repositories", "software-vulnerability-scanners", "application-secrets-management", "diagrams-as-code"],
   },
 ];
 
@@ -77,6 +77,7 @@ export const categoryMonograms: Record<string, string> = {
   "terminal-emulators": "窗",
   "desktop-virtual-machines": "虚",
   "local-container-environments": "容",
+  "shell-history-tools": "搜",
   "terminal-file-managers": "件",
   "terminal-multiplexers": "窗",
   "self-hosted-book-libraries": "藏",
@@ -198,6 +199,7 @@ export const categoryTints: Record<string, string> = {
   "terminal-emulators": "#EEEAF7",
   "desktop-virtual-machines": "#E7EFF2",
   "local-container-environments": "#E5EFF5",
+  "shell-history-tools": "#E5EDE9",
   "terminal-file-managers": "#E9E9DE",
   "terminal-multiplexers": "#E5EAF1",
   "self-hosted-book-libraries": "#E4EDE8",

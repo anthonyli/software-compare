@@ -1,0 +1,391 @@
+{
+  "category_slug": "shell-history-tools",
+  "category_name_zh": "Shell 命令历史与模糊搜索",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较命令历史检索工具及有历史快捷键的通用选择器。历史、输出和代理会话可能含密钥或私人路径；优先使用最小记录范围，检查过滤条件，执行历史命令前确认其内容与当前目录。同步加密不代表本地数据库必然加密。",
+  "features": [
+    {
+      "key": "history_search",
+      "label": "历史检索与快捷键"
+    },
+    {
+      "key": "fuzzy",
+      "label": "模糊搜索与排序"
+    },
+    {
+      "key": "context",
+      "label": "目录、时间与执行状态"
+    },
+    {
+      "key": "storage",
+      "label": "独立历史数据库"
+    },
+    {
+      "key": "recall",
+      "label": "选取与编辑历史命令"
+    },
+    {
+      "key": "cleanup",
+      "label": "删除与过滤"
+    },
+    {
+      "key": "sync",
+      "label": "跨设备历史同步"
+    },
+    {
+      "key": "self_host",
+      "label": "自建同步服务"
+    },
+    {
+      "key": "general",
+      "label": "通用模糊选择"
+    },
+    {
+      "key": "privacy",
+      "label": "隐私与本地使用"
+    }
+  ],
+  "products": [
+    {
+      "id": "atuin",
+      "name": "Atuin",
+      "official_url": "https://atuin.sh/",
+      "github_url": "https://github.com/atuinsh/atuin",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Windows (WSL2)"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "本地优先的命令历史数据库，按目录、会话与设备检索，可选端到端加密同步。",
+      "price_summary": "MIT 免费开源；官方托管命令历史同步免费，自建服务器资源另计。",
+      "free_tier_limits": "v18.29.0。本地 SQLite，无账号可离线检索；官方称托管历史同步免费且无历史条数上限，注册账号后可端到端加密同步，也可自建 MIT 服务；默认每小时同步，密钥丢失可能无法恢复。zsh/bash/fish 为一级 Shell；nushell、xonsh、PowerShell 为社区二级支持，后两者无 pty-proxy；Windows 原生无语法高亮或 pty-proxy。记录命令、目录、时间、耗时、状态、主机用户和会话，默认 Enter 直接执行、Tab 回填可编辑。输出捕获默认关闭；开启需要 daemon 与 pty-proxy，捕获的输出不随历史同步，默认单次 1 MB 截断、磁盘预算 10%。AI Threads/MCP 为可选独立能力；敏感命令/目录过滤、已知格式识别不是全面防泄漏，旧记录需另清理，本地数据仍需保护。",
+      "prices": [
+        {
+          "plan": "Atuin CLI",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地免费，无账号；可选同步。"
+        },
+        {
+          "plan": "Atuin Cloud",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "官方免费历史同步，无历史条数上限；需账号；不包含本地命令输出同步。"
+        }
+      ],
+      "features": {
+        "history_search": {
+          "value": "yes",
+          "note": "Ctrl-R 与上箭头，支持级别按 Shell。"
+        },
+        "fuzzy": {
+          "value": "yes",
+          "note": "多检索模式、按设备/目录/仓库/会话筛选。"
+        },
+        "context": {
+          "value": "yes",
+          "note": "时间、目录、耗时、退出状态、主机和会话。"
+        },
+        "storage": {
+          "value": "yes",
+          "note": "本地 SQLite。"
+        },
+        "recall": {
+          "value": "yes",
+          "note": "Enter 默认执行，Tab 插入后编辑。"
+        },
+        "cleanup": {
+          "value": "yes",
+          "note": "删除、命令和目录过滤；旧条目另清理。"
+        },
+        "sync": {
+          "value": "yes",
+          "note": "可选端到端加密历史同步；输出不随历史同步。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "MIT 自建同步服务，资源独立。"
+        },
+        "general": {
+          "value": "partial",
+          "note": "命令历史为核心，非任意输入通用选择器。"
+        },
+        "privacy": {
+          "value": "yes",
+          "note": "本地离线；过滤不等于彻底防泄漏。"
+        }
+      },
+      "sources": [
+        "https://github.com/atuinsh/atuin/releases/tag/v18.29.0",
+        "https://docs.atuin.sh/18.29/guide/basic-usage/",
+        "https://docs.atuin.sh/18.29/support/",
+        "https://atuin.sh/sync-shell-history/",
+        "https://docs.atuin.sh/18.29/guide/sync/",
+        "https://docs.atuin.sh/18.29/guide/output-capture/",
+        "https://docs.atuin.sh/18.29/guide/excluding-commands/"
+      ],
+      "github_stars": 33105,
+      "latest_release": "18.29.0",
+      "latest_release_date": "2026-12-18 12:05",
+      "latest_release_date_note": "GitHub 发布 2026-12-18T04:05:18Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "mcfly",
+      "name": "McFly",
+      "official_url": "https://github.com/cantino/mcfly",
+      "github_url": "https://github.com/cantino/mcfly",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "按当前目录及近期上下文智能排序的 Ctrl-R 历史搜索，保留普通 Shell 历史。",
+      "price_summary": "MIT 免费开源本地工具。",
+      "free_tier_limits": "v0.9.4 稳定版发布于 2025 年 12 月；维护者在 README 寻求协同维护，2026 年 12 月仍有提交。Linux/macOS/Windows，Bash 3+、Zsh、Fish 初始化及 PowerShell 7+；官方该版 Mac 预编译包为 Intel，Apple Silicon 可按源码方式构建。SQLite 记录执行目录、时间和退出状态，轻量本地排序模型结合频率、近期命令与历史结果；模糊模式需启用。保留普通 Shell 历史，支持删除条目及 JSON/CSV 导出，不等于内置云同步。历史可能记录敏感命令，导出文件和保留的历史都要保护。",
+      "prices": [
+        {
+          "plan": "McFly",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源本地命令行工具。"
+        }
+      ],
+      "features": {
+        "history_search": {
+          "value": "yes",
+          "note": "Ctrl-R 全屏历史搜索。"
+        },
+        "fuzzy": {
+          "value": "yes",
+          "note": "本地上下文排名，可选模糊模式。"
+        },
+        "context": {
+          "value": "yes",
+          "note": "目录、时间、退出状态。"
+        },
+        "storage": {
+          "value": "yes",
+          "note": "独立 SQLite 与普通历史并存。"
+        },
+        "recall": {
+          "value": "yes",
+          "note": "选择运行或填入提示符。"
+        },
+        "cleanup": {
+          "value": "partial",
+          "note": "支持删除，自动凭证过滤范围未确认。"
+        },
+        "sync": {
+          "value": "no",
+          "note": "无文档化内置多设备同步。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "无内置同步服务。"
+        },
+        "general": {
+          "value": "no",
+          "note": "命令历史搜索为核心。"
+        },
+        "privacy": {
+          "value": "yes",
+          "note": "本地数据库及导出；仍需保护内容。"
+        }
+      },
+      "sources": [
+        "https://github.com/cantino/mcfly/blob/v0.9.4/README.md",
+        "https://github.com/cantino/mcfly/releases/tag/v0.9.4",
+        "https://github.com/cantino/mcfly",
+        "https://github.com/cantino/mcfly/blob/v0.9.4/LICENSE"
+      ],
+      "github_stars": 7849,
+      "latest_release": "0.9.4",
+      "latest_release_date": "2025-12-25 05:10",
+      "latest_release_date_note": "GitHub 发布 2025-12-24T21:10:19Z，转换北京时间。",
+      "maintenance_status": "低频维护",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "hstr",
+      "name": "HSTR",
+      "official_url": "https://github.com/dvorka/hstr",
+      "github_url": "https://github.com/dvorka/hstr",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Unix",
+        "Windows (WSL)"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Bash/Zsh 命令历史 TUI，搜索、收藏、删除和按频率与相关性浏览。",
+      "price_summary": "Apache-2.0 免费开源本地程序。",
+      "free_tier_limits": "v3.3（发布包 3.3.0）。Linux/macOS/Unix，Windows 通过 WSL 而非原生程序。依赖 Shell 现有历史，Bash/Zsh 配置 Ctrl-R，关键字/正则等筛选、收藏和删除；收藏保存在本地文件。黑名单用于筛选建议，不等于阻止秘密写入 Shell 历史；敏感内容应同时配置 Shell 历史规则。无独立 SQLite 上下文数据库或内置跨设备同步。Linux 内核不支持传统 TIOCSTI 时使用官方新版绑定配置，不必削弱系统保护。",
+      "prices": [
+        {
+          "plan": "HSTR",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源本地命令行工具。"
+        }
+      ],
+      "features": {
+        "history_search": {
+          "value": "yes",
+          "note": "Bash/Zsh 的 Ctrl-R 绑定。"
+        },
+        "fuzzy": {
+          "value": "partial",
+          "note": "关键词/正则与排序，非同类模糊算法。"
+        },
+        "context": {
+          "value": "partial",
+          "note": "依 Shell 历史与排序，非丰富上下文数据库。"
+        },
+        "storage": {
+          "value": "no",
+          "note": "使用 Shell 历史及独立收藏文件。"
+        },
+        "recall": {
+          "value": "yes",
+          "note": "选择并填入命令行。"
+        },
+        "cleanup": {
+          "value": "partial",
+          "note": "删除和建议黑名单；不保证秘密不记录。"
+        },
+        "sync": {
+          "value": "no",
+          "note": "无内置同步。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "无内置自建同步服务。"
+        },
+        "general": {
+          "value": "no",
+          "note": "命令历史专用。"
+        },
+        "privacy": {
+          "value": "yes",
+          "note": "本地历史和收藏文件；需保护。"
+        }
+      },
+      "sources": [
+        "https://github.com/dvorka/hstr/blob/v3.3/README.md",
+        "https://github.com/dvorka/hstr/blob/v3.3/INSTALLATION.md",
+        "https://github.com/dvorka/hstr/blob/v3.3/CONFIGURATION.md",
+        "https://github.com/dvorka/hstr/blob/v3.3/doc/USER-DOCUMENTATION.md",
+        "https://github.com/dvorka/hstr/releases/tag/v3.3"
+      ],
+      "github_stars": 4474,
+      "latest_release": "3.3",
+      "latest_release_date": "2026-11-04 23:43",
+      "latest_release_date_note": "GitHub 发布 2026-11-04T15:43:38Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "fzf",
+      "name": "fzf",
+      "official_url": "https://github.com/junegunn/fzf",
+      "github_url": "https://github.com/junegunn/fzf",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "FreeBSD",
+        "OpenBSD",
+        "Android"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "通用 CLI 模糊选择器，历史、文件、目录、管道列表及自定义交互。",
+      "price_summary": "MIT 免费开源；第三方预览或 Shell 插件独立。",
+      "free_tier_limits": "v0.76.0。Linux/macOS/Windows/FreeBSD/OpenBSD/Android 有对应发行包。官方 Bash/Zsh/Fish/Nushell 集成支持 Ctrl-R 选历史，按相关度或时间排序并回填；Shift-Delete 删除仅 Bash/Fish，Fish 支持日期显示。Windows 原生二进制不等于官方内置 PowerShell 历史绑定；通过 Shell 集成获得已有历史。自身 --history 记录的是 fzf 搜索词，并非命令历史数据库；不记录独立命令耗时、状态或同步历史。通用文件/目录选择、模糊文本过滤、管道输入、预览与脚本组合，外部预览或执行命令继承实际权限；检查回填内容再执行。",
+      "prices": [
+        {
+          "plan": "fzf",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源本地命令行工具。"
+        }
+      ],
+      "features": {
+        "history_search": {
+          "value": "yes",
+          "note": "官方四种 Shell 集成 Ctrl-R。"
+        },
+        "fuzzy": {
+          "value": "yes",
+          "note": "模糊匹配及相关度/时间排序。"
+        },
+        "context": {
+          "value": "partial",
+          "note": "依 Shell 历史，Fish 可显示时间。"
+        },
+        "storage": {
+          "value": "no",
+          "note": "搜索词历史非独立命令数据库。"
+        },
+        "recall": {
+          "value": "yes",
+          "note": "回填选中的历史条目。"
+        },
+        "cleanup": {
+          "value": "partial",
+          "note": "Bash/Fish 删除；历史过滤取决于 Shell。"
+        },
+        "sync": {
+          "value": "no",
+          "note": "无内置命令历史同步。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "无内置同步服务。"
+        },
+        "general": {
+          "value": "yes",
+          "note": "通用输入、文件、目录、预览及脚本。"
+        },
+        "privacy": {
+          "value": "yes",
+          "note": "本地程序；外部命令继承权限。"
+        }
+      },
+      "sources": [
+        "https://github.com/junegunn/fzf/blob/v0.76.0/README.md",
+        "https://github.com/junegunn/fzf/releases/tag/v0.76.0",
+        "https://github.com/junegunn/fzf/blob/v0.76.0/src/options.go",
+        "https://github.com/junegunn/fzf/blob/v0.76.0/LICENSE"
+      ],
+      "github_stars": 84993,
+      "latest_release": "0.76.0",
+      "latest_release_date": "2026-12-14 21:05",
+      "latest_release_date_note": "GitHub 发布 2026-12-14T13:05:08Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
