@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Original Compare illustration; no third-party marks. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none" role="img" aria-hidden="true">
+ <defs>
+  <linearGradient id="wash-feature-flag-platforms" x1="0" y1="0" x2="480" y2="260" gradientUnits="userSpaceOnUse"><stop stop-color="#FCFDFF" stop-opacity="0"/><stop offset="1" stop-color="#CEC7E7" stop-opacity=".36"/></linearGradient>
+  <filter id="soft-feature-flag-platforms" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#111111" flood-opacity=".10"/></filter>
+  <pattern id="dots-feature-flag-platforms" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="translate(18,16)"><circle cx="1.2" cy="1.2" r="1.05" fill="#111111" opacity=".35"/></pattern>
+ </defs>
+ <rect width="480" height="260" fill="#EAE8F2"/><rect width="480" height="260" fill="url(#wash-feature-flag-platforms)" opacity=".85"/>
+ <ellipse cx="43" cy="216" rx="73" ry="51" fill="#FFF" opacity=".35"/><ellipse cx="428" cy="40" rx="74" ry="44" fill="#FFF" opacity=".35"/>
+ <rect width="480" height="260" fill="url(#dots-feature-flag-platforms)" opacity=".45"/>
+ <g filter="url(#soft-feature-flag-platforms)" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="41" y="57" width="150" height="146" rx="18" fill="#FFF"/>
+  <g><rect x="56" y="71" width="120" height="33" rx="8" fill="#E7E4F1"/><rect x="56" y="114" width="120" height="33" rx="8" fill="#E7E4F1"/><rect x="56" y="157" width="120" height="33" rx="8" fill="#E7E4F1"/></g>
+  <path d="M67 87h33M67 130h33M67 173h33" stroke="#74648B"/>
+  <rect x="115" y="78" width="48" height="19" rx="9.5" fill="#BDDAC6"/><circle cx="153" cy="87.5" r="7" fill="#FFF"/>
+  <rect x="115" y="121" width="48" height="19" rx="9.5" fill="#D1D0D7"/><circle cx="125" cy="130.5" r="7" fill="#FFF"/>
+  <rect x="115" y="164" width="48" height="19" rx="9.5" fill="#BDDAC6"/><circle cx="153" cy="173.5" r="7" fill="#FFF"/>
+  <path d="M191 130h43m0 0V61h31m-31 69h31m-31 0v69h31" stroke-width="3.5"/>
+  <circle cx="234" cy="130" r="8" fill="#FFF"/>
+  <g fill="#FFF"><rect x="270" y="32" width="166" height="58" rx="12"/><rect x="270" y="101" width="166" height="58" rx="12"/><rect x="270" y="170" width="166" height="58" rx="12"/></g>
+  <g stroke="#74648B" fill="#E7E4F1"><circle cx="291" cy="52" r="7"/><path d="M280 76q1-15 11-15t11 15Z"/><circle cx="321" cy="52" r="7"/><path d="M310 76q1-15 11-15t11 15Z"/><circle cx="291" cy="121" r="7"/><path d="M280 145q1-15 11-15t11 15Z"/><circle cx="321" cy="121" r="7"/><path d="M310 145q1-15 11-15t11 15Z"/><circle cx="291" cy="190" r="7"/><path d="M280 214q1-15 11-15t11 15Z"/><circle cx="321" cy="190" r="7"/><path d="M310 214q1-15 11-15t11 15Z"/></g>
+  <g fill="#E7E4F1" stroke="#74648B"><rect x="341" y="54" width="80" height="14" rx="7"/><rect x="341" y="123" width="80" height="14" rx="7"/><rect x="341" y="192" width="80" height="14" rx="7"/></g>
+  <g fill="#B6D2BF" stroke="#526B5A"><rect x="341" y="54" width="20" height="14" rx="7"/><rect x="341" y="123" width="45" height="14" rx="7"/><rect x="341" y="192" width="80" height="14" rx="7"/></g>
+ </g>
+</svg>
