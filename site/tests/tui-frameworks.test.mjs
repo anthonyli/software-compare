@@ -4,7 +4,7 @@ import fs from 'node:fs';
 
 const read = path => JSON.parse(fs.readFileSync(new URL('../../' + path, import.meta.url), 'utf8'));
 const category = read('categories/tui-frameworks.json');
-const translations = { ...read('site/src/i18n/content-en.json'), ...read('site/src/i18n/public-content-en.json') };
+const translations = { ...read('site/src/i18n/content-en.json'), ...read('site/src/i18n/public-content-en.json'), ...read('site/src/i18n/tui-frameworks-en.json') };
 
 test('TUI list separates core support from companion packages and backends', () => {
   assert.equal(category.category_slug, 'tui-frameworks');
@@ -22,7 +22,7 @@ test('TUI list separates core support from companion packages and backends', () 
     ['prompt-toolkit', ['yes', 'yes', 'yes', 'yes', 'unknown'], /Python 3\.10/, /3\.0\.53/, 'BSD-3-Clause'],
     ['urwid', ['yes', 'yes', 'yes', 'yes', 'partial'], /Python 3\.11.*Windows 10/, /\/5\.2\.1\//, 'LGPL-2.1-only'],
   ];
-  assert.equal(category.products.length, expected.length + 1);
+  assert.equal(category.products.length, expected.length + 3);
   for (const [i, [id, statuses, runtime, version, license = 'MIT']] of expected.entries()) {
     const product = category.products[i];
     assert.equal(product.id, id);
@@ -105,4 +105,24 @@ test('Notcurses keeps native terminal support, upstream tests and its license di
   assert.match(p.features.tui_testing.note, /CTest.*未核实/);
   assert.equal(p.features.tui_web.value, 'unknown');
   assert.deepEqual(Object.keys(p.features), category.features.map(f => f.key));
+});
+
+test('OpenTUI and Lanterna separate native runtime, distribution licenses and testing',()=>{
+ const [ot,la]=['opentui','lanterna'].map(id=>category.products.find(p=>p.id===id));
+ assert.deepEqual([ot.license,la.license],['MIT','LGPL-3.0-or-later']);
+ assert.equal(ot.latest_release,'0.9.19');
+ assert.match(ot.price_summary,/LGPL-2.1-or-later 的 FFmpeg/);
+ assert.match(ot.free_tier_limits,/Bun 1.3.14.*Windows ARM64.*Node.js 26.4.*实验 FFI/);
+ assert.match(ot.free_tier_limits,/FFmpeg 许可和对应源码说明.*不播放视频/);
+ assert.equal(ot.features.tui_testing.value,'yes');
+ assert.match(ot.features.tui_testing.note,/createTestRenderer.*模拟键鼠/);
+ assert.equal(ot.features.tui_web.value,'unknown');
+ assert.equal(la.latest_release,'3.1.5');
+ assert.equal(la.latest_release_date,null);
+ assert.match(la.free_tier_limits,/Java 8.*Swing\/AWT.*Windows 控制台.*不能把 Swing 窗口等同于原生控制台/);
+ assert.match(la.features.tui_testing.note,/DefaultVirtualTerminal.*KeyStroke/);
+ assert.equal(la.features.tui_input.value,'partial');
+ assert.equal(la.features.tui_web.value,'unknown');
+ const src=fs.readFileSync(new URL('../src/lib/display.ts',import.meta.url),'utf8');const leak=src.slice(src.indexOf('const LEAK ='),src.indexOf('export const PRICE_CAVEAT'));const fn=src.slice(src.indexOf('export function cleanPublicText'),src.indexOf('export function parseCurrency')).replace('export function','function').replace('(input: string | null | undefined): string','(input)');const clean=new Function(leak+fn+';return cleanPublicText;')();
+ for(const p of [ot,la]){assert.deepEqual(Object.keys(p.features),category.features.map(f=>f.key));for(const t of [p.summary,p.price_summary,p.free_tier_limits,...Object.values(p.features).map(x=>x.note)]){assert.equal(clean(t),t);assert(translations[t],t);}}
 });
