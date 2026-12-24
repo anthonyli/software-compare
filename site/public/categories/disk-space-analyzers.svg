@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Original illustration for Compare / 软件对比. No third-party marks. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none" role="img" aria-hidden="true">
+  <rect width="480" height="260" fill="#E6EDF6"/>
+  <rect width="480" height="260" fill="url(#wash-disk-space-analyzers)" opacity="0.85"/>
+  <defs>
+    <linearGradient id="wash-disk-space-analyzers" x1="0" y1="0" x2="480" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F6FAFF" stop-opacity="0"/><stop offset="1" stop-color="#B6CADF" stop-opacity="0.35"/>
+    </linearGradient>
+    <filter id="soft-disk-space-analyzers" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#111111" flood-opacity="0.10"/></filter>
+    <pattern id="dots-disk-space-analyzers" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="translate(18,16)"><circle cx="1.2" cy="1.2" r="1.05" fill="#111111" opacity="0.35"/></pattern>
+  </defs>
+  <ellipse cx="40" cy="40" rx="70" ry="50" fill="#FFFFFF" opacity="0.35"/>
+  <ellipse cx="440" cy="200" rx="80" ry="50" fill="#FFFFFF" opacity="0.4"/>
+  <rect width="480" height="260" fill="url(#dots-disk-space-analyzers)" opacity="0.45"/>
+  <g filter="url(#soft-disk-space-analyzers)">
+    <rect x="97" y="53" width="243" height="155" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+    <path d="M98 79H339" stroke="#111111" stroke-width="2.5"/>
+    <g fill="#111111"><circle cx="114" cy="67" r="2.7"/><circle cx="124" cy="67" r="2.7"/><circle cx="134" cy="67" r="2.7"/></g>
+    <rect x="111" y="91" width="124" height="103" rx="6" fill="#C4D9F1" stroke="#111111" stroke-width="2.2"/>
+    <rect x="243" y="91" width="82" height="47" rx="5" fill="#D8E8F5" stroke="#111111" stroke-width="2.2"/>
+    <rect x="243" y="146" width="38" height="48" rx="5" fill="#EDEFF4" stroke="#111111" stroke-width="2.2"/>
+    <rect x="288" y="146" width="37" height="48" rx="5" fill="#F2E6D5" stroke="#111111" stroke-width="2.2"/>
+    <path d="M125 108h50M125 115h28" stroke="#111111" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+    <path d="M348 169l29 29" stroke="#111111" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="323" cy="144" r="35" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+    <circle cx="323" cy="144" r="24" fill="#E6EDF6" stroke="#111111" stroke-width="2.5"/>
+    <path d="M306 144a17 17 0 0 1 17-17" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

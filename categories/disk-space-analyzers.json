@@ -1,0 +1,487 @@
+{
+  "category_slug": "disk-space-analyzers",
+  "category_name_zh": "磁盘空间分析",
+  "collected_at": "2026-12-24",
+  "timezone": "Asia/Shanghai",
+  "notes": "找出空间占用大户，而非自动清理系统缓存。逻辑大小不等于实际可释放空间；重复候选须核对数据，删除前确认备份。",
+  "features": [
+    {
+      "key": "visualization",
+      "label": "图形空间图"
+    },
+    {
+      "key": "largest",
+      "label": "大文件与目录定位"
+    },
+    {
+      "key": "allocated_size",
+      "label": "实际占用与逻辑大小"
+    },
+    {
+      "key": "duplicate_detection",
+      "label": "重复文件识别"
+    },
+    {
+      "key": "manual_delete",
+      "label": "手动删除"
+    },
+    {
+      "key": "permissions",
+      "label": "受限目录扫描"
+    },
+    {
+      "key": "network_cloud",
+      "label": "网络盘与云盘扫描"
+    },
+    {
+      "key": "scan_report",
+      "label": "扫描结果保存与导出"
+    },
+    {
+      "key": "terminal",
+      "label": "命令行或终端交互"
+    }
+  ],
+  "products": [
+    {
+      "id": "daisydisk",
+      "name": "DaisyDisk",
+      "official_url": "https://daisydiskapp.com/",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "买断（限功能试用）",
+      "price_summary": "官网 US$9.99 买断，最多 5 台自己拥有的 Mac；小版本更新和修复包含在内，未来大版本可能另收费。",
+      "prices": [
+        {
+          "plan": "官网独立版",
+          "price": "9.99",
+          "currency": "USD",
+          "period": "once",
+          "note": "一次性授权，非订阅"
+        }
+      ],
+      "free_tier_limits": "官网试用不限时间，无需信用卡，不自动扣费；需邮件激活。免费可扫描、浏览图形和预览文件，不能从应用删除、扫描云盘或以管理员模式扫描。App Store 版无官网式试用，且只能检测部分隐藏或可清除空间，不能提权揭示或清除；已购买商店版可免费迁移到独立版，反向需重新购买。支持 macOS 10.13 或更高、Intel 和 Apple 芯片。删除个人数据仍须谨慎。",
+      "github_stars": null,
+      "latest_release": "4.34.5",
+      "latest_release_date": "2026-12-14",
+      "maintenance_status": "活跃",
+      "summary": "用旭日图定位 Mac 大文件，独立版支持高级空间分析和手动删除。",
+      "features": {
+        "visualization": {
+          "value": "yes",
+          "note": "旭日图和文件预览均可免费试用。"
+        },
+        "largest": {
+          "value": "yes",
+          "note": "可逐层查看目录和大文件。"
+        },
+        "allocated_size": {
+          "value": "yes",
+          "note": "4.34 起计算实际占用时识别 APFS 克隆与硬链接。"
+        },
+        "duplicate_detection": {
+          "value": "no",
+          "note": "官方明确不提供重复文件检测。"
+        },
+        "manual_delete": {
+          "value": "paid",
+          "note": "试用版不能删除；付费后由用户选择文件，不是自动清理。"
+        },
+        "permissions": {
+          "value": "partial",
+          "note": "独立付费版可管理员扫描；App Store 版受沙盒限制。"
+        },
+        "network_cloud": {
+          "value": "partial",
+          "note": "支持挂载的网络盘；付费可直连 Dropbox、Google Drive、OneDrive、Box；iCloud 只能查本地缓存。"
+        },
+        "scan_report": {
+          "value": "unknown",
+          "note": "未确认结构化扫描报告保存或导出。"
+        },
+        "terminal": {
+          "value": "unknown",
+          "note": "未确认自动扫描与报告命令行接口。"
+        }
+      },
+      "sources": [
+        "https://daisydiskapp.com/",
+        "https://daisydiskapp.com/support/faq/",
+        "https://daisydiskapp.com/guide/full-vs-trial",
+        "https://daisydiskapp.com/guide/stand-alone-vs-app-store",
+        "https://daisydiskapp.com/guide/4/en/Trial",
+        "https://daisydiskapp.com/specs/",
+        "https://daisydiskapp.com/releases"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "grandperspective",
+      "name": "GrandPerspective",
+      "official_url": "https://grandperspectiv.sourceforge.net/",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0",
+      "pricing_model": "免费开源（商店可选付费）",
+      "price_summary": "SourceForge 免费下载；App Store US$2.99，功能相同，商店负责更新。",
+      "prices": [
+        {
+          "plan": "SourceForge 免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "官方直接下载"
+        },
+        {
+          "plan": "App Store 版",
+          "price": "2.99",
+          "currency": "USD",
+          "period": "once",
+          "note": "同款软件，地区价格可能不同"
+        }
+      ],
+      "free_tier_limits": "官方列出 GPLv2 开源；3.8.3 要求 macOS 14 或更高，支持 Intel 与 Apple 芯片。扫描受系统权限限制；云端文件经 macOS 文件提供方的元数据接口读取，不必下载在线文件内容。删除文件夹可能包含筛选隐藏或未扫描的文件；可在设置中禁用删除。",
+      "github_stars": null,
+      "latest_release": "3.8.3",
+      "latest_release_date": "2026-12-22",
+      "maintenance_status": "活跃",
+      "summary": "Mac 开源矩形树图分析器，支持扫描前后对比和可配置筛选。",
+      "features": {
+        "visualization": {
+          "value": "yes",
+          "note": "矩形面积对应大小，可按类型、时间、目录等着色。"
+        },
+        "largest": {
+          "value": "yes",
+          "note": "可逐层导航、按名称搜索、用 Quick Look 预览。"
+        },
+        "allocated_size": {
+          "value": "yes",
+          "note": "可选择逻辑大小或物理占用，硬链接按实际空间分析。"
+        },
+        "duplicate_detection": {
+          "value": "unknown",
+          "note": "未确认内建内容哈希去重。"
+        },
+        "manual_delete": {
+          "value": "yes",
+          "note": "允许单文件或文件夹移至废纸篓，可禁用。"
+        },
+        "permissions": {
+          "value": "partial",
+          "note": "可授予完整磁盘访问，仍受系统权限限制。"
+        },
+        "network_cloud": {
+          "value": "partial",
+          "note": "扫描系统文件提供方映射的云文件元数据，不等于直接云 API。"
+        },
+        "scan_report": {
+          "value": "yes",
+          "note": "可保存和重新打开扫描，导出图像或文本。"
+        },
+        "terminal": {
+          "value": "unknown",
+          "note": "未确认命令行扫描。"
+        }
+      },
+      "sources": [
+        "https://grandperspectiv.sourceforge.net/",
+        "https://sourceforge.net/projects/grandperspectiv/",
+        "https://grandperspectiv.sourceforge.net/HelpDocumentation/FileSizes.html",
+        "https://grandperspectiv.sourceforge.net/HelpDocumentation/HowToScanCloudStorage.html",
+        "https://grandperspectiv.sourceforge.net/HelpDocumentation/Preferences.html"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "source_repo_url": "https://sourceforge.net/p/grandperspectiv/source/ci/master/tree/",
+      "source_repo_label": "官方源码（SourceForge）"
+    },
+    {
+      "id": "wiztree",
+      "name": "WizTree",
+      "official_url": "https://diskanalyzer.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "个人免费，商用买断",
+      "price_summary": "个人免费；付费永久授权含一年版本更新，按机构全部员工与使用站点计价。个人 $25，5 人以内 $100，20 人以内 $200，50 人以内 $350，100 人以内 $500；大机构单站 $750，多站 $1800。均为美元。",
+      "prices": [
+        {
+          "plan": "个人非商用",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "仅个人使用"
+        },
+        {
+          "plan": "个人支持者",
+          "price": "25",
+          "currency": "USD",
+          "period": "once",
+          "note": "永久授权，一年更新"
+        },
+        {
+          "plan": "微型企业（最多 5 人）",
+          "price": "100",
+          "currency": "USD",
+          "period": "once",
+          "note": "按全部员工和站点计价"
+        },
+        {
+          "plan": "小型企业（最多 20 人）",
+          "price": "200",
+          "currency": "USD",
+          "period": "once",
+          "note": "按全部员工和站点计价"
+        },
+        {
+          "plan": "中型企业（最多 50 人）",
+          "price": "350",
+          "currency": "USD",
+          "period": "once",
+          "note": "按全部员工和站点计价"
+        },
+        {
+          "plan": "大型企业（最多 100 人）",
+          "price": "500",
+          "currency": "USD",
+          "period": "once",
+          "note": "按全部员工和站点计价"
+        },
+        {
+          "plan": "企业单站",
+          "price": "750",
+          "currency": "USD",
+          "period": "once",
+          "note": "员工数不限"
+        },
+        {
+          "plan": "企业多站",
+          "price": "1800",
+          "currency": "USD",
+          "period": "once",
+          "note": "员工数不限"
+        }
+      ],
+      "free_tier_limits": "免费仅个人使用，有捐赠按钮及导出捐赠提示，无支持；商用需授权。付费码永久有效于购入后一年内发布的版本，之后可按需续购（官网续购半价）；不是订阅自动续费。Windows 4.35 修复更新检查及授权验证潜在安全问题，macOS 12 以上通用版和 Linux x86_64/aarch64 的版本为 1.01。重复候选依文件名、大小及可选修改时间，不比较内容，不能直接认定可安全删除。",
+      "github_stars": null,
+      "latest_release": "Windows 4.35 / macOS & Linux 1.01",
+      "latest_release_date": "2026-12-16",
+      "maintenance_status": "活跃",
+      "summary": "跨平台磁盘树图和大文件定位工具，按文件系统及权限选择扫描方式。",
+      "features": {
+        "visualization": {
+          "value": "yes",
+          "note": "矩形树图、目录树和文件列表。"
+        },
+        "largest": {
+          "value": "yes",
+          "note": "可按大小排序及按名称、路径等筛选。"
+        },
+        "allocated_size": {
+          "value": "yes",
+          "note": "显示占用空间，硬链接不重复计数。"
+        },
+        "duplicate_detection": {
+          "value": "partial",
+          "note": "名称、大小和可选日期匹配；没有内容比较。"
+        },
+        "manual_delete": {
+          "value": "yes",
+          "note": "可手动删除文件；须自行核对是否仍需使用。"
+        },
+        "permissions": {
+          "value": "yes",
+          "note": "Windows NTFS、Mac NTFS 及 Linux 支持的文件系统可在对应权限下直接读文件表；Mac 完整磁盘访问和管理员模式是不同权限。"
+        },
+        "network_cloud": {
+          "value": "partial",
+          "note": "网络共享支持，Mac 和 Linux 1.01 支持直接 SMB；未确认云盘服务 API。"
+        },
+        "scan_report": {
+          "value": "yes",
+          "note": "可导出、导入 CSV，免费版带捐赠提示。"
+        },
+        "terminal": {
+          "value": "yes",
+          "note": "支持命令行导出，平台参数语法存在差异。"
+        }
+      },
+      "sources": [
+        "https://diskanalyzer.com/",
+        "https://diskanalyzer.com/download",
+        "https://diskanalyzer.com/donate",
+        "https://diskanalyzer.com/eula",
+        "https://diskanalyzer.com/guide",
+        "https://diskanalyzer.com/wiztreemac-vs-wiztree"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "windirstat",
+      "name": "WinDirStat",
+      "official_url": "https://windirstat.net/",
+      "github_url": "https://github.com/windirstat/windirstat",
+      "platforms": [
+        "Windows"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0-or-later",
+      "pricing_model": "完全免费",
+      "price_summary": "个人与商业使用均免费，GPL-3.0-or-later。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源，无软件付费墙"
+        }
+      ],
+      "free_tier_limits": "免费开源，Windows 原生 x86/x64/ARM64。2.9.3 稳定版支持完整哈希或可选稀疏哈希，后者仅标记可能重复；启用重复扫描会读取文件内容。权限和文件系统影响扫描结果；恢复文件依赖残存元数据和内容，不保证。",
+      "github_stars": 4519,
+      "latest_release": "2.9.3",
+      "latest_release_date": "2026-10-12 07:00",
+      "maintenance_status": "活跃",
+      "summary": "Windows 开源磁盘空间分析和清理辅助，支持树图、内容重复检测和报告。",
+      "features": {
+        "visualization": {
+          "value": "yes",
+          "note": "矩形树图、旭日图及火焰图。"
+        },
+        "largest": {
+          "value": "yes",
+          "note": "可按大小等字段排序和筛选。"
+        },
+        "allocated_size": {
+          "value": "yes",
+          "note": "可区分逻辑大小、物理占用和硬链接。"
+        },
+        "duplicate_detection": {
+          "value": "yes",
+          "note": "可配置内容哈希，稀疏哈希只标记可能重复。"
+        },
+        "manual_delete": {
+          "value": "yes",
+          "note": "可打开、移动或手动删除，支持自定义清理操作。"
+        },
+        "permissions": {
+          "value": "yes",
+          "note": "管理员权限支持加速本地 NTFS 扫描。"
+        },
+        "network_cloud": {
+          "value": "partial",
+          "note": "稳定版支持网络共享和 MTP 设备，未将后续开发版云盘功能算作稳定功能。"
+        },
+        "scan_report": {
+          "value": "yes",
+          "note": "保存和重新加载 CSV/JSON 扫描结果。"
+        },
+        "terminal": {
+          "value": "yes",
+          "note": "支持命令行导出扫描、重复和权限报告。"
+        }
+      },
+      "sources": [
+        "https://windirstat.net/resources.html",
+        "https://github.com/windirstat/windirstat/blob/release/v2.9.3/README.md",
+        "https://github.com/windirstat/windirstat/blob/release/v2.9.3/CHANGELOG.md",
+        "https://github.com/windirstat/windirstat/releases/tag/release/v2.9.3"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "ncdu",
+      "name": "ncdu",
+      "official_url": "https://dev.yorhel.nl/ncdu",
+      "github_url": null,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "price_summary": "MIT 开源，官方源码位于 Forgejo，不是 GitHub 镜像。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源，无软件付费墙"
+        }
+      ],
+      "free_tier_limits": "2.9.2 为 Zig 稳定版，官方静态二进制面向 Linux；1.22 为 C 长期维护版。macOS 有包管理器版本，Windows 有 Cygwin 和外部移植，不能假定与最新 Linux 版本同特性。导入扫描报告时禁用删除、刷新和启动 shell；实时扫描可以启用只读模式。",
+      "github_stars": null,
+      "latest_release": "2.9.2 / C 1.22",
+      "latest_release_date": "2025-10-24",
+      "maintenance_status": "活跃",
+      "summary": "开源终端磁盘占用分析器，适合通过 SSH 查看远程服务器目录。",
+      "features": {
+        "visualization": {
+          "value": "no",
+          "note": "终端字符条和百分比，不是图形树图。"
+        },
+        "largest": {
+          "value": "yes",
+          "note": "可交互按目录大小浏览和排序。"
+        },
+        "allocated_size": {
+          "value": "yes",
+          "note": "可切换磁盘占用和表观大小。"
+        },
+        "duplicate_detection": {
+          "value": "no",
+          "note": "不是内容去重工具。"
+        },
+        "manual_delete": {
+          "value": "yes",
+          "note": "实时扫描支持交互删除，可禁用；导入数据不能删除。"
+        },
+        "permissions": {
+          "value": "partial",
+          "note": "继承运行账户权限，不会自行绕过文件权限。"
+        },
+        "network_cloud": {
+          "value": "partial",
+          "note": "可扫描挂载到系统的文件系统或在远程主机执行；无直接云服务接口。"
+        },
+        "scan_report": {
+          "value": "yes",
+          "note": "支持 JSON 和 2.6 起的二进制导出、再导入。"
+        },
+        "terminal": {
+          "value": "yes",
+          "note": "TUI 可交互，支持命令行导出和排除规则。"
+        }
+      },
+      "sources": [
+        "https://dev.yorhel.nl/ncdu",
+        "https://dev.yorhel.nl/ncdu/man",
+        "https://dev.yorhel.nl/ncdu/changes2",
+        "https://code.blicky.net/yorhel/ncdu"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "source_repo_url": "https://code.blicky.net/yorhel/ncdu",
+      "source_repo_label": "官方源码（Forgejo）"
+    }
+  ]
+}
