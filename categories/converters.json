@@ -1049,6 +1049,162 @@
         "https://github.com/enzo1982/freac/blob/4b47105c219fbe1612c45b40deb4955428d29931/manual/en/beginner.html"
       ],
       "collected_at": "2026-11-16"
+    },
+    {
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "prices": [
+        {
+          "plan": "公司单席许可",
+          "price": "15",
+          "currency": "EUR",
+          "period": null,
+          "note": "官网公示单席；实际税费及更新期限未核实。"
+        }
+      ],
+      "id": "xnconvert",
+      "name": "XnConvert",
+      "official_url": "https://www.xnview.com/en/xnconvert/",
+      "github_url": null,
+      "github_stars": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "非商用免费，商用付费授权",
+      "summary": "跨平台批量图片转换和处理工具，可串联缩放、裁剪、水印、重命名与元数据操作。",
+      "price_summary": "私人、教育及非营利使用免费；公司使用需购买许可，官网每席 EUR 15，2–9 席每席 EUR 13.50，10–19 席每席 EUR 12，20–49 席 EUR 10.50，50–99 席 EUR 9，100+ 席 EUR 6.50。",
+      "free_tier_limits": "桌面 1.118.0 支持 Windows 10/11 64 位、Mac Intel 与 Apple Silicon 通用安装包，以及 Linux 64 位（Ubuntu 22.04+、Debian 11.6+、RHEL 8.6+）；旧 macOS 10.13–12 官方列 1.117。厂商说明桌面转换本地离线、不上传文件、无内置文件数量上限；在线转换器为另一入口。许可有效期限和更新权益未核实，不能写成永久免费商用。",
+      "latest_release": "1.118.0",
+      "latest_release_date": null,
+      "maintenance_status": "活跃",
+      "features": {
+        "video": {
+          "value": "no",
+          "note": "面向静态图片处理，不是视频转码器。"
+        },
+        "audio": {
+          "value": "no",
+          "note": "不提供通用音频转换。"
+        },
+        "image": {
+          "value": "yes",
+          "note": "官网列可读 500+ 格式、写约 70 种，包括 WebP、AVIF、JPEG XL 等；读写不对称。"
+        },
+        "document": {
+          "value": "partial",
+          "note": "可处理 PDF 或将扫描图像转为 PDF，不等同办公文档格式转换。"
+        },
+        "batch": {
+          "value": "yes",
+          "note": "支持不限文件数批量处理、多目录和监控文件夹。"
+        },
+        "hw_accel": {
+          "value": "unknown",
+          "note": "官网确认多核 CPU 并行，未核实 GPU 专用编码。"
+        },
+        "extract_audio": {
+          "value": "no",
+          "note": "不提供视频音轨提取。"
+        },
+        "compress": {
+          "value": "yes",
+          "note": "调整尺寸与输出质量，支持裁剪及元数据保留或清除。"
+        },
+        "presets": {
+          "value": "yes",
+          "note": "保存并复用批量处理预设，可串联多项操作。"
+        },
+        "gui": {
+          "value": "yes",
+          "note": "桌面图形界面，NConvert 是单独的命令行工具。"
+        }
+      },
+      "sources": [
+        "https://www.xnview.com/en/xnconvert/",
+        "https://www.xnview.com/en/batch-image-converter/",
+        "https://www.xnview.com/en/faq/",
+        "https://www.xnview.com/en/nconvert/"
+      ]
+    },
+    {
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "prices": [],
+      "id": "squoosh",
+      "name": "Squoosh",
+      "official_url": "https://squoosh.app/",
+      "github_url": "https://github.com/GoogleChromeLabs/squoosh",
+      "platforms": [
+        "Web"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "浏览器内图片压缩与转换工具，可比较不同编码器的画质和大小，适合单图优化。",
+      "price_summary": "Apache-2.0 开源 Web 工具免费，不要求订阅。",
+      "free_tier_limits": "开发者说明图片在浏览器本地压缩，不发往服务器，但 Google Analytics 会收集访问数据、压缩前后文件大小及 PWA 安装信息；不等同零联网。当前 Web 版主要是单图处理；官方 FAQ 未提供批量操作，旧 CLI 和 libsquoosh 已停止积极维护，不能算作当前 Web 批量功能。未核实 Web 部署版本号、离线重启或各浏览器兼容性。",
+      "github_stars": 26324,
+      "latest_release": null,
+      "latest_release_date": null,
+      "last_push_at": "2026-12-15 21:55",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "source_repo_url": "https://github.com/GoogleChromeLabs/squoosh",
+      "source_repo_label": "GitHub",
+      "features": {
+        "video": {
+          "value": "no",
+          "note": "面向静态图片处理，不是视频转码器。"
+        },
+        "audio": {
+          "value": "no",
+          "note": "不提供通用音频转换。"
+        },
+        "image": {
+          "value": "yes",
+          "note": "浏览器图像解码、压缩和选择输出编码器，例如 WebP、AVIF 等。"
+        },
+        "document": {
+          "value": "no",
+          "note": "面向图片而非 PDF 或办公文档转换。"
+        },
+        "batch": {
+          "value": "no",
+          "note": "官方 Web FAQ 未提供多图批处理；不计已停止积极维护的旧 CLI。"
+        },
+        "hw_accel": {
+          "value": "unknown",
+          "note": "在浏览器内运行编码器，未核实专用 GPU 编码。"
+        },
+        "extract_audio": {
+          "value": "no",
+          "note": "不提供视频音轨提取。"
+        },
+        "compress": {
+          "value": "yes",
+          "note": "可比较压缩前后效果、调整编码质量及缩放；不保证每次压缩均无损。"
+        },
+        "presets": {
+          "value": "unknown",
+          "note": "可选编码器与参数，面向批量复用的预设流程未核实。"
+        },
+        "gui": {
+          "value": "yes",
+          "note": "浏览器图形界面支持对比预览。"
+        }
+      },
+      "sources": [
+        "https://github.com/GoogleChromeLabs/squoosh/blob/e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3/LICENSE",
+        "https://github.com/GoogleChromeLabs/squoosh/blob/e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3/README.md",
+        "https://github.com/GoogleChromeLabs/squoosh/blob/e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3/src/client/lazy-app/Compress/index.tsx",
+        "https://github.com/GoogleChromeLabs/squoosh/wiki/FAQ",
+        "https://github.com/GoogleChromeLabs/squoosh/issues/1265",
+        "https://github.com/GoogleChromeLabs/squoosh/issues/1406"
+      ]
     }
   ]
 }
