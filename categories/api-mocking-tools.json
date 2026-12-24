@@ -1,0 +1,382 @@
+{
+  "category_slug": "api-mocking-tools",
+  "category_name_zh": "API Mock 与服务模拟",
+  "collected_at": "2026-12-24",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较模拟后端服务的开发测试工具，而非生产 API 网关或普通请求客户端。独立 Mock 服务与浏览器或 Node 进程内拦截不同；真实接口录制、代理转发、回调及未匹配请求可能接触真实数据和触发外部操作。仅在授权的测试环境使用，使用合成数据，避免录制或提交密钥、个人信息与真实生产响应。",
+  "features": [
+    {
+      "key": "mock_http",
+      "label": "独立 HTTP Mock 服务"
+    },
+    {
+      "key": "client_intercept",
+      "label": "客户端请求拦截"
+    },
+    {
+      "key": "mock_gui",
+      "label": "可视化编辑"
+    },
+    {
+      "key": "openapi_mock",
+      "label": "OpenAPI 生成 Mock"
+    },
+    {
+      "key": "response_rules",
+      "label": "条件与动态响应"
+    },
+    {
+      "key": "record_playback",
+      "label": "真实接口录制回放"
+    },
+    {
+      "key": "contract_validation",
+      "label": "请求与响应契约校验"
+    },
+    {
+      "key": "mock_ci",
+      "label": "自动化测试与 CI"
+    }
+  ],
+  "products": [
+    {
+      "id": "mockoon",
+      "name": "Mockoon",
+      "official_url": "https://mockoon.com/",
+      "github_url": "https://github.com/mockoon/mockoon",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费增值",
+      "summary": "本地优先的可视化 REST/WebSocket Mock 工具，桌面设计后可由 CLI、Docker 运行相同定义。",
+      "price_summary": "桌面与 CLI 的 MIT 开源版免费无调用额度；自建 Pro Team €120/槽位/年，至少 5 槽位（€600/年未税）；Enterprise 询价。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "无需账号、绑卡，使用本地桌面或 CLI。"
+        },
+        {
+          "plan": "Pro Team",
+          "price": "120",
+          "currency": "EUR",
+          "period": "year",
+          "note": "每槽位年付，至少 5 个；分配给用户席位或并发 Mock 实例，未税。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "自建或托管云部署另询价。"
+        }
+      ],
+      "free_tier_limits": "MIT 仅指公开桌面、CLI 及其开源引擎，不表示商业 Pro 全部开源。免费本地运行无需注册或绑卡，官方称本地调用不限；跨团队共享文件或 Git 不等于实时协作。Pro Team 是自建商业平台，每个槽位只能分配一位用户或一个并发运行的 Mock 实例，最低 5 个、€600/年未税；需要增加槽位时付费。经验证的工作邮箱可申请 14 天 5 槽位试用，不绑卡、不自动续费；托管云为 Enterprise 选项。官方 Trust Center 说明本地桌面、CLI 和自建 Pro 不上报 Mock 数据或遥测；代理、回调与外部集成仍可能联网，录制前脱敏。未核实精确 Star 数，暂不填。",
+      "github_stars": null,
+      "latest_release": "v9.12.0",
+      "latest_release_date": "2026-12-21 20:28",
+      "latest_release_date_note": "GitHub published_at 2026-12-21T12:28:43Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "mock_http": {
+          "value": "yes",
+          "note": "本地桌面引擎和 CLI 均可启动 HTTP 服务。"
+        },
+        "client_intercept": {
+          "value": "partial",
+          "note": "可通过代理模式转发请求，但不是浏览器 服务工作线程 进程内拦截。"
+        },
+        "mock_gui": {
+          "value": "yes",
+          "note": "原生桌面图形界面设计路由；Pro 提供嵌入式网页。"
+        },
+        "openapi_mock": {
+          "value": "yes",
+          "note": "支持 OpenAPI / Swagger v2、v3 导入导出。"
+        },
+        "response_rules": {
+          "value": "yes",
+          "note": "规则匹配、多响应、Faker.js 模板、延迟和状态化 CRUD。"
+        },
+        "record_playback": {
+          "value": "yes",
+          "note": "代理真实接口自动录制 Mock 路由；可导出 HAR 日志。"
+        },
+        "contract_validation": {
+          "value": "unknown",
+          "note": "有响应编辑器语法检查，但未确认完整 OpenAPI 请求及响应契约校验。"
+        },
+        "mock_ci": {
+          "value": "yes",
+          "note": "CLI、Docker 与 GitHub Actions 可运行同一份 Mock 定义。"
+        }
+      },
+      "sources": [
+        "https://mockoon.com/features/",
+        "https://mockoon.com/pricing/",
+        "https://mockoon.com/trust/",
+        "https://mockoon.com/faq/",
+        "https://mockoon.com/cli/",
+        "https://mockoon.com/download/",
+        "https://github.com/mockoon/mockoon/blob/v9.12.0/LICENSE.md",
+        "https://github.com/mockoon/mockoon/releases/tag/v9.12.0"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "wiremock",
+      "name": "WireMock OSS",
+      "official_url": "https://wiremock.org/docs/",
+      "github_url": "https://github.com/wiremock/wiremock",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费增值",
+      "summary": "Java 库或独立 HTTP Mock 服务器，适合后端集成测试、请求精确匹配、状态序列和录制回放。",
+      "price_summary": "Apache-2.0 OSS 自建免费；独立 WireMock Cloud Free 每月 1,000 次，Enterprise 合同报价。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "独立服务或 Java 测试库，自备运行资源，无云服务额度。"
+        },
+        {
+          "plan": "Cloud Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "单用户、3 个 Mock、1,000 请求/月、10 请求/秒。"
+        },
+        {
+          "plan": "Cloud Enterprise",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "合同确定用户、调用、部署与支持。"
+        }
+      ],
+      "free_tier_limits": "开源 Java 版本 Apache-2.0，自建无需使用 WireMock Cloud；3.x 官方教程使用 Java 11 或 17，也提供独立 JAR 与 Docker。3.13.3 为最新稳定版并含安全修复，4.0.0-beta.47 为预发布。独立 Cloud Free 只有单用户、3 个运行的 Mock、1,000 请求/月及 10 请求/秒；超额度停止运行至下一账期，超速率请求失败，免费绑卡未确认。Enterprise 的调用与用户上限以合同为准。Cloud 多协议、团队治理、MCP 等能力不能视作 OSS 内置能力。Mock 数据与录制日志由自建实例控制，但代理会接触真实请求；限制测试服务和管理接口访问，录制时移除凭证与敏感数据。",
+      "github_stars": 7481,
+      "latest_release": "3.13.3",
+      "latest_release_date": "2026-12-15 17:19",
+      "latest_release_date_note": "GitHub published_at 2026-12-15T09:19:16Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "mock_http": {
+          "value": "yes",
+          "note": "独立 JAR、Docker 或嵌入 JVM 测试启动 HTTP 服务。"
+        },
+        "client_intercept": {
+          "value": "partial",
+          "note": "可代理真实接口，但不是通用浏览器或 Node 进程内拦截库。"
+        },
+        "mock_gui": {
+          "value": "partial",
+          "note": "OSS 提供简单录制 Web UI 和管理 API，不等同完整 Cloud 可视化协作工作台。"
+        },
+        "openapi_mock": {
+          "value": "unknown",
+          "note": "官方 OSS 说明提供 JSON/Java stub 及录制；原生 OpenAPI 自动生成范围未确认。"
+        },
+        "response_rules": {
+          "value": "yes",
+          "note": "请求方法、URL、Header、Body 精确匹配及场景状态。"
+        },
+        "record_playback": {
+          "value": "yes",
+          "note": "录制及回放经过代理的 HTTP 请求，保存 stub 文件。"
+        },
+        "contract_validation": {
+          "value": "partial",
+          "note": "可验证匹配的请求及调用次数；这不等于自动双向 OpenAPI 契约校验。"
+        },
+        "mock_ci": {
+          "value": "yes",
+          "note": "Java/JUnit 集成，独立服务可由 CI 启动。"
+        }
+      },
+      "sources": [
+        "https://wiremock.org/docs/overview/",
+        "https://wiremock.org/docs/faq/",
+        "https://wiremock.org/docs/record-playback/",
+        "https://wiremock.org/docs/stateful-behaviour/",
+        "https://wiremock.org/docs/quickstart/java-junit/",
+        "https://wiremock.org/docs/standalone/",
+        "https://www.wiremock.io/get-pricing",
+        "https://github.com/wiremock/wiremock/releases/tag/3.13.3",
+        "https://github.com/wiremock/wiremock/releases"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "stoplight-prism",
+      "name": "Stoplight Prism",
+      "official_url": "https://github.com/stoplightio/prism",
+      "github_url": "https://github.com/stoplightio/prism",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "从 OpenAPI v2/v3 描述生成 HTTP Mock，并用验证代理检查真实服务和接口契约。",
+      "price_summary": "Apache-2.0 独立 CLI 开源免费，运行资源自备；Stoplight 托管平台不是本产品。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地、Docker 或 CI 运行，不含托管平台。"
+        }
+      ],
+      "free_tier_limits": "公开 Prism CLI 使用 Apache-2.0，无软件订阅或云请求配额。5.16.0 标签 CLI 和 HTTP 包要求 Node.js ≥24.18.0；不要沿用 README 历史 Node 18 要求。也提供 Docker 与独立二进制方式。Mock 模式按规范生成示例及动态响应，验证代理需要真实接口并可在违规时返回错误；不会自动录制真实响应当作 stubs。5.16.0 的发布与包清单包含 Scarf 安装统计依赖，不能描述为零遥测；本地规范与代理配置决定实际数据路径。使用本地规范时注意外部引用，代理只连接授权测试接口。托管 Stoplight 平台价格与额度不在此开源 CLI 范围。",
+      "github_stars": 5094,
+      "latest_release": "v5.16.0",
+      "latest_release_date": "2026-07-17 16:02",
+      "latest_release_date_note": "GitHub published_at 2026-07-17T08:02:29Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "mock_http": {
+          "value": "yes",
+          "note": "prism mock 按接口描述启动本地 HTTP 服务。"
+        },
+        "client_intercept": {
+          "value": "partial",
+          "note": "prism proxy 转发并校验，但不是进程内拦截。"
+        },
+        "mock_gui": {
+          "value": "no",
+          "note": "独立 Prism 为 CLI；Stoplight 可视化平台是不同产品。"
+        },
+        "openapi_mock": {
+          "value": "yes",
+          "note": "直接使用 OpenAPI v2/v3 规范生成 Mock。"
+        },
+        "response_rules": {
+          "value": "partial",
+          "note": "根据规范示例及 Schema 动态生成；不是通用状态机或任意路由规则编辑器。"
+        },
+        "record_playback": {
+          "value": "no",
+          "note": "验证代理检查流经请求及响应，不是录制回放工具。"
+        },
+        "contract_validation": {
+          "value": "yes",
+          "note": "支持规范驱动的请求、响应校验与违规报告，可在 CI 中按错误失败。"
+        },
+        "mock_ci": {
+          "value": "yes",
+          "note": "通过 CLI、Docker 把 Mock 或验证代理接入自动测试。"
+        }
+      },
+      "sources": [
+        "https://github.com/stoplightio/prism",
+        "https://github.com/stoplightio/prism/releases/tag/v5.16.0",
+        "https://github.com/stoplightio/prism/blob/v5.16.0/packages/cli/package.json",
+        "https://github.com/stoplightio/prism/blob/v5.16.0/packages/http/package.json",
+        "https://github.com/stoplightio/prism/blob/main/docs/getting-started/01-installation.md",
+        "https://github.com/stoplightio/prism/blob/main/docs/getting-started/02-concepts.md",
+        "https://github.com/stoplightio/prism/blob/main/docs/guides/03-validation-proxy.md",
+        "https://github.com/scarf-sh/scarf-js"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "msw",
+      "name": "Mock Service Worker (MSW)",
+      "official_url": "https://mswjs.io/",
+      "github_url": "https://github.com/mswjs/msw",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "浏览器 服务工作线程 与 Node 进程内网络拦截库，让前端开发和测试复用同一组请求处理器。",
+      "price_summary": "MIT 开源库免费，无服务调用次数限制；不含外部网络服务开销。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开发依赖与本地测试，无账号和软件配额。"
+        }
+      ],
+      "free_tier_limits": "v3.0.13 MIT 库，不要求 SaaS 账号或付费；3.x 最低 Node.js 22、TypeScript 5.9。支持 HTTP、GraphQL、SSE、WebSocket；浏览器以 服务工作线程 作用域拦截，Node 的 setupServer 在当前进程拦截请求而不建立独立 HTTP 监听服务。若需要开放端口供其他进程调用，可选独立扩展 @msw/serve。数据处理器由应用/测试代码管理；未匹配或显式 passthrough 的请求可能访问真实服务，测试应明确处理未匹配请求并清理拦截器。无需将请求发送给第三方 Mock SaaS，不保证所有自定义请求路径零网络。",
+      "github_stars": 18402,
+      "latest_release": "v3.0.13",
+      "latest_release_date": "2026-12-21 09:16",
+      "latest_release_date_note": "GitHub published_at 2026-12-21T01:16:30Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "mock_http": {
+          "value": "partial",
+          "note": "setupServer 不是监听 HTTP 端口的服务；独立 @msw/serve 扩展可提供。"
+        },
+        "client_intercept": {
+          "value": "yes",
+          "note": "浏览器 服务工作线程 和 Node 进程内拦截请求。"
+        },
+        "mock_gui": {
+          "value": "no",
+          "note": "核心使用代码定义处理器，不是可视化 Mock 设计工具。"
+        },
+        "openapi_mock": {
+          "value": "unknown",
+          "note": "核心手写网络处理器；未确认内置 OpenAPI 自动 Mock。"
+        },
+        "response_rules": {
+          "value": "yes",
+          "note": "处理器可依据请求返回自定义响应、错误、延迟或模拟事件。"
+        },
+        "record_playback": {
+          "value": "unknown",
+          "note": "主要面向处理器模拟，未确认核心自动录制回放。"
+        },
+        "contract_validation": {
+          "value": "no",
+          "note": "核心没有内置断言功能，需测试框架或契约校验库。"
+        },
+        "mock_ci": {
+          "value": "yes",
+          "note": "复用浏览器和 Node 处理器，集成 Vitest 等自动化测试。"
+        }
+      },
+      "sources": [
+        "https://mswjs.io/docs/",
+        "https://mswjs.io/api/setup-server/",
+        "https://mswjs.io/docs/comparison",
+        "https://mswjs.io/docs/quick-start",
+        "https://mswjs.io/docs/migrations/2.x-to-3.x",
+        "https://github.com/mswjs/serve",
+        "https://github.com/mswjs/msw/releases/tag/v3.0.13",
+        "https://github.com/mswjs/msw/releases/tag/v3.0.0",
+        "https://github.com/mswjs/msw/blob/v3.0.13/LICENSE.md"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    }
+  ]
+}
