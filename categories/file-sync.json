@@ -336,7 +336,7 @@
       "open_source": true,
       "license": "MIT",
       "pricing_model": "完全免费",
-      "price_summary": "完全免费开源的命令行云存储同步/挂载工具。",
+      "price_summary": "rclone 软件免费开源，包含命令行和官方 Web GUI；连接第三方云存储产生的套餐、容量和请求费用另计。",
       "prices": [
         {
           "plan": "全部功能",
@@ -346,17 +346,17 @@
           "note": "MIT 开源"
         }
       ],
-      "free_tier_limits": "无官方 GUI（有社区界面）。不是即时双向同步网盘客户端。",
+      "free_tier_limits": "自 1.74 起提供 rclone gui 命令，1.76.0 内嵌官方 Web GUI，可在浏览器管理远程存储、文件、传输与挂载；本地启动，GUI 和 RC API 默认分别监听本机端口并启用鉴权。不是原生独立桌面客户端，关闭启动进程即停止该 GUI 会话。bisync 按次运行，默认不是持续即时双向同步，包含删除传播，操作前应验证备份。Cloudflare R2 通过 S3 兼容接口连接，需要获授权的 R2 凭据；存储和请求费用独立计量。",
       "github_stars": 60975,
       "latest_release": "1.76.0",
       "latest_release_date": "2026-11-07 00:29",
       "latest_release_date_note": "GitHub 标签 v1.76.0，已转换为 Asia/Shanghai",
       "maintenance_status": "活跃",
-      "summary": "强大的开源命令行工具，能对接几十种网盘和对象存储，适合备份和挂载，不是开箱即用的桌面同步盘。",
+      "summary": "免费开源的云存储文件管理、备份、同步与挂载工具，提供命令行和内嵌官方 Web GUI；可连接网盘及对象存储（含 Cloudflare R2）。",
       "features": {
         "realtime": {
           "value": "partial",
-          "note": "有 bisync/mount/同步命令，默认不是一直驻留的网盘客户端"
+          "note": "提供 bisync、mount 与同步命令和本地 Web GUI；默认不是持续驻留、自动传播文件更改的桌面同步盘。"
         },
         "selective": {
           "value": "yes",
@@ -401,7 +401,12 @@
       },
       "sources": [
         "https://rclone.org/",
-        "https://github.com/rclone/rclone"
+        "https://github.com/rclone/rclone",
+        "https://rclone.org/commands/rclone_gui/",
+        "https://github.com/rclone/rclone/blob/v1.76.0/cmd/gui/gui.go",
+        "https://rclone.org/gui/",
+        "https://rclone.org/commands/rclone_bisync/",
+        "https://developers.cloudflare.com/r2/examples/rclone/"
       ]
     },
     {
