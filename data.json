@@ -755,24 +755,24 @@
           "open_source": false,
           "license": "专有软件",
           "pricing_model": "付费",
-          "price_summary": "Basic $35 买断（含 1 年更新，可选 $19/年续更，1 GB 云空间）。Pro $10/用户/月（年付），含无限云空间与团队功能。需 macOS 13+。无试用，有 30 天退款；也可通过 Setapp 订阅（Setapp 有 7 天试用）。",
+          "price_summary": "Basic US$35 买断（含 1 年更新，之后可继续用已购版本，续更可选 US$19/年）。Pro 年付 US$120/用户/年（折合 US$10/月），含不限量云存储及团队功能，但云用量受合理使用政策约束。macOS 13+。",
           "prices": [
             {
               "plan": "CleanShot Basic",
               "price": "35",
               "currency": "USD",
               "period": "lifetime",
-              "note": "Pay once, use forever；含 1 年更新，可选续更 $19/年；Cloud 1 GB"
+              "note": "含首年更新；之后可继续用最后符合许可的版本，续更可选 US$19/年。Basic 云空间 1 GB。"
             },
             {
-              "plan": "Pro",
-              "price": "10",
+              "plan": "CleanShot Pro",
+              "price": "120",
               "currency": "USD",
-              "period": "month",
-              "note": "per user/mo, billed annually；无限云空间、自定义域名、SSO/SCIM 等"
+              "period": "year",
+              "note": "每用户每年，折合 US$10/月；不限存储但遵守云服务合理使用政策。"
             }
           ],
-          "free_tier_limits": "无免费功能档。无官方试用（Setapp 渠道除外），购买后 30 天退款。",
+          "free_tier_limits": "无长期免费档或独立试用；购买后 30 天退款，Setapp 渠道另有 7 天试用。本机功能不要求使用云账号；上传分享才使用云服务。Basic 提供 1 GB 存储；Pro 不限存储。每月合理用量软限制：Basic 5 GB 带宽及 300 次上传，Pro 100 GB 及 3000 次上传；超出会联系用户协商，不是硬封禁阈值。不可当博客或静态网站图床。",
           "github_stars": null,
           "latest_release": "5.0 起含 Studio Mode（智能缩放）",
           "latest_release_date": "未知",
@@ -816,7 +816,7 @@
             },
             "cloud_share": {
               "value": "yes",
-              "note": "CleanShot Cloud 一键上传分享；Basic 1 GB，Pro 无限。云账户非使用本机功能所必需"
+              "note": "云分享：Basic 1 GB 存储，Pro 不限存储；每月软用量指引分别为 5/100 GB 带宽与 300/3000 次上传。不是通用图床。"
             },
             "free_no_watermark": {
               "value": "no",
@@ -825,13 +825,16 @@
           },
           "sources": [
             "https://cleanshot.com/pricing",
-            "https://cleanshot.com/features"
+            "https://cleanshot.com/features",
+            "https://cleanshot.com/fair-use",
+            "https://cleanshot.com/why-updates-expire"
           ],
           "archived": false,
           "last_push_at": null,
           "maintenance_status": "未知",
           "source_repo_url": null,
-          "source_repo_label": null
+          "source_repo_label": null,
+          "verified_at": "2026-12-24"
         },
         {
           "id": "kap",
