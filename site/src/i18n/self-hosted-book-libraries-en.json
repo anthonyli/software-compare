@@ -80,5 +80,22 @@
   "自动外部元数据来源可配置或关闭。": "Configurable automatic online metadata sources.",
   "Kobo 转换、邮件传书；非全格式编辑器。": "Kobo conversion, email delivery; not general format editor.",
   "本地书库；可选外部元数据/Hardcover。": "Local library; optional online metadata/Hardcover.",
-  "GitHub 发布 2026-12-20T18:38:05Z，转换北京时间。": "GitHub release 2026-12-20T18:38:05Z, Beijing time."
+  "GitHub 发布 2026-12-20T18:38:05Z，转换北京时间。": "GitHub release 2026-12-20T18:38:05Z, Beijing time.",
+  "Calibre-Web 的独立自建分支，自动导入与转换、元数据回写和特定阅读器进度同步。": "Separate self-hosted Calibre-Web fork with automated ingest/conversion, metadata writeback and selected reader progress sync.",
+  "GPLv3 开源自建免费；自备服务器、存储与可选外部服务。": "GPLv3 free open-source self-hosting; own server, storage and optional external services.",
+  "v4.0.8。投递目录会移除已处理文件；切勿把唯一原件目录映射为投递目录。先复制完整样本，分开配置、投递及书库三个互不嵌套的目录。默认处理原件保存在 /config/processed_books，可关闭，不等于独立全量备份。试迁移应先备份完整书库与配置，不让两套服务同时写同一库；不要直接将下载中的文件写入投递目录。Docker 自建，可自动创建 Calibre metadata.db 或复用现有书库；每实例仅一个库，多个库时自动选择最大者，检查实际路径。自动转换默认开启、目标 EPUB 可调整或关闭，支持 MOBI/AZW3/KEPUB/PDF 等目标；自动元数据与封面回写可修改书籍文件，重复检测/删除须检查。浏览器多格式阅读、OPDS 与独立客户端不同；KOReader 插件进度经 CWA 阅读状态到 Kobo，不能推断普遍双向进度或跨客户端批注。NFS/SMB 网络共享模式关闭 SQLite WAL 并改轮询；Docker Desktop 挂载事件可能不可靠。自建数据与可选在线元数据、SMTP、OAuth/OIDC 分开，首次登录更改默认管理员密码。": "v4.0.8. The watched import folder removes processed files; do not map the only copy of your originals as the import folder. Copy complete samples first and keep config, ingest and library in separate non-nested directories. Processed originals are retained in /config/processed_books by default, which can be disabled and is not an independent full backup. Back up the whole library and configuration before trial migration; avoid two writers to one library, and do not download unfinished files directly into ingest. Docker self-hosting creates a Calibre metadata.db or reuses an existing library; one library per instance, picks the largest if multiple discovered, verify the actual path. Auto conversion is on by default, EPUB target configurable or disabled; other targets include MOBI/AZW3/KEPUB/PDF. Metadata/cover writeback changes book files; review duplicate detection/deletion. In-browser multi-format reading and OPDS differ from standalone readers; KOReader plugin progress through CWA reading status to Kobo does not imply universal bidirectional progress or portable highlights. NFS/SMB network-share mode disables SQLite WAL and polls; Docker Desktop mount events may be unreliable. Self-hosted data separate from optional online metadata, SMTP and OAuth/OIDC; change default admin password on first login.",
+  "软件免费；自建服务器与可选服务另行配置。": "Software is free; self-hosted server and optional services configured separately.",
+  "Docker 自建，可创建或使用现有 Calibre 库。": "Docker self-hosting; creates or reuses a Calibre library.",
+  "继承 Calibre-Web 多格式浏览器阅读。": "Inherits Calibre-Web multi-format browser reading.",
+  "电子书多格式导入及 PDF 转换目标，格式读取依实际渲染支持。": "Multi-format ebook ingest and PDF conversion target; actual reading depends on renderer support.",
+  "CBZ/CBR 等列入导入格式，不保证每个格式可直接网页阅读。": "CBZ/CBR among ingest formats; not every format guaranteed browser reading.",
+  "专用有声书播放进度未核实。": "Dedicated audiobook playback/progress unverified.",
+  "未核实专用播客订阅管理。": "Dedicated podcast subscription management unverified.",
+  "继承 OPDS 书库目录，阅读客户端独立。": "Inherited OPDS catalog, reader clients separate.",
+  "KOReader 插件进度经 CWA 阅读状态到 Kobo；不等于全部客户端与标注同步。": "KOReader plugin progress through CWA reading status to Kobo; not universal client or highlight sync.",
+  "按用户权限、可选 OAuth/OIDC。": "Per-user permissions, optional OAuth/OIDC.",
+  "自动元数据与封面回写，可选外部来源。": "Automatic metadata and cover writeback; optional external providers.",
+  "自动转换默认开，目标可选；处理可能移除投递文件或替换库内文件。": "Auto conversion on by default, configurable target; may remove ingested files or replace library files.",
+  "独立原件备份；自建及可选元数据、邮件、OAuth 外联分开。": "Keep independent originals; self-hosting separate from optional metadata, email and OAuth connections.",
+  "GitHub 发布 2026-09-28T15:26:25Z，转换北京时间。": "GitHub release 2026-09-28T15:26:25Z, Beijing time."
 }
