@@ -5,7 +5,7 @@ test('agent browser tools remain a separate bilingual category at desktop and mo
  for(const width of [1280,390]){
   await page.setViewportSize({width,height:900});await page.goto('/c/agent-browser-tools/');
   const list=page.locator(width===1280?'#matrix':'#card-list');
-  for(const id of ['agent-browser','browser-use','stagehand','playwright-mcp','chrome-devtools-mcp','skyvern'])await expect(list.locator(`[data-product-id="${id}"]`)).toBeVisible();
+  for(const id of ['agent-browser','browser-use','stagehand','playwright-mcp','chrome-devtools-mcp','skyvern','playwright-cli','lightpanda'])await expect(list.locator(`[data-product-id="${id}"]`)).toBeVisible();
   await expect(page.locator('[data-agent-browser-notes]')).toContainText('不是人用浏览器');
   const bu=list.locator('[data-product-id="browser-use"]');
   await expect(bu).toContainText('不含云浏览器和代理费用');
@@ -30,8 +30,23 @@ test('agent browser tools remain a separate bilingual category at desktop and mo
 });
 test('agent tool search and source-backed detail navigation work',async({page,request})=>{
  const response=await request.get('/search-index.json');const data=await response.json();
- for(const id of ['agent-browser','browser-use','stagehand','playwright-mcp','chrome-devtools-mcp','skyvern'])expect(data.products.some(p=>p.href===`/p/agent-browser-tools/${id}/`)).toBe(true);
+ for(const id of ['agent-browser','browser-use','stagehand','playwright-mcp','chrome-devtools-mcp','skyvern','playwright-cli','lightpanda'])expect(data.products.some(p=>p.href===`/p/agent-browser-tools/${id}/`)).toBe(true);
  await page.goto('/');await page.locator('#site-search-hero').fill('Stagehand');
  await page.locator('.search-hit[href="/p/agent-browser-tools/stagehand/"]').click();
  await expect(page.getByRole('heading',{name:'Stagehand',exact:true})).toBeVisible();
+});
+
+test('new browser automation details render practical boundaries in both languages',async({page})=>{
+ for(const width of [1280,390]){
+  await page.setViewportSize({width,height:900});
+  for(const [id,zh,en] of [['playwright-cli','继承登录状态和站点权限，不等同隔离','inherits its login and site permissions, rather than isolation'],['lightpanda','不能替代 Chrome 的像素级验收','cannot replace pixel-accurate Chrome checks']]){
+   await page.goto('/p/agent-browser-tools/'+id+'/');
+   for(const lang of ['zh-CN','en']){
+    await page.locator(`[data-lang="${lang}"]`).click();
+    await expect(page.locator(`.t-${lang==='en'?'en':'zh'}`).filter({hasText:lang==='en'?en:zh}).first()).toBeVisible();
+    await expect(page.locator('.feature-row')).toHaveCount(5);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+   }
+  }
+ }
 });
