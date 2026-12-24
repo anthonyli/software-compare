@@ -1,0 +1,648 @@
+{
+  "category_slug": "package-artifact-repositories",
+  "category_name_zh": "软件包与二进制制品仓库",
+  "collected_at": "2026-12-24",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "软件包与二进制制品仓库用于私有 SDK、构建制品和上游依赖代理，不等同于 OCI 镜像仓库或 Git 代码托管。比较具体包协议、免费额度、跨实例同步、许可证范围和隔离网络条件，标记需要单独插件或商业版的功能。代理公共仓库需要连通上游；自建不代表可以永久断网写入。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "自建部署"
+    },
+    {
+      "key": "private_packages",
+      "label": "私有软件包"
+    },
+    {
+      "key": "upstream_proxy",
+      "label": "上游代理与缓存"
+    },
+    {
+      "key": "npm_packages",
+      "label": "npm"
+    },
+    {
+      "key": "maven_packages",
+      "label": "Maven / Gradle"
+    },
+    {
+      "key": "python_packages",
+      "label": "PyPI"
+    },
+    {
+      "key": "nuget_packages",
+      "label": "NuGet"
+    },
+    {
+      "key": "oci_packages",
+      "label": "Docker / OCI"
+    },
+    {
+      "key": "linux_packages",
+      "label": "RPM / DEB"
+    },
+    {
+      "key": "access_control",
+      "label": "仓库级权限"
+    },
+    {
+      "key": "vulnerability_policy",
+      "label": "漏洞与合规策略"
+    },
+    {
+      "key": "artifact_promotion",
+      "label": "制品晋级"
+    },
+    {
+      "key": "replication",
+      "label": "实例间复制"
+    },
+    {
+      "key": "disconnected",
+      "label": "隔离网络内部使用"
+    }
+  ],
+  "products": [
+    {
+      "id": "nexus-repository",
+      "name": "Sonatype Nexus Repository",
+      "official_url": "https://www.sonatype.com/products/sonatype-nexus-repository",
+      "github_url": "https://github.com/sonatype/nexus-public",
+      "license": "EPL-1.0 公开核心；CE 二进制适用 EULA；商业版另许可",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "Linux",
+        "Windows",
+        "macOS",
+        "Docker"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "支持多语言软件包和构建制品的集中仓库，可自建 Community Edition 或选商业云与自建。",
+      "price_summary": "自建 CE 免费；Pro 云 US$1,950/年起加用量，自建 US$7,500/年起。Pro+、Enterprise 询价。",
+      "free_tier_limits": "nexus-public 仅公开 EPL-1.0 核心，CE 完整二进制自 3.77 起须接受独立 EULA，不能把全部格式或商业版当作开源。Stars 来自公开核心仓库。CE 免费自建，无卡要求；40,000 个组件或每日 100,000 次请求中任一超过即暂停新增组件，降至两项阈值以下才恢复，使用 H2/PostgreSQL 不消除此限制。支持 Maven、npm、PyPI、NuGet、Docker 等多格式，外部 PostgreSQL 可免费。3.98+ CE 必需基础遥测若累计 30 个报告日上传失败，实例进入只读（早于 3.98 的相关版本为 10 日）；Pro 为 45 日，同一天重试不重复计数，成功上传恢复。CE 无受支持的遥测豁免；商业隔离环境须确认对应许可。官方说明基础遥测不含用户名、仓库名、组件坐标等，含配置及用量指标。Pro 云 US$1,950/年起加用量，含月 25 GB（存储+下行）；额外用量分档 US$1.10/0.90 每 GB/月，超过 2,500 GB 询价。自建 Pro US$7,500/年起，含 50K 组件及月 15M 请求，超额商业计量。HA、SSO、云 blob 存储及复制商业版；Pro+ 含 Firewall（自建另装 IQ Server 208+），恶意包隔离、许可证和风险策略，不等于 CE 自带。Enterprise 的 CDN 已有，官网注明联邦等功能待上线。当前 3.99.2（2026-12-10）使用 Java 25；公开核心 GitHub tag 与 CE 版本不同。",
+      "prices": [
+        {
+          "plan": "Community Edition",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自建，40,000 组件、每日 100,000 请求上限。"
+        },
+        {
+          "plan": "Cloud Pro",
+          "price": "1950",
+          "currency": "USD",
+          "period": "year",
+          "note": "年价起，含月 25 GB，超额另计。"
+        },
+        {
+          "plan": "Self-hosted Pro",
+          "price": "7500",
+          "currency": "USD",
+          "period": "year",
+          "note": "年价起，含 50K 组件与月 15M 请求。"
+        },
+        {
+          "plan": "Pro+ / Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "Firewall 及企业分发按商业许可。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "CE 免费自建，需要接受 EULA。"
+        },
+        "private_packages": {
+          "value": "yes",
+          "note": "Hosted 仓库存储私有包。"
+        },
+        "upstream_proxy": {
+          "value": "yes",
+          "note": "Proxy 与 group 仓库。"
+        },
+        "npm_packages": {
+          "value": "yes",
+          "note": "CE npm hosted/proxy/group。"
+        },
+        "maven_packages": {
+          "value": "yes",
+          "note": "CE Maven、Gradle 使用 Maven 库。"
+        },
+        "python_packages": {
+          "value": "yes",
+          "note": "CE PyPI。"
+        },
+        "nuget_packages": {
+          "value": "yes",
+          "note": "CE NuGet。"
+        },
+        "oci_packages": {
+          "value": "yes",
+          "note": "CE Docker/OCI，依版本格式。"
+        },
+        "linux_packages": {
+          "value": "yes",
+          "note": "APT、Yum 等格式。"
+        },
+        "access_control": {
+          "value": "yes",
+          "note": "角色权限；SSO 商业版。"
+        },
+        "vulnerability_policy": {
+          "value": "paid",
+          "note": "高级阻断与合规需 Pro+ 或 Firewall。"
+        },
+        "artifact_promotion": {
+          "value": "paid",
+          "note": "商业版制品治理；CE 完整晋级工作流未确认。"
+        },
+        "replication": {
+          "value": "paid",
+          "note": "灾备复制为商业功能；联邦未上线。"
+        },
+        "disconnected": {
+          "value": "partial",
+          "note": "CE 3.98+ 遥测失败 30 个报告日转只读；商业许可确认。"
+        }
+      },
+      "sources": [
+        "https://github.com/sonatype/nexus-public/blob/main/README.md",
+        "https://github.com/sonatype/nexus-public/blob/main/LICENSE.txt",
+        "https://help.sonatype.com/en/ce-onboarding.html",
+        "https://help.sonatype.com/en/nexus-repository-telemetry.html",
+        "https://help.sonatype.com/en/nexus-repository-tiers-and-feature-availability.html",
+        "https://help.sonatype.com/en/usage-center.html",
+        "https://www.sonatype.com/products/pricing",
+        "https://www.sonatype.com/products/nexus-community-edition-download",
+        "https://help.sonatype.com/en/nexus-repository-2026-release-notes.html"
+      ],
+      "github_stars": 2728,
+      "latest_release": "3.99.2",
+      "latest_release_date": "2026-12-10",
+      "latest_release_date_note": "官方自建二进制版本公告；公开核心仓库 Release 版本另计。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "source_availability": "partial",
+      "release_source": "catalog"
+    },
+    {
+      "id": "jfrog-artifactory",
+      "name": "JFrog Artifactory",
+      "official_url": "https://jfrog.com/artifactory/",
+      "github_url": null,
+      "license": "商业许可；OSS 版当前完整许可证未确认",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "Linux",
+        "Windows",
+        "Docker"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "通用二进制与软件包仓库，提供有限格式的免费自建 OSS、JCR、C/C++ CE 及商业通用平台。",
+      "price_summary": "OSS/JCR/CE 自建免费；SaaS Pro 限时 US$50/月（原 US$150/月），含 25 GB 月消耗；Enterprise X US$950/月起。",
+      "free_tier_limits": "不能把 JFrog 商业通用平台整体算开源或免费。OSS 自建仅 Maven、Gradle、Ivy、SBT、Generic；JCR 单独免费安装类型支持 Docker、OCI、Helm、Helm OCI、Generic；C/C++ CE 支持 Conan/Generic。npm、PyPI、NuGet 等通用包协议需商业平台，免费 JCR 不能代替这些仓库。三种免费版官方矩阵列基本代理/缓存、local/remote/virtual、REST、LDAP 和角色权限、3 projects；AQL、属性检索及云对象存储免费版仅 JCR。自建 Pro X 起含 Xray 基础漏洞扫描/许可证检查、制品晋级及双实例复制；高可用/多站点复制为 Enterprise X/Enterprise+。2026 官网 SaaS Pro 限时 US$50/月（常规 US$150），仅月付，月存储与流量合计 25 GB，超额自动按分档 US$1.25/1.00/0.75 每 GB；Enterprise X US$950/月起。旧资料中的免费 SaaS 额度不视为现行可购套餐。自建商业最低一年合同，具体价格询价。官方自建下载现要求 MyJFrog 或 Support Portal 登录，当前 OSS 的完整许可证/精确最新二进制版本及离线激活条件未核实。",
+      "prices": [
+        {
+          "plan": "OSS / JCR / CE",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自建，格式分别受限，不是通用版。"
+        },
+        {
+          "plan": "SaaS Pro",
+          "price": "50",
+          "currency": "USD",
+          "period": "month",
+          "note": "限时月付，原价 US$150，25 GB/月。"
+        },
+        {
+          "plan": "SaaS Enterprise X",
+          "price": "950",
+          "currency": "USD",
+          "period": "month",
+          "note": "月价起，按所选包和用量。"
+        },
+        {
+          "plan": "Self-managed commercial",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "至少一年合同，独立许可。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "OSS、JCR、CE 为不同免费安装器。"
+        },
+        "private_packages": {
+          "value": "yes",
+          "note": "本地仓库，具体格式依版本。"
+        },
+        "upstream_proxy": {
+          "value": "yes",
+          "note": "远端代理/缓存与虚拟仓库。"
+        },
+        "npm_packages": {
+          "value": "paid",
+          "note": "npm 需通用商业版。"
+        },
+        "maven_packages": {
+          "value": "yes",
+          "note": "OSS 包含 Maven/Gradle。"
+        },
+        "python_packages": {
+          "value": "paid",
+          "note": "PyPI 需通用商业版。"
+        },
+        "nuget_packages": {
+          "value": "paid",
+          "note": "NuGet 需通用商业版。"
+        },
+        "oci_packages": {
+          "value": "yes",
+          "note": "JCR 免费，OSS 不含 Docker/OCI。"
+        },
+        "linux_packages": {
+          "value": "paid",
+          "note": "通用商业版支持 Debian、RPM 等。"
+        },
+        "access_control": {
+          "value": "yes",
+          "note": "LDAP、角色权限；进阶 SSO 商业版。"
+        },
+        "vulnerability_policy": {
+          "value": "paid",
+          "note": "自建 Pro X 起 Xray，JAS 不同附加包。"
+        },
+        "artifact_promotion": {
+          "value": "paid",
+          "note": "商业制品晋级与 Release Bundle。"
+        },
+        "replication": {
+          "value": "paid",
+          "note": "Pro X 单复制，Enterprise 多站点。"
+        },
+        "disconnected": {
+          "value": "unknown",
+          "note": "自建离线激活与长期断网写入条件未确认。"
+        }
+      },
+      "sources": [
+        "https://docs.jfrog.com/artifactory/docs/jfrog-artifactory",
+        "https://docs.jfrog.com/artifactory/docs/jfrog-container-registry",
+        "https://docs.jfrog.com/installation/docs/feature-comparison-matrix-for-self-mangaged-jpds",
+        "https://docs.jfrog.com/artifactory/docs/supported-package-types",
+        "https://docs.jfrog.com/installation/docs/installing-artifactory",
+        "https://docs.jfrog.com/artifactory/docs/container-registry-functionality",
+        "https://jfrog.com/pricing/",
+        "https://docs.jfrog.com/releases/docs/about-artifactory-releases"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "verdaccio",
+      "name": "Verdaccio",
+      "official_url": "https://www.verdaccio.org/",
+      "github_url": "https://github.com/verdaccio/verdaccio",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Docker",
+        "Web"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "轻量 Node.js 私有 npm 代理仓库，适合团队内部组件、缓存公共依赖及 npm 包本地开发。",
+      "price_summary": "MIT 开源自建免费；服务器、存储及第三方插件另计。",
+      "free_tier_limits": "稳定版 v6.11.5，开源 MIT，免费无用户/包数量商业限制。可部署 Node.js 或容器，支持 npm、Yarn、pnpm 客户端发布和安装。默认上游 npmjs；按 scope 配置访问、发布与代理规则，私有包须明确限制权限、避免不必要的外部解析。默认本地存储和 htpasswd 认证，可用插件扩展鉴权/存储。上游支持缓存元数据及 tarball，已下载内容可内网访问，未缓存公共包仍需上游。npm audit 中间件转接审计服务，不是完整本地漏洞扫描或许可证阻断。非 Maven/PyPI/NuGet/OCI/RPM/DEB 仓库。当前 7.x 开发文档新增的 stage/tfa/signatures 等选项不作为 6.x 稳定能力；跨实例复制和制品晋级非已确认核心功能。",
+      "prices": [
+        {
+          "plan": "Open Source",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MIT 自建，存储与运行环境自行承担。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Node.js 或 Docker 自建。"
+        },
+        "private_packages": {
+          "value": "yes",
+          "note": "npm 私有包，按权限配置。"
+        },
+        "upstream_proxy": {
+          "value": "yes",
+          "note": "附加 uplinks，缓存元数据与包。"
+        },
+        "npm_packages": {
+          "value": "yes",
+          "note": "npm/Yarn/pnpm。"
+        },
+        "maven_packages": {
+          "value": "no",
+          "note": "不是 Maven 仓库。"
+        },
+        "python_packages": {
+          "value": "no",
+          "note": "不是 PyPI 仓库。"
+        },
+        "nuget_packages": {
+          "value": "no",
+          "note": "不是 NuGet 仓库。"
+        },
+        "oci_packages": {
+          "value": "no",
+          "note": "不是 OCI registry。"
+        },
+        "linux_packages": {
+          "value": "no",
+          "note": "不提供 RPM/DEB 协议。"
+        },
+        "access_control": {
+          "value": "yes",
+          "note": "包 scope 级 access/publish/proxy 与认证插件。"
+        },
+        "vulnerability_policy": {
+          "value": "partial",
+          "note": "npm audit 转接，并非本地合规引擎。"
+        },
+        "artifact_promotion": {
+          "value": "unknown",
+          "note": "核心制品晋级工作流未确认。"
+        },
+        "replication": {
+          "value": "partial",
+          "note": "可代理其他 npm registry；非全量复制。"
+        },
+        "disconnected": {
+          "value": "yes",
+          "note": "已有私有/缓存内容可自建内网，未缓存需上游。"
+        }
+      },
+      "sources": [
+        "https://github.com/verdaccio/verdaccio/releases/tag/v6.11.5",
+        "https://github.com/verdaccio/verdaccio",
+        "https://www.verdaccio.org/docs/what-is-verdaccio/",
+        "https://www.verdaccio.org/docs/installation/",
+        "https://www.verdaccio.org/docs/best/",
+        "https://www.verdaccio.org/docs/uplinks/",
+        "https://www.verdaccio.org/docs/configuration/",
+        "https://www.verdaccio.org/docs/authentication/"
+      ],
+      "github_stars": 18060,
+      "latest_release": "v6.11.5",
+      "latest_release_date": "2026-12-18 07:44",
+      "latest_release_date_note": "GitHub 发布 2026-12-17T23:44:14Z。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "proget",
+      "name": "ProGet",
+      "official_url": "https://inedo.com/proget/",
+      "github_url": null,
+      "license": "Proprietary",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "Linux",
+        "Windows",
+        "Docker"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "自建跨平台包与容器仓库，支持多种 feed、私有软件包和公共包缓存，商业版提供供应链治理。",
+      "price_summary": "Free 可商用；Basic US$2,395/实例/年；Enterprise Essentials US$11,995/年，Complete US$29,995/年起。",
+      "free_tier_limits": "Free 允许商用、无限用户/feed/包数量；各 feed 类型在免费和付费版均可用（Maven、npm、PyPI、NuGet、OCI/Docker、Debian 等）。免费只允许连接公共 registry、同一实例 feed 或特定 ISV 发布 feed，不能连接另一 ProGet 实例，也不能被其他 ProGet 实例连接。包缓存免费（连接器元数据缓存与具体高级能力付费）；不支持独立 feed 级安全、LDAP、个人 API keys、漏洞细节/报告、包合规阻断、晋级、云存储、高级保留规则等，API 删除限每小时 10 次。Basic US$2,395 每实例/年，支持基础漏洞评估、SBOM、过滤和晋级，最多 1000 active builds，一共享 policy、三例外、每小时 10 合规 API 操作；容器漏洞扫描、SAML、跨站复制、集群需 Enterprise。Enterprise Essentials US$11,995/年，Complete US$29,995/年起含生产与沙盒许可；每个安装实例单独授权，非自动续约。当前官方维护版 2026.19（2026-12-11 公告）；Free 激活需许可，隔离网络长期激活条件未确认。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "可商用，但不可跨 ProGet 实例连接。"
+        },
+        {
+          "plan": "Basic",
+          "price": "2395",
+          "currency": "USD",
+          "period": "year",
+          "note": "每实例年许可。"
+        },
+        {
+          "plan": "Enterprise Essentials",
+          "price": "11995",
+          "currency": "USD",
+          "period": "year",
+          "note": "企业年许可。"
+        },
+        {
+          "plan": "Enterprise Complete",
+          "price": "29995",
+          "currency": "USD",
+          "period": "year",
+          "note": "起价，生产与沙盒多许可。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Windows、Linux 或容器自建。"
+        },
+        "private_packages": {
+          "value": "yes",
+          "note": "免费私有 feed、包不限。"
+        },
+        "upstream_proxy": {
+          "value": "yes",
+          "note": "公共上游及本实例 feed，免费不能跨实例。"
+        },
+        "npm_packages": {
+          "value": "yes",
+          "note": "所有档支持 npm feeds。"
+        },
+        "maven_packages": {
+          "value": "yes",
+          "note": "所有档支持 Maven feeds。"
+        },
+        "python_packages": {
+          "value": "yes",
+          "note": "所有档支持 PyPI feeds。"
+        },
+        "nuget_packages": {
+          "value": "yes",
+          "note": "所有档支持 NuGet feeds。"
+        },
+        "oci_packages": {
+          "value": "yes",
+          "note": "所有档支持 Docker/容器 feeds。"
+        },
+        "linux_packages": {
+          "value": "yes",
+          "note": "Debian、RPM 等 feed 类型。"
+        },
+        "access_control": {
+          "value": "paid",
+          "note": "独立 feed 级安全 Basic/Enterprise。"
+        },
+        "vulnerability_policy": {
+          "value": "paid",
+          "note": "Basic 基础策略；容器扫描 Enterprise。"
+        },
+        "artifact_promotion": {
+          "value": "paid",
+          "note": "包晋级 Basic/Enterprise。"
+        },
+        "replication": {
+          "value": "paid",
+          "note": "跨实例连接付费、跨站复制 Enterprise。"
+        },
+        "disconnected": {
+          "value": "unknown",
+          "note": "Free 离线长期许可激活未确认。"
+        }
+      },
+      "sources": [
+        "https://inedo.com/proget/pricing",
+        "https://docs.inedo.com/docs/proget/administration/license",
+        "https://docs.inedo.com/docs/proget/feeds/connector-overview",
+        "https://docs.inedo.com/docs/proget/feeds/feed-overview",
+        "https://docs.inedo.com/docs/proget/overview",
+        "https://docs.inedo.com/docs/proget/administration-security",
+        "https://docs.inedo.com/docs/proget/sca/policies",
+        "https://blog.inedo.com/inedo/proget-2026-19-major-improvements-to-maven-conda-feeds",
+        "https://my.inedo.com/downloads/issues?fromVersion=26.0.19&product=ProGet&toVersion=26.0.19"
+      ],
+      "github_stars": null,
+      "latest_release": "2026.19",
+      "latest_release_date": "2026-12-11",
+      "latest_release_date_note": "官方版本文章发布日期，具体时分未确认。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "pulp",
+      "name": "Pulp",
+      "official_url": "https://pulpproject.org/",
+      "github_url": "https://github.com/pulp/pulpcore",
+      "license": "GPL-2.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Web"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "插件化开源内容仓库，以 repository version、publication、distribution 管理同步、发布和生命周期。",
+      "price_summary": "GPL-2.0-or-later 核心免费；独立插件依许可版本，运行资源自备。",
+      "free_tier_limits": "Pulp 核心 GPL-2.0-or-later，最新版 pulpcore 3.126.2，核心 Stars 不等于全部插件。需要按包格式安装版本兼容的插件，非单一安装即支持所有：pulp_python、pulp_npm（0.13.0）、pulp_maven（0.41.0）、pulp_rpm、pulp_deb、pulp_container 等分别有文档；NuGet 官方插件未确认。支持从远端同步内容和自建托管包，仓库内容版本、发布和 distribution 将特定版本提供给开发/生产环境。立即下载、按需下载及流式依赖插件支持；按需或流式内容若删除远端或无法联网，可能破坏已发布内容，隔离网络须提前完整同步。提供 RBAC 内容保护、认证、可配存储与 REST API，具体设置依插件。跨实例 replication 为技术预览；不要作为稳定 HA 或复制方案保证。Python 插件可在同步后选择 OSV 漏洞扫描，OSV 不可达不使同步失败，非全格式或本地合规引擎。软件不收订阅费，部署数据库、存储、备份和服务器自行承担。",
+      "prices": [
+        {
+          "plan": "Open Source",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "核心与选配开源插件，资源自备。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "核心和插件自建。"
+        },
+        "private_packages": {
+          "value": "yes",
+          "note": "托管自有内容，按类型插件。"
+        },
+        "upstream_proxy": {
+          "value": "yes",
+          "note": "远端同步/缓存，策略依插件。"
+        },
+        "npm_packages": {
+          "value": "yes",
+          "note": "pulp_npm 插件。"
+        },
+        "maven_packages": {
+          "value": "yes",
+          "note": "pulp_maven 插件。"
+        },
+        "python_packages": {
+          "value": "yes",
+          "note": "pulp_python 插件。"
+        },
+        "nuget_packages": {
+          "value": "unknown",
+          "note": "官方 NuGet 插件未确认。"
+        },
+        "oci_packages": {
+          "value": "yes",
+          "note": "pulp_container 插件。"
+        },
+        "linux_packages": {
+          "value": "yes",
+          "note": "pulp_rpm / pulp_deb 插件。"
+        },
+        "access_control": {
+          "value": "yes",
+          "note": "RBAC ContentGuard 与插件级权限。"
+        },
+        "vulnerability_policy": {
+          "value": "partial",
+          "note": "Python 插件可选 OSV 同步后扫描，非全格式阻断。"
+        },
+        "artifact_promotion": {
+          "value": "yes",
+          "note": "仓库版本、分发目标与生命周期晋级。"
+        },
+        "replication": {
+          "value": "partial",
+          "note": "上游 Pulp replication 技术预览。"
+        },
+        "disconnected": {
+          "value": "yes",
+          "note": "完整同步内容可内部提供；按需/流式需远端。"
+        }
+      },
+      "sources": [
+        "https://github.com/pulp/pulpcore",
+        "https://github.com/pulp/pulpcore/releases/tag/3.126.2",
+        "https://pulpproject.org/help/more/quick-links/",
+        "https://pulpproject.org/pulpcore/docs/user/learn/concepts/",
+        "https://pulpproject.org/pulpcore/docs/user/learn/on-demand-downloading/",
+        "https://pulpproject.org/pulpcore/docs/user/guides/replication/",
+        "https://pulpproject.org/pulpcore/docs/user/guides/protect-content/",
+        "https://pulpproject.org/pulpcore/docs/user/learn/lifecycle-promotion/",
+        "https://pulpproject.org/pulp_python/docs/user/guides/sync/",
+        "https://github.com/pulp/pulp_npm/releases/tag/0.13.0",
+        "https://github.com/pulp/pulp_maven/releases/tag/0.41.0"
+      ],
+      "github_stars": 649,
+      "latest_release": "3.126.2",
+      "latest_release_date": "2026-12-18 01:39",
+      "latest_release_date_note": "GitHub 发布 2026-12-17T17:39:13Z；仅 pulpcore 版本。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    }
+  ]
+}
