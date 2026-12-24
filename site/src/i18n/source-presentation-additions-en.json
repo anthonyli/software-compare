@@ -1,0 +1,19 @@
+{
+  "本地开源软件免费；第三方模型、托管或媒体服务另计。": "Local open-source software is free; third-party model, hosting or media services may cost extra.",
+  "开源免费": "Free and open source",
+  "Slides 使用本地 HTML/CSS/JSON 文件，在本地编辑器中修改；独立 HTML 可离线播放内嵌本地媒体，外链视频仍需联网。导出 HTML 是否能脱离原编辑器再次编辑和保存未核实。桌面版提供 Mac Apple Silicon 与 Windows x64，后者官网注明尚未签名；桌面自带运行时，Agent 插件需要 Node.js 22.18 或更高。基础代码 Apache-2.0；调用外部模型、媒体生成、发布或远程协作可能发生费用和数据传输，需依提供方条款。": "Slides uses local HTML/CSS/JSON files and edits them in a local editor. Standalone HTML plays embedded local media offline; externally linked videos still need internet. Editing and saving exported HTML independently of the original editor is unconfirmed. Desktop downloads support Mac Apple silicon and Windows x64; the latter is documented as unsigned. Desktop bundles its runtime; agent plugins need Node.js 22.18+. Base code is Apache-2.0; external models, media generation, publishing or remote collaboration may cost money and transfer data under provider terms.",
+  "活跃": "Active",
+  "面向编码 Agent 的本地可编辑内容工作台（原 baoyu-design），此处比较 Slides 演示文稿能力。": "Local editable artifact workspace for coding agents (formerly baoyu-design), with Slides compared here.",
+  "在本地编辑器直接改文字、移动和调整元素、排序页面、写讲稿。": "Edit text, move and resize elements, reorder slides and add speaker notes in the local editor.",
+  "支持逐元素动画、切换、计时播放和演讲者视图；代码帧在静态导出中变成图片。": "Per-element animation, transitions, timed playback and presenter view; code frames are flattened in static exports.",
+  "可导入 PPTX，并导出可编辑形状、图表和备注；复杂裁剪、滤镜和代码帧等可能栅格化，不保证无损往返。": "Import PPTX and export editable shapes, charts and notes; complex clipping, filters and code frames may be rasterized, so round trips are not guaranteed lossless.",
+  "支持分页 PDF、指定页范围和可选讲稿；PDF 不保留交互。": "Paginated PDF with slide range and optional speaker notes; interactivity is not retained.",
+  "开源 CLI 需要 Node.js 22.22.0 或更新版本，通过 Markdown、Vue 和 CSS 编写幻灯片。CLI 导出 PDF、PPTX、PNG 需要 Playwright Chromium。普通 PPTX 每页为图片，CLI 可编辑 PPTX 模式重建形状和文字，但 SVG、画布、视频、渐变等不支持的元素可能转图片，复杂页可整页回退；字体只引用不嵌入。独立 HTML 内联本地资源并保留交互播放，不代表导出文件本身是可视化编辑器；外部资源和在线演示依赖网络。": "Open-source CLI requires Node.js 22.22.0 or later and uses Markdown, Vue and CSS. CLI PDF, PPTX and PNG exports need Playwright Chromium. Normal PPTX uses slide images. Editable CLI PPTX reconstructs shapes and text, but unsupported SVG, canvases, video and gradients may become images and complex slides may fall back entirely; fonts are referenced, not embedded. Standalone HTML inlines local resources and keeps interactive playback, not a visual editor inside the export. External resources and online demos depend on connectivity.",
+  "为开发者设计的 Markdown/Vue 演示工具，支持交互演示与多格式导出。": "Markdown/Vue presentations for developers, with interactive demos and several export formats.",
+  "使用 Markdown/Vue 源文件和内置源编辑器，不等于逐元素拖拽编辑。": "Markdown/Vue source with an integrated source editor rather than element-by-element drag-and-drop editing.",
+  "网页演示支持按步动画、页面切换和交互组件；静态导出不保留交互。": "Web presentations support click-step animations, transitions and interactive components; static exports do not retain interactivity.",
+  "默认 PPTX 为整页图片；仅 CLI 支持原生形状的可编辑 PPTX，部分元素或整页仍可能为图片。未核实原生 PPTX 导入。": "Default PPTX uses full-slide images; only the CLI offers editable native-shape PPTX, with element or full-slide image fallbacks. Native PPTX import is unconfirmed.",
+  "可通过浏览器或 CLI 导出 PDF；CLI 依赖 Playwright Chromium。": "PDF export from browser or CLI; CLI requires Playwright Chromium.",
+  "GitHub published_at 2026-12-23T07:42:24Z，已转换为 Asia/Shanghai": "GitHub published_at 2026-12-23T07:42:24Z, converted to Asia/Shanghai",
+  "GitHub published_at 2026-12-21T01:21:14Z，已转换为 Asia/Shanghai": "GitHub published_at 2026-12-21T01:21:14Z, converted to Asia/Shanghai"
+}

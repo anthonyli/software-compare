@@ -381,6 +381,118 @@
         "https://support.google.com/docs/answer/9406611?hl=en",
         "https://support.google.com/a/users/answer/9310270?hl=en"
       ]
+    },
+    {
+      "id": "open-artifacts",
+      "name": "Open Artifacts",
+      "official_url": "https://open-artifacts.ai/",
+      "github_url": "https://github.com/openartifactsai/open-artifacts",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "开源免费",
+      "price_summary": "本地开源软件免费；第三方模型、托管或媒体服务另计。",
+      "prices": [],
+      "free_tier_limits": "Slides 使用本地 HTML/CSS/JSON 文件，在本地编辑器中修改；独立 HTML 可离线播放内嵌本地媒体，外链视频仍需联网。导出 HTML 是否能脱离原编辑器再次编辑和保存未核实。桌面版提供 Mac Apple Silicon 与 Windows x64，后者官网注明尚未签名；桌面自带运行时，Agent 插件需要 Node.js 22.18 或更高。基础代码 Apache-2.0；调用外部模型、媒体生成、发布或远程协作可能发生费用和数据传输，需依提供方条款。",
+      "github_stars": 2066,
+      "latest_release": "0.35.0",
+      "latest_release_date": "2026-12-23 15:42",
+      "latest_release_date_note": "GitHub published_at 2026-12-23T07:42:24Z，已转换为 Asia/Shanghai",
+      "last_push_at": "2026-12-24 00:36",
+      "archived": false,
+      "maintenance_status": "活跃",
+      "summary": "面向编码 Agent 的本地可编辑内容工作台（原 baoyu-design），此处比较 Slides 演示文稿能力。",
+      "features": {
+        "slide_editing": {
+          "value": "yes",
+          "note": "在本地编辑器直接改文字、移动和调整元素、排序页面、写讲稿。"
+        },
+        "animations": {
+          "value": "yes",
+          "note": "支持逐元素动画、切换、计时播放和演讲者视图；代码帧在静态导出中变成图片。"
+        },
+        "office_files": {
+          "value": "partial",
+          "note": "可导入 PPTX，并导出可编辑形状、图表和备注；复杂裁剪、滤镜和代码帧等可能栅格化，不保证无损往返。"
+        },
+        "pdf_export": {
+          "value": "yes",
+          "note": "支持分页 PDF、指定页范围和可选讲稿；PDF 不保留交互。"
+        }
+      },
+      "sources": [
+        "https://github.com/openartifactsai/open-artifacts",
+        "https://github.com/openartifactsai/open-artifacts/blob/v0.35.0/LICENSE",
+        "https://github.com/openartifactsai/open-artifacts/releases/tag/v0.35.0",
+        "https://open-artifacts.ai/install/",
+        "https://open-artifacts.ai/docs/types/slides/",
+        "https://open-artifacts.ai/docs/settings/"
+      ],
+      "source_repo_url": "https://github.com/openartifactsai/open-artifacts",
+      "source_repo_label": "GitHub",
+      "verified_at": "2026-12-24",
+      "collected_at": "2026-12-24"
+    },
+    {
+      "id": "slidev",
+      "name": "Slidev",
+      "official_url": "https://sli.dev/",
+      "github_url": "https://github.com/slidevjs/slidev",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "开源免费",
+      "price_summary": "本地开源软件免费；第三方模型、托管或媒体服务另计。",
+      "prices": [],
+      "free_tier_limits": "开源 CLI 需要 Node.js 22.22.0 或更新版本，通过 Markdown、Vue 和 CSS 编写幻灯片。CLI 导出 PDF、PPTX、PNG 需要 Playwright Chromium。普通 PPTX 每页为图片，CLI 可编辑 PPTX 模式重建形状和文字，但 SVG、画布、视频、渐变等不支持的元素可能转图片，复杂页可整页回退；字体只引用不嵌入。独立 HTML 内联本地资源并保留交互播放，不代表导出文件本身是可视化编辑器；外部资源和在线演示依赖网络。",
+      "github_stars": 49913,
+      "latest_release": "53.5.2",
+      "latest_release_date": "2026-12-21 09:21",
+      "latest_release_date_note": "GitHub published_at 2026-12-21T01:21:14Z，已转换为 Asia/Shanghai",
+      "last_push_at": "2026-12-21 12:17",
+      "archived": false,
+      "maintenance_status": "活跃",
+      "summary": "为开发者设计的 Markdown/Vue 演示工具，支持交互演示与多格式导出。",
+      "features": {
+        "slide_editing": {
+          "value": "partial",
+          "note": "使用 Markdown/Vue 源文件和内置源编辑器，不等于逐元素拖拽编辑。"
+        },
+        "animations": {
+          "value": "yes",
+          "note": "网页演示支持按步动画、页面切换和交互组件；静态导出不保留交互。"
+        },
+        "office_files": {
+          "value": "partial",
+          "note": "默认 PPTX 为整页图片；仅 CLI 支持原生形状的可编辑 PPTX，部分元素或整页仍可能为图片。未核实原生 PPTX 导入。"
+        },
+        "pdf_export": {
+          "value": "yes",
+          "note": "可通过浏览器或 CLI 导出 PDF；CLI 依赖 Playwright Chromium。"
+        }
+      },
+      "sources": [
+        "https://github.com/slidevjs/slidev",
+        "https://github.com/slidevjs/slidev/blob/v53.5.2/LICENSE",
+        "https://github.com/slidevjs/slidev/releases/tag/v53.5.2",
+        "https://sli.dev/guide/",
+        "https://sli.dev/guide/exporting",
+        "https://sli.dev/guide/animations",
+        "https://sli.dev/guide/ui"
+      ],
+      "source_repo_url": "https://github.com/slidevjs/slidev",
+      "source_repo_label": "GitHub",
+      "verified_at": "2026-12-24",
+      "collected_at": "2026-12-24"
     }
   ]
 }
