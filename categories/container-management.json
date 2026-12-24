@@ -1,0 +1,418 @@
+{
+  "category_slug": "container-management",
+  "category_name_zh": "自建容器与 Compose 管理",
+  "collected_at": "2026-12-24",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较自建服务器的容器管理控制台，不是本地桌面容器运行器或云应用托管服务。Docker、Compose、Swarm 与 Kubernetes 独立比较；管理套接字和部署权限可能拥有主机级权限，限制管理入口并仅授予可信成员。软件免费不等于服务器、镜像仓库和外部集成免费。",
+  "features": [
+    {
+      "key": "single_container",
+      "label": "独立容器管理"
+    },
+    {
+      "key": "compose_stacks",
+      "label": "Compose 项目管理"
+    },
+    {
+      "key": "remote_hosts",
+      "label": "多主机管理"
+    },
+    {
+      "key": "swarm",
+      "label": "Docker Swarm"
+    },
+    {
+      "key": "kubernetes",
+      "label": "Kubernetes 集群管理"
+    },
+    {
+      "key": "git_deploy",
+      "label": "Git 部署与自动化"
+    },
+    {
+      "key": "logs_metrics",
+      "label": "日志与资源监控"
+    },
+    {
+      "key": "scoped_access",
+      "label": "细粒度权限控制"
+    },
+    {
+      "key": "backup_restore",
+      "label": "备份与恢复"
+    }
+  ],
+  "products": [
+    {
+      "id": "portainer",
+      "name": "Portainer",
+      "official_url": "https://www.portainer.io/",
+      "github_url": "https://github.com/portainer/portainer",
+      "platforms": [
+        "Web",
+        "Linux",
+        "Windows"
+      ],
+      "open_source": true,
+      "license": "Zlib",
+      "pricing_model": "免费增值",
+      "summary": "自建多环境容器管理控制台，CE 开源，BE 扩展团队权限、治理与商业支持。",
+      "price_summary": "CE 免费；BE 3 节点免费需每年续领密钥；Home & Student US$155/年，Starter US$1,045/年起，Scale US$2,095/年起，Enterprise 询价。",
+      "prices": [
+        {
+          "plan": "CE",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Zlib 社区版，不需 BE 密钥。"
+        },
+        {
+          "plan": "BE 3 Nodes Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每组织一个许可，最多 3 节点，免费年续，不绑卡。"
+        },
+        {
+          "plan": "Home & Student",
+          "price": "155",
+          "currency": "USD",
+          "period": "year",
+          "note": "仅个人非商用，最多 15 节点。"
+        },
+        {
+          "plan": "Starter",
+          "price": "1045",
+          "currency": "USD",
+          "period": "year",
+          "note": "官网显示起价，5、10 或 15 节点，每节点最多 16 vCPU。"
+        },
+        {
+          "plan": "Scale",
+          "price": "2095",
+          "currency": "USD",
+          "period": "year",
+          "note": "官网显示起价，5 至 25 节点，每节点最多 24 vCPU。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "组织定制报价，32 vCPU 至不限。"
+        }
+      ],
+      "free_tier_limits": "2.45.6 标签的 CE 为 Zlib，免费自建，无 BE 节点许可限制；商业 BE 另用专有许可。BE 3 Nodes Free 每组织一个许可，不绑卡；初始密钥有效期一年，符合条件每年免费续领，非永久无需续领的密钥。超节点数需要购买对应许可，厂商可限制部分或全部功能；免费节点 vCPU 上限未确认。Home & Student 仅个人非商业 US$155/年最多 15 节点，不能给企业生产使用。现行 Starter US$1,045/年起、每节点 ≤16 vCPU，Scale US$2,095/年起、≤24 vCPU；年期内节点数固定，续约调整，Enterprise 可期中加购。价格页默认金额与档位选项并列，较大档准确金额未确认。BE 包含 Portainer-Run、Portainer-IDP、Portainer-Command；AiGrid 与 AiSecure 单独授权。官方说明允许内网隔离部署，匿名使用统计可关闭；镜像仓库、身份提供商、远端环境、密钥领取等网络操作仍需相应连接。Podman 安装支持范围另核，跨引擎套接字不能直接混接。",
+      "github_stars": 39066,
+      "latest_release": "2.45.6",
+      "latest_release_date": "2026-12-17 09:57",
+      "latest_release_date_note": "GitHub published_at 2026-12-17T01:57:52Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "single_container": {
+          "value": "yes",
+          "note": "Docker 容器、镜像、卷与网络的图形管理。"
+        },
+        "compose_stacks": {
+          "value": "yes",
+          "note": "Docker Compose Stack 部署与管理。"
+        },
+        "remote_hosts": {
+          "value": "yes",
+          "note": "连接多个受管理环境，BE 按节点许可。"
+        },
+        "swarm": {
+          "value": "yes",
+          "note": "支持 Docker Swarm 集群。"
+        },
+        "kubernetes": {
+          "value": "yes",
+          "note": "CE 与 BE 均支持 Kubernetes；BE 增加治理。"
+        },
+        "git_deploy": {
+          "value": "yes",
+          "note": "Git 仓库部署与 GitOps；部分高级治理属于 BE。"
+        },
+        "logs_metrics": {
+          "value": "yes",
+          "note": "容器日志、状态和资源查看。"
+        },
+        "scoped_access": {
+          "value": "partial",
+          "note": "CE 基础用户管理；BE 完整细粒度角色权限，3 节点免费 BE 已含。"
+        },
+        "backup_restore": {
+          "value": "partial",
+          "note": "可备份和恢复 Portainer 配置，不自动代表所有业务卷完整备份。"
+        }
+      },
+      "sources": [
+        "https://github.com/portainer/portainer/blob/2.45.6/LICENSE",
+        "https://github.com/portainer/portainer/releases/tag/2.45.6",
+        "https://www.portainer.io/pricing",
+        "https://www.portainer.io/take-3",
+        "https://www.portainer.io/renew-3-nodes-free-license-key",
+        "https://www.portainer.io/homeandstudent",
+        "https://docs.portainer.io/",
+        "https://docs.portainer.io/admin/user/roles",
+        "https://docs.portainer.io/advanced/security",
+        "https://docs.portainer.io/start/install-ce/server/podman/linux",
+        "https://portainer.io/blog/portainer-community-edition-ce-vs-portainer-business-edition-be-which-should-you-install"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "dockge",
+      "name": "Dockge",
+      "official_url": "https://github.com/louislam/dockge",
+      "github_url": "https://github.com/louislam/dockge",
+      "platforms": [
+        "Web",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "专注 Compose 文件的轻量自建控制台，适合家庭服务器和小型多主机环境。",
+      "price_summary": "MIT 开源免费，无软件席位或主机订阅。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自备服务器、引擎和镜像仓库。"
+        }
+      ],
+      "free_tier_limits": "1.5.0 标签 MIT，免费自建。官方支持 Docker 20+ 或配置 podman-docker 的 Podman，主要 Linux 发行版，armv7、arm64、amd64；标签 README 明确不支持 Windows 服务端。Compose 文件保存于宿主目录，普通 Compose CLI 可直接管理，从 1.4 开始可连接多个 Dockge 实例。目标是 Compose 项目而非完整单容器、网络或 Kubernetes 控制平台。1.5.0 出于安全原因默认关闭 Console，不宜把默认控制台描述为无条件开启；管理界面应限制可信用户。最新稳定发布在 2025 年 3 月，仓库在 2026 年 10 月仍有推送，但不能把新提交当作稳定版功能。未确认正式多角色权限、内置备份调度或遥测设置；本地配置、镜像更新和应用联网依实际环境。",
+      "github_stars": 25041,
+      "latest_release": "1.5.0",
+      "latest_release_date": "2025-03-31 01:42",
+      "latest_release_date_note": "GitHub published_at 2025-03-30T17:42:59Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "未知",
+      "features": {
+        "single_container": {
+          "value": "no",
+          "note": "官方说明独立单容器管理应使用其他工具或 Docker CLI。"
+        },
+        "compose_stacks": {
+          "value": "yes",
+          "note": "文件化 Compose 编辑、创建、启停、更新及删除。"
+        },
+        "remote_hosts": {
+          "value": "yes",
+          "note": "多个 Dockge 实例通过统一界面管理各主机项目。"
+        },
+        "swarm": {
+          "value": "unknown",
+          "note": "主要面向 Compose V2，未确认原生 Swarm 集群管理。"
+        },
+        "kubernetes": {
+          "value": "no",
+          "note": "产品定位为 Docker Compose 项目管理，不提供 Kubernetes 集群控制台。"
+        },
+        "git_deploy": {
+          "value": "unknown",
+          "note": "文件可自行版本管理；未确认内置 Git 自动部署。"
+        },
+        "logs_metrics": {
+          "value": "partial",
+          "note": "实时部署进度和终端输出；完整多主机指标监控未确认。"
+        },
+        "scoped_access": {
+          "value": "unknown",
+          "note": "未确认稳定版支持细粒度环境角色权限。"
+        },
+        "backup_restore": {
+          "value": "partial",
+          "note": "Compose 文件保存在宿主机可自备备份；内置完整恢复未确认。"
+        }
+      },
+      "sources": [
+        "https://github.com/louislam/dockge/blob/1.5.0/LICENSE",
+        "https://github.com/louislam/dockge/blob/1.5.0/README.md",
+        "https://github.com/louislam/dockge/releases/tag/1.5.0",
+        "https://github.com/louislam/dockge/releases/tag/1.4.0",
+        "https://github.com/louislam/dockge/blob/1.5.0/compose.yaml",
+        "https://github.com/louislam/dockge",
+        "https://api.github.com/repos/louislam/dockge"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "komodo",
+      "name": "Komodo",
+      "official_url": "https://komo.do/",
+      "github_url": "https://github.com/moghtech/komodo",
+      "platforms": [
+        "Web",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0-or-later",
+      "pricing_model": "完全免费",
+      "summary": "自建 Core 与各服务器 Periphery，管理容器、Compose、Swarm、镜像构建和自动化。",
+      "price_summary": "GPL-3.0 开源自建免费，无服务器或 API 数量配额；基础设施及可选外部云另计。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自备 Docker 主机、数据库；支持者捐助非软件必需。"
+        }
+      ],
+      "free_tier_limits": "v2.4.0 GPL-3.0，官网许可标注 GPL-3.0-or-later。开源 Core、Periphery 运行在自有基础设施，官方无服务器数量或 API 使用限制。Core 需要 Docker 和 MongoDB 4.4+ 或兼容 DocumentDB/FerretDB，Periphery 安装在每台被管服务器；Podman 仅通过兼容 Docker 命令别名。支持 OAuth/OIDC 与可选二步验证、资源级权限、共享密钥加密存储、数据库备份与恢复；密钥与数据库分别备份。可选 AWS 构建机可能产生外部费用。公开 Git、镜像仓库、外部身份和通知需要网络，未确认所有遥测及完全隔离场景；使用本地源和镜像以满足隔离需求，不开放管理入口给不可信用户。",
+      "github_stars": 13299,
+      "latest_release": "v2.4.0",
+      "latest_release_date": "2026-12-11 23:34",
+      "latest_release_date_note": "GitHub published_at 2026-12-11T15:34:07Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "single_container": {
+          "value": "yes",
+          "note": "Deployment 资源管理单独 Docker 容器。"
+        },
+        "compose_stacks": {
+          "value": "yes",
+          "note": "Stack 资源可从 UI、宿主文件或 Git 管理 Compose。"
+        },
+        "remote_hosts": {
+          "value": "yes",
+          "note": "每个服务器安装 Periphery，Core 集中管理。"
+        },
+        "swarm": {
+          "value": "yes",
+          "note": "支持 Swarm 服务与 Stack 部署。"
+        },
+        "kubernetes": {
+          "value": "no",
+          "note": "官方容器引擎面向 Docker，而非 Kubernetes 集群管理。"
+        },
+        "git_deploy": {
+          "value": "yes",
+          "note": "Git 自动部署、构建、Actions、Procedures 与计划任务。"
+        },
+        "logs_metrics": {
+          "value": "yes",
+          "note": "CPU、内存、磁盘、容器日志与告警。"
+        },
+        "scoped_access": {
+          "value": "yes",
+          "note": "资源级角色权限、用户组、OIDC 与二步验证。"
+        },
+        "backup_restore": {
+          "value": "partial",
+          "note": "数据库定时备份与恢复，密钥需独立保存；不等同所有业务卷备份。"
+        }
+      },
+      "sources": [
+        "https://komo.do/docs/intro",
+        "https://komo.do/docs/setup",
+        "https://komo.do/docs/resources",
+        "https://komo.do/docs/deploy/compose",
+        "https://komo.do/docs/deploy/containers",
+        "https://github.com/moghtech/komodo/blob/v2.4.0/LICENSE",
+        "https://github.com/moghtech/komodo/releases/tag/v2.4.0",
+        "https://github.com/moghtech/komodo"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "dockhand",
+      "name": "Dockhand",
+      "official_url": "https://dockhand.pro/",
+      "github_url": "https://github.com/Finsys/dockhand",
+      "platforms": [
+        "Web",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "BUSL-1.1",
+      "pricing_model": "免费增值",
+      "summary": "源码可见的自建 Docker 控制台，统一容器、Compose、Git、远程主机及运维操作；商业生产受许可约束。",
+      "price_summary": "符合条款的场景免费；SMB US$499/运行主机/年，Enterprise US$1,499/运行主机/年，均不限被管理环境数量。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "非生产开发测试，或符合完整许可的生产例外；无需密钥。"
+        },
+        {
+          "plan": "SMB",
+          "price": "499",
+          "currency": "USD",
+          "period": "year",
+          "note": "按运行 Dockhand 的机器计费；不是每一台远程被管理主机。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "1499",
+          "currency": "USD",
+          "period": "year",
+          "note": "同一主机计费口径，增加环境权限和合规审计；5 台以上可询价折扣。"
+        }
+      ],
+      "free_tier_limits": "v1.0.62 完整 BSL 1.1 是源码可见而非 OSI 开源，单个版本首次发布四年后转 Apache-2.0。企业开发、测试、预发、CI/CD、评估及教学非生产场景不限用户或环境且免费；个人非商业、合规非营利、教育或非商业研究、无员工共同使用且自行运营基础设施的个人经营者，可符合生产免费例外。其他企业生产使用需付费，第三方同类托管服务需另行书面许可。费用按运行 Dockhand 的主机而非被管理环境：SMB US$499/年，Enterprise US$1,499/年，免费 OIDC、MFA、Git、漏洞扫描与基础活动记录；环境级 RBAC、LDAP/AD 及合规审计属于 Enterprise。商业续约不自动，到期企业功能停用而保留数据，后续生产使用仍受许可约束。官方宣称自建本地保存、无遥测，使用 Git、仓库、外部身份、密钥或扫描更新仍可能联网。SQLite 默认、可选 PostgreSQL，Hawser 支持远程主机；管理权限可能等同主机级权限。",
+      "github_stars": 7500,
+      "latest_release": "v1.0.62",
+      "latest_release_date": "2026-12-20 16:11",
+      "latest_release_date_note": "GitHub published_at 2026-12-20T08:11:47Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "single_container": {
+          "value": "yes",
+          "note": "独立容器生命周期、日志、终端、镜像和卷。"
+        },
+        "compose_stacks": {
+          "value": "yes",
+          "note": "Compose 项目编辑、部署与状态管理。"
+        },
+        "remote_hosts": {
+          "value": "yes",
+          "note": "本地或远端 Docker API 与 Hawser，不限环境数。"
+        },
+        "swarm": {
+          "value": "unknown",
+          "note": "未确认原生完整 Swarm 集群管理。"
+        },
+        "kubernetes": {
+          "value": "unknown",
+          "note": "重点为 Docker 管理，未确认 Kubernetes 集群控制台。"
+        },
+        "git_deploy": {
+          "value": "yes",
+          "note": "Git 仓库项目和 Webhook 自动同步。"
+        },
+        "logs_metrics": {
+          "value": "yes",
+          "note": "容器日志、主机 CPU、内存、磁盘及活动记录。"
+        },
+        "scoped_access": {
+          "value": "paid",
+          "note": "免费有用户、OIDC 和 MFA；环境级细粒度 RBAC 为 Enterprise。"
+        },
+        "backup_restore": {
+          "value": "partial",
+          "note": "备份恢复标为 Beta，可备份容器/项目，需核对卷与恢复范围。"
+        }
+      },
+      "sources": [
+        "https://dockhand.pro/",
+        "https://dockhand.pro/manual/",
+        "https://dockhand.pro/license.html",
+        "https://github.com/Finsys/dockhand/blob/v1.0.62/LICENSE.txt",
+        "https://github.com/Finsys/dockhand/releases/tag/v1.0.62",
+        "https://github.com/Finsys/dockhand",
+        "https://github.com/Finsys/hawser"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    }
+  ]
+}
