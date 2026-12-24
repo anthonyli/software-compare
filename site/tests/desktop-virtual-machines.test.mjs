@@ -60,7 +60,7 @@ test('desktop VM route, comparison and cover are localized in the developer grou
     assert.equal(typeof en[s], 'string', s);
     assert.doesNotMatch(en[s], /[\u4e00-\u9fff]/, s);
   }
-  assert.match(read('site/src/config.ts'), /"tui-frameworks", "terminal-emulators", "terminal-multiplexers", "shell-history-tools", "desktop-virtual-machines"/);
+  assert.match(read('site/src/config.ts'), /"tui-frameworks", "terminal-emulators", "shell-prompt-tools", "terminal-multiplexers", "shell-history-tools", "desktop-virtual-machines"/);
   assert.match(read('site/src/i18n/labels.ts'), /"desktop-virtual-machines": \{ zh: "桌面虚拟机", en: "Desktop virtual machines" \}/);
   assert.match(read('site/public/categories/desktop-virtual-machines.svg'), /viewBox="0 0 480 260"/);
 });
