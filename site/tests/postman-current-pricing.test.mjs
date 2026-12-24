@@ -17,6 +17,7 @@ test('Postman separates new single-user and team plans, free local runs and mete
  assert.match(p.free_tier_limits,/不登录桌面轻客户端/);
  assert.match(p.free_tier_limits,/登录后普通云工作区自动同步/);
  assert.match(p.features.graphql.note,/多协议集合运行需付费/);
+ assert.match(en[p.features.graphql.note],/^Individual GraphQL requests are supported; GraphQL\/gRPC/);
  assert.match(p.features.cli.note,/需要付费套餐/);
  assert.equal(p.open_source,false);
 });
