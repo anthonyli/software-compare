@@ -47,7 +47,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "dev",
     name: "开发工具",
-    slugs: ["code-editors", "git-clients", "remote-desktop", "database-clients", "api-clients", "agent-browser-tools", "mcp-testing-tools", "api-mocking-tools", "mobile-development-ides", "mobile-frameworks", "mobile-app-ui-testing", "cli-frameworks", "tui-frameworks", "terminal-emulators", "desktop-virtual-machines", "website-to-desktop", "local-container-environments", "container-management", "kubernetes-clients", "ci-cd-platforms", "kubernetes-gitops", "oci-container-registries", "software-vulnerability-scanners", "application-secrets-management"],
+    slugs: ["code-editors", "git-clients", "remote-desktop", "database-clients", "api-clients", "agent-browser-tools", "mcp-testing-tools", "api-mocking-tools", "mobile-development-ides", "mobile-frameworks", "mobile-app-ui-testing", "cli-frameworks", "tui-frameworks", "terminal-emulators", "desktop-virtual-machines", "website-to-desktop", "local-container-environments", "container-management", "kubernetes-clients", "ci-cd-platforms", "kubernetes-gitops", "oci-container-registries", "software-vulnerability-scanners", "application-secrets-management", "diagrams-as-code"],
   },
 ];
 
@@ -77,6 +77,7 @@ export const categoryMonograms: Record<string, string> = {
   "terminal-emulators": "窗",
   "desktop-virtual-machines": "虚",
   "local-container-environments": "容",
+  "diagrams-as-code": "图",
   "application-secrets-management": "钥",
   "software-vulnerability-scanners": "检",
   "oci-container-registries": "仓",
@@ -180,6 +181,7 @@ export const categoryTints: Record<string, string> = {
   "terminal-emulators": "#EEEAF7",
   "desktop-virtual-machines": "#E7EFF2",
   "local-container-environments": "#E5EFF5",
+  "diagrams-as-code": "#E9F0ED",
   "application-secrets-management": "#EEE9F3",
   "software-vulnerability-scanners": "#E8F0E8",
   "oci-container-registries": "#E7EDF6",
