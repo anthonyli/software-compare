@@ -1,0 +1,434 @@
+{
+  "category_slug": "local-container-environments",
+  "category_name_zh": "本地容器开发环境",
+  "collected_at": "2026-12-24",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "面向本机容器开发和测试，不比较生产托管服务。Docker API 兼容、容器引擎、虚拟机、Compose 和 Kubernetes 是不同能力；切换运行时或上下文前确认镜像、卷与数据位置。容器权限、主机目录挂载和管理套接字会影响隔离，镜像仓库、云计算和商业支持单独计费。不要把厂商性能宣称当作同机实测。",
+  "features": [
+    {
+      "key": "container_gui",
+      "label": "容器图形管理"
+    },
+    {
+      "key": "docker_api",
+      "label": "Docker API 与 CLI"
+    },
+    {
+      "key": "compose_support",
+      "label": "Compose 多容器编排"
+    },
+    {
+      "key": "local_kubernetes",
+      "label": "本地 Kubernetes 集群"
+    },
+    {
+      "key": "runtime_choices",
+      "label": "可选容器运行时"
+    },
+    {
+      "key": "linux_env",
+      "label": "独立 Linux 开发环境"
+    },
+    {
+      "key": "container_cli",
+      "label": "命令行管理"
+    }
+  ],
+  "products": [
+    {
+      "id": "docker-desktop",
+      "name": "Docker Desktop",
+      "official_url": "https://www.docker.com/products/docker-desktop/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "免费增值",
+      "summary": "集成 Docker Engine、Compose、镜像与本地 Kubernetes 的官方桌面开发套件，团队商业授权独立于开源 Engine。",
+      "price_summary": "符合免费使用条件者免费；现行官网 Teams 年付 US$180/人/年起，两人起；大组织询价。Pro、Business 当前独立固定报价未确认。",
+      "prices": [
+        {
+          "plan": "Personal",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "仅符合 Docker Desktop 免费许可条件。"
+        },
+        {
+          "plan": "Teams",
+          "price": "180",
+          "currency": "USD",
+          "period": "year",
+          "note": "每席位年付起价；官网年付入口等效 US$15/月，至少两人。"
+        },
+        {
+          "plan": "Large organizations",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "定制报价；企业隔离与集中治理等能力。"
+        }
+      ],
+      "free_tier_limits": "Docker Desktop 使用 Docker Subscription Service Agreement，不是完整 Apache-2.0 开源软件。个人、教育、非商用开源项目和同时少于 250 名员工且年收入低于 US$10M 的小企业可免费；政府单位及不符合条件的专业商用需付费。独立 Docker Engine/Moby 开源条款不同。现行官网 Teams 起价 US$180/人/年，至少两名用户，大组织询价；许可和套餐文档仍列 Pro、Team、Business，旧报价不视为新购保证。官网价格页标 Personal 单人、1 个私有仓库及 100 次 Hub 拉取/小时，Hub 专门帮助另列匿名 100/6 小时、认证 Personal 200/6 小时；两处计量冲突，不作实际额度承诺，按 Hub 限流响应为准。超限需等待重置；注册免费档是否绑卡未确认。已有本地镜像可离线使用，登录和联网服务不可离线，企业可强制登录；遥测设置可关闭桌面使用统计，Hub 服务端数据不因此停止。云 Sandbox、Build Cloud 等不是本地 Desktop 自带无限额度。",
+      "github_stars": null,
+      "latest_release": "4.103.0",
+      "latest_release_date": "2026-12-15",
+      "latest_release_date_note": "官方发行说明日期，未公布具体时间。",
+      "maintenance_status": "活跃",
+      "features": {
+        "container_gui": {
+          "value": "yes",
+          "note": "管理容器、镜像、卷、构建与 Kubernetes 资源。"
+        },
+        "docker_api": {
+          "value": "yes",
+          "note": "内置 Docker Engine 和 Docker CLI。"
+        },
+        "compose_support": {
+          "value": "yes",
+          "note": "Docker Desktop 随附 Docker Compose。"
+        },
+        "local_kubernetes": {
+          "value": "yes",
+          "note": "本地支持 kubeadm 单节点及 kind 多节点（版本和设置受支持范围限制）。"
+        },
+        "runtime_choices": {
+          "value": "partial",
+          "note": "可使用 containerd 镜像存储、Windows 或 Linux 容器模式；不是独立 Podman 引擎。"
+        },
+        "linux_env": {
+          "value": "partial",
+          "note": "内部虚拟机用于容器；不是提供任意 Linux 发行版的通用机器管理器。"
+        },
+        "container_cli": {
+          "value": "yes",
+          "note": "Docker CLI 及 Docker Desktop CLI 管理本地环境。"
+        }
+      },
+      "sources": [
+        "https://docs.docker.com/subscription-billing/desktop-license",
+        "https://www.docker.com/pricing/",
+        "https://docs.docker.com/subscription-billing/plans/docker/",
+        "https://docs.docker.com/docker-hub/usage/pulls/",
+        "https://docs.docker.com/desktop/troubleshoot-and-support/faqs/general",
+        "https://docs.docker.com/desktop/use-desktop/",
+        "https://docs.docker.com/desktop/use-desktop/kubernetes",
+        "https://docs.docker.com/compose/install/",
+        "https://docs.docker.com/desktop/enterprise/hardened-desktop/settings-management/settings-reference/",
+        "https://docs.docker.com/desktop/release-notes/"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "podman-desktop",
+      "name": "Podman Desktop",
+      "official_url": "https://podman-desktop.io/",
+      "github_url": "https://github.com/podman-desktop/podman-desktop",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "跨平台开源容器开发 GUI，管理 Podman 或 Docker 连接，支持 Pod、Compose 和 Kubernetes 扩展。",
+      "price_summary": "Apache-2.0 桌面应用免费；引擎、镜像仓库、远程服务及商业支持条件另核。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费图形界面与扩展框架，无软件席位费。"
+        }
+      ],
+      "free_tier_limits": "v1.31.0 标签 LICENSE 为 Apache-2.0，允许符合许可条件的商用，无软件席位或容器调用费。Podman Desktop 可接入本地或远程引擎，不自动安装不需要的运行时；macOS/Windows 通常使用 Podman machine，Linux 可使用本机 Podman。Mac Docker socket 兼容可选配置，Windows/Linux 设置差异，不能承诺所有 Docker 工具无差异。Podman Compose 使用外部 Compose 实现，可由桌面工具安装。Kind/Minikube 本地集群需要扩展与相应 CLI，不是内置 K8s 引擎。可使用 Podman rootless 能力，具体机器和集群设置不同。官方配置 telemetry.enabled 默认 true，可关闭匿名遥测；检测 CI 时不发送。软件免费不包括第三方登录、仓库或云资源；首次下载镜像及扩展等需要网络。",
+      "github_stars": 8272,
+      "latest_release": "v1.31.0",
+      "latest_release_date": "2026-11-18",
+      "latest_release_date_note": "GitHub 发布列表所示日期，时区未确认。",
+      "maintenance_status": "活跃",
+      "features": {
+        "container_gui": {
+          "value": "yes",
+          "note": "图形管理容器、镜像、卷、Pod 和集群连接。"
+        },
+        "docker_api": {
+          "value": "partial",
+          "note": "Podman 兼容 Docker API/CLI；可连接 Docker 引擎，实际兼容依工具。"
+        },
+        "compose_support": {
+          "value": "yes",
+          "note": "支持 Compose 规范，需外部 Compose 实现。"
+        },
+        "local_kubernetes": {
+          "value": "partial",
+          "note": "Kind、Minikube 等扩展与工具实现本地集群。"
+        },
+        "runtime_choices": {
+          "value": "yes",
+          "note": "可连接 Podman、Docker、Lima 等资源，依扩展和系统。"
+        },
+        "linux_env": {
+          "value": "partial",
+          "note": "Podman machine/Lima 提供运行环境，不是完整通用虚拟机管理。"
+        },
+        "container_cli": {
+          "value": "yes",
+          "note": "Podman 或 Docker CLI 与相应上下文；可安装 Compose、kubectl 等。"
+        }
+      },
+      "sources": [
+        "https://podman-desktop.io/docs/intro",
+        "https://podman-desktop.io/docs/discover-podman-desktop",
+        "https://podman-desktop.io/docs/onboarding/containers/",
+        "https://podman-desktop.io/docs/compose/setting-up-compose",
+        "https://podman-desktop.io/docs/migrating-from-docker/managing-docker-compatibility",
+        "https://podman-desktop.io/docs/kubernetes/creating-a-kube-cluster",
+        "https://podman-desktop.io/docs/configuration/settings-reference",
+        "https://github.com/podman-desktop/podman-desktop/blob/v1.31.0/LICENSE",
+        "https://github.com/podman-desktop/podman-desktop/releases/tag/v1.31.0"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "rancher-desktop",
+      "name": "Rancher Desktop",
+      "official_url": "https://docs.rancherdesktop.io/",
+      "github_url": "https://github.com/rancher-sandbox/rancher-desktop",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "开源桌面容器与 K3s 开发套件，可选择 Moby 或 containerd、管理本地 Kubernetes 并提供命令行工具。",
+      "price_summary": "1.x Apache-2.0 开源免费；运行资源及 SUSE 商业服务另计。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地运行，不含外部仓库或商业支持。"
+        }
+      ],
+      "free_tier_limits": "稳定版 Rancher Desktop 1.25.0 为 Apache-2.0，支持 Intel/Apple Silicon Mac、Windows、Linux，许可条件内商用免费。2.0 是另一个仓库的 alpha 公开预览，不作为本记录稳定版。默认 K3s 可按需禁用，不必为了运行容器配置 Kubernetes。选择 Moby 才有 Docker API/CLI，选择 containerd 使用 nerdctl，切换后旧运行时的工作负载与镜像不在新运行时可用；不要误认为数据自动迁移。Compose 随附，nerdctl 的兼容性与 Docker Compose 不完全等同。设置可关闭匿名统计；主机挂载、管理套接字、外部镜像仓库需独立安全与网络控制，下载组件需要网络，不承诺首次全离线。",
+      "github_stars": 7447,
+      "latest_release": "v1.25.0",
+      "latest_release_date": "2026-11-05",
+      "latest_release_date_note": "GitHub 发布列表所示日期，时区未确认。",
+      "maintenance_status": "活跃",
+      "features": {
+        "container_gui": {
+          "value": "yes",
+          "note": "桌面 GUI 管理容器、镜像、卷及 Kubernetes。"
+        },
+        "docker_api": {
+          "value": "yes",
+          "note": "选择 Moby/dockerd 时提供 Docker API；containerd 模式使用 nerdctl。"
+        },
+        "compose_support": {
+          "value": "yes",
+          "note": "随附 Docker Compose；containerd 可使用 nerdctl compose。"
+        },
+        "local_kubernetes": {
+          "value": "yes",
+          "note": "内置 K3s，可选择版本或禁用 Kubernetes。"
+        },
+        "runtime_choices": {
+          "value": "yes",
+          "note": "选择 Moby 或 containerd，数据与工作负载不自动跨引擎。"
+        },
+        "linux_env": {
+          "value": "partial",
+          "note": "macOS/Linux 的内部虚拟机、Windows 的 WSL 用于容器运行。"
+        },
+        "container_cli": {
+          "value": "yes",
+          "note": "rdctl、Docker、nerdctl 和 kubectl 等命令行工具。"
+        }
+      },
+      "sources": [
+        "https://docs.rancherdesktop.io/",
+        "https://docs.rancherdesktop.io/1.25/ui/preferences/container-engine/general/",
+        "https://docs.rancherdesktop.io/1.25/ui/preferences/kubernetes/",
+        "https://docs.rancherdesktop.io/1.25/tutorials/working-with-containers/",
+        "https://docs.rancherdesktop.io/1.25/references/bundled-utilities/",
+        "https://docs.rancherdesktop.io/ui/preferences/application/general/",
+        "https://github.com/rancher-sandbox/rancher-desktop/blob/v1.25.0/LICENSE",
+        "https://github.com/rancher-sandbox/rancher-desktop/releases/tag/v1.25.0",
+        "https://github.com/rancher-sandbox/rancher-desktop-2/releases"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "orbstack",
+      "name": "OrbStack",
+      "official_url": "https://orbstack.dev/",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "免费增值",
+      "summary": "原生 Mac 容器和 Linux 开发环境工具，包含 Docker、轻量 Kubernetes 与独立 Linux 机器。",
+      "price_summary": "个人非商用免费；Pro US$96/人/年，每人最多 5 台设备，Enterprise 询价。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "符合个人非商用许可条件，容器与 Linux 机器可用。"
+        },
+        {
+          "plan": "Pro",
+          "price": "96",
+          "currency": "USD",
+          "period": "year",
+          "note": "每人年付，折合 US$8/月；可商用及 Debug Shell。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "SAML SSO 至少 15 席位，定制报价。"
+        }
+      ],
+      "free_tier_limits": "macOS 14+，Intel 与 Apple Silicon 独立安装包。整套 OrbStack 为专有产品，开放源码组件的许可不代表整套开源。免费必须满足个人非商用且与使用相关年收益低于 US$10,000 的条件，职业自由职业者、商业/非营利组织或政府使用仍需逐用户许可；不是只看收入。Pro 30 天可商用试用无需绑卡，到期降为仅个人 Free。每个许可同一主要用户最多 5 台设备，付费登录激活，Enterprise SAML SSO 最少 15 席位。官方隐私政策列明使用/设备数据及许可验证通信，可询价本地许可服务器，不宣称完全断网长期验证。内置 Docker 与 Compose、本地 Kubernetes 默认轻量集群；需要多节点可另用 kind/k3d。官方称 Podman 内置尚未支持，可在独立 Linux 机器手动安装；不计为原生运行时。",
+      "github_stars": null,
+      "latest_release": "v2.2.5",
+      "latest_release_date": "2026-10-23",
+      "latest_release_date_note": "官方发行说明日期，未公布具体时间。",
+      "maintenance_status": "活跃",
+      "features": {
+        "container_gui": {
+          "value": "yes",
+          "note": "原生 Mac 图形界面管理容器、卷、集群和 Linux 机器。"
+        },
+        "docker_api": {
+          "value": "yes",
+          "note": "提供 Docker Engine 与标准 Docker 命令行。"
+        },
+        "compose_support": {
+          "value": "yes",
+          "note": "包含 Docker Compose 和 Buildx。"
+        },
+        "local_kubernetes": {
+          "value": "yes",
+          "note": "自带轻量本地 Kubernetes；多节点另用 kind/k3d。"
+        },
+        "runtime_choices": {
+          "value": "no",
+          "note": "内置 Docker；Podman 仅可另在 Linux 机器中安装，不是原生运行时。"
+        },
+        "linux_env": {
+          "value": "yes",
+          "note": "可创建多个 Linux 发行版机器并独立配置；不是完整图形桌面虚拟机。"
+        },
+        "container_cli": {
+          "value": "yes",
+          "note": "orb、orbctl 与 Docker CLI，官方支持命令行及 CI。"
+        }
+      },
+      "sources": [
+        "https://orbstack.dev/pricing",
+        "https://docs.orbstack.dev/licensing",
+        "https://docs.orbstack.dev/legal/terms",
+        "https://docs.orbstack.dev/legal/privacy",
+        "https://docs.orbstack.dev/faq",
+        "https://docs.orbstack.dev/docker/",
+        "https://docs.orbstack.dev/kubernetes/",
+        "https://docs.orbstack.dev/machines",
+        "https://docs.orbstack.dev/headless",
+        "https://docs.orbstack.dev/release-notes"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "colima",
+      "name": "Colima",
+      "official_url": "https://colima.run/",
+      "github_url": "https://github.com/abiosoft/colima",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "基于 Lima 的轻量开源命令行容器环境，支持 Docker、containerd、Incus 与可选 K3s。",
+      "price_summary": "MIT 开源免费；Docker CLI/Compose、资源与仓库服务按各自条件使用。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地 CLI、无席位费；自备系统资源。"
+        }
+      ],
+      "free_tier_limits": "v0.10.3 MIT，官方推荐 macOS 13+（Intel 与 Apple Silicon）或 Linux；Windows 未列为宿主平台。CLI 为主，没有内置图形容器应用。选择 Docker、containerd 或 Incus；Docker 客户端及 Compose 插件需另装，containerd 可使用内置调用封装和 nerdctl compose。Docker/containerd 支持可选 K3s。Incus 可运行 Linux 系统容器，运行虚拟机仅支持 M3 或更新 Apple Silicon；不是所有架构均支持独立虚拟机。Lima 配置及主机目录共享需检查，GPU 等能力依机型系统；首次获取 VM 镜像、组件与外部镜像需网络，具体无网启动未确认，不将软件免费等同免费镜像服务。",
+      "github_stars": 32110,
+      "latest_release": "v0.10.3",
+      "latest_release_date": "2026-06-04",
+      "latest_release_date_note": "GitHub 发布列表所示日期，时区未确认。",
+      "maintenance_status": "活跃",
+      "features": {
+        "container_gui": {
+          "value": "no",
+          "note": "核心为 CLI；第三方图形应用不属于 Colima。"
+        },
+        "docker_api": {
+          "value": "yes",
+          "note": "Docker 运行时支持 Docker API，需另装客户端。"
+        },
+        "compose_support": {
+          "value": "yes",
+          "note": "Docker Compose 插件另装；containerd 可用 nerdctl compose。"
+        },
+        "local_kubernetes": {
+          "value": "yes",
+          "note": "Docker/containerd 可选 K3s 本地集群。"
+        },
+        "runtime_choices": {
+          "value": "yes",
+          "note": "可选择 Docker、containerd、Incus。"
+        },
+        "linux_env": {
+          "value": "partial",
+          "note": "Incus 支持系统容器；虚拟机仅限 M3 或更新 Apple Silicon。"
+        },
+        "container_cli": {
+          "value": "yes",
+          "note": "colima 与 Docker/nerdctl/Incus/kubectl 等 CLI。"
+        }
+      },
+      "sources": [
+        "https://github.com/abiosoft/colima/blob/v0.10.3/README.md",
+        "https://github.com/abiosoft/colima/blob/v0.10.3/LICENSE",
+        "https://github.com/abiosoft/colima/releases/tag/v0.10.3",
+        "https://colima.run/docs/runtimes/",
+        "https://www.colima.run/docs/installation/",
+        "https://colima.run/docs/faq/",
+        "https://www.colima.run/docs/commands/"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    }
+  ]
+}
