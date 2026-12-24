@@ -1,0 +1,648 @@
+{
+  "category_slug": "git-code-hosting",
+  "category_name_zh": "Git 代码托管与协作",
+  "collected_at": "2026-12-24",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "代码托管平台管理 Git 仓库和协作流程，不是桌面 Git 客户端，也不同于独立 CI/CD 或网站部署产品。免费仓库数量并不代表无限存储、流量或保护规则；区分私有库、公开库、组织成员、Git LFS、CI 额度和商业自建许可。托管服务的地区、付款及账号资格因平台而异；迁移时应另行备份 Issue、审查记录、LFS、制品和权限。",
+  "features": [
+    {
+      "key": "public_repos",
+      "label": "公开仓库"
+    },
+    {
+      "key": "private_repos",
+      "label": "私有仓库"
+    },
+    {
+      "key": "code_review",
+      "label": "PR/MR 审查"
+    },
+    {
+      "key": "required_approvals",
+      "label": "强制审批"
+    },
+    {
+      "key": "branch_protection",
+      "label": "分支保护"
+    },
+    {
+      "key": "issue_tracker",
+      "label": "Issue 与项目"
+    },
+    {
+      "key": "organization",
+      "label": "团队与组织"
+    },
+    {
+      "key": "git_lfs",
+      "label": "Git LFS"
+    },
+    {
+      "key": "repository_mirror",
+      "label": "仓库镜像"
+    },
+    {
+      "key": "packages",
+      "label": "包与制品仓库"
+    },
+    {
+      "key": "ci_cd",
+      "label": "CI/CD"
+    },
+    {
+      "key": "rest_api",
+      "label": "REST API"
+    },
+    {
+      "key": "mcp",
+      "label": "MCP 接入"
+    },
+    {
+      "key": "self_host",
+      "label": "自托管"
+    }
+  ],
+  "products": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "official_url": "https://github.com/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "summary": "开发者代码托管与开放协作平台，支持仓库、Pull Request、Issue、项目管理、Actions 与企业治理。",
+      "price_summary": "Free 公开与私有仓库；Team US$4/人/月；Enterprise US$21/人/月；个人 Pro 与额外服务单独计。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "公开与私有仓库，私有保护规则受限。"
+        },
+        {
+          "plan": "Team",
+          "price": "4",
+          "currency": "USD",
+          "period": "month",
+          "note": "每用户月价。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "21",
+          "currency": "USD",
+          "period": "month",
+          "note": "官网每用户月价，企业云与自建依条款。"
+        }
+      ],
+      "free_tier_limits": "GitHub Free 个人及组织允许公开和私有仓库、无限协作者，但私有库功能受限且仍有仓库健康及容量约束。普通 Git 单文件超过 50 MiB 提醒、超过 100 MiB 拒绝；推荐保持仓库小型，单次推送硬上限 2 GB。公开仓库 Free 可保护分支，私有库保护分支、强制 PR 审查、CODEOWNERS 需 Pro/Team/Enterprise。公开 Pages 可免费，私有库 Pages 须适用付费档；仅 Enterprise Cloud 组织支持真正私有访问的 Pages。Git LFS Free/Pro 每月存储及下载额度各 10 GiB，Team/Enterprise Cloud 各 250 GiB；超额按量，不再使用旧预购包。无付款方式超存储只取指针不能推新 LFS，超流量则到下月停用；设停止预算可防超额。最新 Actions 计算按账单账户共享美元额度：Free US$12/月，Pro/Team US$18/月，Enterprise Cloud US$300/月，与云端 sandbox 计算和内存共享，不是固定分钟或每席额度。公开仓库标准托管、自有执行机免费，高级规格和额外用量另计。Packages 免费存储 500 MB、每月流量 1 GB，Team 2 GB/10 GB。Enterprise Cloud 提供 SAML/SCIM、审计、托管账户及企业策略；Enterprise Server 商业自建许可，并不意味着 SaaS 免费自建。官方 MCP 可本地或远程接入，受令牌实际权限约束，过滤模式不是授权边界；Copilot、Advanced Security 与其他用量按适用套餐。注册及试用需卡情况未确认。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "features": {
+        "public_repos": {
+          "value": "yes",
+          "note": "Free 公开仓库。"
+        },
+        "private_repos": {
+          "value": "yes",
+          "note": "Free 私有仓库，功能受限。"
+        },
+        "code_review": {
+          "value": "yes",
+          "note": "PR、评论和审查。"
+        },
+        "required_approvals": {
+          "value": "partial",
+          "note": "公开仓库 Free；私有库 Pro/Team/Enterprise。"
+        },
+        "branch_protection": {
+          "value": "partial",
+          "note": "公开分支 Free；私有库需适用付费档。"
+        },
+        "issue_tracker": {
+          "value": "yes",
+          "note": "Issues、Projects。"
+        },
+        "organization": {
+          "value": "yes",
+          "note": "组织团队；企业 SAML/SCIM 等付费。"
+        },
+        "git_lfs": {
+          "value": "yes",
+          "note": "Free 10 GiB 存储/流量每月各自额度，Team 250 GiB。"
+        },
+        "repository_mirror": {
+          "value": "partial",
+          "note": "Git 镜像及导入，自动双向托管镜像非默认能力。"
+        },
+        "packages": {
+          "value": "yes",
+          "note": "Packages 免费 500 MB，按计划及用量。"
+        },
+        "ci_cd": {
+          "value": "yes",
+          "note": "Actions 免费公开标准执行及共享计算额度。"
+        },
+        "rest_api": {
+          "value": "yes",
+          "note": "官方 REST/GraphQL 与 Webhook。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "独立官方 MCP，用户授权与 token 范围。"
+        },
+        "self_host": {
+          "value": "paid",
+          "note": "商业 GitHub Enterprise Server。"
+        }
+      },
+      "sources": [
+        "https://github.com/pricing",
+        "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
+        "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+        "https://docs.github.com/en/billing/reference/product-usage-included",
+        "https://docs.github.com/en/billing/concepts/product-billing/git-lfs",
+        "https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits",
+        "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github",
+        "https://github.com/github/github-mcp-server",
+        "https://github.com/github/github-mcp-server/blob/main/docs/server-configuration.md"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "gitlab",
+      "name": "GitLab",
+      "official_url": "https://about.gitlab.com/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "Linux",
+        "Docker"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费增值",
+      "summary": "集成代码托管、Merge Request、CI/CD 与 DevSecOps 的平台，提供云托管和自建开源核心。",
+      "price_summary": "GitLab.com Free；自建 CE 免费；Premium US$348/人/年；Ultimate 询价。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "GitLab.com 私有顶级群组 5 人，或自建 Free。"
+        },
+        {
+          "plan": "Premium",
+          "price": "348",
+          "currency": "USD",
+          "period": "year",
+          "note": "每用户年付，折合 US$29/月。"
+        },
+        {
+          "plan": "Ultimate",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "企业报价。"
+        }
+      ],
+      "free_tier_limits": "GitLab CE 开源核心为 MIT；EE 商业扩展和 SaaS 服务不能整体标为 MIT。GitLab.com Free 私有顶级群组最多 5 人，公开顶级群组、自建 Free 及合格社区计划不受限制。2026 年 1 月 27 日以后创建的免费账户最多 3 个顶级群组（个人命名空间不计）；每项目 Git 与 LFS 存储合计 10 GiB。免费注册无需信用卡，但使用官方托管执行机需信用/借记卡验证（US$1 授权验证），自有执行机无需此验证且不耗托管分钟。Free 400 计量分钟/月/顶部群组，Premium 10000，Ultimate 50000；额外 1000 分钟 US$10 一次性。自建 Free 使用自己的服务器、存储与执行机，五人限制不适用。Free MR 审查可选，不阻止未审批合并；强制审批、CODEOWNERS 规则需 Premium/Ultimate，基础分支保护免费。Push mirror 免费，定期 Pull mirror 需 Premium/Ultimate。当前 Premium 每人年付 US$348、US$8 GitLab Credits/人/月，Ultimate 询价、US$16 Credits/人/月；Free AI 如需使用可购 Credits，避免将基础 Git 托管当作无限 AI。MCP 官方从 19.5 正式可用，GitLab.com Free 60 请求/分钟/用户，付费 600；功能及权限依许可证、组织设置与额度，模型调用可另耗 Credits。19.7 为官网 2026-12-17 最新大版本记录，具体补丁号未确认。",
+      "github_stars": null,
+      "latest_release": "19.7",
+      "latest_release_date": "2026-12-17",
+      "latest_release_date_note": "官网正式版本月度发布日；具体补丁版本与时分未确认。",
+      "maintenance_status": "活跃",
+      "features": {
+        "public_repos": {
+          "value": "yes",
+          "note": "Free 公开仓库。"
+        },
+        "private_repos": {
+          "value": "yes",
+          "note": "免费私有顶级群组 5 用户；自建不受此限。"
+        },
+        "code_review": {
+          "value": "yes",
+          "note": "MR 讨论、评论和可选审批。"
+        },
+        "required_approvals": {
+          "value": "paid",
+          "note": "强制审批规则需 Premium/Ultimate。"
+        },
+        "branch_protection": {
+          "value": "yes",
+          "note": "基础分支保护 Free；高级规则付费。"
+        },
+        "issue_tracker": {
+          "value": "yes",
+          "note": "Issue、工作项与项目管理。"
+        },
+        "organization": {
+          "value": "yes",
+          "note": "群组、子群组和角色，免费私有组限额。"
+        },
+        "git_lfs": {
+          "value": "yes",
+          "note": "Git 与 LFS 共享每项目 10 GiB 免费存储。"
+        },
+        "repository_mirror": {
+          "value": "partial",
+          "note": "Push mirror Free；Pull mirror Premium/Ultimate。"
+        },
+        "packages": {
+          "value": "yes",
+          "note": "Package/container registry；存储依套餐。"
+        },
+        "ci_cd": {
+          "value": "yes",
+          "note": "Free 400 计量分钟/月；自有执行机不限托管额度。"
+        },
+        "rest_api": {
+          "value": "yes",
+          "note": "REST、GraphQL、Webhook。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "官方 MCP Free 60 请求/分钟/用户，付费 600。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "MIT 自建 CE；EE 商业扩展另许可。"
+        }
+      },
+      "sources": [
+        "https://about.gitlab.com/pricing/",
+        "https://about.gitlab.com/whats-new/",
+        "https://about.gitlab.com/blog/contributor-after-single-code-base/",
+        "https://docs.gitlab.com/user/free_user_limit/",
+        "https://docs.gitlab.com/user/storage_usage_quotas/",
+        "https://docs.gitlab.com/ci/pipelines/compute_minutes/",
+        "https://docs.gitlab.com/user/project/merge_requests/approvals/",
+        "https://docs.gitlab.com/user/project/repository/branches/branch_rules/",
+        "https://docs.gitlab.com/user/project/repository/mirror/push/",
+        "https://docs.gitlab.com/user/project/repository/mirror/pull/",
+        "https://docs.gitlab.com/user/model_context_protocol/mcp_server/"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "gitea",
+      "name": "Gitea",
+      "official_url": "https://about.gitea.com/",
+      "github_url": "https://github.com/go-gitea/gitea",
+      "platforms": [
+        "Web",
+        "Linux",
+        "macOS",
+        "Windows",
+        "Docker"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费增值",
+      "summary": "轻量可自建的 Git 协作平台，仓库、PR、Issue、Actions 和软件包仓库一体化。",
+      "price_summary": "MIT 自建核心免费；Enterprise 标准 US$228/人/年，合格小团队或非营利 US$114/人/年。",
+      "prices": [
+        {
+          "plan": "Open Source",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "无限用户及仓库，自建资源另计。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "228",
+          "currency": "USD",
+          "period": "year",
+          "note": "每人年价，折合 US$19/月。"
+        },
+        {
+          "plan": "Enterprise discount",
+          "price": "114",
+          "currency": "USD",
+          "period": "year",
+          "note": "合格非营利、小组织 ≤50 用户，年度承诺及在线付款。"
+        }
+      ],
+      "free_tier_limits": "v28.5.0 为官方正式维护版，标签 MIT；12 月 17 日发布公告含安全修复，使用受支持最新补丁。开源自建版无限用户与仓库，无产品付费墙，服务器/数据库/备份/存储/执行机自行承担。支持公开/私有仓库、PR、Issue、项目、代码所有者和分支保护（审批、状态检查、签名提交与推送白名单），包仓库及 Git LFS。仓库拉取镜像需新建镜像仓库，推送镜像可能覆盖远端历史，不等于迁移全部 issue、审查和制品。Gitea Actions 与 GitHub Actions 语法相近但并非完全兼容，需要独立执行机；外部 action 来源与不可信工作负载必须隔离。官方独立 gitea-mcp 可接入，不等于整个开源服务内置 MCP 接口；企业 AI Agent 会话内另有工具。商业 Enterprise 含 SAML SSO、审计日志、Kubernetes 自动扩展和 SLA，标准 US$19/人/月等效 US$228/年；合格非营利及小组织不超过 50 用户，需年度承诺并在线付款才可享 US$9.5/人/月等效 US$114/年。Enterprise 30 天试用；Gitea Cloud 单租户托管可选区域、按需执行机，30 天试用，具体云价与试用卡要求未确认，非永久免费。",
+      "github_stars": 59822,
+      "latest_release": "v28.5.0",
+      "latest_release_date": "2026-12-18 06:56",
+      "latest_release_date_note": "GitHub published_at 2026-12-17T22:56:55Z，已转换为 Asia/Shanghai。",
+      "maintenance_status": "活跃",
+      "features": {
+        "public_repos": {
+          "value": "yes",
+          "note": "开源版。"
+        },
+        "private_repos": {
+          "value": "yes",
+          "note": "开源版不限仓库数。"
+        },
+        "code_review": {
+          "value": "yes",
+          "note": "PR 审查和评论。"
+        },
+        "required_approvals": {
+          "value": "yes",
+          "note": "分支规则要求审批和代码所有者。"
+        },
+        "branch_protection": {
+          "value": "yes",
+          "note": "推送规则、签名、状态检查。"
+        },
+        "issue_tracker": {
+          "value": "yes",
+          "note": "Issue 和项目管理。"
+        },
+        "organization": {
+          "value": "yes",
+          "note": "组织、团队；SAML/审计日志 Enterprise。"
+        },
+        "git_lfs": {
+          "value": "yes",
+          "note": "自建 LFS 与存储配置。"
+        },
+        "repository_mirror": {
+          "value": "yes",
+          "note": "拉取/推送镜像，推送可能覆盖远端。"
+        },
+        "packages": {
+          "value": "yes",
+          "note": "多种包及镜像仓库。"
+        },
+        "ci_cd": {
+          "value": "yes",
+          "note": "Actions 与独立执行机。"
+        },
+        "rest_api": {
+          "value": "yes",
+          "note": "REST API、Webhook。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "官方独立 gitea-mcp；企业 Agent 会话工具分开。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "MIT 自托管；商业 Enterprise 可自建。"
+        }
+      },
+      "sources": [
+        "https://github.com/go-gitea/gitea",
+        "https://github.com/go-gitea/gitea/blob/v28.5.0/LICENSE",
+        "https://github.com/go-gitea/gitea/releases/tag/v28.5.0",
+        "https://blog.gitea.com/release-of-28.5.0/",
+        "https://about.gitea.com/pricing/",
+        "https://about.gitea.com/products/cloud/",
+        "https://docs.gitea.com/usage/access-control/protected-branches/",
+        "https://docs.gitea.com/usage/repository/repo-mirror/",
+        "https://docs.gitea.com/usage/actions/comparison/",
+        "https://github.com/go-gitea/gitea/issues/35506",
+        "https://dl.gitea.com/gitea-mcp/1.14.0/"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "forgejo",
+      "name": "Forgejo",
+      "official_url": "https://forgejo.org/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "Linux",
+        "Docker"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0-or-later",
+      "pricing_model": "完全免费",
+      "summary": "社区治理的轻量开源 Git forge，支持自建协作、Issue、Pull Request、Actions 与软件包。",
+      "price_summary": "GPLv3+ 自建免费；Codeberg 是另一个非营利托管服务，有自身使用政策。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "GPLv3+ 自建软件；机器、存储和执行机另计。"
+        }
+      ],
+      "free_tier_limits": "Forgejo v9.0 及之后为 GPL-3.0-or-later，v8.0 及之前 MIT，非 AGPL。官方稳定版 v17.0.5 与 LTS v15.0.15 同于 2026 年 12 月 23 日发布，17.x 支持至 2027-01-28，15.x LTS 至 2027-07-15；升级主版本需人工确认，不使用浮动 latest 镜像。源码在 Codeberg，不以 GitHub 镜像 Star 替代。自建无需产品订阅或绑卡，自己承担机器、存储、备份和执行机。提供公开/私有仓库、组织、PR、Issue、审批与分支/标签保护、多种包仓库、LFS、按范围和仓库配置 API token。支持拉取及推送镜像；SSH 镜像不支持 LFS 对象传输，迁移前须另核 LFS 与非 Git 数据。Actions 依独立 Forgejo Runner，需审查第三方 Action 和隔离不可信仓库，不保证与 GitHub Actions 完全兼容。官方 Windows 服务端支持已于 2024 年停止，非当前官方平台；客户端浏览器不受该限制。当前官方 Forgejo 专用 MCP 未确认，REST API 可供第三方工具使用。Codeberg.org 由非营利组织运营，面向自由软件项目，不等同于自建 Forgejo 的许可及容量。",
+      "github_stars": null,
+      "latest_release": "v17.0.5",
+      "latest_release_date": "2026-12-23",
+      "latest_release_date_note": "官网稳定版发布日期；时分未公布，同日另发 LTS v15.0.15。",
+      "maintenance_status": "活跃",
+      "features": {
+        "public_repos": {
+          "value": "yes",
+          "note": "自建公开仓库。"
+        },
+        "private_repos": {
+          "value": "yes",
+          "note": "自建私有仓库。"
+        },
+        "code_review": {
+          "value": "yes",
+          "note": "Pull Request 与审查。"
+        },
+        "required_approvals": {
+          "value": "yes",
+          "note": "分支规则可要求一定审批数。"
+        },
+        "branch_protection": {
+          "value": "yes",
+          "note": "分支及标签保护。"
+        },
+        "issue_tracker": {
+          "value": "yes",
+          "note": "Issue、项目。"
+        },
+        "organization": {
+          "value": "yes",
+          "note": "组织、成员及团队权限。"
+        },
+        "git_lfs": {
+          "value": "yes",
+          "note": "LFS 页面及配置；SSH 镜像无法传 LFS。"
+        },
+        "repository_mirror": {
+          "value": "yes",
+          "note": "拉取与推送镜像，LFS 需独立核实。"
+        },
+        "packages": {
+          "value": "yes",
+          "note": "多种包与容器镜像仓库。"
+        },
+        "ci_cd": {
+          "value": "yes",
+          "note": "Forgejo Actions 与独立 Runner。"
+        },
+        "rest_api": {
+          "value": "yes",
+          "note": "REST API、权限范围 token。"
+        },
+        "mcp": {
+          "value": "unknown",
+          "note": "官方专用 MCP 未确认，第三方不计。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "GPLv3+ 自建。"
+        }
+      },
+      "sources": [
+        "https://forgejo.org/faq/",
+        "https://forgejo.org/releases/17.x/",
+        "https://forgejo.org/releases/15.x/",
+        "https://forgejo.org/docs/v17.0/user/repository/protection/",
+        "https://forgejo.org/docs/v17.0/user/packages/",
+        "https://forgejo.org/docs/latest/user/repo-mirror/",
+        "https://forgejo.org/docs/latest/admin/actions/",
+        "https://forgejo.org/docs/v17.0/user/authentication/token-scope/",
+        "https://docs.codeberg.org/getting-started/what-is-codeberg/"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "gitee",
+      "name": "Gitee",
+      "official_url": "https://gitee.com/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "summary": "面向国内开发者的 Git 代码托管及企业研发协作服务，含社区版、企业云和私有部署。",
+      "price_summary": "社区公开与私有仓库免费；企业免费版最多 5 人试用，标准 ¥299/人/年，尊享 ¥499/人/年，5 人起购。",
+      "prices": [
+        {
+          "plan": "Community",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "公开及私有仓库，具体账号配额待确认。"
+        },
+        {
+          "plan": "Enterprise Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "最多 5 人试用，非无限期承诺。"
+        },
+        {
+          "plan": "Standard",
+          "price": "299",
+          "currency": "CNY",
+          "period": "year",
+          "note": "每人年付，5 人起购，最低 ¥1495/年。"
+        },
+        {
+          "plan": "Premium",
+          "price": "499",
+          "currency": "CNY",
+          "period": "year",
+          "note": "每人年付，5 人起购，最低 ¥2495/年。"
+        },
+        {
+          "plan": "Private deployment",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "企业内网部署报价。"
+        }
+      ],
+      "free_tier_limits": "社区版提供免费私有仓库，官网条款列单仓库上限 1 GB、单用户全部仓库及 Wiki 总容量 5 GB；实际个人当前仓库配额及成员数未确认，条款上限不是保证的免费容量。企业免费版不同：最多 5 人试用，总仓库 5 GB、单仓库 0.5 GB、单文件 50 MB、知识库 3 GB、10 个项目及有限仓库；GiteeGo 限时试用。标准版 ¥299/人/年，尊享 ¥499/人/年，5 人起购并按 5 人叠加（最低团队年付 ¥1495/¥2495）；标准总仓库 20 GB、单仓库 1 GB、单文件 100 MB，尊享 30 GB/3 GB/300 MB；均含 LFS 1 GB，官方帮助说明 LFS 目前仅付费企业。标准 8000 核分/年，尊享 24000 核分/年；新购赠 AI 500/1000 Credits 每月，具体消耗另计；扩容 ¥600/10 GB/年。社区 Gitee Go 另有官方说明每启用仓库赠 200 分钟长期有效，个人/组织/企业每月 500 分钟；不要叠加推定企业核分。企业保护分支、CodeOwners、进阶权限及库快照依套餐，私有部署联系销售，支持内网、账号集成和本地备份。官方独立 mcp-gitee（MIT）可本地/远程使用 API token 管理仓库、Issue、PR，不代表平台开源。免费账户地区/实名要求、试用是否需有效付款方式未确认；公开交付前按账号实际配额与订单为准。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "features": {
+        "public_repos": {
+          "value": "yes",
+          "note": "社区开源仓库。"
+        },
+        "private_repos": {
+          "value": "yes",
+          "note": "社区免费私有仓库，按账号配额。"
+        },
+        "code_review": {
+          "value": "yes",
+          "note": "Pull Request 与代码审查。"
+        },
+        "required_approvals": {
+          "value": "partial",
+          "note": "企业审批及 CodeOwners 权限依套餐。"
+        },
+        "branch_protection": {
+          "value": "yes",
+          "note": "支持保护分支；高级规则依套餐。"
+        },
+        "issue_tracker": {
+          "value": "yes",
+          "note": "Issue、项目和工作项。"
+        },
+        "organization": {
+          "value": "yes",
+          "note": "组织及企业权限，企业免费版最多 5 人试用。"
+        },
+        "git_lfs": {
+          "value": "paid",
+          "note": "LFS 仅付费企业开放，标准/尊享 1 GB。"
+        },
+        "repository_mirror": {
+          "value": "partial",
+          "note": "仓库导入与同步，可用范围依账号和来源。"
+        },
+        "packages": {
+          "value": "partial",
+          "note": "Release 附件及服务，通用包管理完整覆盖未确认。"
+        },
+        "ci_cd": {
+          "value": "yes",
+          "note": "Gitee Go，社区/企业配额有别。"
+        },
+        "rest_api": {
+          "value": "yes",
+          "note": "OpenAPI 与 Webhook。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "独立官方 mcp-gitee，依 API token 权限。"
+        },
+        "self_host": {
+          "value": "paid",
+          "note": "商业私有部署，联系厂商报价。"
+        }
+      },
+      "sources": [
+        "https://gitee.com/terms",
+        "https://gitee.com/enterprises/price",
+        "https://gitee.cn/price.html",
+        "https://help.gitee.com/enterprise/code-manage/code-hosting/large-file-manage/git-lfs",
+        "https://help.gitee.com/gitee-go/price/",
+        "https://gitee.com/oschina/mcp-gitee",
+        "https://help.gitee.com/repository/release/create",
+        "https://gitee.com/contrast?from=homepage"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    }
+  ]
+}
