@@ -27,7 +27,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "media",
     name: "影音媒体",
-    slugs: ["screen-recorders", "video-editors", "audio-editors", "audio-recorders", "transcription-tools", "converters", "local-video-players", "local-music-players", "music-streaming"],
+    slugs: ["screen-recorders", "video-editors", "audio-editors", "audio-recorders", "transcription-tools", "converters", "self-hosted-media-servers", "local-video-players", "local-music-players", "music-streaming"],
   },
   {
     id: "files",
@@ -77,6 +77,7 @@ export const categoryMonograms: Record<string, string> = {
   "terminal-emulators": "窗",
   "desktop-virtual-machines": "虚",
   "local-container-environments": "容",
+  "self-hosted-media-servers": "库",
   "local-video-players": "播",
   "local-music-players": "音",
   "database-migrations": "迁",
@@ -193,6 +194,7 @@ export const categoryTints: Record<string, string> = {
   "terminal-emulators": "#EEEAF7",
   "desktop-virtual-machines": "#E7EFF2",
   "local-container-environments": "#E5EFF5",
+  "self-hosted-media-servers": "#E5EEF0",
   "local-video-players": "#E8EAF4",
   "local-music-players": "#F2E5E5",
   "database-migrations": "#E1EDE8",
