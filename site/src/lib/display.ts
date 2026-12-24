@@ -185,6 +185,9 @@ export function formatPriceDisplay(p: Product, locale: Locale = "zh"): PriceDisp
     cell = L.fullyFree;
   } else if (p.pricing_model === "免费增值" || (hasFree && paid.length > 0 && modelZh === "未知")) {
     cell = L.freemium;
+  } else if (p.pricing_model === "开源免费版 / 商店买断" && hasFree) {
+    // Store purchases are optional distribution choices, not minimum prices.
+    cell = model;
   } else if (paid.length) {
     cell = locale === "en"
       ? (paid.length > 1 ? `${L.from} ${paid[0].short}` : paid[0].short)
@@ -261,6 +264,7 @@ export function formatHeroPrice(p: Product, locale: Locale = "zh"): string {
   const paid = d.rows.map((r, i) => ({ r, src: p.prices[i] })).filter((x) => x.r.isPaid);
   const modelZh = p.pricing_model && p.pricing_model !== "未知" ? p.pricing_model : "";
   const model = locale === "en" && modelZh ? pricingEn(modelZh) || modelZh : modelZh;
+  if (p.pricing_model === "开源免费版 / 商店买断" && d.rows.some(r => r.isFree)) return model;
   if (paid.length) {
     const promo = /首年|促销/.test(paid[0].src?.plan || "");
     if (promo && paid.length > 1) return `${paid[0].r.plan} · ${paid[0].r.short}`;
