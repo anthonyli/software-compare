@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Original illustration for Compare / 软件对比. No third-party marks. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none" role="img" aria-hidden="true">
+  <rect width="480" height="260" fill="#E7F0E8"/>
+  <defs>
+    <linearGradient id="wash-api-mocking-tools" x1="0" y1="0" x2="480" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F6FBF7" stop-opacity="0"/>
+      <stop offset="1" stop-color="#CDE0D2" stop-opacity=".35"/>
+    </linearGradient>
+    <filter id="soft-api-mocking-tools" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#111111" flood-opacity="0.10"/>
+    </filter>
+    <pattern id="dots-api-mocking-tools" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="translate(18,16)">
+      <circle cx="1.2" cy="1.2" r="1.05" fill="#111111" opacity=".35"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="260" fill="url(#wash-api-mocking-tools)" opacity=".85"/>
+  <ellipse cx="40" cy="210" rx="70" ry="45" fill="#FFFFFF" opacity=".35"/>
+  <ellipse cx="440" cy="36" rx="70" ry="48" fill="#FFFFFF" opacity=".35"/>
+  <rect width="480" height="260" fill="url(#dots-api-mocking-tools)" opacity=".45"/>
+  <path d="M155 117h35m-9-9 9 9-9 9m118 12h36m-9-9 9 9-9 9" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g filter="url(#soft-api-mocking-tools)">
+    <g transform="rotate(-6 99 117)">
+      <rect x="43" y="72" width="112" height="90" rx="14" fill="#FFFFFF"/>
+      <rect x="55" y="86" width="88" height="63" rx="8" fill="#E5EDE8"/>
+      <circle cx="65" cy="95" r="3" fill="#111111"/>
+      <circle cx="75" cy="95" r="3" fill="#111111"/>
+      <path d="m77 116-7 7 7 7m24-14 7 7-7 7m-8-17-8 20" stroke="#111111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <rect x="185" y="46" width="118" height="154" rx="19" fill="#FFFFFF"/>
+    <rect x="201" y="65" width="86" height="51" rx="10" fill="#D6E7D9"/>
+    <rect x="201" y="126" width="86" height="54" rx="10" fill="#E8EFEB"/>
+    <circle cx="216" cy="83" r="4" fill="#111111"/>
+    <circle cx="216" cy="144" r="4" fill="#111111"/>
+    <path d="M229 83h40m-40 13h24m-24 48h29m-29 13h39" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+    <g transform="rotate(7 378 136)">
+      <rect x="334" y="90" width="89" height="93" rx="14" fill="#FFFFFF"/>
+      <rect x="347" y="104" width="63" height="65" rx="8" fill="#DCEBDD"/>
+      <path d="M358 119h40m-40 12h29m-29 12h36m-36 12h23" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+    <circle cx="395" cy="190" r="23" fill="#FFFFFF"/>
+    <circle cx="395" cy="190" r="15" fill="#C5DFC9"/>
+    <path d="m389 190 4 4 8-10" stroke="#111111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

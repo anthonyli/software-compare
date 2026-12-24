@@ -47,7 +47,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "dev",
     name: "开发工具",
-    slugs: ["code-editors", "git-clients", "remote-desktop", "database-clients", "api-clients", "agent-browser-tools", "mcp-testing-tools", "mobile-development-ides", "mobile-frameworks", "mobile-app-ui-testing", "cli-frameworks", "tui-frameworks", "terminal-emulators", "desktop-virtual-machines", "website-to-desktop"],
+    slugs: ["code-editors", "git-clients", "remote-desktop", "database-clients", "api-clients", "agent-browser-tools", "mcp-testing-tools", "api-mocking-tools", "mobile-development-ides", "mobile-frameworks", "mobile-app-ui-testing", "cli-frameworks", "tui-frameworks", "terminal-emulators", "desktop-virtual-machines", "website-to-desktop"],
   },
 ];
 
@@ -91,6 +91,7 @@ export const categoryMonograms: Record<string, string> = {
   "network-packet-analyzers": "包",
   "agent-browser-tools": "控",
   "mcp-testing-tools": "协",
+  "api-mocking-tools": "模",
   "browsers": "览",
   "telegram-desktop-clients": "聊",
   "transactional-email": "邮",
@@ -185,6 +186,7 @@ export const categoryTints: Record<string, string> = {
   "network-packet-analyzers": "#E3F1ED",
   "agent-browser-tools": "#E7EEFF",
   "mcp-testing-tools": "#E5EDF8",
+  "api-mocking-tools": "#E7F0E8",
   "browsers": "#E8EFF5",
   "telegram-desktop-clients": "#E5F3F4",
   "transactional-email": "#E5F1ED",
