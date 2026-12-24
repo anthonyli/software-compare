@@ -1,0 +1,18 @@
+<!-- Original Compare illustration: a personal book server; no third-party marks. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none" role="img" aria-hidden="true">
+<defs>
+ <linearGradient id="wash-self-hosted-book-libraries" x2="480" y2="260" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#C6DCCE" stop-opacity=".48"/></linearGradient>
+ <pattern id="dots-self-hosted-book-libraries" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#111" opacity=".25"/></pattern>
+ <filter id="soft-self-hosted-book-libraries" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#111" flood-opacity=".12"/></filter>
+</defs>
+<rect width="480" height="260" fill="#E4EDE8"/><rect width="480" height="260" fill="url(#wash-self-hosted-book-libraries)"/><rect width="480" height="260" fill="url(#dots-self-hosted-book-libraries)"/>
+<g stroke="#34463C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" filter="url(#soft-self-hosted-book-libraries)">
+ <g transform="translate(126 37)"><rect width="225" height="184" rx="14" fill="#fff"/><path d="M12 78h201M12 134h201" stroke-width="3"/>
+ <rect x="22" y="18" width="28" height="58" rx="3" fill="#C6DCCE"/><rect x="55" y="24" width="21" height="52" rx="3" fill="#EEE5D1"/><rect x="81" y="12" width="30" height="64" rx="3" fill="#F4F7F5"/><path d="M32 30h8M62 35h7M90 25h12" stroke="#829487"/>
+ <g transform="translate(127 20) rotate(10 18 28)"><rect width="29" height="55" rx="3" fill="#D9E8DF"/><path d="M8 12h13" stroke="#829487"/></g><rect x="165" y="25" width="36" height="51" rx="4" fill="#E9E6DC"/>
+ <rect x="23" y="93" width="37" height="39" rx="5" fill="#E9E6DC"/><rect x="66" y="85" width="30" height="47" rx="5" fill="#C6DCCE"/><rect x="102" y="91" width="98" height="14" rx="4" fill="#F4F7F5"/><rect x="108" y="109" width="91" height="22" rx="4" fill="#D9E8DF"/>
+ <rect x="20" y="145" width="185" height="28" rx="7" fill="#D9E8DF"/><circle cx="35" cy="159" r="3" fill="#6F9B81"/><path d="M49 159h24M163 159h28" stroke="#829487"/></g>
+ <g transform="translate(30 91) rotate(-9 46 44)"><path d="M2 9Q29 1 48 13Q67 1 94 9v83Q69 84 48 95Q27 84 2 92z" fill="#fff"/><path d="M48 13v82M14 28l24 1M14 39l24 1M60 29l22-1M60 40l22-1" stroke="#829487"/></g>
+ <g transform="translate(362 91)"><path d="M4 58V40C4-5 84-5 84 40v18" stroke-width="8"/><rect x="0" y="44" width="20" height="44" rx="9" fill="#fff"/><rect x="68" y="44" width="20" height="44" rx="9" fill="#fff"/><path d="M20 54v24M68 54v24" stroke="#829487"/></g>
+</g>
+</svg>
