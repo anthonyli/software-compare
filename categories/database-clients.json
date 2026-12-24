@@ -1103,6 +1103,112 @@
         "https://www.sqlprostudio.com/press",
         "https://www.sqlprostudio.com/"
       ]
+    },
+    {
+      "platforms": [
+        "Web"
+      ],
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "prices": [],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "id": "sqlite-web",
+      "name": "sqlite-web",
+      "official_url": "https://github.com/coleifer/sqlite-web",
+      "github_url": "https://github.com/coleifer/sqlite-web",
+      "license": "MIT",
+      "price_summary": "MIT 开源自建工具免费；服务器、网络等自备资源另计。",
+      "summary": "Python 构建的 SQLite 浏览器界面，可管理数据库文件、执行查询、编辑表结构和数据。",
+      "free_tier_limits": "可通过 Python 或 Docker 在自有环境运行，浏览器连接本地或自建服务，并非厂商托管库。默认本机回环监听；启用密码保护须显式开启密码选项，仅设置密码环境变量不等于启用鉴权。支持只读打开；运行时上传或加载服务端文件需明确启用。不要暴露未鉴权的数据库服务，远程访问应配置访问控制与加密传输；共享密码不等同细粒度角色权限。Python 最低版本未核实。",
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": "浏览器编辑、执行 SQL，查看查询结果。"
+        },
+        "data_edit": {
+          "value": "yes",
+          "note": "支持插入、更新和删除行及调整表结构；只读连接限制写入。"
+        },
+        "multi_engine": {
+          "value": "no",
+          "note": "可同时载入多个 SQLite 文件，但不是多种数据库引擎。"
+        },
+        "import_export": {
+          "value": "yes",
+          "note": "支持表数据 CSV/JSON 导入导出及查询结果导出。"
+        }
+      },
+      "github_stars": 4200,
+      "latest_release": "0.8.2",
+      "latest_release_date": "2026-09-28 03:23",
+      "latest_release_date_note": "PyPI 包上传时间 2026-09-27T19:23:58Z，已转换为 Asia/Shanghai；无 GitHub Release。",
+      "last_push_at": "2026-12-07 00:32",
+      "source_repo_url": "https://github.com/coleifer/sqlite-web",
+      "source_repo_label": "GitHub",
+      "sources": [
+        "https://github.com/coleifer/sqlite-web/blob/0.8.2/LICENSE",
+        "https://github.com/coleifer/sqlite-web/blob/0.8.2/README.md",
+        "https://github.com/coleifer/sqlite-web/blob/0.8.2/sqlite_web/sqlite_web.py",
+        "https://pypi.org/project/sqlite-web/0.8.2/"
+      ]
+    },
+    {
+      "platforms": [
+        "Web"
+      ],
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "prices": [],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "id": "datasette",
+      "name": "Datasette",
+      "official_url": "https://datasette.io/",
+      "github_url": "https://github.com/simonw/datasette",
+      "license": "Apache-2.0",
+      "price_summary": "Apache-2.0 自建软件免费；远程托管、第三方服务和插件等资源另计。",
+      "summary": "用于探索并发布 SQLite 数据的浏览器工具，提供筛选、分面、全文搜索、SQL 查询及 JSON API，不是传统表格编辑器。",
+      "free_tier_limits": "稳定版 0.65.7 需要 Python 3.10+，支持本地运行或自建服务；官网另列 Mac 桌面封装，但不将其版本与服务端版本等同。默认不要求身份验证；需要限制实例、数据库、表、下载及任意 SQL 的访问，查询和参数可能出现在 URL 中，勿直接发布敏感库。普通查询只读不等于所有配置都禁止写入。1.0 alpha 的功能不纳入此稳定版比较。",
+      "features": {
+        "sql": {
+          "value": "yes",
+          "note": "支持浏览器只读 SQL 查询、命名参数及可复用预设查询。"
+        },
+        "data_edit": {
+          "value": "partial",
+          "note": "稳定版普通 SQL 编辑器只读；管理员可配置可写预设查询或插件，不是通用表格内编辑。"
+        },
+        "multi_engine": {
+          "value": "no",
+          "note": "支持 SQLite 文件及跨 SQLite 数据库查询，不支持通用多引擎连接。"
+        },
+        "import_export": {
+          "value": "partial",
+          "note": "表和查询结果支持 CSV、JSON；流式全量 CSV 默认 100 MB 上限，可调整或禁用，不是付费限制。导入数据通常用外部工具或插件准备 SQLite 文件。"
+        }
+      },
+      "github_stars": 11851,
+      "latest_release": "0.65.7",
+      "latest_release_date": "2026-12-08 11:34",
+      "latest_release_date_note": "GitHub published_at 2026-12-08T03:34:43Z，已转换为 Asia/Shanghai",
+      "last_push_at": "2026-12-24 09:11",
+      "source_repo_url": "https://github.com/simonw/datasette",
+      "source_repo_label": "GitHub",
+      "sources": [
+        "https://github.com/simonw/datasette/blob/0.65.7/LICENSE",
+        "https://github.com/simonw/datasette/blob/0.65.7/setup.py",
+        "https://github.com/simonw/datasette/releases/tag/0.65.7",
+        "https://pypi.org/project/datasette/0.65.7/",
+        "https://docs.datasette.io/en/stable/installation.html",
+        "https://docs.datasette.io/en/stable/sql_queries.html",
+        "https://docs.datasette.io/en/stable/authentication.html",
+        "https://docs.datasette.io/en/stable/csv_export.html"
+      ]
     }
   ]
 }
