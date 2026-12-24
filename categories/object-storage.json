@@ -53,7 +53,7 @@
       "features": {
         "s3_compat": {
           "value": "partial",
-          "note": "可使用 S3 兼容 SDK，但部分 AWS S3 操作及参数未实现。"
+          "note": "可使用 S3 兼容 SDK，但部分 AWS S3 操作及参数未实现。Cloudflare 官方提供 rclone 接入文档，可使用获授权的 R2 凭据上传和下载对象；免费客户端不免除 R2 存储和请求费用。"
         },
         "included_storage": {
           "value": "yes",
@@ -77,7 +77,8 @@
         "https://developers.cloudflare.com/r2/get-started/",
         "https://developers.cloudflare.com/r2/api/s3/api/",
         "https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/",
-        "https://developers.cloudflare.com/changelog/post/2026-11-25-activate-pay-as-you-go-cli-mcp/"
+        "https://developers.cloudflare.com/changelog/post/2026-11-25-activate-pay-as-you-go-cli-mcp/",
+        "https://developers.cloudflare.com/r2/examples/rclone/"
       ]
     },
     {
