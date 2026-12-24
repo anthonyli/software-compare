@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Original illustration for Compare / 软件对比. No third-party marks. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none" role="img" aria-hidden="true">
+  <rect width="480" height="260" fill="#E4F0EE"/>
+  <rect width="480" height="260" fill="url(#wash-ai-agent-observability)" opacity="0.85"/>
+  <defs>
+    <linearGradient id="wash-ai-agent-observability" x1="0" y1="0" x2="480" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F9F6" stop-opacity="0"/>
+      <stop offset="1" stop-color="#BEDBD4" stop-opacity="0.35"/>
+    </linearGradient>
+    <filter id="soft-ai-agent-observability" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#111111" flood-opacity="0.10"/>
+    </filter>
+    <pattern id="dots-ai-agent-observability" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="translate(18,16)">
+      <circle cx="1.2" cy="1.2" r="1.05" fill="#111111" opacity="0.35"/>
+    </pattern>
+  </defs>
+  <ellipse cx="40" cy="210" rx="70" ry="45" fill="#FFFFFF" opacity="0.35"/>
+  <ellipse cx="440" cy="36" rx="70" ry="48" fill="#FFFFFF" opacity="0.35"/>
+  <rect width="480" height="260" fill="url(#dots-ai-agent-observability)" opacity="0.45"/>
+  <g filter="url(#soft-ai-agent-observability)">
+    <rect x="95" y="39" width="258" height="180" rx="20" fill="#FFFFFF"/>
+    <rect x="114" y="56" width="220" height="27" rx="8" fill="#DEEBE8"/>
+    <circle cx="127" cy="69.5" r="3.5" fill="#111111"/>
+    <circle cx="138" cy="69.5" r="3.5" fill="#111111"/>
+    <circle cx="149" cy="69.5" r="3.5" fill="#111111"/>
+    <rect x="114" y="94" width="220" height="107" rx="11" fill="#E9F4F1"/>
+    <path d="M143 147h37m0 0v-31h41m-41 31v33h41m0-64h32m-32 64h32m0-64v27h30" stroke="#111111" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="143" cy="147" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="3.5"/>
+    <circle cx="221" cy="116" r="9" fill="#FFFFFF" stroke="#111111" stroke-width="3.5"/>
+    <circle cx="221" cy="180" r="9" fill="#FFFFFF" stroke="#111111" stroke-width="3.5"/>
+    <circle cx="283" cy="143" r="9" fill="#FFFFFF" stroke="#111111" stroke-width="3.5"/>
+    <g transform="rotate(6 344 174)">
+      <rect x="288" y="129" width="112" height="94" rx="15" fill="#FFFFFF"/>
+      <rect x="304" y="146" width="80" height="60" rx="9" fill="#EDF6F3"/>
+      <path d="M317 158h54M317 176h32M317 194h44" stroke="#A2C9BC" stroke-width="8" stroke-linecap="round"/>
+      <path d="M317 158h26M317 176h18M317 194h37" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
