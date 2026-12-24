@@ -1,0 +1,76 @@
+---
+import GuideTrail from "../../../components/GuideTrail.astro";
+import Layout from "../../../layouts/Layout.astro";
+import ProductLogo from "../../../components/ProductLogo.astro";
+import { adobeGuidePath, adobeGuideTitle, adobeGuideDescription, adobeWorkflows } from "../../../lib/guide-adobe-workflows";
+import { getCategory } from "../../../lib/load-data";
+
+export function getStaticPaths() {
+  return [undefined, "en"].map(locale => ({ params: { locale } }));
+}
+const en = Astro.params.locale === "en";
+const lang = en ? "en" : "zh";
+const topic = en ? "Adobe workflow alternatives" : "Adobe 工作流替代";
+const workflows = adobeWorkflows.map(workflow => ({
+  ...workflow,
+  choices: workflow.choices.map(choice => {
+    const category = getCategory(choice.category);
+    const product = category?.products.find(p => p.id === choice.id);
+    if (!category || !product) throw new Error(`Unknown Adobe alternative: ${choice.category}/${choice.id}`);
+    return { ...choice, category, product };
+  }),
+}));
+---
+<Layout localized canonicalPath={adobeGuidePath} title={adobeGuideTitle.zh} titleEn={adobeGuideTitle.en}
+  description={adobeGuideDescription.zh} descriptionEn={adobeGuideDescription.en}>
+  <article class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+    <GuideTrail en={en} topic={topic} />
+    <header class="my-7 max-w-4xl">
+      <h1 class="text-balance text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{adobeGuideTitle[lang]}</h1>
+      <p class="mt-4 max-w-3xl leading-relaxed text-ink-soft">
+        {en ? "Start with what you need to make, then check what your collaborators must be able to reopen. These are eight common workflows, not a complete replacement for every Adobe product. Open source does not always mean a free ready-to-run download; see each comparison for platform, license and cost details."
+          : "先确定要完成的工作，再确认合作方需要打开什么文件。这里按八个常见工作流选工具，不是全部 Adobe 产品的一比一替换。开源不等于所有安装包都免费，具体平台、许可和价格请看对应的软件对比。"}
+      </p>
+      <nav aria-label={en ? "Jump to a workflow" : "按工作流跳转"} class="mt-5 grid gap-2 grid-cols-2 sm:grid-cols-4">
+        {workflows.map(w => (
+          <a href={`#${w.key}`} class="rounded-lg border border-line-strong bg-cream px-3 py-3 text-sm hover:border-ink">
+            <span class="block font-semibold">{w.adobe}</span>
+            <span class="text-xs leading-snug text-muted">{w.task[lang]}</span>
+          </a>
+        ))}
+      </nav>
+    </header>
+    <div class="mb-6 rounded-xl border border-line bg-cream p-4 sm:p-5">
+      <h2 class="font-bold">{en ? "Before moving your real project" : "迁移真实工程前，先做一次小测试"}</h2>
+      <p class="mt-2 text-sm leading-relaxed text-ink-soft">{en
+        ? "Retain the original project, linked assets and a reference export. Test a representative copy and get the recipient to reopen it. Open-source licenses do not automatically cover fonts, plug-ins or third-party content."
+        : "保留原工程、链接素材与参考成品；复制一个有代表性的小样验证，并请合作方实际打开。开源软件许可证不自动覆盖字体、插件或第三方素材。"}</p>
+    </div>
+    <div class="divide-y divide-line rounded-2xl border border-line bg-cream px-4 sm:px-7">
+      {workflows.map(w => (
+        <section id={w.key} data-adobe-workflow={w.key} class="scroll-mt-24 py-7">
+          <h2 class="text-xl font-bold leading-snug">{w.adobe} · {w.task[lang]}</h2>
+          <div class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {w.choices.map(({ product, category, role }) => (
+              <div class="min-w-0 rounded-lg border border-line p-3">
+                <a href={product.href} data-adobe-product class="flex items-center gap-2 font-semibold hover:underline">
+                  <ProductLogo id={product.id} size={28} /><span class="min-w-0 break-words">{product.name}</span>
+                </a>
+                <p class="mt-2 text-sm leading-snug text-ink-soft">{role[lang]}</p>
+                <a href={category.href} data-adobe-category class="prose-link mt-2 inline-block text-xs">{en ? "Compare this category" : "对比该分类"} →</a>
+              </div>
+            ))}
+          </div>
+          <p class="mt-4 border-l-2 border-line-strong pl-3 text-sm leading-relaxed text-ink-soft">
+            <strong>{en ? "Migration check: " : "迁移验证："}</strong>{w.check[lang]}
+          </p>
+          <div class="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
+            {w.sources.map(({href, label}) => <a href={href} data-adobe-source class="prose-link" target="_blank" rel="noopener noreferrer">{label[lang]} ↗</a>)}
+          </div>
+        </section>
+      ))}
+    </div>
+    <p class="mt-5 text-sm leading-relaxed text-muted">{en ? "Documentation checked December 24, 2026. These are migration checks to perform, not results from testing format round trips." : "资料核对于 2026 年 12 月 24 日。以上为建议自测的迁移步骤，不代表已实测格式往返。"}</p>
+    <p class="mt-6 text-center"><a href={(en ? "/en" : "") + "/free-alternatives/"} class="prose-link font-semibold">{en ? "All free alternatives guides" : "查看全部免费替代指南"} →</a></p>
+  </article>
+</Layout>
