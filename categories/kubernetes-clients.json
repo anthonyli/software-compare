@@ -1,0 +1,512 @@
+{
+  "category_slug": "kubernetes-clients",
+  "category_name_zh": "Kubernetes 集群客户端",
+  "collected_at": "2026-12-24",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较连接已有 Kubernetes 集群的运维客户端，不含创建或托管集群的费用。多上下文切换与多集群同时聚合不同；指标依赖集群数据源。资源编辑、命令执行和端口转发受集群授权控制，客户端只读模式不是 RBAC 替代。谨慎管理 kubeconfig、第三方插件、AI 集成和敏感日志，勿把功能声明当作真实集群测试。",
+  "features": [
+    {
+      "key": "desktop_gui",
+      "label": "桌面图形界面"
+    },
+    {
+      "key": "terminal_ui",
+      "label": "终端交互界面"
+    },
+    {
+      "key": "in_cluster_web",
+      "label": "集群内 Web 界面"
+    },
+    {
+      "key": "multi_context",
+      "label": "多集群与上下文"
+    },
+    {
+      "key": "manifest_edit",
+      "label": "资源与 YAML 编辑"
+    },
+    {
+      "key": "logs_metrics",
+      "label": "日志与资源指标"
+    },
+    {
+      "key": "exec_forward",
+      "label": "容器终端与端口转发"
+    },
+    {
+      "key": "helm_manage",
+      "label": "Helm 管理"
+    },
+    {
+      "key": "gitops",
+      "label": "GitOps 集成"
+    },
+    {
+      "key": "extensions",
+      "label": "插件与扩展"
+    }
+  ],
+  "products": [
+    {
+      "id": "k9s",
+      "name": "K9s",
+      "official_url": "https://k9scli.io/",
+      "github_url": "https://github.com/derailed/k9s",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "跨平台开源 Kubernetes 终端界面，实时浏览和管理集群资源，适合键盘操作及远程终端。",
+      "price_summary": "Apache-2.0 开源终端客户端免费，无软件席位或调用配额。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "无需购买软件许可，集群运行成本另计。"
+        }
+      ],
+      "free_tier_limits": "v0.60.0 Apache-2.0，跨平台二进制与容器使用方式，用户自备 kubeconfig 和集群访问权限，无 SaaS 软件许可或请求配额。基于已有 Kubernetes API；支持只读模式、编辑资源、日志和容器终端，启用指标需集群提供相应数据。可自定义插件与上下文快捷键，外部命令以用户环境运行，并不自动保证安全。不是原生桌面 GUI 或集群内用户 Web 控制台；多上下文选择不代表所有集群的统一实时聚合。官方说明有本地日志，未确认所有遥测行为；网络访问取决于所连接集群、插件与安装更新渠道。",
+      "github_stars": 35329,
+      "latest_release": "v0.60.0",
+      "latest_release_date": "2026-12-07 01:24",
+      "latest_release_date_note": "GitHub published_at 2026-12-06T17:24:13Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "desktop_gui": {
+          "value": "no",
+          "note": "以终端界面为主。"
+        },
+        "terminal_ui": {
+          "value": "yes",
+          "note": "原生终端全屏交互与键盘指令。"
+        },
+        "in_cluster_web": {
+          "value": "no",
+          "note": "核心是终端客户端，容器运行方式不等同浏览器控制台。"
+        },
+        "multi_context": {
+          "value": "yes",
+          "note": "按 kubeconfig 切换上下文；非统一跨集群聚合视图。"
+        },
+        "manifest_edit": {
+          "value": "yes",
+          "note": "集群资源查看和编辑，外部编辑器可配置。"
+        },
+        "logs_metrics": {
+          "value": "yes",
+          "note": "实时 Pod 日志与资源指标，取决于集群。"
+        },
+        "exec_forward": {
+          "value": "yes",
+          "note": "容器终端和端口转发。"
+        },
+        "helm_manage": {
+          "value": "partial",
+          "note": "Helm 资源可查看；完整 Chart 安装管理能力未确认。"
+        },
+        "gitops": {
+          "value": "unknown",
+          "note": "可以自行定义命令插件；专门 GitOps 操作范围未确认。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "YAML 配置插件、快捷键和自定义命令。"
+        }
+      },
+      "sources": [
+        "https://github.com/derailed/k9s",
+        "https://github.com/derailed/k9s/blob/v0.60.0/LICENSE",
+        "https://github.com/derailed/k9s/blob/v0.60.0/README.md",
+        "https://github.com/derailed/k9s/releases/tag/v0.60.0",
+        "https://k9scli.io/",
+        "https://k9scli.io/topics/plugins/",
+        "https://k9scli.io/topics/"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "headlamp",
+      "name": "Headlamp",
+      "official_url": "https://headlamp.dev/",
+      "github_url": "https://github.com/kubernetes-sigs/headlamp",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "Kubernetes SIG UI 的可扩展资源控制台，支持桌面运行或集群内 Web，并按用户 RBAC 显示操作。",
+      "price_summary": "Apache-2.0 开源免费，无软件席位或集群配额，外部插件与基础设施另计。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "桌面或自建 Web，使用已有集群授权。"
+        }
+      ],
+      "free_tier_limits": "v0.47.0 为稳定应用版，独立 Helm chart 编号与应用版本需区分，Apache-2.0。Windows、macOS、Linux 桌面或集群内 Web；本地读取 kubeconfig，集群内通过配置的 Kubernetes 身份授权，RBAC 决定资源与行动。官方桌面安装说明提醒迁移至 SIG UI 后部分发行签名仍在处理，Windows 版本签名可能触发系统拦截，应核对下载渠道和当版签名，不建议绕开系统保护。资源指标需要集群数据，Argo CD GitOps 需要对应插件和控制器；集群内 Helm 管理依部署配置和权限。官方后端 OpenTelemetry 跟踪与 Prometheus 指标默认关闭，可按需指定导出位置；不是所有插件或发版升级都零网络。",
+      "github_stars": 7817,
+      "latest_release": "v0.47.0",
+      "latest_release_date": "2026-12-22 07:10",
+      "latest_release_date_note": "GitHub published_at 2026-12-21T23:10:52Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "desktop_gui": {
+          "value": "yes",
+          "note": "支持三大桌面平台。"
+        },
+        "terminal_ui": {
+          "value": "no",
+          "note": "产品为图形界面，容器内终端不等同主程序 TUI。"
+        },
+        "in_cluster_web": {
+          "value": "yes",
+          "note": "可在集群内安装 Web 版。"
+        },
+        "multi_context": {
+          "value": "yes",
+          "note": "集群切换器及多集群配置；不是统一跨集群资源聚合保证。"
+        },
+        "manifest_edit": {
+          "value": "yes",
+          "note": "按 Kubernetes RBAC 查看、创建、更新和删除资源。"
+        },
+        "logs_metrics": {
+          "value": "yes",
+          "note": "资源事件、容器日志与集群指标。"
+        },
+        "exec_forward": {
+          "value": "yes",
+          "note": "容器终端和端口转发按权限。"
+        },
+        "helm_manage": {
+          "value": "yes",
+          "note": "后端 Helm 安装及升级接口，需启用配置和权限。"
+        },
+        "gitops": {
+          "value": "partial",
+          "note": "Argo CD 插件提供同步、刷新及回滚。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "插件目录与可自建扩展。"
+        }
+      },
+      "sources": [
+        "https://headlamp.dev/docs/latest/faq/",
+        "https://headlamp.dev/docs/latest/installation/desktop/",
+        "https://headlamp.dev/docs/latest/installation/in-cluster/",
+        "https://headlamp.dev/docs/latest/development/backend/",
+        "https://headlamp.dev/docs/latest/development/telemetry/",
+        "https://headlamp.dev/blog/2026/09/22/argocd-plugin-for-headlamp/",
+        "https://github.com/kubernetes-sigs/headlamp/blob/v0.47.0/LICENSE",
+        "https://github.com/kubernetes-sigs/headlamp/releases/tag/v0.47.0",
+        "https://github.com/kubernetes-sigs/headlamp"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "freelens",
+      "name": "Freelens",
+      "official_url": "https://github.com/freelensapp/freelens",
+      "github_url": "https://github.com/freelensapp/freelens",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "从 Open Lens 核心延续的独立开源 Kubernetes 桌面 IDE，而非商业 Lens Desktop。",
+      "price_summary": "MIT 开源桌面 IDE 免费，无软件订阅或节点额度。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自备集群、配置和网络，不需要商业 Lens 订阅。"
+        }
+      ],
+      "free_tier_limits": "v2.2.0 公开仓库 MIT，独立维护 Open Lens 分支，不是商业 Lens Personal 或 Pro。Windows、macOS、Linux，默认使用本地 kubeconfig、随附 kubectl 和 Helm 工具，支持集群资源、终端及可扩展界面。2.2.0 发布记录新增应用内扩展 marketplace、不同集群窗体颜色，旧扩展可能需要适配 2.x 扩展接口。源码许可不代表所有第三方插件或二进制签名一致；未确认所有遥测设置或 Mac 本版本公证状态，集群 API、扩展市场和更新渠道仍可能联网。",
+      "github_stars": 5959,
+      "latest_release": "v2.2.0",
+      "latest_release_date": "2026-12-21 22:06",
+      "latest_release_date_note": "GitHub published_at 2026-12-21T14:06:14Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "desktop_gui": {
+          "value": "yes",
+          "note": "独立桌面 GUI。"
+        },
+        "terminal_ui": {
+          "value": "no",
+          "note": "内置终端并非整个客户端的终端 UI。"
+        },
+        "in_cluster_web": {
+          "value": "no",
+          "note": "官方定位桌面应用。"
+        },
+        "multi_context": {
+          "value": "yes",
+          "note": "多集群与本地 kubeconfig；聚合范围未核实。"
+        },
+        "manifest_edit": {
+          "value": "yes",
+          "note": "资源图形化浏览与编辑。"
+        },
+        "logs_metrics": {
+          "value": "yes",
+          "note": "资源状态、日志及集群指标；依集群提供。"
+        },
+        "exec_forward": {
+          "value": "partial",
+          "note": "内置节点及 Pod 终端，完整端口转发范围需按版本核实。"
+        },
+        "helm_manage": {
+          "value": "yes",
+          "note": "内置 Helm 工具与 Helm 资源界面。"
+        },
+        "gitops": {
+          "value": "unknown",
+          "note": "未确认核心内置 Argo CD 或 Flux 管理。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "2.2.0 应用内扩展 marketplace 和独立插件。"
+        }
+      },
+      "sources": [
+        "https://github.com/freelensapp/freelens",
+        "https://github.com/freelensapp/freelens/blob/v2.2.0/LICENSE",
+        "https://github.com/freelensapp/freelens/blob/v2.2.0/README.md",
+        "https://github.com/freelensapp/freelens/releases/tag/v2.2.0",
+        "https://github.com/freelensapp",
+        "https://github.com/freelensapp/freelens-node-pod-menu",
+        "https://github.com/freelensapp/freelens-snap"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "lens-k8s-ide",
+      "name": "Lens K8S IDE",
+      "official_url": "https://lenshq.io/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "免费增值",
+      "summary": "商业 Kubernetes 桌面 IDE，多集群、资源、日志与 Helm，付费提供 AI、MCP、GitOps、治理能力。",
+      "price_summary": "Personal 符合条件免费；Plus US$300/年、Pro US$300/席位/年、Enterprise US$600/席位/年，另有月付。",
+      "prices": [
+        {
+          "plan": "Personal",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "个人或符合组织资格；账号在线激活。"
+        },
+        {
+          "plan": "Plus",
+          "price": "300",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付预付；月付 US$30。"
+        },
+        {
+          "plan": "Pro",
+          "price": "300",
+          "currency": "USD",
+          "period": "year",
+          "note": "每席位年付预付；月付 US$30/席位。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "600",
+          "currency": "USD",
+          "period": "year",
+          "note": "每席位年付预付；月付 US$60/席位。"
+        }
+      ],
+      "free_tier_limits": "商业 Lens K8S IDE 不是 MIT Open Lens 核心；官网 Personal 免费供学生、爱好者和小组织工程师，组织年收入或融资超过 US$10M 需付费，最多 30 天评估例外。免费是否绑卡未确认；常规首次需 Lens ID 在线激活。Plus US$300/年或 US$30/月；Pro US$300/席位/年或 US$30/席位/月；Enterprise US$600/席位/年或 US$60/席位/月。Personal 包含多集群、资源查看与基本编辑、Helm、日志、终端、转发；Plus/Pro/Enterprise 增加高级编辑、扩展、GitOps、Ask AI 与内置 MCP，外部模型费用不包含在软件免费额度承诺中。团队共享集群仅 Pro/Enterprise，Enterprise 独有离线许可激活和隔离模式、SAML/OIDC、SCIM、审计。官方 Cloud 说明本机直连集群 API；账户与许可元数据存 EU，使用 Spaces 共享时经所选 EU/US 中继，声称不存储集群负载。可关闭遥测、调查及自动错误报告，不能因此保证第三方 AI、扩展或云集成不传输数据。",
+      "github_stars": null,
+      "latest_release": "2026.12.180832-latest",
+      "latest_release_date": "2026-12-18",
+      "latest_release_date_note": "官方发行说明日期，未公布具体时间。",
+      "maintenance_status": "活跃",
+      "features": {
+        "desktop_gui": {
+          "value": "yes",
+          "note": "三个主要桌面平台。"
+        },
+        "terminal_ui": {
+          "value": "no",
+          "note": "Smart Terminal 为桌面内嵌终端。"
+        },
+        "in_cluster_web": {
+          "value": "no",
+          "note": "Standalone 桌面客户端，团队中继不等同 Web 控制台。"
+        },
+        "multi_context": {
+          "value": "yes",
+          "note": "免费支持多集群本地配置。"
+        },
+        "manifest_edit": {
+          "value": "yes",
+          "note": "基本资源编辑免费，高级编辑付费。"
+        },
+        "logs_metrics": {
+          "value": "yes",
+          "note": "免费日志和指标可视化。"
+        },
+        "exec_forward": {
+          "value": "yes",
+          "note": "Smart Terminal 和 Pod 端口转发。"
+        },
+        "helm_manage": {
+          "value": "yes",
+          "note": "免费 Helm Chart 部署及管理。"
+        },
+        "gitops": {
+          "value": "paid",
+          "note": "Flux、Argo CD 集成为 Plus 及组织付费档。"
+        },
+        "extensions": {
+          "value": "paid",
+          "note": "Lens Extensions、Ask AI 与 MCP 为付费功能。"
+        }
+      },
+      "sources": [
+        "https://lenshq.io/pricing/",
+        "https://lenshq.io/pricing/?plan-type=organizations",
+        "https://lenshq.io/legal/tos/",
+        "https://lenshq.io/legal/lens-privacy-policy/",
+        "https://docs.lenshq.io/k8slens/getting-started/activate-lens-desktop/",
+        "https://docs.lenshq.io/k8slens/getting-started/install-lens/",
+        "https://docs.lenshq.io/k8slens/using-lens/preferences/",
+        "https://docs.lenshq.io/k8slens/lens-teamwork/lens-cloud/",
+        "https://docs.lenshq.io/release-notes/lens-k8s-ide/lens-2026-12-180832/"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "aptakube",
+      "name": "Aptakube",
+      "official_url": "https://aptakube.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "免费增值",
+      "summary": "专注同时多集群资源、聚合日志、指标与快速操作的跨平台 Kubernetes 桌面客户端。",
+      "price_summary": "最多 5 节点的集群全功能免费；Personal US$79/年，Team US$59/席位/年，最少 3 席位 US$177/年。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "最多 5 节点的集群不限时间，无需密钥；大集群可试用 15 天。"
+        },
+        {
+          "plan": "Personal",
+          "price": "79",
+          "currency": "USD",
+          "period": "year",
+          "note": "单用户两台设备；月付 US$9。"
+        },
+        {
+          "plan": "Team",
+          "price": "59",
+          "currency": "USD",
+          "period": "year",
+          "note": "每席位一台设备，至少三席位；月付 US$7/席位。"
+        }
+      ],
+      "free_tier_limits": "专有 EULA，公开 GitHub issue 仓库不是应用源码。官方当前对最多 5 节点的集群不限时、全功能免费且无需许可密钥；大集群免费试用 15 天，期满需订阅。试用绑卡未确认，14 天退款保证不是试用周期。Personal 年付 US$79 或月付 US$9，1 用户 2 设备；Team 年付 US$59/席位或月付 US$7/席位，最少 3 席位即 US$177/年或 US$21/月，1 设备/席位，支持 SSO 许可管理；税费另计。FAQ 称取消后密钥到当前账期末有效，EULA 订阅取消条款表述为访问立即终止，具体到期以许可合同为准；现行价页不提供永久新购保证。客户端直连已有集群，官方隐私政策称无集群数据云功能，但更新、许可证验证和试用激活会传 App 版本、OS、设备 ID 和名称；不能视为完全离线。Helm 升级/回滚依赖本地 Helm CLI；只读和变更保护是客户端规则，不替代集群授权。",
+      "github_stars": null,
+      "latest_release": "v1.23.2",
+      "latest_release_date": "2026-12-09",
+      "latest_release_date_note": "官方发行说明日期，未公布具体时间。",
+      "maintenance_status": "活跃",
+      "features": {
+        "desktop_gui": {
+          "value": "yes",
+          "note": "macOS、Windows、Linux 原生桌面应用。"
+        },
+        "terminal_ui": {
+          "value": "no",
+          "note": "提供内嵌终端但非主程序 TUI。"
+        },
+        "in_cluster_web": {
+          "value": "no",
+          "note": "无需安装集群端组件，产品为桌面应用。"
+        },
+        "multi_context": {
+          "value": "yes",
+          "note": "同时连接多个集群，资源和日志聚合、工作区。"
+        },
+        "manifest_edit": {
+          "value": "yes",
+          "note": "YAML 编辑、资源差异及变更保护。"
+        },
+        "logs_metrics": {
+          "value": "yes",
+          "note": "聚合日志、Pod 和节点指标，依赖集群源。"
+        },
+        "exec_forward": {
+          "value": "yes",
+          "note": "容器终端和端口转发。"
+        },
+        "helm_manage": {
+          "value": "partial",
+          "note": "查看、升级和回滚 Release，调用本地 Helm；新 Chart 安装未确认。"
+        },
+        "gitops": {
+          "value": "yes",
+          "note": "Argo CD 和 Flux 集成。"
+        },
+        "extensions": {
+          "value": "partial",
+          "note": "有上下文扩展；未确认通用社区插件市场。"
+        }
+      },
+      "sources": [
+        "https://aptakube.com/pricing",
+        "https://aptakube.com/legal/eula",
+        "https://aptakube.com/legal/privacy",
+        "https://aptakube.com/changelog",
+        "https://aptakube.com/blog/aptakube-1.6",
+        "https://aptakube.com/multi-cluster",
+        "https://aptakube.com/docs/context-extension",
+        "https://aptakube.com/"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    }
+  ]
+}
