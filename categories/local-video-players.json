@@ -1,0 +1,642 @@
+{
+  "category_slug": "local-video-players",
+  "category_name_zh": "本地视频播放器与影视库管理",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较自有或获授权视频的播放与管理，不是影视内容供应、流媒体订阅或转码编辑工具。硬件加速、HDR、杜比视界、空间音频、光盘及字幕受系统、构建、媒体和输出设备限制；不保证播放受 DRM 保护的内容，也不提供绕过保护的方法。",
+  "features": [
+    {
+      "key": "offline",
+      "label": "本地离线播放"
+    },
+    {
+      "key": "formats",
+      "label": "多格式及音轨"
+    },
+    {
+      "key": "subtitles",
+      "label": "外部字幕与同步"
+    },
+    {
+      "key": "hardware",
+      "label": "硬件解码"
+    },
+    {
+      "key": "hdr",
+      "label": "HDR 和色彩管理"
+    },
+    {
+      "key": "network",
+      "label": "局域网及网络播放"
+    },
+    {
+      "key": "library",
+      "label": "影视库与元数据"
+    },
+    {
+      "key": "resume",
+      "label": "进度恢复"
+    },
+    {
+      "key": "pip",
+      "label": "画中画或浮动播放"
+    },
+    {
+      "key": "extensions",
+      "label": "脚本和扩展"
+    },
+    {
+      "key": "privacy",
+      "label": "本地与联网隐私"
+    }
+  ],
+  "products": [
+    {
+      "id": "vlc",
+      "name": "VLC media player",
+      "official_url": "https://www.videolan.org/vlc/",
+      "github_url": "https://github.com/videolan/vlc",
+      "license": "GPL-2.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "iOS",
+        "Android"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "跨平台免费开源播放器，支持大量音视频格式、字幕、网络媒体和简单转码。",
+      "price_summary": "免费，无订阅；播放器和 libVLC/第三方组件许可不同。",
+      "free_tier_limits": "桌面 3.0.24 官方分发目录日期为 2026-09-22，非 GitHub Release 发布日期。官方源在 VideoLAN GitLab，GitHub 为镜像。VLC 应用 GPL-2.0-or-later，部分构建含 GPLv3 依赖，libVLC 通常 LGPL-2.1-or-later；移动端独立版本和平台功能。支持本地容器/多音轨、外部字幕与偏移、网络媒体、可选 GPU 解码、播放控制及简单转换。HDR 必须有兼容解码器、渲染和设备；DVD/BluRay 能力依合法可播放介质和构建而异。官网称无广告、追踪，但网络媒体、更新和元数据功能本身可以联网。不把播放能力当专业编辑或影视库管理。",
+      "prices": [
+        {
+          "plan": "VLC",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源，组件许可独立。"
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "本地文件；桌面和移动端能力不同。"
+        },
+        "formats": {
+          "value": "yes",
+          "note": "多格式、多音轨，取决编解码器。"
+        },
+        "subtitles": {
+          "value": "yes",
+          "note": "外部字幕、字幕偏移。"
+        },
+        "hardware": {
+          "value": "yes",
+          "note": "可配置硬解，依硬件/系统。"
+        },
+        "hdr": {
+          "value": "partial",
+          "note": "HDR 依渲染和输出设备。"
+        },
+        "network": {
+          "value": "yes",
+          "note": "网络流和局域网文件。"
+        },
+        "library": {
+          "value": "partial",
+          "note": "播放列表/媒体库，不等于海报墙影视库。"
+        },
+        "resume": {
+          "value": "partial",
+          "note": "桌面恢复播放选项，平台设置不同。"
+        },
+        "pip": {
+          "value": "partial",
+          "note": "窗口置顶；系统 PiP 依平台。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "Lua 扩展和 libVLC API。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "官方无追踪声明；联网功能和更新另算。"
+        }
+      },
+      "sources": [
+        "https://www.videolan.org/vlc/",
+        "https://github.com/videolan/vlc",
+        "https://code.videolan.org/videolan/vlc",
+        "https://github.com/videolan/vlc/blob/master/README.md",
+        "https://download.videolan.org/videolan/vlc/3.0.24/",
+        "https://docs.videolan.me/vlc-user/en/lore/vlc/about.html",
+        "https://docs.videolan.me/vlc-user/desktop/3.0/en/basic/subtitles.html",
+        "https://docs.videolan.me/vlc-user/desktop/3.0/en/basic/video.html",
+        "https://docs.videolan.me/vlc-user/en/support/faq/faqwindows.html"
+      ],
+      "github_stars": 20935,
+      "latest_release": "3.0.24 (desktop)",
+      "latest_release_date": "2026-09-22",
+      "latest_release_date_note": "官方目录日期，精确发布时间未提供；GitHub 为镜像。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25",
+      "source_url": "https://code.videolan.org/videolan/vlc",
+      "source_host_note": "官方仓库在 code.videolan.org，GitHub videolan/vlc 为官方镜像（仓库说明：Code here: https://code.videolan.org/videolan/vlc）。"
+    },
+    {
+      "id": "mpv",
+      "name": "mpv",
+      "official_url": "https://mpv.io/",
+      "github_url": "https://github.com/mpv-player/mpv",
+      "license": "GPL-2.0-or-later; optional LGPL-2.1-or-later build",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "BSD"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "轻量命令行播放器，极简屏幕控制、成熟的渲染链和 Lua/libmpv 扩展。",
+      "price_summary": "免费开源；默认 GPLv2+，特定 LGPL 构建依实际组件。",
+      "free_tier_limits": "v0.42.0；支持本地视频、外部字幕、网络 URL、OpenGL/Vulkan/D3D11、高级缩放、HDR 色调映射和可选硬件解码（非默认硬解）。通过 Lua、libmpv 和配置文件扩展。默认 GPL-2.0-or-later，仅实际去掉 GPL-only 部分的构建可采用 LGPL-2.1-or-later，不是只改一个编译选项就获得许可；依赖可要求 LGPLv3/GPLv3。安装页列第三方构建，官方 CI 资产不保证所有功能一致；0.42.0 macOS 发布资产要求 macOS 15+，不等于源码最低系统要求，Windows full 与较小 Clang 构建功能有差异。Android mpv-android 是独立客户端。光盘和 HDR/杜比视界依具体构建、渲染器和设备。脚本和在线媒体可联网；未独立审计零外连。",
+      "prices": [
+        {
+          "plan": "mpv",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源，组件许可独立。"
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "本地文件。"
+        },
+        "formats": {
+          "value": "yes",
+          "note": "依 FFmpeg 构建和音轨选择。"
+        },
+        "subtitles": {
+          "value": "yes",
+          "note": "外部字幕、同步、ASS。"
+        },
+        "hardware": {
+          "value": "yes",
+          "note": "hwdec 可选，默认不启用硬解。"
+        },
+        "hdr": {
+          "value": "yes",
+          "note": "高级色彩管理和 tone mapping；依渲染输出。"
+        },
+        "network": {
+          "value": "yes",
+          "note": "URL、流媒体协议依构建。"
+        },
+        "library": {
+          "value": "partial",
+          "note": "播放列表；不是海报墙影视库。"
+        },
+        "resume": {
+          "value": "yes",
+          "note": "watch-later 可保存进度。"
+        },
+        "pip": {
+          "value": "partial",
+          "note": "置顶与浮动窗口；系统 PiP 未核实。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "Lua、libmpv API 与配置。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地可用，脚本与在线媒体可以联网。"
+        }
+      },
+      "sources": [
+        "https://mpv.io/",
+        "https://mpv.io/installation/",
+        "https://mpv.io/manual/stable/",
+        "https://github.com/mpv-player/mpv/releases/tag/v0.42.0",
+        "https://github.com/mpv-player/mpv/blob/v0.42.0/Copyright"
+      ],
+      "github_stars": 38750,
+      "latest_release": "0.42.0",
+      "latest_release_date": "2026-11-05 08:56",
+      "latest_release_date_note": "GitHub 2026-11-05T00:56:42Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "iina",
+      "name": "IINA",
+      "official_url": "https://iina.io/",
+      "github_url": "https://github.com/iina/iina",
+      "license": "GPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "macOS"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "原生 macOS 开源播放器，mpv 内核、画中画、手势和插件。",
+      "price_summary": "免费开源，插件权限需单独检查。",
+      "free_tier_limits": "1.5.2 支持 macOS 12+，Intel 与 Apple Silicon 均可使用；更新修复相关解码库安全问题。GPLv3，采用 mpv 播放引擎，支持本地/在线媒体、外部字幕、可调整侧栏和控件、手势、画中画及部分系统的 Live Text。硬解、HDR、格式和在线媒体能力依系统及 mpv 构建。官方称不收集遥测，但插件可访问文件、网络和 MPV API，因此不能将无遥测等同零外连。未核实自建影视海报库，不能把播放列表当完整库。",
+      "prices": [
+        {
+          "plan": "IINA",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源，组件许可独立。"
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "Mac 本地视频。"
+        },
+        "formats": {
+          "value": "yes",
+          "note": "mpv 格式和音轨。"
+        },
+        "subtitles": {
+          "value": "yes",
+          "note": "外部字幕和同步。"
+        },
+        "hardware": {
+          "value": "yes",
+          "note": "mpv 硬解设置。"
+        },
+        "hdr": {
+          "value": "partial",
+          "note": "HDR 依系统及 mpv 渲染。"
+        },
+        "network": {
+          "value": "partial",
+          "note": "在线 URL；完整 NAS 协议未核实。"
+        },
+        "library": {
+          "value": "partial",
+          "note": "播放列表/历史非海报墙库。"
+        },
+        "resume": {
+          "value": "yes",
+          "note": "历史与恢复播放。"
+        },
+        "pip": {
+          "value": "yes",
+          "note": "原生画中画。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "插件、快捷键及 mpv 配置。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "官方无遥测，插件可联网。"
+        }
+      },
+      "sources": [
+        "https://iina.io/",
+        "https://iina.io/download/",
+        "https://github.com/iina/iina/releases/tag/v1.5.2",
+        "https://iina.io/blog/150-release/",
+        "https://iina.io/plugins/"
+      ],
+      "github_stars": 47674,
+      "latest_release": "1.5.2",
+      "latest_release_date": "2026-11-29 12:58",
+      "latest_release_date_note": "GitHub 2026-11-29T04:58:35Z，转换北京时间；官网新闻日期 11-28。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "mpc-be",
+      "name": "MPC-BE",
+      "official_url": "https://github.com/Aleksoid1978/MPC-BE",
+      "github_url": "https://github.com/Aleksoid1978/MPC-BE",
+      "license": "GPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Windows 开源 DirectShow 播放器，内置字幕和多格式解码，支持 MPC Video Renderer。",
+      "price_summary": "免费开源；独立渲染器与第三方过滤器另有许可证。",
+      "free_tier_limits": "1.9.3，Windows 7/8/8.1/10/11，32/64 位及传统 SSE2 构建以下载页为准；GPLv3。内置音视频解码、字幕、DirectShow、D3D11/DXVA 硬解；独立 MPC Video Renderer 为 GPLv3，支持兼容硬件上的 HDR10/HLG 和部分杜比视界类型（5/8.1/8.4），不是所有杜比视界格式均支持。不能把渲染器功能当作播放器在任意系统自动实现。网络更新可使用 GitHub API；完整联网行为未独立审计。",
+      "prices": [
+        {
+          "plan": "MPC-BE",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源，组件许可独立。"
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "本地 Windows 播放。"
+        },
+        "formats": {
+          "value": "yes",
+          "note": "内置过滤器，多音轨与格式。"
+        },
+        "subtitles": {
+          "value": "yes",
+          "note": "字幕及调整。"
+        },
+        "hardware": {
+          "value": "yes",
+          "note": "D3D11/DXVA，依硬件。"
+        },
+        "hdr": {
+          "value": "partial",
+          "note": "MPC Video Renderer 与设备决定；部分 DV。"
+        },
+        "network": {
+          "value": "partial",
+          "note": "可打开网络 URL，完整 NAS 协议未核实。"
+        },
+        "library": {
+          "value": "unknown",
+          "note": "海报墙及集中影视库未核实。"
+        },
+        "resume": {
+          "value": "yes",
+          "note": "保存播放位置设置。"
+        },
+        "pip": {
+          "value": "partial",
+          "note": "窗口置顶；系统 PiP 未核实。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "DirectShow 外部过滤器。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地；联网更新与网络源另算。"
+        }
+      },
+      "sources": [
+        "https://github.com/Aleksoid1978/MPC-BE",
+        "https://github.com/Aleksoid1978/MPC-BE/blob/1.9.3/LICENSE.txt",
+        "https://github.com/Aleksoid1978/MPC-BE/releases/tag/1.9.3",
+        "https://github.com/Aleksoid1978/VideoRenderer"
+      ],
+      "github_stars": 4881,
+      "latest_release": "1.9.3",
+      "latest_release_date": "2026-11-05 11:39",
+      "latest_release_date_note": "GitHub 2026-11-05T03:39:31Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "mpc-hc",
+      "name": "MPC-HC (clsid2)",
+      "official_url": "https://github.com/clsid2/mpc-hc",
+      "github_url": "https://github.com/clsid2/mpc-hc",
+      "license": "GPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "持续维护的 Media Player Classic Home Cinema 分支，内置 LAV Filters，轻量 DirectShow 播放。",
+      "price_summary": "免费开源、自愿捐赠，第三方过滤器单独授权。",
+      "free_tier_limits": "采用 clsid2 自 2017 年起维护的分支，不是无人维护的原版。2.8.7 支持 Windows 7/8/8.1/10/11；GPLv3，包含 LAV Filters 0.83-21、MPC Video Renderer 0.11.2.2671。支持本地/多轨、HEVC/H266/AV1（依解码器）、字幕、历史/进度恢复、播放速度和 DirectShow 外部过滤器。HDR 需要兼容渲染器、系统和设备：内置 MPC Video Renderer 支持部分杜比视界，另装 madVR 不是杜比视界支持。网络 URL 及可选第三方工具可能联网；没有零外连保证。",
+      "prices": [
+        {
+          "plan": "MPC-HC",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源，组件许可独立。"
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "Windows 本地播放。"
+        },
+        "formats": {
+          "value": "yes",
+          "note": "内置 LAV Filters。"
+        },
+        "subtitles": {
+          "value": "yes",
+          "note": "字幕、ASS/libass、WebVTT。"
+        },
+        "hardware": {
+          "value": "yes",
+          "note": "依 LAV 解码器和硬件设置。"
+        },
+        "hdr": {
+          "value": "partial",
+          "note": "MPCVR/另装 madVR，杜比视界支持不同。"
+        },
+        "network": {
+          "value": "partial",
+          "note": "网络 URL，可选外部工具。"
+        },
+        "library": {
+          "value": "partial",
+          "note": "近期文件/播放列表，不等于海报墙。"
+        },
+        "resume": {
+          "value": "yes",
+          "note": "恢复进度、历史记录。"
+        },
+        "pip": {
+          "value": "partial",
+          "note": "置顶；系统 PiP 未核。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "DirectShow 扩展过滤器。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地；外部工具/网络源可能联网。"
+        }
+      },
+      "sources": [
+        "https://github.com/clsid2/mpc-hc",
+        "https://github.com/clsid2/mpc-hc/releases/tag/2.8.7",
+        "https://github.com/clsid2/mpc-hc/blob/2.8.7/Readme.md",
+        "https://github.com/clsid2/mpc-hc/blob/2.8.7/COPYING.txt",
+        "https://github.com/clsid2/mpc-hc/issues/2869"
+      ],
+      "github_stars": 16491,
+      "latest_release": "2.8.7",
+      "latest_release_date": "2026-12-18 06:35",
+      "latest_release_date_note": "GitHub 2026-12-17T22:35:06Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "infuse",
+      "name": "Infuse",
+      "official_url": "https://firecore.com/infuse",
+      "github_url": null,
+      "license": "Proprietary",
+      "open_source": false,
+      "platforms": [
+        "macOS",
+        "iOS",
+        "iPadOS",
+        "tvOS",
+        "visionOS"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Apple 生态原生视频播放器与影视库，可整理本地和 NAS 媒体，并连接 Plex、Jellyfin、Emby。",
+      "price_summary": "免费基础功能；Pro 美国 $1.99/月、$16.99/年或 $99.99 买断；中国大陆 ¥13/月、¥88/年或 ¥698 买断，日本 ¥300/月、¥2,000/年或 ¥15,000 买断。",
+      "free_tier_limits": "iOS/iPadOS 18+、tvOS 18.5+、macOS 15+、visionOS 26+；iOS 8.5.13 官方发布 2026-12-21。免费常见格式、4K HDR/HDR10+ 硬解、局域网/NAS、海报与元数据、画中画；部分编码、杜比视界/高级音频、AirPlay/Google Cast、云盘和跨设备播放历史/进度需 Pro；免费完整编码清单未核实，不能把官网全部格式都归入免费。US 官网价格、CN/JP App Store 标价为各地区快照；试用 7 日，订阅自动续期，按商店取消；买断包含未来主要版本。免费/Pro 均可用 iCloud 同步连接凭据、设置、收藏等，Pro 同步播放历史/进度等，Plex/Emby Connect 不同步；同 iCloud 账号，家庭共享限制按商店地区，Trakt 替代同步最多 10 台设备。iOS/macOS/visionOS 可将网络文件下载，tvOS 远程播放，DLNA 无完整库功能。TrueHD/DTS-HD 可解码 LPCM 最多 7.1/24bit48k，不表示支持完整 TrueHD Atmos 或 DTS:X 直通；支持 E-AC3 Atmos 等，依设备。不能播放受 iTunes DRM 保护的影片。2026-12-21 隐私政策：媒体及观看历史在本地或 iCloud，不上传 Firecore；可选 TMDB/OpenSubtitles/Trakt、Apple 购买校验及 Firebase 崩溃诊断会外联，诊断可关；手动提交日志可能包含文件名/目录/地址，不会称为全程零联网。无需 Firecore 账户。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "常见编码及基础影视库，不是全部格式。"
+        },
+        {
+          "plan": "Pro US monthly",
+          "price": "1.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "美国官网订阅。"
+        },
+        {
+          "plan": "Pro US annual",
+          "price": "16.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "美国官网年付。"
+        },
+        {
+          "plan": "Pro US lifetime",
+          "price": "99.99",
+          "currency": "USD",
+          "period": "once",
+          "note": "包含未来主要版本。"
+        },
+        {
+          "plan": "Pro CN monthly",
+          "price": "13",
+          "currency": "CNY",
+          "period": "month",
+          "note": "中国大陆商店。"
+        },
+        {
+          "plan": "Pro CN annual",
+          "price": "88",
+          "currency": "CNY",
+          "period": "year",
+          "note": "中国大陆商店。"
+        },
+        {
+          "plan": "Pro CN lifetime",
+          "price": "698",
+          "currency": "CNY",
+          "period": "once",
+          "note": "中国大陆商店。"
+        },
+        {
+          "plan": "Pro JP monthly",
+          "price": "300",
+          "currency": "JPY",
+          "period": "month",
+          "note": "日本商店。"
+        },
+        {
+          "plan": "Pro JP annual",
+          "price": "2000",
+          "currency": "JPY",
+          "period": "year",
+          "note": "日本商店。"
+        },
+        {
+          "plan": "Pro JP lifetime",
+          "price": "15000",
+          "currency": "JPY",
+          "period": "once",
+          "note": "日本商店。"
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "本地常见格式；部分格式需 Pro。"
+        },
+        "formats": {
+          "value": "partial",
+          "note": "多音轨和格式；额外编码及高级音频需 Pro。"
+        },
+        "subtitles": {
+          "value": "yes",
+          "note": "外部字幕、同步和在线搜索。"
+        },
+        "hardware": {
+          "value": "yes",
+          "note": "兼容硬件 4K 解码。"
+        },
+        "hdr": {
+          "value": "partial",
+          "note": "HDR/HDR10+；杜比视界等 Pro，依设备。"
+        },
+        "network": {
+          "value": "yes",
+          "note": "NAS/SMB/NFS/FTP/WebDAV、Plex/Emby/Jellyfin。"
+        },
+        "library": {
+          "value": "yes",
+          "note": "海报、元数据和影视库；DLNA 例外。"
+        },
+        "resume": {
+          "value": "partial",
+          "note": "本地进度；跨设备播放进度需 Pro。"
+        },
+        "pip": {
+          "value": "yes",
+          "note": "画中画，具体平台依系统。"
+        },
+        "extensions": {
+          "value": "unknown",
+          "note": "第三方脚本插件未核实。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "媒体本地/iCloud；可选元数据、字幕及诊断外联。"
+        }
+      },
+      "sources": [
+        "https://firecore.com/infuse",
+        "https://firecore.com/releases",
+        "https://firecore.com/privacy",
+        "https://support.firecore.com/hc/en-us/articles/360046954753-Purchases-and-Family-Sharing",
+        "https://support.firecore.com/hc/en-us/articles/115000070773-iCloud-Sync",
+        "https://support.firecore.com/hc/en-us/articles/215090977-Streaming-From-a-Mac-PC-or-NAS",
+        "https://support.firecore.com/hc/en-us/articles/217735707-Audio-Options-Capabilities",
+        "https://apps.apple.com/cn/app/infuse/id1136220934",
+        "https://apps.apple.com/jp/app/infuse/id1136220934"
+      ],
+      "github_stars": null,
+      "latest_release": "8.5.13 (iOS)",
+      "latest_release_date": "2026-12-21",
+      "latest_release_date_note": "官方发布说明日期，其他平台版本独立。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
