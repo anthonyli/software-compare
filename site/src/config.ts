@@ -14,7 +14,7 @@ export const siteConfig = {
 
 /** 首页分组：slug 必须与数据里的品类 id 一致。 */
 export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
-  { id: "cloud", name: "云服务与开发基础设施", slugs: ["transactional-email", "domain-registration", "international-payments", "cross-border-transfers", "web-hosting", "cdn-edge-security", "cloud-sql-databases", "object-storage", "object-storage-clients", "backend-as-a-service", "web-analytics"] },
+  { id: "cloud", name: "云服务与开发基础设施", slugs: ["transactional-email", "domain-registration", "international-payments", "cross-border-transfers", "web-hosting", "cdn-edge-security", "cloud-sql-databases", "object-storage", "object-storage-clients", "backend-as-a-service", "uptime-monitoring", "web-analytics"] },
   { id: "network", name: "网络工具", slugs: ["proxy-clients", "browsers", "network-packet-analyzers", "http-debugging", "telegram-desktop-clients"] },
   { id: "lifestyle", name: "运动与户外", slugs: ["fitness-training", "cycling-tools", "outdoor-navigation"] },
   { id: "ai", name: "AI 工具", slugs: ["ai-assistants", "ai-coding", "ai-agent-workbenches", "ai-image-workflows", "ai-memory", "personal-ai-assistants", "ai-agent-observability", "ai-api-gateways"] },
@@ -77,6 +77,7 @@ export const categoryMonograms: Record<string, string> = {
   "terminal-emulators": "窗",
   "desktop-virtual-machines": "虚",
   "local-container-environments": "容",
+  "uptime-monitoring": "监",
   "feature-flag-platforms": "灰",
   "package-artifact-repositories": "包",
   "documentation-site-generators": "文",
@@ -187,6 +188,7 @@ export const categoryTints: Record<string, string> = {
   "terminal-emulators": "#EEEAF7",
   "desktop-virtual-machines": "#E7EFF2",
   "local-container-environments": "#E5EFF5",
+  "uptime-monitoring": "#E5EFE9",
   "feature-flag-platforms": "#EAE8F2",
   "package-artifact-repositories": "#E8ECE3",
   "documentation-site-generators": "#E9EEF4",

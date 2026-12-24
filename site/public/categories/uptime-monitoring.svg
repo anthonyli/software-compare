@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Original Compare illustration; no third-party marks. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none" role="img" aria-hidden="true">
+ <defs>
+  <linearGradient id="wash-uptime-monitoring" x1="0" y1="0" x2="480" y2="260" gradientUnits="userSpaceOnUse"><stop stop-color="#FCFEFD" stop-opacity="0"/><stop offset="1" stop-color="#BDDCCB" stop-opacity=".42"/></linearGradient>
+  <filter id="soft-uptime-monitoring" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#111111" flood-opacity=".10"/></filter>
+  <pattern id="dots-uptime-monitoring" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="translate(18,16)"><circle cx="1.2" cy="1.2" r="1.05" fill="#111111" opacity=".35"/></pattern>
+ </defs>
+ <rect width="480" height="260" fill="#E5EFE9"/><rect width="480" height="260" fill="url(#wash-uptime-monitoring)"/>
+ <ellipse cx="38" cy="223" rx="76" ry="48" fill="#fff" opacity=".36"/><ellipse cx="427" cy="42" rx="76" ry="43" fill="#fff" opacity=".36"/>
+ <rect width="480" height="260" fill="url(#dots-uptime-monitoring)" opacity=".45"/>
+ <g stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M104 54h27v76h28m-55 0h55m-55 76h27v-76" />
+  <g fill="#fff" filter="url(#soft-uptime-monitoring)">
+   <rect x="37" y="31" width="67" height="46" rx="12"/><rect x="37" y="107" width="67" height="46" rx="12"/><rect x="37" y="183" width="67" height="46" rx="12"/>
+  </g>
+  <g fill="#C5DED0" stroke="#416E54"><circle cx="53" cy="54" r="5"/><circle cx="53" cy="130" r="5"/><circle cx="53" cy="206" r="5"/><path d="M67 49h24m-24 10h16m-16 66h24m-24 10h16m-16 66h24m-24 10h16"/></g>
+  <circle cx="131" cy="130" r="6" fill="#fff"/>
+  <g filter="url(#soft-uptime-monitoring)">
+   <rect x="159" y="49" width="197" height="162" rx="19" fill="#fff"/>
+   <path d="M159 80h197" stroke-width="2.5"/><circle cx="177" cy="65" r="3.5" fill="#C5DED0"/><circle cx="190" cy="65" r="3.5" fill="#EEE1B9"/><circle cx="203" cy="65" r="3.5" fill="#E4E8E5"/>
+   <rect x="177" y="95" width="161" height="83" rx="9" fill="#EEF4EF"/>
+   <path d="M181 136h20l10-10 9 20 13-46 16 63 14-27h17l10-10 9 10h33" stroke="#46775C" stroke-width="4"/>
+   <path d="M177 193h83m14 0h64" stroke="#91A89B"/>
+   <path d="M356 130h21" />
+   <rect x="377" y="88" width="67" height="86" rx="13" fill="#fff"/>
+   <circle cx="393" cy="107" r="6" fill="#B9DCC5" stroke="#416E54"/><path d="M405 107h26" stroke="#91A89B"/>
+   <circle cx="393" cy="131" r="6" fill="#F2DFAB" stroke="#95703F"/><path d="M405 131h26" stroke="#91A89B"/>
+   <circle cx="393" cy="155" r="6" fill="#B9DCC5" stroke="#416E54"/><path d="M405 155h26" stroke="#91A89B"/>
+  </g>
+  <g filter="url(#soft-uptime-monitoring)"><circle cx="404" cy="199" r="30" fill="#FFF"/><path d="M391 204h26c-5-4-6-11-6-16a7 7 0 0 0-14 0c0 5-1 12-6 16Z" fill="#F2DFAB" stroke="#111"/><path d="M401 209a3.5 3.5 0 0 0 6 0" stroke="#111"/></g>
+ </g>
+</svg>
