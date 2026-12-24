@@ -35,3 +35,23 @@ test('Japan hiking apps separate Japanese list prices, free map allowances and G
  assert.equal(geographica.features.gpx_export.value,'yes');
  assert.match(geographica.features.gpx_export.note,/GPX 或 KML.*免费档完整导出范围未核实/);
 });
+
+test('Japan hiking watch platforms distinguish offline display from independent navigation',()=>{
+ const {yamap,yamareco,geographica}=byId;
+ assert.deepEqual(yamap.platforms,['iOS','Android','Web','Apple Watch']);
+ assert.deepEqual(yamareco.platforms,['iOS','Android','Apple Watch','Wear OS']);
+ assert.deepEqual(geographica.platforms,['iOS','Android','Apple Watch']);
+ for(const [p,minimum] of [[yamap,'iOS 17+、watchOS 10+'],[yamareco,'iOS 18+、watchOS 10+'],[geographica,'iOS 16+、watchOS 26+']]){
+  const note=p.features.offline_maps.note;
+  assert(note.includes(minimum));assert.ok(en[note]);
+  assert.match(en[note],/Japanese App Store requires iOS/);
+ }
+ assert.match(yamap.features.offline_maps.note,/必须配合 iPhone.*只显示基础地图.*不能开始、暂停或结束活动/);
+ assert.match(en[yamap.features.offline_maps.note],/requires a paired iPhone.*only the basic map.*cannot start, pause or end/);
+ assert.match(yamareco.features.offline_maps.note,/提前下载地图.*腕上提醒.*Wear OS.*完全脱离手机的操作范围未核实/);
+ assert.match(en[yamareco.features.offline_maps.note],/download maps in advance.*Wear OS.*phone-independent workflow is unconfirmed/);
+ assert.match(geographica.features.offline_maps.note,/300 MB.*自动清理.*手机断电.*不等于完整独立导航.*iPhone 启动/);
+ assert.match(en[geographica.features.offline_maps.note],/300 MB.*automatic eviction.*phone loses power.*not full independent navigation/);
+ assert.match(geographica.free_tier_limits,/显示缓存容量固定为 100 MB，与手表的 300 MB 缓存不同/);
+ assert.match(en[geographica.free_tier_limits],/display cache is fixed at 100 MB, distinct from the 300 MB watch cache/);
+});
