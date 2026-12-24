@@ -36,9 +36,38 @@
       "open_source": true,
       "license": "MIT",
       "pricing_model": "免费开源核心 / 可选付费服务",
-      "price_summary": "提供免费开源版和 Pro、Ultimate、Enterprise 付费方案。",
-      "prices": [],
-      "free_tier_limits": "高级集成与管理功能因套餐而异；本地保存集合不代表 API 请求不联网。",
+      "price_summary": "免费开源版；Pro US$72、Ultimate US$132、Enterprise 参考 US$216，均为每用户年付。",
+      "prices": [
+        {
+          "plan": "Open Source",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "2 工作区、无限集合运行、每月 5 次 OpenAPI 同步。"
+        },
+        {
+          "plan": "Pro",
+          "price": "72",
+          "currency": "USD",
+          "period": "year",
+          "note": "每用户年付，应用内 Git 提交、推送和分支等功能。"
+        },
+        {
+          "plan": "Ultimate",
+          "price": "132",
+          "currency": "USD",
+          "period": "year",
+          "note": "每用户年付，高级集成与管理功能。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "216",
+          "currency": "USD",
+          "period": "year",
+          "note": "每用户参考年价，联系销售。"
+        }
+      ],
+      "free_tier_limits": "MIT 开源版免费，2 个工作区、Collection Runner 不限次数、每月 5 次 OpenAPI 同步。官方价格表 Pro US$6、Ultimate US$11、Enterprise US$18 每用户/月，均按年计费（分别 US$72、US$132、US$216/人/年）；Enterprise 联系销售，Ultimate 14 日试用无需信用卡。集合可作为本地文本文件保存并用终端或外部 Git 客户端免费提交、推送、切换分支，且可打开通过授权外部 Git 克隆的私有仓库集合。免费档应用内 Git provider 限 public；原生 Git 界面中的 commit、push、创建/切换分支、冲突处理等需付费，不能将这一限制扩大为外部 Git 禁止管理私有集合。Bruno 3.0 的 OpenCollection YAML 为可编辑文本，导出 ZIP 只是快照；被标记为 secret 的变量从导出中排除，不是对任意硬编码密钥或仓库历史的保护。高级集成与管理功能因套餐而异；本地集合不代表 API 请求不联网。",
       "github_stars": null,
       "latest_release": null,
       "latest_release_date": null,
@@ -55,18 +84,22 @@
         },
         "collections": {
           "value": "yes",
-          "note": ""
+          "note": "本地文本集合外部 Git 免费；应用内 Git 提交、推送、分支等需付费。"
         },
         "cli": {
           "value": "yes",
-          "note": ""
+          "note": "Bruno CLI 支持集合运行；开源版 Collection Runner 不限。"
         }
       },
       "sources": [
         "https://github.com/usebruno/bruno",
-        "https://www.usebruno.com/pricing"
+        "https://www.usebruno.com/pricing",
+        "https://github.com/usebruno/bruno/blob/main/license.md",
+        "https://docs.usebruno.com/git-integration/using-cli",
+        "https://blog.usebruno.com/share-bruno-collections"
       ],
-      "collected_at": "2026-11-13"
+      "collected_at": "2026-11-13",
+      "verified_at": "2026-12-24"
     },
     {
       "id": "hoppscotch",
@@ -259,9 +292,45 @@
       "open_source": true,
       "license": "MIT (source); commercial binary license",
       "pricing_model": "免费源码 / 商用二进制付费",
-      "price_summary": "MIT 源码可自行构建并商用；官方预编译包个人免费，工作用途需年付或终身许可，可试用 30 天。",
-      "prices": [],
-      "free_tier_limits": "本行比较桌面版：请求和历史保存在本地 SQLite，请求发送到目标 API；更新、插件和许可检查仍会联网。可选加密不覆盖整个数据库；云端 OAuth 重定向和 Git 同步需另查数据去向。",
+      "price_summary": "MIT 源码可自建商用；官方桌面二进制个人免费，Individual US$79/年或 US$349 买断，Business US$149/人/年。",
+      "prices": [
+        {
+          "plan": "MIT source",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自行构建可按 MIT 许可商用，非官方预编译包。"
+        },
+        {
+          "plan": "Personal desktop",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "官方预编译包个人用途免费。"
+        },
+        {
+          "plan": "Individual annual",
+          "price": "79",
+          "currency": "USD",
+          "period": "year",
+          "note": "个人工作许可，非转让，到期保留最后获许可版本。"
+        },
+        {
+          "plan": "Individual lifetime",
+          "price": "349",
+          "currency": "USD",
+          "period": "once",
+          "note": "个人非转让买断许可，包含未来更新。"
+        },
+        {
+          "plan": "Business annual",
+          "price": "149",
+          "currency": "USD",
+          "period": "year",
+          "note": "每人年付，可转移席位，含 SSO 和用户管理；到期保留最后获许可版本。"
+        }
+      ],
+      "free_tier_limits": "本行比较桌面版：MIT 源码自行构建可商用；官方预编译应用仅个人用途免费，工作或营利用途首次启动起可试用 30 天，无需信用卡或注册。Individual 年付 US$79 或一次 US$349 买断，单人非转让；Business 每席年付 US$149，可转移公司内部席位，含 SSO/用户管理和优先支持。年付结束仍能商用最后一个订阅期间发布的版本，但没有未来更新或支持；Individual 买断则包含未来更新，不等同于年付到期保留旧版。个人自费购买工作授权可用 Individual，公司采购依官方 Business 授权说明。请求和历史保存在本地 SQLite，请求发送到目标 API；更新、插件和许可检查仍会联网。可选加密不覆盖整个数据库；云端 OAuth 重定向和 Git 同步需另查数据去向。桌面请求与 Web 版通过代理的网络路径不同。",
       "github_stars": null,
       "latest_release": null,
       "latest_release_date": null,
@@ -275,7 +344,8 @@
           "value": "yes"
         },
         "collections": {
-          "value": "yes"
+          "value": "yes",
+          "note": "本地工作区及 Git 目录同步；官方预编译包工作用途需商业许可。"
         },
         "cli": {
           "value": "yes",
@@ -288,9 +358,11 @@
         "https://yaak.app/pricing",
         "https://yaak.app/terms",
         "https://yaak.app/docs/getting-started/cli-usage",
-        "https://yaak.app/docs/getting-started/security-and-privacy"
+        "https://yaak.app/docs/getting-started/security-and-privacy",
+        "https://yaak.app/about"
       ],
-      "collected_at": "2026-11-14"
+      "collected_at": "2026-11-14",
+      "verified_at": "2026-12-24"
     },
     {
       "id": "httpie-desktop",

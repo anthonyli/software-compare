@@ -185,8 +185,8 @@ export function formatPriceDisplay(p: Product, locale: Locale = "zh"): PriceDisp
     cell = L.fullyFree;
   } else if (p.pricing_model === "免费增值" || (hasFree && paid.length > 0 && modelZh === "未知")) {
     cell = L.freemium;
-  } else if (p.pricing_model === "开源免费版 / 商店买断" && hasFree) {
-    // Store purchases are optional distribution choices, not minimum prices.
+  } else if (hasFree && ["开源免费版 / 商店买断", "免费开源核心 / 可选付费服务", "免费源码 / 商用二进制付费"].includes(modelZh)) {
+    // Optional paid services or distribution-specific charges are not minimum prices.
     cell = model;
   } else if (paid.length) {
     cell = locale === "en"
