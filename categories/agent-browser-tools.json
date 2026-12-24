@@ -358,6 +358,157 @@
         "https://www.skyvern.com/pricing",
         "https://www.skyvern.com/docs/cloud/account"
       ]
+    },
+    {
+      "id": "playwright-cli",
+      "name": "Playwright CLI",
+      "official_url": "https://playwright.dev/agent-cli/introduction",
+      "github_url": "https://github.com/microsoft/playwright-cli",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "开源代码免费；模型与浏览器资源另计",
+      "summary": "面向编码 Agent 的浏览器自动化命令工具，常用动作返回结构化快照；与 Playwright MCP 的交互接口不同。",
+      "price_summary": "Apache-2.0 CLI 免费，外部模型、代理和托管浏览器由各服务单独收费。",
+      "prices": [],
+      "free_tier_limits": "需要 Node.js 20 或更高版本及支持的浏览器；官方包为 @playwright/cli，也可用已安装 Playwright 的 CLI。默认会话在内存中，关浏览器即丢失 Cookie 和存储；持久配置保存到磁盘。连接已有浏览器须经授权，继承登录状态和站点权限，不等同隔离。快照、截图和认证状态文件可能含敏感内容；需限定测试账号与访问范围，保护远程连接凭据。",
+      "features": {
+        "local_browser": {
+          "value": "yes",
+          "note": "支持本机启动有界面及无界面浏览器，可使用官方支持的浏览器。"
+        },
+        "existing_session": {
+          "value": "yes",
+          "note": "可经授权通过 CDP、Playwright Extension 或已绑定会话连接现有浏览器；保留原登录权限。"
+        },
+        "structured_snapshot": {
+          "value": "yes",
+          "note": "返回无障碍树及元素引用，可限制快照范围与深度。"
+        },
+        "natural_language": {
+          "value": "partial",
+          "note": "命令与 Skill 给上层编码 Agent 使用，CLI 不自带独立任务规划模型。"
+        },
+        "hosted_browser": {
+          "value": "yes",
+          "note": "接入远程 CDP 或 Playwright server；托管资源不随 CLI 免费附送。"
+        }
+      },
+      "sources": [
+        "https://github.com/microsoft/playwright-cli",
+        "https://github.com/microsoft/playwright-cli/blob/v0.1.27/LICENSE",
+        "https://github.com/microsoft/playwright-cli/releases/tag/v0.1.27",
+        "https://playwright.dev/agent-cli/installation",
+        "https://playwright.dev/agent-cli/sessions",
+        "https://playwright.dev/agent-cli/commands/attach",
+        "https://playwright.dev/agent-cli/snapshots"
+      ],
+      "source_repo_url": "https://github.com/microsoft/playwright-cli",
+      "source_repo_label": "GitHub",
+      "github_stars": 16174,
+      "latest_release": "0.1.27",
+      "latest_release_date": "2026-12-18 07:28",
+      "latest_release_date_note": "GitHub published_at 2026-12-17T23:28:33Z，已转换为 Asia/Shanghai",
+      "last_push_at": "2026-12-21 22:50",
+      "archived": false,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "lightpanda",
+      "name": "Lightpanda",
+      "official_url": "https://lightpanda.io/",
+      "github_url": "https://github.com/lightpanda-io/browser",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "AGPL-3.0-only",
+      "pricing_model": "免费增值",
+      "summary": "独立无头浏览器引擎，提供 MCP、CDP、命令工具和本地 Agent。以结构化网页自动化为主，不是日常桌面浏览器。",
+      "price_summary": "AGPL-3.0-only 开源版可自建，服务器、模型另计；Cloud Explorer 免费 10 浏览器小时/月，Builder US$19/月含 300 小时，超额 US$0.08/小时。另有按年询价的自建商业授权。",
+      "prices": [
+        {
+          "plan": "自建开源版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "遵守 AGPL 授权；自备基础设施和模型。"
+        },
+        {
+          "plan": "Cloud Explorer",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每月 10 浏览器小时、5 并发；用完暂停至下次重置。绑卡要求未核实。"
+        },
+        {
+          "plan": "Cloud Builder",
+          "price": "19",
+          "currency": "USD",
+          "period": "month",
+          "note": "每月 300 浏览器小时、30 并发；超额 US$0.08/小时。"
+        },
+        {
+          "plan": "自建商业授权",
+          "price": "询价",
+          "currency": null,
+          "period": "year",
+          "note": "可另购商业授权，无按小时使用费；授权金额按需询价。"
+        }
+      ],
+      "free_tier_limits": "Linux 需对应系统与架构依赖，macOS 14.8.9+，Windows 10+/Server 2016+ 通过 WSL，不是原生 Windows 应用。Web API 覆盖有限，截图来自近似布局，不能替代 Chrome 的像素级验收。云端按会话保持打开的秒数计费，超并发返回 429；免费额度用完停止至月度重置。CDP 最长 15 分钟，消息上限 1 MB；MCP 闲置 5 分钟关闭。默认匿名遥测可关闭；云浏览器访问内容通过厂商，使用云模型也会按配置传输所需数据。商业许可不等同开源许可；免费计划是否绑卡未核实。",
+      "features": {
+        "local_browser": {
+          "value": "yes",
+          "note": "自建 Zig/V8 无头浏览器，可运行本地 MCP、Agent、CDP 与 WebDriver。"
+        },
+        "existing_session": {
+          "value": "partial",
+          "note": "可连接自身运行的 Lightpanda 浏览器会话；连接已有桌面 Chrome/Edge 登录环境未核实。"
+        },
+        "structured_snapshot": {
+          "value": "yes",
+          "note": "支持 Markdown、无障碍树及结构化页面数据；Web API 覆盖与 Chromium 不完全相同。"
+        },
+        "natural_language": {
+          "value": "yes",
+          "note": "本地 Agent 模式由配置的模型驱动，可生成可复用脚本；云端没有该内置模式。"
+        },
+        "hosted_browser": {
+          "value": "yes",
+          "note": "提供独立计费的 Lightpanda Cloud，支持 CDP、MCP 和 HTTP API。"
+        }
+      },
+      "sources": [
+        "https://github.com/lightpanda-io/browser",
+        "https://github.com/lightpanda-io/browser/blob/1.0.10/LICENSING.md",
+        "https://github.com/lightpanda-io/browser/releases/tag/1.0.10",
+        "https://lightpanda.io/pricing",
+        "https://lightpanda.io/docs/run-on-lightpanda-cloud/limits-and-billing",
+        "https://lightpanda.io/docs/core-concepts/local-vs-cloud",
+        "https://lightpanda.io/docs/run-locally/installation/system-requirements",
+        "https://lightpanda.io/docs/guides/markdown-axtree",
+        "https://github.com/lightpanda-io/docs/blob/main/src/content/core-concepts/architecture-overview.mdx"
+      ],
+      "source_repo_url": "https://github.com/lightpanda-io/browser",
+      "source_repo_label": "GitHub",
+      "github_stars": 43796,
+      "latest_release": "1.0.10",
+      "latest_release_date": "2026-12-18 18:37",
+      "latest_release_date_note": "GitHub published_at 2026-12-18T10:37:13Z，已转换为 Asia/Shanghai",
+      "last_push_at": "2026-12-24 08:55",
+      "archived": false,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
     }
   ]
 }
