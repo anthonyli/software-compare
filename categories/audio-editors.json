@@ -136,19 +136,68 @@
         "Linux"
       ],
       "open_source": true,
-      "license": "未知（GitHub 返回 NOASSERTION；项目为开源 DAW）",
-      "pricing_model": "完全免费",
-      "price_summary": "开源 DAW，可自行编译或从官网获取。官网另有付费下载/支持选项，本次首页未列出具体美元价格，故付费获取渠道价格未知。",
+      "license": "GPL-2.0-or-later",
+      "pricing_model": "开源源码免费 / 官方完整安装包付费",
+      "price_summary": "源码免费，可自行编译或通过部分 Linux 发行版包仓库免费安装。官方完整预编译版一次付费从 US$1 起，US$45 或以上含下一个主版本；另有每月 US$1、4、10、50 的可选支持订阅，按 12 个月分别折合 US$12、48、120、600，并非年付套餐。",
       "prices": [
         {
-          "plan": "软件本身",
+          "plan": "开源源码或部分 Linux 发行版构建",
           "price": "免费",
           "currency": null,
           "period": null,
-          "note": "开源/免费分发，无强制订阅"
+          "note": "自行编译无软件授权费；官方完整二进制另计。"
+        },
+        {
+          "plan": "官方完整版单次下载起价",
+          "price": "1",
+          "currency": "USD",
+          "period": null,
+          "note": "US$1 起，低于 US$45 含当前主版本及其更新，不含下一个主版本。"
+        },
+        {
+          "plan": "下一个主版本更新权益",
+          "price": "45",
+          "currency": "USD",
+          "period": null,
+          "note": "单次 US$45 或以上，含当前及下一个主版本与更新及 nightly。"
+        },
+        {
+          "plan": "Developing World 支持订阅",
+          "price": "1",
+          "currency": "USD",
+          "period": "month",
+          "note": "按 12 个月合计 US$12；月付，官网按地区和支持者情况列档。"
+        },
+        {
+          "plan": "Low Cost 支持订阅",
+          "price": "4",
+          "currency": "USD",
+          "period": "month",
+          "note": "按 12 个月合计 US$48；月付。"
+        },
+        {
+          "plan": "Standard 支持订阅",
+          "price": "10",
+          "currency": "USD",
+          "period": "month",
+          "note": "按 12 个月合计 US$120；月付。"
+        },
+        {
+          "plan": "Institutional 支持订阅",
+          "price": "50",
+          "currency": "USD",
+          "period": "month",
+          "note": "按 12 个月合计 US$600；月付。"
+        },
+        {
+          "plan": "官方免费 Demo",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每 10 分钟会周期性静音，不含 nightly。"
         }
       ],
-      "free_tier_limits": "可免费使用开源版本。付费官方安装包/支持的价格未知。",
+      "free_tier_limits": "官方下载的免费 Demo 每 10 分钟会周期性静音，没有 nightly 构建权限；不是完整免费安装包。完整版本单次付费低于 US$45 含当前主版本及其小版本更新，至少 US$45 还含下一个主版本的下载和更新，以及 nightly。订阅取消后已装完整版本仍可正常运行，不需要续订才能使用，订阅下载和 nightly 权益立即停止。官网订阅由 PayPal 管理，账户与支付条件因地区不同；具体税费未核实。9.10 源码许可明确为 GPL-2.0-or-later，第三方插件和组件仍按各自许可。",
       "github_stars": 5421,
       "latest_release": "9.10",
       "latest_release_date": "未知",
@@ -199,8 +248,15 @@
       },
       "sources": [
         "https://ardour.org",
-        "https://github.com/Ardour/ardour"
-      ]
+        "https://github.com/Ardour/ardour",
+        "https://ardour.org/faq.html",
+        "https://community.ardour.org/download?architecture=x86_64&paymentSelection=options&platform=win&type=compiled",
+        "https://community.ardour.org/subscribe",
+        "https://github.com/Ardour/ardour/blob/9.10/COPYING",
+        "https://github.com/Ardour/ardour/blob/9.10/gtk2_ardour/ardour_ui.cc",
+        "https://github.com/Ardour/ardour/blob/9.10/libs/ardour/ardour/session.h"
+      ],
+      "verified_at": "2026-12-24"
     },
     {
       "id": "lmms",

@@ -411,6 +411,7 @@ export const featureColumns: Record<string, { zh: string; en: string }> = {
 
 export const pricingModels: Record<string, string> = {
   完全免费: "Free",
+  "开源源码免费 / 官方完整安装包付费": "Free source / paid full official installer",
   免费增值: "Freemium",
   订阅: "Subscription",
   付费: "Paid",
