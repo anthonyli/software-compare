@@ -1,0 +1,406 @@
+{
+  "category_slug": "oci-container-registries",
+  "category_name_zh": "自建 OCI 镜像与制品仓库",
+  "collected_at": "2026-12-24",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较自建容器镜像与 OCI 制品分发仓库，不是容器运行工具、通用文件对象存储或托管镜像订阅。存储签名、验证签名和强制准入是不同能力；镜像缓存也不是普通可发布仓库。扫描覆盖取决于扫描器与漏洞库，不代表无漏洞。软件免费不包含服务器、存储、流量、扫描数据和运维成本。实际使用需独立配置 TLS、授权和数据保留规则。",
+  "features": [
+    {
+      "key": "oci_artifacts",
+      "label": "镜像与 OCI 制品"
+    },
+    {
+      "key": "web_ui",
+      "label": "Web 管理界面"
+    },
+    {
+      "key": "repo_access",
+      "label": "仓库级权限"
+    },
+    {
+      "key": "vuln_scan",
+      "label": "漏洞扫描"
+    },
+    {
+      "key": "signature_verification",
+      "label": "镜像签名校验"
+    },
+    {
+      "key": "replication",
+      "label": "主动镜像同步"
+    },
+    {
+      "key": "pull_cache",
+      "label": "按需拉取缓存"
+    },
+    {
+      "key": "retention_gc",
+      "label": "保留策略与回收"
+    },
+    {
+      "key": "object_storage",
+      "label": "对象存储后端"
+    },
+    {
+      "key": "audit",
+      "label": "审计与事件"
+    }
+  ],
+  "products": [
+    {
+      "id": "harbor",
+      "name": "Harbor",
+      "official_url": "https://goharbor.io/",
+      "github_url": "https://github.com/goharbor/harbor",
+      "platforms": [
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "CNCF 开源镜像与 OCI 制品仓库，按项目管理权限、镜像同步、扫描和内容信任。",
+      "price_summary": "Apache-2.0 自建免费，服务器、对象存储、扫描器及商业服务另计。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Apache-2.0 自建核心，无软件用户或镜像数量配额；实际存储和网络费用自理。"
+        }
+      ],
+      "free_tier_limits": "v2.16.0 标签 Apache-2.0，Docker Compose 或 Kubernetes Helm 部署，内含 Web 管理、项目及系统机器人账号、配置式身份认证、镜像和 OCI Helm chart。Trivy 需要安装时启用或连接外部扫描器，扫描支持的制品取决于扫描器能力，离线需独立导入漏洞库；可配置依据漏洞等级阻止下载。Cosign 和 Notation 可存储和关联签名，并按项目开启内容信任；同时开启两种策略时制品需要两种签名，签名和密钥管理仍需独立工具。支持主动推送/拉取复制与按需缓存；缓存项目不允许直接推送镜像，默认新项目七天保留；其用户可能读取上游凭据能读取的全部镜像，需专门限制上游账号。项目保留策略、配额、后台垃圾回收可配置，支持本地和对象存储；审计日志可存本地数据库或转发至配置的 syslog，外部源、扫描数据和通知可能联网，全面默认遥测未核实。",
+      "github_stars": 30275,
+      "latest_release": "v2.16.0",
+      "latest_release_date": "2026-11-10 21:28",
+      "latest_release_date_note": "GitHub published_at 2026-11-10T13:28:07Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "oci_artifacts": {
+          "value": "yes",
+          "note": "容器镜像、OCI Helm chart、用户定义 OCI 制品。"
+        },
+        "web_ui": {
+          "value": "yes",
+          "note": "项目、制品、策略、扫描和管理界面。"
+        },
+        "repo_access": {
+          "value": "yes",
+          "note": "项目/系统角色、机器人账号及 LDAP/OIDC。"
+        },
+        "vuln_scan": {
+          "value": "yes",
+          "note": "可选 Trivy 或外部扫描器，按支持制品类型扫描。"
+        },
+        "signature_verification": {
+          "value": "yes",
+          "note": "项目 Cosign/Notation 内容信任与拉取策略需配置。"
+        },
+        "replication": {
+          "value": "yes",
+          "note": "按过滤规则向目标仓库推送或拉取复制。"
+        },
+        "pull_cache": {
+          "value": "yes",
+          "note": "缓存项目不允许直接推送镜像，上游凭据按最小权限。"
+        },
+        "retention_gc": {
+          "value": "yes",
+          "note": "标签保留、项目配额、可在线执行的回收和预览。"
+        },
+        "object_storage": {
+          "value": "yes",
+          "note": "本地文件系统及 S3 等外部驱动。"
+        },
+        "audit": {
+          "value": "yes",
+          "note": "审计保留、事件类型及 syslog 转发。"
+        }
+      },
+      "sources": [
+        "https://github.com/goharbor/harbor",
+        "https://github.com/goharbor/harbor/blob/v2.16.0/LICENSE",
+        "https://github.com/goharbor/harbor/releases/tag/v2.16.0",
+        "https://goharbor.io/docs/2.16.0/",
+        "https://goharbor.io/docs/2.16.0/install-config/installation-prereqs/",
+        "https://goharbor.io/docs/2.16.0/install-config/configure-yml-file/",
+        "https://goharbor.io/docs/2.16.0/administration/configure-proxy-cache/",
+        "https://goharbor.io/docs/2.16.0/administration/configuring-replication/create-replication-endpoints/",
+        "https://goharbor.io/docs/2.16.0/administration/vulnerability-scanning/",
+        "https://goharbor.io/docs/2.16.0/administration/vulnerability-scanning/deployment-security/",
+        "https://goharbor.io/docs/2.16.0/working-with-projects/project-configuration/implementing-content-trust/",
+        "https://goharbor.io/docs/2.16.0/administration/garbage-collection/",
+        "https://goharbor.io/docs/2.16.0/working-with-projects/working-with-images/create-tag-retention-rules/",
+        "https://goharbor.io/docs/2.16.0/administration/audit-log/",
+        "https://goharbor.io/docs/2.16.0/administration/robot-accounts/"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "zot-registry",
+      "name": "zot",
+      "official_url": "https://zotregistry.dev/",
+      "github_url": "https://github.com/project-zot/zot",
+      "platforms": [
+        "Linux",
+        "FreeBSD",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "轻量单二进制 OCI registry，以可选扩展提供检索、扫描、界面、签名和同步能力。",
+      "price_summary": "Apache-2.0 自建免费，完整/精简构建及各扩展无需软件订阅。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Apache-2.0 自建核心，无软件用户或镜像数量配额；实际存储和网络费用自理。"
+        }
+      ],
+      "free_tier_limits": "v2.1.24 标签 Apache-2.0；直接二进制或容器/Helm 部署，官方镜像列出 Linux 与 FreeBSD amd64/arm64。完整发行默认启用 search（含 CVE）、ui 和 mgmt；精简镜像不包含全部扩展，其他扩展需要构建和配置。支持 OCI 镜像及制品和 Referrers；自 v2.1.22 同步保留上游媒体类型与 digest，Docker schema 2 需配置 http.compat。同步扩展可周期镜像同步或按需缓存，v2.1.23 起支持流式按需同步；可排除自有仓库以同时提供普通发布。Trivy 数据库需更新；imagetrust 扩展通过上传可信公钥/证书验证 Cosign 与 Notation，已签名校验状态不等于默认拒绝未签名下载。储存支持本地、S3 兼容和 GCS 等，保留规则可预览；默认未配置 retention 时回收超过延迟且无引用的未打标签 manifest。支持路径级访问策略、API key 和工作负载 OIDC，认证与授权都要配置；事件扩展可配置发送 webhook，全面遥测未核实，扫描、同步和外部存储均需按实际网络配置。",
+      "github_stars": 3254,
+      "latest_release": "v2.1.24",
+      "latest_release_date": "2026-12-07 01:24",
+      "latest_release_date_note": "GitHub published_at 2026-12-06T17:24:21Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "oci_artifacts": {
+          "value": "yes",
+          "note": "OCI 内容及 referrers；Docker schema 2 兼容需配置。"
+        },
+        "web_ui": {
+          "value": "yes",
+          "note": "完整构建 ui/search，精简版无完整界面。"
+        },
+        "repo_access": {
+          "value": "yes",
+          "note": "按路径授权，API key、OIDC、LDAP、mTLS 等。"
+        },
+        "vuln_scan": {
+          "value": "yes",
+          "note": "search/CVE 扩展集成 Trivy。"
+        },
+        "signature_verification": {
+          "value": "yes",
+          "note": "imagetrust 验证已签名制品；未证实默认拉取阻断。"
+        },
+        "replication": {
+          "value": "yes",
+          "note": "sync 扩展支持周期同步及内容过滤。"
+        },
+        "pull_cache": {
+          "value": "yes",
+          "note": "按需、流式同步及本地仓库排除。"
+        },
+        "retention_gc": {
+          "value": "yes",
+          "note": "规则式 retention、GC 与 dry-run 预览。"
+        },
+        "object_storage": {
+          "value": "yes",
+          "note": "本地存储、S3 兼容、GCS 等。"
+        },
+        "audit": {
+          "value": "partial",
+          "note": "日志及可选 events webhook；完整后台审计界面未核实。"
+        }
+      },
+      "sources": [
+        "https://github.com/project-zot/zot",
+        "https://github.com/project-zot/zot/blob/v2.1.24/LICENSE",
+        "https://github.com/project-zot/zot/releases/tag/v2.1.24",
+        "https://zotregistry.dev/v2.1.24/admin-guide/admin-getting-started/",
+        "https://zotregistry.dev/v2.1.24/general/releases/",
+        "https://zotregistry.dev/v2.1.24/admin-guide/admin-configuration/",
+        "https://zotregistry.dev/v2.1.24/articles/authn-authz/",
+        "https://zotregistry.dev/v2.1.24/articles/verifying-signatures/",
+        "https://zotregistry.dev/v2.1.24/articles/mirroring/",
+        "https://zotregistry.dev/v2.1.24/articles/retention/",
+        "https://zotregistry.dev/v2.1.24/articles/storage/",
+        "https://zotregistry.dev/v2.1.24/general/whats-new/",
+        "https://zotregistry.dev/v2.1.24/articles/ai-workloads/"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "distribution-registry",
+      "name": "CNCF Distribution",
+      "official_url": "https://distribution.github.io/distribution/",
+      "github_url": "https://github.com/distribution/distribution",
+      "platforms": [
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "轻量无状态的 OSS Registry 服务，提供基础镜像存取 API、存储驱动及单上游缓存。",
+      "price_summary": "Apache-2.0 自建免费，不是 Docker Hub 的免费订阅或含管理平台的托管服务。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Apache-2.0 自建核心，无软件用户或镜像数量配额；实际存储和网络费用自理。"
+        }
+      ],
+      "free_tier_limits": "v3.1.5 标签 Apache-2.0，官方标准服务端通过 registry:3 容器部署；客户端可跨平台访问。官网明确实现 OCI Distribution Spec 1.0.1，不把完整 1.1 Referrers API 或签名政策假定为当前稳定功能。默认本地文件系统，另有 S3、Azure、GCS 等存储驱动；基础 HTTP API、TLS、htpasswd 或外部 token 授权服务。核心无内置产品管理 Web UI 或 CVE 扫描平台，细粒度授权需要外部 token 服务，签名校验及安全准入另由客户端/外部系统处理。单个实例可作为一个上游的按需缓存，缓存模式不可直接发布镜像，Docker daemon 的 registry-mirrors 仅用于 Docker Hub，其他上游可显式使用缓存地址；需管理缓存凭据与上游限额。删除与垃圾回收需配置，GC 应在只读或停服状态运行，提供 dry-run；不是高级自动保留策略平台。官方文档说明默认 OpenTelemetry trace 发往 localhost:4318，可设置 OTEL_TRACES_EXPORTER=none 停止 trace 导出；日志、webhook、外部存储或镜像源依配置联网。",
+      "github_stars": 10745,
+      "latest_release": "v3.1.5",
+      "latest_release_date": "2026-12-22 03:34",
+      "latest_release_date_note": "GitHub published_at 2026-12-21T19:34:00Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "oci_artifacts": {
+          "value": "partial",
+          "note": "支持镜像及 OCI Distribution 1.0.1；完整 1.1 referrers 未确认。"
+        },
+        "web_ui": {
+          "value": "no",
+          "note": "核心仅 API 与服务端管理，独立 UI 不计入。"
+        },
+        "repo_access": {
+          "value": "partial",
+          "note": "htpasswd 基础认证；仓库级作用域需外部 token 服务。"
+        },
+        "vuln_scan": {
+          "value": "no",
+          "note": "核心不提供 CVE 扫描，需外部组件。"
+        },
+        "signature_verification": {
+          "value": "no",
+          "note": "无内置签名校验和准入策略，客户端或外部组件处理。"
+        },
+        "replication": {
+          "value": "partial",
+          "note": "可人工或由外部同步工具复制；核心为按需缓存而非定时复制。"
+        },
+        "pull_cache": {
+          "value": "yes",
+          "note": "单上游只读缓存，其他上游需显式指定缓存地址。"
+        },
+        "retention_gc": {
+          "value": "partial",
+          "note": "删除与 GC dry-run；回收阶段需停服或只读，缓存可定期清理。"
+        },
+        "object_storage": {
+          "value": "yes",
+          "note": "文件系统、S3、Azure、GCS 等驱动。"
+        },
+        "audit": {
+          "value": "partial",
+          "note": "日志、通知 webhook 与可配置 trace，无完整管理审计 UI。"
+        }
+      },
+      "sources": [
+        "https://github.com/distribution/distribution",
+        "https://github.com/distribution/distribution/blob/v3.1.5/LICENSE",
+        "https://github.com/distribution/distribution/releases/tag/v3.1.5",
+        "https://distribution.github.io/distribution/",
+        "https://distribution.github.io/distribution/about/deploying/",
+        "https://distribution.github.io/distribution/about/configuration/",
+        "https://distribution.github.io/distribution/about/garbage-collection/",
+        "https://distribution.github.io/distribution/recipes/mirror/",
+        "https://distribution.github.io/distribution/spec/auth/token/",
+        "https://distribution.github.io/distribution/spec/api/"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "project-quay",
+      "name": "Project Quay",
+      "official_url": "https://www.projectquay.io/",
+      "github_url": "https://github.com/quay/quay",
+      "platforms": [
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "开源容器及 OCI 制品仓库，提供组织权限、机器人账号、缓存、镜像同步与 Clair 安全分析。",
+      "price_summary": "Apache-2.0 上游自建免费；Red Hat 商业发行/支持与 Quay.io 托管服务另计。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Apache-2.0 自建核心，无软件用户或镜像数量配额；实际存储和网络费用自理。"
+        }
+      ],
+      "free_tier_limits": "v5.0.1 标签 Apache-2.0，核对 GitHub 非预发布发行列表时 5.0.1 是最新主版本；GitHub latest 接口返回更新时间更晚的旧 v3.10.30 维护线，不等同版本最高。官方文档覆盖 Project Quay 5 及多种部署；上游自建与 Red Hat 商业发行/Quay.io 托管不是同一套餐。服务端容器化或 Kubernetes/OpenShift Operator 部署，需要数据库和 Redis、实际对象存储；可按组织、团队、仓库和机器人账号授权，提供 Web UI。OCI 1.1 兼容目标、常见 Helm chart 与任意媒体类型支持有客户端要求；Clair 独立组件连接后提供漏洞分析，需更新漏洞库。Cosign 签名存储和客户端校验有文档，服务端一律阻止未签名镜像拉取未核实。组织/仓库镜像同步及代理缓存；官方镜像同步说明明确 OCI Referrers API 制品（例如 SBOM 与 Cosign 签名）目前不会被镜像同步，不能认为镜像复制含全部关联制品。标签过期、Time Machine 保留期和 GC 是不同阶段；配置标签不可变策略、日志和存储后端。审计、外部身份源、镜像、Clair 与对象存储依配置，全面遥测未确认。",
+      "github_stars": 2860,
+      "latest_release": "v5.0.1",
+      "latest_release_date": "2026-12-23 01:14",
+      "latest_release_date_note": "GitHub published_at 2026-12-22T17:14:42Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "oci_artifacts": {
+          "value": "yes",
+          "note": "OCI 1.1 兼容目标和常见制品（如 Helm chart）。"
+        },
+        "web_ui": {
+          "value": "yes",
+          "note": "组织、仓库、标签及扫描管理界面。"
+        },
+        "repo_access": {
+          "value": "yes",
+          "note": "组织、团队、仓库及机器人权限。"
+        },
+        "vuln_scan": {
+          "value": "yes",
+          "note": "需配置独立 Clair 扫描服务与数据库。"
+        },
+        "signature_verification": {
+          "value": "partial",
+          "note": "Cosign 签名存储与客户端验证；强制拉取策略未核实。"
+        },
+        "replication": {
+          "value": "partial",
+          "note": "组织和仓库镜像同步；OCI Referrers API 制品当前不镜像。"
+        },
+        "pull_cache": {
+          "value": "yes",
+          "note": "代理组织缓存需独立配置，未缓存匿名仓库受限。"
+        },
+        "retention_gc": {
+          "value": "yes",
+          "note": "标签过期、不可变性、Time Machine 与 GC。"
+        },
+        "object_storage": {
+          "value": "yes",
+          "note": "本地、S3、GCS、Ceph 等外部后端。"
+        },
+        "audit": {
+          "value": "yes",
+          "note": "仓库和组织事件与日志，可用管理 API 查询。"
+        }
+      },
+      "sources": [
+        "https://github.com/quay/quay",
+        "https://github.com/quay/quay/blob/v5.0.1/LICENSE",
+        "https://github.com/quay/quay/releases/tag/v5.0.1",
+        "https://github.com/quay/quay/releases",
+        "https://docs.projectquay.io/upgrade_quay.html",
+        "https://docs.projectquay.io/red_hat_quay_overview.html",
+        "https://docs.projectquay.io/use_quay.html",
+        "https://docs.projectquay.io/manage_quay.html",
+        "https://docs.projectquay.io/config_quay.html",
+        "https://docs.projectquay.io/architecture.html",
+        "https://docs.projectquay.io/clair.html",
+        "https://docs.projectquay.io/access_permissions_management.html",
+        "https://docs.projectquay.io/api_quay.html"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    }
+  ]
+}
