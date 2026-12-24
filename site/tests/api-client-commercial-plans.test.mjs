@@ -33,3 +33,25 @@ test('new API products exact-name searches',async()=>{
  const idx=prepareSearchIndex(c.products.map(p=>({...p,category_name:c.category_name_zh,category_name_en:'API clients',summary_en:en[p.summary]})));
  for(const [q,id] of [['Apifox','apifox'],['Apidog','apidog'],['Thunder Client','thunder-client']])assert.equal(searchCatalog(idx,q)[0].id,id);
 });
+
+test('local-first API client free, annual and perpetual licenses are accurately distinguished',async()=>{
+ const [b,y]=['bruno','yaak'].map(id=>c.products.find(p=>p.id===id));
+ assert.equal(b.verified_at,'2026-12-24');assert.equal(y.verified_at,'2026-12-24');
+ assert.deepEqual(b.prices.map(p=>[p.price,p.period]),[['免费',null],['72','year'],['132','year'],['216','year']]);
+ assert.match(b.free_tier_limits,/2 个工作区、Collection Runner 不限次数、每月 5 次 OpenAPI 同步/);
+ assert.match(b.free_tier_limits,/外部 Git 客户端免费提交、推送、切换分支/);
+ assert.match(b.free_tier_limits,/应用内 Git provider 限 public/);
+ assert.match(b.free_tier_limits,/标记为 secret 的变量从导出中排除/);
+ assert.deepEqual(y.prices.map(p=>[p.price,p.period]),[['免费',null],['免费',null],['79','year'],['349','once'],['149','year']]);
+ assert.match(y.free_tier_limits,/首次启动起可试用 30 天/);assert.match(y.free_tier_limits,/没有未来更新或支持/);assert.match(y.free_tier_limits,/买断则包含未来更新/);
+ const result=await build({entryPoints:[new URL('../src/lib/display.ts',import.meta.url).pathname],bundle:true,platform:'node',format:'esm',write:false});
+ const {cleanPublicText,formatPriceDisplay}=await import('data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].text).toString('base64'));
+ for(const p of [b,y]){
+  for(const s of [p.price_summary,p.free_tier_limits,...p.prices.map(x=>x.note),p.features.collections.note]){
+   assert.equal(cleanPublicText(s),s);assert(en[s]);assert.doesNotMatch(en[s],/[\u4e00-\u9fff]/);
+  }
+  const zh=formatPriceDisplay(p,'zh'),d=formatPriceDisplay(p,'en');
+  assert.equal(zh.tableCell,p.pricing_model);assert.match(d.tableCell,/Free/);assert.equal(d.summary,en[p.price_summary]);
+  for(const r of d.rows)assert.doesNotMatch(r.plan+r.note,/[\u4e00-\u9fff]/);
+ }
+});
