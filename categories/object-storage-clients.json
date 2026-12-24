@@ -1,0 +1,291 @@
+{
+  "category_slug": "object-storage-clients",
+  "category_name_zh": "对象存储客户端",
+  "collected_at": "2026-12-24",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "这里比较管理已有对象存储的客户端，而不是提供存储容量的云服务。免费软件不包含存储、API 请求或出站额度。功能取决于服务商 API 和获授权的凭据；不要把预签名链接视为永久公开网址，也不要把删除视为可撤销。",
+  "features": [
+    {
+      "key": "s3_endpoint",
+      "label": "自定义 S3 端点"
+    },
+    {
+      "key": "r2_profile",
+      "label": "Cloudflare R2"
+    },
+    {
+      "key": "object_transfer",
+      "label": "对象浏览与传输"
+    },
+    {
+      "key": "multi_connection",
+      "label": "多连接"
+    },
+    {
+      "key": "presigned_share",
+      "label": "预签名链接"
+    },
+    {
+      "key": "client_cli",
+      "label": "命令行"
+    },
+    {
+      "key": "free_commercial",
+      "label": "免费商用"
+    }
+  ],
+  "products": [
+    {
+      "id": "blob0",
+      "name": "Blob0",
+      "official_url": "https://blob0.com/",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "专有商业许可",
+      "pricing_model": "免费增值",
+      "summary": "Mac 桌面对象存储客户端，提供 R2、S3 等连接预设、对象管理、图片上传和 CLI。",
+      "price_summary": "一连接（一个存储桶）永久免费；Personal US$16.90 买断，Team US$12.90/激活码（5–100 份，最低 US$64.50）。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "一个存储桶，全部功能可用，无账号、无绑卡、无时限。"
+        },
+        {
+          "plan": "Personal",
+          "price": "16.90",
+          "currency": "USD",
+          "period": "once",
+          "note": "一个激活码最多 3 台设备；不限连接和配置，含未来更新。"
+        },
+        {
+          "plan": "Team",
+          "price": "64.50",
+          "currency": "USD",
+          "period": "once",
+          "note": "最低 5 个独立激活码，每份 US$12.90，每码 3 台设备；可选 5–100 份。"
+        }
+      ],
+      "free_tier_limits": "截至 2026-12-24 官网为永久免费单连接，而非旧的 30 天试用。macOS 11+，Apple Silicon 与 Intel 通用包；Windows 开发中，未提供 Windows/Linux 安装包。Pro 激活需联网；存储密钥按官方说明保存在 macOS Keychain，文件直接与选择的服务商传输。应用报告与支持诊断另受隐私政策约束。提供预签名链接和 CLI 的 dry-run 预览，但实际删除可不可逆，须先确认权限、路径和备份。不包含云存储用量；免费商用许可范围未明确确认。",
+      "github_stars": null,
+      "latest_release": "0.3.2",
+      "latest_release_date": null,
+      "maintenance_status": "活跃",
+      "features": {
+        "s3_endpoint": {
+          "value": "yes",
+          "note": "支持 Amazon S3 及自定义兼容端点；具体操作受服务商限制。"
+        },
+        "r2_profile": {
+          "value": "yes",
+          "note": "官方提供 R2 连接预设和配置指南。"
+        },
+        "object_transfer": {
+          "value": "yes",
+          "note": "浏览、上传、下载、重命名、移动、预览及删除对象。"
+        },
+        "multi_connection": {
+          "value": "paid",
+          "note": "免费仅一连接（一个桶）；Pro 不限连接。"
+        },
+        "presigned_share": {
+          "value": "yes",
+          "note": "生成有期限的签名下载链接，不必更改桶的公开权限。"
+        },
+        "client_cli": {
+          "value": "yes",
+          "note": "应用内含 CLI、JSON 输出及 dry-run 预览，Agent Skill 可选。"
+        },
+        "free_commercial": {
+          "value": "unknown",
+          "note": "价格页列出个人和团队许可；未确认免费版商用范围。"
+        }
+      },
+      "sources": [
+        "https://blob0.com/",
+        "https://blob0.com/pricing",
+        "https://blob0.com/download",
+        "https://blob0.com/s3-client-mac",
+        "https://blob0.com/privacy",
+        "https://blob0.com/terms"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "cyberduck",
+      "name": "Cyberduck",
+      "official_url": "https://cyberduck.io/",
+      "github_url": "https://github.com/iterate-ch/cyberduck",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "开源免费版 / 商店买断",
+      "summary": "开源的 FTP、SFTP、WebDAV 和云存储浏览器，可管理 S3、R2 等存储及书签。",
+      "price_summary": "官网版免费下载，可选捐赠去除提示；Mac App Store 美区 US$23.99 买断，Windows 商店也收费，地区价格未确认。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "官网下载完整软件，捐赠非强制；非商店下载版有捐赠提示。"
+        },
+        {
+          "plan": "Mac App Store（美国）",
+          "price": "23.99",
+          "currency": "USD",
+          "period": "once",
+          "note": "美国区一次性价格，非订阅；其他地区价格不同。"
+        },
+        {
+          "plan": "Microsoft Store（Windows）",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "官方确认商店收费；具体地区和金额未确认。"
+        }
+      ],
+      "free_tier_limits": "官网发布版不按连接收费。9.7.0 发布说明与 Mac App Store 均要求 macOS 11+，通用 Apple Silicon/Intel；官网下载页仍写 10.13+，此处采用新版发布说明。Windows 10 64 位或以上。Cyberduck 桌面端不等于独立的 Mountain Duck 磁盘挂载产品；duck CLI 另有 macOS、Windows 和 Linux 版本，Linux 不是 Cyberduck GUI。官方隐私政策称用户数据由本机处理，连接第三方云服务仍适用其政策；存储访问需合法授权，预签名链接和同步能力受实际协议及服务商限制。",
+      "github_stars": 4972,
+      "latest_release": "9.7.0",
+      "latest_release_date": "2026-12-17",
+      "maintenance_status": "活跃",
+      "features": {
+        "s3_endpoint": {
+          "value": "yes",
+          "note": "官方 S3 及第三方 S3 连接配置文件。"
+        },
+        "r2_profile": {
+          "value": "yes",
+          "note": "官方 Cloudflare R2 接入配置文件；权限不足时须指定桶。"
+        },
+        "object_transfer": {
+          "value": "yes",
+          "note": "图形界面浏览、上传、下载和同步文件夹；实际能力因协议而异。"
+        },
+        "multi_connection": {
+          "value": "yes",
+          "note": "书签可保存不同连接；无按连接的免费版数量限制。"
+        },
+        "presigned_share": {
+          "value": "yes",
+          "note": "官方 S3 文档列有预签名链接，具体服务商兼容性需验证。"
+        },
+        "client_cli": {
+          "value": "yes",
+          "note": "独立 duck CLI 支持 macOS、Windows、Linux；Linux 不提供桌面 GUI。"
+        },
+        "free_commercial": {
+          "value": "yes",
+          "note": "GPL 开源软件可免费商用；分发修改版本须遵循 GPL。"
+        }
+      },
+      "sources": [
+        "https://cyberduck.io/download/",
+        "https://cyberduck.io/changelog/",
+        "https://github.com/iterate-ch/cyberduck/blob/master/LICENSE.txt",
+        "https://docs.cyberduck.io/cyberduck/faq/",
+        "https://docs.cyberduck.io/protocols/s3/",
+        "https://docs.cyberduck.io/protocols/s3/cloudflare/",
+        "https://docs.cyberduck.io/cyberduck/",
+        "https://cyberduck.io/privacy/",
+        "https://apps.apple.com/us/app/cyberduck/id409222199"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "cs-browser",
+      "name": "CS Browser",
+      "official_url": "https://s3browser.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows"
+      ],
+      "open_source": false,
+      "license": "专有商业许可",
+      "pricing_model": "免费增值",
+      "summary": "原名 S3 Browser 的 Windows 对象存储客户端，支持 S3 兼容服务、批量传输与管理。",
+      "price_summary": "仅个人使用免费；Pro 当前 US$49.99/台一次性购买（标价 US$59.99），含首年升级与支持；后续维护可选。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "仅个人非商用；最多 2 个 S3 兼容账号，每队列 2 个并行任务。"
+        },
+        {
+          "plan": "Pro",
+          "price": "49.99",
+          "currency": "USD",
+          "period": "once",
+          "note": "每台电脑或虚拟机一份永久许可，可换机转移；含一年更新与支持。"
+        },
+        {
+          "plan": "Maintenance",
+          "price": "27.97",
+          "currency": "USD",
+          "period": null,
+          "note": "后续可选一年维护 US$27.97；官网也提供 2–5 年一次性维护。"
+        }
+      ],
+      "free_tier_limits": "2026-07-28 官方将 S3 Browser 改名为 CS Browser；当前 13.7.9。Windows 7 SP1/8.1/10/11 和指定 Windows Server 版本；旧系统是否仍安全受支持取决于系统厂商。免费版最多 2 个 S3 兼容账号、每队列最多 2 个并行任务、每种自动上传规则最多 5 条；整桶复制/下载、恢复对象旧版本及商用等需 Pro。Pro 永久授权不等于终身免费升级；后续维护单独买。官方称无法查看用户传入或传出的对象内容，可选择主密码保护本机密钥；存储方仍掌握实际对象，建议使用 TLS 和最小授权。预签名链接、AWS 专用功能和费用因服务商而异。",
+      "github_stars": null,
+      "latest_release": "13.7.9",
+      "latest_release_date": "2026-12-13",
+      "maintenance_status": "活跃",
+      "features": {
+        "s3_endpoint": {
+          "value": "yes",
+          "note": "支持 AWS S3 及自定义 S3 兼容 API。"
+        },
+        "r2_profile": {
+          "value": "yes",
+          "note": "官方兼容存储指南明确列出 Cloudflare R2 及其端点。"
+        },
+        "object_transfer": {
+          "value": "yes",
+          "note": "核心对象操作免费可用；整桶复制、移动或下载需 Pro。"
+        },
+        "multi_connection": {
+          "value": "partial",
+          "note": "免费最多 2 个 S3 兼容账号，Pro 不受该免费限制。"
+        },
+        "presigned_share": {
+          "value": "yes",
+          "note": "支持 S3 对象预签名下载链接，期限和权限取决于凭据及服务商。"
+        },
+        "client_cli": {
+          "value": "yes",
+          "note": "内含 s3browser-cli；免费及 Pro 均有 CLI，操作受授权档位限制。"
+        },
+        "free_commercial": {
+          "value": "no",
+          "note": "仅个人使用免费，商业、政府等组织及营利使用必须购买 Pro。"
+        }
+      },
+      "sources": [
+        "https://s3browser.com/",
+        "https://s3browser.com/news.php",
+        "https://s3browser.com/buypro.aspx",
+        "https://s3browser.com/s3-browser-free-vs-pro.aspx",
+        "https://s3browser.com/s3browser-eula.txt",
+        "https://s3browser.com/s3-compatible-storage.php",
+        "https://s3browser.com/s3cmd.aspx",
+        "https://s3browser.com/faq.aspx"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    }
+  ]
+}
