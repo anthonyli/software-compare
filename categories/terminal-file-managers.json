@@ -1,0 +1,580 @@
+{
+  "category_slug": "terminal-file-managers",
+  "category_name_zh": "终端文件管理器",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较终端内的文件浏览、整理和管理，不等于云同步或备份。删除、覆盖与远程操作有实际数据风险，回收站是否可用取决于系统、挂载点及应用配置；注意确认提示，保留必要备份。外部预览、搜索、挂载和插件可能需要另外安装的软件及权限。",
+  "features": [
+    {
+      "key": "panels",
+      "label": "面板、标签与工作区"
+    },
+    {
+      "key": "file_ops",
+      "label": "复制、移动与选择"
+    },
+    {
+      "key": "bulk_rename",
+      "label": "批量重命名"
+    },
+    {
+      "key": "preview",
+      "label": "文本与图像预览"
+    },
+    {
+      "key": "search",
+      "label": "搜索与快速导航"
+    },
+    {
+      "key": "archive",
+      "label": "压缩包浏览与处理"
+    },
+    {
+      "key": "trash",
+      "label": "回收站与删除保护"
+    },
+    {
+      "key": "remote",
+      "label": "远程文件系统"
+    },
+    {
+      "key": "shell",
+      "label": "Shell 与编辑器集成"
+    },
+    {
+      "key": "extensions",
+      "label": "插件与配置"
+    },
+    {
+      "key": "privacy",
+      "label": "本地文件与联网范围"
+    }
+  ],
+  "products": [
+    {
+      "id": "yazi",
+      "name": "Yazi",
+      "official_url": "https://yazi-rs.github.io/",
+      "github_url": "https://github.com/sxyazi/yazi",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Android (Termux)"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Rust 异步终端文件管理器，多标签、任务队列、批量操作、预览和 SFTP。",
+      "price_summary": "MIT 免费开源；外部预览、搜索、挂载工具及服务器另行配置。",
+      "free_tier_limits": "v26.9.1 稳定版；Linux/macOS/Windows 原生及 Android Termux。安装依赖 file 检测类型；fd/rg 名称和内容搜索，fzf/zoxide 快捷导航，7-Zip 压缩、Poppler PDF、FFmpeg 视频缩略图、resvg SVG 等为独立可选依赖，不等于全部内置。标签、多选、任务队列，编辑器批量重命名，复制与移动、系统回收站与永久删除操作分离。稳定版 vfs.toml 已支持内置 SFTP，无需 SSHFS 插件即可配置受授权主机；其他挂载/文件协议依工具。DDS 是实例间状态与事件同步，不等于云盘同步。Lua 插件及终端图像显示依终端协议、复用器、辅助工具；缓存和远程凭证按实际配置保护。",
+      "prices": [
+        {
+          "plan": "Yazi",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源本地程序；第三方工具、设备或远程资源独立。"
+        }
+      ],
+      "features": {
+        "panels": {
+          "value": "yes",
+          "note": "多标签和文件预览面板。"
+        },
+        "file_ops": {
+          "value": "yes",
+          "note": "选择、任务队列、复制移动。"
+        },
+        "bulk_rename": {
+          "value": "yes",
+          "note": "通过编辑器批量改名。"
+        },
+        "preview": {
+          "value": "partial",
+          "note": "文本和多格式图像，PDF/视频等需工具。"
+        },
+        "search": {
+          "value": "partial",
+          "note": "名称 fd、内容 rg、fzf/zoxide 依赖。"
+        },
+        "archive": {
+          "value": "partial",
+          "note": "7-Zip 等独立工具。"
+        },
+        "trash": {
+          "value": "partial",
+          "note": "trash 与永久删除分离，依系统。"
+        },
+        "remote": {
+          "value": "yes",
+          "note": "内置 SFTP vfs.toml；其他协议另配。"
+        },
+        "shell": {
+          "value": "yes",
+          "note": "Shell wrapper、编辑器及事件。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "TOML、Lua 插件。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地缓存；SFTP/插件或外部工具可联网。"
+        }
+      },
+      "sources": [
+        "https://yazi-rs.github.io/docs/installation/",
+        "https://yazi-rs.github.io/features/",
+        "https://yazi-rs.github.io/docs/configuration/keymap/",
+        "https://yazi-rs.github.io/docs/configuration/vfs/",
+        "https://yazi-rs.github.io/docs/dds/",
+        "https://yazi-rs.github.io/docs/image-preview/",
+        "https://github.com/sxyazi/yazi/releases/tag/v26.9.1"
+      ],
+      "github_stars": 44295,
+      "latest_release": "26.9.1",
+      "latest_release_date": "2026-09-01 16:52",
+      "latest_release_date_note": "GitHub 发布 2026-09-01T08:52:30Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "lf",
+      "name": "lf",
+      "official_url": "https://github.com/gokcehan/lf",
+      "github_url": "https://github.com/gokcehan/lf",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "BSD"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Go 编写的轻量单二进制终端文件浏览器，可配置命令、预览和多个客户端。",
+      "price_summary": "MIT 完全免费；外部 shell/预览依赖另配。",
+      "free_tier_limits": "r42；Linux/macOS/BSD/Windows 原生静态二进制，无核心运行时依赖，外部命令按平台。Vim 风格、异步文件 I/O、文件选择、复制移动和改名；远程命令是本地客户端/服务端控制接口，不是内置 SFTP 服务。标签或独立窗口通常由终端复用器/窗口管理器处理。当前目录的 glob/正则搜索、查找与过滤；扩展预览器、批量改名和压缩可借用户定义命令或脚本，不能认为默认全能。默认没有给删除命令绑定按键，回收站示例需自行配置，不保证删除后恢复。lf 可输出选择和最后目录用于编辑器/shell；远程挂载由系统或外部工具提供。",
+      "prices": [
+        {
+          "plan": "lf",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源本地程序；第三方工具、设备或远程资源独立。"
+        }
+      ],
+      "features": {
+        "panels": {
+          "value": "partial",
+          "note": "父/当前/预览列；多窗口用复用器。"
+        },
+        "file_ops": {
+          "value": "yes",
+          "note": "选择、复制移动和改名。"
+        },
+        "bulk_rename": {
+          "value": "partial",
+          "note": "用户自定义 shell 批量脚本。"
+        },
+        "preview": {
+          "value": "partial",
+          "note": "外部预览器及终端协议。"
+        },
+        "search": {
+          "value": "yes",
+          "note": "当前目录 glob/regex 搜索与查找。"
+        },
+        "archive": {
+          "value": "partial",
+          "note": "自定义外部归档命令。"
+        },
+        "trash": {
+          "value": "partial",
+          "note": "默认未绑定 delete，trash 示例需配置。"
+        },
+        "remote": {
+          "value": "partial",
+          "note": "外部挂载；remote 是本地 IPC。"
+        },
+        "shell": {
+          "value": "yes",
+          "note": "输出目录/选择，shell commands。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "lfrc、命令、键位和预览器。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地客户端，外部脚本自负数据范围。"
+        }
+      },
+      "sources": [
+        "https://github.com/gokcehan/lf/blob/r42/README.md",
+        "https://github.com/gokcehan/lf/blob/r42/doc.md",
+        "https://github.com/gokcehan/lf/blob/r42/LICENSE",
+        "https://github.com/gokcehan/lf/releases/tag/r42"
+      ],
+      "github_stars": 9645,
+      "latest_release": "r42",
+      "latest_release_date": "2026-07-31 15:16",
+      "latest_release_date_note": "GitHub 发布 2026-07-31T07:16:17Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "ranger",
+      "name": "ranger",
+      "official_url": "https://ranger.fm/",
+      "github_url": "https://github.com/ranger/ranger",
+      "license": "GPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Unix (POSIX)"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Python/curses 三列文件管理器，Vim 键位、标签、书签、rifle 文件打开和批量重命名。",
+      "price_summary": "GPLv3 免费开源；图像、PDF、视频等预览程序另配。",
+      "free_tier_limits": "官方站已迁至 ranger.fm；正式 1.9.4 由官网于 2024-11-04 宣布，修复 Python 3.13+ imghdr 崩溃；PyPI 发行时间不同于主分支/发行版重构，不把后续 Git 修改当稳定功能。Python+curses，Linux/macOS/POSIX，不确认原生 Windows。三列 Miller 视图、标签、书签、选择、排序过滤、rifle 按文件类型打开；bulkrename 借编辑器列出名字并预览。文本预览与图像、PDF、视频等外部工具/终端依赖区别。归档识别和脚本依配置；delete 不应假定进系统回收站。远程文件通过主机挂载或 SSH 环境，不确认原生远程文件协议。配置、预览缓存、Python 插件及 shell 可访问用户文件。",
+      "prices": [
+        {
+          "plan": "ranger",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源本地程序；第三方工具、设备或远程资源独立。"
+        }
+      ],
+      "features": {
+        "panels": {
+          "value": "yes",
+          "note": "三列视图与标签。"
+        },
+        "file_ops": {
+          "value": "yes",
+          "note": "选择、剪切、复制、粘贴等。"
+        },
+        "bulk_rename": {
+          "value": "yes",
+          "note": "bulkrename 编辑器预览。"
+        },
+        "preview": {
+          "value": "partial",
+          "note": "文本内置，图像/PDF/视频依工具。"
+        },
+        "search": {
+          "value": "yes",
+          "note": "当前目录搜索、过滤、排序。"
+        },
+        "archive": {
+          "value": "partial",
+          "note": "外部工具/自定义 rifle 和命令。"
+        },
+        "trash": {
+          "value": "unknown",
+          "note": "不保证稳定版系统回收站。"
+        },
+        "remote": {
+          "value": "partial",
+          "note": "系统挂载或 SSH 上运行。"
+        },
+        "shell": {
+          "value": "yes",
+          "note": "rifle、shell、编辑器和文件选择。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "rc.conf、commands.py、Python 插件。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地配置、缓存及外部命令。"
+        }
+      },
+      "sources": [
+        "https://ranger.fm/",
+        "https://github.com/ranger/ranger/blob/master/README.md",
+        "https://github.com/ranger/ranger/wiki/Official-user-guide",
+        "https://github.com/ranger/ranger/blob/master/doc/ranger.pod",
+        "https://pypi.org/project/ranger-fm/1.9.4/",
+        "https://github.com/ranger/ranger/issues/3188"
+      ],
+      "github_stars": 17485,
+      "latest_release": "1.9.4",
+      "latest_release_date": "2024-11-05 05:23",
+      "latest_release_date_note": "PyPI 包上传 2024-11-04T21:23:48Z，转换北京时间；官网发布日期 11 月4日。",
+      "maintenance_status": "低频维护",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "nnn",
+      "name": "nnn",
+      "official_url": "https://github.com/jarun/nnn",
+      "github_url": "https://github.com/jarun/nnn",
+      "license": "BSD-2-Clause",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "BSD",
+        "Haiku",
+        "Android (Termux)",
+        "Windows (WSL/Cygwin)"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "低配置的轻量终端文件管理器，工作区、批量改名、磁盘占用分析和插件。",
+      "price_summary": "BSD-2-Clause 免费；外部预览、回收站和远程挂载依赖独立。",
+      "free_tier_limits": "v5.3，Linux/macOS/BSD/Haiku、Android Termux，Windows 通过 WSL/Cygwin 而非原生程序。核心文件筛选、会话/contexts、书签、批量改名、磁盘使用、目录/文本预览；丰富图像、视频、实时预览通过 FIFO 插件或辅助工具。压缩包创建、列表、提取/挂载依 tar、7z、FUSE 等。回收站需兼容 FreeDesktop 的外部工具，不保证各系统可恢复。远程挂载需要 sshfs/rclone 等，不是内置 SFTP/云同步服务。Shell cd-on-quit、文件挑选与外部插件，官方声明不做未经确认的数据收集，插件和外部程序的权限、文件与联网另核。",
+      "prices": [
+        {
+          "plan": "nnn",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源本地程序；第三方工具、设备或远程资源独立。"
+        }
+      ],
+      "features": {
+        "panels": {
+          "value": "yes",
+          "note": "contexts 工作区和单栏模式。"
+        },
+        "file_ops": {
+          "value": "yes",
+          "note": "跨目录多选、复制移动。"
+        },
+        "bulk_rename": {
+          "value": "yes",
+          "note": "选中或当前目录批量改名。"
+        },
+        "preview": {
+          "value": "partial",
+          "note": "内置目录/文本；图像等插件。"
+        },
+        "search": {
+          "value": "partial",
+          "note": "即时过滤；子树搜索插件。"
+        },
+        "archive": {
+          "value": "partial",
+          "note": "归档处理需工具，挂载需 FUSE。"
+        },
+        "trash": {
+          "value": "partial",
+          "note": "外部 FreeDesktop 兼容 trash 工具。"
+        },
+        "remote": {
+          "value": "partial",
+          "note": "sshfs/rclone 外部挂载。"
+        },
+        "shell": {
+          "value": "yes",
+          "note": "文件 picker、cd-on-quit。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "环境变量、插件和补丁。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地核心；插件可能访问文件/联网。"
+        }
+      },
+      "sources": [
+        "https://github.com/jarun/nnn/blob/v5.3/README.md",
+        "https://github.com/jarun/nnn/wiki/Usage",
+        "https://github.com/jarun/nnn/wiki/concepts",
+        "https://github.com/jarun/nnn/tree/v5.3/plugins",
+        "https://github.com/jarun/nnn/releases/tag/v5.3"
+      ],
+      "github_stars": 22214,
+      "latest_release": "5.3",
+      "latest_release_date": "2026-08-15 22:12",
+      "latest_release_date_note": "GitHub 发布 2026-08-15T14:12:16Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "superfile",
+      "name": "superfile",
+      "official_url": "https://superfile.dev/",
+      "github_url": "https://github.com/yorukot/superfile",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "界面友好的现代终端文件管理器，多文件面板、进度、元数据及预览。",
+      "price_summary": "MIT 免费开源；额外预览软件与系统集成独立。",
+      "free_tier_limits": "v1.6.1 稳定版，Windows/macOS/Linux，依据对应版本而不是开发文档；名称按官方规范为小写 superfile。多面板、多选、重命名、复制剪切，复制遇重名自动加后缀，但移动重名会替换文件并合并目录。删除默认进系统回收站；若无可用回收站会提示永久删除，无法在程序内恢复。文本、普通图片内置预览，PDF 首图 pdftoppm、视频缩略图 FFmpeg，SVG/ICO 不支持、GIF 第一帧，兼容终端 Kitty 协议，不兼容时半块字符，不支持 Sixel；缩略图缓存可能显示旧文件。ZIP 创建与限定格式解压，文件处理进度不可取消；高级批量改名或原生远程文件协议未核实。当前目录搜索、可选 zoxide/系统剪贴板工具、主题及 shell 集成。",
+      "prices": [
+        {
+          "plan": "superfile",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源本地程序；第三方工具、设备或远程资源独立。"
+        }
+      ],
+      "features": {
+        "panels": {
+          "value": "yes",
+          "note": "多个文件面板并排。"
+        },
+        "file_ops": {
+          "value": "yes",
+          "note": "多选、复制/剪切；移动可覆盖。"
+        },
+        "bulk_rename": {
+          "value": "unknown",
+          "note": "稳定版高级批量改名未核实。"
+        },
+        "preview": {
+          "value": "partial",
+          "note": "文本/图片内置；PDF/视频外部工具；无 SVG/ICO。"
+        },
+        "search": {
+          "value": "partial",
+          "note": "当前目录搜索，zoxide 依配置。"
+        },
+        "archive": {
+          "value": "yes",
+          "note": "ZIP 创建及限定格式提取。"
+        },
+        "trash": {
+          "value": "partial",
+          "note": "系统 trash 可用时使用；不可在程序内恢复。"
+        },
+        "remote": {
+          "value": "unknown",
+          "note": "原生远程文件系统未核实。"
+        },
+        "shell": {
+          "value": "yes",
+          "note": "Shell、编辑器、cd-on-quit 配置。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "主题、按键与插件配置。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地文件、缓存和外部程序权限。"
+        }
+      },
+      "sources": [
+        "https://superfile.dev/",
+        "https://superfile.dev/v1.6.1/overview/",
+        "https://superfile.dev/v1.6.1/guides/file-operations/",
+        "https://superfile.dev/v1.6.1/getting-started/image-preview/",
+        "https://superfile.dev/branding/",
+        "https://github.com/yorukot/superfile/releases/tag/v1.6.1"
+      ],
+      "github_stars": 24282,
+      "latest_release": "1.6.1",
+      "latest_release_date": "2026-11-21 02:37",
+      "latest_release_date_note": "GitHub 发布 2026-11-20T18:37:40Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "midnight-commander",
+      "name": "Midnight Commander",
+      "official_url": "https://midnight-commander.org/",
+      "github_url": "https://github.com/MidnightCommander/mc",
+      "license": "GPL-3.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "BSD",
+        "Unix"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "经典双面板文件管理器（mc），内置编辑、查看、差异比较与可选 VFS。",
+      "price_summary": "GPLv3+ 免费开源；外部归档、VFS 依构建，服务器独立。",
+      "free_tier_limits": "官方源发行 4.8.33（2025-01-23 镜像日期），Homebrew 同一稳定版；canonical GitHub 仓库与旧镜像区分。Linux/macOS/BSD/Unix 终端及 SSH 会话，双文件面板、选择复制移动删除、文件搜索、目录热列表、子 shell 与内置 mcview/mcedit/mcdiff，默认文本/十六进制查看不是全格式图像播放器。归档 VFS、FTP/SFTP 及其他虚拟文件系统依构建与配置；FTP 非加密，应选适当加密访问，凭证与远程权限由用户管理。VFS 信息、文件内容可能本地缓存；删除不保证进入系统回收站；复杂批量改名和现代图像预览不作为已核实原生功能。",
+      "prices": [
+        {
+          "plan": "Midnight Commander",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源本地程序；第三方工具、设备或远程资源独立。"
+        }
+      ],
+      "features": {
+        "panels": {
+          "value": "yes",
+          "note": "原生双文件栏。"
+        },
+        "file_ops": {
+          "value": "yes",
+          "note": "选择、复制、移动和删除。"
+        },
+        "bulk_rename": {
+          "value": "partial",
+          "note": "支持文件选择和文件掩码；高级批量改名另核。"
+        },
+        "preview": {
+          "value": "partial",
+          "note": "文本/十六进制查看、差异；图像外部工具。"
+        },
+        "search": {
+          "value": "yes",
+          "note": "文件搜索和目录热列表。"
+        },
+        "archive": {
+          "value": "yes",
+          "note": "归档 VFS 随构建/依赖。"
+        },
+        "trash": {
+          "value": "unknown",
+          "note": "系统回收站语义未核实。"
+        },
+        "remote": {
+          "value": "yes",
+          "note": "SFTP/FTP 等 VFS 依构建配置。"
+        },
+        "shell": {
+          "value": "yes",
+          "note": "内置编辑器、查看器和子 shell。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "用户菜单、配色、扩展/VFS 配置。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "VFS 缓存，远程网络与认证需保护。"
+        }
+      },
+      "sources": [
+        "https://midnight-commander.org/",
+        "https://ftp.osuosl.org/pub/midnightcommander/",
+        "https://github.com/MidnightCommander/mc/blob/4.8.33/doc/man/mc.1.in",
+        "https://formulae.brew.sh/formula/midnight-commander",
+        "https://github.com/MidnightCommander/mc"
+      ],
+      "github_stars": 1094,
+      "latest_release": "4.8.33",
+      "latest_release_date": "2025-01-23",
+      "latest_release_date_note": "官方源发行镜像日期 2025-01-23，确切发布时间未确认。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
