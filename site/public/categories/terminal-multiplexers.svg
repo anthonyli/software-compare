@@ -1,0 +1,15 @@
+<!-- Original Compare illustration: terminal sessions and panes, no third-party marks. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none" role="img" aria-hidden="true">
+<defs>
+ <linearGradient id="wash-terminal-multiplexers" x2="480" y2="260" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#CBCFE1" stop-opacity=".42"/></linearGradient>
+ <pattern id="dots-terminal-multiplexers" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#111" opacity=".25"/></pattern>
+ <filter id="soft-terminal-multiplexers" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#111" flood-opacity=".12"/></filter>
+</defs>
+<rect width="480" height="260" fill="#E5EAF1"/><rect width="480" height="260" fill="url(#wash-terminal-multiplexers)"/><rect width="480" height="260" fill="url(#dots-terminal-multiplexers)"/>
+<g stroke="#3D4353" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft-terminal-multiplexers)">
+ <g transform="translate(68 43)"><rect width="306" height="176" rx="14" fill="#fff"/><path d="M0 29h306"/><circle cx="18" cy="15" r="3" fill="#D2C6E2"/><circle cx="31" cy="15" r="3" fill="#D7E2EE"/><circle cx="44" cy="15" r="3" fill="#D0DDCB"/><rect x="10" y="39" width="134" height="125" rx="5" fill="#E7ECF2"/><rect x="151" y="39" width="144" height="59" rx="5" fill="#F4F5F7"/><rect x="151" y="105" width="144" height="59" rx="5" fill="#EAE5F1"/>
+ <g stroke="#808CA2"><path d="M24 55l6 5-6 5M37 60h26M26 80h83M26 94h67M26 108h93M26 122h48M26 136h77M168 55l6 5-6 5M181 60h45M168 76h88M168 121l6 5-6 5M181 126h49M168 143h82"/></g></g>
+ <g transform="translate(20 124) rotate(-9 48 36)"><rect width="98" height="62" rx="10" fill="#fff"/><rect x="12" y="13" width="74" height="16" rx="4" fill="#D7E2EE"/><path d="M21 21h18M12 43h58M12 51h32" stroke="#808CA2"/></g>
+ <g transform="translate(342 98) rotate(7 50 48)"><rect width="100" height="94" rx="12" fill="#fff"/><path d="M28 44a22 22 0 0 1 40-10l6 9m0-17v17H57M72 51a22 22 0 0 1-40 10l-6-9m0 17V52h17" stroke="#8297B4" stroke-width="4"/><path d="M36 80h28" stroke="#808CA2"/></g>
+</g>
+</svg>
