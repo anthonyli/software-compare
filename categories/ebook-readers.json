@@ -1,0 +1,690 @@
+{
+  "category_slug": "ebook-readers",
+  "category_name_zh": "电子书阅读器与书库管理",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较用户自有或获授权电子书、PDF 和漫画的阅读与整理，不提供书籍版权或购买订阅。不同 DRM 只可用已获授权的兼容阅读器；不支持所有受保护文件，不提供绕过保护的方法。文字朗读、翻译、AI 与同步依设备及服务，联网功能可能把文本或笔记传给第三方。",
+  "features": [
+    {
+      "key": "offline",
+      "label": "本地离线阅读"
+    },
+    {
+      "key": "epub",
+      "label": "EPUB 与可重排格式"
+    },
+    {
+      "key": "pdf_comics",
+      "label": "PDF 和漫画"
+    },
+    {
+      "key": "annotation",
+      "label": "批注及导出"
+    },
+    {
+      "key": "dictionary",
+      "label": "词典、翻译"
+    },
+    {
+      "key": "tts",
+      "label": "文字朗读"
+    },
+    {
+      "key": "sync",
+      "label": "进度与批注同步"
+    },
+    {
+      "key": "library",
+      "label": "书库与元数据"
+    },
+    {
+      "key": "opds",
+      "label": "OPDS / 自建书库"
+    },
+    {
+      "key": "eink",
+      "label": "电子墨水屏适配"
+    },
+    {
+      "key": "conversion",
+      "label": "电子书转换或编辑"
+    },
+    {
+      "key": "privacy",
+      "label": "本地和云端隐私"
+    }
+  ],
+  "products": [
+    {
+      "id": "calibre",
+      "name": "calibre",
+      "official_url": "https://calibre-ebook.com/",
+      "github_url": "https://github.com/kovidgoyal/calibre",
+      "license": "GPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "成熟的桌面电子书管理器，支持转码、标签、编辑、阅读及自建 Content Server。",
+      "price_summary": "免费开源，自愿捐赠；自建服务器、第三方服务或设备另计。",
+      "free_tier_limits": "9.21.0 稳定版，Windows 2026-12-18 新增原生 ARM64；Mac 现需 macOS 15+，旧系统使用历史版本，Windows 下载页提供旧 Win10 的旧版建议。Windows/Mac/Linux 桌面及 Windows 便携版；Android/iOS 官方说明是通过浏览器 Content Server 或第三方阅读器访问，不是 calibre 原生移动客户端。支持本地 EPUB、PDF 等格式、标签和封面、全文索引、电子书转换与 EPUB/Kindle 格式编辑；不转换受 DRM 保护的书籍。PDF 输入可利用已有 OCR 文本层或图片引擎，不等于 OCR 扫描识别。Content Server 支持浏览器阅读和 OPDS，桌面与浏览器同步进度/批注需同一用户且从 calibre 书库打开，不适用于独立文件。支持设备 USB 传书、无线内容服务器；设备兼容性须核实。可选朗读、在线元数据/新闻和 AI；官方隐私政策称软件无广告、无统计服务，网站聚合统计和广告另算；所选联网功能可外联。",
+      "prices": [
+        {
+          "plan": "calibre",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源；可自愿捐赠。"
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "桌面本地，无需账户。"
+        },
+        "epub": {
+          "value": "yes",
+          "note": "EPUB、Kindle 等非 DRM 格式。"
+        },
+        "pdf_comics": {
+          "value": "yes",
+          "note": "PDF 和漫画等；依读取/转换方式。"
+        },
+        "annotation": {
+          "value": "yes",
+          "note": "高亮、书签、注释及导出。"
+        },
+        "dictionary": {
+          "value": "partial",
+          "note": "词典/联网服务，具体配置各异。"
+        },
+        "tts": {
+          "value": "yes",
+          "note": "可选朗读引擎，在线与本地分开。"
+        },
+        "sync": {
+          "value": "partial",
+          "note": "同一 Content Server 用户和 calibre 书库才同步。"
+        },
+        "library": {
+          "value": "yes",
+          "note": "书库、标签、元数据、全文索引。"
+        },
+        "opds": {
+          "value": "yes",
+          "note": "自建 Content Server 和 OPDS。"
+        },
+        "eink": {
+          "value": "partial",
+          "note": "设备传书/网页阅读，不是墨水屏原生程序。"
+        },
+        "conversion": {
+          "value": "yes",
+          "note": "非 DRM 电子书转换与编辑。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地书库；可选元数据/新闻/AI 联网。"
+        }
+      },
+      "sources": [
+        "https://calibre-ebook.com/about",
+        "https://calibre-ebook.com/download",
+        "https://calibre-ebook.com/whats-new",
+        "https://calibre-ebook.com/download_windows",
+        "https://manual.calibre-ebook.com/server.html",
+        "https://manual.calibre-ebook.com/faq.html",
+        "https://manual.calibre-ebook.com/en/drm.html",
+        "https://calibre-ebook.com/privacy",
+        "https://github.com/kovidgoyal/calibre/releases/tag/v9.21.0"
+      ],
+      "github_stars": 26844,
+      "latest_release": "9.21.0",
+      "latest_release_date": "2026-12-18 13:08",
+      "latest_release_date_note": "GitHub 2026-12-18T05:08:10Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "koreader",
+      "name": "KOReader",
+      "official_url": "https://koreader.rocks/",
+      "github_url": "https://github.com/koreader/koreader",
+      "license": "AGPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Android",
+        "Linux",
+        "Kindle (compatible)",
+        "Kobo (compatible)",
+        "PocketBook (compatible)",
+        "reMarkable (compatible)",
+        "Other e-ink devices"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "面向兼容墨水屏的开源阅读器，重排、PDF、手势、字典和 OPDS 功能丰富。",
+      "price_summary": "免费开源；设备、第三方同步及翻译服务另计。",
+      "free_tier_limits": "当前 GitHub 稳定版 v2026.07.1（2026-08-01），指南 26.11 和每日构建不是稳定版版本。AGPLv3；兼容 Kindle、Kobo、PocketBook、Cervantes、reMarkable 等设备及 Android/Linux，实际型号、固件与安装条件不同，不承诺所有设备均兼容。Android 下载官方 GitHub/F-Droid，官方明确没有 Google Play 版本；Mac 开发模拟器不等于正式 Mac 版。支持 EPUB、FB2、MOBI、TXT、PDF/DjVu/CBZ 等非 DRM 文件；可重排 PDF、OCR 辅助、手势、排版、电子墨水屏刷新（依设备）。本地 StarDict 词典、可选 Wikipedia/在线翻译。文件浏览器、集合、Calibre 传书及 OPDS。KOSync 同步同一文档阅读进度，需要配置服务/账户，可自建；不等于内置完整双向批注或书库同步。批注导出和第三方插件/同步工具独立。阅读可离线，本地数据与可选外部词典、元数据、同步网络通信分别核查。",
+      "prices": [
+        {
+          "plan": "KOReader",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源；可自愿捐赠。"
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "非 DRM 本地文件。"
+        },
+        "epub": {
+          "value": "yes",
+          "note": "EPUB、FB2、MOBI、TXT 等。"
+        },
+        "pdf_comics": {
+          "value": "yes",
+          "note": "PDF 重排、DjVu、CBZ/CBT。"
+        },
+        "annotation": {
+          "value": "yes",
+          "note": "批注、高亮及导出。"
+        },
+        "dictionary": {
+          "value": "yes",
+          "note": "StarDict 本地、在线查询可选。"
+        },
+        "tts": {
+          "value": "unknown",
+          "note": "稳定版全部朗读能力未核实。"
+        },
+        "sync": {
+          "value": "partial",
+          "note": "KOSync 进度，非完整内置双向批注。"
+        },
+        "library": {
+          "value": "yes",
+          "note": "文件浏览、集合和元数据。"
+        },
+        "opds": {
+          "value": "yes",
+          "note": "OPDS、Calibre。"
+        },
+        "eink": {
+          "value": "yes",
+          "note": "专注墨水屏，设备/固件支持不同。"
+        },
+        "conversion": {
+          "value": "partial",
+          "note": "PDF 重排；原文件格式转换非主用途。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地阅读；外部词典/同步可联网。"
+        }
+      },
+      "sources": [
+        "https://koreader.rocks/",
+        "https://koreader.rocks/user_guide/",
+        "https://github.com/koreader/koreader",
+        "https://github.com/koreader/koreader/blob/v2026.07.1/COPYING",
+        "https://github.com/koreader/koreader/releases/tag/v2026.07.1",
+        "https://github.com/koreader/koreader/issues/9815",
+        "https://github.com/koreader/koreader/issues/13217"
+      ],
+      "github_stars": 32023,
+      "latest_release": "2026.07.1",
+      "latest_release_date": "2026-08-01 19:10",
+      "latest_release_date_note": "GitHub 2026-08-01T11:10:30Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "readest",
+      "name": "Readest",
+      "official_url": "https://readest.com/",
+      "github_url": "https://github.com/readest/readest",
+      "license": "AGPL-3.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "iOS",
+        "iPadOS",
+        "Android",
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "现代跨平台阅读器，支持本地书库、多端同步、批注、词典和可选 AI。",
+      "price_summary": "免费本地阅读及 500MB/3 设备同步；Plus $4.99/月或 $49.99/年，Pro $9.99/月或 $99.99/年（美国）；储存扩容/定制各自买断。",
+      "free_tier_limits": "v0.12.26 AGPL-3.0-or-later；Windows 10/11 x64/ARM64、Mac13+、Linux x64/ARM64、iOS/iPadOS16.4+、Android、Web。Apple Vision 商店兼容性不等于原生独立功能；浏览器首次打开后可离线读取已存本地文件，不登录亦可本地阅读。EPUB/PDF/MOBI/AZW3/FB2/CBZ/TXT/Markdown，DOCX/RTF 导入时转换为 EPUB，不是 Word 编辑器；PDF 选择/朗读依文本层。书库、并排阅读、批注导出、字典、墨水屏模式/OPDS；KOReader 同步进度/独立插件，不保证所有墨水屏设备直接安装。免费 Readest Cloud 500MB、最多 3 同步设备、AI 翻译 10,000 字符/日，免费 AI 朗读时长具体上限未公布。Plus 5GB、100,000 字符/日、无限设备/AI 朗读；Pro 20GB、500,000 字符/日、更多声音/AI，付费云服务与源码许可不同。美国订阅按官网月价和商店年档；另有一年礼品卡，非自动续费。云空间永久扩容 1GB $9.99、2GB $14.99、5GB $29.99、10GB $49.99 可叠加；Full Customization $19.99 买断另包含自选 WebDAV/Google Drive/OneDrive/iCloud/S3、BYO 翻译/语音服务、Anki、发送邮箱、受信设备和离线章节下载；不是所有高级 AI 或全部未来服务永久无限。任何一次性购买解除 3 同步设备限制，但扩容不等于解锁自选云。取消订阅不删原文件，超过免费额度的已有云文件可下载、新上传及第三方云同步暂停。隐私 2026-12-21：书籍/批注默认本地、同步自愿、统计可关；默认 DeepL 翻译文本经 Readest 服务发至 DeepL，仅记录用量；Edge TTS 发送句子给 Microsoft。Readest Voice 需联网，离线章节暂存至用户取回或 1 天；设备原生语音无需外发。X-Ray 和上下文字典可选，书页前文本或词语上下文发模型服务；AI Assistant 默认本地 Ollama，自带服务另计。第三方云应用范围、令牌本地保存。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "500MB，3 同步设备，10K 字符/日。"
+        },
+        {
+          "plan": "Plus",
+          "price": "4.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "5GB、100K 字符/日。"
+        },
+        {
+          "plan": "Plus annual",
+          "price": "49.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "美国商店年档总价。"
+        },
+        {
+          "plan": "Pro",
+          "price": "9.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "20GB、500K 字符/日。"
+        },
+        {
+          "plan": "Pro annual",
+          "price": "99.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "美国商店年档总价。"
+        },
+        {
+          "plan": "Lifetime 1GB",
+          "price": "9.99",
+          "currency": "USD",
+          "period": "once",
+          "note": "单独云空间，可叠加。"
+        },
+        {
+          "plan": "Lifetime 2GB",
+          "price": "14.99",
+          "currency": "USD",
+          "period": "once",
+          "note": "单独云空间，可叠加。"
+        },
+        {
+          "plan": "Lifetime 5GB",
+          "price": "29.99",
+          "currency": "USD",
+          "period": "once",
+          "note": "单独云空间，可叠加。"
+        },
+        {
+          "plan": "Lifetime 10GB",
+          "price": "49.99",
+          "currency": "USD",
+          "period": "once",
+          "note": "单独云空间，可叠加。"
+        },
+        {
+          "plan": "Full Customization",
+          "price": "19.99",
+          "currency": "USD",
+          "period": "once",
+          "note": "自选云/BYO 服务等定制包，不是全部 AI 服务。"
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "本地无需账号，Web 首访后本地文件可离线。"
+        },
+        "epub": {
+          "value": "yes",
+          "note": "非 DRM EPUB 等。"
+        },
+        "pdf_comics": {
+          "value": "yes",
+          "note": "PDF 和 CBZ；文本功能依文本层。"
+        },
+        "annotation": {
+          "value": "yes",
+          "note": "高亮、结构化笔记、导出。"
+        },
+        "dictionary": {
+          "value": "partial",
+          "note": "10K/100K/500K AI 字符日额度，词典可本地或外联。"
+        },
+        "tts": {
+          "value": "partial",
+          "note": "设备声音可本地，在线声音计划额度不同。"
+        },
+        "sync": {
+          "value": "partial",
+          "note": "免费 500MB/3 设备；自选云付费或定制买断。"
+        },
+        "library": {
+          "value": "yes",
+          "note": "本地书架、排序与搜索。"
+        },
+        "opds": {
+          "value": "yes",
+          "note": "OPDS 与 Calibre/Calibre-Web。"
+        },
+        "eink": {
+          "value": "partial",
+          "note": "墨水屏模式和外部 KOReader 插件，不保证设备安装。"
+        },
+        "conversion": {
+          "value": "partial",
+          "note": "DOCX/RTF 导入转换，非完整书籍编辑器。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "默认本地；同步、在线翻译/朗读、AI 会外联。"
+        }
+      },
+      "sources": [
+        "https://readest.com/pricing",
+        "https://readest.com/gift",
+        "https://readest.com/docs",
+        "https://readest.com/docs/sync",
+        "https://readest.com/download",
+        "https://readest.com/read-epub-online",
+        "https://readest.com/pdf-reader",
+        "https://readest.com/privacy-policy",
+        "https://github.com/readest/readest",
+        "https://github.com/readest/readest/releases/tag/v0.12.26",
+        "https://apps.apple.com/us/app/readest-ebook-reader/id6738622779"
+      ],
+      "github_stars": 27718,
+      "latest_release": "0.12.26",
+      "latest_release_date": "2026-11-27 02:33",
+      "latest_release_date_note": "GitHub 2026-11-26T18:33:38Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "foliate",
+      "name": "Foliate",
+      "official_url": "https://johnfactotum.github.io/foliate/",
+      "github_url": "https://github.com/johnfactotum/foliate",
+      "license": "GPL-3.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "轻量 GNOME/GTK 电子书阅读器，排版、纯文本 JSON 批注及本地书库。",
+      "price_summary": "免费开源，可选捐赠。",
+      "free_tier_limits": "3.3.0 是 2025-04-01 正式发布，不把 2026 的分发包更新日期当作新版。GPLv3+，Linux GTK4/libadwaita，Flatpak、Snap 和发行版包。支持 EPUB、Mobipocket、未加密 Kindle、FB2、CBZ、PDF（包含 PDF.js）；分页/滚动、字体间距、竖排日文、RTL、固定版式、脚注、书签和高亮。阅读进度、注释等保存在本地普通 JSON 文件，可复制或借外部工具备份/同步；不是内置自动多端云同步。可选 Speech Dispatcher/eSpeak 等朗读引擎；在线 Wiktionary/Wikipedia/Google Translate 发送查询内容，不意味着所有功能离线。原生 Linux，未核实其他平台正式版本。仓库未归档，近一次推送 2026-04-08。",
+      "prices": [
+        {
+          "plan": "Foliate",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源；可自愿捐赠。"
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "本地书籍。"
+        },
+        "epub": {
+          "value": "yes",
+          "note": "EPUB/MOBI/FB2 等。"
+        },
+        "pdf_comics": {
+          "value": "yes",
+          "note": "PDF/CBZ；依构建的渲染组件。"
+        },
+        "annotation": {
+          "value": "yes",
+          "note": "书签/高亮及普通 JSON。"
+        },
+        "dictionary": {
+          "value": "partial",
+          "note": "在线查询/翻译依第三方服务。"
+        },
+        "tts": {
+          "value": "yes",
+          "note": "Speech Dispatcher 需安装后端。"
+        },
+        "sync": {
+          "value": "partial",
+          "note": "复制 JSON 或外部工具，不是内置云同步。"
+        },
+        "library": {
+          "value": "yes",
+          "note": "本地书库。"
+        },
+        "opds": {
+          "value": "partial",
+          "note": "OPDS 支持依版本；当前完整能力未核实。"
+        },
+        "eink": {
+          "value": "unknown",
+          "note": "专用墨水屏设备未核实。"
+        },
+        "conversion": {
+          "value": "no",
+          "note": "阅读器，不是格式编辑/转换套件。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地 JSON；在线查询可外联。"
+        }
+      },
+      "sources": [
+        "https://johnfactotum.github.io/foliate/",
+        "https://github.com/johnfactotum/foliate/releases/tag/3.3.0",
+        "https://github.com/johnfactotum/foliate/blob/3.3.0/README.md",
+        "https://github.com/johnfactotum/foliate/blob/3.3.0/docs/faq.md"
+      ],
+      "github_stars": 8947,
+      "latest_release": "3.3.0",
+      "latest_release_date": "2025-04-01 15:09",
+      "latest_release_date_note": "GitHub 2025-04-01T07:09:41Z，转换北京时间；分发商更新时间不同。",
+      "maintenance_status": "低频维护",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "thorium-reader",
+      "name": "Thorium Reader",
+      "official_url": "https://www.thoriumreader.com/",
+      "github_url": "https://github.com/edrlab/thorium-reader",
+      "license": "BSD-3-Clause desktop core; production LCP component separate",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "iOS",
+        "iPadOS"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "EDRLab 免费阅读器，强调 EPUB3 无障碍及获授权 Readium LCP 图书馆借阅。",
+      "price_summary": "官方桌面和移动应用免费；生产级 LCP 组件与发行者授权、借阅/购买书籍另计。",
+      "free_tier_limits": "桌面 v3.5.1（2026-09-02 UTC），Windows/Mac/Linux，BSD-3-Clause 开源核心。正式发行版支持生产级 Readium LCP，但额外生产级解密组件不在开源仓库，普通源码构建仅 Basic Encryption Profile；衍生产品生产级认证需 EDRLab 协作和维护费，不意味着每个组件均 BSD。官方 iOS/iPadOS26+ Thorium Mobile 免费、基于 Readium Swift，是独立客户端，未核实整体源码许可；Android 未确认正式发布。支持 EPUB/PDF/CBZ、音频书、DAISY/无障碍功能按平台；授权取得的 LCP 永久或到期许可证首次需要联网核验，下载后的合法内容可离线阅读，不能把 LCP 等同所有 DRM 或保证永远可读。OPDS、书签、布局、屏幕阅读器；全部移动/桌面批注双向同步未核实。桌面隐私 2026-03-01：启动匿名遥测时间戳、版本、OS/语言、是否首次启动，IP 不与之存储，无法退出启动通知。每次打开授权 LCP 内容向发行方服务器发送生成的设备 ID/名称校验许可；不存在中央 LCP 服务器。不能把本地阅读宣传理解为零联网。",
+      "prices": [
+        {
+          "plan": "Thorium Reader",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "官方免费，LCP 书籍授权和额外组件独立。"
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "下载的授权书籍离线，LCP 初次联网。"
+        },
+        "epub": {
+          "value": "yes",
+          "note": "EPUB2/3、授权 LCP。"
+        },
+        "pdf_comics": {
+          "value": "yes",
+          "note": "PDF、CBZ 等依平台。"
+        },
+        "annotation": {
+          "value": "partial",
+          "note": "批注/书签；完整跨平台导出未核。"
+        },
+        "dictionary": {
+          "value": "unknown",
+          "note": "完整翻译/离线词典未核。"
+        },
+        "tts": {
+          "value": "yes",
+          "note": "无障碍、朗读与音频阅读依平台。"
+        },
+        "sync": {
+          "value": "unknown",
+          "note": "完整移动/桌面双向同步未核实。"
+        },
+        "library": {
+          "value": "yes",
+          "note": "本地书库及分类。"
+        },
+        "opds": {
+          "value": "yes",
+          "note": "OPDS 与开放出版标准。"
+        },
+        "eink": {
+          "value": "unknown",
+          "note": "专用墨水屏型号兼容未核。"
+        },
+        "conversion": {
+          "value": "no",
+          "note": "阅读器，不做全格式转换。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "匿名启动通知不可关闭；LCP 与发行方联网核验。"
+        }
+      },
+      "sources": [
+        "https://www.thoriumreader.com/en/",
+        "https://www.edrlab.org/software/thorium-reader/",
+        "https://github.com/edrlab/thorium-reader/releases/tag/v3.5.1",
+        "https://github.com/edrlab/thorium-reader/blob/v3.5.1/README.md",
+        "https://github.com/edrlab/thorium-reader/blob/develop/LICENSE",
+        "https://support.thoriumreader.com/hc/en-us/articles/27252112138524-Frequently-asked-questions-iOS",
+        "https://www.thoriumreader.com/en/legals/desktop/privacy-policy/"
+      ],
+      "github_stars": 3004,
+      "latest_release": "3.5.1 (desktop)",
+      "latest_release_date": "2026-09-03 01:50",
+      "latest_release_date_note": "GitHub 2026-09-02T17:50:14Z，转换北京时间；iOS 独立版本。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "sumatra-pdf",
+      "name": "Sumatra PDF",
+      "official_url": "https://www.sumatrapdfreader.org",
+      "github_url": "https://github.com/sumatrapdfreader/sumatrapdf",
+      "license": "GPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "轻量开源文档、电子书和漫画阅读器，Windows 主平台，另有原生 macOS 与 Linux 版本。",
+      "price_summary": "免费开源、无订阅。",
+      "free_tier_limits": "Windows 官方稳定版 3.6.1，x86/x64 Windows 7–11，ARM64 Windows 10/11；3.7 是预发布。官方已提供 Mac 26.12.19（Apple Silicon M1+）及 Linux 26.12.22（x86_64，X11/Xwayland）原生版本，非 Windows 模拟；共享文档引擎和格式，但 UI/平台功能不保证等同 Windows，浏览器版仍在开发，不等于完整稳定跨平台支持，暂无 Android/iOS 计划。支持非加密 EPUB/MOBI/Kindle AZW/AZW3、FB2、CBZ/CBR、PDF、DjVu、XPS 等；3.7+ 的 Office、OFD、RTF 等新增功能不能归入 Windows 3.6.1。支持全局排版和本地历史/收藏；PDF 3.3+ 可高亮/批注并保存，不代表可批注所有电子书及各端完全一致。Windows 3.7 预发布增加 PDF 表单填写及高级编辑功能，仍非 Windows 正式版。隐私政策 2026-11-20：本地文档、历史，默认检查更新可关闭，记录 OS/版本及 IP，Mac 另发硬件 UUID 哈希、Linux 发行版；崩溃报告可关闭，报告可能包含文档片段、路径/进度和日志，31 天删除；新版本可选 AI/在线查询会向所选第三方发送内容，Windows 原生朗读语音不发送文本，不推断旧版有新功能。",
+      "prices": [
+        {
+          "plan": "Reader",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "无订阅，平台功能有差异。"
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "本地文档，无订阅。"
+        },
+        "epub": {
+          "value": "yes",
+          "note": "未加密 EPUB/MOBI/AZW/AZW3/FB2。"
+        },
+        "pdf_comics": {
+          "value": "yes",
+          "note": "PDF/DjVu/CBZ/CBR 等。"
+        },
+        "annotation": {
+          "value": "partial",
+          "note": "PDF 3.3+ 批注；完整电子书批注未核。"
+        },
+        "dictionary": {
+          "value": "partial",
+          "note": "新版本可选在线查询；旧稳定版依功能。"
+        },
+        "tts": {
+          "value": "partial",
+          "note": "新版 Windows 朗读，3.6.1 不泛化。"
+        },
+        "sync": {
+          "value": "unknown",
+          "note": "跨端进度同步未核。"
+        },
+        "library": {
+          "value": "partial",
+          "note": "近期文件、收藏，不是书库管理器。"
+        },
+        "opds": {
+          "value": "unknown",
+          "note": "内置 OPDS 自建库未核实。"
+        },
+        "eink": {
+          "value": "unknown",
+          "note": "专用墨水屏未核实。"
+        },
+        "conversion": {
+          "value": "partial",
+          "note": "新版 PDF 工具不等于完整电子书转换/编辑。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地；更新/崩溃报告可关闭，部分功能联网。"
+        }
+      },
+      "sources": [
+        "https://www.sumatrapdfreader.org",
+        "https://github.com/sumatrapdfreader/sumatrapdf",
+        "https://www.sumatrapdfreader.org/download-free-pdf-viewer",
+        "https://www.sumatrapdfreader.org/mac/download-free-pdf-viewer",
+        "https://www.sumatrapdfreader.org/linux/download-free-pdf-viewer",
+        "https://www.sumatrapdfreader.org/docs/Why-only-Windows",
+        "https://www.sumatrapdfreader.org/docs/Supported-document-formats",
+        "https://www.sumatrapdfreader.org/docs/Version-history",
+        "https://www.sumatrapdfreader.org/docs/Customize-eBook-UI",
+        "https://www.sumatrapdfreader.org/docs/Editing-annotations",
+        "https://www.sumatrapdfreader.org/docs/Fill-PDF-forms",
+        "https://www.sumatrapdfreader.org/docs/Privacy-policy"
+      ],
+      "github_stars": 18345,
+      "latest_release": "3.6.1",
+      "latest_release_date": "2026-04-06 21:47",
+      "latest_release_date_note": "Windows GitHub 标签 3.6.1rel（2026-04-06T13:47:05Z），转换北京时间；Mac 26.12.19，Linux 26.12.22 官方独立版本。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<!-- Original Compare illustration; no third-party logos or book covers. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none" role="img" aria-hidden="true">
+<defs>
+ <linearGradient id="wash-ebook-readers" x2="480" y2="260" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#DED4C3" stop-opacity=".42"/></linearGradient>
+ <pattern id="dots-ebook-readers" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#111" opacity=".25"/></pattern>
+ <filter id="soft-ebook-readers" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#111" flood-opacity=".12"/></filter>
+</defs>
+<rect width="480" height="260" fill="#EDE9E0"/><rect width="480" height="260" fill="url(#wash-ebook-readers)"/><rect width="480" height="260" fill="url(#dots-ebook-readers)"/>
+<g stroke="#3D3830" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" filter="url(#soft-ebook-readers)">
+ <g transform="translate(35 79) rotate(-7 52 52)"><rect width="104" height="125" rx="10" fill="#fff"/><rect x="9" y="12" width="86" height="91" rx="5" fill="#EEEAE1"/><path d="M21 27h60M21 39h49M21 51h63M21 63h55M21 75h63M21 87h42" stroke="#827767"/><path d="M41 114h22"/></g>
+ <g transform="translate(128 52)"><path d="M112 19C76 1 35 10 4 22v128c38-13 73-13 108 5 35-18 73-18 108-5V22c-32-12-71-21-108-3z" fill="#fff"/><path d="M112 19v136"/><path d="M20 37c30-7 53-7 77 1M20 51c30-7 53-7 77 1M20 65c30-7 53-7 77 1M20 79c30-7 53-7 64-2M127 38c27-8 48-8 78-1M127 52c27-8 48-8 78-1M127 66c27-8 48-8 78-1M127 80c27-8 46-8 68-4" stroke="#827767"/><path d="M178 14v36l10-6 10 6V17" fill="#D8C6A9" stroke-width="2"/></g>
+ <g transform="translate(347 79) rotate(8 40 55)"><rect x="8" y="3" width="78" height="29" rx="5" fill="#D9C8AD"/><rect y="33" width="86" height="29" rx="5" fill="#fff"/><rect x="6" y="63" width="81" height="30" rx="5" fill="#F4EFE6"/><path d="M24 17h41M16 48h52M22 78h45" stroke="#827767"/></g>
+</g>
+</svg>
