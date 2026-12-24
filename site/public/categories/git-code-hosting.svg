@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Original illustration for Compare / 软件对比. No third-party marks. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none" role="img" aria-hidden="true">
+ <defs>
+  <linearGradient id="wash-git-code-hosting" x1="0" y1="0" x2="480" y2="260" gradientUnits="userSpaceOnUse"><stop stop-color="#FCFDFF" stop-opacity="0"/><stop offset="1" stop-color="#BFCFE5" stop-opacity=".36"/></linearGradient>
+  <filter id="soft-git-code-hosting" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#111111" flood-opacity=".10"/></filter>
+  <pattern id="dots-git-code-hosting" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="translate(18,16)"><circle cx="1.2" cy="1.2" r="1.05" fill="#111111" opacity=".35"/></pattern>
+ </defs>
+ <rect width="480" height="260" fill="#E7EDF6"/><rect width="480" height="260" fill="url(#wash-git-code-hosting)" opacity=".85"/>
+ <ellipse cx="43" cy="216" rx="73" ry="51" fill="#FFF" opacity=".35"/><ellipse cx="428" cy="40" rx="74" ry="44" fill="#FFF" opacity=".35"/>
+ <rect width="480" height="260" fill="url(#dots-git-code-hosting)" opacity=".45"/>
+ <g filter="url(#soft-git-code-hosting)">
+  <rect x="43" y="49" width="178" height="157" rx="17" fill="#FFF"/>
+  <rect x="59" y="65" width="146" height="125" rx="10" fill="#E2ECF5" stroke="#111111" stroke-width="3"/>
+  <path d="M83 88v80m0-57c38 0 54 6 54 32v20m-54-70c38 0 54-4 54-14v-3" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+  <g fill="#FFF" stroke="#111111" stroke-width="3"><circle cx="83" cy="88" r="7"/><circle cx="83" cy="115" r="7"/><circle cx="83" cy="168" r="7"/><circle cx="137" cy="78" r="7"/><circle cx="137" cy="163" r="7"/></g>
+  <path d="M151 91h37m-37 16h26m-26 17h35m-35 17h22m-22 16h35" stroke="#607C9B" stroke-width="3" stroke-linecap="round"/>
+  <path d="M220 123h40m-12-12 12 12-12 12" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="264" y="42" width="155" height="168" rx="17" fill="#FFF"/>
+  <g stroke="#111111" stroke-width="3">
+   <rect x="280" y="59" width="123" height="37" rx="7" fill="#D8E7EF"/>
+   <rect x="280" y="102" width="123" height="37" rx="7" fill="#D8E7EF"/>
+   <rect x="280" y="145" width="123" height="37" rx="7" fill="#D8E7EF"/>
+   <path d="M293 77h58m-58 43h58m-58 43h58" stroke-linecap="round"/>
+   <circle cx="372" cy="77" r="4" fill="#B0CFB7"/><circle cx="389" cy="77" r="4" fill="#FFF"/>
+   <circle cx="372" cy="120" r="4" fill="#B0CFB7"/><circle cx="389" cy="120" r="4" fill="#FFF"/>
+   <circle cx="372" cy="163" r="4" fill="#B0CFB7"/><circle cx="389" cy="163" r="4" fill="#FFF"/>
+  </g>
+  <rect x="302" y="176" width="128" height="58" rx="10" fill="#FFF" stroke="#111111" stroke-width="3" transform="rotate(-8 366 205)"/>
+  <g transform="rotate(-8 366 205)" stroke="#111111" stroke-width="3" stroke-linecap="round"><circle cx="327" cy="205" r="15" fill="#DCEBE3"/><path d="m319 205 6 6 11-12"/><path d="M351 199h61m-61 14h45" stroke="#647D96"/></g>
+ </g>
+</svg>
