@@ -1,0 +1,641 @@
+{
+  "category_slug": "local-music-players",
+  "category_name_zh": "本地音乐播放器与曲库管理",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "本分类是本地自有或已获授权音乐文件的播放与曲库管理，不包含歌曲供应、音乐串流订阅或音质实测。无损解码不代表硬件输出无损，音效、系统混音和输出设备都会影响实际结果；各平台和组件功能可能不同。涉及在线标签、封面、广播或听歌记录时，需要单独核查服务和隐私。",
+  "features": [
+    {
+      "key": "offline",
+      "label": "本地离线播放"
+    },
+    {
+      "key": "lossless",
+      "label": "FLAC 等无损格式"
+    },
+    {
+      "key": "library",
+      "label": "曲库和歌单管理"
+    },
+    {
+      "key": "metadata",
+      "label": "标签和封面编辑"
+    },
+    {
+      "key": "gapless",
+      "label": "无缝播放"
+    },
+    {
+      "key": "equalizer",
+      "label": "均衡器和 DSP"
+    },
+    {
+      "key": "replaygain",
+      "label": "音量标准化"
+    },
+    {
+      "key": "network",
+      "label": "局域网或自建音乐库"
+    },
+    {
+      "key": "transfer",
+      "label": "设备文件传输"
+    },
+    {
+      "key": "conversion",
+      "label": "转码或 CD 抓轨"
+    },
+    {
+      "key": "plugins",
+      "label": "插件和主题"
+    },
+    {
+      "key": "privacy",
+      "label": "本地与联网隐私"
+    }
+  ],
+  "products": [
+    {
+      "id": "foobar2000",
+      "name": "foobar2000",
+      "official_url": "https://www.foobar2000.org/",
+      "github_url": null,
+      "license": "Proprietary freeware; third-party components separate",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Android",
+        "iOS",
+        "Linux (Wine)"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "跨平台免费本地音频播放器，桌面高度可定制，支持无损、曲库、组件和网络输出。",
+      "price_summary": "免费；部分第三方组件或编码器独立授权。",
+      "free_tier_limits": "官网 v2.26.5：Windows、macOS、Android 2026-12-22；iOS 12-23。Windows 7+（x86/x64/ARM 具体版本按下载页），macOS 11+ Intel/Apple Silicon，Android 7+手机/平板/电视，iOS/iPadOS18.6+；Linux 通过 Wine，不是原生 Linux。Google Play 可能落后于官网 APK；tvOS 更新日志存在独立说明，实际商店可用性未核实。专有免费软件，只允许分发原始未经修改的安装包；开源编解码库不等于播放器开源。支持本地 MP3/FLAC/ALAC/AAC/WAV、无缝、ReplayGain、媒体库、UPnP、SMB/WebDAV；桌面自定义布局与组件有平台差异。2.26.5 Windows 移除内置 Speex 解码，计划独立组件；CD 抓轨 Windows，转码部分编码器需其他软件，免费编码器包不表示所有编码器都内置。Windows 组件更新检查可发送系统版本；其他网络功能隐私需按服务核查，非零外连保证。",
+      "prices": [
+        {
+          "plan": "Player",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "专有免费，外部组件另授权。"
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "本地文件，不需要音乐订阅。"
+        },
+        "lossless": {
+          "value": "yes",
+          "note": "FLAC/ALAC/WAV 等；组件随平台。"
+        },
+        "library": {
+          "value": "yes",
+          "note": "媒体库、歌单。"
+        },
+        "metadata": {
+          "value": "yes",
+          "note": "桌面标签编辑。"
+        },
+        "gapless": {
+          "value": "yes",
+          "note": "无缝播放。"
+        },
+        "equalizer": {
+          "value": "yes",
+          "note": "DSP 与均衡器，平台有差异。"
+        },
+        "replaygain": {
+          "value": "yes",
+          "note": "ReplayGain。"
+        },
+        "network": {
+          "value": "yes",
+          "note": "UPnP 和网络共享。"
+        },
+        "transfer": {
+          "value": "partial",
+          "note": "网络访问/外部同步工具，不保证自动同步。"
+        },
+        "conversion": {
+          "value": "partial",
+          "note": "Windows CD；转码依编码器。"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "桌面组件与界面，Mac/Win 有差异。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地；更新与在线服务可联网。"
+        }
+      },
+      "sources": [
+        "https://www.foobar2000.org/",
+        "https://www.foobar2000.org/windows",
+        "https://www.foobar2000.org/mac",
+        "https://www.foobar2000.org/android",
+        "https://www.foobar2000.org/ios",
+        "https://www.foobar2000.org/changelog",
+        "https://www.foobar2000.org/changelog-ios",
+        "https://www.foobar2000.org/formats",
+        "https://www.foobar2000.org/?page=License",
+        "https://www.foobar2000.org/license-mobile"
+      ],
+      "github_stars": null,
+      "latest_release": "2.26.5",
+      "latest_release_date": "2026-12-22",
+      "latest_release_date_note": "Windows/Mac/Android 官方日志日期；iOS 2026-12-23，精确时间未提供。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "musicbee",
+      "name": "MusicBee",
+      "official_url": "https://getmusicbee.com/",
+      "github_url": null,
+      "license": "Proprietary freeware",
+      "open_source": false,
+      "platforms": [
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Windows 本地曲库和歌单管理，擅长批量整理、音效和设备传输。",
+      "price_summary": "免费，可自愿捐赠；第三方插件独立。",
+      "free_tier_limits": "官网论坛列 3.7.9849（2026-12-19）支持 Windows 7/8/10/11，安装版和便携版；免费专有，软件不需要付费许可证密钥，商用完整授权未核实，官网代码许可不能当作应用许可。支持本地曲库、自动标签、播放列表、无缝、音量平衡、10/15段 EQ、WASAPI/ASIO、主题和部分 Winamp 插件。支持向 Android 等设备同步文件，不等于有 Android 原生 MusicBee；第三方遥控应用另算，原 UPnP 插件停止维护，UPnP 2025 为独立社区延续插件；按插件版本和设备核实。CD/音频格式转换依编码器，外部流媒体历史宣传不代表现行服务。官方隐私声明称软件不采集用户统计、个人信息或分析数据；可选 Last.fm 等第三方服务能记录播放歌曲。",
+      "prices": [
+        {
+          "plan": "Windows player",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "可自愿捐赠；商用授权未核实。"
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "本地播放。"
+        },
+        "lossless": {
+          "value": "yes",
+          "note": "FLAC 等多格式。"
+        },
+        "library": {
+          "value": "yes",
+          "note": "曲库、智能歌单、排序。"
+        },
+        "metadata": {
+          "value": "yes",
+          "note": "自动标签和批量整理。"
+        },
+        "gapless": {
+          "value": "yes",
+          "note": "官网无缝播放。"
+        },
+        "equalizer": {
+          "value": "yes",
+          "note": "10/15段 EQ、DSP。"
+        },
+        "replaygain": {
+          "value": "yes",
+          "note": "音量平衡。"
+        },
+        "network": {
+          "value": "partial",
+          "note": "网络文件；UPnP 2025 独立社区插件。"
+        },
+        "transfer": {
+          "value": "yes",
+          "note": "Android 等设备，非移动客户端。"
+        },
+        "conversion": {
+          "value": "yes",
+          "note": "CD 和转码，依外部编码器。"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "主题、部分 Winamp 插件。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "官方称不采集分析；可选服务记录播放。"
+        }
+      },
+      "sources": [
+        "https://getmusicbee.com/",
+        "https://www.getmusicbee.com/downloads/",
+        "https://getmusicbee.com/forum/index.php",
+        "https://getmusicbee.com/forum/index.php?topic=43483.0",
+        "https://getmusicbee.com/statements/PrivacyStatement.html",
+        "https://getmusicbee.com/forum/index.php?topic=38966.0",
+        "https://getmusicbee.com/forum/index.php?topic=14277.0",
+        "https://www.getmusicbee.com/addons/plugins/534/upnp-2025/"
+      ],
+      "github_stars": null,
+      "latest_release": "3.7.9849",
+      "latest_release_date": "2026-12-19",
+      "latest_release_date_note": "官网论坛发布日期，精确时间未提供。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "aimp",
+      "name": "AIMP",
+      "official_url": "https://aimp.ru/",
+      "github_url": null,
+      "license": "Proprietary freeware",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "Android",
+        "Linux (Wine; native RC)"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "免费桌面和 Android 播放器，提供丰富音效、歌单、标签和网络文件支持。",
+      "price_summary": "免费，EULA 明确允许家庭和组织使用；原始安装包免费分发。",
+      "free_tier_limits": "桌面正式版 v5.40.2732 2026-12-21：Windows Vista+ x86/x64，Linux through Wine 8+。原生 Linux 与 Windows 11 ARM 属于 v6.00.3103 RC2（12-18），不是当前稳定版；Linux RC 要求 x86-64、X11/GTK3 等。Android 正式版 v4.31.1752（12-23，Android 6–17）；v4.50.1834 Beta5 同日测试版增加可选无缝播放，不能当作 4.31 正式版能力。专有免费 EULA 允许家庭与各类组织使用，仅原始包免费分发，不可出租或未经许可收费分发。桌面本地/NAS、云盘、播客、标签、曲库、动态歌单、DSP/均衡器、插件、转码/抓轨；Android 以歌单为主，本地格式、SMB/FTP/WebDAV、标签编辑、睡眠定时器，功能非完全一致。桌面检查更新发送系统派生 UID 与本地化名称，可禁用更新检查插件；正式版崩溃报告手动，测试版自动。第三方服务登录可选；WebDAV 权限实际覆盖云盘，应用声明只读音频。Android 隐私说明除崩溃报告外不收集用户信息，远程文件和自动封面需网络。",
+      "prices": [
+        {
+          "plan": "Desktop / Android",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "允许组织使用；原始包免费分发。"
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "本地播放。"
+        },
+        "lossless": {
+          "value": "yes",
+          "note": "支持 FLAC/WAV 等。"
+        },
+        "library": {
+          "value": "yes",
+          "note": "桌面曲库；Android 侧重歌单。"
+        },
+        "metadata": {
+          "value": "yes",
+          "note": "标签和封面。"
+        },
+        "gapless": {
+          "value": "partial",
+          "note": "桌面混音和间隔设置；Android 可选无缝在 4.50 测试版。"
+        },
+        "equalizer": {
+          "value": "yes",
+          "note": "均衡器及音效。"
+        },
+        "replaygain": {
+          "value": "yes",
+          "note": "ReplayGain/音量调节。"
+        },
+        "network": {
+          "value": "yes",
+          "note": "NAS、SMB、WebDAV 等。"
+        },
+        "transfer": {
+          "value": "partial",
+          "note": "共享文件和歌单，非全设备自动同步。"
+        },
+        "conversion": {
+          "value": "partial",
+          "note": "桌面转码/抓轨；手机功能不同。"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "桌面插件与皮肤，Android 皮肤。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "桌面 UID 更新检查可关，手机崩溃报告。"
+        }
+      },
+      "sources": [
+        "https://aimp.ru/?do=download&os=desktop",
+        "https://aimp.ru/?do=features&os=windows",
+        "https://aimp.ru/?do=features&os=android",
+        "https://aimp.ru/?do=download&os=android",
+        "https://aimp.ru/?do=changelog&merge=1&os=android&ver=450",
+        "https://aimp.ru/?do=eula&os=desktop",
+        "https://aimp.ru/?do=eula&os=android"
+      ],
+      "github_stars": null,
+      "latest_release": "5.40.2732",
+      "latest_release_date": "2026-12-21",
+      "latest_release_date_note": "桌面正式版官网日期；Android 4.31.1752 发布 12-23。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "strawberry-music-player",
+      "name": "Strawberry Music Player",
+      "official_url": "https://www.strawberrymusicplayer.org/",
+      "github_url": "https://github.com/strawberrymusicplayer/strawberry",
+      "license": "GPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "GPL 曲库管理与本地播放器，支持无损、标签、动态歌单、自建 Subsonic 音乐库。",
+      "price_summary": "GPL 源码及 Linux 包免费；官方 macOS/Windows 安装包新赞助者 7 美元/月。",
+      "free_tier_limits": "1.2.31 GPL-3.0，Linux 源码与主要发行版软件包免费。官方 Mac14+ x86/ARM、Windows10+ x64、Windows11 ARM64 安装包新赞助者需 US$7/月，Linux AppImage 也链接 Patreon，不能把所有官方预编译安装包描述成免费；源码仍 GPL。支持本地曲库、FLAC 等无损、智能/动态歌单、MusicBrainz 标签、封面、均衡器、Linux 高级音频输出可配置 bit-perfect，实际依硬件和配置。支持 Subsonic 兼容自建服务；CD 与设备传输不支持 Windows，仅旧 iPod 型号、MTP/USB 等按平台支持。转码取决于 GStreamer 编解码。Last.fm/ListenBrainz 听歌记录和线上标签封面可选，本地不表示零网络；Linux/BSD 可用 libsecret 安全保存密码。没有音乐供应。",
+      "prices": [
+        {
+          "plan": "Source / Linux packages",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "GPL，Linux AppImage 另链接赞助。"
+        },
+        {
+          "plan": "Official Mac/Windows builds",
+          "price": "7",
+          "currency": "USD",
+          "period": "month",
+          "note": "新赞助者，官方安装包访问。"
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "本地曲库。"
+        },
+        "lossless": {
+          "value": "yes",
+          "note": "FLAC、WAV、WavPack 等。"
+        },
+        "library": {
+          "value": "yes",
+          "note": "动态/智能歌单。"
+        },
+        "metadata": {
+          "value": "yes",
+          "note": "标签、MusicBrainz。"
+        },
+        "gapless": {
+          "value": "partial",
+          "note": "根据输出及 GStreamer，完整平台差异未核实。"
+        },
+        "equalizer": {
+          "value": "yes",
+          "note": "均衡器/高级输出。"
+        },
+        "replaygain": {
+          "value": "unknown",
+          "note": "完整 ReplayGain 平台支持未核实。"
+        },
+        "network": {
+          "value": "yes",
+          "note": "Subsonic 兼容自建服务。"
+        },
+        "transfer": {
+          "value": "partial",
+          "note": "Windows 无设备支持；旧 iPod、MTP、USB。"
+        },
+        "conversion": {
+          "value": "partial",
+          "note": "Win 无 CD 功能；转码依编解码器。"
+        },
+        "plugins": {
+          "value": "partial",
+          "note": "Qt/GStreamer 配置，完整第三方插件生态未核。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地、可选网络标签与 scrobbling。"
+        }
+      },
+      "sources": [
+        "https://www.strawberrymusicplayer.org/",
+        "https://github.com/strawberrymusicplayer/strawberry/blob/1.2.31/COPYING",
+        "https://github.com/strawberrymusicplayer/strawberry/releases/tag/1.2.31",
+        "https://github.com/strawberrymusicplayer/strawberry"
+      ],
+      "github_stars": 4154,
+      "latest_release": "1.2.31",
+      "latest_release_date": "2026-10-03 07:13",
+      "latest_release_date_note": "GitHub 2026-10-02T23:13:52Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "audacious",
+      "name": "Audacious",
+      "official_url": "https://audacious-media-player.org/",
+      "github_url": "https://github.com/audacious-media-player/audacious",
+      "license": "BSD-2-Clause core; plugins separate",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "BSD"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "轻量开源桌面音乐播放器，兼容多种格式、音效插件及 Winamp 风格界面。",
+      "price_summary": "BSD-2-Clause 主体免费；插件和解码器另授权。",
+      "free_tier_limits": "4.6.2 主体 BSD-2-Clause，许多插件独立许可；部分图标另有 CC BY-SA 4.0。Windows10+ 64位安装包/ZIP 含插件，Linux 发行版包可能滞后且 Fedora ffmpeg-free 有格式限制；macOS 官方文档通过 Homebrew 安装，BSD 支持按系统包。支持本地曲库、搜索、歌单、FLAC/MP3 等格式（依输入插件）、无缝和 ReplayGain、均衡器、Qt/GTK/Winamp Classic 皮肤、网络传输插件 HTTPS/FTP/SMB 及 CD 播放。CD 播放不等于抓轨，完整音频转换和跨设备同步未核实。Last.fm、网络传输及封面等可选插件会联网，零外连未独立审计。",
+      "prices": [
+        {
+          "plan": "Player",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "BSD 主体，插件独立授权。"
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "本地文件。"
+        },
+        "lossless": {
+          "value": "yes",
+          "note": "FLAC 等，取决输入插件。"
+        },
+        "library": {
+          "value": "yes",
+          "note": "本地曲库、歌单。"
+        },
+        "metadata": {
+          "value": "partial",
+          "note": "标签编辑依格式与插件；完整支持未核。"
+        },
+        "gapless": {
+          "value": "yes",
+          "note": "无缝播放。"
+        },
+        "equalizer": {
+          "value": "yes",
+          "note": "EQ 与效果插件。"
+        },
+        "replaygain": {
+          "value": "yes",
+          "note": "ReplayGain。"
+        },
+        "network": {
+          "value": "yes",
+          "note": "HTTPS/FTP/SMB 传输插件。"
+        },
+        "transfer": {
+          "value": "unknown",
+          "note": "完整设备同步未核实。"
+        },
+        "conversion": {
+          "value": "unknown",
+          "note": "CD 播放不等于抓轨。"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "官方插件包、Qt/GTK/Winamp skins。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地；可选网络插件。"
+        }
+      },
+      "sources": [
+        "https://www.audacious-media-player.org/",
+        "https://www.audacious-media-player.org/download",
+        "https://github.com/audacious-media-player/audacious/blob/audacious-4.6.2/COPYING",
+        "https://github.com/audacious-media-player/audacious/blob/audacious-4.6.2/README.md",
+        "https://github.com/audacious-media-player/audacious/releases/tag/audacious-4.6.2",
+        "https://github.com/audacious-media-player/audacious-plugins"
+      ],
+      "github_stars": 1335,
+      "latest_release": "4.6.2",
+      "latest_release_date": "2026-10-20 03:50",
+      "latest_release_date_note": "GitHub 2026-10-19T19:50:41Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "doppler-music",
+      "name": "Doppler Music Player",
+      "official_url": "https://brushedtype.co/doppler/",
+      "github_url": null,
+      "license": "Proprietary",
+      "open_source": false,
+      "platforms": [
+        "macOS",
+        "iOS"
+      ],
+      "pricing_model": "买断",
+      "summary": "Mac 和 iPhone 原生本地音乐曲库，支持无损文件、标签封面、歌单和 WiFi/USB 传输。",
+      "price_summary": "Mac 30 美元个人买断；iPhone 7 日试用，中国大陆 58 元、美国 9 美元、日本 1,500 日元。",
+      "free_tier_limits": "Mac 官网 30 美元个人许可供3台 Mac 使用（更多可询厂商），macOS11+，提供试用但时长未核实。iPhone 需 iOS26+，7日免费试用后一次性购买 Doppler 3；中国大陆、美国、日本商店展示 CNY58、USD9、JPY1500，旧 Doppler2 也单独列出，按账户地区为准。Mac 与 iPhone 许可分开，历史大版本可付费升级，不承诺永久免费全部新功能。iOS 3.2 最新公开版本 2025-10-03，Mac 最新版本未核。支持本地 FLAC/ALAC/MP3/AAC/M4A/WAV、离线、标签封面、歌单/队列、Mac 与 iPhone WiFi/USB/AirDrop 传输，不等于自动全量云同步。iPhone CarPlay、AirPlay 2、Siri、小组件；Apple Shortcuts 官网仍标未来功能。官方明确不能导入 Apple Music 串流歌曲或歌单，Mac 可导入 Music/iTunes 本地可用文件。官方称听歌历史在设备处理，Last.fm 可选分享；App Store 自报购买历史、诊断非身份关联。未核实均衡器和完整转码。",
+      "prices": [
+        {
+          "plan": "Mac license",
+          "price": "30",
+          "currency": "USD",
+          "period": "once",
+          "note": "个人3台 Mac，与 iPhone 许可分开。"
+        },
+        {
+          "plan": "iPhone US",
+          "price": "9",
+          "currency": "USD",
+          "period": "once",
+          "note": "7日试用后，Doppler 3。"
+        },
+        {
+          "plan": "iPhone CN",
+          "price": "58",
+          "currency": "CNY",
+          "period": "once",
+          "note": "中国大陆商店价格。"
+        },
+        {
+          "plan": "iPhone JP",
+          "price": "1500",
+          "currency": "JPY",
+          "period": "once",
+          "note": "日本商店价格。"
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "本地文件离线；试用后买断。"
+        },
+        "lossless": {
+          "value": "yes",
+          "note": "FLAC、ALAC、WAV。"
+        },
+        "library": {
+          "value": "yes",
+          "note": "曲库、歌单、队列。"
+        },
+        "metadata": {
+          "value": "yes",
+          "note": "标签和封面。"
+        },
+        "gapless": {
+          "value": "yes",
+          "note": "历史版本日志记录无缝修复。"
+        },
+        "equalizer": {
+          "value": "unknown",
+          "note": "均衡器未核。"
+        },
+        "replaygain": {
+          "value": "unknown",
+          "note": "ReplayGain 未核。"
+        },
+        "network": {
+          "value": "partial",
+          "note": "AirPlay/本地传输，不是自建曲库服务。"
+        },
+        "transfer": {
+          "value": "yes",
+          "note": "WiFi、USB、AirDrop 导入传输。"
+        },
+        "conversion": {
+          "value": "unknown",
+          "note": "完整转码/CD 未核实。"
+        },
+        "plugins": {
+          "value": "partial",
+          "note": "第三方集成；Shortcuts 未来功能。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "听歌历史设备端处理，Last.fm 可选；购买/诊断数据。"
+        }
+      },
+      "sources": [
+        "https://brushedtype.co/doppler/",
+        "https://brushedtype.co/doppler/features/",
+        "https://brushedtype.co/docs/doppler/mac-license-details/",
+        "https://brushedtype.co/blog/doppler-free-trial/",
+        "https://brushedtype.co/blog/doppler-3-for-iphone/",
+        "https://apps.apple.com/us/app/doppler-mp3-flac-player/id1468459747",
+        "https://apps.apple.com/cn/app/doppler-mp3-flac-player/id1468459747",
+        "https://apps.apple.com/jp/app/doppler-mp3-flac-player/id1468459747",
+        "https://brushedtype.co/doppler-transfer/"
+      ],
+      "github_stars": null,
+      "latest_release": "3.2 (iOS)",
+      "latest_release_date": "2025-10-03",
+      "latest_release_date_note": "美国 App Store iOS 日期；macOS 版本未核。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
