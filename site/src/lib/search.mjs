@@ -91,5 +91,9 @@ export function searchCatalog(index, query, limit = 12) {
   const name = includedProductQuestion(normalized);
   if (!name) return [];
   const exact = index.filter(entry => entry.id === name || entry.names.includes(name));
-  return exact.length === 1 ? [exact[0].item].slice(0, limit) : [];
+  if (exact.length === 1) return [exact[0].item].slice(0, limit);
+  // A single product may have multiple category URLs. Preserve those rows,
+  // but never guess between distinct or missing identities.
+  if (!exact.length || !exact[0].id || !exact.every(entry => entry.id === exact[0].id)) return [];
+  return exact.slice(0, limit).map(entry => entry.item);
 }
