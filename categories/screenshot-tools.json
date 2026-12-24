@@ -601,24 +601,31 @@
       "open_source": false,
       "license": "专有软件",
       "pricing_model": "订阅",
-      "price_summary": "个人版 $39.00/用户/年（年付）。商务版此前在团队页标为 $48.00/用户/年，本次主要复核了个人商店页。",
+      "price_summary": "个人版 US$39/用户/年；商务版 US$48/用户/年；企业站点许可询价。均为年付订阅；当前版支持 macOS 14+、Windows 10/11。",
       "prices": [
         {
           "plan": "Snagit Individual",
           "price": "39.00",
           "currency": "USD",
           "period": "year",
-          "note": "2026-11-12 采集自 https://www.techsmith.com/store/snagit，页面显示 $39.00"
+          "note": "年付，每用户单设备同时激活，个人许可须登录且不可转让。"
         },
         {
           "plan": "Snagit Business",
           "price": "48.00",
           "currency": "USD",
           "period": "year",
-          "note": "与此前已核对的官网团队页一致：$48.00 per user per year billed yearly；本次未重新打开团队页逐字复核"
+          "note": "年付，每用户单设备同时激活；密钥激活、可转让，支持离线激活；10 个席位起有量购折扣。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "联系销售",
+          "currency": null,
+          "period": "year",
+          "note": "企业站点许可按年询价，官方列三年锁价。"
         }
       ],
-      "free_tier_limits": "以付费订阅为主；TechSmith 提供试用（具体限制以官网当时说明为准）。无长期免费功能档。",
+      "free_tier_limits": "15 天全功能评估试用无需绑卡，但须注册账号，不可用于商用或培训；无长期免费档。个人订阅首次须联网登录，最多离线 90 天，第 91 天需联网验证；商务和旧维护订阅支持离线激活，90 天后提示可延后至订阅到期。订阅到期后本地截图库不会自动删除，但编辑器导出只有有限时间；建议在试用或订阅有效时将 .snagx 批量转成 PNG/JPG，MP4/GIF 可直接复制，Screencast 云内容另行导出。2025 起新版本按年订阅，旧已购买买断版本仍可在兼容系统使用。",
       "github_stars": null,
       "latest_release": "未知",
       "latest_release_date": "未知",
@@ -659,7 +666,7 @@
         },
         "cloud_share": {
           "value": "yes",
-          "note": "可通过 TechSmith Screencast 云托管分享"
+          "note": "可通过 TechSmith Screencast 云托管分享；所列套餐基本包含最多 25 个私有托管视频，云内容须单独导出。"
         },
         "history": {
           "value": "yes"
@@ -672,8 +679,18 @@
         "https://www.techsmith.com/snagit/features/",
         "https://support.techsmith.com/hc/en-us/articles/115002031592-Snagit-Grab-Text-Edit-Text-Best-Practices",
         "https://support.techsmith.com/hc/en-us/articles/45409168722445-Issues-With-Grab-Text-or-Other-OCR-Functions-Such-as-Edit-Text-or-Smart-Redact",
-        "https://download.techsmith.com/update/snagit/enu/26_updatemessage.html"
-      ]
+        "https://download.techsmith.com/update/snagit/enu/26_updatemessage.html",
+        "https://www.techsmith.com/store/snagit?gad=1",
+        "https://www.techsmith.com/snagit?preview=1",
+        "https://www.techsmith.com/download/snagit/",
+        "https://support.techsmith.com/hc/en-us/articles/26035447040525",
+        "https://support.techsmith.com/hc/en-us/articles/34242310747405",
+        "https://support.techsmith.com/hc/en-us/articles/43559438022541",
+        "https://support.techsmith.com/hc/en-us/articles/36349926940941",
+        "https://support.techsmith.com/hc/en-us/articles/27142747345805",
+        "https://support.techsmith.com/hc/en-us/articles/27009223314701"
+      ],
+      "verified_at": "2026-12-24"
     },
     {
       "id": "snipaste",
