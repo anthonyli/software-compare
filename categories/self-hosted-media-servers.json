@@ -1,0 +1,524 @@
+{
+  "category_slug": "self-hosted-media-servers",
+  "category_name_zh": "自建媒体服务器",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "这些服务器负责索引和串流自有或获授权的本地媒体，不提供影视或音乐版权、硬件、存储或网络流量。自建不代表零网络通信；在外网使用需独立核对身份验证、安全连接、服务器更新和许可。转码性能取决设备、格式、网络及客户端，不是实测的并发上限。",
+  "features": [
+    {
+      "key": "lan",
+      "label": "局域网视频播放"
+    },
+    {
+      "key": "remote",
+      "label": "远程视频播放"
+    },
+    {
+      "key": "library",
+      "label": "影视库与元数据"
+    },
+    {
+      "key": "users",
+      "label": "用户和权限"
+    },
+    {
+      "key": "direct",
+      "label": "直接播放与转封装"
+    },
+    {
+      "key": "software_transcode",
+      "label": "软件转码"
+    },
+    {
+      "key": "hardware_transcode",
+      "label": "硬件转码"
+    },
+    {
+      "key": "tone_mapping",
+      "label": "HDR 色调映射"
+    },
+    {
+      "key": "clients",
+      "label": "跨设备客户端"
+    },
+    {
+      "key": "download",
+      "label": "下载与离线播放"
+    },
+    {
+      "key": "dlna",
+      "label": "DLNA / UPnP"
+    },
+    {
+      "key": "privacy",
+      "label": "本地账号与联网隐私"
+    }
+  ],
+  "products": [
+    {
+      "id": "jellyfin",
+      "name": "Jellyfin",
+      "official_url": "https://jellyfin.org/",
+      "github_url": "https://github.com/jellyfin/jellyfin",
+      "license": "GPL (repository GPL-2.0; binaries GPLv3 per maintainers)",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Docker",
+        "NAS (compatible)"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "免费开源自建影视库，支持局域网和远程播放、专属用户、元数据、硬件转码与多客户端。",
+      "price_summary": "免费，无会员功能墙；需自行提供服务器、存储及网络。",
+      "free_tier_limits": "12.4 官方稳定版。仓库根 LICENSE 为 GPLv2 文本，GitHub 显示 GPL-2.0；维护者在 #16653（2026-04-17）明确解释，历史代码许可版本复杂、新代码部分 GPLv3，实际二进制按 GPLv3 分发。不能简单写成 GPL-2.0-only，也不是已正式统一重授权。官方服务端和官方客户端不要求订阅；第三方客户端可能另收费。Windows/macOS/Linux、容器及兼容 NAS，用户在本地建立；不需要厂商中心账号，服务器可离线运行，但联网元数据源（如 TMDB）离线不可用，中国大陆部分数据源可能无法访问。免费软件/硬件转码，jellyfin-ffmpeg 支持 QSV、NVENC、AMF、VA-API、VideoToolbox、Rockchip 等；依平台/驱动，部分阶段可能仍走 CPU。HDR10/HLG 和部分 DV5/8 向 SDR 色调映射依硬件与构建。远程访问免费功能，网络、安全连接、鉴权及更新需自行维护。10.9 起 DLNA 改为官方可选插件，不是默认内置。下载权限可按用户设置，客户端离线库体验因应用而异；不把文件下载描述为所有客户端自动离线同步。",
+      "prices": [
+        {
+          "plan": "Server / official clients",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自建资源另计，无高级订阅。"
+        }
+      ],
+      "features": {
+        "lan": {
+          "value": "yes",
+          "note": "免费局域网播放。"
+        },
+        "remote": {
+          "value": "yes",
+          "note": "远程功能免费，需自行安全配置网络。"
+        },
+        "library": {
+          "value": "yes",
+          "note": "影视海报、元数据、本地 NFO。"
+        },
+        "users": {
+          "value": "yes",
+          "note": "本地用户、资料库权限、家长控制。"
+        },
+        "direct": {
+          "value": "yes",
+          "note": "直接播放/转封装按客户端格式。"
+        },
+        "software_transcode": {
+          "value": "yes",
+          "note": "FFmpeg 软件转码。"
+        },
+        "hardware_transcode": {
+          "value": "yes",
+          "note": "免费兼容硬件转码，依平台。"
+        },
+        "tone_mapping": {
+          "value": "yes",
+          "note": "HDR10/HLG 及部分 DV 到 SDR，依构建。"
+        },
+        "clients": {
+          "value": "yes",
+          "note": "官方客户端无需订阅，第三方单独。"
+        },
+        "download": {
+          "value": "partial",
+          "note": "有用户下载权限；客户端离线功能不同。"
+        },
+        "dlna": {
+          "value": "partial",
+          "note": "10.9 起需安装官方 DLNA 插件。"
+        },
+        "privacy": {
+          "value": "yes",
+          "note": "用户本地；联网元数据/插件可选。"
+        }
+      },
+      "sources": [
+        "https://jellyfin.org/docs/",
+        "https://github.com/jellyfin/jellyfin/releases/tag/v12.4",
+        "https://github.com/jellyfin/jellyfin/blob/v12.4/LICENSE",
+        "https://github.com/jellyfin/jellyfin/issues/16653",
+        "https://jellyfin.org/docs/general/post-install/networking/",
+        "https://jellyfin.org/docs/general/server/users/",
+        "https://jellyfin.org/docs/general/server/users/adding-managing-users/",
+        "https://jellyfin.org/docs/general/server/metadata/",
+        "https://jellyfin.org/docs/general/post-install/networking/dlna/",
+        "https://jellyfin.org/docs/general/post-install/transcoding/hardware-acceleration/",
+        "https://jellyfin.org/clients/",
+        "https://github.com/jellyfin/jellyfin/security"
+      ],
+      "github_stars": 60883,
+      "latest_release": "12.4",
+      "latest_release_date": "2026-10-27 05:30",
+      "latest_release_date_note": "GitHub 2026-10-26T21:30:17Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "plex-media-server",
+      "name": "Plex Media Server",
+      "official_url": "https://www.plex.tv/",
+      "github_url": null,
+      "license": "Proprietary",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Docker",
+        "NAS (compatible)",
+        "NVIDIA SHIELD"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "成熟的家庭影视库与多端应用，免费局域网，远程个人视频及高级转码按许可收费。",
+      "price_summary": "免费局域网；Remote Watch Pass $2.99/月或 $29.99/年；Plex Pass $6.99/月、$69.99/年、5 年 $249.99、买断 $749.99（美国官方）。",
+      "free_tier_limits": "当前公开稳定版 1.43.6.11212-fa660d0cd，2026-12-01 发布公告；NAS 商店可能延迟。Win/Mac/Linux、兼容 NAS/Shield 或容器，自建媒体库不含 Plex 自营影视供应。新版应用免费局域网个人视频播放；2025-04-29 起远程个人视频需要服务器管理员 Plex Pass、观看者自己 Plex Pass 或 Remote Watch Pass 三者之一，2026-04-29 扩展到 Fire TV 和多种电视/主机。管理员有 Pass 时已授权观众不必另外买远程券；个人音乐/照片到专用 Plexamp/Plex Photos 的远程串流不受此视频订阅要求影响。旧移动端的一分钟限制/一次性解锁是不同机制。Remote Watch Pass 仅远程观看，2026-06-01 起常规 $2.99/月或 $29.99/年；Plex Pass $6.99/月或 $69.99/年、5 年周期 $249.99（续期）、新买断自 2026-07-01 涨到 $749.99，旧终身持有者权益不变。Pass 另含硬件转码/HDR 到 SDR、下载、跳过片头/片尾、DVR（需合法信号及调谐器）、细分家庭访问。价格按美国官网、地区和税费不同。常规设置使用 Plex 账号，远程共享及客户端发现依服务；局域网不等于全部离线。隐私政策 2026-05-06：个人媒体标题一般不采集，文件名例外包括可选崩溃报告，元数据例外包括观看状态同步、匹配、第三方播放集成；账号/IP/配置和活动数据仍有收集，可关闭部分播放数据、崩溃报告、Relay；Relay 流量端到端加密并临时缓冲。自营广告内容的隐私/商业模式另算。",
+      "prices": [
+        {
+          "plan": "Free local",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "局域网个人视频，无远程许可。"
+        },
+        {
+          "plan": "Remote Watch Pass",
+          "price": "2.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "观看者远程视频，正常价格。"
+        },
+        {
+          "plan": "Remote Watch Pass annual",
+          "price": "29.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "观看者远程视频。"
+        },
+        {
+          "plan": "Plex Pass",
+          "price": "6.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "远程与高级功能。"
+        },
+        {
+          "plan": "Plex Pass annual",
+          "price": "69.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "年度总价。"
+        },
+        {
+          "plan": "Plex Pass 5 years",
+          "price": "249.99",
+          "currency": "USD",
+          "period": "5 years",
+          "note": "五年周期续期。"
+        },
+        {
+          "plan": "Plex Pass lifetime",
+          "price": "749.99",
+          "currency": "USD",
+          "period": "once",
+          "note": "2026-07-01 起新购买。"
+        }
+      ],
+      "features": {
+        "lan": {
+          "value": "yes",
+          "note": "新版局域网个人视频免费。"
+        },
+        "remote": {
+          "value": "paid",
+          "note": "管理员 Plex Pass 或观看者 Plex Pass/Remote Watch Pass；不双重付费。"
+        },
+        "library": {
+          "value": "yes",
+          "note": "影视库、元数据、集合。"
+        },
+        "users": {
+          "value": "partial",
+          "note": "普通共享免费；自定义限制/Plex Home 高级权利需 Pass。"
+        },
+        "direct": {
+          "value": "yes",
+          "note": "客户端兼容可直接播放。"
+        },
+        "software_transcode": {
+          "value": "yes",
+          "note": "服务器软件转码，依设备。"
+        },
+        "hardware_transcode": {
+          "value": "paid",
+          "note": "Plex Pass 和兼容硬件。"
+        },
+        "tone_mapping": {
+          "value": "paid",
+          "note": "Plex Pass HDR 到 SDR。"
+        },
+        "clients": {
+          "value": "yes",
+          "note": "Web、桌面、移动、电视等。"
+        },
+        "download": {
+          "value": "paid",
+          "note": "Plex Pass 下载，客户端有差异。"
+        },
+        "dlna": {
+          "value": "partial",
+          "note": "可选 DLNA，Plex Home 默认禁用。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "账号/服务依赖，元数据及诊断有例外。"
+        }
+      },
+      "sources": [
+        "https://www.plex.tv/plans/",
+        "https://www.plex.tv/blog/important-2025-plex-updates/",
+        "https://www.plex.tv/blog/new-lifetime-plex-pass-pricing/?pubDate=20260519",
+        "https://www.plex.tv/blog/category/plex-pass/",
+        "https://support.plex.tv/articles/202526943-plex-free-vs-paid/",
+        "https://support.plex.tv/articles/remote-watch-pass-overview/",
+        "https://support.plex.tv/articles/201751006-plex-pass-feature-overview/",
+        "https://support.plex.tv/articles/200375666-plex-media-server-requirements/",
+        "https://support.plex.tv/articles/200264746-quick-start-step-by-step-guides/",
+        "https://support.plex.tv/articles/200350536-dlna/",
+        "https://support.plex.tv/articles/203948786-plex-home-security-changes/",
+        "https://www.plex.tv/about/privacy-legal/",
+        "https://forums.plex.tv/t/plex-media-server/30447/724"
+      ],
+      "github_stars": null,
+      "latest_release": "1.43.6.11212-fa660d0cd",
+      "latest_release_date": "2026-12-02 07:01",
+      "latest_release_date_note": "官方公告 2026-12-01T23:01:09.254Z，转换北京时间；平台分发可能延后。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "emby-server",
+      "name": "Emby Server",
+      "official_url": "https://emby.media/",
+      "github_url": null,
+      "license": "Proprietary (current server)",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "FreeBSD",
+        "Docker",
+        "NAS (compatible)",
+        "NVIDIA SHIELD"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "自建影视服务器，用户和媒体库管理；浏览器和部分电视免费，Premiere 解锁高级功能。",
+      "price_summary": "免费基础功能；Premiere $4.99/月、$54/年或 $119 买断，单家庭 30 台使用高级功能的设备。",
+      "free_tier_limits": "4.10.3.0 稳定版；4.11.0.28 为测试版，不是稳定。当前服务器专有；GitHub MediaBrowser/Emby.Releases 仅发布安装包，旧开源代码不代表现行服务器开源。Windows/macOS/Linux/FreeBSD/兼容 NAS/Shield 和容器。免费基础媒体库、元数据、用户、家长控制、Emby Connect 简化远程登录；局域网或自行安全配置远程连接。Web 浏览器、Roku、Apple TV、LG/Samsung 可免费完整播放；Windows/Linux/macOS 原生应用及游戏主机免费仅一分钟，iOS/Android 移动应用可单独解锁完整播放或买 Premiere，Android TV/Fire TV 免费完整播放最多 5 台电视设备。Premiere 绑定配置密钥，$4.99/月、$54/年、$119 买断，单家庭约一周内 30 台使用 Premiere 功能的设备，不是 30 个并发连接；多服务器同一密钥累计，服务器本身不计，扩展方案另买，设备须联网 mb3admin.com 校验。无需 Emby 中心账号购买 Premiere，但不能描述为永久离线许可。硬件转码需 Premiere，NVIDIA Shield 和 WD NAS 例外；HDR 转码色调映射、DVR/Live TV、下载、跳过片头、进阶备份和 LDAP 付费。媒体自建，联网元数据和可选 Connect/授权验证另算；网站隐私政策不能证明服务器无遥测。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "浏览器和部分电视完整播放；各应用限制不同。"
+        },
+        {
+          "plan": "Premiere monthly",
+          "price": "4.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "单家庭 30 台高级功能设备。"
+        },
+        {
+          "plan": "Premiere yearly",
+          "price": "54",
+          "currency": "USD",
+          "period": "year",
+          "note": "单家庭。"
+        },
+        {
+          "plan": "Premiere lifetime",
+          "price": "119",
+          "currency": "USD",
+          "period": "once",
+          "note": "单家庭，需在线验证。"
+        }
+      ],
+      "features": {
+        "lan": {
+          "value": "partial",
+          "note": "Web 和部分电视免费；部分原生应用仅一分钟。"
+        },
+        "remote": {
+          "value": "partial",
+          "note": "连接可自建；客户端完整播放可能收费。"
+        },
+        "library": {
+          "value": "yes",
+          "note": "免费媒体库及元数据。"
+        },
+        "users": {
+          "value": "yes",
+          "note": "免费用户/权限/家长控制。"
+        },
+        "direct": {
+          "value": "yes",
+          "note": "直接播放与转封装，客户端相关。"
+        },
+        "software_transcode": {
+          "value": "yes",
+          "note": "软件转码，依设备。"
+        },
+        "hardware_transcode": {
+          "value": "partial",
+          "note": "Premiere，Shield 和 WD NAS 例外。"
+        },
+        "tone_mapping": {
+          "value": "paid",
+          "note": "HDR 转码色调映射需 Premiere。"
+        },
+        "clients": {
+          "value": "partial",
+          "note": "多客户端，免费完整播放范围不同。"
+        },
+        "download": {
+          "value": "paid",
+          "note": "Premiere 的下载和同步。"
+        },
+        "dlna": {
+          "value": "partial",
+          "note": "DLNA 集成依平台/插件，不等于原生客户端。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地用户；Connect 可选，Premiere 联网验证。"
+        }
+      },
+      "sources": [
+        "https://emby.media/premiere.html",
+        "https://emby.media/support/articles/Premiere-Feature-Matrix.html",
+        "https://emby.media/support/articles/Premiere-Limits.html",
+        "https://www.emby.media/support/articles/Emby-Premiere.html",
+        "https://www.emby.media/support/articles/Quick-Start.html",
+        "https://www.emby.media/support/articles/Installation.html",
+        "https://github.com/MediaBrowser/Emby.Releases/releases/tag/4.10.3.0",
+        "https://emby.media/community/topic/151090-new-emby-server-41030-released/",
+        "https://emby.media/privacy.html",
+        "https://jellyfin.org/docs/",
+        "https://emby.media/learn/articles/playback-streaming/casting/dlna/Playback-DLNA.html"
+      ],
+      "github_stars": null,
+      "latest_release": "4.10.3.0",
+      "latest_release_date": "2026-12-04 23:34",
+      "latest_release_date_note": "官方安装包仓库 2026-12-04T15:34:27Z，转换北京时间；非源代码仓库。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "universal-media-server",
+      "name": "Universal Media Server",
+      "official_url": "https://www.universalmediaserver.com/",
+      "github_url": "https://github.com/UniversalMediaServer/UniversalMediaServer",
+      "license": "GPL-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Docker"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "免费开源 LAN 媒体服务器，专注 DLNA/UPnP 兼容、Web 播放与自动转码。",
+      "price_summary": "GPL 源码与公共版本免费；Patreon 赞助者提前获得新版，赞助档位价格未核实。",
+      "free_tier_limits": "公共稳定版本 15.10.0（GitHub 2026-11-01），官方已宣布赞助者先获得 15.11.0 稳定版和 16.0.0-b2 测试版；不能把所有最新安装包都描述为即时免费。公开版与源代码免费，Patreon 可选提前访问，16 测试版单帖购买选项不等于稳定版会员费。GPLv2（标签 pom.xml）、Java17，Windows/macOS/Linux 和容器。支持 DLNA/UPnP 及 HTTP(S) Web 播放、动态元数据、直接播放、按设备转码/字幕，兼容硬件时可配置 QSV/NVENC/AMF 等 H264/H265 编码，默认软件编码；硬解默认关闭，VAAPI/CUDA/DXVA2/VideoToolbox 等按平台选择。这不是所有链路全硬件加速，完整 HDR 转 SDR 未核实。Web 可建用户、分组目录和 PIN；DLNA 客户端一般没有独立用户登录，可按渲染器/设备允许、拒绝、关联用户和观看进度。默认 LAN 优先，不等于公网安全远程连接；WAN 托管和统一离线下载未核实。媒体本地，联网元数据和可选功能依外部 API，可关闭外部网络/信息源；官网隐私宣传不等于完整遥测审计。",
+      "prices": [
+        {
+          "plan": "Public build/source",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "公共版通常晚于赞助者版本。"
+        },
+        {
+          "plan": "Supporter early access",
+          "price": "按 Patreon",
+          "currency": null,
+          "period": null,
+          "note": "最新版提前获取；具体稳定版赞助价格未核实。"
+        }
+      ],
+      "features": {
+        "lan": {
+          "value": "yes",
+          "note": "免费 LAN DLNA/Web 播放。"
+        },
+        "remote": {
+          "value": "partial",
+          "note": "HTTP(S) Web；完整 WAN 方案未核实。"
+        },
+        "library": {
+          "value": "yes",
+          "note": "动态元数据、目录与播放记录。"
+        },
+        "users": {
+          "value": "partial",
+          "note": "Web 用户/组；DLNA 通过渲染器关联用户。"
+        },
+        "direct": {
+          "value": "yes",
+          "note": "兼容时直接播放/转封装。"
+        },
+        "software_transcode": {
+          "value": "yes",
+          "note": "FFmpeg 等软件转码。"
+        },
+        "hardware_transcode": {
+          "value": "yes",
+          "note": "可配置兼容硬件；默认软件编码、硬解关闭。"
+        },
+        "tone_mapping": {
+          "value": "unknown",
+          "note": "完整 HDR 到 SDR 未核实。"
+        },
+        "clients": {
+          "value": "yes",
+          "note": "DLNA/UPnP 设备与浏览器。"
+        },
+        "download": {
+          "value": "unknown",
+          "note": "统一客户端离线下载未核。"
+        },
+        "dlna": {
+          "value": "yes",
+          "note": "核心 DLNA/UPnP。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地文件、可关闭外部元数据；遥测未完整核实。"
+        }
+      },
+      "sources": [
+        "https://www.universalmediaserver.com/",
+        "https://www.universalmediaserver.com/download/",
+        "https://github.com/UniversalMediaServer/UniversalMediaServer/releases/tag/15.10.0",
+        "https://github.com/UniversalMediaServer/UniversalMediaServer/blob/15.10.0/pom.xml",
+        "https://github.com/UniversalMediaServer/UniversalMediaServer/blob/15.10.0/src/main/external-resources/UMS.conf",
+        "https://www.universalmediaserver.com/forum/viewtopic.php?p=51245",
+        "https://www.patreon.com/cw/universalmediaserver",
+        "https://support.universalmediaserver.com/configuration/security-and-privacy/",
+        "https://www.universalmediaserver.com/forum/viewtopic.php?t=15579"
+      ],
+      "github_stars": 2690,
+      "latest_release": "15.10.0 (public)",
+      "latest_release_date": "2026-11-01 11:23",
+      "latest_release_date_note": "GitHub 2026-11-01T03:23:59Z，转换北京时间；15.11.0 赞助者提前发布。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}

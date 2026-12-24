@@ -11,7 +11,7 @@ test('homepage prioritizes media while retaining all other groups and media card
   const links = page.locator('#group-media .dir-grid a.dir-card');
   expect(await links.evaluateAll(nodes => nodes.map(node => node.getAttribute('href')))).toEqual([
     '/c/screen-recorders/', '/c/video-editors/', '/c/audio-editors/',
-    '/c/audio-recorders/', '/c/transcription-tools/', '/c/converters/', '/c/local-video-players/',
+    '/c/audio-recorders/', '/c/transcription-tools/', '/c/converters/', '/c/self-hosted-media-servers/', '/c/local-video-players/',
     '/c/local-music-players/', '/c/music-streaming/',
   ]);
 });
