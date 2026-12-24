@@ -397,7 +397,7 @@
       "pricing_model": "开源免费",
       "price_summary": "本地开源软件免费；第三方模型、托管或媒体服务另计。",
       "prices": [],
-      "free_tier_limits": "Slides 使用本地 HTML/CSS/JSON 文件，在本地编辑器中修改；独立 HTML 可离线播放内嵌本地媒体，外链视频仍需联网。导出 HTML 是否能脱离原编辑器再次编辑和保存未核实。桌面版提供 Mac Apple Silicon 与 Windows x64，后者官网注明尚未签名；桌面自带运行时，Agent 插件需要 Node.js 22.18 或更高。基础代码 Apache-2.0；调用外部模型、媒体生成、发布或远程协作可能发生费用和数据传输，需依提供方条款。",
+      "free_tier_limits": "Slides 使用本地 HTML/CSS/JSON 文件，在本地编辑器中修改；独立 HTML 是交互播放器，不内置可视化编辑与保存，继续编辑请保留原项目或按需导出可编辑 PPTX。内嵌素材可离线播放，但外链视频需联网。v0.35.0 导出尝试缩小图片以符合 200 MiB 浏览器下载上限；若仍无法满足，选中的内嵌素材可能降级为在线链接或占位，并标记受影响的幻灯片；不保证所有素材离线可用，应查看导出提示。桌面版提供 Mac Apple Silicon 与 Windows x64，后者官网注明尚未签名；桌面自带运行时，Agent 插件需要 Node.js 22.18 或更高。基础代码 Apache-2.0；调用外部模型、媒体生成、发布或远程协作可能发生费用和数据传输，需依提供方条款。",
       "github_stars": 2066,
       "latest_release": "0.35.0",
       "latest_release_date": "2026-12-23 15:42",
@@ -430,7 +430,10 @@
         "https://github.com/openartifactsai/open-artifacts/releases/tag/v0.35.0",
         "https://open-artifacts.ai/install/",
         "https://open-artifacts.ai/docs/types/slides/",
-        "https://open-artifacts.ai/docs/settings/"
+        "https://open-artifacts.ai/docs/settings/",
+        "https://github.com/openartifactsai/open-artifacts/blob/v0.35.0/packages/slides-editor/src/services/export/html.ts#L394-L479",
+        "https://github.com/openartifactsai/open-artifacts/blob/v0.35.0/packages/slides-editor/src/services/export/player.ts#L1-L20",
+        "https://github.com/openartifactsai/open-artifacts/blob/v0.35.0/packages/slides-editor/src/services/export/files.ts#L1-L17"
       ],
       "source_repo_url": "https://github.com/openartifactsai/open-artifacts",
       "source_repo_label": "GitHub",
