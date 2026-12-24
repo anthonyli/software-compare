@@ -1,0 +1,14 @@
+<!-- Original Compare illustration; no third-party marks or album art. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none" role="img" aria-hidden="true">
+<defs>
+ <linearGradient id="wash-local-music-players" x2="480" y2="260" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#DFC8CA" stop-opacity=".4"/></linearGradient>
+ <pattern id="dots-local-music-players" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#111" opacity=".25"/></pattern>
+ <filter id="soft-local-music-players" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#111" flood-opacity=".12"/></filter>
+</defs>
+<rect width="480" height="260" fill="#F2E5E5"/><rect width="480" height="260" fill="url(#wash-local-music-players)"/><rect width="480" height="260" fill="url(#dots-local-music-players)"/>
+<g stroke="#302B2C" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" filter="url(#soft-local-music-players)">
+ <g transform="translate(43 77)"><path d="M9 68V53C9 25 31 5 58 5s49 20 49 48v15" stroke-width="7"/><rect x="2" y="57" width="34" height="52" rx="12" fill="#fff"/><rect x="80" y="57" width="34" height="52" rx="12" fill="#fff"/><path d="M19 72v22M97 72v22" stroke="#A58789"/></g>
+ <g transform="translate(162 54)"><rect width="154" height="154" rx="14" fill="#fff"/><rect x="16" y="14" width="122" height="87" rx="8" fill="#F4E7E7"/><circle cx="77" cy="57" r="29" fill="#E3C7C9"/><circle cx="77" cy="57" r="10" fill="#fff"/><path d="M25 113h104" stroke="#8C7779"/><circle cx="64" cy="113" r="3" fill="#302B2C"/><path d="M69 126l18 10-18 10z" fill="#302B2C" stroke-width="1"/><path d="M45 130l-8 6 8 6M108 130l8 6-8 6"/></g>
+ <g transform="translate(333 80) rotate(8 40 51)"><rect x="14" y="0" width="80" height="106" rx="8" fill="#F5E5E6"/><rect x="7" y="7" width="80" height="106" rx="8" fill="#F9F1F1"/><rect y="14" width="80" height="106" rx="8" fill="#fff"/><rect x="12" y="26" width="56" height="48" rx="4" fill="#EBD6D7"/><path d="M20 87h40M20 99h30" stroke="#8C7779"/></g>
+</g>
+</svg>
