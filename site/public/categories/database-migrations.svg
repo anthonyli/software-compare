@@ -1,0 +1,26 @@
+<!-- Original Compare illustration; no third-party marks. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="260" viewBox="0 0 480 260" fill="none">
+ <defs>
+  <linearGradient id="wash-database-migrations" x2="480" y2="260" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#BBD7C9" stop-opacity=".35"/></linearGradient>
+  <pattern id="dots-database-migrations" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#9EADA6" opacity=".4"/></pattern>
+  <filter id="soft-database-migrations" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#34463B" flood-opacity=".16"/></filter>
+ </defs>
+ <rect width="480" height="260" fill="#E1EDE8"/><rect width="480" height="260" fill="url(#wash-database-migrations)"/><rect width="480" height="260" fill="url(#dots-database-migrations)"/>
+ <g stroke="#26332D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" filter="url(#soft-database-migrations)">
+  <g transform="translate(60 76) rotate(-8 51 56)">
+   <rect width="102" height="111" rx="10" fill="#FCFFFD"/><path d="M18 20h40M18 34h62" stroke="#697C70"/>
+   <rect x="18" y="50" width="66" height="45" rx="3" fill="#F0F4EF"/><path d="M18 65h66M18 80h66M42 50v45" stroke="#788981" stroke-width="2"/>
+  </g>
+  <g transform="translate(186 58)">
+   <path d="M0 25C0 11 24 0 54 0s54 11 54 25v90c0 15-24 27-54 27S0 130 0 115z" fill="#FCFFFD"/>
+   <ellipse cx="54" cy="25" rx="54" ry="25" fill="#F2F8F4"/>
+   <path d="M0 56c0 15 24 26 54 26s54-11 54-26M0 86c0 15 24 26 54 26s54-11 54-26" stroke="#566F60"/>
+  </g>
+  <g transform="translate(318 76) rotate(8 51 56)">
+   <rect width="102" height="111" rx="10" fill="#FCFFFD"/><path d="M18 20h40M18 34h62" stroke="#697C70"/>
+   <rect x="18" y="50" width="66" height="45" rx="3" fill="#E1EDE8"/><path d="M18 65h66M18 80h66M42 50v45M64 50v45" stroke="#788981" stroke-width="2"/>
+  </g>
+  <path d="M165 116h18m-7-7 7 7-7 7M297 116h18m-7-7 7 7-7 7" stroke="#26332D"/>
+  <path d="M210 216h60" stroke="#9EADA6" stroke-width="2"/>
+ </g>
+</svg>

@@ -1,0 +1,598 @@
+{
+  "category_slug": "database-migrations",
+  "category_name_zh": "数据库结构迁移与版本管理",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "数据库结构版本管理不等同数据复制、同步、备份或迁移业务数据。回滚依赖数据库与逆向脚本，不能保证找回已删除数据。语法、校验和、真实数据库执行测试和危险变更分析分别看； CI 测试应使用同类隔离数据库。平台为工具运行位置，不代表支持所有数据库引擎。",
+  "features": [
+    {
+      "key": "versioned",
+      "label": "版本化迁移"
+    },
+    {
+      "key": "declarative",
+      "label": "声明式结构管理"
+    },
+    {
+      "key": "rollback",
+      "label": "回滚迁移"
+    },
+    {
+      "key": "sql_preview",
+      "label": "执行前 SQL 预览"
+    },
+    {
+      "key": "validation",
+      "label": "迁移校验"
+    },
+    {
+      "key": "safety_rules",
+      "label": "危险变更检查"
+    },
+    {
+      "key": "drift",
+      "label": "结构差异和漂移"
+    },
+    {
+      "key": "db_coverage",
+      "label": "多引擎支持"
+    },
+    {
+      "key": "automation",
+      "label": "CI/CD 自动化"
+    },
+    {
+      "key": "embedded",
+      "label": "应用内迁移"
+    },
+    {
+      "key": "local_run",
+      "label": "本地独立运行"
+    },
+    {
+      "key": "privacy",
+      "label": "隐私与外连控制"
+    }
+  ],
+  "products": [
+    {
+      "id": "flyway",
+      "name": "Flyway",
+      "official_url": "https://www.red-gate.com/products/flyway/",
+      "github_url": "https://github.com/flyway/flyway",
+      "license": "Apache-2.0 core; commercial editions separate",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Docker"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "SQL/Java 等版本化迁移，覆盖众多数据库；Teams/Enterprise 提供更多结构和治理能力。",
+      "price_summary": "Apache-2.0 核心免费；Teams 和 Enterprise 商业许可询价。",
+      "free_tier_limits": "13.15.0 标签核心 Apache-2.0，可依许可证使用；Redgate 商业发行及专有功能另授权。Community 免费运行 SQL、Java、脚本、重复迁移、validate 校验和、baseline、repair；基础引擎50+，不等于所有引擎均支持高级功能。Teams 起执行手写 undo、dry run 和适用引擎状态式部署；Enterprise 在适用数据库支持自动生成迁移和 undo、结构对比、漂移检测、MCP、管线治理和 AI 风险预览。付费按用户或生产管理 schema 授权，28日试用后降级或购买，官网具体金额未核实。REDGATE_DISABLE_TELEMETRY 可关闭使用遥测。Enterprise 可选择 Redgate 托管 Insights；启用会发送部署和漂移信息、部分 SQL，禁用 SQL 跟踪功能尚未确认可用。无免费云数据库额度，使用自备数据库和运行环境。",
+      "prices": [
+        {
+          "plan": "Community",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Apache-2.0 核心，商业版功能分开。"
+        },
+        {
+          "plan": "Teams",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "用户或生产 schema 授权。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "高级生成、漂移、治理、MCP。"
+        }
+      ],
+      "features": {
+        "versioned": {
+          "value": "yes",
+          "note": "SQL、Java、脚本、重复迁移。"
+        },
+        "declarative": {
+          "value": "paid",
+          "note": "Teams 起适用数据库状态式部署。"
+        },
+        "rollback": {
+          "value": "paid",
+          "note": "Teams 起手写 undo；Enterprise 生成。"
+        },
+        "sql_preview": {
+          "value": "paid",
+          "note": "Teams 起 dry run。"
+        },
+        "validation": {
+          "value": "yes",
+          "note": "Community validate 校验历史与校验和。"
+        },
+        "safety_rules": {
+          "value": "partial",
+          "note": "SQLFluff 基础；Enterprise 自定义规则/风险。"
+        },
+        "drift": {
+          "value": "paid",
+          "note": "Teams 结构模型差异；Enterprise 漂移。"
+        },
+        "db_coverage": {
+          "value": "yes",
+          "note": "50+ 基础，具体高级能力按引擎。"
+        },
+        "automation": {
+          "value": "yes",
+          "note": "CLI、Maven、Gradle；政策治理付费。"
+        },
+        "embedded": {
+          "value": "yes",
+          "note": "Java API。"
+        },
+        "local_run": {
+          "value": "yes",
+          "note": "CLI 自备数据库。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "遥测可关；可选 Insights 会上传信息。"
+        }
+      },
+      "sources": [
+        "https://github.com/flyway/flyway/blob/flyway-13.15.0/LICENSE.txt",
+        "https://github.com/flyway/flyway/releases/tag/flyway-13.15.0",
+        "https://www.red-gate.com/products/flyway/community/",
+        "https://documentation.red-gate.com/flyway/learn-more-about-flyway/feature-summary",
+        "https://documentation.red-gate.com/flyway/learn-more-about-flyway/commercial-licensing-faq",
+        "https://documentation.red-gate.com/flyway/reference/commands",
+        "https://documentation.red-gate.com/flyway/reference/environment-variables",
+        "https://documentation.red-gate.com/flyway/flyway-insights/security-hosting-and-data"
+      ],
+      "github_stars": 10262,
+      "latest_release": "13.15.0",
+      "latest_release_date": "2026-12-16 19:26",
+      "latest_release_date_note": "2026-12-16T11:26:27Z 发布，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "liquibase",
+      "name": "Liquibase",
+      "official_url": "https://www.liquibase.com/",
+      "github_url": "https://github.com/liquibase/liquibase",
+      "license": "FSL-1.1-ALv2 (5.x); Apache-2.0 (4.x)",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Docker"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "以 changeset 记录 SQL、XML、YAML 和 JSON 变更，支持多引擎以及变更预览。",
+      "price_summary": "5.x Community 非竞争用途免费；Secure Starter/Team/Business/Enterprise 询价。",
+      "free_tier_limits": "v5.0.5 LICENSE.txt 为 FSL-1.1-ALv2，当前版本非 OSI 开源；内部商业非竞争使用免费，各版本发布两年后转 Apache-2.0。4.x 原 Apache-2.0 许可证不变。5.x Community 驱动和扩展不再默认全打包，需自行安装测试、升级及安全补丁。SQL、XML、YAML、JSON changeset，校验历史；支持 update-sql/rollback-sql 预览，受支持的结构化变更可自动生成逆向 SQL，格式化 SQL、dropTable、insert 等需手写回滚。Secure 高级定向回滚、策略、漂移监测和治理；Starter 限年收入低于10亿美元公司，1种数据库/250目标，Team 1/500，Business 2/750，Enterprise 4/2000；每档须配 Professional Services，额外容量询价，Business/Enterprise 含 RBAC。所有 Secure 金额及需卡未核实。4.30.0 起默认匿名分析，LIQUIBASE_ANALYTICS_ENABLED=false 可关闭。无免费云数据库额度。",
+      "prices": [
+        {
+          "plan": "Community",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "FSL 内部非竞争用途；自备驱动和数据库。"
+        },
+        {
+          "plan": "Secure Starter",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "1种数据库/250目标，收入限制，需服务包。"
+        },
+        {
+          "plan": "Secure Team",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "1/500。"
+        },
+        {
+          "plan": "Secure Business",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "2/750、RBAC。"
+        },
+        {
+          "plan": "Secure Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "4/2000、RBAC。"
+        }
+      ],
+      "features": {
+        "versioned": {
+          "value": "yes",
+          "note": "四种 changeset 格式。"
+        },
+        "declarative": {
+          "value": "partial",
+          "note": "快照和 diff-changelog；不是无条件自动声明式部署。"
+        },
+        "rollback": {
+          "value": "yes",
+          "note": "支持的模型自动；格式化 SQL 自写；定向付费。"
+        },
+        "sql_preview": {
+          "value": "yes",
+          "note": "update-sql/rollback-sql。"
+        },
+        "validation": {
+          "value": "yes",
+          "note": "历史记录与 checksums。"
+        },
+        "safety_rules": {
+          "value": "paid",
+          "note": "Secure 策略及高级检查。"
+        },
+        "drift": {
+          "value": "partial",
+          "note": "Community 基本 diff，持续漂移治理 Secure。"
+        },
+        "db_coverage": {
+          "value": "yes",
+          "note": "按引擎驱动与扩展确认。"
+        },
+        "automation": {
+          "value": "yes",
+          "note": "CLI 自行集成；Secure 管理能力。"
+        },
+        "embedded": {
+          "value": "yes",
+          "note": "Java 集成，依赖与驱动自备。"
+        },
+        "local_run": {
+          "value": "yes",
+          "note": "自备数据库、驱动；可生成离线 SQL。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "默认匿名分析，可关闭。"
+        }
+      },
+      "sources": [
+        "https://github.com/liquibase/liquibase/blob/v5.0.5/LICENSE.txt",
+        "https://github.com/liquibase/liquibase/releases/tag/v5.0.5",
+        "https://www.liquibase.com/blog/liquibase-community-for-the-future-fsl",
+        "https://www.liquibase.com/pricing",
+        "https://www.liquibase.com/community-vs-secure",
+        "https://github.com/liquibase/liquibase/blob/main/docker/README.md",
+        "https://docs.liquibase.com/community/user-guide-5-0/what-automatic-rollbacks-does-liquibase-support",
+        "https://docs.liquibase.com/community/user-guide-5-0/generate-sql-to-update-database-schemas",
+        "https://docs.liquibase.com/community/user-guide-5-0/what-data-does-liquibase-collect-and-how-is-it-used"
+      ],
+      "github_stars": 5666,
+      "latest_release": "5.0.5",
+      "latest_release_date": "2026-12-10 00:15",
+      "latest_release_date_note": "发布 2026-12-09T16:15:54Z。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "atlas-db-migrations",
+      "name": "Atlas",
+      "official_url": "https://atlasgo.io/",
+      "github_url": "https://github.com/ariga/atlas",
+      "license": "Apache-2.0 Community; standard MSA",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Docker"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Schema as Code 声明式和版本化迁移，商业版提供深度安全检查、CI 和结构监控。",
+      "price_summary": "Community/Starter 免费；Pro 9美元/用户/月，CI 59美元/项目/月起，额外目标和监控另计。",
+      "free_tier_limits": "v1.4.0 GitHub Community Apache-2.0；标准 CLI 另含专有 MSA 功能，Starter 免费核心，基本 MySQL/MariaDB/PostgreSQL/SQLite；高级对象和更多驱动付费。当前官方 CE 文档列迁移 lint 不支持；v1.4.0 Apache 源码实际注册 legacy migrate lint/validate 命令，未执行构建验证，因此不保证当前官方 CE 二进制可用；标准 Starter 不含 Pro lint。CE 无 migrate down、schema plan、Registry 高级流程，Pro 包含进阶校验、安全策略、漂移、测试与集成；Pro $9/用户/月（最多250席），AI Agent 触发 CI 计席而 bot token 不计席；CI/CD 项目59/月含2目标，每额外目标39/月；Schema Monitoring 每监控库39/月；5人+1项目+2目标官网示例104美元/月。30日试用10席且含1监控库、无需信用卡，Registry 500根对象、90日管线历史；年付具体折扣未核实，Enterprise 按库询价，Pro SSO 另购。未登录匿名遥测可禁用；已登录收集用量/许可标识、错误及目标地址，明确 Registry、web 报告等操作上传 schema、迁移、执行日志；官方称不采集数据库行和密码。基础无需云端登录，Pro 授权与离线许可另核。",
+      "prices": [
+        {
+          "plan": "Community/Starter",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Apache CE 与 MSA 标准免费档并非同一功能集。"
+        },
+        {
+          "plan": "Pro",
+          "price": "9",
+          "currency": "USD",
+          "period": "month",
+          "note": "每开发者，AI Agent 触发 CI 也计席。"
+        },
+        {
+          "plan": "Pipelines",
+          "price": "59",
+          "currency": "USD",
+          "period": "month",
+          "note": "每项目含2个目标；额外目标39美元/月。"
+        },
+        {
+          "plan": "Schema Monitoring",
+          "price": "39",
+          "currency": "USD",
+          "period": "month",
+          "note": "每监控数据库。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "按库定制。"
+        }
+      ],
+      "features": {
+        "versioned": {
+          "value": "yes",
+          "note": "版本化 diff/apply/status。"
+        },
+        "declarative": {
+          "value": "yes",
+          "note": "基础 schema apply；高级声明式 plan 付费。"
+        },
+        "rollback": {
+          "value": "paid",
+          "note": "CE migrate down 不支持。"
+        },
+        "sql_preview": {
+          "value": "partial",
+          "note": "基础 schema/migrate diff，审批计划付费。"
+        },
+        "validation": {
+          "value": "partial",
+          "note": "源码 legacy validate；Pro 深度安全校验。"
+        },
+        "safety_rules": {
+          "value": "partial",
+          "note": "v1.4.0 源码 legacy lint，官方 CE 文档列不可用；Pro 支持。"
+        },
+        "drift": {
+          "value": "partial",
+          "note": "基础结构 diff，持续漂移监控计费。"
+        },
+        "db_coverage": {
+          "value": "yes",
+          "note": "免费核心4引擎；更多驱动付费。"
+        },
+        "automation": {
+          "value": "partial",
+          "note": "基本自集成；Pro 项目及目标计费。"
+        },
+        "embedded": {
+          "value": "partial",
+          "note": "Go SDK/集成分版本。"
+        },
+        "local_run": {
+          "value": "yes",
+          "note": "基础无需云登录；Pro 许可独立。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "匿名遥测可关；登录用量及明确上传功能有外连。"
+        }
+      },
+      "sources": [
+        "https://github.com/ariga/atlas/blob/v1.4.0/LICENSE",
+        "https://github.com/ariga/atlas/releases/tag/v1.4.0",
+        "https://github.com/ariga/atlas/blob/v1.4.0/cmd/atlas/internal/cmdapi/cmdapi.go",
+        "https://github.com/ariga/atlas/blob/v1.4.0/cmd/atlas/internal/cmdapi/migrate.go",
+        "https://atlasgo.io/pricing",
+        "https://atlasgo.io/cloud/pricing",
+        "https://atlasgo.io/community-edition",
+        "https://atlasgo.io/cli/data-privacy",
+        "https://atlasgo.io/faq/atlas-without-cloud",
+        "https://atlasgo.io/monitoring"
+      ],
+      "github_stars": 8884,
+      "latest_release": "1.4.0",
+      "latest_release_date": "2026-11-18 01:08",
+      "latest_release_date_note": "发布 2026-11-17T17:08:19Z。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "dbmate",
+      "name": "Dbmate",
+      "official_url": "https://github.com/amacneil/dbmate",
+      "github_url": "https://github.com/amacneil/dbmate",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Docker"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "独立 SQL 迁移 CLI 和 Go 库，适合多语言框架统一数据库版本。",
+      "price_summary": "MIT 完全免费，自备数据库与计算资源。",
+      "free_tier_limits": "v2.39.0 支持 PostgreSQL、MySQL/MariaDB、SQLite、ClickHouse；标签文档还有 BigQuery 和 PostgreSQL 方言 Spanner，后者需 PGAdapter、DDL 禁事务、无 schema dump。时间戳 SQL 文件含 up/down，逆向 SQL 需自己写，可为空，回滚不等于恢复删除的数据。默认允许乱序，--strict 可失败；版本表只记版本号，不是内容校验和；schema.sql 可导出供 Git 对比，不是自动漂移告警。按数据库事务能力执行，非事务 DDL 需明确处理。会话迁移锁仅 PostgreSQL，Redshift/Spanner 不支持锁；需直连或会话池，不适用于事务池代理。部分 dump 要相应数据库客户端。CLI 或 Go 库本地运行，使用 DATABASE_URL 环境变量或 .env；该项目 README 不推销 SaaS，不含托管数据库，遥测或零外连未独立核实。",
+      "prices": [
+        {
+          "plan": "CLI / Go library",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MIT；自备数据库。"
+        }
+      ],
+      "features": {
+        "versioned": {
+          "value": "yes",
+          "note": "时间戳 SQL。"
+        },
+        "declarative": {
+          "value": "no",
+          "note": "手写 SQL 迁移，不提供声明式计划。"
+        },
+        "rollback": {
+          "value": "yes",
+          "note": "手写 down，允许空。"
+        },
+        "sql_preview": {
+          "value": "partial",
+          "note": "迁移文件可审查；无独立生成预览核实。"
+        },
+        "validation": {
+          "value": "partial",
+          "note": "strict 顺序、缺文件；不记录内容校验和。"
+        },
+        "safety_rules": {
+          "value": "unknown",
+          "note": "自动安全规则未核实。"
+        },
+        "drift": {
+          "value": "partial",
+          "note": "可导出 schema.sql 比较，不是自动漂移。"
+        },
+        "db_coverage": {
+          "value": "yes",
+          "note": "多引擎；Spanner/ClickHouse 等有独立限制。"
+        },
+        "automation": {
+          "value": "yes",
+          "note": "CLI 自建流水线。"
+        },
+        "embedded": {
+          "value": "yes",
+          "note": "Go 库/嵌入迁移文件。"
+        },
+        "local_run": {
+          "value": "yes",
+          "note": "单文件 CLI、自备数据库。"
+        },
+        "privacy": {
+          "value": "unknown",
+          "note": "本地执行，零外连尚未审计。"
+        }
+      },
+      "sources": [
+        "https://github.com/amacneil/dbmate/blob/v2.39.0/README.md",
+        "https://github.com/amacneil/dbmate/blob/v2.39.0/LICENSE",
+        "https://github.com/amacneil/dbmate/releases/tag/v2.39.0"
+      ],
+      "github_stars": 7608,
+      "latest_release": "2.39.0",
+      "latest_release_date": "2026-12-09 11:59",
+      "latest_release_date_note": "发布 2026-12-09T03:59:49Z。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "goose-db-migrations",
+      "name": "Goose",
+      "official_url": "https://pressly.github.io/goose/",
+      "github_url": "https://github.com/pressly/goose",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Docker"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "pressly/goose 的 SQL 与 Go 函数迁移库，支持 CLI 及嵌入应用；不是同名 AI Agent。",
+      "price_summary": "MIT 完全免费，自备数据库；没有核实的商业档。",
+      "free_tier_limits": "v3.30.2 标签许可证明确为 MIT。SQL 与编译进 Go 程序的迁移函数，可嵌入迁移文件；支持 up/down/redo，若无 Down 段，down 只标记待执行而不改变结构。可选 NO TRANSACTION，实际 MySQL 隐式提交及其他数据库事务差异需考虑。版本表记录进度，时间戳/混合顺序，默认缺失历史迁移报错，allow-missing 可选。v3.30.2 CLI validate 检查迁移文件，不执行数据库 SQL，不等于真实数据库执行校验。官方推荐在同引擎隔离库测 up/down/up，SQLite 通过不能证明 PostgreSQL 通过。Postgres、MySQL/MariaDB、SQLite、SQL Server 等多驱动；Go 库的方言和标准 CLI 内置驱动不完全相同（Spanner 文档指出标准 CLI 驱动不含），按平台确认。Go 库、CLI 自备数据库和运行环境；零外连未审计。",
+      "prices": [
+        {
+          "plan": "CLI / Go library",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MIT；自备数据库。"
+        }
+      ],
+      "features": {
+        "versioned": {
+          "value": "yes",
+          "note": "SQL 与 Go 函数。"
+        },
+        "declarative": {
+          "value": "no",
+          "note": "版本式迁移。"
+        },
+        "rollback": {
+          "value": "partial",
+          "note": "手写 Down；缺失时只修改版本状态。"
+        },
+        "sql_preview": {
+          "value": "unknown",
+          "note": "独立 SQL 预演未核实。"
+        },
+        "validation": {
+          "value": "partial",
+          "note": "validate 检查文件，不执行数据库 SQL。"
+        },
+        "safety_rules": {
+          "value": "unknown",
+          "note": "自动危险变更分析未核实。"
+        },
+        "drift": {
+          "value": "unknown",
+          "note": "自动漂移检测未核实。"
+        },
+        "db_coverage": {
+          "value": "yes",
+          "note": "多个方言/驱动，CLI 和库区别。"
+        },
+        "automation": {
+          "value": "yes",
+          "note": "同引擎临时数据库测试。"
+        },
+        "embedded": {
+          "value": "yes",
+          "note": "Go 库和 embed。"
+        },
+        "local_run": {
+          "value": "yes",
+          "note": "本地 CLI、Go 库或 Docker。"
+        },
+        "privacy": {
+          "value": "unknown",
+          "note": "本地运行，零外连未审计。"
+        }
+      },
+      "sources": [
+        "https://github.com/pressly/goose/blob/v3.30.2/LICENSE",
+        "https://github.com/pressly/goose/blob/v3.30.2/README.md",
+        "https://github.com/pressly/goose/blob/v3.30.2/cmd/goose/main.go",
+        "https://github.com/pressly/goose/releases/tag/v3.30.2",
+        "https://pressly.github.io/goose/documentation/cli-commands/",
+        "https://pressly.github.io/goose/migrations/sql/",
+        "https://pressly.github.io/goose/databases/more/",
+        "https://pressly.github.io/goose/run/ci/",
+        "https://pressly.github.io/goose/run/testing/"
+      ],
+      "github_stars": 11895,
+      "latest_release": "3.30.2",
+      "latest_release_date": "2026-11-26 03:16",
+      "latest_release_date_note": "发布 2026-11-25T19:16:54Z。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
