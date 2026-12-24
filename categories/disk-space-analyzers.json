@@ -482,6 +482,319 @@
       "verified_at": "2026-12-24",
       "source_repo_url": "https://code.blicky.net/yorhel/ncdu",
       "source_repo_label": "官方源码（Forgejo）"
+    },
+    {
+      "id": "qdirstat",
+      "name": "QDirStat",
+      "official_url": "https://github.com/shundhammer/qdirstat",
+      "github_url": "https://github.com/shundhammer/qdirstat",
+      "platforms": [
+        "Linux",
+        "BSD",
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0",
+      "pricing_model": "完全免费",
+      "price_summary": "免费开源，无软件付费墙。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源，无软件付费墙"
+        }
+      ],
+      "free_tier_limits": "GPLv2 免费开源；Linux 和 BSD 为主要平台，macOS 二进制由上游认可的独立维护者提供，不是主项目直接发行。手动清理可自定义执行命令，须核对选择范围；缓存报告包含路径和权限等本地信息，分享前检查。",
+      "github_stars": 2697,
+      "latest_release": "2.0.1",
+      "latest_release_date": "2026-11-23 04:40",
+      "maintenance_status": "活跃",
+      "summary": "Qt 磁盘树图，可找大文件及分析已安装软件包的空间。",
+      "features": {
+        "visualization": {
+          "value": "yes",
+          "note": "目录树、矩形树图、文件类型和大小分布。"
+        },
+        "largest": {
+          "value": "yes",
+          "note": "可发现最大文件、老文件与软件包占用。"
+        },
+        "allocated_size": {
+          "value": "yes",
+          "note": "显示逻辑大小及实际分配空间，可寻找硬链接与稀疏文件。"
+        },
+        "duplicate_detection": {
+          "value": "unknown",
+          "note": "查找硬链接不等于检测内容重复。"
+        },
+        "manual_delete": {
+          "value": "yes",
+          "note": "手动移至废纸篓或执行自定义操作；2.0.1 加入选择限制。"
+        },
+        "permissions": {
+          "value": "partial",
+          "note": "以已有权限读取目录，可由管理员运行；不绕过文件权限。"
+        },
+        "network_cloud": {
+          "value": "partial",
+          "note": "扫描系统挂载盘，或在远程服务器生成缓存快照；没有 KDE KIO 直连协议支持。"
+        },
+        "scan_report": {
+          "value": "yes",
+          "note": "可保存及读取缓存快照，2.0 格式含权限和用户组信息。"
+        },
+        "terminal": {
+          "value": "yes",
+          "note": "提供独立 Perl 缓存生成脚本和缓存读取参数。"
+        }
+      },
+      "sources": [
+        "https://github.com/shundhammer/qdirstat",
+        "https://github.com/shundhammer/qdirstat/blob/2.0.1/README.md",
+        "https://github.com/shundhammer/qdirstat/blob/2.0.1/LICENSE",
+        "https://github.com/shundhammer/qdirstat/releases/tag/2.0.1",
+        "https://github.com/jesusha123/qdirstat-macos"
+      ],
+      "verified_at": "2026-12-24",
+      "source_repo_url": "https://github.com/shundhammer/qdirstat",
+      "source_repo_label": "GitHub",
+      "archived": false,
+      "last_push_at": "2026-12-11 07:03",
+      "latest_release_date_note": "GitHub published_at 2026-11-22T20:40:21Z，已转换为 Asia/Shanghai"
+    },
+    {
+      "id": "filelight",
+      "name": "Filelight",
+      "official_url": "https://apps.kde.org/filelight/",
+      "github_url": null,
+      "platforms": [
+        "Linux",
+        "Windows"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0-or-later",
+      "pricing_model": "完全免费",
+      "price_summary": "免费开源，无软件付费墙。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源，无软件付费墙"
+        }
+      ],
+      "free_tier_limits": "免费开源，Linux 可通过软件源或 Flathub 安装。KDE 官网也列出 Windows，但当前应用页明确提供的是测试构建链接，Windows 稳定安装包来源未核实。",
+      "github_stars": null,
+      "latest_release": "26.12.0",
+      "latest_release_date": "2026-12-10",
+      "maintenance_status": "活跃",
+      "summary": "KDE 环形磁盘空间图，适合逐层浏览目录大小。",
+      "features": {
+        "visualization": {
+          "value": "yes",
+          "note": "同心环图，颜色可配置。"
+        },
+        "largest": {
+          "value": "yes",
+          "note": "查看文件和目录的大小与详情。"
+        },
+        "allocated_size": {
+          "value": "unknown",
+          "note": "未确认分开显示逻辑大小和物理占用。"
+        },
+        "duplicate_detection": {
+          "value": "unknown",
+          "note": "未确认内容哈希重复文件检测。"
+        },
+        "manual_delete": {
+          "value": "yes",
+          "note": "可由用户选中并删除文件或目录。"
+        },
+        "permissions": {
+          "value": "unknown",
+          "note": "未确认内置提权扫描。"
+        },
+        "network_cloud": {
+          "value": "partial",
+          "note": "官网支持远程盘和可移动盘，未确认各云盘服务的直接接口。"
+        },
+        "scan_report": {
+          "value": "unknown",
+          "note": "未确认保存或导出扫描报告。"
+        },
+        "terminal": {
+          "value": "unknown",
+          "note": "未确认独立命令行扫描报告功能。"
+        }
+      },
+      "sources": [
+        "https://apps.kde.org/filelight/",
+        "https://apps.kde.org/platforms/windows/",
+        "https://invent.kde.org/utilities/filelight",
+        "https://flathub.org/apps/org.kde.filelight"
+      ],
+      "verified_at": "2026-12-24",
+      "source_repo_url": "https://invent.kde.org/utilities/filelight",
+      "source_repo_label": "官方源码（KDE Invent）"
+    },
+    {
+      "id": "baobab",
+      "name": "GNOME Disk Usage Analyzer (Baobab)",
+      "official_url": "https://apps.gnome.org/Baobab/",
+      "github_url": null,
+      "platforms": [
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0-or-later",
+      "pricing_model": "完全免费",
+      "price_summary": "免费开源，无软件付费墙。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源，无软件付费墙"
+        }
+      ],
+      "free_tier_limits": "免费开源，官方 50.0 源码元数据标记 GPL-2.0+。远程连接可能需要服务器凭据，也会受网络速率限制；访问不到的目录可能不完整。",
+      "github_stars": null,
+      "latest_release": "50.0",
+      "latest_release_date": "2026-03-13",
+      "maintenance_status": "活跃",
+      "summary": "GNOME 自带生态的磁盘使用分析器，支持本地和远程目录的图形分析。",
+      "features": {
+        "visualization": {
+          "value": "yes",
+          "note": "环形图或矩形树图。"
+        },
+        "largest": {
+          "value": "yes",
+          "note": "目录树按占用大小显示各级目录。"
+        },
+        "allocated_size": {
+          "value": "partial",
+          "note": "源码读取已分配大小，缺失或为零时回退为逻辑大小；不等于独立双列展示。"
+        },
+        "duplicate_detection": {
+          "value": "unknown",
+          "note": "未确认内容哈希重复检测。"
+        },
+        "manual_delete": {
+          "value": "yes",
+          "note": "从列表手动将目录移至废纸篓。"
+        },
+        "permissions": {
+          "value": "partial",
+          "note": "不可读目录会产生扫描错误，不代表已扫描全部磁盘。"
+        },
+        "network_cloud": {
+          "value": "yes",
+          "note": "支持连接远程目录和桌面在线账户；直连云服务接口未确认。"
+        },
+        "scan_report": {
+          "value": "unknown",
+          "note": "未确认结构化扫描结果导出。"
+        },
+        "terminal": {
+          "value": "unknown",
+          "note": "未确认独立终端报告工具。"
+        }
+      },
+      "sources": [
+        "https://apps.gnome.org/Baobab/",
+        "https://help.gnome.org/baobab/",
+        "https://help.gnome.org/baobab/scan-remote.html",
+        "https://download.gnome.org/sources/baobab/50/baobab-50.0.tar.xz",
+        "https://flathub.org/apps/org.gnome.baobab"
+      ],
+      "verified_at": "2026-12-24",
+      "source_repo_url": "https://gitlab.gnome.org/GNOME/baobab",
+      "source_repo_label": "官方源码（GNOME GitLab）"
+    },
+    {
+      "id": "dua-cli",
+      "name": "dua-cli",
+      "official_url": "https://github.com/Byron/dua-cli",
+      "github_url": "https://github.com/Byron/dua-cli",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "price_summary": "免费开源，无软件付费墙。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源，无软件付费墙"
+        }
+      ],
+      "free_tier_limits": "免费开源，Windows、macOS 和 Linux 有安装渠道。3.2.0 可发现开发缓存候选，默认不自动删除；永久删除与废纸篓按键可禁用。目录统计与真正可释放大小可能不同，APFS 部分共享块不去重。",
+      "github_stars": 6605,
+      "latest_release": "3.2.0",
+      "latest_release_date": "2026-12-13 23:39",
+      "maintenance_status": "活跃",
+      "summary": "并行磁盘扫描命令行程序，可交互定位大目录、输出火焰图和清理候选。",
+      "features": {
+        "visualization": {
+          "value": "partial",
+          "note": "可生成 SVG 火焰图，交互主体为终端而非图形浏览器。"
+        },
+        "largest": {
+          "value": "yes",
+          "note": "并行扫描、按大小排序、逐层浏览目录。"
+        },
+        "allocated_size": {
+          "value": "yes",
+          "note": "区分逻辑大小；macOS 可选完全共享 APFS 克隆去重，部分共享块不去重。"
+        },
+        "duplicate_detection": {
+          "value": "no",
+          "note": "APFS 克隆占用计算不是内容哈希重复检测。"
+        },
+        "manual_delete": {
+          "value": "yes",
+          "note": "可手动删除，清理候选模式不会自动删除。"
+        },
+        "permissions": {
+          "value": "partial",
+          "note": "继承运行账户权限，未确认应用内提权。"
+        },
+        "network_cloud": {
+          "value": "partial",
+          "note": "扫描已挂载目录或在服务器终端运行，未确认直连云盘。"
+        },
+        "scan_report": {
+          "value": "yes",
+          "note": "可输出文本树与 SVG 火焰图；清理候选模式不支持快照导入或导出。"
+        },
+        "terminal": {
+          "value": "yes",
+          "note": "交互终端和非交互命令行报告，支持排除模式。"
+        }
+      },
+      "sources": [
+        "https://github.com/Byron/dua-cli",
+        "https://github.com/Byron/dua-cli/blob/v3.2.0/README.md",
+        "https://github.com/Byron/dua-cli/blob/v3.2.0/LICENSE",
+        "https://github.com/Byron/dua-cli/releases/tag/v3.2.0"
+      ],
+      "verified_at": "2026-12-24",
+      "source_repo_url": "https://github.com/Byron/dua-cli",
+      "source_repo_label": "GitHub",
+      "archived": false,
+      "last_push_at": "2026-12-14 21:52",
+      "latest_release_date_note": "GitHub published_at 2026-12-13T15:39:26Z，已转换为 Asia/Shanghai"
     }
   ]
 }
