@@ -344,6 +344,97 @@
       "verified_at": "2026-12-25"
     },
     {
+      "id": "calibre-web-automated",
+      "name": "Calibre-Web Automated",
+      "official_url": "https://github.com/crocodilestick/Calibre-Web-Automated",
+      "github_url": "https://github.com/crocodilestick/Calibre-Web-Automated",
+      "license": "GPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Linux (Docker)",
+        "Windows (Docker Desktop)",
+        "macOS (Docker Desktop)",
+        "Web"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Calibre-Web 的独立自建分支，自动导入与转换、元数据回写和特定阅读器进度同步。",
+      "price_summary": "GPLv3 开源自建免费；自备服务器、存储与可选外部服务。",
+      "free_tier_limits": "v4.0.8。投递目录会移除已处理文件；切勿把唯一原件目录映射为投递目录。先复制完整样本，分开配置、投递及书库三个互不嵌套的目录。默认处理原件保存在 /config/processed_books，可关闭，不等于独立全量备份。试迁移应先备份完整书库与配置，不让两套服务同时写同一库；不要直接将下载中的文件写入投递目录。Docker 自建，可自动创建 Calibre metadata.db 或复用现有书库；每实例仅一个库，多个库时自动选择最大者，检查实际路径。自动转换默认开启、目标 EPUB 可调整或关闭，支持 MOBI/AZW3/KEPUB/PDF 等目标；自动元数据与封面回写可修改书籍文件，重复检测/删除须检查。浏览器多格式阅读、OPDS 与独立客户端不同；KOReader 插件进度经 CWA 阅读状态到 Kobo，不能推断普遍双向进度或跨客户端批注。NFS/SMB 网络共享模式关闭 SQLite WAL 并改轮询；Docker Desktop 挂载事件可能不可靠。自建数据与可选在线元数据、SMTP、OAuth/OIDC 分开，首次登录更改默认管理员密码。",
+      "prices": [
+        {
+          "plan": "Calibre-Web Automated",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费；自建服务器与可选服务另行配置。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Docker 自建，可创建或使用现有 Calibre 库。"
+        },
+        "web_reader": {
+          "value": "yes",
+          "note": "继承 Calibre-Web 多格式浏览器阅读。"
+        },
+        "ebook_pdf": {
+          "value": "partial",
+          "note": "电子书多格式导入及 PDF 转换目标，格式读取依实际渲染支持。"
+        },
+        "comics": {
+          "value": "partial",
+          "note": "CBZ/CBR 等列入导入格式，不保证每个格式可直接网页阅读。"
+        },
+        "audiobook": {
+          "value": "unknown",
+          "note": "专用有声书播放进度未核实。"
+        },
+        "podcast": {
+          "value": "unknown",
+          "note": "未核实专用播客订阅管理。"
+        },
+        "opds": {
+          "value": "yes",
+          "note": "继承 OPDS 书库目录，阅读客户端独立。"
+        },
+        "device_progress": {
+          "value": "partial",
+          "note": "KOReader 插件进度经 CWA 阅读状态到 Kobo；不等于全部客户端与标注同步。"
+        },
+        "multi_user": {
+          "value": "yes",
+          "note": "按用户权限、可选 OAuth/OIDC。"
+        },
+        "metadata": {
+          "value": "yes",
+          "note": "自动元数据与封面回写，可选外部来源。"
+        },
+        "conversion": {
+          "value": "yes",
+          "note": "自动转换默认开，目标可选；处理可能移除投递文件或替换库内文件。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "独立原件备份；自建及可选元数据、邮件、OAuth 外联分开。"
+        }
+      },
+      "sources": [
+        "https://github.com/crocodilestick/Calibre-Web-Automated/blob/v4.0.8/README.md",
+        "https://github.com/crocodilestick/Calibre-Web-Automated/blob/v4.0.8/docker-compose.yml#L307-L316",
+        "https://github.com/crocodilestick/Calibre-Web-Automated/blob/v4.0.8/LICENSE",
+        "https://github.com/crocodilestick/Calibre-Web-Automated/releases/tag/v4.0.8",
+        "https://manual.calibre-ebook.com/faq.html"
+      ],
+      "github_stars": 6817,
+      "latest_release": "4.0.8",
+      "latest_release_date": "2026-09-28 23:26",
+      "latest_release_date_note": "GitHub 发布 2026-09-28T15:26:25Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
       "id": "audiobookshelf",
       "name": "Audiobookshelf",
       "official_url": "https://audiobookshelf.org/",
