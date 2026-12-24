@@ -33,6 +33,15 @@ for (const protocolVersion of ['2026-07-28', '2025-11-25']) {
           name: 'Wise', url: 'https://compare.sangmu.me/p/cross-border-transfers/wise/',
         }] });
       }
+      for (const [query, lang, id] of [['WinDirStat 有收录嘛？', 'zh', 'windirstat'], ['Is ncdu listed?', 'en', 'ncdu']] as const) {
+        const both = await client.callTool({ name: 'search_software', arguments: { query, lang, limit: 2 } });
+        expect(both.isError).not.toBe(true);
+        const links = (both.structuredContent as { results: { url: string }[] }).results.map(row => row.url);
+        expect(links).toHaveLength(2);
+        expect(new Set(links)).toEqual(new Set(['disk-space-analyzers', 'cleaners'].map(category => `https://compare.sangmu.me/p/${category}/${id}/`)));
+        const one = await client.callTool({ name: 'search_software', arguments: { query, lang, limit: 1 } });
+        expect(one.structuredContent).toMatchObject({ results: [{ url: links[0] }] });
+      }
       const chinese = await client.callTool({ name: 'search_software', arguments: { query: '网站统计', limit: 2 } });
       expect(chinese.structuredContent).toMatchObject({ results: [{ category: '网站统计' }, { category: '网站统计' }] });
       for (const [query, lang, category] of [

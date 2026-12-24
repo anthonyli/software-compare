@@ -9,6 +9,7 @@ function contentFallback(text: string): string {
 
 /** Category display names, keyed by slug. */
 export const categoryNames: Record<string, { zh: string; en: string }> = {
+  "disk-space-analyzers": { zh: "磁盘空间分析", en: "Disk space analyzers" },
   "mac-keep-awake": { zh: "Mac 防休眠", en: "Mac keep-awake tools" },
   "mac-window-layouts": { zh: "Mac 窗口布局", en: "Mac window layouts" },
   "mac-display-controls": { zh: "Mac 显示器控制", en: "Mac display controls" },

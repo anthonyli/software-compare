@@ -121,3 +121,22 @@ test('name-first Chinese inclusion questions accept the spoken particle 嘛', ()
   assert.deepEqual(searchCatalog(prepareSearchIndex([wise, { name: 'Wise', id: 'other-wise' }]), 'Wise 有收录嘛？'), []);
   assert.deepEqual(searchCatalog(index, 'Wise 有收录嘛？', 0), []);
 });
+
+test('explicit inclusion questions accept cross-listed rows for one normalized product ID only', () => {
+  const first = { id: 'windirstat', name: 'WinDirStat', href: '/p/disk-space-analyzers/windirstat/' };
+  const second = { id: 'ＷＩＮＤＩＲＳＴＡＴ', name: 'WinDirStat', href: '/p/cleaners/windirstat/' };
+  const rows = [first, second];
+  const exact = prepareSearchIndex(rows);
+  const queries = ['WinDirStat 有收录嘛？', '有收录 WinDirStat 吗？', 'Is WinDirStat listed?', 'Does the catalog include WinDirStat?'];
+  for (const q of queries) {
+    assert.deepEqual(searchCatalog(exact, q), rows, q);
+    assert.deepEqual(searchCatalog(exact, q, 1), [first], q);
+    assert.deepEqual(searchCatalog(exact, q, 0), [], q);
+    assert.deepEqual(searchCatalog(prepareSearchIndex([...rows, {name:'WinDirStat', id:'different-id'}]), q), [], q);
+    assert.deepEqual(searchCatalog(prepareSearchIndex([...rows, {name:'WinDirStat'}]), q), [], q);
+    assert.deepEqual(searchCatalog(prepareSearchIndex([{name:'WinDirStat'}, {name:'WinDirStat'}]), q), [], q);
+  }
+  assert.deepEqual(searchCatalog(exact, 'Windirsta 有收录嘛？'), []);
+  assert.deepEqual(searchCatalog(exact, 'Is WinDirStat listed for Linux?'), []);
+  assert.deepEqual(searchCatalog(exact, 'WinDirStat'), rows);
+});

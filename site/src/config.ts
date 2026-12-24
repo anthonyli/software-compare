@@ -37,7 +37,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "system",
     name: "系统工具",
-    slugs: ["cleaners", "mac-utilities", "app-store-account-tools", "mac-display-controls", "mac-window-layouts", "mac-keep-awake"],
+    slugs: ["cleaners", "disk-space-analyzers", "mac-utilities", "app-store-account-tools", "mac-display-controls", "mac-window-layouts", "mac-keep-awake"],
   },
   {
     id: "security",
@@ -144,6 +144,7 @@ export const categoryMonograms: Record<string, string> = {
   "downloaders": "下",
   "file-sync": "同",
   "file-backup": "备",
+  "disk-space-analyzers": "盘",
   "cleaners": "清",
   "mac-utilities": "用",
   "app-store-account-tools": "账",
@@ -231,6 +232,7 @@ export const categoryTints: Record<string, string> = {
   "downloaders": "#E5F4FF",
   "file-sync": "#E7F8EE",
   "file-backup": "#E8F2F7",
+  "disk-space-analyzers": "#E6EDF6",
   "cleaners": "#FFE8D8",
   "mac-utilities": "#E9EEF8",
   "app-store-account-tools": "#F0EDF9",
