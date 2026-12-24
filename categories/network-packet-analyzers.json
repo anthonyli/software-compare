@@ -241,6 +241,158 @@
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": null
+    },
+    {
+      "id": "networkminer",
+      "name": "NetworkMiner",
+      "official_url": "https://www.netresec.com/?page=NetworkMiner",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "免费版 GPL-2.0；Professional 商业授权",
+      "pricing_model": "免费增值",
+      "summary": "侧重授权网络取证与故障排查的桌面图形工具，整理捕获文件中的主机、会话和协议相关信息。",
+      "price_summary": "免费版可免费使用；Professional 单人 US$1,300/三年，企业永久授权 US$6,500，含第一年更新与支持，后续可选 US$1,300/年。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费版源码按 GPLv2 发布；Pro 不等同开源免费版。"
+        },
+        {
+          "plan": "Professional 单人三年授权",
+          "price": "1300",
+          "currency": "USD",
+          "period": null,
+          "note": "定价为三年合计，登记单个员工；授权到期软件不再启动。"
+        },
+        {
+          "plan": "Professional 企业永久授权",
+          "price": "6500",
+          "currency": "USD",
+          "period": "once",
+          "note": "组织内员工数量不限，包含一年更新与支持；企业授权才提供命令行工具。"
+        },
+        {
+          "plan": "企业后续更新与支持",
+          "price": "1300",
+          "currency": "USD",
+          "period": "year",
+          "note": "第二年起可选；不续费仍可使用已获授权的版本，但不获新版本。服务从上一期结束时起算。"
+        }
+      ],
+      "free_tier_limits": "免费版支持 PCAP 与 ETL 文件；原生 PCAPng 解析、结构化导出和高级分析属于 Professional，命令行仅企业授权。主要支持 Windows；Linux 通过 Mono 运行，实时采集仅支持接收 PCAP-over-IP，不等同直接采集网卡。macOS 的 Mono 支持有限，不列作当前可靠平台。官方说明分析数据保存在终端本地；可选在线查询和外部资源另计，不承诺全功能离线。加密流量不能仅凭捕获文件自动解密。只分析自有或获授权数据，谨慎处理含个人信息或不可信文件的捕获记录。税费未确认。",
+      "github_stars": null,
+      "latest_release": "3.2",
+      "latest_release_date": "2026-10-07",
+      "maintenance_status": "活跃",
+      "features": {
+        "live_capture": {
+          "value": "partial",
+          "note": "Windows 支持网络接口采集；Linux Mono 仅通过 PCAP-over-IP 接收实时数据。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "免费版解析 PCAP、ETL；原生 PCAPng 解析需 Professional。"
+        },
+        "capture_filter": {
+          "value": "unknown",
+          "note": "官方对比列有 Pro CIDR 分析过滤；未确认这是采集前的数据包过滤。"
+        },
+        "protocols": {
+          "value": "yes",
+          "note": "免费版具备多种网络协议解析；高级分析与自定义协议映射属于 Pro。"
+        },
+        "gui": {
+          "value": "yes",
+          "note": "免费版与 Professional 都有桌面图形界面。"
+        },
+        "cli": {
+          "value": "partial",
+          "note": "Professional 企业永久授权包含独立命令行应用；免费和单人授权不包含。"
+        }
+      },
+      "sources": [
+        "https://www.netresec.com/?page=NetworkMiner",
+        "https://www.netresec.com/?page=NetworkMinerSourceCode",
+        "https://www.netresec.com/?page=BuyNetworkMiner",
+        "https://www.netresec.com/?page=UpdatesAndSupport"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "arkime",
+      "name": "Arkime",
+      "official_url": "https://arkime.com/",
+      "github_url": "https://github.com/arkime/arkime",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "FreeBSD",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "面向获授权网络的自部署数据包捕获与索引平台，以 Web 界面检索会话和相关数据包。",
+      "price_summary": "Apache-2.0 开源软件免费；采集服务器、PCAP 存储和 OpenSearch/Elasticsearch 索引资源由部署者承担。",
+      "prices": [
+        {
+          "plan": "自部署软件",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "无 Arkime 软件订阅费；服务器、存储、搜索数据库及外部数据源可能有费用。"
+        }
+      ],
+      "free_tier_limits": "评估稳定版 6.9.3，支持 PCAP 文件，原生 PCAPng 属于 7.x 功能而非本版。Linux 有官方预编译包与容器；macOS 有官方 Homebrew tap 但官方未验证生产部署，FreeBSD 支持以对应版本文档为准；Web 是查看端而非独立捕获客户端。完整索引部署需要 OpenSearch 或 Elasticsearch，自备计算和磁盘，保留时间取决于容量及策略。配置身份验证与权限，限制捕获范围、索引和保留期限；仅处理自有或获授权数据。第三方组件与外部查询有独立许可和隐私边界。",
+      "github_stars": 7622,
+      "latest_release": "v6.9.3",
+      "latest_release_date": "2026-12-10 22:51",
+      "latest_release_date_note": "GitHub published_at 2026-12-10T14:51:45Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "live_capture": {
+          "value": "yes",
+          "note": "采集服务读取获授权的网络接口，具体支持取决于主机系统与捕获能力。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "稳定 6.9.3 支持已有 PCAP 文件的导入与分析；不含 7.x 原生 PCAPng。"
+        },
+        "capture_filter": {
+          "value": "yes",
+          "note": "官方配置支持采集过滤；与后续会话查询或存储保留策略不同。"
+        },
+        "protocols": {
+          "value": "yes",
+          "note": "采集端解析协议并建立会话元数据索引；不是单机通用协议解码器的逐项替代。"
+        },
+        "gui": {
+          "value": "yes",
+          "note": "内置 Web Viewer 检索会话和包详情。"
+        },
+        "cli": {
+          "value": "yes",
+          "note": "独立采集命令行程序可处理实时接口与历史 PCAP；完整检索界面为 Web Viewer。"
+        }
+      },
+      "sources": [
+        "https://github.com/arkime/arkime/releases/tag/v6.9.3",
+        "https://github.com/arkime/arkime/blob/v6.9.3/README.md",
+        "https://github.com/arkime/arkime/blob/v6.9.3/LICENSE",
+        "https://arkime.com/faq",
+        "https://arkime.com/settings",
+        "https://arkime.com/architecture"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
     }
   ]
 }
