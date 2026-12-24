@@ -1,0 +1,689 @@
+{
+  "category_slug": "uptime-monitoring",
+  "category_name_zh": "站点可用性监控与状态页",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "可用性探针反映特定探测位置、周期和规则，不等于实际访客访问统计或真实用户体验；HTTP 成功也不代表登录、结账等多步操作成功。主动探测、后台任务推送心跳、证书/域名到期和用户状态页是不同能力。比较云端免费计划、自己部署的探针与服务器成本；不要向外部探针发送敏感凭据，公开状态页只展示适合对外的信息。",
+  "features": [
+    {
+      "key": "http",
+      "label": "HTTP(S) 可用性"
+    },
+    {
+      "key": "network",
+      "label": "TCP / Ping / DNS"
+    },
+    {
+      "key": "assertions",
+      "label": "内容与响应断言"
+    },
+    {
+      "key": "heartbeat",
+      "label": "定时任务心跳"
+    },
+    {
+      "key": "ssl_expiry",
+      "label": "SSL 证书到期"
+    },
+    {
+      "key": "domain_expiry",
+      "label": "域名到期"
+    },
+    {
+      "key": "multi_region",
+      "label": "多区域探针"
+    },
+    {
+      "key": "alerts",
+      "label": "告警通知"
+    },
+    {
+      "key": "status_page",
+      "label": "公共状态页"
+    },
+    {
+      "key": "page_subscribers",
+      "label": "状态页订阅"
+    },
+    {
+      "key": "custom_domain",
+      "label": "状态页自定义域名"
+    },
+    {
+      "key": "self_host",
+      "label": "自建管理端"
+    },
+    {
+      "key": "browser_check",
+      "label": "真实浏览器流程测试"
+    },
+    {
+      "key": "api",
+      "label": "官方管理 API"
+    }
+  ],
+  "products": [
+    {
+      "id": "uptime-kuma",
+      "name": "Uptime Kuma",
+      "official_url": "https://github.com/louislam/uptime-kuma",
+      "github_url": "https://github.com/louislam/uptime-kuma",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "Docker"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "自托管可用性监控与公共状态页，支持多种主动探测、任务心跳和大量通知渠道。",
+      "price_summary": "MIT 开源软件免费，可商用；服务器、网络、外部通知渠道与运维自备。",
+      "free_tier_limits": "以稳定版 2.5.13 为准，v3 预发布不作为稳定功能。官方 README 支持 HTTP(S)、TCP、关键词、JSON 查询、WebSocket、Ping、DNS、Push、容器等，介绍 20 秒检查间隔（界面允许更短值但有警告，不是承诺固定性能），90+ 通知服务，多公共状态页和域名映射。证书和域名到期提醒依检查类型与目标，域名后缀可能不支持；不将 HTTP 可访问等同 SSL 到期监测。公共状态页缓存约 5 分钟，不如控制面及时；不确认访客自助订阅功能。每个自建实例从其部署网络探测，不自动获得多区域 SaaS 网络；内部服务可由同网络部署探针检查。运行环境、数据备份、通知费用和探针高可用自理。Node.js 非容器安装要求 >=20.4。",
+      "prices": [
+        {
+          "plan": "Open Source",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MIT，自建资源及外部服务自理。"
+        }
+      ],
+      "features": {
+        "http": {
+          "value": "yes",
+          "note": "HTTP(S) 可用性。"
+        },
+        "network": {
+          "value": "yes",
+          "note": "TCP、Ping、DNS 等。"
+        },
+        "assertions": {
+          "value": "yes",
+          "note": "关键词与 JSON 查询。"
+        },
+        "heartbeat": {
+          "value": "yes",
+          "note": "Push 监控。"
+        },
+        "ssl_expiry": {
+          "value": "yes",
+          "note": "证书有效期选项。"
+        },
+        "domain_expiry": {
+          "value": "partial",
+          "note": "域名到期选项，部分后缀不支持。"
+        },
+        "multi_region": {
+          "value": "partial",
+          "note": "自行部署不同位置，单实例非托管多地点。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "Telegram、Slack、Discord、SMTP 等。"
+        },
+        "status_page": {
+          "value": "yes",
+          "note": "多个公开状态页，缓存约 5 分钟。"
+        },
+        "page_subscribers": {
+          "value": "unknown",
+          "note": "稳定版访客自助订阅未确认。"
+        },
+        "custom_domain": {
+          "value": "yes",
+          "note": "状态页按域名映射。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "MIT 完整自建。"
+        },
+        "browser_check": {
+          "value": "unknown",
+          "note": "稳定版可复用多步浏览器脚本未核实。"
+        },
+        "api": {
+          "value": "partial",
+          "note": "监控指标与 Push 入口；不等同完整稳定管理 REST API。"
+        }
+      },
+      "sources": [
+        "https://github.com/louislam/uptime-kuma",
+        "https://github.com/louislam/uptime-kuma/releases/tag/2.5.13",
+        "https://github.com/louislam/uptime-kuma/blob/2.5.13/README.md",
+        "https://github.com/louislam/uptime-kuma/blob/2.5.13/src/pages/EditMonitor.vue",
+        "https://github.com/louislam/uptime-kuma/wiki/Status-Page",
+        "https://github.com/louislam/uptime-kuma/issues/6944"
+      ],
+      "github_stars": 95895,
+      "latest_release": "2.5.13",
+      "latest_release_date": "2026-12-01 14:39",
+      "latest_release_date_note": "GitHub 发布 2026-12-01T06:39:09Z。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "uptimerobot",
+      "name": "UptimeRobot",
+      "official_url": "https://uptimerobot.com/",
+      "github_url": null,
+      "license": "Proprietary",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向个人和商业网站的托管可用性检查，提供告警、状态页及按方案增加的证书和 API 监控。",
+      "price_summary": "Free 50 监控项；Solo US$144/年起（10 项）、Team US$468/年、Scale US$948/年起。",
+      "free_tier_limits": "Free 免费且允许商业使用（公平使用），无需信用卡：50 个监控项、5 分钟间隔，HTTP(S)、关键词、Ping、端口，5 个集成、邮件/移动推送、1 个基础状态页、3 个月数据保留。免费重试从同区域其他数据中心确认故障，不等同付费指定多区域。当前官网定价页最小 Solo 年付 US$144（10 项 + 1 第三方服务监控，注意比 Free 项数少），60 秒间隔、3 页/自定义域名、12 个月数据；按监控量选档。Team US$468/年，100 项 + 20 第三方监控、30 秒、3 登录席位、100 状态页、白标及订阅通知，24 个月保留；Scale US$948/年起，200 项 + 40 第三方、15 秒、5 席、无限状态页。SSL/域名到期、带认证 JSON API、DNS、UDP、心跳、指定多区域等需付费；SMS/语音积分可单独购买，不把不限邮件等同不限 SMS。价格与套餐可变化，以当前官网实际档位为准；不同官方营销页面旧价格不作为本行实际价格。监控请求来自托管服务，私有网络主动探针能力未确认；心跳由目标向服务发送。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "50 项、5 分钟、公用状态页 1 个。"
+        },
+        {
+          "plan": "Solo",
+          "price": "144",
+          "currency": "USD",
+          "period": "year",
+          "note": "起价，10 监控项、60 秒。"
+        },
+        {
+          "plan": "Team",
+          "price": "468",
+          "currency": "USD",
+          "period": "year",
+          "note": "100 监控项、30 秒、3 登录席位。"
+        },
+        {
+          "plan": "Scale",
+          "price": "948",
+          "currency": "USD",
+          "period": "year",
+          "note": "起价，200 监控项、15 秒。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "自定义量与 SLA。"
+        }
+      ],
+      "features": {
+        "http": {
+          "value": "yes",
+          "note": "Free HTTP(S)，不含到期预警。"
+        },
+        "network": {
+          "value": "partial",
+          "note": "Ping/端口免费，DNS/UDP 付费。"
+        },
+        "assertions": {
+          "value": "partial",
+          "note": "关键词免费；JSON/带认证 API 付费。"
+        },
+        "heartbeat": {
+          "value": "paid",
+          "note": "Solo 起心跳。"
+        },
+        "ssl_expiry": {
+          "value": "paid",
+          "note": "Solo 起 SSL 到期。"
+        },
+        "domain_expiry": {
+          "value": "paid",
+          "note": "Solo 起域名到期。"
+        },
+        "multi_region": {
+          "value": "paid",
+          "note": "付费最多 4 区域，免费同区域复查。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "免费邮件/移动推送；其他渠道及积分另计。"
+        },
+        "status_page": {
+          "value": "yes",
+          "note": "Free 1 个基础公共状态页。"
+        },
+        "page_subscribers": {
+          "value": "paid",
+          "note": "Team 才含订阅通知。"
+        },
+        "custom_domain": {
+          "value": "paid",
+          "note": "Solo 起自定义域名。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "托管服务，未提供完整自建。"
+        },
+        "browser_check": {
+          "value": "unknown",
+          "note": "多步真实浏览器脚本未确认。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "官方 API，实际权限和配额按套餐。"
+        }
+      },
+      "sources": [
+        "https://uptimerobot.com/pricing/",
+        "https://uptimerobot.com/free-uptime-monitoring/",
+        "https://uptimerobot.com/availability-monitoring/",
+        "https://uptimerobot.com/advanced-features/",
+        "https://uptimerobot.com/status-page/",
+        "https://help.uptimerobot.com/en/articles/11604710-who-should-use-uptimerobot-s-free-plan",
+        "https://uptimerobot.com/api/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "better-stack-uptime",
+      "name": "Better Stack Uptime",
+      "official_url": "https://betterstack.com/uptime",
+      "github_url": null,
+      "license": "Proprietary",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "托管监控、定时任务心跳、状态页、值班告警及按用量计费的真实浏览器交易测试。",
+      "price_summary": "个人免费 10 monitors、10 heartbeats、1 状态页；Responder US$34/月/席（年付月均 US$29）；额外监控按资源包。",
+      "free_tier_limits": "官方免费价定位个人项目，无需信用卡，10 个主动监控、10 个心跳、3 分钟检查、1 个状态页、Slack/邮件告警；商业 Free 资格未确认。Responder 每席月付 US$34 或年付月均 US$29（按展示价约 US$348/年），含电话/SMS 和值班。额外 50 monitors 月付 US$25 或年付月均 US$21（约 US$252/年），付费可 30 秒检查；额外 10 heartbeats 月付 US$20 或年付月均 US$17（约 US$204/年）。额外状态页 US$15/月或年付月均 US$12；自定义 CSS/JS 同价按页，白标去页脚 US$250/月/页，密码保护 US$50/月/页，IP 限制/SSO US$250/月/页，1,000 订阅者含额度，额外 1,000 人 US$40/月；这些附加项非一体免费。托管 Playwright 交易检查 US$1/100 分钟，每次至少按 30 秒计费，区别普通 HTTP 检查。直接按官网展示月均估算年价，最终账单以订单为准；日志、追踪、RUM 与服务器产品另计。监测从服务端位置执行，可能记录错误截图/响应；私有主动探针、自建完整监控端未确认。",
+      "prices": [
+        {
+          "plan": "Personal Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "10 monitors、10 heartbeats、1 状态页、3 分钟检查。"
+        },
+        {
+          "plan": "Responder",
+          "price": "34",
+          "currency": "USD",
+          "period": "month",
+          "note": "每席月付；年付月均 US$29（约 US$348/年）。"
+        },
+        {
+          "plan": "Extra 50 monitors",
+          "price": "25",
+          "currency": "USD",
+          "period": "month",
+          "note": "每包月付；年付月均 US$21（约 US$252/年）。"
+        },
+        {
+          "plan": "Extra 10 heartbeats",
+          "price": "20",
+          "currency": "USD",
+          "period": "month",
+          "note": "每包月付；年付月均 US$17（约 US$204/年）。"
+        },
+        {
+          "plan": "Extra status page",
+          "price": "15",
+          "currency": "USD",
+          "period": "month",
+          "note": "每页月付；年付月均 US$12，品牌及权限另计。"
+        },
+        {
+          "plan": "Playwright",
+          "price": "按量",
+          "currency": null,
+          "period": null,
+          "note": "US$1/100 分钟，每次最少 30 秒。"
+        }
+      ],
+      "features": {
+        "http": {
+          "value": "yes",
+          "note": "HTTP(S) 托管监控。"
+        },
+        "network": {
+          "value": "yes",
+          "note": "TCP/UDP、Ping、DNS 等；免费类型范围依套餐。"
+        },
+        "assertions": {
+          "value": "yes",
+          "note": "HTTP 关键词与错误响应。"
+        },
+        "heartbeat": {
+          "value": "yes",
+          "note": "10 个免费心跳，额外包付费。"
+        },
+        "ssl_expiry": {
+          "value": "yes",
+          "note": "SSL 监控，免费到期功能范围未单列。"
+        },
+        "domain_expiry": {
+          "value": "yes",
+          "note": "TLD 到期监控，免费范围未单列。"
+        },
+        "multi_region": {
+          "value": "yes",
+          "note": "多位置/地理检查，免费区域限制需确认。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "免费 Slack/邮件，付费电话/SMS 及值班。"
+        },
+        "status_page": {
+          "value": "yes",
+          "note": "1 免费状态页，额外按页。"
+        },
+        "page_subscribers": {
+          "value": "yes",
+          "note": "官网列 1,000 订阅者含额度。"
+        },
+        "custom_domain": {
+          "value": "yes",
+          "note": "支持自定义子域名。"
+        },
+        "self_host": {
+          "value": "unknown",
+          "note": "完整自建管理端未确认。"
+        },
+        "browser_check": {
+          "value": "paid",
+          "note": "托管 Playwright 按分钟收费、每次最少 30 秒。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "REST API、Terraform 等。"
+        }
+      },
+      "sources": [
+        "https://betterstack.com/uptime",
+        "https://betterstack.com/pricing",
+        "https://betterstack.com/docs/uptime/monitoring-start/",
+        "https://betterstack.com/docs/uptime/api/",
+        "https://betterstack.com/community/comparisons/free-status-page-tools/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "openstatus",
+      "name": "OpenStatus",
+      "official_url": "https://www.openstatus.dev/",
+      "github_url": "https://github.com/openstatusHQ/openstatus",
+      "license": "AGPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "Docker",
+        "Kubernetes"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "开源状态页、故障响应与多地域监测平台，可使用 SaaS 或自行部署管理端和探针。",
+      "price_summary": "Hobby 免费；Starter US$300/年、Pro US$1,000/年、Scale US$5,000/年；AGPL 自建另备资源。",
+      "free_tier_limits": "托管 Hobby 每工作区 1 个任意类型监控（心跳也占唯一名额，第二个会被拒绝），10/30/60 分钟间隔（心跳独立周期），6 个区域可选，滚动每月 30 次手动模拟检查、1 通知渠道、1 成员、1 状态页/3 组件；无需信用卡，响应日志保留 14 日但 Logs/API 读取需付费，免费无历史可用性及状态页订阅/自定义域名等。Starter US$30/月或 US$300/年，20 项、最快 1 分钟、6/27 区域、3 个月保留、1 页/20 组件；Pro US$100/月或 US$1,000/年，50 项、30 秒、27 区域、12 个月、5 页/50 组件、私有位置与 OTLP 导出；Scale US$500/月或 US$5,000/年，50 项、30 秒、24 个月、10 页/500 组件；付费团队成员不限，额外 10 项 US$15/月、额外页 US$20/月，年付附加项为月价 10 倍。Starter 14 天试用无需卡，未加卡回到 Hobby。自建完整栈 AGPL，LibSQL/Tinybird 可本地，另自备独立私有探针、定时调度与 Resend（邮件）；无托管公共探针，默认 Compose 的面板测试可能走 OpenStatus Cloud，需独立 checker 才能自控测试路径。邮件发送域有限制，自建并不等于无外连。轻量状态页独立部署不含探针/完整 API；自建 IP 限制需反代正确覆盖来源头，不能直接信任客户端头。",
+      "prices": [
+        {
+          "plan": "Self-host",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "AGPL 软件，自备管理栈、探针与服务。"
+        },
+        {
+          "plan": "Hobby",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "1 监控项，最快 10 分钟，1 页 3 组件。"
+        },
+        {
+          "plan": "Starter",
+          "price": "300",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付；月付 US$30，20 项、最快 1 分钟。"
+        },
+        {
+          "plan": "Pro",
+          "price": "1000",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付；月付 US$100，50 项、30 秒。"
+        },
+        {
+          "plan": "Scale",
+          "price": "5000",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付；月付 US$500，50 项、更多状态页和保留。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "更大配额与 SLA。"
+        }
+      ],
+      "features": {
+        "http": {
+          "value": "yes",
+          "note": "HTTP，Hobby 共享唯一监控名额。"
+        },
+        "network": {
+          "value": "yes",
+          "note": "TCP/DNS/ICMP/gRPC。"
+        },
+        "assertions": {
+          "value": "yes",
+          "note": "HTTP 状态、响应头和内容断言。"
+        },
+        "heartbeat": {
+          "value": "yes",
+          "note": "心跳占 Hobby 唯一监控名额。"
+        },
+        "ssl_expiry": {
+          "value": "unknown",
+          "note": "自动独立证书到期告警未确认。"
+        },
+        "domain_expiry": {
+          "value": "unknown",
+          "note": "独立域名到期功能未确认。"
+        },
+        "multi_region": {
+          "value": "yes",
+          "note": "Hobby 6 区域，付费 27；自建自备探针。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "Hobby 1 通道，付费更多。"
+        },
+        "status_page": {
+          "value": "yes",
+          "note": "Hobby 1 页/3 组件。"
+        },
+        "page_subscribers": {
+          "value": "paid",
+          "note": "Hobby 不含订阅者，Starter 起。"
+        },
+        "custom_domain": {
+          "value": "paid",
+          "note": "托管 Starter 起；自建自行配置。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "完整管理端可自建，探针需自行部署。"
+        },
+        "browser_check": {
+          "value": "unknown",
+          "note": "手动 synthetic check 不视为完整浏览器脚本。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "官方 API/CLI/MCP，按工作区权限。"
+        }
+      },
+      "sources": [
+        "https://www.openstatus.dev/",
+        "https://www.openstatus.dev/pricing",
+        "https://github.com/openstatusHQ/openstatus",
+        "https://www.openstatus.dev/docs/reference/plan-limits",
+        "https://www.openstatus.dev/docs/guides/self-hosting-openstatus",
+        "https://www.openstatus.dev/docs",
+        "https://www.openstatus.dev/docs/reference/heartbeat-monitor"
+      ],
+      "github_stars": 9330,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "statuscake",
+      "name": "StatusCake",
+      "official_url": "https://www.statuscake.com/",
+      "github_url": null,
+      "license": "Proprietary",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "托管网站可用性、SSL、域名、页面速度与心跳监控，独立 StatusCake Pages 用于状态沟通。",
+      "price_summary": "监控 Free 免费；Superior 官网页价自 US$20.41/月、Business US$66.66/月起；独立 Pages 另收费。",
+      "free_tier_limits": "监控 Free 面向个人/小企业，10 个 uptime、5 分钟，1 个页面速度/24 小时、1 个域名/7 日、1 个 SSL/24 小时；官方推送监控文档称 Free 也支持用心跳监测内网任务。付费 7 天试用无需信用卡。Superior 官网显示自 US$20.41/月，100 项/1 分钟、15 速度/15 分钟、50 域名/7 日、50 SSL/30 分钟、3 服务器监控、75 SMS 积分/月、报告、1 额外团队成员；Business 自 US$66.66/月，300 项/30 秒、30 速度/5 分钟、120 域名/5 日、100 SSL/10 分钟、10 服务器、400 SMS 积分/月、9 额外成员。官网有年/月付切换，但公开展示的起价未能核实精确年付账单，勿直接视为月付固定价。Business 年付及以上可发票付款，官方发票 FAQ 写自动续费并至少提前 70 天取消。独立 StatusCake Pages 公示 Bronze US$12.46/月（1 页/300 订阅者/10 服务指标）、Silver US$41.63/月（5/1,500/50）、Gold US$208.29/月（10/7,000/100），同样需确认具体结算周期，不把免费监控或公共报告页当成该独立付费产品。托管探测来自第三方位置；页面速度测试不等于可编程多步浏览器流程。",
+      "prices": [
+        {
+          "plan": "Free monitoring",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "10 Uptime、5 分钟，另各 1 SSL/域名/速度。"
+        },
+        {
+          "plan": "Superior",
+          "price": "20.41",
+          "currency": "USD",
+          "period": "month",
+          "note": "首页展示月均起价，实际结算周期/年价待确认。"
+        },
+        {
+          "plan": "Business",
+          "price": "66.66",
+          "currency": "USD",
+          "period": "month",
+          "note": "首页展示月均起价，实际结算周期/年价待确认。"
+        },
+        {
+          "plan": "Pages Bronze",
+          "price": "12.46",
+          "currency": "USD",
+          "period": "month",
+          "note": "独立状态页产品，展示月均价，账单周期待确认。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "专属地区和 SLA。"
+        }
+      ],
+      "features": {
+        "http": {
+          "value": "yes",
+          "note": "免费 10 Uptime 检查。"
+        },
+        "network": {
+          "value": "yes",
+          "note": "HTTP/HEAD、TCP、DNS、Ping、SMTP、SSH 等。"
+        },
+        "assertions": {
+          "value": "partial",
+          "note": "支持内容检查及 POST；复杂 JSON 断言范围未确认。"
+        },
+        "heartbeat": {
+          "value": "yes",
+          "note": "官方 Push 心跳文档称免费及付费均可。"
+        },
+        "ssl_expiry": {
+          "value": "yes",
+          "note": "免费 1 SSL，24 小时周期。"
+        },
+        "domain_expiry": {
+          "value": "yes",
+          "note": "免费 1 域名，7 天周期。"
+        },
+        "multi_region": {
+          "value": "paid",
+          "note": "付费自选检查位置，具体区域按方案。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "免费集成告警，SMS 积分按付费档。"
+        },
+        "status_page": {
+          "value": "partial",
+          "note": "公共监控报告和独立付费 Pages 不同。"
+        },
+        "page_subscribers": {
+          "value": "paid",
+          "note": "独立 Pages 支持客户订阅。"
+        },
+        "custom_domain": {
+          "value": "unknown",
+          "note": "独立 Pages 自定义域名具体方案未确认。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "托管服务，未提供完整自建。"
+        },
+        "browser_check": {
+          "value": "unknown",
+          "note": "速度检查不等于多步浏览器脚本。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "官方监控管理 API。"
+        }
+      },
+      "sources": [
+        "https://www.statuscake.com/pricing/",
+        "https://www.statuscake.com/status-page/",
+        "https://www.statuscake.com/free-website-monitoring/",
+        "https://www.statuscake.com/website-monitoring-frequently-asked-questions/",
+        "https://developers.statuscake.com/guides/api/resources/",
+        "https://www.statuscake.com/kb/knowledge-base/what-is-push-monitoring/",
+        "https://www.statuscake.com/kb/knowledge-base/what-features-are-available-at-statuscake/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
