@@ -129,3 +129,17 @@ test('Firebase detail distinguishes free database quota from billing-required se
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
 });
+
+test('lifecycle details show separate temporary claim and paused-project recovery windows',async({page})=>{
+ for(const width of [1280,390]){
+  await page.setViewportSize({width,height:900});
+  for(const [id,zh,en] of [['supabase-cloud','暂停后一年内可在 Studio','for up to one year after pausing'],['appwrite-cloud','创建后固定25小时认领截止','fixed claim deadline is 25 hours from creation']]){
+   await page.goto(`/p/backend-as-a-service/${id}/`);
+   for(const lang of ['zh-CN','en']){
+    await page.locator(`[data-lang="${lang}"]`).click();const active=lang==='en'?'en':'zh';
+    await expect(page.locator('.feature-row p').nth(2).locator(`.t-${active}`)).toContainText(lang==='en'?en:zh);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+   }
+  }
+ }
+});

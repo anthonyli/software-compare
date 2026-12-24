@@ -76,7 +76,7 @@
         },
         "always_on": {
           "value": "no",
-          "note": "Free项目连续一周不活跃会暂停；不能保证免费项目始终在线。"
+          "note": "Free 项目一周内数据库活动不足可能暂停，不能保证始终在线。暂停后一年内可在 Studio 恢复原项目及配置；超过一年不能直接恢复原项目。若项目仍存在且有可下载备份，可分别导出数据库和 Storage 文件并迁往新项目；删除后不可恢复。"
         },
         "managed_backups": {
           "value": "no",
@@ -99,7 +99,9 @@
         "https://supabase.com/docs/guides/platform/backups",
         "https://supabase.com/docs/guides/platform/manage-your-usage/compute",
         "https://supabase.com/docs/guides/platform/get-set-up-for-billing",
-        "https://supabase.com/terms"
+        "https://supabase.com/terms",
+        "https://supabase.com/docs/guides/platform/free-project-pausing",
+        "https://supabase.com/kb/troubleshooting/restore-project-after-90-days-pause"
       ]
     },
     {
@@ -188,7 +190,7 @@
           "note": "有限额的免费托管方案，不能购买额外资源；不代表无限量服务或永久免费保存闲置项目。"
         }
       ],
-      "free_tier_limits": "Free使用默认512MB内存、0.5 CPU；Functions和Sites的15分钟上限仅指构建，不是函数执行或网站请求超时。构建与执行共用每月100 GB-hours，不能各算一份。存储容量不是每月新增容量。未开户、绑卡、创建项目、调用服务或实测。",
+      "free_tier_limits": "Free使用默认512MB内存、0.5 CPU；Functions和Sites的15分钟上限仅指构建，不是函数执行或网站请求超时。构建与执行共用每月100 GB-hours，不能各算一份。存储容量不是每月新增容量。未开户、绑卡、创建项目、调用服务或实测。 Appwrite Zero 另有每 IP 每日5个项目、每小时500次函数执行和20次部署及地区容量限制，其余配额按 Free。部署的站点和函数可公开访问，预览为私有；Zero 试用不等于长期免费托管。",
       "github_stars": null,
       "latest_release": null,
       "latest_release_date": null,
@@ -206,7 +208,7 @@
         },
         "always_on": {
           "value": "no",
-          "note": "连续7天没有Console开发活动会暂停，期间用户不可访问，后台任务不运行；可在Console恢复。持续暂停90天会删除项目及全部资源，删除前邮件预警；不能推断API请求即可保活。"
+          "note": "已注册 Free 连续7天没有Console开发活动会暂停，期间用户不可访问，后台任务不运行；可在Console恢复。持续暂停90天会删除项目及全部资源，删除前邮件预警；不能推断API请求即可保活。另有 Appwrite Zero 临时项目：初始构建期60分钟，可延长3次、每次1小时；创建后固定25小时认领截止（初始一小时结束后的24小时），延长不移动此截止。构建期结束暂停，认领截止未认领即删除项目及数据。认领需登录或注册并选择目标组织，其方案即时生效。"
         },
         "managed_backups": {
           "value": "no",
@@ -218,7 +220,7 @@
         },
         "no_card": {
           "value": "unknown",
-          "note": "尚未确认现行官方明确要求或免除Free开户绑卡；支持信用卡或借记卡付款不等于免费开户必须绑卡。未注册验证。"
+          "note": "普通已注册 Free 是否要求绑卡仍未确认；此处保留未核实。Appwrite Zero 是免账号、免绑卡的独立临时入口，不是永久免费项目。认领链接持有人可认领项目，请仅交给预期所有者；注册及认领后的账单条件由目标组织方案决定。"
         }
       },
       "sources": [
@@ -230,7 +232,10 @@
         "https://appwrite.io/changelog/entry/2026-02-20-1",
         "https://appwrite.io/changelog/entry/2026-06-29",
         "https://appwrite.io/docs/advanced/security/backups",
-        "https://appwrite.io/terms"
+        "https://appwrite.io/terms",
+        "https://appwrite.io/docs/zero",
+        "https://appwrite.io/zero",
+        "https://appwrite.io/changelog/entry/2026-12-02"
       ]
     },
     {
