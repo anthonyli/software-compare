@@ -1,0 +1,308 @@
+{
+  "category_slug": "ai-api-gateways",
+  "category_name_zh": "AI 模型 API 网关",
+  "collected_at": "2026-12-24",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "这里比对获得授权的模型 API 网关与路由软件，而非免费模型供应商。软件免费不代表模型 Token 免费，也不赋予上游账号或订阅的共享、转售或额外使用权限。仅接入有合法授权的模型与密钥；预算与限流不是绝对扣费上限，自动重试和并发可能产生额外费用。注意网关会接触请求、响应及密钥，按需脱敏、隔离日志与缓存，核对上游服务条款。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "私有化部署"
+    },
+    {
+      "key": "unified_api",
+      "label": "统一模型 API"
+    },
+    {
+      "key": "routing",
+      "label": "负载均衡与故障切换"
+    },
+    {
+      "key": "virtual_keys",
+      "label": "虚拟 Key 与访问控制"
+    },
+    {
+      "key": "budgets",
+      "label": "预算与限流"
+    },
+    {
+      "key": "usage_logs",
+      "label": "用量与成本日志"
+    },
+    {
+      "key": "response_cache",
+      "label": "响应缓存"
+    },
+    {
+      "key": "governance",
+      "label": "企业治理与隐私"
+    }
+  ],
+  "products": [
+    {
+      "id": "litellm",
+      "name": "LiteLLM",
+      "official_url": "https://docs.litellm.ai/docs/",
+      "github_url": "https://github.com/BerriAI/litellm",
+      "platforms": [
+        "Linux",
+        "Web"
+      ],
+      "open_source": false,
+      "license": "MIT 核心；litellm/enterprise/ 商业许可",
+      "pricing_model": "免费增值",
+      "summary": "Python SDK 与自建 AI Gateway，将授权模型服务统一接入、支持路由故障切换、虚拟 Key、用量预算和日志。",
+      "price_summary": "MIT 自建核心免费；Enterprise 按用量定制报价，官方提供 30 天试用，模型服务费用另计。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费自建 MIT 核心；用户提供合法上游 Key、运行环境。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "30 天试用；按用量定制报价，高级治理需有效许可。"
+        }
+      ],
+      "free_tier_limits": "v1.115.0 根 LICENSE 将 litellm/enterprise/ 指定为独立商业许可，实际 LICENSE.md 要求生产使用具备有效 Enterprise 订阅；开发和测试另有条件。其余核心 MIT，不将整套企业功能描述为全开源。5 人以内 SSO 免费，更多人数、组织/项目级权限与部分精细预算、审计需要企业许可；30 天试用绑卡和到期处理未确认。标签 Python 要求 3.10 至 3.15；自建生产使用数据库及多实例共享 Redis 等。预算并发预留降低超支但并非绝对硬上限；关闭消息日志与关闭 Spend Logs 的内容存储是不同设置。上游 API 与资源仍按各自服务计费。",
+      "github_stars": 65633,
+      "latest_release": "v1.115.0",
+      "latest_release_date": "2026-12-23 05:49",
+      "latest_release_date_note": "GitHub published_at 2026-12-22T21:49:52Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "可用 Python 或 Docker 自建 Proxy，团队使用数据库与共享 Redis。"
+        },
+        "unified_api": {
+          "value": "yes",
+          "note": "提供 OpenAI 兼容接口及所列供应商原生协议；模型功能与转换需逐个验证。"
+        },
+        "routing": {
+          "value": "yes",
+          "note": "Router 支持加权/负载策略、重试和 fallback；权限与预算仍需检查。"
+        },
+        "virtual_keys": {
+          "value": "yes",
+          "note": "核心提供虚拟 Key、用户、团队和模型访问限制。"
+        },
+        "budgets": {
+          "value": "partial",
+          "note": "支持 Key 等预算及请求/Token 限流；组织、项目等精细预算需企业版，预留并非绝对封顶。"
+        },
+        "usage_logs": {
+          "value": "yes",
+          "note": "Spend Logs 跟踪 Key、用户、团队与估算成本，模型真实账单仍需对账。"
+        },
+        "response_cache": {
+          "value": "yes",
+          "note": "支持内存或 Redis 等精确响应缓存；多实例需共享存储。"
+        },
+        "governance": {
+          "value": "partial",
+          "note": "消息日志可脱敏，Spend Logs 内容存储独立控制；SSO 超过 5 人、审计及组织权限需企业许可。"
+        }
+      },
+      "sources": [
+        "https://github.com/BerriAI/litellm/releases/tag/v1.115.0",
+        "https://github.com/BerriAI/litellm/blob/v1.115.0/LICENSE",
+        "https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/enterprise/LICENSE.md",
+        "https://github.com/BerriAI/litellm/blob/v1.115.0/pyproject.toml",
+        "https://docs.litellm.ai/docs/enterprise",
+        "https://docs.litellm.ai/docs/proxy/users/",
+        "https://docs.litellm.ai/docs/proxy/identities_and_budgets",
+        "https://docs.litellm.ai/docs/proxy/caching",
+        "https://docs.litellm.ai/docs/proxy/logging",
+        "https://docs.litellm.ai/docs/proxy/ui_logs"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "source_availability": "partial"
+    },
+    {
+      "id": "new-api",
+      "name": "New API",
+      "official_url": "https://docs.newapi.pro/",
+      "github_url": "https://github.com/QuantumNous/new-api",
+      "platforms": [
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "AGPL-3.0；附第 7 节 NOTICE 署名与链接条款",
+      "pricing_model": "免费增值",
+      "summary": "自建模型 API 网关与用量管理控制台，可统一授权渠道、模型协议、访问权限、配额和费用记录。",
+      "price_summary": "AGPLv3 自建软件免费；如需不同许可方案，商业许可需联系作者，价格未公开。上游模型调用另外收费。",
+      "prices": [
+        {
+          "plan": "Self-hosted OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "AGPLv3 自建，遵守 NOTICE 署名与链接要求，自备资源。"
+        },
+        {
+          "plan": "Commercial license",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "按作者提供的另行许可方案确认，无公开报价。"
+        }
+      ],
+      "free_tier_limits": "当前 GitHub Latest 标记 v1.0.0-rc.53，标签仍是候选版本 RC，不称稳定 1.0。标签 LICENSE/NOTICE 要求遵守 AGPLv3，并对修改版本保留前端作者署名、原项目可见链接、正确标明修改；分发或向网络用户提供修改版须履行相应源码义务。可在 Docker 使用 SQLite，本地或团队 PostgreSQL/MySQL，Redis 可共享限流；多实例需共享数据库与认证密钥。站点配额、倍率和估算扣费不等于供应商实际账单；仅接入依法授权的模型和密钥，不把网关当作共享付费订阅的授权。",
+      "github_stars": 54112,
+      "latest_release": "v1.0.0-rc.53",
+      "latest_release_date": "2026-12-18 00:10",
+      "latest_release_date_note": "GitHub published_at 2026-12-17T16:10:30Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "单节点可用 SQLite；团队可用 PostgreSQL/MySQL、Redis。"
+        },
+        "unified_api": {
+          "value": "yes",
+          "note": "OpenAI Chat Completions/Responses、Anthropic Messages、Gemini 协议；转换功能受渠道和模型限制。"
+        },
+        "routing": {
+          "value": "yes",
+          "note": "支持渠道权重、负载均衡、自动故障转移及重试策略；流送达输出后不保证透明切换。"
+        },
+        "virtual_keys": {
+          "value": "yes",
+          "note": "管理用户、分组、令牌、模型权限与渠道访问。"
+        },
+        "budgets": {
+          "value": "yes",
+          "note": "站点按用户/令牌管理配额、模型价格倍率和限流，非真实外部账单硬上限。"
+        },
+        "usage_logs": {
+          "value": "yes",
+          "note": "用量日志、渠道重试链及费用明细；失败记录需启用相关日志。"
+        },
+        "response_cache": {
+          "value": "unknown",
+          "note": "官方披露 Redis、会话与上游缓存命中记录；网关独立完整响应缓存范围未确认。"
+        },
+        "governance": {
+          "value": "partial",
+          "note": "提供模型权限、审计日志等；完整泛化 PII 脱敏、企业级合规认证未确认。"
+        }
+      },
+      "sources": [
+        "https://github.com/QuantumNous/new-api/releases/tag/v1.0.0-rc.53",
+        "https://github.com/QuantumNous/new-api/blob/v1.0.0-rc.53/LICENSE",
+        "https://github.com/QuantumNous/new-api/blob/v1.0.0-rc.53/NOTICE",
+        "https://github.com/QuantumNous/new-api/blob/v1.0.0-rc.53/README.en.md",
+        "https://docs.newapi.pro/en/docs/guide/wiki/basic-concepts/project-introduction",
+        "https://docs.newapi.pro/en/docs/guide/feature-guide/user/log",
+        "https://docs.newapi.pro/en/docs/guide/feature-guide/system-settings/settings-request-policies",
+        "https://docs.newapi.pro/en/docs/guide/feature-guide/user/audit-log"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "portkey-gateway",
+      "name": "Portkey Gateway",
+      "official_url": "https://portkey.ai/docs/product/ai-gateway",
+      "github_url": "https://github.com/Portkey-AI/gateway",
+      "platforms": [
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT（公开 Gateway 仓库）",
+      "pricing_model": "免费增值",
+      "summary": "开源模型路由 Gateway，提供统一 API、回退、负载均衡与简单缓存，商业托管和 Enterprise 另有扩展治理能力。",
+      "price_summary": "MIT 自建 Gateway 免费；托管 Developer 官方列每月 10,000 请求与 10,000 条日志。Production/Enterprise 基础价格未确认，模型费用另计。",
+      "prices": [
+        {
+          "plan": "Self-hosted OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MIT Gateway 自建；资源与模型费用独立。"
+        },
+        {
+          "plan": "Cloud Developer",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每月 10,000 请求、10,000 logs，3 天日志保留。"
+        },
+        {
+          "plan": "Cloud Production",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "基础价未确认；100,000 logs/月，额外每十万 US$9，30 天日志保留。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "商业托管与私有企业版采用单独方案，价格未确认。"
+        }
+      ],
+      "free_tier_limits": "本条收录公开 MIT Gateway 仓库（非整套 Prisma AIRS 商业平台）。v1.15.2 官方标签 2026-01-12，仓库 2026-11-20 有更新但发行节奏未知。Node.js 或 Docker 自建，具本地日志界面；标签 package.json 未限定确切 Node 最低版本。语义缓存、托管历史追踪、全面治理等不是 OSS 默认能力。官方托管 Developer 每月 10,000 请求及 10,000 logs，日志保留 3 天；Production 每月 100,000 logs、历史保留 30 天、每额外十万 logs US$9。请求与日志不同计量，不保证一一对应；免费超限处理、绑卡、当前基础付费价格均未确认。托管日志可设置 DO NOT TRACK 不保存请求响应内容但仍记录 Token、成本、延迟等元数据；自建也需保护日志、缓存与上游密钥。",
+      "github_stars": 13557,
+      "latest_release": "v1.15.2",
+      "latest_release_date": "2026-01-12 16:46",
+      "latest_release_date_note": "GitHub published_at 2026-01-12T08:46:07Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "未知",
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "MIT Gateway 通过 Node.js 或 Docker 私有运行，不等于商业版全部功能。"
+        },
+        "unified_api": {
+          "value": "yes",
+          "note": "统一 API 访问支持的 LLM 供应商，各模型具体协议能力不同。"
+        },
+        "routing": {
+          "value": "yes",
+          "note": "支持 fallback、retry 与加权负载均衡。"
+        },
+        "virtual_keys": {
+          "value": "partial",
+          "note": "OSS 支持自备上游 Key；集中虚拟 Key、细粒度 RBAC 等属托管/企业治理范围。"
+        },
+        "budgets": {
+          "value": "partial",
+          "note": "托管文档说明支出/Token 限制；MIT Gateway 独立团队预算的完整覆盖未确认。"
+        },
+        "usage_logs": {
+          "value": "partial",
+          "note": "公开版本有本地日志；长历史追踪、集中使用分析为托管/企业功能。"
+        },
+        "response_cache": {
+          "value": "partial",
+          "note": "简单缓存可用，语义缓存为托管与企业版本。"
+        },
+        "governance": {
+          "value": "partial",
+          "note": "托管 DO NOT TRACK 可省略消息正文仍记录用量；企业版另有 PII 与访问控制，不能算 OSS 全部功能。"
+        }
+      },
+      "sources": [
+        "https://github.com/Portkey-AI/gateway/releases/tag/v1.15.2",
+        "https://github.com/Portkey-AI/gateway/blob/v1.15.2/LICENSE",
+        "https://github.com/Portkey-AI/gateway/blob/v1.15.2/README.md",
+        "https://github.com/Portkey-AI/gateway/blob/v1.15.2/package.json",
+        "https://portkey.ai/docs/introduction/what-is-portkey",
+        "https://portkey.ai/docs/product/observability/logs",
+        "https://portkey.ai/docs/product/ai-gateway"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    }
+  ]
+}
