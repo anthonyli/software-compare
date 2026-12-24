@@ -1205,6 +1205,162 @@
         "https://github.com/GoogleChromeLabs/squoosh/issues/1265",
         "https://github.com/GoogleChromeLabs/squoosh/issues/1406"
       ]
+    },
+    {
+      "id": "caesium",
+      "name": "Caesium Image Compressor",
+      "official_url": "https://saerasoft.com/caesium/",
+      "github_url": "https://github.com/Lymphatus/caesium-image-compressor",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "完全免费",
+      "prices": [],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "github_stars": 6585,
+      "latest_release": "2.8.5",
+      "latest_release_date": "2025-05-17 20:01",
+      "latest_release_date_note": "GitHub published_at 2025-05-17T12:01:31Z，已转换为 Asia/Shanghai",
+      "last_push_at": "2026-12-22 16:03",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "summary": "跨平台桌面图片批量压缩、缩放和转换工具，支持预览、保留目录结构及目标大小压缩。",
+      "price_summary": "免费 GPL-3.0 桌面应用，无订阅要求；在线压缩和命令行版另有入口。",
+      "free_tier_limits": "稳定版 2.8.5 支持 64 位 Windows 10 1809+，官网下载页列 macOS 12+（提供 Intel DMG 和 Apple Silicon ZIP），Linux 可自行编译或用第三方构建。图片由本机处理，但默认开启可关闭的匿名使用报告：代码会报告安装标识、系统版本、文件数量、压缩前后大小、耗时及压缩选项；选项可能包含输出目录与后缀。使用偏好设置关闭报告；自动更新请求另计，未做网络抓包。选择原目录且无文件后缀可能覆盖原图，建议使用独立输出目录。",
+      "features": {
+        "video": {
+          "value": "no",
+          "note": "不提供视频转码。"
+        },
+        "audio": {
+          "value": "no",
+          "note": "不提供通用音频转换。"
+        },
+        "image": {
+          "value": "yes",
+          "note": "稳定版源码的输出选项含 JPG、PNG、WebP、TIFF 和原格式；转换后不保证原始元数据完整。"
+        },
+        "document": {
+          "value": "no",
+          "note": "不支持通用 PDF 或办公文档转换。"
+        },
+        "batch": {
+          "value": "yes",
+          "note": "多文件、子目录导入并批量压缩或转换，支持保持目录结构。"
+        },
+        "hw_accel": {
+          "value": "unknown",
+          "note": "支持 CPU 多线程，未核实专用 GPU 编码。"
+        },
+        "extract_audio": {
+          "value": "no",
+          "note": "不提供视频音轨提取。"
+        },
+        "compress": {
+          "value": "yes",
+          "note": "支持质量、无损选项、目标文件大小及分辨率调整；格式和编码限制不同。"
+        },
+        "presets": {
+          "value": "partial",
+          "note": "保存上次压缩设置；多套命名预设的管理未核实。"
+        },
+        "gui": {
+          "value": "yes",
+          "note": "桌面 GUI，支持压缩前后预览。"
+        }
+      },
+      "sources": [
+        "https://saerasoft.com/caesium/",
+        "https://github.com/Lymphatus/caesium-image-compressor/blob/v2.8.5/LICENSE",
+        "https://github.com/Lymphatus/caesium-image-compressor/blob/v2.8.5/README.md",
+        "https://github.com/Lymphatus/caesium-image-compressor/releases/tag/v2.8.5",
+        "https://github.com/Lymphatus/caesium-image-compressor/blob/v2.8.5/src/utils/Utils.cpp",
+        "https://github.com/Lymphatus/caesium-image-compressor/blob/v2.8.5/src/network/NetworkOperations.cpp",
+        "https://github.com/Lymphatus/caesium-image-compressor/blob/v2.8.5/src/MainWindow.cpp",
+        "https://github.com/Lymphatus/caesium-image-compressor/blob/v2.8.5/src/models/CImage.cpp",
+        "https://github.com/Lymphatus/caesium-image-compressor/blob/v2.8.5/src/dialogs/PreferencesDialog.cpp"
+      ],
+      "source_repo_url": "https://github.com/Lymphatus/caesium-image-compressor",
+      "source_repo_label": "GitHub"
+    },
+    {
+      "id": "imageoptim",
+      "name": "ImageOptim",
+      "official_url": "https://imageoptim.com/mac",
+      "github_url": "https://github.com/ImageOptim/ImageOptim",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0-or-later",
+      "pricing_model": "完全免费",
+      "prices": [],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "github_stars": 10068,
+      "latest_release": "1.9.3",
+      "latest_release_date": null,
+      "last_push_at": "2026-07-14 02:27",
+      "maintenance_status": "未知",
+      "archived": false,
+      "summary": "Mac 原生批量图片优化工具，串联多种压缩引擎、默认无损并清理元数据，适合网页图片减重。",
+      "price_summary": "Mac 应用免费，GUI 源码为 GPL-2.0-or-later；官方注明捆绑的 PNGOUT 不受 GPL 覆盖。在线服务另计。",
+      "free_tier_limits": "官网当前下载 1.9.3 标注 macOS 11+，更新日志确认 Apple Silicon 支持；较低系统要求与下载页不一致，按下载页为准。桌面本地压缩是原地处理，会覆盖文件；官方说明原件放入废纸篓，仍建议先备份。默认去除 EXIF、色彩配置等元数据，可在偏好设置中保留；开启有损压缩可能改变画质。独立 Web 服务不计入 Mac 版，未核实完全离线重启或软件的全部网络请求。",
+      "features": {
+        "video": {
+          "value": "no",
+          "note": "不提供视频转码。"
+        },
+        "audio": {
+          "value": "no",
+          "note": "不提供通用音频转换。"
+        },
+        "image": {
+          "value": "partial",
+          "note": "优化 JPEG、PNG、GIF、SVG 等已支持的图片，主要保留原格式，不是通用图片转格式器。"
+        },
+        "document": {
+          "value": "no",
+          "note": "不支持通用 PDF 或办公文档转换。"
+        },
+        "batch": {
+          "value": "partial",
+          "note": "可拖入多张图片批量优化并原地保存，不等同批量跨格式转换。"
+        },
+        "hw_accel": {
+          "value": "unknown",
+          "note": "组合多个本地优化引擎，未核实专用 GPU 编码。"
+        },
+        "extract_audio": {
+          "value": "no",
+          "note": "不提供视频音轨提取。"
+        },
+        "compress": {
+          "value": "yes",
+          "note": "默认无损，可选有损和优化强度；不等同通用分辨率修改工具。"
+        },
+        "presets": {
+          "value": "partial",
+          "note": "偏好设置允许选择优化引擎和有损参数；多套命名预设未核实。"
+        },
+        "gui": {
+          "value": "yes",
+          "note": "Mac GUI 支持拖放、Finder 服务和命令行唤起。"
+        }
+      },
+      "sources": [
+        "https://imageoptim.com/mac",
+        "https://imageoptim.com/howto.html",
+        "https://imageoptim.com/changelog.html",
+        "https://github.com/ImageOptim/ImageOptim"
+      ],
+      "source_repo_url": "https://github.com/ImageOptim/ImageOptim",
+      "source_repo_label": "GitHub"
     }
   ]
 }
