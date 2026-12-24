@@ -1,0 +1,625 @@
+{
+  "category_slug": "collaborative-whiteboards",
+  "category_name_zh": "协作白板",
+  "collected_at": "2026-12-24",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "协作白板侧重可视化讨论、流程草图与多人工作坊，不同于图表即代码或专业矢量编辑器。免费可编辑白板数量、共享可见范围、匿名访客和导出清晰度是关键差异；云存储与本地备份不同，AI 点数与 MCP 调用次数需分别计算。价格以美元公开报价为准，地区、税费及账户资格可能不同。",
+  "features": [
+    {
+      "key": "infinite_canvas",
+      "label": "无限画布"
+    },
+    {
+      "key": "real_time",
+      "label": "实时协作"
+    },
+    {
+      "key": "offline_edit",
+      "label": "离线编辑"
+    },
+    {
+      "key": "private_access",
+      "label": "访问权限管理"
+    },
+    {
+      "key": "sticky_shapes",
+      "label": "便签与连线"
+    },
+    {
+      "key": "templates",
+      "label": "模板与素材"
+    },
+    {
+      "key": "voting_timer",
+      "label": "投票与计时"
+    },
+    {
+      "key": "image_export",
+      "label": "图片导出"
+    },
+    {
+      "key": "pdf_export",
+      "label": "PDF 导出"
+    },
+    {
+      "key": "editable_backup",
+      "label": "可编辑备份"
+    },
+    {
+      "key": "ai_generate",
+      "label": "AI 辅助生成"
+    },
+    {
+      "key": "mcp_access",
+      "label": "MCP 接入"
+    },
+    {
+      "key": "self_host",
+      "label": "自托管"
+    }
+  ],
+  "products": [
+    {
+      "id": "excalidraw",
+      "name": "Excalidraw",
+      "official_url": "https://excalidraw.com/",
+      "github_url": "https://github.com/excalidraw/excalidraw",
+      "platforms": [
+        "Web",
+        "PWA"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费增值",
+      "summary": "手绘风格的开源白板，支持无需账号的本地画布与实时协作；Plus 提供云工作区、权限和团队能力。",
+      "price_summary": "免费编辑器与 MIT 开源核心；Plus 年付 US$72/人，月付 US$7/人。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "无需账号使用免费画布。"
+        },
+        {
+          "plan": "Plus",
+          "price": "72",
+          "currency": "USD",
+          "period": "year",
+          "note": "每人年付；相当于每月 US$6。"
+        },
+        {
+          "plan": "Plus",
+          "price": "7",
+          "currency": "USD",
+          "period": "month",
+          "note": "每人月付，14 天试用。"
+        }
+      ],
+      "free_tier_limits": "免费无需账号，浏览器保存 1 个无限画布，首次访问后可离线编辑，清理浏览器数据前应导出 .excalidraw 文件备份。实时协作链接不限参与者，传输图场景端到端加密；免费不含长期云工作区和粒度权限，Plus 提供无限场景、文件夹、服务器同步、只读/编辑权限、评论、音视频分享功能，以及 PDF/PPTX 帧导出。免费 AI 10 次/日，Plus 100 次/日或自带密钥，Mermaid 转换不限次数；Plus 的 MCP 与 REST API 为公开测试，不能以开源核心许可推定托管 API 免费。免费可导出 PNG、SVG、JSON 源文件；Plus 云数据使用传输与静态加密，不等于免费实时协作的端到端模型。Plus 14 天试用，正式付款仅支持信用卡，试用是否需卡未确认；自托管编辑器可用，协作需单独部署支持服务，不包含 Plus 商业工作区。v0.18.1 是开源包正式版，并非托管站部署版本。",
+      "github_stars": 138005,
+      "latest_release": "v0.18.1",
+      "latest_release_date": "2026-04-21 16:43",
+      "latest_release_date_note": "GitHub published_at 2026-04-21T08:43:20Z，已转换为 Asia/Shanghai；开源包版本。",
+      "maintenance_status": "活跃",
+      "features": {
+        "infinite_canvas": {
+          "value": "yes",
+          "note": "免费 1 个无限场景，自行导出保存多个文件。"
+        },
+        "real_time": {
+          "value": "yes",
+          "note": "免费链接实时协作，不限人数。"
+        },
+        "offline_edit": {
+          "value": "yes",
+          "note": "首次加载后 PWA 可离线；AI、分享及实时协作需联网。"
+        },
+        "private_access": {
+          "value": "paid",
+          "note": "Plus 提供只读、编辑权限及团队工作区。"
+        },
+        "sticky_shapes": {
+          "value": "yes",
+          "note": "便签、箭头、图形与手绘。"
+        },
+        "templates": {
+          "value": "yes",
+          "note": "公共图形库、个人素材库。"
+        },
+        "voting_timer": {
+          "value": "unknown",
+          "note": "原生投票及计时器未确认。"
+        },
+        "image_export": {
+          "value": "yes",
+          "note": "PNG、SVG。"
+        },
+        "pdf_export": {
+          "value": "paid",
+          "note": "Plus 可将帧导出 PDF/PPTX。"
+        },
+        "editable_backup": {
+          "value": "yes",
+          "note": "开放 JSON .excalidraw 格式。"
+        },
+        "ai_generate": {
+          "value": "yes",
+          "note": "10 次/日，Plus100 次/日或 BYOK。"
+        },
+        "mcp_access": {
+          "value": "paid",
+          "note": "Plus MCP、REST API 公开测试。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "MIT 编辑器与独立协作服务，可自建但非完整 Plus。"
+        }
+      },
+      "sources": [
+        "https://github.com/excalidraw/excalidraw",
+        "https://github.com/excalidraw/excalidraw/blob/v0.18.1/LICENSE",
+        "https://github.com/excalidraw/excalidraw/releases/tag/v0.18.1",
+        "https://github.com/excalidraw/excalidraw-room",
+        "https://plus.excalidraw.com/pricing",
+        "https://plus.excalidraw.com/how-to-start",
+        "https://plus.excalidraw.com/blog/microsoft-whiteboard-alternatives",
+        "https://plus.excalidraw.com/blog/deprecating-excalidraw-electron"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "miro",
+      "name": "Miro",
+      "official_url": "https://miro.com/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "macOS",
+        "Windows",
+        "iOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "summary": "团队在线白板与视觉协作平台，适合工作坊、路线图、流程建模与 AI 辅助协作。",
+      "price_summary": "Free 仅 3 块可编辑白板；Starter 年付 US$96/人，月付 US$10/人；Business 年付 US$240/人。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "3 块可编辑画板。"
+        },
+        {
+          "plan": "Starter",
+          "price": "96",
+          "currency": "USD",
+          "period": "year",
+          "note": "每人年付，相当于每月 US$8。"
+        },
+        {
+          "plan": "Starter",
+          "price": "10",
+          "currency": "USD",
+          "period": "month",
+          "note": "每人月付。"
+        },
+        {
+          "plan": "Business",
+          "price": "240",
+          "currency": "USD",
+          "period": "year",
+          "note": "每人年付，相当于每月 US$20。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "按企业合同计费。"
+        }
+      ],
+      "free_tier_limits": "免费允许无限团队成员与创建白板，仅最近 3 块保持可编辑，其余只读。团队内所有画板默认共享，免费不提供独立访客或来宾角色；邀请者成为团队成员，注意其他白板可见性。Starter 增加无限私密白板、公开访客编辑、计时与投票、高分辨率 JPG/PDF 导出及手动备份；免费导出低分辨率带水印，CSV 按设备和权限可用，官方不支持直接 PNG/PPT 导出。Business 增加私密工作区、登录来宾、更多技术绘图与 AI 工作流；14 天试用，是否需卡未确认。AI 免费每月 10 点，Starter 25 点/成员/月，Business 50 点/成员/月，组织内汇总、按月清零不结转；可购额外点数。MCP 免费 100 次/日、Starter 500 次、Business 2000 次、Enterprise 10000 次，每天 UTC 00:00 重置，达限阻断；部分 AI 生成调用还消耗 AI 点数。在线服务不提供离线模式。付费自动信用卡付款，年付发票模式 Starter 最少 10 席、Business 最少 5 席且地区及既有客户资格有限。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "features": {
+        "infinite_canvas": {
+          "value": "yes",
+          "note": "可无限延展画布，免费仅 3 块可编辑。"
+        },
+        "real_time": {
+          "value": "yes",
+          "note": "在线实时协作；免费成员都可看到团队画板。"
+        },
+        "offline_edit": {
+          "value": "no",
+          "note": "官网明确不提供离线模式。"
+        },
+        "private_access": {
+          "value": "paid",
+          "note": "Starter 起支持私密画板和访客编辑。"
+        },
+        "sticky_shapes": {
+          "value": "yes",
+          "note": "便签、连接线、形状。"
+        },
+        "templates": {
+          "value": "yes",
+          "note": "社区及官方模板。"
+        },
+        "voting_timer": {
+          "value": "paid",
+          "note": "Starter 起内置计时与投票。"
+        },
+        "image_export": {
+          "value": "partial",
+          "note": "JPG；免费低清带水印，高清需付费。"
+        },
+        "pdf_export": {
+          "value": "partial",
+          "note": "免费低清带水印 PDF；付费高清。"
+        },
+        "editable_backup": {
+          "value": "paid",
+          "note": "Starter 起手动白板备份及导入。"
+        },
+        "ai_generate": {
+          "value": "yes",
+          "note": "Free 10 点/月；套餐点数汇总。"
+        },
+        "mcp_access": {
+          "value": "yes",
+          "note": "Free 100 次/日，UTC 00:00 重置。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "商业托管在线服务。"
+        }
+      },
+      "sources": [
+        "https://miro.com/pricing/",
+        "https://miro.com/starter-plan/",
+        "https://help.miro.com/hc/en-us/articles/360017730373-Free-Plan",
+        "https://help.miro.com/hc/en-us/articles/360017730233-Plans-and-features-available",
+        "https://help.miro.com/hc/en-us/articles/360017572754-How-to-export-your-board",
+        "https://help.miro.com/hc/en-us/articles/360017731553-System-requirements",
+        "https://help.miro.com/hc/en-us/articles/31624028247058-Miro-MCP-Server-overview"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "figjam",
+      "name": "FigJam",
+      "official_url": "https://www.figma.com/figjam/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "macOS",
+        "Windows",
+        "iPadOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "summary": "Figma 的协作白板，提供头脑风暴、流程设计、团队仪式、表格和 AI 生成图表。",
+      "price_summary": "Starter 免费 3 个团队 FigJam 文件；Professional Collab 年付 US$36/席；组织及企业 Collab 年付 US$60/席。",
+      "prices": [
+        {
+          "plan": "Starter",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "3 个团队 FigJam 文件。"
+        },
+        {
+          "plan": "Professional Collab",
+          "price": "36",
+          "currency": "USD",
+          "period": "year",
+          "note": "每席年付，等效 US$3/月；不需要 Full 席。"
+        },
+        {
+          "plan": "Organization Collab",
+          "price": "60",
+          "currency": "USD",
+          "period": "year",
+          "note": "每席年付，等效 US$5/月。"
+        },
+        {
+          "plan": "Enterprise Collab",
+          "price": "60",
+          "currency": "USD",
+          "period": "year",
+          "note": "官网席位报价，企业购买条款另确认。"
+        }
+      ],
+      "free_tier_limits": "Starter 有 3 个团队 FigJam 文件及不限草稿；草稿邀请他人编辑需付费，不等于无限共享文件。FigJam 可通过 Collab 席位完整编辑，无需购买 Figma Design 的 Full 席；付费计划的查看与评论席免费。Professional Collab 年付等效 US$3/月，月付价未确认；组织及企业年付等效 US$5/月。Starter AI 150 点/日且最多 500 点/月，Collab 500 点/月，与 Figma 其他 AI 功能共享，额外点数付费。MCP 的 Starter/View/Collab 读取调用上限均为每月 20 次，部分写入不计入该上限，AI 生成等另计点数；Professional Full 5000 次/日、Dev 200 次/日，其他套餐不同。可导出 PNG、JPG、PDF，便签和表格 CSV；不直接导出 SVG，可复制至 Figma Design 后导出。允许保存 .jam 本地副本并重新导入为新文件，不等于脱离 Figma 编辑或保留完整历史；所有者可限制导出。iPad 通过 Figma app 编辑，旧独立 FigJam iPad app 已迁移；手机完整编辑与离线模式未确认。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "features": {
+        "infinite_canvas": {
+          "value": "yes",
+          "note": "无限画布，Starter 的团队文件数有限。"
+        },
+        "real_time": {
+          "value": "yes",
+          "note": "团队多人实时协作。"
+        },
+        "offline_edit": {
+          "value": "unknown",
+          "note": "完整离线编辑未确认。"
+        },
+        "private_access": {
+          "value": "partial",
+          "note": "草稿编辑分享、团队文件权限随计划不同。"
+        },
+        "sticky_shapes": {
+          "value": "yes",
+          "note": "便签、连接线、图形及表格。"
+        },
+        "templates": {
+          "value": "yes",
+          "note": "模板及社区资源。"
+        },
+        "voting_timer": {
+          "value": "yes",
+          "note": "团队会议计时、投票，具体权限依计划。"
+        },
+        "image_export": {
+          "value": "yes",
+          "note": "PNG/JPG；不直接支持 SVG。"
+        },
+        "pdf_export": {
+          "value": "yes",
+          "note": "整板或选择区域 PDF，依编辑权限。"
+        },
+        "editable_backup": {
+          "value": "yes",
+          "note": "本地 .jam 副本，可重新导入 Figma。"
+        },
+        "ai_generate": {
+          "value": "yes",
+          "note": "Starter 150 点/日且最多 500 点/月。"
+        },
+        "mcp_access": {
+          "value": "yes",
+          "note": "Starter/View/Collab MCP 读取上限 20 次/月；部分写入除外。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "商业云服务。"
+        }
+      },
+      "sources": [
+        "https://www.figma.com/figjam/",
+        "https://www.figma.com/pricing/",
+        "https://help.figma.com/hc/en-us/articles/13838684089751-Starter-plan-overview",
+        "https://help.figma.com/hc/en-us/articles/360039960434-Compare-and-manage-seats-in-Figma",
+        "https://help.figma.com/hc/en-us/articles/4407699832855-Export-your-FigJam-board",
+        "https://help.figma.com/hc/en-us/articles/8403626871063-Save-a-local-copy-of-files",
+        "https://help.figma.com/hc/en-us/articles/4502073572247-FigJam-for-iPad",
+        "https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/",
+        "https://help.figma.com/hc/en-us/articles/1500004362321-Guide-to-FigJam"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "microsoft-whiteboard",
+      "name": "Microsoft Whiteboard",
+      "official_url": "https://www.microsoft.com/en-us/microsoft-365/microsoft-whiteboard/online-whiteboard",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "Microsoft Teams"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "订阅制",
+      "summary": "微软团队协作白板，现以 Web 和 Microsoft Teams 为主要入口；独立客户端已退役。",
+      "price_summary": "适用 Microsoft 365 工作/学校账户可使用；独立白板收费与个人账户当前 Web 资格未确认，Copilot 另计。",
+      "prices": [
+        {
+          "plan": "Microsoft 365",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "适用工作/学校订阅，依产品/地区而异；个人 Web 资格未确认。"
+        }
+      ],
+      "free_tier_limits": "2026 年 10 月 16 日独立 Windows、iOS、Android 应用退役，个人与工作/学校账户都受影响，已安装客户端只显示退役提示。工作/学校用户仍能经 Web、Teams 会议/聊天/应用及 OneDrive 文件访问白板。旧帮助曾列出免费个人 Microsoft 账户，但新退役说明未明确确认个人账户后续 Web 可用范围，不宜承诺。适用 Microsoft 365 租户需启用 Whiteboard，商业新白板为 OneDrive for Business 的 .whiteboard 文件，旧个人白板由 Azure 保存、在白板选择器查看；部分早期企业 Azure 白板迁移至 OneDrive。团队共享受租户政策和权限影响。支持便签、形状、墨迹与图像导出；是否直接 PDF、导出完整可编辑本地文件及离线模式未确认。Copilot 需要适用商业许可证及租户启用，非白板基础免费能力。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "features": {
+        "infinite_canvas": {
+          "value": "yes",
+          "note": "数字无限画布。"
+        },
+        "real_time": {
+          "value": "yes",
+          "note": "工作/学校用户通过 Teams 或 Web 协作。"
+        },
+        "offline_edit": {
+          "value": "unknown",
+          "note": "当前离线模式未确认；独立应用已退役。"
+        },
+        "private_access": {
+          "value": "yes",
+          "note": "Teams 与 OneDrive 权限及租户策略。"
+        },
+        "sticky_shapes": {
+          "value": "yes",
+          "note": "便签、墨迹、图形。"
+        },
+        "templates": {
+          "value": "yes",
+          "note": "内置模板。"
+        },
+        "voting_timer": {
+          "value": "unknown",
+          "note": "当前通用投票/计时能力未确认。"
+        },
+        "image_export": {
+          "value": "yes",
+          "note": "白板图像导出。"
+        },
+        "pdf_export": {
+          "value": "unknown",
+          "note": "当前直接 PDF 导出未确认。"
+        },
+        "editable_backup": {
+          "value": "partial",
+          "note": "商业 OneDrive .whiteboard 文件，独立本地编辑未确认。"
+        },
+        "ai_generate": {
+          "value": "paid",
+          "note": "适用 Copilot 许可证及租户启用。"
+        },
+        "mcp_access": {
+          "value": "unknown",
+          "note": "面向白板的官方 MCP 未确认。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "依赖微软云服务。"
+        }
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/whiteboard/retirement-standalone-microsoft-whiteboard-apps",
+        "https://support.microsoft.com/en-au/whiteboard/sign-up-for-a-new-whiteboard-account",
+        "https://support.microsoft.com/en-us/whiteboard/save-a-whiteboard",
+        "https://support.microsoft.com/en-gb/whiteboard/differences-between-azure-and-onedrive-work-or-school-whiteboards",
+        "https://support.microsoft.com/en-us/whiteboard/migration-of-whiteboards-from-azure-to-onedrive",
+        "https://support.microsoft.com/en-us/whiteboard/export-a-whiteboard",
+        "https://learn.microsoft.com/en-us/microsoft-365/whiteboard/manage-whiteboard-access-organizations",
+        "https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-license-options"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "apple-freeform",
+      "name": "Apple Freeform",
+      "official_url": "https://support.apple.com/guide/freeform/welcome/mac",
+      "github_url": null,
+      "platforms": [
+        "macOS",
+        "iOS",
+        "iPadOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "summary": "苹果原生无边界白板，适合个人灵感整理、手写、图片拼贴与 Apple 设备间协作。",
+      "price_summary": "基础 Freeform 免费；可选 Apple Creator Studio US$12.99/月或 US$129/年（美国）。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "基础白板与 Apple 设备协作；iCloud 储存额度依账户。"
+        },
+        {
+          "plan": "Apple Creator Studio",
+          "price": "129",
+          "currency": "USD",
+          "period": "year",
+          "note": "美国年付，可选创作套装。"
+        },
+        {
+          "plan": "Apple Creator Studio",
+          "price": "12.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "美国月付，新订阅者 1 个月试用。"
+        }
+      ],
+      "free_tier_limits": "基础 Freeform 随新 Apple 设备提供，支持 iPhone、iPad、Mac，创建画板、便签、图形、连线、表格、图片、文件和场景演示。iCloud 开启且登录同一 Apple Account 后同步，分享协作时所有参与人需要 Apple Account，可设置查看或编辑权限。最初支持 iOS/iPadOS 16.2 与 macOS 13.1，后续功能受系统版本影响。可导出 PDF，选中内容可复制为 PNG；发送可编辑画板副本通过 iCloud 链接，接收人下载到自己的画板列表，与原画板不关联，不代表开放独立文件格式。完整离线模式、免费画板上限和地区订阅权益未确认。Apple Creator Studio 是可选套装，新增高级图像生成、自动裁剪与高级内容库，而非基础编辑收费；美国 US$12.99/月或 US$129/年，新订阅 1 个月试用、符合资格的新设备 3 个月；最多 6 位家庭成员共享。高级功能取决于设备和地区，不能承诺中国大陆可用；取消后既有文档仍能编辑，但不能新增付费功能编辑。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "features": {
+        "infinite_canvas": {
+          "value": "yes",
+          "note": "原生无边界画板。"
+        },
+        "real_time": {
+          "value": "yes",
+          "note": "iCloud 与 Apple Account 实时共享。"
+        },
+        "offline_edit": {
+          "value": "unknown",
+          "note": "完整离线模式未确认；同步及共享需联网。"
+        },
+        "private_access": {
+          "value": "yes",
+          "note": "共享画板可设置邀请及查看/编辑权限。"
+        },
+        "sticky_shapes": {
+          "value": "yes",
+          "note": "便签、形状、箭头、墨迹及表格。"
+        },
+        "templates": {
+          "value": "partial",
+          "note": "内置图形与素材，Creator Studio 高级内容库另付费。"
+        },
+        "voting_timer": {
+          "value": "unknown",
+          "note": "原生投票及计时器未确认。"
+        },
+        "image_export": {
+          "value": "partial",
+          "note": "选中对象可复制为 PNG，不等于整板图片导出。"
+        },
+        "pdf_export": {
+          "value": "yes",
+          "note": "画板 PDF 导出。"
+        },
+        "editable_backup": {
+          "value": "partial",
+          "note": "通过 iCloud 发送副本，非已确认开放文件格式。"
+        },
+        "ai_generate": {
+          "value": "paid",
+          "note": "Creator Studio 高级生成与裁剪，地区/硬件有限。"
+        },
+        "mcp_access": {
+          "value": "unknown",
+          "note": "官方 Freeform 专用 MCP 未确认。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "Apple 原生应用与 iCloud 服务，无自托管协作。"
+        }
+      },
+      "sources": [
+        "https://support.apple.com/guide/freeform/welcome/mac",
+        "https://support.apple.com/guide/freeform/share-a-board-frfma5307056b/mac",
+        "https://support.apple.com/guide/icloud/what-you-can-do-with-icloud-and-freeform-mm5e6cc7c61d/icloud",
+        "https://support.apple.com/en-in/guide/iphone/iphcd5447866/27/ios/27",
+        "https://www.apple.com/newsroom/2026/10/apple-creator-studio-adds-powerful-new-ai-features-and-even-more-creative-tools/",
+        "https://www.apple.com/apple-creator-studio/",
+        "https://creatorstudio.apple.com/info/try"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    }
+  ]
+}

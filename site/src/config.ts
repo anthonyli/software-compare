@@ -22,7 +22,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "office",
     name: "办公效率",
-    slugs: ["word-processors", "spreadsheets", "presentation-tools", "note-taking", "screenshot-tools", "quick-translation-ocr", "pdf-tools", "launchers", "clipboard-managers", "input-source-switchers", "chinese-input-methods", "rss-readers", "menu-bar-calendars"],
+    slugs: ["word-processors", "spreadsheets", "presentation-tools", "collaborative-whiteboards", "note-taking", "screenshot-tools", "quick-translation-ocr", "pdf-tools", "launchers", "clipboard-managers", "input-source-switchers", "chinese-input-methods", "rss-readers", "menu-bar-calendars"],
   },
   {
     id: "media",
@@ -77,6 +77,7 @@ export const categoryMonograms: Record<string, string> = {
   "terminal-emulators": "窗",
   "desktop-virtual-machines": "虚",
   "local-container-environments": "容",
+  "collaborative-whiteboards": "板",
   "diagrams-as-code": "图",
   "application-secrets-management": "钥",
   "software-vulnerability-scanners": "检",
@@ -181,6 +182,7 @@ export const categoryTints: Record<string, string> = {
   "terminal-emulators": "#EEEAF7",
   "desktop-virtual-machines": "#E7EFF2",
   "local-container-environments": "#E5EFF5",
+  "collaborative-whiteboards": "#F2EDE3",
   "diagrams-as-code": "#E9F0ED",
   "application-secrets-management": "#EEE9F3",
   "software-vulnerability-scanners": "#E8F0E8",
