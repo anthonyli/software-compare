@@ -54,6 +54,7 @@ import audioEditorsEn from "./audio-editors-en.json" with { type: "json" };
 import transcriptionToolsEn from "./transcription-tools-en.json" with { type: "json" };
 import cadAdditionsEn from "./cad-additions-en.json" with { type: "json" };
 import pdfToolsEn from "./pdf-tools-en.json" with { type: "json" };
+import tuiFrameworksEn from "./tui-frameworks-en.json" with { type: "json" };
 import publicContentEn from "./public-content-en.json" with { type: "json" };
 import {
   categoryNames,
@@ -73,7 +74,7 @@ export * from "./labels";
 const CONTENT = contentEn as Record<string, string>;
 // Explicit, reviewed translations keyed by the already-cleaned public text.
 // Never recover a translation using an unclean source: it may reintroduce removed material.
-const PUBLIC_CONTENT: Record<string, string> = { ...cadAdditionsEn, ...transcriptionToolsEn, ...orcaArtifactsEn, ...codeEditorsEn, ...audioEditorsEn, ...pdfToolsEn, ...publicContentEn, ...macUtilitiesEn, ...appStoreAccountToolsEn, ...macDisplayControlsEn, ...menuBarCalendarsEn, ...macWindowLayoutsEn, ...macKeepAwakeEn, ...screenRecordersEn, ...taoShengLicenseEn, ...catalogLicenseNotesEn, ...objectStorageEn, ...paradevCloudEn, ...fileBackupEn, ...cyclingToolsEn, ...fitnessTrainingEn, ...outdoorNavigationEn, ...silverBulletServerEn, ...syncthingAndroidEn, ...gitClientsEn, ...animation2dEn, ...screenshotToolsEn, ...databaseClientsEn, ...audioRecordersEn, ...cliFrameworksEn, ...slicersEn, ...aiMemoryEn, ...internationalPaymentsEn, ...crossBorderTransfersEn, ...domainRegistrationEn, ...remoteDesktopEn, ...webHostingPricingEn, ...reqablePricingEn, ...agentBrowserAdditionsEn, ...desktopVirtualMachinesEn, ...cloudSqlDatabasesEn, ...cdnEdgeSecurityEn, ...edgeoneMakersEn, ...aiCodingAdditionsEn, ...googleCodingEn, ...apiTerminalClientsEn, ...systemTerminalsEn, ...mailServicesEn, ...proxyClientsEn, ...molePricingEn, ...clipboardPaidEn, ...baasLifecycleEn, ...diskSpaceAnalyzersEn, ...sourcePresentationAdditionsEn };
+const PUBLIC_CONTENT: Record<string, string> = { ...cadAdditionsEn, ...transcriptionToolsEn, ...orcaArtifactsEn, ...codeEditorsEn, ...audioEditorsEn, ...pdfToolsEn, ...publicContentEn, ...macUtilitiesEn, ...appStoreAccountToolsEn, ...macDisplayControlsEn, ...menuBarCalendarsEn, ...macWindowLayoutsEn, ...macKeepAwakeEn, ...screenRecordersEn, ...taoShengLicenseEn, ...catalogLicenseNotesEn, ...objectStorageEn, ...paradevCloudEn, ...fileBackupEn, ...cyclingToolsEn, ...fitnessTrainingEn, ...outdoorNavigationEn, ...silverBulletServerEn, ...syncthingAndroidEn, ...gitClientsEn, ...animation2dEn, ...screenshotToolsEn, ...databaseClientsEn, ...audioRecordersEn, ...cliFrameworksEn, ...slicersEn, ...aiMemoryEn, ...internationalPaymentsEn, ...crossBorderTransfersEn, ...domainRegistrationEn, ...remoteDesktopEn, ...webHostingPricingEn, ...reqablePricingEn, ...agentBrowserAdditionsEn, ...desktopVirtualMachinesEn, ...cloudSqlDatabasesEn, ...cdnEdgeSecurityEn, ...edgeoneMakersEn, ...aiCodingAdditionsEn, ...googleCodingEn, ...apiTerminalClientsEn, ...systemTerminalsEn, ...mailServicesEn, ...proxyClientsEn, ...molePricingEn, ...clipboardPaidEn, ...baasLifecycleEn, ...diskSpaceAnalyzersEn, ...sourcePresentationAdditionsEn, ...tuiFrameworksEn };
 
 const byZh: Record<string, string> = {};
 for (const rec of Object.values(categoryNames)) byZh[rec.zh] = rec.en;

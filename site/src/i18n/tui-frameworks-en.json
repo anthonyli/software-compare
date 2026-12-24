@@ -1,0 +1,23 @@
+{
+  "核心 MIT 开源免费；默认原生库内含 LGPL-2.1-or-later 的 FFmpeg，分发需遵守相应许可，不应把所有二进制依赖视为 MIT。": "The MIT core is free and open source. The default native library includes LGPL-2.1-or-later FFmpeg; comply with its terms when distributing, rather than treating all binary dependencies as MIT.",
+  "原生 Zig 渲染器与 TypeScript API，可用 React 或 Solid 搭建全屏终端交互界面，不负责 CLI 参数解析。": "Native Zig renderer with a TypeScript API for full-screen terminal interfaces using React or Solid; not a CLI argument parser.",
+  "Core 需要 Bun 1.3.14+（Windows ARM64 需 1.4+）或 Node.js 26.4+ 的 ESM 与实验 FFI；需匹配系统、架构及 Linux libc 的原生包。官方 React 无独立 Node.js CI 验证通道，Three.js 和运行时插件入口需 Bun。分发默认原生库须保留 FFmpeg 许可和对应源码说明，即使不播放视频；可按官方文档构建不含 FFmpeg 的版本。SSH 服务公开前需配置身份验证；输入输出调试记录可能包含应用数据。": "Core requires Bun 1.3.14+ (1.4+ on Windows ARM64) or Node.js 26.4+ with ESM and experimental FFI, plus the native package matching OS, architecture and Linux libc. React lacks a dedicated Node.js CI lane; Three.js and runtime-plugin entry points need Bun. Distributing the default native library requires FFmpeg license and corresponding source information even without video playback; the vendor documents building without FFmpeg. Configure authentication before exposing an SSH service; input/output debug captures can contain application data.",
+  "原生布局使用 Flexbox，可组织组件树、滚动及增量更新终端字符。": "Native Flexbox layout with component trees, scrolling and incremental terminal-cell updates.",
+  "Core/React/Solid 提供输入框、选择器、标签页、滚动容器及 Markdown 等组件。": "Core/React/Solid provide input, select, tab, scrolling and Markdown components.",
+  "支持键盘、鼠标、焦点与文本选择；具体鼠标或修饰键能力依终端协议。": "Keyboard, mouse, focus and text selection; mouse and modifier support depends on the terminal protocol.",
+  "createTestRenderer 在内存中渲染，可模拟键鼠并断言字符帧与样式，不需真实终端。": "createTestRenderer renders in memory, simulates keyboard and mouse, and checks character frames and styles without a physical terminal.",
+  "官方支持原生终端及 SSH 客户端；浏览器键绑定能力不等于框架在浏览器内直接运行，未核实官方 Web 渲染后端。": "Native terminals and SSH clients are documented. Browser key bindings do not establish native browser rendering; an official web-rendering backend is unconfirmed.",
+  "GitHub published_at 2026-12-18T06:09:45Z，已转换为 Asia/Shanghai": "GitHub published_at 2026-12-18T06:09:45Z, converted to Asia/Shanghai",
+  "免费开源库；3.1.5 Maven 元数据指向 LGPL 3.0，源码文件头允许 LGPL 3.0 或更新版本。": "Free and open-source library. The 3.1.5 Maven metadata links to LGPL 3.0; source headers permit LGPL 3.0 or later.",
+  "Java 文字界面库，提供底层终端、屏幕缓冲区与 GUI2 控件，可构建全屏界面或对话框。": "Java text UI library combining a low-level terminal, screen buffers and GUI2 widgets for full-screen interfaces and dialogs.",
+  "Maven Central 稳定版为 3.1.5，POM 编译目标 Java 8。图形环境可用 Swing/AWT 终端窗口，Unix 类系统可直接输出；Windows 控制台路径可能依赖额外适配或回退，不能把 Swing 窗口等同于原生控制台。未核实 3.1.5 的精确发布日期；仓库未归档，最近推送为 2026 年 7 月。": "Maven Central stable version is 3.1.5, whose POM targets Java 8. Graphical environments can use a Swing/AWT terminal window; Unix-like systems can use direct terminal output. Windows console use depends on adapter availability or fallback; a Swing window is not a native console. The exact 3.1.5 publication date is unconfirmed; the repository is not archived and last pushed in July 2026.",
+  "Screen 缓冲区和 GUI2 的容器、布局及窗口可组合字符界面。": "Screen buffers and GUI2 containers, layouts and windows compose character-based interfaces.",
+  "GUI2 提供文字输入、按钮、复选框、菜单和对话框。": "GUI2 provides text inputs, buttons, checkboxes, menus and dialogs.",
+  "支持键盘；鼠标捕获需终端支持和配置，Swing/AWT 与真实终端的鼠标能力不能视为相同。": "Keyboard input is supported; mouse capture depends on terminal support and configuration. Swing/AWT and real terminals do not imply identical mouse capabilities.",
+  "DefaultVirtualTerminal 可注入 KeyStroke，并读取指定位置字符，无需打开实际终端窗口。": "DefaultVirtualTerminal can inject KeyStroke input and read characters at specified positions without an actual terminal window.",
+  "支持终端及 Swing/AWT 窗口；Telnet 终端连接不是浏览器渲染，未核实官方浏览器后端。": "Terminals and Swing/AWT windows are supported. A Telnet terminal connection is not browser rendering; an official browser backend is unconfirmed.",
+  "Maven Central 稳定包版本，精确发布时间未核实。": "Maven Central stable package version; exact publication time unverified.",
+  "免费开源": "Free and open source",
+  "活跃": "Active",
+  "低频维护": "Infrequent maintenance"
+}

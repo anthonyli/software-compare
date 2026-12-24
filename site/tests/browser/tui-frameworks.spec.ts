@@ -117,3 +117,21 @@ for (const width of [1280, 390]) {
     }
   });
 }
+
+test('OpenTUI and Lanterna show practical limits and tests in both languages',async({page})=>{
+ for(const width of [1280,390]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('/c/tui-frameworks/');
+  const list=page.locator(width===1280?'#matrix':'#card-list');
+  for(const id of ['opentui','lanterna'])await expect(list.locator(`[data-product-id="${id}"]`)).toBeVisible();
+  for(const [id,zh,en,helper] of [['opentui','实验 FFI','experimental FFI','createTestRenderer'],['lanterna','不能把 Swing 窗口等同于原生控制台','a Swing window is not a native console','DefaultVirtualTerminal']]){
+   await page.goto('/p/tui-frameworks/'+id+'/');
+   for(const lang of ['zh-CN','en']){
+    await page.locator('[data-lang="'+lang+'"]').click();
+    await expect(page.locator(lang==='en'?'.t-en':'.t-zh').filter({hasText:lang==='en'?en:zh}).first()).toBeVisible();
+    await expect(page.locator('.feature-row').nth(3).locator(lang==='en'?'.t-en':'.t-zh').filter({hasText:helper}).first()).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+   }
+  }
+ }
+});
