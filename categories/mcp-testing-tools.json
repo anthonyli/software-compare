@@ -1,0 +1,294 @@
+{
+  "category_slug": "mcp-testing-tools",
+  "category_name_zh": "MCP 调试与测试工具",
+  "collected_at": "2026-12-24",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "这里对比 MCP 客户端、协议调试和测试工具，不是模型提供商，也不等于提供 MCP Server。测试调用有可能修改真实系统、发送数据或产生费用；仅连接获授权的测试服务，使用受限凭据和合成数据，不把令牌、工具参数或响应写入公开日志。",
+  "features": [
+    {
+      "key": "mcp_stdio",
+      "label": "本地 STDIO"
+    },
+    {
+      "key": "mcp_http",
+      "label": "远程 HTTP"
+    },
+    {
+      "key": "tool_call",
+      "label": "工具发现与调用"
+    },
+    {
+      "key": "resource_prompt",
+      "label": "资源与提示词"
+    },
+    {
+      "key": "oauth_debug",
+      "label": "OAuth 调试"
+    },
+    {
+      "key": "mcp_apps_ui",
+      "label": "MCP Apps 界面预览"
+    },
+    {
+      "key": "cli_ci",
+      "label": "命令行与 CI"
+    },
+    {
+      "key": "model_eval",
+      "label": "模型行为评估"
+    }
+  ],
+  "products": [
+    {
+      "id": "mcp-inspector",
+      "name": "MCP Inspector",
+      "official_url": "https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector",
+      "github_url": "https://github.com/modelcontextprotocol/inspector",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0 与 MIT（代码许可过渡）；文档 CC-BY-4.0",
+      "pricing_model": "完全免费",
+      "summary": "MCP 官方协议检查工具，提供浏览器界面、可脚本化 CLI、交互 TUI 和实验性连接 CLI，适合开发与回归验证。",
+      "price_summary": "开源软件免费，本地运行无需订阅；被测服务、网络和第三方模型等资源仍可能收费。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Web、CLI、TUI 与实验性的 mcpdo 同一软件包，无软件许可费。"
+        }
+      ],
+      "free_tier_limits": "以 2.20.0 为准，Node.js 支持 22.23.4 起的 22.x、24.22.1 起的 24.x 或 26.12.1 及以上；Web 是本地 Node 服务加浏览器界面，不是托管 SaaS。代码处于 MIT 向 Apache-2.0 过渡，未同意重授权的旧贡献仍保持 MIT，非规范文档另用 CC-BY-4.0。官方说明 OAuth 令牌和 STDIO 环境变量默认进入系统密钥链；无可用密钥链时可能落到未加密的本地秘密文件，除非配置加密或仅内存。只连接可信的授权测试端点，保留本机绑定和会话鉴权。它侧重确定性协议测试，不提供所需模型或托管推理额度。",
+      "github_stars": 11556,
+      "latest_release": "2.20.0",
+      "latest_release_date": "2026-12-18 15:43",
+      "latest_release_date_note": "GitHub published_at 2026-12-18T07:43:20Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "mcp_stdio": {
+          "value": "yes",
+          "note": "可启动获授权的本地 STDIO server；进程可能拥有当前用户权限。"
+        },
+        "mcp_http": {
+          "value": "yes",
+          "note": "支持 Streamable HTTP 与旧 SSE，取决于连接协议版本。"
+        },
+        "tool_call": {
+          "value": "yes",
+          "note": "发现工具、查看参数结构并运行指定调用。"
+        },
+        "resource_prompt": {
+          "value": "yes",
+          "note": "可列出及读取资源、查看提示词与模板。"
+        },
+        "oauth_debug": {
+          "value": "yes",
+          "note": "可检查 OAuth 流程及调试记录，敏感输出需要保护。"
+        },
+        "mcp_apps_ui": {
+          "value": "yes",
+          "note": "Web 客户端支持 MCP Apps 渲染和沙箱检查；不同宿主实现仍需各自验证。"
+        },
+        "cli_ci": {
+          "value": "yes",
+          "note": "CLI 可进行确定性 smoke test；TUI 交互使用，mcpdo 仍为实验性。"
+        },
+        "model_eval": {
+          "value": "no",
+          "note": "不将确定性协议与断言测试视为内置跨模型行为评估。"
+        }
+      },
+      "sources": [
+        "https://github.com/modelcontextprotocol/inspector/releases/tag/2.20.0",
+        "https://github.com/modelcontextprotocol/inspector/blob/2.20.0/LICENSE",
+        "https://github.com/modelcontextprotocol/inspector/blob/2.20.0/README.md",
+        "https://github.com/modelcontextprotocol/inspector/blob/2.20.0/package.json",
+        "https://github.com/modelcontextprotocol/inspector/blob/2.20.0/clients/cli/README.md",
+        "https://github.com/modelcontextprotocol/inspector/blob/2.20.0/docs/secret-storage.md",
+        "https://github.com/modelcontextprotocol/inspector/blob/2.20.0/docs/mcp-app-review.md"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "mcpjam",
+      "name": "MCPJam",
+      "official_url": "https://www.mcpjam.com/",
+      "github_url": "https://github.com/MCPJam/inspector",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": false,
+      "license": "部分开源：Apache-2.0 核心；指定服务与评估代码适用 EE 商业许可",
+      "pricing_model": "免费增值",
+      "summary": "面向 MCP Server、MCP Apps 与 ChatGPT Apps 的测试平台，兼具协议调试、模型 Playground、宿主模拟与评估。",
+      "price_summary": "本地开源核心免费。云 Free 每日 200 credits，另一次性 500 eval iterations；年付 Pro US$288/年、Team US$2,388/年，企业询价。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "无需绑卡；200 credits/天、一次性 500 评估迭代， trace 可查 7 天；无座位数限制。"
+        },
+        {
+          "plan": "Pro",
+          "price": "288",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付总额 US$288，月均 US$24；5,000 credits/月，额外 1,000 credits US$10，可结转最多 10,000。"
+        },
+        {
+          "plan": "Team",
+          "price": "2388",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付总额 US$2,388，月均 US$199；50,000 credits/月，额外 1,000 credits US$9，结转最多 100,000，基础 RBAC。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "询价；SSO、审计保留和高级权限等企业能力。"
+        }
+      ],
+      "free_tier_limits": "以 3.34.2 为准。桌面端 Mac/Windows，终端版本包要求 Node.js 22+（README 的 20+ 低于实际 package.json），Linux 可用终端或容器，并非原生桌面安装包。托管网页仅适用于可达 HTTPS server；本地 STDIO 与私有端点使用本地工具。客户端、Inspector、核心 CLI/SDK 采用 Apache-2.0；仓库 LICENSE 对指定服务和评估文件引用 EE 许可，开发测试可用不等于允许免费生产运行，生产需有效 EE 订阅或相应协议。云 Free 的 200 credits 按天、500 eval iterations 为一次性；手工 Playground 与 OAuth 调试无功能点数费，但模型推理另计，Evals 与 User Testing 每 prompt 3 credits、Swarm 5 credits；自备模型 Key 不免除所有平台费用。Free 托管模型额度用尽会锁定，不自动加购；付费 credits 在组织内共享。托管评估、模型调用、可选隧道与遥测存在外部数据边界；本地运行不承诺全部能力离线，避免上传真实凭据、提示词及工具响应。",
+      "github_stars": 2397,
+      "latest_release": "v3.34.2",
+      "latest_release_date": "2026-12-24 09:41",
+      "latest_release_date_note": "GitHub published_at 2026-12-24T01:41:57Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "mcp_stdio": {
+          "value": "yes",
+          "note": "本地终端、桌面与容器支持 STDIO；云端网页不能直接访问本地进程。"
+        },
+        "mcp_http": {
+          "value": "yes",
+          "note": "本地支持 HTTP/S，托管端仅可达 HTTPS endpoint。"
+        },
+        "tool_call": {
+          "value": "yes",
+          "note": "交互查看、执行工具并检查 JSON-RPC 请求/响应。"
+        },
+        "resource_prompt": {
+          "value": "yes",
+          "note": "支持资源及提示词；资源模板仅在本地模式显示。"
+        },
+        "oauth_debug": {
+          "value": "yes",
+          "note": "专用 OAuth 调试器，支持授权流程及协议一致性检查。"
+        },
+        "mcp_apps_ui": {
+          "value": "yes",
+          "note": "MCP Apps 与 ChatGPT Apps widget 模拟；真实宿主渲染需要另测。"
+        },
+        "cli_ci": {
+          "value": "yes",
+          "note": "CLI/SDK 可接入 CI 并检查协议契约，云端登录及模型资源按需。"
+        },
+        "model_eval": {
+          "value": "partial",
+          "note": "支持跨模型/宿主评估；本地断言与托管模型判分是不同能力，受额度与授权限制。"
+        }
+      },
+      "sources": [
+        "https://github.com/MCPJam/inspector/releases/tag/v3.34.2",
+        "https://github.com/MCPJam/inspector/blob/v3.34.2/LICENSE",
+        "https://github.com/MCPJam/inspector/blob/v3.34.2/mcpjam-inspector/server/evals/LICENSE",
+        "https://github.com/MCPJam/inspector/blob/v3.34.2/mcpjam-inspector/package.json",
+        "https://www.mcpjam.com/pricing",
+        "https://docs.mcpjam.com/inspector/mcp-support",
+        "https://docs.mcpjam.com/hosted/overview",
+        "https://docs.mcpjam.com/evaluate/overview",
+        "https://docs.mcpjam.com/inspector/telemetry-privacy",
+        "https://docs.mcpjam.com/troubleshooting/error-codes"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24",
+      "source_availability": "partial"
+    },
+    {
+      "id": "philschmid-mcp-cli",
+      "name": "mcp-cli",
+      "official_url": "https://github.com/philschmid/mcp-cli",
+      "github_url": "https://github.com/philschmid/mcp-cli",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "基于 Bun 的轻量命令行 MCP 客户端，适合 Agent 按需发现工具、读取参数定义与执行 JSON 调用。",
+      "price_summary": "MIT 开源、免费，官方发行包为 macOS Intel/ARM 和 Linux x64；连接的外部服务另计。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "单独 CLI，无内置模型服务或判分额度。"
+        }
+      ],
+      "free_tier_limits": "稳定 v0.3.0 发布于 2026-01-23，官方发行包为 macOS x64、arm64 与 Linux x64；Windows 和 Linux ARM 官方包未确认。源码构建需 Bun。支持本地 STDIO、HTTP 和自定义请求头，通过配置筛选可调用工具；配置过滤不是服务端权限控制。后台连接池默认空闲 60 秒结束。命令行输出 JSON 便于脚本断言，但不等于可视化调试、OAuth 全流程调试或模型评估；资源与提示词能力未确认。项目最近推送为 2026-02-06 北京时间，当前维护状态未确认。避免在配置、命令历史及日志中保存明文令牌；调用仍可能产生外部写入或费用。",
+      "github_stars": 1305,
+      "latest_release": "v0.3.0",
+      "latest_release_date": "2026-01-23 21:56",
+      "latest_release_date_note": "GitHub published_at 2026-01-23T13:56:47Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "未知",
+      "features": {
+        "mcp_stdio": {
+          "value": "yes",
+          "note": "支持 STDIO server，配置本地启动命令。"
+        },
+        "mcp_http": {
+          "value": "yes",
+          "note": "支持 HTTP MCP endpoint 和自定义 Header；旧 SSE 未确认。"
+        },
+        "tool_call": {
+          "value": "yes",
+          "note": "列出、搜索、查看工具 schema 及 JSON 调用，支持按配置筛选。"
+        },
+        "resource_prompt": {
+          "value": "unknown",
+          "note": "该版本文档主要列工具操作，未确认独立资源和提示词能力。"
+        },
+        "oauth_debug": {
+          "value": "unknown",
+          "note": "自定义授权头不等于完整 OAuth 调试器；后者未确认。"
+        },
+        "mcp_apps_ui": {
+          "value": "no",
+          "note": "纯 CLI，没有已确认的 MCP Apps 图形预览。"
+        },
+        "cli_ci": {
+          "value": "yes",
+          "note": "通过命令行 JSON 输出与退出状态在脚本中做断言；不提供托管 CI。"
+        },
+        "model_eval": {
+          "value": "no",
+          "note": "工具调用客户端，不包含模型行为评估平台。"
+        }
+      },
+      "sources": [
+        "https://github.com/philschmid/mcp-cli/releases/tag/v0.3.0",
+        "https://github.com/philschmid/mcp-cli/blob/v0.3.0/README.md",
+        "https://github.com/philschmid/mcp-cli/blob/v0.3.0/LICENSE",
+        "https://github.com/philschmid/mcp-cli"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    }
+  ]
+}
