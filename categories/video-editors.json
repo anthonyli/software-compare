@@ -466,19 +466,40 @@
         "Linux"
       ],
       "open_source": true,
-      "license": "GPL-2.0",
-      "pricing_model": "完全免费",
-      "price_summary": "完全免费开源。",
+      "license": "GPL-2.0-only",
+      "pricing_model": "开源免费版 / 商店买断",
+      "price_summary": "GitHub 官方发布版免费，Mac App Store 美区 US$18.99、中国大陆区 ¥128（一次性购买）；Microsoft Store 为付费分发，具体价格以当地商店为准。",
       "prices": [
         {
-          "plan": "全部功能",
+          "plan": "GitHub 官方发布版",
           "price": "免费",
           "currency": null,
           "period": null,
-          "note": "官网/仓库定位为无损音视频剪切工具"
+          "note": "Windows、macOS 和 Linux 可免费下载，无功能许可费；GitHub 新版本可能是公开测试版。"
+        },
+        {
+          "plan": "Mac App Store（美国）",
+          "price": "18.99",
+          "currency": "USD",
+          "period": "once",
+          "note": "美区一次性购买，非订阅；不代表全球售价。"
+        },
+        {
+          "plan": "Mac App Store（中国大陆）",
+          "price": "128",
+          "currency": "CNY",
+          "period": "once",
+          "note": "中国大陆区一次性购买，非订阅；不与其他地区价格换算比较。"
+        },
+        {
+          "plan": "Microsoft Store（Windows）",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "官方 FAQ 确认收费，自动更新并签名；具体地区价格待确认。"
         }
       ],
-      "free_tier_limits": "无。它是快速剪切/合并工具，不是完整 NLE。",
+      "free_tier_limits": "免费 GitHub 版本与商店版核心功能相同，商店版自动更新、可能比 GitHub 版本滞后；Mac App Store 不支持 VOB，写入时需授权输出目录；Windows GitHub 版未代码签名。当前支持 Windows 10/11 x64、macOS 13+（Intel 与 Apple Silicon）、Linux x64/arm64。按官方隐私说明，媒体在本机处理；GitHub 与 Snap 版启动时检查新闻和更新，可关闭，GPS 地图与部分拼写检查可能向第三方请求。默认无损剪切从目标前方关键帧开始，不保证逐帧精确；合并要求编码参数一致。不是完整多轨剪辑器。",
       "github_stars": 45958,
       "latest_release": "3.70.2",
       "latest_release_date": "2026-10-28 14:48",
@@ -533,8 +554,16 @@
       },
       "sources": [
         "https://losslesscut.app/",
-        "https://github.com/mifi/lossless-cut"
-      ]
+        "https://github.com/mifi/lossless-cut",
+        "https://losslesscut.app/docs/faq",
+        "https://losslesscut.app/docs/requirements",
+        "https://losslesscut.app/privacy-policy",
+        "https://github.com/mifi/lossless-cut/blob/v3.70.2/package.json",
+        "https://apps.apple.com/us/app/losslesscut/id1505323402?mt=12",
+        "https://apps.apple.com/cn/app/losslesscut/id1505323402?mt=12",
+        "https://apps.microsoft.com/detail/9p30lsr4705l"
+      ],
+      "verified_at": "2026-12-24"
     },
     {
       "id": "pitivi",
