@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Original illustration for Compare / 软件对比. No third-party marks. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none" role="img" aria-hidden="true">
+ <defs>
+  <linearGradient id="wash-diagrams-as-code" x1="0" y1="0" x2="480" y2="260" gradientUnits="userSpaceOnUse"><stop stop-color="#FCFDFA" stop-opacity="0"/><stop offset="1" stop-color="#C6DBD0" stop-opacity=".35"/></linearGradient>
+  <filter id="soft-diagrams-as-code" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#111111" flood-opacity=".10"/></filter>
+  <pattern id="dots-diagrams-as-code" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="translate(18,16)"><circle cx="1.2" cy="1.2" r="1.05" fill="#111111" opacity=".35"/></pattern>
+ </defs>
+ <rect width="480" height="260" fill="#E9F0ED"/><rect width="480" height="260" fill="url(#wash-diagrams-as-code)" opacity=".85"/>
+ <ellipse cx="47" cy="223" rx="73" ry="46" fill="#FFFFFF" opacity=".35"/><ellipse cx="437" cy="41" rx="68" ry="48" fill="#FFFFFF" opacity=".35"/>
+ <rect width="480" height="260" fill="url(#dots-diagrams-as-code)" opacity=".45"/>
+ <g filter="url(#soft-diagrams-as-code)">
+  <rect x="47" y="48" width="167" height="153" rx="17" fill="#FFF"/>
+  <rect x="62" y="62" width="137" height="125" rx="10" fill="#E3ECE8"/>
+  <g fill="#111111"><circle cx="75" cy="73" r="3"/><circle cx="85" cy="73" r="3"/><circle cx="95" cy="73" r="3"/></g>
+  <g stroke="#111111" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+   <path d="m87 89-10 13 10 13m17-26 10 13-10 13m-3-28-9 30"/>
+   <path d="M127 92h54m-54 16h42M78 129h103m-103 15h67m-67 15h87" stroke="#617D71"/>
+   <path d="M214 124h51m-13-13 13 13-13 13" stroke-width="4"/>
+  </g>
+  <rect x="268" y="38" width="164" height="179" rx="17" fill="#FFF"/>
+  <rect x="282" y="52" width="136" height="151" rx="10" fill="#E1ECE4"/>
+  <g stroke="#111111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M350 94v18m-33 0h66m-66 0v17m66-17v17m-66 27v14h33m33-14v14h-33" />
+   <rect x="325" y="65" width="50" height="29" rx="7" fill="#FFF"/>
+   <rect x="292" y="129" width="50" height="27" rx="7" fill="#D1E4DB"/>
+   <rect x="358" y="129" width="50" height="27" rx="7" fill="#D1D9ED"/>
+   <path d="m350 165 13 12-13 12-13-12z" fill="#F2E4C7"/>
+   <path d="M336 79h28m-62 63h30m36 0h30"/>
+  </g>
+  <g transform="rotate(-8 146 198)"><rect x="103" y="169" width="88" height="61" rx="11" fill="#FFF"/><g stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="116" y="180" width="62" height="36" rx="5" fill="#E5EDE8"/><circle cx="130" cy="189" r="4" fill="#FFF"/><path d="m121 210 15-14 11 9 15-13 11 18"/></g></g>
+  <g transform="rotate(7 360 196)"><rect x="315" y="165" width="95" height="64" rx="11" fill="#FFF"/><g stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M329 177h67v40h-67z" fill="#E5EDE8"/><path d="m341 188 7 6-7 6m13 0h31m-31 8h20"/></g></g>
+ </g>
+</svg>

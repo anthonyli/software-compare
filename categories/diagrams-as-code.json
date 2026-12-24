@@ -1,0 +1,446 @@
+{
+  "category_slug": "diagrams-as-code",
+  "category_name_zh": "图表即代码",
+  "collected_at": "2026-12-24",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较将文本源代码转换为图形的语言和渲染工具，适合设计文档、软件架构、AI 生成后可审查的流程以及版本控制，不是拖放式交互白板。不同工具的图语义、布局与导出不同；SVG、PNG、PDF 与文本输出不代表具有矢量编辑器或可互换源代码。免费核心不含商业在线编辑/协作、远程渲染和基础设施；敏感架构文档建议用本地渲染，外部链接、图片、字体、依赖、插件和服务器需要明确边界。",
+  "features": [
+    {
+      "key": "text_dsl",
+      "label": "文本绘图语言"
+    },
+    {
+      "key": "flow_arch",
+      "label": "流程与架构图"
+    },
+    {
+      "key": "uml_sequence",
+      "label": "UML 时序与类图"
+    },
+    {
+      "key": "er_schema",
+      "label": "数据关系图"
+    },
+    {
+      "key": "auto_layout",
+      "label": "自动布局"
+    },
+    {
+      "key": "style_config",
+      "label": "主题与样式"
+    },
+    {
+      "key": "svg_export",
+      "label": "SVG 矢量输出"
+    },
+    {
+      "key": "raster_pdf",
+      "label": "PNG/PDF 输出"
+    },
+    {
+      "key": "terminal_text",
+      "label": "终端文本图"
+    },
+    {
+      "key": "local_render",
+      "label": "本地渲染"
+    },
+    {
+      "key": "embed_ci",
+      "label": "文档与 CI 集成"
+    },
+    {
+      "key": "preview",
+      "label": "实时预览"
+    }
+  ],
+  "products": [
+    {
+      "id": "mermaid",
+      "name": "Mermaid",
+      "official_url": "https://mermaid.js.org/",
+      "github_url": "https://github.com/mermaid-js/mermaid",
+      "platforms": [
+        "Web",
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "以 Markdown 风格文本描述流程、时序、类图和数据关系；v13 可在无浏览器 DOM 的环境生成 SVG 或终端文本。",
+      "price_summary": "MIT 核心和开源 CLI 免费；Mermaid Chart 等商业协作产品单独计算。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源本地绘图核心无席位或图表次数付费墙；第三方服务、字体与基础设施另计。"
+        }
+      ],
+      "free_tier_limits": "mermaid@13.0.0 标签 MIT，2026 年 12 月发布的 v13 重写为无需浏览器 DOM 的核心，支持浏览器、Node.js 20+、Web Workers 与内置 CLI。可用 flowchart、sequence、class、ER、state、architecture、Gantt 等语法；部分图型支持 ASCII/Unicode，非所有图型均支持。核心 CLI mermaid render 原生输出 SVG/ascii；PNG/PDF 需要另装基于无头浏览器的 @mermaid-js/mermaid-cli（mmdc），当前 npm latest 12.2.0 依赖 Mermaid ^12.2.0 且 Node.js ≥22.13.0，不能假定它支持全部 v13 语法。v13 从 npm 引入默认不自动渲染，CDN 默认不同，旧 HTML 标签、数学、图标、交互和 ELK 等能力需要注册插件/使用 mermaid-max；v12 特定样式、插件 API 及部分布局升级时需检查。图表可与 Markdown/GitHub、Obsidian 等文档工具或 JavaScript API 集成，具体宿主的 Mermaid 版本可能滞后。官方 Live Editor 与商业 Mermaid Chart 分开；本地准备依赖及图片字体即可不依赖远程渲染，外部 CDN/图标或线上分享可能联网，全面遥测未经独立测试。保持 strict 安全级别，嵌入不可信图表应评估链接和插件。",
+      "github_stars": 91627,
+      "latest_release": "mermaid@13.0.0",
+      "latest_release_date": "2026-12-17 04:56",
+      "latest_release_date_note": "GitHub published_at 2026-12-16T20:56:16Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "text_dsl": {
+          "value": "yes",
+          "note": "Markdown 围栏或独立 Mermaid 文本。"
+        },
+        "flow_arch": {
+          "value": "yes",
+          "note": "Flowchart、Architecture、C4、Block 等。"
+        },
+        "uml_sequence": {
+          "value": "yes",
+          "note": "时序、类、状态、用例等图型。"
+        },
+        "er_schema": {
+          "value": "yes",
+          "note": "ER 图与 JSON/YAML Beta 等。"
+        },
+        "auto_layout": {
+          "value": "yes",
+          "note": "默认布局及可注册 ELK、grid、tidy-tree。"
+        },
+        "style_config": {
+          "value": "yes",
+          "note": "主题、CSS 变量及可选手绘插件。"
+        },
+        "svg_export": {
+          "value": "yes",
+          "note": "v13 核心原生 SVG。"
+        },
+        "raster_pdf": {
+          "value": "partial",
+          "note": "另装 mmdc 12.2.0 用无头浏览器，不能保证 v13 全语法。"
+        },
+        "terminal_text": {
+          "value": "yes",
+          "note": "核心 CLI ascii/Unicode，部分图型。"
+        },
+        "local_render": {
+          "value": "yes",
+          "note": "Node 20+ 无 DOM，依赖与资源本地后可本地渲染。"
+        },
+        "embed_ci": {
+          "value": "yes",
+          "note": "Markdown 预览、JS API、CLI；宿主版本可能不同。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "Live Editor 和编辑器集成，非拖放式白板。"
+        }
+      },
+      "sources": [
+        "https://github.com/mermaid-js/mermaid",
+        "https://github.com/mermaid-js/mermaid/blob/mermaid@13.0.0/LICENSE",
+        "https://github.com/mermaid-js/mermaid/releases/tag/mermaid@13.0.0",
+        "https://mermaid.js.org/intro/index.html",
+        "https://mermaid.js.org/config/mermaidCLI.html",
+        "https://mermaid.js.org/config/migration",
+        "https://mermaid.js.org/config/packages",
+        "https://mermaid.js.org/community/security.html",
+        "https://github.com/mermaid-js/mermaid-cli",
+        "https://www.npmjs.com/package/@mermaid-js/mermaid-cli",
+        "https://registry.npmjs.org/%40mermaid-js%2Fmermaid-cli/latest"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "d2-diagram",
+      "name": "D2",
+      "official_url": "https://d2lang.com/",
+      "github_url": "https://github.com/d2lang/d2",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MPL-2.0",
+      "pricing_model": "完全免费",
+      "summary": "文本驱动的软件架构绘图语言，强调布线与自动布局，支持图层、场景、时序及完整本地导出。",
+      "price_summary": "MPL-2.0 CLI 与内置 TALA 免费；D2 Studio 历史商业工具不是核心许可。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源本地绘图核心无席位或图表次数付费墙；第三方服务、字体与基础设施另计。"
+        }
+      ],
+      "free_tier_limits": "v0.12.0 标签 MPL-2.0，仓库已使用 d2lang/d2；Linux/macOS/Windows CLI，Go d2lib、JavaScript/TypeScript 的 D2.js (WASM) API，以及本地 watch 预览。D2 使用声明式文本定义节点和边、容器、方向、SQL table 与 sequence、类图，支持布局配置、主题、手绘风格、图层/场景/步骤。自 v0.9.0 TALA 布局已开源并内置，同时支持 Dagre/ELK；不再需要购买独立 TALA 插件或许可证。v0.12.0 提供内置渲染器，可输出 SVG、PNG、PDF、PPTX、GIF、ASCII；原生 PNG 无外置无头浏览器，PDF/PPTX 使用图形导出，不保证单个图形元素可编辑，MP4/WebM 需支持编码的 FFmpeg。ASCII 部分形状退化；格式和布局升级可能改变输出。官方 CLI/MCP/Agent skill 可供编辑器或自动化生成，但不等于云端商业编辑器。库与 CLI 完成安装后可本地运行，官方 README 说明默认周期检查版本；网络图片、字体、外部接口和线上 Playground 依配置，避免把私有图源放入分享 URI。D2 的内联 SVG 重复放置需不同 salt，0.12 仍可能有样式/渐变/投影冲突，通常用 img 更隔离。",
+      "github_stars": 26304,
+      "latest_release": "v0.12.0",
+      "latest_release_date": "2026-12-20 07:40",
+      "latest_release_date_note": "GitHub published_at 2026-12-19T23:40:12Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "text_dsl": {
+          "value": "yes",
+          "note": "D2 源文件、变量、导入及布局选项。"
+        },
+        "flow_arch": {
+          "value": "yes",
+          "note": "架构容器、连接、流程、C4 风格图。"
+        },
+        "uml_sequence": {
+          "value": "yes",
+          "note": "sequence_diagram、class 形状。"
+        },
+        "er_schema": {
+          "value": "yes",
+          "note": "SQL table 与连接字段。"
+        },
+        "auto_layout": {
+          "value": "yes",
+          "note": "Dagre、ELK、TALA 已开源并内置。"
+        },
+        "style_config": {
+          "value": "yes",
+          "note": "颜色、主题、手绘、样式类与布局控制。"
+        },
+        "svg_export": {
+          "value": "yes",
+          "note": "SVG 原生；内联多图注意 ID/样式隔离。"
+        },
+        "raster_pdf": {
+          "value": "yes",
+          "note": "内置 PNG，PDF/PPTX 使用图形导出。"
+        },
+        "terminal_text": {
+          "value": "yes",
+          "note": "ASCII；部分图形降级。"
+        },
+        "local_render": {
+          "value": "yes",
+          "note": "安装完成后本地渲染；外部资源和更新检查另管。"
+        },
+        "embed_ci": {
+          "value": "yes",
+          "note": "CLI、Go/JS、MCP/Skill 与文档集成。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "本地 watch 预览或 Playground。"
+        }
+      },
+      "sources": [
+        "https://github.com/d2lang/d2",
+        "https://github.com/d2lang/d2/blob/v0.12.0/LICENSE.txt",
+        "https://github.com/d2lang/d2/releases/tag/v0.12.0",
+        "https://d2lang.com/releases/0.12.0/",
+        "https://d2lang.com/releases/0.9.0/",
+        "https://d2lang.com/blog/tala-is-open-source/",
+        "https://d2lang.com/tour/intro/",
+        "https://d2lang.com/tour/exports/",
+        "https://d2lang.com/tour/composition-formats/",
+        "https://d2lang.com/tour/sql-tables/",
+        "https://d2lang.com/tour/sequence-diagrams/",
+        "https://github.com/d2lang/d2/blob/v0.12.0/README.md"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "plantuml",
+      "name": "PlantUML",
+      "official_url": "https://plantuml.com/",
+      "github_url": "https://github.com/plantuml/plantuml",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "完全免费",
+      "summary": "成熟的文本 UML 绘图工具，覆盖时序、用例、类、活动、部署、ER 及多种扩展图型。",
+      "price_summary": "免费开源，完整默认 GPL-3.0；另有不同许可证、附带功能不同的构建。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源本地绘图核心无席位或图表次数付费墙；第三方服务、字体与基础设施另计。"
+        }
+      ],
+      "free_tier_limits": "v1.2026.10 主标签 LICENSE 为 GPL-3.0，但官网同时提供 GPLv2、LGPL、Apache 2.0、BSD、EPL-2.0、MIT 等不同编译/源码发行；不是同一个完整 JAR 自动适用任选许可证。官方矩阵说明 Ditaa 在 GPL/LGPL 构建可用，ELK 仅 EPL 构建；LGPL 可选不含嵌入式 Graphviz 的版本，其他附带组件差异以对应发行说明为准。Java 建议 11+，特制 Java 8 版另有下载；部分布局需要 Graphviz，一些图型使用内部/Smetana 等布局，可本地或自建服务器。支持标准 UML、Chen/IE ER、Gantt、WBS、JSON/YAML 等，预处理可用但外部 include、图像与链接有权限风险；使用对应安全 profile，对不可信服务端输入应禁用本地文件与外部 URL 或严格 allowlist。常用输出 SVG/PNG/PDF；ASCII/Unicode 仅适用时序图，具体输出依图型与依赖。官方说明图像可能包含源码元数据，对外分享先检查隐藏信息；图源自身及附带素材的许可证仍适用。官方公共渲染服务可能接收源码，不将私密图源发到线上，本地依赖与字体准备后可离线，完整遥测未独立验证。",
+      "github_stars": 13489,
+      "latest_release": "v1.2026.10",
+      "latest_release_date": "2026-11-11 19:23",
+      "latest_release_date_note": "GitHub published_at 2026-11-11T11:23:55Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "text_dsl": {
+          "value": "yes",
+          "note": "PlantUML 文本、宏与预处理。"
+        },
+        "flow_arch": {
+          "value": "yes",
+          "note": "活动、组件、部署、网络等图。"
+        },
+        "uml_sequence": {
+          "value": "yes",
+          "note": "时序、类、用例、状态等 UML。"
+        },
+        "er_schema": {
+          "value": "yes",
+          "note": "Chen 记法与 Information Engineering。"
+        },
+        "auto_layout": {
+          "value": "yes",
+          "note": "Graphviz 或内部引擎；ELK 仅 EPL 构建。"
+        },
+        "style_config": {
+          "value": "yes",
+          "note": "主题、样式、skinparam 与标准库。"
+        },
+        "svg_export": {
+          "value": "yes",
+          "note": "SVG，注意源码元数据。"
+        },
+        "raster_pdf": {
+          "value": "yes",
+          "note": "PNG/PDF；具体类型和依赖影响输出。"
+        },
+        "terminal_text": {
+          "value": "partial",
+          "note": "ASCII/Unicode 仅时序图。"
+        },
+        "local_render": {
+          "value": "yes",
+          "note": "Java 和适用布局依赖，本地渲染。"
+        },
+        "embed_ci": {
+          "value": "yes",
+          "note": "CLI、Java 集成、IDE/文档及自建服务。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "GUI 或本机服务实时预览。"
+        }
+      },
+      "sources": [
+        "https://github.com/plantuml/plantuml",
+        "https://github.com/plantuml/plantuml/blob/v1.2026.10/LICENSE",
+        "https://github.com/plantuml/plantuml/releases/tag/v1.2026.10",
+        "https://plantuml.com/download",
+        "https://plantuml.com/license",
+        "https://plantuml.com/en/starting",
+        "https://plantuml.com/command-line",
+        "https://plantuml.com/security",
+        "https://plantuml.com/faq",
+        "https://plantuml.com/ie-diagram",
+        "https://plantuml.com/er-diagram"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "graphviz",
+      "name": "Graphviz",
+      "official_url": "https://graphviz.org/",
+      "github_url": null,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "open_source": true,
+      "license": "EPL-2.0",
+      "pricing_model": "完全免费",
+      "summary": "通用图网络可视化工具套件，使用 DOT 语言及多种图布局引擎，适合关系图、依赖图与架构基础。",
+      "price_summary": "当前 EPL-2.0 版本免费开源，自带或外部渲染插件依安装方式。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源本地绘图核心无席位或图表次数付费墙；第三方服务、字体与基础设施另计。"
+        }
+      ],
+      "free_tier_limits": "官方主仓在 GitLab，不将第三方 GitHub 镜像的 Star 当项目指标。GitLab release API 最新正式 16.1.3，官网 Windows 下载列表尚显示 16.1.2，但 16.1.3 发布资产已含 Windows 安装包。16.1.3 标签 LICENSE 为 Eclipse Public License 2.0；官网说明 2026 年 3 月变更，旧版本曾用早期许可，不能继续标为 EPL-1.0。提供 DOT 语言有向/无向图、子图、端口、节点/边样式和自定义图形。dot 分层，neato/fdp/sfdp 弹簧模型，多种布局用于一般图网络；不内置 Mermaid/PlantUML 的 UML 时序及类图或 ER 语义，能用节点、Record/HTML 标签和边手动表达。CLI 导出 SVG、PNG、PDF、plain/DOT/JSON 与文本等；可用格式和质量取决于编译配置与插件（如 Cairo、GD）；PDF 需要适用渲染器。可使用 C 库、外部语言绑定及 CI，部分发行包含图浏览器/编辑器工具而非现代实时协作。安装后本地渲染，字体或图像资源由操作者提供；导出的 SVG/图像可能携带链接及外部资源，敏感内容避免交给线上服务，完整遥测未独立验证。",
+      "github_stars": null,
+      "latest_release": "16.1.3",
+      "latest_release_date": "2026-12-07 02:25",
+      "latest_release_date_note": "GitLab released_at 2026-12-06T18:25:20.369Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "text_dsl": {
+          "value": "yes",
+          "note": "DOT 节点、边、端口、子图。"
+        },
+        "flow_arch": {
+          "value": "yes",
+          "note": "通用有向/无向关系与层次图、架构拓扑。"
+        },
+        "uml_sequence": {
+          "value": "partial",
+          "note": "可手工表示 UML 外观，非专有时序/类图语义引擎。"
+        },
+        "er_schema": {
+          "value": "partial",
+          "note": "Record、HTML 标签与连接可表达关系，非 ER 专用语法。"
+        },
+        "auto_layout": {
+          "value": "yes",
+          "note": "dot、neato、fdp、sfdp 等布局。"
+        },
+        "style_config": {
+          "value": "yes",
+          "note": "节点/边属性、字体、颜色、形状与端口。"
+        },
+        "svg_export": {
+          "value": "yes",
+          "note": "SVG、SVG inline；渲染器差异。"
+        },
+        "raster_pdf": {
+          "value": "yes",
+          "note": "PNG 与 PDF，依具体渲染插件。"
+        },
+        "terminal_text": {
+          "value": "yes",
+          "note": "ASCII/文本相关输出，依安装插件。"
+        },
+        "local_render": {
+          "value": "yes",
+          "note": "本地 CLI 与库，字体/图像资源自行准备。"
+        },
+        "embed_ci": {
+          "value": "yes",
+          "note": "CLI、C 库、第三方语言绑定和文档生成。"
+        },
+        "preview": {
+          "value": "partial",
+          "note": "部分安装图浏览器/编辑器；现代实时预览多靠集成。"
+        }
+      },
+      "sources": [
+        "https://gitlab.com/graphviz/graphviz",
+        "https://gitlab.com/graphviz/graphviz/-/releases/16.1.3",
+        "https://gitlab.com/graphviz/graphviz/-/blob/16.1.3/LICENSE",
+        "https://graphviz.org/license/",
+        "https://graphviz.org/download/",
+        "https://graphviz.org/doc/info/lang.html",
+        "https://graphviz.org/docs/layouts/",
+        "https://graphviz.org/docs/outputs/",
+        "https://graphviz.org/docs/outputs/pdf/",
+        "https://graphviz.org/docs/outputs/svg/"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    }
+  ]
+}
