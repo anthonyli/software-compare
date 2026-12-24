@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const read=slug=>JSON.parse(fs.readFileSync(new URL(`../../categories/${slug}.json`,import.meta.url),'utf8'));
 const expected={'api-clients':['insomnia','postman'],'database-clients':['beekeeper-community','heidisql','pgadmin']};
 test('developer tool additions retain dates, evidence and bilingual complete rows',()=>{
- const en=JSON.parse(fs.readFileSync(new URL('../src/i18n/content-en.json',import.meta.url),'utf8'));
+ const en={...JSON.parse(fs.readFileSync(new URL('../src/i18n/content-en.json',import.meta.url),'utf8')),...JSON.parse(fs.readFileSync(new URL('../src/i18n/api-terminal-clients-en.json',import.meta.url),'utf8'))};
  for(const [slug,ids] of Object.entries(expected)){
   const c=read(slug);
   for(const p of c.products){

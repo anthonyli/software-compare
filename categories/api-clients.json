@@ -167,35 +167,65 @@
       "platforms": [
         "Windows",
         "macOS",
-        "Linux"
+        "Linux",
+        "Web"
       ],
       "open_source": false,
       "license": "专有软件",
       "pricing_model": "免费增值",
-      "price_summary": "有 Free 免费档和 Solo、Team、Enterprise 付费方案。",
-      "prices": [],
-      "free_tier_limits": "云端工作区、监控和 AI 会涉及服务端处理；共享前排除密钥。GraphQL/gRPC 集合运行需付费，不能与单次请求支持混淆。",
+      "price_summary": "Free 单人；Solo 年付 US$108（单人）、Team 年付 US$228/人；月付 US$12、US$23/人；Enterprise 询价。额外云端用量和安全附加项另计。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "单人；普通集合、本地性能测试不限，监控与 AI 有额度。"
+        },
+        {
+          "plan": "Solo",
+          "price": "108",
+          "currency": "USD",
+          "period": "year",
+          "note": "单人年付，等效 US$9/月；月付 US$12。400 AI credits/月。"
+        },
+        {
+          "plan": "Team",
+          "price": "228",
+          "currency": "USD",
+          "period": "year",
+          "note": "每人年付，等效 US$19/月；月付 US$23/人。400 AI credits/人/月。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "联系销售；800 AI credits/人/月汇入团队共享额度，企业治理及高级权限。"
+        }
+      ],
+      "free_tier_limits": "现行 Free 与 Solo 都是单人套餐；旧 Basic/Professional 的历史额度不适用于新用户。Free 普通 HTTP 集合运行、手动本地性能测试、普通 Mock 和手动 Flows 不限；多协议 Collection Runner（含 GraphQL/gRPC）、数据文件驱动测试、结果导出及云性能测试需要付费。每月监控 1,000 次请求，超限暂停至下一账期；AI 100 credits/月、自动化 Flows 25 credits/月、Context Graph 查询 1,000 次/月。付费套餐监控每团队每月 10,000 次，官网列额外监控 US$20/50,000 次、云性能测试 US$0.04/虚拟用户小时；按量启用条件依具体功能。另有 Agent 云用量 PCU（每点 US$1）：Free 账号一次性 50 PCU，付费团队一次性 200 PCU，有效期一年，不是每月刷新额度，也不是外部模型 Token；额外点数需按官网条件购买。新的 Hosted Mock 和部署模拟分别为 0.0002、0.0005 PCU/次，Context Graph 超额 0.01 PCU/次，不与普通 Mock 不限混淆。免费账号初始绑卡要求未核实；不登录桌面轻客户端即可发送请求并查看本地历史，登录后普通云工作区自动同步；Native Git 的 Local View 可在本地编辑，主动同步时数据进入云端，不等于整个服务完全离线。远程 API 本身仍需网络，密钥避免进入共享环境。实际最新桌面版本未确认。",
       "github_stars": null,
       "latest_release": null,
       "latest_release_date": null,
       "maintenance_status": null,
-      "summary": "面向个人与团队的 API 客户端，支持请求集合、脚本测试及命令行自动化。",
+      "summary": "面向个人与团队的 API 调试、请求集合、脚本测试、Mock、监控和 CLI 自动化平台，可使用本地 Git 工作流。",
       "features": {
         "rest": {
           "value": "yes",
-          "note": ""
+          "note": "各套餐支持 HTTP REST 单次请求及普通集合运行。"
         },
         "graphql": {
           "value": "yes",
-          "note": "支持单次 GraphQL 请求；集合运行受套餐限制。"
+          "note": "单次 GraphQL 请求可用；GraphQL/gRPC 多协议集合运行需付费。"
         },
         "collections": {
           "value": "yes",
-          "note": ""
+          "note": "普通集合免费不限运行；数据文件驱动、多协议集合及结果导出需付费。"
         },
         "cli": {
           "value": "yes",
-          "note": "Postman CLI"
+          "note": "Postman CLI 支持本地 HTTP 集合；gRPC、GraphQL、Kafka 集合运行需要付费套餐。"
         }
       },
       "sources": [
@@ -203,9 +233,18 @@
         "https://learning.postman.com/docs/getting-started/installation/install-app/",
         "https://learning.postman.com/docs/tests-and-scripts/running-collections/intro-to-collection-runs/",
         "https://learning.postman.com/docs/use/send-requests/protocols/graphql/graphql-overview/",
-        "https://www.postman.com/legal/terms/"
+        "https://www.postman.com/legal/terms/",
+        "https://learning.postman.com/docs/billing/about-plans",
+        "https://learning.postman.com/docs/monitoring-your-api/monitor-usage/",
+        "https://learning.postman.com/docs/getting-started/basics/using-api-client",
+        "https://learning.postman.com/docs/getting-started/basics/syncing",
+        "https://learning.postman.com/docs/use/native-git/overview",
+        "https://learning.postman.com/docs/postman-cli/postman-cli-collections/postman-cli-collections-overview",
+        "https://learning.postman.com/docs/getting-started/installation/account/sign-up-for-postman",
+        "https://www.postman.com/product/flows/"
       ],
-      "collected_at": "2026-11-14"
+      "collected_at": "2026-11-14",
+      "verified_at": "2026-12-24"
     },
     {
       "id": "yaak",
