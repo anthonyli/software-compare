@@ -109,14 +109,51 @@
       "platforms": [
         "Windows",
         "macOS",
-        "Linux"
+        "Linux",
+        "Web"
       ],
       "open_source": true,
       "license": "MIT",
       "pricing_model": "免费开源核心 / 可选付费服务",
-      "price_summary": "有免费档与付费云端/自托管方案；企业功能并非都在开源版本中。",
-      "prices": [],
-      "free_tier_limits": "团队工作区、管理和企业功能受套餐限制；自托管也需要服务器及运维。",
+      "price_summary": "Cloud Free 与自建 MIT CE 免费；Cloud Business US$72/人/年、Enterprise US$132/人/年；自建 EE US$190/人/年。",
+      "prices": [
+        {
+          "plan": "Cloud Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "个人工作区，基础测试和集合运行。"
+        },
+        {
+          "plan": "Cloud Business",
+          "price": "72",
+          "currency": "USD",
+          "period": "year",
+          "note": "每人年付；月付 US$8，云端共享工作区、文档、Mock 与 MCP。"
+        },
+        {
+          "plan": "Cloud Enterprise",
+          "price": "132",
+          "currency": "USD",
+          "period": "year",
+          "note": "每人年付；月付 US$14，含 SSO、SCIM、审计及 AI Agent。"
+        },
+        {
+          "plan": "Self-Host CE",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MIT 自建软件免费，可商用；服务器、运维自备。"
+        },
+        {
+          "plan": "Self-Host EE",
+          "price": "190",
+          "currency": "USD",
+          "period": "year",
+          "note": "每人年付；月付 US$19，商业许可，离线授权可申请。"
+        }
+      ],
+      "free_tier_limits": "Cloud Free 保留个人工作区、REST/GraphQL/实时协议、集合/环境、脚本与集合运行；自 2026.11 新套餐起，云端共享工作区需付费组织（Business 或 Enterprise），所有者可导出已有工作区。Business 月付 US$8/人或年付 US$72/人，含共享集合/环境、文档发布、Mock、MCP Server 与管理面板；Enterprise 月付 US$14/人或年付 US$132/人，增加高级权限、SSO、SCIM、审计、AI Agent。自建 CE 为 MIT、可商用、软件免费，需自备服务器；自建指南及 2026.11.1 CE 源码仍含创建团队、邀请和基础角色，但新版套餐公告将团队工作区及协作列为 EE 功能，实际 CE 共享范围需按版本确认，不等同云端限制。工作区文档只确认 REST 共享，GraphQL/实时协议限个人工作区。EE 月付 US$19/人或年付 US$190/人；默认每 12 小时向许可服务器报告席位与许可状态，另有可关闭的每周匿名使用统计；官方允许申请离线许可证，具体条件需确认。Web 请求经所选浏览器/本机 Agent/代理，代理可能接触请求；自建不等于禁止外连。Cloud Free 绑卡及地区限制未确认。",
       "github_stars": null,
       "latest_release": null,
       "latest_release_date": null,
@@ -125,27 +162,38 @@
       "features": {
         "rest": {
           "value": "yes",
-          "note": ""
+          "note": "个人及已授权共享工作区；Web 请求路径依所选拦截器。"
         },
         "graphql": {
           "value": "yes",
-          "note": ""
+          "note": "个人工作区可测 GraphQL；共享协作文档仅确认 REST。"
         },
         "collections": {
           "value": "yes",
-          "note": ""
+          "note": "Cloud Free 个人集合；云端共享需付费组织，自建 CE 基础团队能力见版本说明。"
         },
         "cli": {
           "value": "yes",
-          "note": ""
+          "note": "CLI 可运行本地集合文件；按远端集合 ID 运行需个人访问令牌，官方 CLI 文档仍标 alpha。"
         }
       },
       "sources": [
         "https://github.com/hoppscotch/hoppscotch",
+        "https://github.com/hoppscotch/hoppscotch/releases/tag/2026.11.1",
         "https://hoppscotch.com/download",
-        "https://hoppscotch.com/pricing"
+        "https://hoppscotch.com/pricing",
+        "https://hoppscotch.com/blog/hoppscotch-v2026-11-0",
+        "https://docs.hoppscotch.io/documentation/self-host/getting-started",
+        "https://github.com/hoppscotch/hoppscotch/blob/2026.11.1/packages/hoppscotch-backend/src/team/team.resolver.ts#L182-L195",
+        "https://github.com/hoppscotch/hoppscotch/blob/2026.11.1/packages/hoppscotch-backend/src/team-invitation/team-invitation.resolver.ts#L93-L111",
+        "https://docs.hoppscotch.io/documentation/features/workspaces",
+        "https://docs.hoppscotch.io/documentation/features/interceptor",
+        "https://docs.hoppscotch.io/documentation/clients/cli/overview",
+        "https://docs.hoppscotch.io/documentation/self-host/enterprise-edition/telemetry",
+        "https://docs.hoppscotch.io/documentation/self-host/community-edition/telemetry"
       ],
-      "collected_at": "2026-11-13"
+      "collected_at": "2026-11-13",
+      "verified_at": "2026-12-25"
     },
     {
       "id": "insomnia",
@@ -160,9 +208,31 @@
       "open_source": true,
       "license": "Apache-2.0",
       "pricing_model": "免费开源核心 / 可选付费服务",
-      "price_summary": "Essentials 免费；团队权限和更多协作能力需付费。",
-      "prices": [],
-      "free_tier_limits": "可选本地、Git 或云存储；同步前检查集合中的密钥。免费 Git 协作人数和模拟请求有额度限制。",
+      "price_summary": "Essentials 免费；Pro US$120/人/年（或 US$12/人/月）；Enterprise US$45/人/月，年付选择同价，超过 50 人询价。",
+      "prices": [
+        {
+          "plan": "Essentials",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Git Sync 最多 3 人，Mock 每月 1,000 次，合集运行不限。"
+        },
+        {
+          "plan": "Pro",
+          "price": "120",
+          "currency": "USD",
+          "period": "year",
+          "note": "每人年付；月付 US$12，Git Sync 用户不限，Mock 每月 10,000 次。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "45",
+          "currency": "USD",
+          "period": "month",
+          "note": "每人月单价；年付选择仍为此单价（年价等效 US$540/人），超过 50 人询价。"
+        }
+      ],
+      "free_tier_limits": "无账户可使用本地 Scratch Pad；免费 Essentials 注册无需信用卡，最多 3 人使用 Git Sync（项目数不限），所有用户的 Cloud/Local 项目、集合运行和环境不限，含 Inso CLI、插件、E2EE；Mock 每月 1,000 次。Pro 月付 US$12/人或年付 US$120/人，Git Sync 用户和组织不限，RBAC、Mock 每月 10,000 次。两档均可选购额外每 25,000 次 Mock US$10，不代表自动扣费。Enterprise US$45/人/月，年付选择同价（年价等效 US$540/人，实际合同为准），50 人以上询价，Mock 不限、SSO/SCIM、外部密钥库和项目存储策略，14 天试用无需信用卡。13.5+ 本地数据库自动加密请求认证、Cookie、证书、OAuth/Git 凭据等字段，不是全库加密；普通环境变量、请求头、URL、请求体仍未加密。Cloud Sync 的端到端加密单独适用，Git Sync 数据在自己的仓库（YAML 等），同步/导出会解密本地库字段。私有子环境不会同步或导出；Secret 变量只在私有全局子环境使用，普通 confidential 遮罩不加密，Git/导出文件中的值可读。Inso CLI 运行使用已加密本地库凭据时需本机加密密钥，Git/导出集合不需该本地库密钥。无账户也可选择退出使用统计；目标 API、云和 Git 的网络路径不同。",
       "github_stars": null,
       "latest_release": null,
       "latest_release_date": null,
@@ -171,26 +241,35 @@
       "features": {
         "rest": {
           "value": "yes",
-          "note": ""
+          "note": "本地 Scratch Pad、Local Vault、Git Sync 或 Cloud Sync；网络路径不同。"
         },
         "graphql": {
           "value": "yes",
-          "note": ""
+          "note": "支持 GraphQL 请求和调试。"
         },
         "collections": {
           "value": "yes",
-          "note": ""
+          "note": "Essentials 集合运行不限；Git Sync 免费最多 3 人。"
         },
         "cli": {
           "value": "yes",
-          "note": "Inso CLI"
+          "note": "免费 Inso CLI；13.5+ 本地数据库加密凭据需本机密钥，Git 或导出集合不同。"
         }
       },
       "sources": [
         "https://github.com/Kong/insomnia",
-        "https://insomnia.rest/pricing"
+        "https://github.com/Kong/insomnia/releases/tag/core%4013.5.0",
+        "https://insomnia.rest/pricing",
+        "https://insomnia.rest/terms",
+        "https://developer.konghq.com/insomnia/data-security/",
+        "https://developer.konghq.com/insomnia/environments/",
+        "https://developer.konghq.com/insomnia/storage/",
+        "https://developer.konghq.com/insomnia/git-sync/",
+        "https://developer.konghq.com/inso-cli/configuration/",
+        "https://developer.konghq.com/insomnia/collected-data/"
       ],
-      "collected_at": "2026-11-14"
+      "collected_at": "2026-11-14",
+      "verified_at": "2026-12-25"
     },
     {
       "id": "postman",
