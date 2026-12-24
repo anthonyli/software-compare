@@ -1,0 +1,452 @@
+{
+  "category_slug": "document-archive-management",
+  "category_name_zh": "文档归档与 OCR 管理",
+  "collected_at": "2026-12-24",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "本类适合扫描合同、账单、发票及电子资料的长期归档与检索，区别于单次 PDF 编辑或即时 OCR 翻译。自托管不等于无需运维；原件、索引、数据库和归档副本应独立备份，并验证恢复。OCR 的准确性和语言取决于文档质量及模型；如选择远程 OCR、AI 或外部存储，应充分考虑资料传输、授权和额外成本。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "自托管"
+    },
+    {
+      "key": "local_ocr",
+      "label": "本地 OCR"
+    },
+    {
+      "key": "full_text_search",
+      "label": "全文检索"
+    },
+    {
+      "key": "pdfa",
+      "label": "PDF/A 归档"
+    },
+    {
+      "key": "original_file",
+      "label": "保留原件"
+    },
+    {
+      "key": "email_import",
+      "label": "邮件导入"
+    },
+    {
+      "key": "metadata_tags",
+      "label": "标签及元数据"
+    },
+    {
+      "key": "workflow",
+      "label": "自动化工作流"
+    },
+    {
+      "key": "versioning",
+      "label": "文档版本"
+    },
+    {
+      "key": "document_acl",
+      "label": "文档级权限"
+    },
+    {
+      "key": "export_backup",
+      "label": "导出与备份"
+    },
+    {
+      "key": "rest_api",
+      "label": "REST API"
+    },
+    {
+      "key": "ai_document",
+      "label": "AI 文档处理"
+    }
+  ],
+  "products": [
+    {
+      "id": "paperless-ngx",
+      "name": "Paperless-ngx",
+      "official_url": "https://docs.paperless-ngx.com/",
+      "github_url": "https://github.com/paperless-ngx/paperless-ngx",
+      "platforms": [
+        "Web",
+        "Linux",
+        "Docker"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "完全免费",
+      "summary": "面向家庭及团队的开源数字档案系统，本地 OCR、全文搜索、自动标签、工作流、文档版本和多用户权限。",
+      "price_summary": "GPL-3.0 开源自建，无产品席位或文档次数收费；外部 AI、云 OCR、存储或托管另计。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源自建软件免费；服务器、存储、维护和选用的外部商业服务另计。"
+        }
+      ],
+      "free_tier_limits": "v3.6.3 采用 GPL-3.0；以 Web 界面访问自建服务器。消费目录、邮件、上传和 API 接收 PDF、常用图片、纯文本，Office 格式需要可选 Tika/Gotenberg 组件；默认 Tesseract 本地 OCR，需安装对应语言包，PDF/A 可搜索归档副本与原件并存。支持标签、通信方、类型、存储路径、自动分类、工作流动作和多版本文件，按对象/文档限制查看与编辑权限。消费目录文件进入系统后不再保留在原消费目录；不要手工改内部文件结构。文档导出器包含文件、缩略图、元数据和数据库内容，但不包含 API token，恢复需重新生成 token。远程 OCR 默认关闭，可选 Azure AI 账户、订阅、API key 和端点，费用与免费限制由 Azure 管理；workflow_only 可只把明确匹配文件发送远程服务。可选 AI 嵌入、相似检索、问答等功能默认可用本地模型，向外部提供商配置时文档内容会发送给该提供商，不能承诺所有模式永不出网。自建无需产品绑卡；外部服务可能收费。",
+      "github_stars": 49637,
+      "latest_release": "v3.6.3",
+      "latest_release_date": "2026-12-22 03:31",
+      "latest_release_date_note": "GitHub published_at 2026-12-21T19:31:36Z，已转换为 Asia/Shanghai。",
+      "maintenance_status": "活跃",
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Docker Compose 或自建依赖。"
+        },
+        "local_ocr": {
+          "value": "yes",
+          "note": "Tesseract 默认；支持选择性 Azure AI。"
+        },
+        "full_text_search": {
+          "value": "yes",
+          "note": "全文索引及结构化过滤。"
+        },
+        "pdfa": {
+          "value": "yes",
+          "note": "按归档设置生成 PDF/A。"
+        },
+        "original_file": {
+          "value": "yes",
+          "note": "归档副本与不变原件并存。"
+        },
+        "email_import": {
+          "value": "yes",
+          "note": "邮件消费者及附件/匹配规则。"
+        },
+        "metadata_tags": {
+          "value": "yes",
+          "note": "自动标签、通信方、文件类型及自定义字段。"
+        },
+        "workflow": {
+          "value": "yes",
+          "note": "规则、权限动作、邮件与选择性远程 OCR。"
+        },
+        "versioning": {
+          "value": "yes",
+          "note": "单条记录可管理多个文件版本。"
+        },
+        "document_acl": {
+          "value": "yes",
+          "note": "全局、对象和文档级权限。"
+        },
+        "export_backup": {
+          "value": "yes",
+          "note": "导出/导入，API token 不含。"
+        },
+        "rest_api": {
+          "value": "yes",
+          "note": "API 用于上传、检索、元数据。"
+        },
+        "ai_document": {
+          "value": "yes",
+          "note": "可选本地模型或远程提供商；后者接收内容。"
+        }
+      },
+      "sources": [
+        "https://github.com/paperless-ngx/paperless-ngx",
+        "https://github.com/paperless-ngx/paperless-ngx/blob/v3.6.3/LICENSE",
+        "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.6.3",
+        "https://github.com/paperless-ngx/paperless-ngx/blob/v3.6.3/docs/index.md",
+        "https://github.com/paperless-ngx/paperless-ngx/blob/v3.6.3/docs/usage.md",
+        "https://github.com/paperless-ngx/paperless-ngx/blob/v3.6.3/docs/configuration.md",
+        "https://github.com/paperless-ngx/paperless-ngx/blob/v3.6.3/docs/administration.md",
+        "https://docs.paperless-ngx.com/faq/"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "docspell",
+      "name": "Docspell",
+      "official_url": "https://docspell.org/",
+      "github_url": "https://github.com/eikek/docspell",
+      "platforms": [
+        "Web",
+        "Linux",
+        "Docker"
+      ],
+      "open_source": true,
+      "license": "AGPL-3.0",
+      "pricing_model": "完全免费",
+      "summary": "开源个人与小团队档案整理工具，识别文档内容与元数据，支持多文件组合、全文搜索和本地存储后端。",
+      "price_summary": "AGPL-3.0 自建免费；没有按成员或文档付费档。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源自建软件免费；服务器、存储、维护和选用的外部商业服务另计。"
+        }
+      ],
+      "free_tier_limits": "v0.44.0 标签 LICENSE.txt 为 AGPL-3.0。支持多个账户及每账户多个用户，同一 item 可包含多份文件，Web 和 Android 客户端、CLI 可上传；IMAP 扫描、可配置上传链接与邮件通知。Tesseract OCR 将图像 PDF 转成可搜索 PDF/A，原件始终不变且可下载；还支持 Office、HTML、图片、文本和递归压缩包导入，转换能力随依赖。全文搜索使用 Solr 或 PostgreSQL，能提取日期、通信方、关键字和标签，提供筛选批量下载、查询书签、合并条目与处理队列。官方明确没有文档版本管理，也没有细粒度权限管理；账户、用户和可选密码保护的分享链接不等于 per-document ACL。支持 OIDC、TOTP，REST API 和插件。REST 服务与文档处理可独立扩展，SQL 选 PostgreSQL/MariaDB/H2，文件可存数据库、文件系统或 S3 兼容存储。备份需按部署保存数据库和文件后端；过滤下载不等于完整系统恢复。自动分类和元数据提取不代表内置生成式 AI/MCP。自建无需付软件费或绑卡，外部存储和邮件成本自理。",
+      "github_stars": 2362,
+      "latest_release": "v0.44.0",
+      "latest_release_date": "2026-12-12 17:43",
+      "latest_release_date_note": "GitHub published_at 2026-12-12T09:43:34Z，已转换为 Asia/Shanghai。",
+      "maintenance_status": "活跃",
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Docker、手动及 Nix 安装。"
+        },
+        "local_ocr": {
+          "value": "yes",
+          "note": "Tesseract。"
+        },
+        "full_text_search": {
+          "value": "yes",
+          "note": "Solr 或 PostgreSQL 全文搜索。"
+        },
+        "pdfa": {
+          "value": "yes",
+          "note": "图像 PDF 转可搜索 PDF/A。"
+        },
+        "original_file": {
+          "value": "yes",
+          "note": "始终保留未改动上传文件。"
+        },
+        "email_import": {
+          "value": "yes",
+          "note": "IMAP 邮箱扫描与邮件处理。"
+        },
+        "metadata_tags": {
+          "value": "yes",
+          "note": "自动提取元数据、标签和自定义字段。"
+        },
+        "workflow": {
+          "value": "partial",
+          "note": "自动标签、通知、处理队列及插件；非完整审批状态机。"
+        },
+        "versioning": {
+          "value": "no",
+          "note": "官方明确无版本管理。"
+        },
+        "document_acl": {
+          "value": "no",
+          "note": "官方明确无细粒度权限；账户和共享链接不同。"
+        },
+        "export_backup": {
+          "value": "partial",
+          "note": "过滤批量下载，完整备份需保存数据库及文件。"
+        },
+        "rest_api": {
+          "value": "yes",
+          "note": "完整 REST/OpenAPI。"
+        },
+        "ai_document": {
+          "value": "unknown",
+          "note": "内置大语言模型生成能力未确认。"
+        }
+      },
+      "sources": [
+        "https://github.com/eikek/docspell",
+        "https://github.com/eikek/docspell/blob/v0.44.0/LICENSE.txt",
+        "https://github.com/eikek/docspell/releases/tag/v0.44.0",
+        "https://docspell.org/docs/features/",
+        "https://docspell.org/docs/install/",
+        "https://docspell.org/docs/configure/file-backends/",
+        "https://docspell.org/docs/webui/auto-tagging/",
+        "https://docspell.org/docs/api/"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "papermerge-oss",
+      "name": "Papermerge OSS",
+      "official_url": "https://docs.papermerge.io/3.5/",
+      "github_url": "https://github.com/papermerge/papermerge-core",
+      "platforms": [
+        "Web",
+        "Linux",
+        "Docker"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "开源自托管扫描文档管理系统，双窗格文件夹、OCR、全文检索、版本及权限。",
+      "price_summary": "Apache-2.0 自建版免费；Papermerge 商业云是另一个产品，不按云价计费。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源自建软件免费；服务器、存储、维护和选用的外部商业服务另计。"
+        }
+      ],
+      "free_tier_limits": "官方组织仓库 papermerge/papermerge-core 的最新 GitHub 正式版 3.5.3 为 Apache-2.0；原 ciur/papermerge 仓库已于 2026 年 9 月归档，不能把旧仓库 Star 合并计数，主分支 3.6.0 不等于正式版。3.5 Web 界面提供双窗格、文件夹、标签、自定义字段、文档类型、路径模板，支持 PDF/TIFF/JPEG/PNG、OCR、全文搜索、文档版本及页面删除/移动/提取。可配置 OCR 语言、用户、组、角色、文档和文件夹分享、OIDC、S3 后端及 REST API；独立 PMDump 0.4 文档只列导出至 3.4、导入 3.4，未确认 3.5.3 可直接使用，按实际版本验证备份恢复。自动元数据提取、邮件导入、完整工作流及生成式 AI 未确认属于当前开源正式版。商业 Papermerge 云 Team Archive 与 OSS 功能和收费不同，云官网 FAQ 明确只搜索元数据而非文档全文，Team 提取元数据时会由 Mistral AI 读取前 3 页；云公开报价 3 席及 100 GB 为 EUR39/月或 EUR390/年，不是 OSS 费用。云试用 14 天，最多 15 人、1000 份或 5 GB；免费永久云档不能由旧测试页面推断。OSS 自建无文档收费或产品绑卡，硬件、数据库、OCR 与存储配置自己负责。",
+      "github_stars": 561,
+      "latest_release": "3.5.3",
+      "latest_release_date": "2025-08-18 13:40",
+      "latest_release_date_note": "GitHub published_at 2025-08-18T05:40:26Z，已转换为 Asia/Shanghai；后续开发仍有提交。",
+      "maintenance_status": "活跃",
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Docker Compose、Kubernetes 及自建。"
+        },
+        "local_ocr": {
+          "value": "yes",
+          "note": "可配置 OCR 组件及语言。"
+        },
+        "full_text_search": {
+          "value": "yes",
+          "note": "开源版支持全文搜索；商业云不同。"
+        },
+        "pdfa": {
+          "value": "unknown",
+          "note": "自动 PDF/A 归档规则未确认。"
+        },
+        "original_file": {
+          "value": "partial",
+          "note": "版本保留；原始上传文件长期不可变性未确认。"
+        },
+        "email_import": {
+          "value": "unknown",
+          "note": "当前开源正式版邮件自动归档未确认。"
+        },
+        "metadata_tags": {
+          "value": "yes",
+          "note": "标签、文件夹、自定义字段与类型。"
+        },
+        "workflow": {
+          "value": "partial",
+          "note": "路径模板与页面处理，完整审批流程未确认。"
+        },
+        "versioning": {
+          "value": "yes",
+          "note": "文档版本及页面管理。"
+        },
+        "document_acl": {
+          "value": "yes",
+          "note": "用户、组、角色、文档与文件夹分享。"
+        },
+        "export_backup": {
+          "value": "partial",
+          "note": "独立 PMDump 0.4 未确认支持 3.5.3；备份数据库与存储。"
+        },
+        "rest_api": {
+          "value": "yes",
+          "note": "REST API 和 token。"
+        },
+        "ai_document": {
+          "value": "unknown",
+          "note": "OSS 生成式 AI 未确认，不等于云端 Mistral 功能。"
+        }
+      },
+      "sources": [
+        "https://github.com/papermerge/papermerge-core",
+        "https://github.com/papermerge/papermerge-core/blob/3.5.3/LICENSE",
+        "https://github.com/papermerge/papermerge-core/releases/tag/3.5.3",
+        "https://github.com/ciur/papermerge",
+        "https://github.com/papermerge/papermerge-core/blob/master/pyproject.toml",
+        "https://docs.papermerge.io/3.5/",
+        "https://docs.papermerge.io/3.5/pmdump/",
+        "https://papermerge.com/pricing/",
+        "https://papermerge.com/faq?lng=en"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "mayan-edms",
+      "name": "Mayan EDMS",
+      "official_url": "https://www.mayan-edms.com/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "Linux",
+        "Docker"
+      ],
+      "open_source": true,
+      "license": "GPL-2.0-only",
+      "pricing_model": "完全免费",
+      "summary": "成熟的开源企业文档管理系统，支持 OCR、细粒度权限、版本、审批工作流、事件审计与 AI 集成。",
+      "price_summary": "GPL-2.0 自建软件免费，专业支持、服务器及外部 AI 服务另计。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源自建软件免费；服务器、存储、维护和选用的外部商业服务另计。"
+        }
+      ],
+      "free_tier_limits": "官方 4.12.2 文档说明 2026 年 9 月 14 日发布，PyPI 对应包 9 月 17 日北京时间上传；官方源码在 GitLab，不用第三方 GitHub 镜像 Star。按 GPL 第 2 版发布，商标另有政策，开源许可不授予产品标志使用权。支持默认 Tesseract 分布式 OCR、内嵌文本提取、全文搜索、元数据字段、自动索引、文件柜、文档类型与多版本原文件。提供角色/对象粒度的操作权限、两步验证、OIDC、审计事件、工作流状态与自动升级、签入签出以及评论；可按版本导出 PDF，但自动转换 PDF/A 的保证未确认。支持邮件、扫描及文件接收、REST/OpenAPI 批量请求。可用 OpenAI API 做语义检索、摘要和结构化提取，也可接本地或远程 Ollama，模型结果可进入工作流；选择外部服务时应按其数据传输和定价。不需要把文档交给外部 AI 才能使用本地 OCR。ClamAV 扫描可按文档类型开启，默认关闭；系统自建和企业支持单独。备份必须覆盖数据库及文件存储，普通 PDF 导出不等于完整恢复。",
+      "github_stars": null,
+      "latest_release": "4.12.2",
+      "latest_release_date": "2026-09-14",
+      "latest_release_date_note": "官方发行说明仅给出 2026-09-14 日期；PyPI wheel 上传 2026-09-16T21:59:06Z（北京时间 09 月 17 日 05:59）。",
+      "maintenance_status": "活跃",
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Docker Compose 自建。"
+        },
+        "local_ocr": {
+          "value": "yes",
+          "note": "Tesseract 默认，可分布式处理。"
+        },
+        "full_text_search": {
+          "value": "yes",
+          "note": "OCR、文本、元数据及多搜索引擎。"
+        },
+        "pdfa": {
+          "value": "unknown",
+          "note": "自动生成 PDF/A 归档未确认。"
+        },
+        "original_file": {
+          "value": "yes",
+          "note": "多个文件/文档版本与原文件。"
+        },
+        "email_import": {
+          "value": "yes",
+          "note": "邮件和其他文档接收来源。"
+        },
+        "metadata_tags": {
+          "value": "yes",
+          "note": "自定义元数据、标签、自动索引。"
+        },
+        "workflow": {
+          "value": "yes",
+          "note": "审批状态、事件触发、自动期限与升级。"
+        },
+        "versioning": {
+          "value": "yes",
+          "note": "文档文件与版本、签入签出。"
+        },
+        "document_acl": {
+          "value": "yes",
+          "note": "角色与对象粒度操作权限。"
+        },
+        "export_backup": {
+          "value": "partial",
+          "note": "版本 PDF 导出，完整恢复需数据库及文件存储备份。"
+        },
+        "rest_api": {
+          "value": "yes",
+          "note": "REST/OpenAPI 及批量操作。"
+        },
+        "ai_document": {
+          "value": "yes",
+          "note": "OpenAI API 或自建 Ollama，外部调用另计。"
+        }
+      },
+      "sources": [
+        "https://docs.mayan-edms.com/chapters/features.html",
+        "https://docs.mayan-edms.com/chapters/license.html",
+        "https://docs.mayan-edms.com/chapters/releases/4.12.2.html",
+        "https://docs.mayan-edms.com/chapters/faq.html",
+        "https://docs.mayan-edms.com/chapters/installation.html",
+        "https://pypi.org/project/mayan-edms/4.12.2/",
+        "https://gitlab.com/mayan-edms/mayan-edms",
+        "https://www.mayan-edms.com/support/"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    }
+  ]
+}
