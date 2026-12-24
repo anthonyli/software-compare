@@ -153,7 +153,8 @@
       "github_url": "https://github.com/sumatrapdfreader/sumatrapdf",
       "platforms": [
         "Windows",
-        "Web"
+        "macOS",
+        "Linux"
       ],
       "open_source": true,
       "license": "GPL-3.0",
@@ -168,21 +169,21 @@
           "note": "官网：Free and open source — no ads, no bundled software, no subscription"
         }
       ],
-      "free_tier_limits": "无。定位为阅读器，不是完整编辑套件。",
-      "github_stars": 17985,
+      "free_tier_limits": "Windows 官方稳定版 3.6.1，x86/x64 Windows 7–11，ARM64 Windows 10/11；3.7 是预发布。官方已提供 Mac 26.12.19（Apple Silicon M1+）及 Linux 26.12.22（x86_64，X11/Xwayland）原生版本，非 Windows 模拟；共享文档引擎和格式，但 UI/平台功能不保证等同 Windows，浏览器版仍在开发，不等于完整稳定跨平台支持，暂无 Android/iOS 计划。支持非加密 EPUB/MOBI/Kindle AZW/AZW3、FB2、CBZ/CBR、PDF、DjVu、XPS 等；3.7+ 的 Office、OFD、RTF 等新增功能不能归入 Windows 3.6.1。支持全局排版和本地历史/收藏；PDF 3.3+ 可高亮/批注并保存，不代表可批注所有电子书及各端完全一致。Windows 3.7 预发布增加 PDF 表单填写及高级编辑功能，仍非 Windows 正式版。隐私政策 2026-11-20：本地文档、历史，默认检查更新可关闭，记录 OS/版本及 IP，Mac 另发硬件 UUID 哈希、Linux 发行版；崩溃报告可关闭，报告可能包含文档片段、路径/进度和日志，31 天删除；新版本可选 AI/在线查询会向所选第三方发送内容，Windows 原生朗读语音不发送文本，不推断旧版有新功能。",
+      "github_stars": 18345,
       "latest_release": "3.6.1",
       "latest_release_date": "2026-04-06 21:47",
-      "latest_release_date_note": "GitHub 标签 3.6.1rel，已转换为 Asia/Shanghai。官网同时列出 Latest pre-release 3.7。",
+      "latest_release_date_note": "Windows GitHub 标签 3.6.1rel（2026-04-06T13:47:05Z），转换北京时间；Mac 26.12.19，Linux 26.12.22 官方独立版本。",
       "maintenance_status": "活跃",
-      "summary": "轻量快速的 Windows 开源阅读器，支持 PDF 和多种电子书/漫画格式，不做完整 PDF 编辑。",
+      "summary": "轻量开源文档、电子书和漫画阅读器，Windows 主平台，另有原生 macOS 与 Linux 版本。",
       "features": {
         "read": {
           "value": "yes",
           "note": "官网定位为 PDF、eBook、comic reader"
         },
         "annotate": {
-          "value": "partial",
-          "note": "以阅读为主；是否支持完整批注工具本次未在首页逐条确认，部分版本可高亮/注释，记为部分/待功能页复核"
+          "value": "yes",
+          "note": "Windows 3.3+ 已支持 PDF 高亮和批注保存；新 Mac/Linux 版本完整 UI 功能一致性未核实。"
         },
         "edit_text": {
           "value": "no",
@@ -221,7 +222,15 @@
         "https://www.sumatrapdfreader.org",
         "https://github.com/sumatrapdfreader/sumatrapdf",
         "https://www.sumatrapdfreader.org/docs/Fill-PDF-forms",
-        "https://www.sumatrapdfreader.org/download-free-pdf-viewer"
+        "https://www.sumatrapdfreader.org/download-free-pdf-viewer",
+        "https://www.sumatrapdfreader.org/mac/download-free-pdf-viewer",
+        "https://www.sumatrapdfreader.org/linux/download-free-pdf-viewer",
+        "https://www.sumatrapdfreader.org/docs/Why-only-Windows",
+        "https://www.sumatrapdfreader.org/docs/Supported-document-formats",
+        "https://www.sumatrapdfreader.org/docs/Version-history",
+        "https://www.sumatrapdfreader.org/docs/Customize-eBook-UI",
+        "https://www.sumatrapdfreader.org/docs/Editing-annotations",
+        "https://www.sumatrapdfreader.org/docs/Privacy-policy"
       ]
     },
     {

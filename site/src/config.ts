@@ -22,7 +22,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "office",
     name: "办公效率",
-    slugs: ["word-processors", "spreadsheets", "presentation-tools", "collaborative-whiteboards", "note-taking", "screenshot-tools", "quick-translation-ocr", "pdf-tools", "document-archive-management", "launchers", "clipboard-managers", "input-source-switchers", "chinese-input-methods", "rss-readers", "menu-bar-calendars"],
+    slugs: ["word-processors", "spreadsheets", "presentation-tools", "collaborative-whiteboards", "note-taking", "screenshot-tools", "quick-translation-ocr", "pdf-tools", "ebook-readers", "document-archive-management", "launchers", "clipboard-managers", "input-source-switchers", "chinese-input-methods", "rss-readers", "menu-bar-calendars"],
   },
   {
     id: "media",
@@ -77,6 +77,7 @@ export const categoryMonograms: Record<string, string> = {
   "terminal-emulators": "窗",
   "desktop-virtual-machines": "虚",
   "local-container-environments": "容",
+  "ebook-readers": "书",
   "self-hosted-media-servers": "库",
   "local-video-players": "播",
   "local-music-players": "音",
@@ -194,6 +195,7 @@ export const categoryTints: Record<string, string> = {
   "terminal-emulators": "#EEEAF7",
   "desktop-virtual-machines": "#E7EFF2",
   "local-container-environments": "#E5EFF5",
+  "ebook-readers": "#EDE9E0",
   "self-hosted-media-servers": "#E5EEF0",
   "local-video-players": "#E8EAF4",
   "local-music-players": "#F2E5E5",
