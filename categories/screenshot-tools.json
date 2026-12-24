@@ -891,24 +891,24 @@
       "open_source": false,
       "license": "专有软件",
       "pricing_model": "付费",
-      "price_summary": "Basic $35 买断（含 1 年更新，可选 $19/年续更，1 GB 云空间）。Pro $10/用户/月（年付），含无限云空间与团队功能。需 macOS 13+。无免费功能档，购买后 30 天退款。",
+      "price_summary": "Basic US$35 买断（含 1 年更新，之后可继续用已购版本，续更可选 US$19/年）。Pro 年付 US$120/用户/年（折合 US$10/月），含不限量云存储及团队功能，但云用量受合理使用政策约束。macOS 13+。",
       "prices": [
         {
           "plan": "CleanShot Basic",
           "price": "35",
           "currency": "USD",
           "period": "lifetime",
-          "note": "2026-11-12 采集自 cleanshot.com/pricing：Pay once, use forever；含 1 年更新，可选续更 $19/年；Cloud 1 GB"
+          "note": "含首年更新；之后可继续用最后符合许可的版本，续更可选 US$19/年。Basic 云空间 1 GB。"
         },
         {
           "plan": "CleanShot Pro",
-          "price": "10",
+          "price": "120",
           "currency": "USD",
-          "period": "month",
-          "note": "per user/mo, billed annually；无限云空间、自定义域名、SSO/SCIM 等。页面另有月付开关，本次未单独记录月付标价"
+          "period": "year",
+          "note": "每用户每年，折合 US$10/月；不限存储但遵守云服务合理使用政策。"
         }
       ],
-      "free_tier_limits": "无免费功能档。官网写 30-Day Money-Back Guarantee；无独立长期试用档（Setapp 渠道除外，本次未打开 Setapp 页面）。",
+      "free_tier_limits": "无长期免费档或独立试用；购买后 30 天退款，Setapp 渠道另有 7 天试用。本机功能不要求使用云账号；上传分享才使用云服务。Basic 提供 1 GB 存储；Pro 不限存储。每月合理用量软限制：Basic 5 GB 带宽及 300 次上传，Pro 100 GB 及 3000 次上传；超出会联系用户协商，不是硬封禁阈值。不可当博客或静态网站图床。",
       "github_stars": null,
       "latest_release": "未知",
       "latest_release_date": "未知",
@@ -950,7 +950,7 @@
         },
         "cloud_share": {
           "value": "yes",
-          "note": "官方 Cloud 一键上传分享；Basic 1 GB，Pro 无限"
+          "note": "云分享：Basic 1 GB 存储，Pro 不限存储；每月软用量指引分别为 5/100 GB 带宽与 300/3000 次上传。不是通用图床。"
         },
         "history": {
           "value": "yes",
@@ -959,8 +959,11 @@
       },
       "sources": [
         "https://cleanshot.com/pricing",
-        "https://cleanshot.com/features"
-      ]
+        "https://cleanshot.com/features",
+        "https://cleanshot.com/fair-use",
+        "https://cleanshot.com/why-updates-expire"
+      ],
+      "verified_at": "2026-12-24"
     },
     {
       "id": "picpick",
@@ -973,7 +976,7 @@
       "open_source": false,
       "license": "专有软件",
       "pricing_model": "免费增值",
-      "price_summary": "个人非商业使用免费。专业版年费现价 $30/年（划线价 $36，限时优惠）；买断现价单用户 $79（划线价 $99），5 人团队 $295（划线价 $395）。每许可可装 2 台电脑，不可共享。",
+      "price_summary": "个人非商业免费。2026-12-24 官网报价：Pro US$30/年（划线 US$36）；年末买断促销至 12 月 31 日，单用户 US$59（划线 US$99）、5 用户 US$235（划线 US$395），不是长期固定报价。",
       "prices": [
         {
           "plan": "Free（个人非商业）",
@@ -987,30 +990,30 @@
           "price": "30",
           "currency": "USD",
           "period": "year",
-          "note": "2026-11-12 采集自 picpick.app/en/pricing/：Professional $36 $30 per year Limited time offer；含自动更新、优先支持和去广告"
+          "note": "官网年费快照 US$30，划线 US$36；续费是否同价未确认。"
         },
         {
           "plan": "Professional 永久许可（1 用户）",
-          "price": "79.00",
+          "price": "59",
           "currency": "USD",
           "period": "lifetime",
-          "note": "picpick.app/en/buy/：Lifetime Limited time offer，单用户划线价 $99.00、现价 $79.00；每用户最多装 2 台电脑"
+          "note": "2026-12-24 年末促销至 12 月 31 日；划线价 US$99，之后价格以官网为准。"
         },
         {
           "plan": "Professional 永久许可（5 用户 Team）",
-          "price": "295.00",
+          "price": "235",
           "currency": "USD",
           "period": "lifetime",
-          "note": "买页 Team 划线价 $395.00、现价 $295.00 one-time · 5 users；另有 Enterprise 现价 $2,900 不限用户数"
+          "note": "2026-12-24 年末促销至 12 月 31 日；划线价 US$395，5 用户合计价。"
         }
       ],
-      "free_tier_limits": "免费版仅限个人非商业用途，功能含截图、编辑和设计工具，但手动更新且无技术支持。商业/客户项目/任何营利场景需 Pro 许可。",
+      "free_tier_limits": "免费版仅限个人非商业使用，工作、客户项目或营利场景需 Pro。付费许可每用户最多 2 台电脑，不可共享；包含当前大版本内更新，不承诺所有未来大版本免费。官方提供 14 天退款。OCR 需 Windows 10 1903+；Windows OCR 与 Tesseract 可离线识别，可选 Google Cloud Vision 会上传选区。",
       "github_stars": null,
-      "latest_release": "未知",
-      "latest_release_date": "未知",
-      "latest_release_date_note": "定价页未给出当前版本号与发布时钟时间",
+      "latest_release": "7.8.0",
+      "latest_release_date": "2026-12-18",
+      "latest_release_date_note": "官方稳定版发布日；8.0.0-beta13 为测试版。",
       "maintenance_status": "活跃",
-      "summary": "Windows 免费增值截图与图像工具箱，个人免费，商业使用需年费或限时买断；滚动截图、标注和取色器都在官方功能列表中。",
+      "summary": "Windows 截图与图像工具箱，含四方向滚动截图、OCR、贴图和最近截图；商用需付费。",
       "features": {
         "region_capture": {
           "value": "yes",
@@ -1022,7 +1025,7 @@
         },
         "scrolling_capture": {
           "value": "yes",
-          "note": "官网：scrolling pages / Scrolling window"
+          "note": "7.8.0 支持四方向滚动，可向上捕获从最新消息开始的聊天。"
         },
         "delay_timer": {
           "value": "yes",
@@ -1033,12 +1036,12 @@
           "note": "Ribbon 风格编辑器：文字、箭头、形状、高亮、图章等"
         },
         "ocr": {
-          "value": "unknown",
-          "note": "功能页本次采集文本未列出 OCR"
+          "value": "yes",
+          "note": "7.7.0 起支持 OCR；7.8.0 改进离线引擎。Windows 10 1903+，Windows OCR/Tesseract 可本地识别；选用 Google Cloud Vision 会发送所选区域。"
         },
         "pin_to_screen": {
-          "value": "unknown",
-          "note": "功能页本次采集文本未列出贴图钉屏"
+          "value": "yes",
+          "note": "7.8.0 支持将选区、截图、图像或剪贴板钉在窗口最上层，并支持文字便签。"
         },
         "color_picker": {
           "value": "yes",
@@ -1049,15 +1052,21 @@
           "note": "可直接发送到 Google Drive、Dropbox、OneDrive、FTP、邮件或社交媒体并生成链接"
         },
         "history": {
-          "value": "unknown",
-          "note": "官网提到 Repeat last capture 和 auto-save，但未明确历史库"
+          "value": "yes",
+          "note": "7.7.0 在打开页新增最近截图；独立长期历史归档能力未确认。"
         }
       },
       "sources": [
         "https://picpick.app/en/",
         "https://picpick.app/en/pricing/",
-        "https://picpick.app/en/buy/"
-      ]
+        "https://picpick.app/en/buy/",
+        "https://picpick.app/en/readme/",
+        "https://picpick.app/en/changelog/",
+        "https://picpick.app/en/download/free/",
+        "https://picpick.app/en/help/capture/",
+        "https://picpick.app/en/features/"
+      ],
+      "verified_at": "2026-12-24"
     },
     {
       "id": "faststone-capture",
