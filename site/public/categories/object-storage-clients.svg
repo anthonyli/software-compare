@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Original illustration for Compare / 软件对比. No third-party marks. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none" role="img" aria-hidden="true">
+  <rect width="480" height="260" fill="#E7F0F4"/>
+  <rect width="480" height="260" fill="url(#wash-object-storage-clients)" opacity="0.85"/>
+  <defs>
+    <linearGradient id="wash-object-storage-clients" x1="0" y1="0" x2="480" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3F8FB" stop-opacity="0.0"/>
+      <stop offset="1" stop-color="#CBDCE8" stop-opacity="0.35"/>
+    </linearGradient>
+    <filter id="soft-object-storage-clients" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#111111" flood-opacity="0.10"/>
+    </filter>
+    <pattern id="dots-object-storage-clients" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="translate(18,16)">
+      <circle cx="1.2" cy="1.2" r="1.05" fill="#111111" opacity="0.35"/>
+    </pattern>
+  </defs>
+  <ellipse cx="40" cy="210" rx="70" ry="45" fill="#FFFFFF" opacity="0.35"/>
+  <ellipse cx="440" cy="36" rx="70" ry="48" fill="#FFFFFF" opacity="0.35"/>
+  <rect width="480" height="260" fill="url(#dots-object-storage-clients)" opacity="0.45"/>
+  <g filter="url(#soft-object-storage-clients)">
+    <rect x="72" y="52" width="202" height="152" rx="19" fill="#FFFFFF"/>
+    <rect x="86" y="67" width="173" height="26" rx="8" fill="#E0EBEF"/>
+    <circle cx="99" cy="80" r="3.6" fill="#111111"/>
+    <circle cx="110" cy="80" r="3.6" fill="#111111"/>
+    <circle cx="121" cy="80" r="3.6" fill="#111111"/>
+    <rect x="89" y="103" width="46" height="86" rx="9" fill="#E7F0F4"/>
+    <path d="M99 120h25M99 133h19M99 146h22" stroke="#A7BCC9" stroke-width="5" stroke-linecap="round"/>
+    <rect x="148" y="106" width="104" height="25" rx="7" fill="#EFF5F8"/>
+    <rect x="148" y="136" width="104" height="25" rx="7" fill="#EFF5F8"/>
+    <rect x="148" y="166" width="104" height="23" rx="7" fill="#EFF5F8"/>
+    <path d="M159 117h12M159 147h12M159 177h12" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+    <path d="M181 117h54M181 147h42M181 177h48" stroke="#B4CBDC" stroke-width="5" stroke-linecap="round"/>
+    <path d="M293 85L305 179C309 207 395 207 401 179L413 85Z" fill="#FFFFFF"/>
+    <ellipse cx="353" cy="85" rx="60" ry="22" fill="#FFFFFF"/>
+    <ellipse cx="353" cy="85" rx="49" ry="14" fill="#D8E7F1"/>
+    <rect x="334" y="61" width="37" height="27" rx="7" fill="#FFFFFF" transform="rotate(10 352 74)"/>
+    <path d="M330 134h45" stroke="#B4CBDC" stroke-linecap="round" stroke-width="6"/>
+    <path d="M330 151h31" stroke="#B4CBDC" stroke-linecap="round" stroke-width="6"/>
+  </g>
+  <path d="M266 111H303M294 102L303 111L294 120M302 143H266M275 134L266 143L275 152" stroke="#111111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
