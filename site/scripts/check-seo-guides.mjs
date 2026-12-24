@@ -22,6 +22,8 @@ const guides = [
   "/guides/free-pdf-alternatives/",
   "/guides/video-to-gif-or-mp3/",
 ];
+const hubOnlyGuides = ["/guides/adobe-workflow-alternatives/"];
+const allGuides = [...guides, ...hubOnlyGuides];
 
 // Astro emits quoted attributes. Match by name, regardless of their order.
 function tags(page, name) {
@@ -82,11 +84,11 @@ test("the homepage, categories and matching products link to both language URLs 
       }
     }
   }
-  const expected = [hub, ...guides].flatMap(path => [origin + path, origin + "/en" + path]);
+  const expected = [hub, ...allGuides].flatMap(path => [origin + path, origin + "/en" + path]);
   assert.deepEqual(locations(guideMap).sort(), expected.sort());
 });
 
-for (const path of [hub, ...guides]) {
+for (const path of [hub, ...allGuides]) {
   test(path + " has discoverable Chinese and English pages without JavaScript", () => {
     const variants = { "zh-CN": path, en: "/en" + path };
     for (const [lang, route] of Object.entries(variants)) {
@@ -122,7 +124,7 @@ for (const path of [hub, ...guides]) {
       assert.equal(/\p{Script=Han}/u.test(headings[0][1]), lang === "zh-CN");
       const anchors = tags(main, "a").filter((a) => a.href).map((a) => new URL(a.href, url));
       const internal = new Set(anchors.filter((a) => a.origin === origin).map((a) => a.pathname));
-      for (const target of path === hub ? guides : [hub]) {
+      for (const target of path === hub ? allGuides : [hub]) {
         const expected = (lang === "en" ? "/en" : "") + target;
         assert.ok(internal.has(expected), "Missing link " + route + " → " + expected);
       }
@@ -148,4 +150,34 @@ test("OBS Studio titles distinguish recording contexts in both languages", () =>
     assert.match(screen, /OBS Studio/i);
     assert.notEqual(audio, screen);
   }
+});
+
+
+test("Adobe workflow guide renders eight real anchored sections with bilingual hub entry and actual catalog links before scripts", () => {
+  const guide = hubOnlyGuides[0];
+  const keys = ["photoshop", "illustrator", "lightroom", "premiere", "after-effects", "indesign", "acrobat", "audition"];
+  for (const locale of ["", "/en"]) {
+    const route = locale + guide;
+    const pageMain = html(route).split("<main")[1].split("</main>")[0];
+    const hubMain = html(locale + hub).split("<main")[1].split("</main>")[0];
+    for (const key of keys) {
+      assert.ok(tags(pageMain, "section").some(x => x.id === key && x["data-adobe-workflow"] === key));
+      assert.ok(tags(pageMain, "a").some(x => x.href === "#" + key));
+      assert.ok(tags(hubMain, "a").some(x => x.href === route + "#" + key));
+    }
+    assert.equal(tags(pageMain, "section").filter(x => x["data-adobe-workflow"]).length, 8);
+    const links = tags(pageMain, "a");
+    // Astro may emit boolean data attributes as bare names or empty strings.
+    for (const marker of ["product", "category"]) {
+      const pattern = new RegExp("<a\\b[^>]*data-adobe-" + marker + "[^>]*>", "g");
+      const hrefs = [...pageMain.matchAll(pattern)].map(match => tags(match[0], "a")[0].href);
+      assert.equal(hrefs.length, 16, marker);
+      for (const href of hrefs) assert.ok(existsSync(new URL(href.slice(1) + "index.html", dist)), href);
+    }
+    assert.ok(links.some(x => x.href === "https://docs.gimp.org/3.2/en/file-psd-export.html"));
+    assert.match(pageMain, locale ? /PSD copy/ : /PSD 副本/);
+    assert.match(pageMain, locale ? /SESX and plug-in transfer are not guaranteed/ : /不能保证 SESX 和插件迁移/);
+    assert.match(pageMain, locale ? /full ready-to-run vendor download is paid/ : /完整预编译版需要付费获取/);
+  }
+  assert.ok(!tags(html("/").split("<main")[1].split("</main>")[0], "a").some(x => x.href === guide || x.href === "/en" + guide));
 });
