@@ -32,7 +32,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "files",
     name: "文件工具",
-    slugs: ["archivers", "downloaders", "file-sync", "webpage-archiving", "finder-file-moves", "image-uploaders", "file-backup"],
+    slugs: ["archivers", "downloaders", "file-sync", "webpage-archiving", "finder-file-moves", "image-uploaders", "file-backup", "terminal-file-managers"],
   },
   {
     id: "system",
@@ -77,6 +77,7 @@ export const categoryMonograms: Record<string, string> = {
   "terminal-emulators": "窗",
   "desktop-virtual-machines": "虚",
   "local-container-environments": "容",
+  "terminal-file-managers": "件",
   "terminal-multiplexers": "窗",
   "self-hosted-book-libraries": "藏",
   "ebook-readers": "书",
@@ -197,6 +198,7 @@ export const categoryTints: Record<string, string> = {
   "terminal-emulators": "#EEEAF7",
   "desktop-virtual-machines": "#E7EFF2",
   "local-container-environments": "#E5EFF5",
+  "terminal-file-managers": "#E9E9DE",
   "terminal-multiplexers": "#E5EAF1",
   "self-hosted-book-libraries": "#E4EDE8",
   "ebook-readers": "#EDE9E0",

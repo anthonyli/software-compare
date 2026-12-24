@@ -1,0 +1,18 @@
+<!-- Original Compare illustration: terminal file manager, no third-party marks. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none" role="img" aria-hidden="true">
+<defs>
+ <linearGradient id="wash-terminal-file-managers" x2="480" y2="260" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#DAD7BF" stop-opacity=".42"/></linearGradient>
+ <pattern id="dots-terminal-file-managers" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#111" opacity=".25"/></pattern>
+ <filter id="soft-terminal-file-managers" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#111" flood-opacity=".12"/></filter>
+</defs>
+<rect width="480" height="260" fill="#E9E9DE"/><rect width="480" height="260" fill="url(#wash-terminal-file-managers)"/><rect width="480" height="260" fill="url(#dots-terminal-file-managers)"/>
+<g stroke="#414537" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft-terminal-file-managers)">
+ <g transform="translate(78 43)"><rect width="310" height="174" rx="13" fill="#fff"/><path d="M0 30h310"/><path d="M15 11l6 5-6 5M28 16h30" stroke="#88907E"/>
+ <rect x="10" y="40" width="142" height="119" rx="5" fill="#F6F5ED"/><rect x="158" y="40" width="142" height="119" rx="5" fill="#ECEDE3"/>
+ <g fill="#E2D9B5" stroke-width="2"><path d="M24 52h8l4 4h13v13H24z"/><path d="M24 82h8l4 4h13v13H24z"/><path d="M24 112h8l4 4h13v13H24z"/></g><path d="M58 60h76M58 90h58M58 120h68M24 144h80" stroke="#88907E"/>
+ <rect x="174" y="52" width="109" height="64" rx="5" fill="#fff"/><path d="M181 103l25-23 23 19 22-28 25 32" stroke="#88907E" fill="#D5DECA"/><circle cx="199" cy="69" r="6" fill="#E2D9B5"/>
+ <path d="M176 129h94M176 142h65" stroke="#88907E"/></g>
+ <g transform="translate(22 108) rotate(-9 48 44)"><path d="M3 12h30l12 13h52v66H3z" fill="#E2D9B5"/><path d="M3 29h94l-9 62H12z" fill="#F6EDD5"/><path d="M36 54h27" stroke="#88907E"/></g>
+ <g transform="translate(351 86) rotate(9 47 52)"><path d="M10 3h52l21 21v80H10z" fill="#fff"/><path d="M62 3v21h21" fill="#E2D9B5"/><path d="M23 38h44M23 51h37M23 64h42M23 77h28" stroke="#88907E"/></g>
+</g>
+</svg>
