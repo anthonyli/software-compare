@@ -47,7 +47,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "dev",
     name: "开发工具",
-    slugs: ["code-editors", "git-clients", "remote-desktop", "database-clients", "api-clients", "agent-browser-tools", "mcp-testing-tools", "api-mocking-tools", "mobile-development-ides", "mobile-frameworks", "mobile-app-ui-testing", "cli-frameworks", "tui-frameworks", "terminal-emulators", "desktop-virtual-machines", "website-to-desktop", "local-container-environments", "container-management", "kubernetes-clients"],
+    slugs: ["code-editors", "git-clients", "remote-desktop", "database-clients", "api-clients", "agent-browser-tools", "mcp-testing-tools", "api-mocking-tools", "mobile-development-ides", "mobile-frameworks", "mobile-app-ui-testing", "cli-frameworks", "tui-frameworks", "terminal-emulators", "desktop-virtual-machines", "website-to-desktop", "local-container-environments", "container-management", "kubernetes-clients", "ci-cd-platforms"],
   },
 ];
 
@@ -77,6 +77,7 @@ export const categoryMonograms: Record<string, string> = {
   "terminal-emulators": "窗",
   "desktop-virtual-machines": "虚",
   "local-container-environments": "容",
+  "ci-cd-platforms": "CI",
   "kubernetes-clients": "K",
   "container-management": "集",
   "website-to-desktop": "封",
@@ -175,6 +176,7 @@ export const categoryTints: Record<string, string> = {
   "terminal-emulators": "#EEEAF7",
   "desktop-virtual-machines": "#E7EFF2",
   "local-container-environments": "#E5EFF5",
+  "ci-cd-platforms": "#E8EEF2",
   "kubernetes-clients": "#EAE9F4",
   "container-management": "#E7EEE4",
   "website-to-desktop": "#F8EFE4",

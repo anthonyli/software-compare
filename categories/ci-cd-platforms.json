@@ -1,0 +1,467 @@
+{
+  "category_slug": "ci-cd-platforms",
+  "category_name_zh": "CI/CD 流水线",
+  "collected_at": "2026-12-24",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较构建、测试、交付流水线的控制系统，不是网站托管或 Kubernetes 桌面客户端。控制端和执行机可分别部署；自有执行机免费不等于其机器、网络、镜像或存储免费。对外贡献和不可信代码需隔离执行环境，限制凭据与发布权限；以下为官方资料核对，不是实跑基准。",
+  "features": [
+    {
+      "key": "hosted_control",
+      "label": "托管控制端"
+    },
+    {
+      "key": "self_host_control",
+      "label": "自建控制端"
+    },
+    {
+      "key": "own_execution",
+      "label": "自有执行机"
+    },
+    {
+      "key": "pipeline_code",
+      "label": "流水线即代码"
+    },
+    {
+      "key": "matrix_builds",
+      "label": "并行与矩阵构建"
+    },
+    {
+      "key": "artifact_cache",
+      "label": "产物与缓存"
+    },
+    {
+      "key": "credentials",
+      "label": "凭据管理"
+    },
+    {
+      "key": "deployment_gate",
+      "label": "发布审批"
+    },
+    {
+      "key": "multi_forge",
+      "label": "多 Git 平台"
+    },
+    {
+      "key": "extensions",
+      "label": "插件与扩展"
+    }
+  ],
+  "products": [
+    {
+      "id": "github-actions",
+      "name": "GitHub Actions",
+      "official_url": "https://github.com/features/actions",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "免费增值",
+      "summary": "GitHub 内置 CI/CD 自动化平台，提供托管与自有执行机、YAML 工作流及 Actions 生态。",
+      "price_summary": "公开仓库标准托管执行免费；Free 私库共享计算额度 US$12/月，Team US$18/月；超额及高级执行机按量。",
+      "prices": [
+        {
+          "plan": "GitHub Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每账号 US$12/月共享计算额度、500 MB 产物存储；公开仓库标准托管执行免费，自有执行机无 Actions 运行费用。"
+        },
+        {
+          "plan": "GitHub Team",
+          "price": "4",
+          "currency": "USD",
+          "period": "month",
+          "note": "每用户月价，US$18/月计算额度按账单账户共享，非每席独立；2 GB 产物存储。"
+        },
+        {
+          "plan": "GitHub Enterprise",
+          "price": "21",
+          "currency": "USD",
+          "period": "month",
+          "note": "官网每用户月价；Enterprise Cloud US$300/月计算额度、50 GB 产物存储。"
+        },
+        {
+          "plan": "Linux 2-core x64",
+          "price": "0.006",
+          "currency": "USD",
+          "period": null,
+          "note": "每执行分钟；适用收费的标准托管场景。"
+        },
+        {
+          "plan": "Windows 2-core x64",
+          "price": "0.010",
+          "currency": "USD",
+          "period": null,
+          "note": "每执行分钟。"
+        },
+        {
+          "plan": "macOS standard",
+          "price": "0.062",
+          "currency": "USD",
+          "period": null,
+          "note": "每执行分钟；M1 或 Intel 三/四核标准规格。"
+        }
+      ],
+      "free_tier_limits": "GitHub.com Actions 服务是专有平台，开源的官方执行机程序不代表整个控制端开源。标准 GitHub 托管执行机在公开仓库、Pages 和 Dependabot 免费；自有执行机不收 Actions 执行费，机器与存储另计。最新计费文档采用美元额度：Free 个人/组织 US$12/月、Pro 与 Team US$18/月、Enterprise Cloud US$300/月；与云端 sandbox 的计算和内存共享，按账单账户而非每用户计算。营销页 2000/3000/50000 分钟与标准 Linux x64 双核 US$0.006/分钟的全额折算相符，不是各系统可用固定分钟。Linux 单核 $0.002/分钟，双核 ARM64 $0.005，Windows 双核 $0.010，标准 macOS $0.062；每项任务向上取整到分钟。高级托管执行机公开仓库也计费，需有效付款方式；未绑卡耗尽额度后停用，有付款方式超额计费，可设停止预算。产物与 Packages 共用 Free 500 MB、Pro 1 GB、Team 2 GB、Enterprise Cloud 50 GB；各仓库另有 10 GB 缓存，超出共享存储 $0.25/GB/月、缓存及自定义镜像 $0.07/GB/月，按小时计量。Team/Enterprise 的自定义镜像分别 75/150 GB；公开库标准执行免费不代表所有付费规格和存储都免费。自有执行机仍连接 GitHub 控制端，代码、日志、产物与外部 Action 按工作流及托管策略处理；完全自建需商业 GitHub Enterprise Server 及外部 blob 存储。不要给不可信 Fork 使用长驻自有执行机。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "features": {
+        "hosted_control": {
+          "value": "yes",
+          "note": "GitHub.com 提供托管控制端和执行机。"
+        },
+        "self_host_control": {
+          "value": "paid",
+          "note": "商业 GitHub Enterprise Server 可自建服务，需配置外部产物存储。"
+        },
+        "own_execution": {
+          "value": "yes",
+          "note": "官方执行机程序开源；自有计算资源，控制端仍由 GitHub 提供或自建。"
+        },
+        "pipeline_code": {
+          "value": "yes",
+          "note": "仓库 YAML 工作流、可复用工作流及 Actions。"
+        },
+        "matrix_builds": {
+          "value": "yes",
+          "note": "作业依赖、矩阵策略与并发限制。"
+        },
+        "artifact_cache": {
+          "value": "yes",
+          "note": "产物和缓存支持跨作业使用，按不同存储额度。"
+        },
+        "credentials": {
+          "value": "yes",
+          "note": "仓库/组织密钥与短期 OIDC，私库环境密钥需 Pro、Team 或 Enterprise。"
+        },
+        "deployment_gate": {
+          "value": "partial",
+          "note": "公开仓库可配置必需审核者；私库发布审批需 Enterprise，Pro/Team 私库环境分支与密钥不等于审批。"
+        },
+        "multi_forge": {
+          "value": "partial",
+          "note": "GitHub 仓库原生事件；其他 Git 平台需额外集成或镜像。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "Actions Marketplace、可复用工作流和自定义 Action。"
+        }
+      },
+      "sources": [
+        "https://github.com/features/actions",
+        "https://github.com/pricing",
+        "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+        "https://docs.github.com/en/billing/reference/product-usage-included",
+        "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+        "https://docs.github.com/en/actions/concepts/billing-and-usage",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments",
+        "https://docs.github.com/en/actions/reference/runners/self-hosted-runners",
+        "https://github.com/actions/runner",
+        "https://docs.github.com/en/enterprise-server@3.21/admin/managing-github-actions-for-your-enterprise/getting-started-with-github-actions-for-your-enterprise/getting-started-with-github-actions-for-github-enterprise-server"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "gitlab-ci-cd",
+      "name": "GitLab CI/CD",
+      "official_url": "https://docs.gitlab.com/ci/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费增值",
+      "summary": "GitLab 内置 CI/CD，通过流水线、执行机、缓存与产物协作；社区核心开源，高级治理为商业扩展。",
+      "price_summary": "自建 CE 免费；GitLab.com Free 400 计量分钟/月，Premium US$348/用户/年含 10000 分钟/月，Ultimate 询价。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "GitLab.com 400 计量分钟/月/顶部群组；托管执行机需卡验证，自有项目执行机不扣分钟。"
+        },
+        {
+          "plan": "Premium",
+          "price": "348",
+          "currency": "USD",
+          "period": "year",
+          "note": "每用户年付，折合 US$29/月；顶部群组共享 10000 分钟/月。"
+        },
+        {
+          "plan": "Ultimate",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "官网询价；顶部群组 50000 分钟/月。"
+        },
+        {
+          "plan": "Compute pack",
+          "price": "10",
+          "currency": "USD",
+          "period": null,
+          "note": "一次性 1000 计量分钟，有效期一年，超额购买。"
+        }
+      ],
+      "free_tier_limits": "GitLab CE 的自由开源核心为 MIT，EE 的额外源码可见商业功能另有许可；不要把整个 SaaS 或 EE 标为 MIT。GitLab.com Free 每顶部私有群组 5 用户、400 计量分钟/月/顶部群组及每项目 10 GiB 存储；公开顶部群组、自建 Free、符合条件社区计划不受此 5 用户限制。免费账号可不绑卡，但使用 GitLab.com 托管共享执行机需信用卡或借记卡进行 $1 授权验证；自有项目执行机不需该验证、不消耗托管计量分钟。Premium $348/用户/年、10000 分钟/月；Ultimate 询价、50000 分钟/月，均按顶部群组共享。计量分钟按任务运行时长乘以规格系数，例如 Linux 小规格 1、2xlarge 12、macOS M1 Beta 6；并行任务分别累计。每月首日重置；耗尽额度可继续自有项目执行机或购买 $10/1000 分钟（一次性、有效一年）。自建实例执行机配额可由管理员配置，基础设施另计；GitLab.com 与自建授权不能互转。自建 Service Ping 数据共享可关闭，注册功能可能依赖该项；GitLab.com 托管代码、执行日志、产物及变量依服务条款处理。敏感值放在受保护的凭据中并审查不可信合并请求；人工发布审批属 Premium/Ultimate，普通手动任务不是受保护环境审批。",
+      "github_stars": null,
+      "latest_release": "19.7",
+      "latest_release_date": "2026-12-17",
+      "latest_release_date_note": "官方发行说明日期，未公布具体时间。",
+      "maintenance_status": "活跃",
+      "features": {
+        "hosted_control": {
+          "value": "yes",
+          "note": "GitLab.com 托管服务；专用托管另有 Dedicated。"
+        },
+        "self_host_control": {
+          "value": "yes",
+          "note": "自建 GitLab CE/EE，社区核心 MIT。"
+        },
+        "own_execution": {
+          "value": "yes",
+          "note": "GitLab Runner 可运行于 Linux、Windows、macOS，含 Docker 等执行方式。"
+        },
+        "pipeline_code": {
+          "value": "yes",
+          "note": ".gitlab-ci.yml 定义阶段、任务及依赖。"
+        },
+        "matrix_builds": {
+          "value": "yes",
+          "note": "支持并行任务、矩阵和 DAG。"
+        },
+        "artifact_cache": {
+          "value": "yes",
+          "note": "任务产物、缓存、报告及保留设置。"
+        },
+        "credentials": {
+          "value": "yes",
+          "note": "项目/群组变量、掩码及受保护变量；外部密钥另有集成。"
+        },
+        "deployment_gate": {
+          "value": "paid",
+          "note": "受保护环境发布审批为 Premium/Ultimate；手动任务不同。"
+        },
+        "multi_forge": {
+          "value": "partial",
+          "note": "GitLab 原生仓库；外部 GitHub 等仓库流水线需镜像和对应功能档位。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "CI/CD Catalog 可复用组件及外部工具集成。"
+        }
+      },
+      "sources": [
+        "https://docs.gitlab.com/ci/",
+        "https://about.gitlab.com/pricing/",
+        "https://docs.gitlab.com/ci/pipelines/compute_minutes/",
+        "https://docs.gitlab.com/subscriptions/gitlab_com/compute_minutes/",
+        "https://docs.gitlab.com/runner/",
+        "https://docs.gitlab.com/ci/environments/deployment_approvals/",
+        "https://docs.gitlab.com/ci/variables/",
+        "https://docs.gitlab.com/ci/components/",
+        "https://docs.gitlab.com/ci/ci_cd_for_external_repos/",
+        "https://gitlab.com/gitlab-org/gitlab",
+        "https://gitlab.com/gitlab-org/gitlab-foss/-/blob/v19.7.0/LICENSE",
+        "https://gitlab.com/gitlab-org/gitlab/-/blob/v19.7.0-ee/ee/LICENSE",
+        "https://docs.gitlab.com/administration/settings/usage_statistics/",
+        "https://about.gitlab.com/whats-new/"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "jenkins",
+      "name": "Jenkins",
+      "official_url": "https://www.jenkins.io/",
+      "github_url": "https://github.com/jenkinsci/jenkins",
+      "platforms": [
+        "Web",
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "成熟的自建自动化服务，控制端与执行节点分离，通过 Jenkinsfile 和插件扩展多种构建交付流程。",
+      "price_summary": "MIT 免费自建，无软件席位或执行分钟配额；机器、存储、运维与商业服务另计。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "项目核心与免费插件使用自行管理的环境，第三方服务另计。"
+        }
+      ],
+      "free_tier_limits": "Jenkins 项目核心 MIT，软件无席位或执行分钟收费。最新周更 2.596，官网当前 LTS 2.580.3（2026-11-25）；控制端及所有执行节点的 Jenkins Java 运行环境为 21 或 25，应用本身的构建 JDK 可单独选择。Linux/Windows 原生包支持，通用 WAR 可在兼容 Java 环境安装，macOS 包由第三方提供；容器与 Kubernetes 安装可选。Pipeline、SCM、凭据、容器执行及细粒度授权常依赖对应插件；Jenkinsfile 支持声明式及脚本式、矩阵、多节点、人工 input、产物归档。核心可自建保存配置、日志及产物，匿名使用统计可关闭；插件和更新、构建仓库与外部服务仍可能联网，不能承诺默认完全离线。限制控制端及执行节点权限，不在高信任环境执行不可信代码；插件版本与安全维护由使用者负责。",
+      "github_stars": 26862,
+      "latest_release": "2.596",
+      "latest_release_date": "2026-12-23 04:50",
+      "latest_release_date_note": "GitHub published_at 2026-12-22T20:50:27Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "hosted_control": {
+          "value": "unknown",
+          "note": "项目提供自建软件；第三方托管服务非此核心，未比较。"
+        },
+        "self_host_control": {
+          "value": "yes",
+          "note": "自建控制端，WAR、原生包、Docker 或 Kubernetes。"
+        },
+        "own_execution": {
+          "value": "yes",
+          "note": "控制端与多执行节点，容器或 Kubernetes 通过插件。"
+        },
+        "pipeline_code": {
+          "value": "yes",
+          "note": "Jenkinsfile 声明式和脚本式 Pipeline。"
+        },
+        "matrix_builds": {
+          "value": "yes",
+          "note": "声明式并行和矩阵，可分配节点。"
+        },
+        "artifact_cache": {
+          "value": "partial",
+          "note": "内置归档产物；共享依赖缓存或外部存储常需配置和插件。"
+        },
+        "credentials": {
+          "value": "yes",
+          "note": "凭据存储、绑定及作用域由凭据插件提供。"
+        },
+        "deployment_gate": {
+          "value": "yes",
+          "note": "Pipeline Input Step 可暂停并由指定用户批准；需独立配置授权。"
+        },
+        "multi_forge": {
+          "value": "yes",
+          "note": "多 Git 平台通过 SCM/分支源插件与 Webhook；非全部原生。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "官方插件索引及自定义共享库。"
+        }
+      },
+      "sources": [
+        "https://www.jenkins.io/license/",
+        "https://github.com/jenkinsci/jenkins/blob/jenkins-2.596/LICENSE.txt",
+        "https://github.com/jenkinsci/jenkins",
+        "https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.596",
+        "https://www.jenkins.io/download/",
+        "https://www.jenkins.io/changelog-stable/2.580.3/",
+        "https://www.jenkins.io/doc/book/platform-information/support-policy-java/",
+        "https://www.jenkins.io/doc/book/pipeline/syntax/",
+        "https://www.jenkins.io/doc/pipeline/steps/pipeline-input-step/",
+        "https://www.jenkins.io/doc/pipeline/steps/core/",
+        "https://www.jenkins.io/doc/book/managing/system-configuration/",
+        "https://plugins.jenkins.io/"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "id": "woodpecker-ci",
+      "name": "Woodpecker CI",
+      "official_url": "https://woodpecker-ci.org/",
+      "github_url": "https://github.com/woodpecker-ci/woodpecker",
+      "platforms": [
+        "Web",
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "轻量开源 CI/CD 服务，连接多个 Git 平台，使用 YAML 和容器插件组织流水线。",
+      "price_summary": "Apache-2.0 免费自建，执行环境、镜像和外部缓存/产物存储费用另计。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "无软件席位或分钟限制，自备服务器和执行节点。"
+        }
+      ],
+      "free_tier_limits": "v3.21.0 源码 Apache-2.0，项目免费自建，SQLite 默认；服务端提供 Web、API、Webhook 和调度，执行节点可经 Docker、Kubernetes 或 Local 后端执行。官方服务端以 Linux 为主，Windows/macOS 的执行节点和 CLI 使用 Local 后端，不能把所有后端标为全平台。支持 GitHub、GitLab、Gitea、Forgejo、Bitbucket 等 Git 平台，具体事件能力不完全一致。基于 .woodpecker YAML、工作流依赖、矩阵和服务容器；独立工作流间需要外部存储插件传递产物，共享缓存另配插件或存储。默认不把密钥传给 PR，来自 Fork 的 PR 默认需审核，人工部署可触发流水线但不等于独立多阶段环境审批。默认自建保存日志，全面遥测边界未确认；外部 Git、镜像、插件、对象存储及扩展会联网。谨慎管理执行节点、受信任仓库、容器和密钥，不允许不可信贡献使用高权限环境。",
+      "github_stars": 8451,
+      "latest_release": "v3.21.0",
+      "latest_release_date": "2026-11-25 20:54",
+      "latest_release_date_note": "GitHub published_at 2026-11-25T12:54:23Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "features": {
+        "hosted_control": {
+          "value": "unknown",
+          "note": "官方项目为自建软件，其他托管实例或服务未比较。"
+        },
+        "self_host_control": {
+          "value": "yes",
+          "note": "Linux 服务端、Docker Compose、Helm，SQLite 默认。"
+        },
+        "own_execution": {
+          "value": "yes",
+          "note": "Docker/Kubernetes/Local 后端，平台有差异。"
+        },
+        "pipeline_code": {
+          "value": "yes",
+          "note": ".woodpecker YAML 定义工作流、步骤、条件。"
+        },
+        "matrix_builds": {
+          "value": "yes",
+          "note": "工作流依赖、并发以及矩阵。"
+        },
+        "artifact_cache": {
+          "value": "partial",
+          "note": "同工作流共享工作区；跨工作流产物及持久缓存需存储插件或另行配置。"
+        },
+        "credentials": {
+          "value": "yes",
+          "note": "项目、组织或全局密钥；默认不对 PR 暴露密钥。"
+        },
+        "deployment_gate": {
+          "value": "partial",
+          "note": "支持 PR 流水线审核和人工部署触发，不等同独立受保护环境审批。"
+        },
+        "multi_forge": {
+          "value": "yes",
+          "note": "GitHub、GitLab、Forgejo、Gitea、Bitbucket 等，事件功能有差异。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "容器插件、配置/密钥扩展和其他 Git 平台扩展。"
+        }
+      },
+      "sources": [
+        "https://woodpecker-ci.org/docs/intro",
+        "https://github.com/woodpecker-ci/woodpecker",
+        "https://github.com/woodpecker-ci/woodpecker/blob/v3.21.0/LICENSE",
+        "https://github.com/woodpecker-ci/woodpecker/releases/tag/v3.21.0",
+        "https://woodpecker-ci.org/docs/administration/general",
+        "https://woodpecker-ci.org/docs/administration/installation/supported-platforms",
+        "https://woodpecker-ci.org/docs/administration/configuration/forges/overview",
+        "https://woodpecker-ci.org/docs/usage/workflow-syntax",
+        "https://woodpecker-ci.org/docs/usage/workflows",
+        "https://woodpecker-ci.org/docs/usage/secrets",
+        "https://woodpecker-ci.org/docs/usage/security-boundaries"
+      ],
+      "collected_at": "2026-12-24",
+      "verified_at": "2026-12-24"
+    }
+  ]
+}
