@@ -1287,35 +1287,43 @@
       "github_url": null,
       "platforms": [
         "macOS",
-        "iOS"
+        "iOS",
+        "Web"
       ],
       "open_source": false,
       "license": "专有软件",
       "pricing_model": "免费增值",
-      "price_summary": "基础应用可免费使用。Bear Pro 有 7 天试用，随后 $2.99/月或 $29.99/年（页面显示年付约 15% 优惠）。",
+      "price_summary": "2026-11-24 起新 Bear Pro 含 Web，US$3.99/月或 US$39.99/年，7 天试用。此前旧订阅持续续订可保留原价（如 $2.99/月或 $29.99/年），不含 Web；升级后为新价。地区实际标价可能不同。",
       "prices": [
         {
           "plan": "免费档",
           "price": "免费",
           "currency": null,
           "period": null,
-          "note": "可在 Mac/iPhone/iPad 使用 Markdown 笔记；部分导出格式、OCR 搜索等为 Pro"
+          "note": "Mac/iPhone/iPad 原生本地笔记；基础 TXT、Markdown、TextBundle、RTF 导出；无 iCloud 同步或 Bear Web。"
+        },
+        {
+          "plan": "Bear Pro（月付）",
+          "price": "3.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "2026-11-24 起新价格，含 Bear Web；7 天试用。"
         },
         {
           "plan": "Bear Pro（年付）",
-          "price": "29.99",
+          "price": "39.99",
           "currency": "USD",
           "period": "year",
-          "note": "官网：7 day free trial, then $2.99/month；年付 $29.99（标 -15%）"
+          "note": "2026-11-24 起新价格，含 Bear Web，7 天试用，实际地区订阅价以商店为准。"
         }
       ],
-      "free_tier_limits": "本地笔记可用。通过 iCloud 的同步、更多导出格式（PDF/HTML/DOCX/JPG）、图片与 PDF 内 OCR 搜索等为 Pro。",
+      "free_tier_limits": "原生基础笔记、扫描文档与 TXT/Markdown/TextBundle/RTF 导出免费，iCloud 同步、PDF/JPG/HTML/DOCX/ePub 导出、OCR、笔记加密和应用锁需 Pro。Bear Web 于 2026-11-24 正式上线，含在新 Pro 中，旧订阅连续续订保留原价但不含 Web；按官方 FAQ 升级不能切回旧价。Web 是原生 Mac/iPhone/iPad 的付费浏览器伴侣，不是独立 Windows/Linux/Android 原生客户端；需同一 Apple ID 且原生设备已启用 iCloud 同步。Apple Advanced Data Protection 开启时 Bear Web 无法访问笔记；Web 暂不能打开原生已加密笔记、导出、显示 PDF/链接预览或重命名附件。可信电脑可在浏览器加密缓存笔记，断网后内容同步需重新联网；不能视为无需登录的本地 Web。原生 iCloud/ADP 和 Web 权限边界不同，不建议为使用 Web 降低安全设置。未实际订阅、登录或修改 Apple ID。",
       "github_stars": null,
       "latest_release": "未知",
       "latest_release_date": "未知",
       "latest_release_date_note": "首页未给出精确版本号",
       "maintenance_status": "活跃",
-      "summary": "苹果平台上设计精致的 Markdown 笔记，免费可写；同步和 OCR 搜索需要 Bear Pro。",
+      "summary": "苹果平台 Markdown 笔记，原生免费可写；新 Bear Pro 含 iCloud 同步、OCR 与 Bear Web 浏览器伴侣。",
       "features": {
         "markdown": {
           "value": "yes",
@@ -1338,19 +1346,19 @@
         },
         "sync": {
           "value": "paid",
-          "note": "Pro：via iCloud"
+          "note": "原生 Pro 经 iCloud 同步；Bear Web 需含 Web 的新 Pro、同 Apple ID 和已启用的原生 iCloud 同步。"
         },
         "offline": {
           "value": "yes",
-          "note": "原生应用，本地可用"
+          "note": "原生本地可用；可信电脑的 Web 加密缓存可在断网后继续写，重新联网后同步，不代表独立离线 Web。"
         },
         "e2e_encrypt": {
           "value": "partial",
-          "note": "Pro 写 Your notes are between you and iCloud，并支持加密笔记与 Apple Advanced Data Protection；不是应用自建协议而是依赖 iCloud/ADP"
+          "note": "原生 Pro 支持加密笔记及 Apple Advanced Data Protection；开启 ADP 时 Bear Web 无法访问，Web 也不能打开原生已加密笔记。"
         },
         "attachments": {
           "value": "yes",
-          "note": "可插入照片等"
+          "note": "原生可插入照片等；Web 暂无 PDF/链接预览或附件重命名。"
         },
         "plugins": {
           "value": "no",
@@ -1362,13 +1370,20 @@
         },
         "mobile": {
           "value": "yes",
-          "note": "iPhone 与 iPad；无 Android"
+          "note": "原生 iPhone/iPad，现代移动浏览器可用付费 Web；无 Android 原生客户端。"
         }
       },
       "sources": [
-        "https://bear.app",
-        "https://bear.app/faq/browser-extensions/"
-      ]
+        "https://bear.app/",
+        "https://bear.app/faq/browser-extensions/",
+        "https://blog.bear.app/2026/11/bear-web-is-almost-here-and-bear-pro-is-getting-a-new-price/",
+        "https://blog.bear.app/2026/11/hello-bear-web/",
+        "https://bear.app/faq/features-and-price-of-bear-pro/",
+        "https://bear.app/faq/bear-web-requirements-and-limitations/",
+        "https://bear.app/faq/what-about-bear-for-web-android-windows/"
+      ],
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
     },
     {
       "id": "yuque",
