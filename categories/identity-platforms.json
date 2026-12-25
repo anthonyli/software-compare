@@ -1,0 +1,679 @@
+{
+  "category_slug": "identity-platforms",
+  "category_name_zh": "身份认证与访问管理（IAM）",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较用于应用登录、OIDC/SAML 单点登录、身份生命周期和服务身份的自建 IAM，而不是个人密码管理器或一次性验证码 App。OIDC/SAML 身份提供者与客户端角色、LDAP 目录与 SCIM 用户供应、机器账号与 Agent 用户委派均不是同义词。自建软件免费不含服务器、数据库、短信邮件成本，不保证任何配置默认安全。未注册、部署或测试真实身份数据。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "免费自建核心"
+    },
+    {
+      "key": "oidc",
+      "label": "OIDC / OAuth 服务端"
+    },
+    {
+      "key": "saml",
+      "label": "SAML 单点登录"
+    },
+    {
+      "key": "directory",
+      "label": "LDAP 目录 / 同步"
+    },
+    {
+      "key": "scim",
+      "label": "SCIM 用户供应"
+    },
+    {
+      "key": "mfa_passkeys",
+      "label": "MFA / Passkey"
+    },
+    {
+      "key": "organizations",
+      "label": "多组织 / 租户"
+    },
+    {
+      "key": "m2m",
+      "label": "机器服务账号"
+    },
+    {
+      "key": "admin_console",
+      "label": "管理控制台"
+    },
+    {
+      "key": "agent_delegation",
+      "label": "Agent 授权 / 委派"
+    }
+  ],
+  "products": [
+    {
+      "id": "keycloak",
+      "name": "Keycloak",
+      "official_url": "https://www.keycloak.org/",
+      "github_url": "https://github.com/keycloak/keycloak",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Kubernetes",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "成熟开源 IAM 服务端，Realm、组织、角色、OIDC/SAML、身份代理和目录集成。",
+      "price_summary": "Apache-2.0 项目免费自建；第三方托管与商业支持另计。",
+      "free_tier_limits": "26.8.4 稳定版；26.8.0 正式公告将 SCIM API 从预览提升为正式支持，可管理 Realm 内的用户及组，历史预览文档不可替代当前状态。支持 OIDC/SAML、LDAP 联邦、WebAuthn/Passkey、客户端凭证和细粒度资源权限。Agent 令牌交换委派和 CIMD/MCP 新能力需区分：官方 CIMD 支持为实验性，而非所有 MCP 客户端通用已稳定。自建 Keycloak 不提供免费托管资源。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源核心软件免费，自备基础设施。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0。"
+        },
+        "oidc": {
+          "value": "yes",
+          "note": "OIDC/OAuth 2.0 提供者。"
+        },
+        "saml": {
+          "value": "yes",
+          "note": "SAML 提供者及身份代理。"
+        },
+        "directory": {
+          "value": "yes",
+          "note": "LDAP/AD 联邦。"
+        },
+        "scim": {
+          "value": "yes",
+          "note": "26.8.0 SCIM 用户/组正式支持。"
+        },
+        "mfa_passkeys": {
+          "value": "yes",
+          "note": "OTP、WebAuthn/passkey。"
+        },
+        "organizations": {
+          "value": "yes",
+          "note": "Realm 与组织；隔离策略需配置。"
+        },
+        "m2m": {
+          "value": "yes",
+          "note": "客户端凭证及服务账号。"
+        },
+        "admin_console": {
+          "value": "yes",
+          "note": "管理员和账号界面。"
+        },
+        "agent_delegation": {
+          "value": "partial",
+          "note": "令牌交换委派；CIMD/MCP 为实验性能力。"
+        }
+      },
+      "sources": [
+        "https://github.com/keycloak/keycloak",
+        "https://github.com/keycloak/keycloak/releases/tag/26.8.4",
+        "https://github.com/keycloak/keycloak/blob/26.8.4/LICENSE.txt",
+        "https://www.keycloak.org/docs/latest/server_admin/",
+        "https://www.keycloak.org/2026/10/keycloak-2680-released.html",
+        "https://www.keycloak.org/docs/26.8.1/release_notes/"
+      ],
+      "github_stars": null,
+      "latest_release": "26.8.4",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方最新稳定 GitHub 标签 26.8.4，发布时间未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "authentik",
+      "name": "authentik",
+      "official_url": "https://goauthentik.io/",
+      "github_url": "https://github.com/goauthentik/authentik",
+      "license": "MIT 核心 / 商业组件另有许可",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Kubernetes",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "summary": "自建身份提供者，兼顾标准协议、无原生 SSO 应用的代理与访问流，企业功能另计。",
+      "price_summary": "MIT 核心免费；Enterprise 员工 US$60/人/年、客户 US$0.24/人/年，Enterprise Plus US$20,000/年起。",
+      "free_tier_limits": "2026.11.1 版 LICENSE 明确非受限目录为 MIT，企业相关材料另有商业条款。免费含 OIDC、SAML、LDAP、SCIM、RADIUS、Kerberos、Proxy、OAuth token exchange 与 Web RDP/SSH。服务账号免费；以父用户身份进行调用的 Agent accounts、增强审计、设备绑定等在 Enterprise。官方计费为注册账号而非 MAU，员工 US$5/人/月、客户 US$0.02/人/月，按年支付；未使用的两类账号容量不能互换，禁用/服务/Agent 账号不计入相应上限。票据支持适用于年费超过 US$1,000 的订阅；官方当前无托管版。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源核心软件免费，自备基础设施。"
+        },
+        {
+          "plan": "Enterprise workforce",
+          "price": "60",
+          "currency": "USD",
+          "period": "year",
+          "note": "每注册员工年费，US$5/月按年。"
+        },
+        {
+          "plan": "Enterprise customer",
+          "price": "0.24",
+          "currency": "USD",
+          "period": "year",
+          "note": "每注册客户年费，US$0.02/月按年。"
+        },
+        {
+          "plan": "Enterprise Plus",
+          "price": "20000",
+          "currency": "USD",
+          "period": "year",
+          "note": "年费起点。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "MIT 开源核心。"
+        },
+        "oidc": {
+          "value": "yes",
+          "note": "OIDC/OAuth 提供者。"
+        },
+        "saml": {
+          "value": "yes",
+          "note": "SAML 标准协议。"
+        },
+        "directory": {
+          "value": "yes",
+          "note": "LDAP 与 RADIUS 等。"
+        },
+        "scim": {
+          "value": "partial",
+          "note": "基础 SCIM 免费；SCIM OAuth2 鉴权属于 EE。"
+        },
+        "mfa_passkeys": {
+          "value": "yes",
+          "note": "MFA 与 WebAuthn，依配置。"
+        },
+        "organizations": {
+          "value": "partial",
+          "note": "B2B/B2C、品牌/用户组织；独立租户功能不能等同于完整隔离。"
+        },
+        "m2m": {
+          "value": "yes",
+          "note": "服务账号免费。"
+        },
+        "admin_console": {
+          "value": "yes",
+          "note": "自建管理界面。"
+        },
+        "agent_delegation": {
+          "value": "partial",
+          "note": "OAuth token exchange 免费；Agent accounts 付费。"
+        }
+      },
+      "sources": [
+        "https://github.com/goauthentik/authentik",
+        "https://github.com/goauthentik/authentik/releases/tag/version/2026.11.1",
+        "https://github.com/goauthentik/authentik/blob/version/2026.11.1/LICENSE",
+        "https://goauthentik.io/pricing/",
+        "https://goauthentik.io/press/",
+        "https://docs.goauthentik.io/"
+      ],
+      "github_stars": null,
+      "latest_release": "version/2026.11.1",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方最新稳定 GitHub 标签 version/2026.11.1，发布时间未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "zitadel",
+      "name": "ZITADEL",
+      "official_url": "https://zitadel.com/",
+      "github_url": "https://github.com/zitadel/zitadel",
+      "license": "AGPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Kubernetes",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "summary": "面向开发者的自建身份基础设施，原生实例/组织层级、项目角色、OIDC/SAML 及服务账号。",
+      "price_summary": "AGPL 自建免费；Cloud Free US$0，Pro US$100/月起，Enterprise 商业许可询价。",
+      "free_tier_limits": "v4.23.2 AGPL-3.0；修改后经网络提供服务涉及 AGPL 义务，独立使用 API 与派生代码不是同一许可判断。Cloud Free 的 100 DAU 是每月累计用户日（同一用户每天一次，日计数逐日相加），不是每天免费 100 人或 MAU；还含 1 实例、3 外部 IdP、5000 Management API 请求/月、1 管理员，审计 1 天、日志 30 分钟。Pro US$100/月包含 25000 DAU/月、500000 管理请求、3 IdP、3 管理员、1 自定义域；用量按账号跨实例累加，额外按官网计算器，未核实具体超限停用行为。SCIM v2 支持 User schema，当前不支持 Group provisioning。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源核心软件免费，自备基础设施。"
+        },
+        {
+          "plan": "Cloud Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每月 100 累计 DAU、3 外部 IdP、1 实例。"
+        },
+        {
+          "plan": "Cloud Pro",
+          "price": "100",
+          "currency": "USD",
+          "period": "month",
+          "note": "每月基础费用，用量另计。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业组件和支持以合同为准。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "AGPL 社区版。"
+        },
+        "oidc": {
+          "value": "yes",
+          "note": "OIDC/OAuth2。"
+        },
+        "saml": {
+          "value": "yes",
+          "note": "SAML SSO。"
+        },
+        "directory": {
+          "value": "yes",
+          "note": "可使用 LDAP 外部 IdP。"
+        },
+        "scim": {
+          "value": "partial",
+          "note": "SCIM User schema，无 Group provisioning。"
+        },
+        "mfa_passkeys": {
+          "value": "yes",
+          "note": "OTP、U2F、Passkey。"
+        },
+        "organizations": {
+          "value": "yes",
+          "note": "实例、组织、项目角色和委派管理。"
+        },
+        "m2m": {
+          "value": "yes",
+          "note": "服务账号、私钥 JWT 等。"
+        },
+        "admin_console": {
+          "value": "yes",
+          "note": "Console 与管理 API。"
+        },
+        "agent_delegation": {
+          "value": "partial",
+          "note": "Service Users/Agents 与令牌交换；具体 MCP 授权协议版本未核实。"
+        }
+      },
+      "sources": [
+        "https://github.com/zitadel/zitadel",
+        "https://github.com/zitadel/zitadel/releases/tag/v4.23.2",
+        "https://github.com/zitadel/zitadel/blob/v4.23.2/LICENSE",
+        "https://zitadel.com/pricing",
+        "https://zitadel.com/pricing/detail",
+        "https://help.zitadel.com/pricing-and-billing-of-zitadel-services",
+        "https://help.zitadel.com/how-is-daily-active-users-calculated",
+        "https://help.zitadel.com/zitadel-licensing-faqs",
+        "https://zitadel.com/docs/guides/manage/user/scim2",
+        "https://zitadel.com/docs/"
+      ],
+      "github_stars": null,
+      "latest_release": "v4.23.2",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方最新稳定 GitHub 标签 v4.23.2，发布时间未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "logto",
+      "name": "Logto",
+      "official_url": "https://logto.io/",
+      "github_url": "https://github.com/logto-io/logto",
+      "license": "MPL-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Kubernetes",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "summary": "面向 SaaS 与 AI 应用的身份认证基础设施，OIDC/OAuth、组织与角色、用户登录体验。",
+      "price_summary": "MPL-2.0 自建核心免费；Cloud Free 50k MAU/50k tokens，Pro US$24/月起另计 Token/附加功能。",
+      "free_tier_limits": "v1.47.0 核心 OSS。用户端 MFA、多组织和成员邀请可在 OSS 实现，但 OSS Console 的多租户管理、协作者邀请和强制 MFA 受限；自建许可可解锁协作者、Console MFA、自定义 UI、去品牌及无限 SAML apps，免费 OSS 最多 3 个 SAML apps；IdP-initiated SSO 另核，不等于所有 SAML 免费无限。Cloud Free 无需卡、每月 50k MAU 且 50k access tokens、最多 3 应用含 1 M2M；Pro US$24/月包含 50k tokens，超出 US$0.08/100 tokens；RBAC、Organizations、MFA、Enterprise SSO 和 SAML apps 等按官网另收费。Logto Cloud MCP 管理服务不代表 OSS 原生同等能力。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源核心软件免费，自备基础设施。"
+        },
+        {
+          "plan": "Cloud Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "50k MAU、50k access tokens/月。"
+        },
+        {
+          "plan": "Cloud Pro",
+          "price": "24",
+          "currency": "USD",
+          "period": "month",
+          "note": "基础月费，50k tokens 后按量及附加功能计费。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业组件和支持以合同为准。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "MPL-2.0 OSS 核心。"
+        },
+        "oidc": {
+          "value": "yes",
+          "note": "OIDC/OAuth 2.1。"
+        },
+        "saml": {
+          "value": "partial",
+          "note": "OSS 3 SAML apps；Cloud、付费自建与 IdP-initiated 有边界。"
+        },
+        "directory": {
+          "value": "unknown",
+          "note": "未核实 OSS LDAP 目录服务。"
+        },
+        "scim": {
+          "value": "unknown",
+          "note": "未核实 OSS SCIM 范围。"
+        },
+        "mfa_passkeys": {
+          "value": "partial",
+          "note": "用户端 MFA 可实现；Console MFA 与 Cloud 方案另区分。"
+        },
+        "organizations": {
+          "value": "yes",
+          "note": "用户端组织与 RBAC；Console 多租户管理不同。"
+        },
+        "m2m": {
+          "value": "yes",
+          "note": "M2M 应用及鉴权。"
+        },
+        "admin_console": {
+          "value": "partial",
+          "note": "OSS Console；付费许可解锁高级 Console 功能。"
+        },
+        "agent_delegation": {
+          "value": "partial",
+          "note": "OIDC 与 Cloud MCP；OSS Agent 特定委派未逐项核实。"
+        }
+      },
+      "sources": [
+        "https://github.com/logto-io/logto",
+        "https://github.com/logto-io/logto/releases/tag/v1.47.0",
+        "https://github.com/logto-io/logto/blob/master/LICENSE",
+        "https://logto.io/pricing",
+        "https://docs.logto.io/logto-oss",
+        "https://docs.logto.io/logto-cloud/billing-and-pricing",
+        "https://docs.logto.io/integrate-logto/saml-app",
+        "https://docs.logto.io/introduction"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.47.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方最新稳定 GitHub 标签 v1.47.0，发布时间未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "casdoor",
+      "name": "Casdoor",
+      "official_url": "https://casdoor.ai/",
+      "github_url": "https://github.com/casdoor/casdoor",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Kubernetes",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "summary": "Go 开源 IAM/SSO 平台，覆盖多协议、Casbin 角色权限、账号与组织管理及 Agent OAuth。",
+      "price_summary": "OSS 自建免费；Cloud Basic US$9/月或 US$80/年；自建 Commercial US$799/年、Enterprise US$1,799/年/生产部署。",
+      "free_tier_limits": "v4.38.0 Apache-2.0 核心自建可免费生产，无用户数上限。Community 有 OIDC/OAuth、SAML、CAS、LDAP、RADIUS、SCIM、MFA/Passkey、一个 user syncer 和 Agent token exchange；Commercial 另含 SCIM 向下游应用供应、多 syncers、MCP gateway 按工具权限、调用记录；Enterprise 加 Agent tool approval 和增强审计。Community Casdoor 管理 MCP 仅应用与用户工具，不等于全量管理接口。商业许可按生产部署、到期退回 OSS，在线时每小时向许可服务器报告许可 ID、版本、用户数和基础系统信息；离线可手动报告。Cloud Basic 专属实例，无 MAU 费用但仅 1 组织、10 应用、7 日审计、新加坡/日本；3 日试用无需卡，另有按量付费，无自定义域；LDAP/RADIUS 独立端口需自建。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源核心软件免费，自备基础设施。"
+        },
+        {
+          "plan": "Cloud Basic",
+          "price": "9",
+          "currency": "USD",
+          "period": "month",
+          "note": "每月专属实例，1 组织、10 应用。"
+        },
+        {
+          "plan": "Cloud Basic",
+          "price": "80",
+          "currency": "USD",
+          "period": "year",
+          "note": "官方年付总额。"
+        },
+        {
+          "plan": "Commercial",
+          "price": "799",
+          "currency": "USD",
+          "period": "year",
+          "note": "每生产部署。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "1799",
+          "currency": "USD",
+          "period": "year",
+          "note": "每生产部署。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 Community。"
+        },
+        "oidc": {
+          "value": "yes",
+          "note": "OIDC/OAuth 2.0/2.1 能力。"
+        },
+        "saml": {
+          "value": "yes",
+          "note": "SAML/CAS。"
+        },
+        "directory": {
+          "value": "partial",
+          "note": "自建 LDAP/RADIUS；Cloud 仅 HTTPS。"
+        },
+        "scim": {
+          "value": "partial",
+          "note": "基本 SCIM 免费；下游应用供应 Commercial。"
+        },
+        "mfa_passkeys": {
+          "value": "yes",
+          "note": "Passkeys/TOTP/MFA；高级推送付费。"
+        },
+        "organizations": {
+          "value": "yes",
+          "note": "自建组织和应用，Cloud Basic 有数量限制。"
+        },
+        "m2m": {
+          "value": "yes",
+          "note": "Agent identities 与 token exchange。"
+        },
+        "admin_console": {
+          "value": "yes",
+          "note": "Web Console。"
+        },
+        "agent_delegation": {
+          "value": "partial",
+          "note": "基础代理身份免费；MCP gateway 按工具权限/审批付费。"
+        }
+      },
+      "sources": [
+        "https://github.com/casdoor/casdoor",
+        "https://github.com/casdoor/casdoor/releases/tag/v4.38.0",
+        "https://github.com/casdoor/casdoor/blob/v4.38.0/LICENSE",
+        "https://casdoor.ai/docs/overview/",
+        "https://casdoor.ai/docs/how-to-connect/mcp/manage-with-agents/",
+        "https://www.casdoor.com/pricing",
+        "https://www.casdoor.com/pricing/self-hosted"
+      ],
+      "github_stars": null,
+      "latest_release": "v4.38.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方最新稳定 GitHub 标签 v4.38.0，发布时间未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "ory-open-source",
+      "name": "Ory Open Source",
+      "official_url": "https://www.ory.com/open-source",
+      "github_url": "https://github.com/ory/kratos",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Kubernetes",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "summary": "模块化无头 IAM 组件栈：Kratos 身份/Hydra OAuth/Keto 权限/Polis SSO/Oathkeeper 边缘控制，不是一个开箱即用的单体服务。",
+      "price_summary": "Apache-2.0 核心组件免费；Ory Network Developer 免费试用开发、Production US$770/年起另计用量。",
+      "free_tier_limits": "Kratos 稳定 v26.2.0 代表主仓库版本/Stars，不代表整个 Ory 各模块统一版本；Hydra 提供 OAuth/OIDC，Kratos 身份与登录，Polis 企业 SSO，Keto 细粒度权限，Oathkeeper 边缘访问控制。需自行组合部署与界面。Ory Network 免费 Developer 仅 2 开发环境、0 生产和预发布环境、1 成员；Production US$770/年基价含 1 生产、3 staging、每月 US$21 用量抵扣，aDAU US$0.14/月、M2M token US$0.007、permission check US$0.000090 按官网用量；Growth US$9,350/年起，企业自建 OEL 商业许可另核。云产品 Agent Security 能力不能全部算免费 OSS。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源核心软件免费，自备基础设施。"
+        },
+        {
+          "plan": "Network Developer",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开发环境，不含生产。"
+        },
+        {
+          "plan": "Network Production",
+          "price": "770",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付基价，每月使用量抵扣 US$21，超额另计。"
+        },
+        {
+          "plan": "Network Growth",
+          "price": "9350",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付基价，用量另计。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业组件和支持以合同为准。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 核心组件。"
+        },
+        "oidc": {
+          "value": "yes",
+          "note": "Hydra 独立 OAuth/OIDC 服务。"
+        },
+        "saml": {
+          "value": "yes",
+          "note": "Polis SAML/OIDC SSO；需独立部署。"
+        },
+        "directory": {
+          "value": "unknown",
+          "note": "未核实通用 LDAP 服务器。"
+        },
+        "scim": {
+          "value": "partial",
+          "note": "Polis 目录同步与 Kratos identity schema；独立 SCIM 范围待核。"
+        },
+        "mfa_passkeys": {
+          "value": "yes",
+          "note": "Kratos MFA/Passkeys。"
+        },
+        "organizations": {
+          "value": "partial",
+          "note": "模块化架构与企业方案，多租户一体化需要设计。"
+        },
+        "m2m": {
+          "value": "yes",
+          "note": "Hydra client credentials。"
+        },
+        "admin_console": {
+          "value": "partial",
+          "note": "OSS 无头服务与示例 UI；云 Console 不等价。"
+        },
+        "agent_delegation": {
+          "value": "partial",
+          "note": "OAuth 授权和权限组合；商业 Agent Security 非 OSS 保证。"
+        }
+      },
+      "sources": [
+        "https://github.com/ory/kratos",
+        "https://github.com/ory/kratos/releases/tag/v26.2.0",
+        "https://www.ory.com/open-source",
+        "https://www.ory.com/docs/oss/getting-started",
+        "https://www.ory.com/pricing",
+        "https://www.ory.com/network",
+        "https://www.ory.com/ory-enterprise-license",
+        "https://github.com/ory/hydra",
+        "https://github.com/ory/keto",
+        "https://github.com/ory/oathkeeper"
+      ],
+      "github_stars": null,
+      "latest_release": "v26.2.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "Kratos 稳定 GitHub 标签 v26.2.0，非所有组件统一版本。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
