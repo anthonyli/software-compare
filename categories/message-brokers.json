@@ -1,0 +1,514 @@
+{
+  "category_slug": "message-brokers",
+  "category_name_zh": "消息队列与事件流",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较自建消息中间件和事件流平台。不要将持久化日志等同任务队列，也不要将 broker 内事务、去重或单次确认理解为外部数据库、HTTP 调用等业务副作用绝对只发生一次。按场景选择 Kafka 事件流、RabbitMQ 任务队列、NATS 轻量通信等；集群、副本、保留、鉴权和消费者幂等仍需配置。免费软件不含自备服务器、存储、网络或商业云费用。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "自建免费"
+    },
+    {
+      "key": "queue_ack",
+      "label": "任务队列 / 单条确认"
+    },
+    {
+      "key": "replay",
+      "label": "持久化与重放"
+    },
+    {
+      "key": "ordering",
+      "label": "有序处理"
+    },
+    {
+      "key": "transactions",
+      "label": "事务或去重"
+    },
+    {
+      "key": "retry_dlq",
+      "label": "重试与死信"
+    },
+    {
+      "key": "multi_region",
+      "label": "跨区域复制"
+    },
+    {
+      "key": "protocols",
+      "label": "消息协议"
+    }
+  ],
+  "products": [
+    {
+      "id": "apache-kafka",
+      "name": "Apache Kafka",
+      "official_url": "https://kafka.apache.org/",
+      "github_url": "https://github.com/apache/kafka",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "高吞吐持久事件日志与消费组，适合事件驱动服务、数据管道和流处理，也支持新版 Share Groups 任务队列。",
+      "price_summary": "Apache-2.0 免费自建，托管 Kafka 与商业发行版另计。",
+      "free_tier_limits": "4.4.0 正式发布，4.3.2 属旧系列补丁；KRaft 模式，官方本地快速启动 Java 17+。普通消费者组按分区分配，分区内有序。4.2 起 Share Groups 正式可用，允许逐条确认、多人共享分区；4.4 的 Share Groups 死信要求 share.version 至少 2 并显式配置 DLQ。Kafka Streams 或事务 producer/consumer 在满足条件时提供 Kafka 内事务语义，外部系统写入仍需幂等/协调。不是所有 Kafka-compatible 实现都支持同样的 KIP。",
+      "prices": [
+        {
+          "plan": "免费开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，基础设施成本另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0，自备部署。"
+        },
+        "queue_ack": {
+          "value": "yes",
+          "note": "4.2+ Share Groups 逐条确认。"
+        },
+        "replay": {
+          "value": "yes",
+          "note": "保留期内从 offset 重新读取。"
+        },
+        "ordering": {
+          "value": "partial",
+          "note": "分区内顺序；非全局或共享消费顺序保证。"
+        },
+        "transactions": {
+          "value": "yes",
+          "note": "幂等生产者和 Kafka 内事务。"
+        },
+        "retry_dlq": {
+          "value": "partial",
+          "note": "4.4 Share Groups DLQ 需 share.version 2；普通消费者自行重试。"
+        },
+        "multi_region": {
+          "value": "yes",
+          "note": "MirrorMaker 2 跨集群复制。"
+        },
+        "protocols": {
+          "value": "yes",
+          "note": "Kafka 原生协议。"
+        }
+      },
+      "sources": [
+        "https://kafka.apache.org/",
+        "https://kafka.apache.org/blog/2026/10/22/apache-kafka-4.4.0-release-announcement/",
+        "https://kafka.apache.org/44/design/design/",
+        "https://kafka.apache.org/44/operations/basic-kafka-operations/",
+        "https://kafka.apache.org/42/getting-started/upgrade/",
+        "https://github.com/apache/kafka/blob/trunk/docs/getting-started/quickstart.md",
+        "https://github.com/apache/kafka/blob/trunk/docs/getting-started/upgrade.md"
+      ],
+      "github_stars": null,
+      "latest_release": "4.4.0",
+      "latest_release_date": "2026-10-22",
+      "latest_release_date_note": "Apache 官方发布日期。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "rabbitmq",
+      "name": "RabbitMQ",
+      "official_url": "https://www.rabbitmq.com/",
+      "github_url": "https://github.com/rabbitmq/rabbitmq-server",
+      "license": "MPL-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "Linux",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向任务队列、路由和微服务通信的成熟 broker，另有可重放的 Streams。",
+      "price_summary": "社区服务器 MPL-2.0 免费；Tanzu RabbitMQ 商业许可与支持另计。",
+      "free_tier_limits": "GitHub 最新 v4.4.2，Erlang 27.0 起。经典队列与 quorum queues 的确认、持久性及复制不同；Streams 是独立追加日志，可以按 offset 读取。4.3 起 quorum queue 原生延迟重试，死信路由需配置；默认 at-most-once 死信转发与可配置 at-least-once 必须区分。普通队列通常 FIFO 出队，多个消费者、重投、优先级会改变实际处理顺序；AMQP 事务不等于外部业务的 exactly-once。",
+      "prices": [
+        {
+          "plan": "免费开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，基础设施成本另计。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业支持或企业许可独立报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "社区服务器免费。"
+        },
+        "queue_ack": {
+          "value": "yes",
+          "note": "队列、确认、发布确认与路由。"
+        },
+        "replay": {
+          "value": "yes",
+          "note": "持久队列与独立 Streams；重放主要 Streams。"
+        },
+        "ordering": {
+          "value": "partial",
+          "note": "FIFO 出队不保证多个消费者或重投处理顺序。"
+        },
+        "transactions": {
+          "value": "partial",
+          "note": "AMQP 事务/确认并非业务去重。"
+        },
+        "retry_dlq": {
+          "value": "yes",
+          "note": "DLX、quorum 延迟重试；配置后使用。"
+        },
+        "multi_region": {
+          "value": "partial",
+          "note": "Federation/Shovel 跨 broker；不等价于单个广域 quorum。"
+        },
+        "protocols": {
+          "value": "yes",
+          "note": "AMQP 0-9-1/1.0、MQTT/STOMP 插件、Streams。"
+        }
+      },
+      "sources": [
+        "https://www.rabbitmq.com/",
+        "https://www.rabbitmq.com/docs/download",
+        "https://www.rabbitmq.com/docs/queues",
+        "https://www.rabbitmq.com/docs/quorum-queues",
+        "https://www.rabbitmq.com/docs/dlx",
+        "https://www.rabbitmq.com/docs/protocols",
+        "https://github.com/rabbitmq/rabbitmq-server/releases/tag/v4.4.2"
+      ],
+      "github_stars": null,
+      "latest_release": "v4.4.2",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub Latest；精确发布时间未作时区转换。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "nats-server",
+      "name": "NATS",
+      "official_url": "https://nats.io/",
+      "github_url": "https://github.com/nats-io/nats-server",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "轻量消息通信系统，Core NATS 用于即时 pub/sub 与请求响应，JetStream 为持久化和队列场景。",
+      "price_summary": "Apache-2.0 服务器免费自建；独立商业云及支持另计。",
+      "free_tier_limits": "nats-server v2.15.4。Core NATS 是即时、at-most-once 通信，离线订阅者可能错过消息；JetStream 通过 stream/consumer 持久化、重放、确认及重投，默认 at-least-once。支持 queue group 分摊请求、JetStream 持久工作队列；不要将 Core 队列组视作持久任务队列。消息去重和 ack 确认范围不覆盖外部副作用。NATS 原生协议、MQTT 与 WebSocket 是配置能力，MQTT 设备仍需遵循相应协议与持久化设置。",
+      "prices": [
+        {
+          "plan": "免费开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，基础设施成本另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "单个 server 二进制；自行配置集群。"
+        },
+        "queue_ack": {
+          "value": "yes",
+          "note": "Core queue group；JetStream 持久任务消费者。"
+        },
+        "replay": {
+          "value": "yes",
+          "note": "JetStream stream 持久化与重放。"
+        },
+        "ordering": {
+          "value": "partial",
+          "note": "stream 序号、ordered consumer；并行处理不保证全局顺序。"
+        },
+        "transactions": {
+          "value": "partial",
+          "note": "JetStream 去重/确认；外部副作用自管。"
+        },
+        "retry_dlq": {
+          "value": "partial",
+          "note": "未确认时重投；死信工作流需应用处理。"
+        },
+        "multi_region": {
+          "value": "yes",
+          "note": "集群、superclusters、leaf nodes 与 stream 镜像。"
+        },
+        "protocols": {
+          "value": "yes",
+          "note": "NATS、MQTT、WebSocket。"
+        }
+      },
+      "sources": [
+        "https://nats.io/",
+        "https://docs.nats.io/concepts/what-is-nats",
+        "https://docs.nats.io/concepts/jetstream",
+        "https://docs.nats.io/learn/jetstream/",
+        "https://docs.nats.io/learn/mqtt/",
+        "https://github.com/nats-io/nats-server/releases/tag/v2.15.4",
+        "https://github.com/nats-io/nats-server/blob/main/LICENSE"
+      ],
+      "github_stars": null,
+      "latest_release": "v2.15.4",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub Latest 服务器版本。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "apache-pulsar",
+      "name": "Apache Pulsar",
+      "official_url": "https://pulsar.apache.org/",
+      "github_url": "https://github.com/apache/pulsar",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "分层存储、持久 pub/sub 和多租户事件流平台，可分离 broker 与 BookKeeper 存储扩容。",
+      "price_summary": "Apache-2.0 免费自建；管理服务另计。",
+      "free_tier_limits": "5.0 LTS 当前补丁 5.0.2；常规 topic 支持 exclusive/shared/failover/key_shared，事务跨 topic/partition，消息重投依然可能重复。5.0 新增 scalable topics，要求 v5 客户端（当前 Java v5），可按 key 保序；当前不支持 scalable topic 的 geo-replication 或 replicated subscriptions，常规 topic 才有完整跨区域能力。外部副作用仍需幂等。部署包含 broker、BookKeeper 和 metadata store，Oxia 为 5.0 新集群推荐。",
+      "prices": [
+        {
+          "plan": "免费开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，基础设施成本另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0，自建 broker 和存储。"
+        },
+        "queue_ack": {
+          "value": "yes",
+          "note": "shared/key_shared subscriptions 与逐条 ack。"
+        },
+        "replay": {
+          "value": "yes",
+          "note": "BookKeeper 持久存储、订阅游标。"
+        },
+        "ordering": {
+          "value": "partial",
+          "note": "按 partition/key；Key_Shared 需正确 batching。"
+        },
+        "transactions": {
+          "value": "yes",
+          "note": "Pulsar topic/partition 事务。"
+        },
+        "retry_dlq": {
+          "value": "yes",
+          "note": "重投、retry 与 DLQ，依订阅/客户端配置。"
+        },
+        "multi_region": {
+          "value": "partial",
+          "note": "常规 topic 支持；5.0 scalable topic 当前不支持。"
+        },
+        "protocols": {
+          "value": "yes",
+          "note": "Pulsar 原生协议与 v5 API。"
+        }
+      },
+      "sources": [
+        "https://pulsar.apache.org/",
+        "https://pulsar.apache.org/release-notes/versioned/pulsar-5.0.2/",
+        "https://pulsar.apache.org/blog/2026/10/05/announcing-apache-pulsar-5-0/",
+        "https://pulsar.apache.org/docs/5.0.x/concepts-overview/",
+        "https://pulsar.apache.org/docs/5.0.x/concepts-messaging/",
+        "https://pulsar.apache.org/docs/5.0.x/concepts-scalable-topics/",
+        "https://pulsar.apache.org/docs/5.0.x/concepts-replication/",
+        "https://pulsar.apache.org/docs/5.0.x/transactions/"
+      ],
+      "github_stars": null,
+      "latest_release": "5.0.2",
+      "latest_release_date": null,
+      "latest_release_date_note": "Apache 官方 5.0 LTS 补丁版本。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "apache-rocketmq",
+      "name": "Apache RocketMQ",
+      "official_url": "https://rocketmq.apache.org/",
+      "github_url": "https://github.com/apache/rocketmq",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "面向业务事件和异步任务的消息中间件，原生 FIFO、定时、事务消息与消费重试。",
+      "price_summary": "Apache-2.0 免费自建；商业云服务与基础设施另计。",
+      "free_tier_limits": "GitHub Latest rocketmq-all-5.5.1，5.5.0 引入面向 AI 场景的 Lite Mode。FIFO 是同一 message group 在生产和消费满足条件时的顺序，非所有 topic 全局顺序。定时及事务消息有各自 topic 类型；事务消息协调生产者本地事务与消息投递的最终一致性，消费者处理仍需重试和幂等。5.5.1 实际容器镜像发布状态未核实，源码/二进制发行与镜像标签不能混同。",
+      "prices": [
+        {
+          "plan": "免费开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，基础设施成本另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 自建。"
+        },
+        "queue_ack": {
+          "value": "yes",
+          "note": "消费组、消息级负载均衡与确认。"
+        },
+        "replay": {
+          "value": "yes",
+          "note": "消息保留期间可 reset offset；调度/重试中消息有限制。"
+        },
+        "ordering": {
+          "value": "partial",
+          "note": "FIFO message group 内有序。"
+        },
+        "transactions": {
+          "value": "partial",
+          "note": "事务消息最终一致性，不是消费副作用 exactly-once。"
+        },
+        "retry_dlq": {
+          "value": "yes",
+          "note": "定时、消费重试、死信机制。"
+        },
+        "multi_region": {
+          "value": "unknown",
+          "note": "跨区域复制细节及版本未逐项核实。"
+        },
+        "protocols": {
+          "value": "yes",
+          "note": "RocketMQ remoting 与 5.x gRPC。"
+        }
+      },
+      "sources": [
+        "https://rocketmq.apache.org/",
+        "https://github.com/apache/rocketmq/releases/tag/rocketmq-all-5.5.1",
+        "https://github.com/apache/rocketmq/releases/tag/rocketmq-all-5.5.0",
+        "https://rocketmq.apache.org/docs/featureBehavior/02delaymessage/",
+        "https://rocketmq.apache.org/docs/featureBehavior/03fifomessage/",
+        "https://rocketmq.apache.org/docs/featureBehavior/04transactionmessage/",
+        "https://rocketmq.apache.org/docs/featureBehavior/08consumerloadbalance/",
+        "https://rocketmq.apache.org/docs/featureBehavior/09consumerprogress/",
+        "https://rocketmq.apache.org/docs/featureBehavior/10consumerretrypolicy/"
+      ],
+      "github_stars": null,
+      "latest_release": "rocketmq-all-5.5.1",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub Latest 标签，不代表镜像标签。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "redpanda-streaming",
+      "name": "Redpanda Streaming",
+      "official_url": "https://www.redpanda.com/data-streaming",
+      "github_url": null,
+      "license": "商业专有",
+      "open_source": false,
+      "platforms": [
+        "Linux",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Kafka API 兼容的 C++ 事件流平台，现行核心已由源码可见转为闭源，保留有 CPU 核数限制的社区版。",
+      "price_summary": "社区版公司全部环境合计最多 50 CPU 核免费；Enterprise 和托管云另行报价。",
+      "free_tier_limits": "当前 v26.3.2（官方 2026-12-09）；从 26.3.1 起 Streaming/Operator 不再开放源码，26.2 等历史 BSL 代码不可代表新版。现行专有 Community Edition License 只许可内部使用，公司所有集群、区域、生产和非生产共计最多 50 核，不可对外提供商业消息/队列服务，无商业支持。新集群默认 30 天企业试用，不能当永久免费企业功能。Tiered Storage、跨集群灾备等企业功能须许可。Kafka API 兼容不等于所有 KIP（例如 Share Groups）已支持。旧 GitHub 仓库只反映历史源码，未用旧仓库星标或版本代表现行核心。",
+      "prices": [
+        {
+          "plan": "免费社区版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "全部内部部署合计 50 核，非开源。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业支持或企业许可独立报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "partial",
+          "note": "最多 50 CPU 核且只限内部使用。"
+        },
+        "queue_ack": {
+          "value": "partial",
+          "note": "Kafka consumer groups；Share Groups 未核实。"
+        },
+        "replay": {
+          "value": "yes",
+          "note": "持久日志、offset 重放；分层存储付费。"
+        },
+        "ordering": {
+          "value": "partial",
+          "note": "分区级顺序。"
+        },
+        "transactions": {
+          "value": "yes",
+          "note": "Kafka API 事务和消费者 offset；外部业务自管。"
+        },
+        "retry_dlq": {
+          "value": "unknown",
+          "note": "Share Groups DLQ 等未核实，不能从 Kafka 推导。"
+        },
+        "multi_region": {
+          "value": "paid",
+          "note": "跨集群灾备/Shadow Linking、Tiered Storage 属企业许可。"
+        },
+        "protocols": {
+          "value": "yes",
+          "note": "Kafka API 兼容；逐项核对版本支持。"
+        }
+      },
+      "sources": [
+        "https://www.redpanda.com/blog/r2-the-engine-of-engines",
+        "https://docs.redpanda.com/streaming/current/get-started/licensing/overview/",
+        "https://docs.redpanda.com/streaming/current/get-started/licensing/redpanda-community-edition-license/",
+        "https://docs.redpanda.com/streaming/current/reference/releases/redpanda/",
+        "https://docs.redpanda.com/streaming/current/get-started/architecture/",
+        "https://docs.redpanda.com/streaming/current/develop/consume-data/consumer-group-protocol/",
+        "https://docs.redpanda.com/streaming/26.2/get-started/licensing/overview/",
+        "https://www.redpanda.com/data-streaming/compare-platform-editions"
+      ],
+      "github_stars": null,
+      "latest_release": "v26.3.2",
+      "latest_release_date": "2026-12-09",
+      "latest_release_date_note": "官方发行记录；旧 GitHub 仓库版本为历史源码。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
