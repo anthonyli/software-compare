@@ -1,0 +1,735 @@
+{
+  "category_slug": "authoritative-dns-hosting",
+  "category_name_zh": "权威 DNS 托管",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "权威 DNS 托管是为自己的域名发布记录，不是给设备提供公共递归 DNS、自建网络过滤器、域名注册或 CDN。更换 NS、启用 DNSSEC 或迁移前应核对现有记录与 DS 记录；DNSSEC 签名不等同加密，TTL 不等同最终生效时间。按官方资料比较公开标价、区域、免费限制和附加服务，无实际 DNS 查询、测速、账号开通或网络配置变更。",
+  "features": [
+    {
+      "key": "free_hosting",
+      "label": "免费权威托管"
+    },
+    {
+      "key": "apex_alias",
+      "label": "根域名别名"
+    },
+    {
+      "key": "dnssec_signing",
+      "label": "DNSSEC 签名"
+    },
+    {
+      "key": "smart_routing",
+      "label": "智能解析 / 健康检查"
+    },
+    {
+      "key": "secondary_dns",
+      "label": "辅助 DNS / 区传送"
+    },
+    {
+      "key": "api_iac",
+      "label": "API / 自动化"
+    },
+    {
+      "key": "private_zones",
+      "label": "私有区域"
+    },
+    {
+      "key": "query_analytics",
+      "label": "查询统计与日志"
+    },
+    {
+      "key": "ttl_control",
+      "label": "TTL 控制"
+    },
+    {
+      "key": "sla",
+      "label": "可用性承诺"
+    }
+  ],
+  "products": [
+    {
+      "id": "cloudflare-authoritative-dns",
+      "name": "Cloudflare DNS",
+      "official_url": "https://developers.cloudflare.com/dns/",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "管理公网权威 DNS，标准托管不按查询收费；DNS-only 与 HTTP 代理、1.1.1.1、Registrar 独立。",
+      "price_summary": "Free DNS 免费，无普通查询费；Pro、Business、Enterprise 域名套餐及 Load Balancing 等附加服务另计。",
+      "free_tier_limits": "2024-09-01 起新建免费区每区 200 条记录，之前为 1000 条；Pro/Business 每区 3500，Enterprise 公网/内部区域分别默认账号额度 100 万。自动建立的记录也计入配额。Free/Pro 只能完整主 DNS 设置，DNS-only 不等同 CDN。DNSSEC 和根域名 CNAME 展平可用，辅助 AXFR/IXFR 仅 Enterprise。非 Enterprise DNS-only TTL 60–86400 秒，Enterprise 最小 30 秒，已代理记录自动 300 秒。普通 DNS 查询不额外收费；负载均衡为付费附加服务、首 50 万对应查询包含，之后计量，非普通免费查询。免费区无查询费不等于无限记录或所有附加功能免费。",
+      "prices": [
+        {
+          "plan": "Free DNS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "普通托管免费；新免费区 200 条记录。"
+        }
+      ],
+      "features": {
+        "free_hosting": {
+          "value": "yes",
+          "note": "新建免费区 200 条；普通 DNS 请求不额外收费。"
+        },
+        "apex_alias": {
+          "value": "yes",
+          "note": "根域名 CNAME 展平所有套餐。"
+        },
+        "dnssec_signing": {
+          "value": "yes",
+          "note": "可签名；注册商 DS 记录需正确管理。"
+        },
+        "smart_routing": {
+          "value": "partial",
+          "note": "普通轮询；健康检查及负载均衡为付费附加服务。"
+        },
+        "secondary_dns": {
+          "value": "partial",
+          "note": "AXFR/IXFR 仅 Enterprise。"
+        },
+        "api_iac": {
+          "value": "yes",
+          "note": "控制台和 DNS API，可管理 DNS-only 记录。"
+        },
+        "private_zones": {
+          "value": "partial",
+          "note": "Internal DNS Enterprise 独立功能。"
+        },
+        "query_analytics": {
+          "value": "yes",
+          "note": "所有套餐有 DNS 统计，Free 历史 zone 31 天/account 8 天；非网站访问量。"
+        },
+        "ttl_control": {
+          "value": "yes",
+          "note": "非企业 DNS-only 60–86400 秒；代理 300 秒。"
+        },
+        "sla": {
+          "value": "partial",
+          "note": "免费普通 DNS 未核实合同级 SLA；按套餐核实。"
+        }
+      },
+      "sources": [
+        "https://developers.cloudflare.com/dns/",
+        "https://developers.cloudflare.com/dns/faq/",
+        "https://developers.cloudflare.com/dns/manage-dns-records/",
+        "https://developers.cloudflare.com/dns/zone-setups/",
+        "https://developers.cloudflare.com/dns/zone-setups/zone-transfers/",
+        "https://developers.cloudflare.com/dns/dnssec/",
+        "https://developers.cloudflare.com/dns/cname-flattening/set-up-cname-flattening/",
+        "https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/",
+        "https://developers.cloudflare.com/dns/additional-options/analytics/",
+        "https://developers.cloudflare.com/billing/understand/how-charges-accrue/",
+        "https://developers.cloudflare.com/load-balancing/get-started/enable-load-balancing/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "amazon-route-53",
+      "name": "Amazon Route 53",
+      "official_url": "https://aws.amazon.com/route53/",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "按量付费",
+      "summary": "AWS 公网/私有 DNS 托管，支持多种流量路由、AWS 资源别名及独立健康检查。",
+      "price_summary": "标准区前 25 个 US$0.50/区/月，之后 US$0.10；Advanced 每区另加 US$5/月；公网标准查询首 10 亿 $0.40/百万、超额 $0.20/百万。",
+      "free_tier_limits": "AWS 商业区标准托管费创建即收、月内不按天折算；12 小时内删除免区费，公网查询仍计费。每区含 1 万条记录，超出每记录 US$0.0015/月（需扩容）。Advanced 另加 US$5/月按小时折算，防误删、变更历史与私有区可选公开 DNS 回退。公网延迟路由首 10 亿每百万 $0.60，地理/地理邻近 $0.70，IP 路由 $0.80，超额各减半；AZ Affinity 公网/私有均 $2.40/百万，无阶梯。普通私有区查询无需费用；仅符合官方清单的 AWS 资源 Alias A/AAAA 查询免额外查询费，不是所有别名。DNSSEC 签名本身不收费但 KMS 另计，CloudWatch 日志、部分健康检查、域名注册等另计。无通用永久免费权威托管。",
+      "prices": [
+        {
+          "plan": "标准区（前 25）",
+          "price": "0.50",
+          "currency": "USD",
+          "period": "month",
+          "note": "每区，非按天折算。"
+        },
+        {
+          "plan": "标准区（额外）",
+          "price": "0.10",
+          "currency": "USD",
+          "period": "month",
+          "note": "每区。"
+        },
+        {
+          "plan": "Advanced 区附加费",
+          "price": "5",
+          "currency": "USD",
+          "period": "month",
+          "note": "每区在标准费用上叠加，按小时折算。"
+        }
+      ],
+      "features": {
+        "free_hosting": {
+          "value": "no",
+          "note": "测试 12 小时内删除仅免区费；查询仍收费。"
+        },
+        "apex_alias": {
+          "value": "yes",
+          "note": "支持 AWS/Alias 合法目标；非任意外部 ALIAS。"
+        },
+        "dnssec_signing": {
+          "value": "yes",
+          "note": "公网区签名，KMS 费用另计。"
+        },
+        "smart_routing": {
+          "value": "yes",
+          "note": "多路由策略、健康检查，按请求与检查另计。"
+        },
+        "secondary_dns": {
+          "value": "unknown",
+          "note": "未核实 AXFR/IXFR 原生支持。"
+        },
+        "api_iac": {
+          "value": "yes",
+          "note": "控制台、API/CLI 与 IAM。"
+        },
+        "private_zones": {
+          "value": "yes",
+          "note": "VPC 私有区；普通私有查询免费，AZ Affinity 例外。"
+        },
+        "query_analytics": {
+          "value": "yes",
+          "note": "可开公网查询日志，CloudWatch 另计。"
+        },
+        "ttl_control": {
+          "value": "yes",
+          "note": "DNS 记录 TTL 可配置，Alias 依目标。"
+        },
+        "sla": {
+          "value": "yes",
+          "note": "官方 SLA 按服务及条件，非实际可用性实测。"
+        }
+      },
+      "sources": [
+        "https://aws.amazon.com/route53/",
+        "https://aws.amazon.com/route53/pricing/",
+        "https://aws.amazon.com/route53/features/",
+        "https://aws.amazon.com/route53/faqs/",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-tiers.html"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "google-cloud-dns",
+      "name": "Google Cloud DNS",
+      "official_url": "https://cloud.google.com/dns",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "按量付费",
+      "summary": "Google Cloud 托管 DNS 区，公网、私有、转发区分开，支持流量策略及公网上的 ALIAS 预览。",
+      "price_summary": "托管区前 25 个 US$0.20/区/月，25 以上至 10,000 为 $0.10，超 10,000 $0.03；标准查询首 10 亿 $0.40/百万、超额 $0.20/百万。",
+      "free_tier_limits": "公网/私有/转发区账号聚合，按小时折算区费；查询策略首 10 亿 $0.70/百万、超额 $0.35。健康检查公网 fast/premium 每检查 $2/$4 每月、内部 $0.50/$2，另计。公网 ALIAS 为 Preview，仅根域名，通过 CLI/API 配置，与 DNSSEC 不兼容；有 ALIAS 的区域不能启用 DNSSEC，非控制台配置或标准 BIND 传输格式。私有区不支持 DNSSEC 或自定义 NS 记录；公网 DNSSEC 要在注册商配置 DS。Cloud DNS 本身不产生数据传输流出费；日志、安全检测和私有转发等其他计费独立。无通用永久免费区。",
+      "prices": [
+        {
+          "plan": "托管区（前 25）",
+          "price": "0.20",
+          "currency": "USD",
+          "period": "month",
+          "note": "每区，按小时折算。"
+        },
+        {
+          "plan": "托管区（26–10000）",
+          "price": "0.10",
+          "currency": "USD",
+          "period": "month",
+          "note": "每区。"
+        },
+        {
+          "plan": "托管区（超过 10000）",
+          "price": "0.03",
+          "currency": "USD",
+          "period": "month",
+          "note": "每区。"
+        }
+      ],
+      "features": {
+        "free_hosting": {
+          "value": "no",
+          "note": "区费及查询均按量计费。"
+        },
+        "apex_alias": {
+          "value": "partial",
+          "note": "公网 apex ALIAS Preview，仅 CLI/API，与 DNSSEC 不兼容。"
+        },
+        "dnssec_signing": {
+          "value": "partial",
+          "note": "公网签名；私有区和含 ALIAS 区不支持。"
+        },
+        "smart_routing": {
+          "value": "yes",
+          "note": "权重/地理/故障切换策略，健康检查另计。"
+        },
+        "secondary_dns": {
+          "value": "unknown",
+          "note": "未核实原生 AXFR/IXFR。"
+        },
+        "api_iac": {
+          "value": "yes",
+          "note": "控制台、gcloud CLI、API；ALIAS 仅 CLI/API。"
+        },
+        "private_zones": {
+          "value": "yes",
+          "note": "VPC 私有区、转发区，私有区无 DNSSEC。"
+        },
+        "query_analytics": {
+          "value": "yes",
+          "note": "可配置 Cloud Logging，日志计费另核。"
+        },
+        "ttl_control": {
+          "value": "yes",
+          "note": "记录 TTL；ALIAS 响应 TTL 取配置/目标中较小值。"
+        },
+        "sla": {
+          "value": "unknown",
+          "note": "具体 SLA/服务信用条件未核实。"
+        }
+      },
+      "sources": [
+        "https://cloud.google.com/dns/pricing",
+        "https://docs.cloud.google.com/dns/docs/dnssec-config",
+        "https://docs.cloud.google.com/dns/docs/key-terms",
+        "https://docs.cloud.google.com/dns/docs/records-overview",
+        "https://docs.cloud.google.com/dns/docs/routing-policies-overview",
+        "https://docs.cloud.google.com/dns/docs/policies-overview"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "azure-authoritative-dns",
+      "name": "Azure DNS",
+      "official_url": "https://azure.microsoft.com/en-us/products/dns/",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "按量付费",
+      "summary": "Azure 公网 DNS 与 VNet 私有区，静态权威记录、Azure 资源别名，Traffic Manager 是独立服务。",
+      "price_summary": "商业区公网前 25 个 US$0.50/区/月、额外 $0.10；公网查询首 10 亿 $0.40/百万、超额 $0.20/百万（官方 Retail Prices API）。",
+      "free_tier_limits": "公开价格页的单位经官方 Retail Prices API 核验，商业 Zone 1–4 为上述美元费率；GovCloud 不同，协议、地区与税费可能有差异。区费按天折算、订阅内查询聚合。公网记录集超 1 万条的独立计量项 $0.0015/单位；配额及计费期另核。公网 DNSSEC 签名可用，但默认 Azure 递归解析器不做 DNSSEC 验证。原生静态 DNS 不支持 AXFR/IXFR、原生轮询或故障切换；Traffic Manager 另计，Linked Records 支持根域名及 DNSSEC 链、其查询计入 Traffic Manager。私有区/Private Resolver、DNS 安全策略、监控日志分别计费。不出售域名。公网 SLA 要求全部 4 个分配的 NS 均委派。",
+      "prices": [
+        {
+          "plan": "公网区（前 25）",
+          "price": "0.50",
+          "currency": "USD",
+          "period": "month",
+          "note": "商业区，每区，按天折算。"
+        },
+        {
+          "plan": "公网区（额外）",
+          "price": "0.10",
+          "currency": "USD",
+          "period": "month",
+          "note": "商业区，每区。"
+        }
+      ],
+      "features": {
+        "free_hosting": {
+          "value": "no",
+          "note": "按区和查询付费；试用额度不等于永久免费。"
+        },
+        "apex_alias": {
+          "value": "yes",
+          "note": "Azure 资源/同区记录别名；Traffic Manager Linked Records 支持 apex。"
+        },
+        "dnssec_signing": {
+          "value": "yes",
+          "note": "公网区签名；默认递归解析器不验证。"
+        },
+        "smart_routing": {
+          "value": "partial",
+          "note": "需要独立 Traffic Manager，非原生轮询/故障切换。"
+        },
+        "secondary_dns": {
+          "value": "no",
+          "note": "不支持 AXFR/IXFR，可用 CLI 导入/API 同步。"
+        },
+        "api_iac": {
+          "value": "yes",
+          "note": "API/SDK/CLI/PowerShell 与 RBAC。"
+        },
+        "private_zones": {
+          "value": "yes",
+          "note": "VNet 私有区和另计的 Private Resolver。"
+        },
+        "query_analytics": {
+          "value": "partial",
+          "note": "公网区指标可用；VNet resolver policy 查询日志范围不同。"
+        },
+        "ttl_control": {
+          "value": "yes",
+          "note": "记录 TTL；受外部递归缓存影响。"
+        },
+        "sla": {
+          "value": "yes",
+          "note": "公网 SLA 要求委派全部 4 个 NS。"
+        }
+      },
+      "sources": [
+        "https://azure.microsoft.com/en-us/pricing/details/dns/",
+        "https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices",
+        "https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Azure%20DNS%27%20and%20priceType%20eq%20%27Consumption%27&currencyCode=%27USD%27",
+        "https://learn.microsoft.com/en-us/azure/dns/public-dns-overview",
+        "https://learn.microsoft.com/en-us/azure/dns/dns-faq",
+        "https://learn.microsoft.com/en-us/azure/dns/dnssec",
+        "https://learn.microsoft.com/en-us/azure/dns/dns-traffic-manager-linked-records",
+        "https://learn.microsoft.com/en-us/azure/dns/monitor-dns-reference"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "tencent-dnspod-authoritative",
+      "name": "腾讯云 DNSPod 权威解析",
+      "official_url": "https://cloud.tencent.com/document/product/302/2589",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "腾讯云中国站权威 DNS 托管，基础免费解析、智能线路、DDNS 与付费增强。",
+      "price_summary": "中国站免费；专业版标价 ¥188/年（新购优惠 ¥99），企业版 ¥2680/年（新购优惠 ¥1800），尊享版 ¥29800/年，单域名。",
+      "free_tier_limits": "官方中国站 2026-07-20 版本表。免费无 SLA，最小 TTL 600 秒、子域名 10 万/5 级、同线路负载均衡 2 条、IPv6、基础/搜索引擎线路、权重、DDNS、API 和 CAM，免费没有全球 Anycast、DNSSEC、备份、辅助 DNS 或 CNAME 展平。专业/企业/尊享分别最低 TTL 60/1/1 秒、负载均衡 10/100/默认不限；付费支持 Anycast/DNSSEC，企业起支持 CNAME 展平、辅助 DNS、备份与 CLS。专业/企业 SLA 不低于 99.9%/99.99%，尊享 100%，不是实测保证。防御和其他服务可能另计。新购优惠不等于续费价；国际站套餐与计费周期另核，公共 DNS 119.29.29.29 不是本产品。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "无 SLA。"
+        },
+        {
+          "plan": "专业版（原价）",
+          "price": "188",
+          "currency": "CNY",
+          "period": "year",
+          "note": "中国站单域名，官方新购优惠 ¥99。"
+        },
+        {
+          "plan": "企业版（原价）",
+          "price": "2680",
+          "currency": "CNY",
+          "period": "year",
+          "note": "中国站单域名，官方新购优惠 ¥1800。"
+        },
+        {
+          "plan": "尊享版",
+          "price": "29800",
+          "currency": "CNY",
+          "period": "year",
+          "note": "中国站单域名。"
+        }
+      ],
+      "features": {
+        "free_hosting": {
+          "value": "yes",
+          "note": "基础免费版，无 SLA。"
+        },
+        "apex_alias": {
+          "value": "partial",
+          "note": "CNAME 展平企业版起。"
+        },
+        "dnssec_signing": {
+          "value": "partial",
+          "note": "专业版起支持。"
+        },
+        "smart_routing": {
+          "value": "yes",
+          "note": "免费基本线路及权重，付费线路更细；健康检测不等于免费故障切换。"
+        },
+        "secondary_dns": {
+          "value": "partial",
+          "note": "辅助 DNS 企业版起。"
+        },
+        "api_iac": {
+          "value": "yes",
+          "note": "所有套餐 API/CAM。"
+        },
+        "private_zones": {
+          "value": "partial",
+          "note": "Private DNS 为独立服务；尊享有专属流量。"
+        },
+        "query_analytics": {
+          "value": "partial",
+          "note": "免费域名统计，专业起子域名统计，企业起 CLS。"
+        },
+        "ttl_control": {
+          "value": "yes",
+          "note": "免费最低 600 秒，专业 60 秒，企业/尊享 1 秒。"
+        },
+        "sla": {
+          "value": "partial",
+          "note": "免费无，专业/企业不低于 99.9/99.99%，尊享 100%。"
+        }
+      },
+      "sources": [
+        "https://cloud.tencent.com/document/product/302/106264",
+        "https://cloud.tencent.com/document/product/302/2589",
+        "https://cloud.tencent.com/document/product/302/9070",
+        "https://cloud.tencent.com/document/product/302/79833",
+        "https://intl.cloud.tencent.com/pricing/cns/overview"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "aliyun-authoritative-dns",
+      "name": "阿里云公网权威解析",
+      "official_url": "https://help.aliyun.com/zh/dns/pubz-what-is-public-network-authority-analysis",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "阿里云中国站公网权威解析，测试型免费档与个人、企业、尊享付费实例。",
+      "price_summary": "免费每天每域名 10 万次，超额可能动态限速；个人版 ¥48/域名/年（仅个人开发者），企业旗舰版含必选基础防御 ¥1168/年起，尊享 ¥30000/年。",
+      "free_tier_limits": "免费无 SLA，600 秒 TTL、10 万条记录、基础智能解析，无 DNSSEC、ALIAS、辅助 DNS 或备份。日 10 万次不是持续固定 QPS，超额可能动态限速；公共 DNS 资源包不能解除权威免费限速。个人只允许个人开发者新购，企业认证用户旧个人实例可续；¥48 基础、可选防御 ¥600/¥3000（总 ¥648/¥3048）。企业旗舰 base ¥568，防御必选，实际 ¥1168/¥3568；尊享 ¥30000 含全力防御。个人最小 TTL 600 秒，企业/尊享 1 秒；付费 DNSSEC，企业起辅助 DNS、ALIAS、备份。付费月度 SLA 标称 100%，解析量不限仍有峰值和配额条件。日志统计 ¥0.20/万条、仅转存 SLS ¥0.01/万条或两者 ¥0.21/万条，SLS 存储另计。开启健康检查可能自动创建独立计费 GTM；禁用不等于删除/停费。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "10 万次/日/域名，可能动态限速，无 SLA。"
+        },
+        {
+          "plan": "个人版",
+          "price": "48",
+          "currency": "CNY",
+          "period": "year",
+          "note": "仅个人开发者新购，防御可选另计。"
+        },
+        {
+          "plan": "企业旗舰版 + 基础防御",
+          "price": "1168",
+          "currency": "CNY",
+          "period": "year",
+          "note": "含强制防御，非 ¥568 单独购买。"
+        },
+        {
+          "plan": "企业旗舰版 + 全力防御",
+          "price": "3568",
+          "currency": "CNY",
+          "period": "year",
+          "note": "每域名。"
+        },
+        {
+          "plan": "尊享版",
+          "price": "30000",
+          "currency": "CNY",
+          "period": "year",
+          "note": "每域名，含全力防御。"
+        }
+      ],
+      "features": {
+        "free_hosting": {
+          "value": "partial",
+          "note": "10 万次/日/域名，可能动态限速，不适合关键生产。"
+        },
+        "apex_alias": {
+          "value": "partial",
+          "note": "ALIAS 企业旗舰起。"
+        },
+        "dnssec_signing": {
+          "value": "partial",
+          "note": "付费支持，免费无。"
+        },
+        "smart_routing": {
+          "value": "partial",
+          "note": "基础智能解析、权重；健康检查可能自动开通付费 GTM。"
+        },
+        "secondary_dns": {
+          "value": "partial",
+          "note": "辅助 DNS 企业旗舰起。"
+        },
+        "api_iac": {
+          "value": "yes",
+          "note": "控制台/OpenAPI；账号权限及额度依套餐。"
+        },
+        "private_zones": {
+          "value": "partial",
+          "note": "内网解析另计，与公网权威分开。"
+        },
+        "query_analytics": {
+          "value": "partial",
+          "note": "统计分档；详细流量分析与 SLS 独立计费。"
+        },
+        "ttl_control": {
+          "value": "yes",
+          "note": "免费/个人最低 600 秒，企业/尊享 1 秒。"
+        },
+        "sla": {
+          "value": "partial",
+          "note": "免费无，付费 100% 月度 SLA 标称。"
+        }
+      },
+      "sources": [
+        "https://help.aliyun.com/zh/dns/pubz-what-is-public-network-authority-analysis",
+        "https://help.aliyun.com/zh/dns/pubz-product-billing",
+        "https://help.aliyun.com/zh/dns/choose-dns-services",
+        "https://help.aliyun.com/zh/dns/pubz-purchase-renewal-upgrade-downgrade-refund-expiration-faq",
+        "https://help.aliyun.com/zh/dns/pubz-how-to-modify-ttl-time"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "cloudns",
+      "name": "ClouDNS",
+      "official_url": "https://www.cloudns.net/managed-dns/",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "独立托管 DNS 服务，免费简单域名解析与付费 Anycast、DNSSEC、故障切换及辅助 DNS。",
+      "price_summary": "Free 1 区 / 50 记录 / 月 50 万查询。Premium S $35.40/年，M $14.85/3个月或 $54.45/年，L $14.95/月或 $164.45/年。",
+      "free_tier_limits": "Free 4 台单播服务器、1 区/50 条/月 50 万、1 DDNS 主机和 1 邮件转发，无 SLA、Anycast、DNSSEC、辅助、健康故障切换或 HTTP API。免费区所有 NS 必须指向 ClouDNS，第三方 NS/委派可能被暂停或删除；无查询超过 30 天的区域可被删除。免费统计按年/月/日保留一年，无小时级。超额的具体处理未核实。Premium S 年付 $35.40（$2.95/月折合，官方最短列 1 年），5 区/200条/500万请求/1 检查；M 最短列 3 月 $14.85，年付 $54.45，50区/2000条/1.5亿/2 检查；L 月 $14.95 或年 $164.45，400区/2万条/5亿/3检查。S/M 试用 30/7 天不需信用卡，试用之后购买期限以官网为准。Premium 有 per-record TTL、区传送、DNSSEC、API；GeoDNS、DDoS 另档。Enterprise 不限资源受公平使用限制。",
+      "prices": [
+        {
+          "plan": "Free DNS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "1 区、50 记录、50 万查询/月。"
+        },
+        {
+          "plan": "Premium S 年付",
+          "price": "35.40",
+          "currency": "USD",
+          "period": "year",
+          "note": "5 区，最短列 1 年。"
+        },
+        {
+          "plan": "Premium M 年付",
+          "price": "54.45",
+          "currency": "USD",
+          "period": "year",
+          "note": "50 区，另有 3 个月 $14.85。"
+        },
+        {
+          "plan": "Premium L 月付",
+          "price": "14.95",
+          "currency": "USD",
+          "period": "month",
+          "note": "400 区。"
+        },
+        {
+          "plan": "Premium L 年付",
+          "price": "164.45",
+          "currency": "USD",
+          "period": "year",
+          "note": "400 区。"
+        }
+      ],
+      "features": {
+        "free_hosting": {
+          "value": "partial",
+          "note": "免费 1 区、50 记录、月 50 万，闲置 >30 天可删除。"
+        },
+        "apex_alias": {
+          "value": "yes",
+          "note": "基础功能列 ALIAS，支持根域名；不建议指向 GeoDNS/CDN。"
+        },
+        "dnssec_signing": {
+          "value": "partial",
+          "note": "Premium 起 DNSSEC。"
+        },
+        "smart_routing": {
+          "value": "partial",
+          "note": "所有服务轮询；付费故障切换，GeoDNS 独立。"
+        },
+        "secondary_dns": {
+          "value": "partial",
+          "note": "Premium 区传送/辅助 DNS；免费禁止外部 NS。"
+        },
+        "api_iac": {
+          "value": "partial",
+          "note": "HTTP API、Terraform/OpenTofu 付费档。"
+        },
+        "private_zones": {
+          "value": "unknown",
+          "note": "未核实同类 VPC 私有区；自定义私有 DNS 服务器名不是私有区域。"
+        },
+        "query_analytics": {
+          "value": "yes",
+          "note": "免费年/月/日统计保留一年、无小时；付费更详。"
+        },
+        "ttl_control": {
+          "value": "partial",
+          "note": "逐记录 TTL 管理付费档。"
+        },
+        "sla": {
+          "value": "partial",
+          "note": "免费无 SLA，付费服务信用条件按官方 SLA。"
+        }
+      },
+      "sources": [
+        "https://www.cloudns.net/landing/page/free-dns/",
+        "https://www.cloudns.net/premium",
+        "https://www.cloudns.net/managed-dns/",
+        "https://www.cloudns.net/features/",
+        "https://www.cloudns.net/tos",
+        "https://www.cloudns.net/wiki/article/18/",
+        "https://www.cloudns.net/wiki/article/182/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
