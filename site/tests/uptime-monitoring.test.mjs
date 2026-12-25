@@ -6,7 +6,7 @@ const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'ut
 const c=read('categories/uptime-monitoring.json'),en=read('site/src/i18n/uptime-monitoring-en.json');
 const [k,u,b,o,s]=c.products;
 test('monitoring products distinguish check paths, periods and status-page entitlements',()=>{
- assert.deepEqual(c.products.map(p=>p.id),['uptime-kuma','uptimerobot','better-stack-uptime','openstatus','statuscake']);
+ assert.deepEqual(c.products.map(p=>p.id),['uptime-kuma','uptimerobot','better-stack-uptime','openstatus','statuscake','atlassian-statuspage','instatus','cachet','cstate','upptime']);
  for(const p of c.products){assert.deepEqual(Object.keys(p.features),c.features.map(f=>f.key));assert(p.sources.length>=5);}
  assert.equal(k.license,'MIT');assert.equal(k.latest_release,'2.5.13');assert.match(k.free_tier_limits,/缓存约 5 分钟/);assert.equal(k.features.self_host.value,'yes');
  assert.deepEqual(u.prices.map(p=>p.price),['免费','144','468','948','询价']);assert.match(u.free_tier_limits,/比 Free 项数少/);assert.equal(u.features.ssl_expiry.value,'paid');assert.equal(u.features.page_subscribers.value,'paid');

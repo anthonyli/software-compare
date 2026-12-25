@@ -684,6 +684,584 @@
       "maintenance_status": "活跃",
       "collected_at": "2026-12-25",
       "verified_at": "2026-12-25"
+    },
+    {
+      "id": "atlassian-statuspage",
+      "name": "Atlassian Statuspage",
+      "official_url": "https://www.atlassian.com/software/statuspage",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "专注面向客户与内部员工的故障、维护公告和状态订阅；接入外部监控而非自带主动探针。",
+      "price_summary": "公共页免费；Hobby US$29/月、Startup US$99/月、Business US$399/月、Enterprise US$1,499/月。私有页 US$79/月起，按受众隔离 US$300/月起。",
+      "free_tier_limits": "免费仅公共页，每组织最多 2 个免费页，每页 100 订阅者、25 组件、2 团队成员、2 指标；邮箱、Slack、Teams 通知和限流 REST API。Hobby 250 订阅者/5 成员/5 指标及自定义域名；Startup 1000/10/10、SMS/网页回调、SSO；Business 5000/25/25、按组件订阅和角色权限；Enterprise 25000/50/50。各套餐通知次数不限但渠道受限，年度信用卡账单需人工订单。Statuspage 本身不主动监测网站或服务器，故障及指标由人员或外部监控、API、第三方组件提供；自定义域名不在免费档定价明细内。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "仅公共页，最多 2 个免费页/组织。"
+        },
+        {
+          "plan": "Hobby",
+          "price": "29",
+          "currency": "USD",
+          "period": "month",
+          "note": "公共页，250 订阅者。"
+        },
+        {
+          "plan": "Startup",
+          "price": "99",
+          "currency": "USD",
+          "period": "month",
+          "note": "公共页，1000 订阅者。"
+        },
+        {
+          "plan": "Business",
+          "price": "399",
+          "currency": "USD",
+          "period": "month",
+          "note": "公共页，按组件订阅。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "1499",
+          "currency": "USD",
+          "period": "month",
+          "note": "公共页，25000 订阅者。"
+        },
+        {
+          "plan": "Private Starter",
+          "price": "79",
+          "currency": "USD",
+          "period": "month",
+          "note": "私有页，50 员工。"
+        },
+        {
+          "plan": "Audience-specific",
+          "price": "300",
+          "currency": "USD",
+          "period": "month",
+          "note": "按受众定价起。"
+        }
+      ],
+      "features": {
+        "http": {
+          "value": "no",
+          "note": "没有直接网站探针；集成外部监控。"
+        },
+        "network": {
+          "value": "no",
+          "note": "网络探测须外部工具。"
+        },
+        "assertions": {
+          "value": "no",
+          "note": "内容断言须外部探针。"
+        },
+        "heartbeat": {
+          "value": "no",
+          "note": "任务心跳须外部监控。"
+        },
+        "ssl_expiry": {
+          "value": "no",
+          "note": "状态页 SSL 不等于被监控服务证书到期。"
+        },
+        "domain_expiry": {
+          "value": "no",
+          "note": "域名到期监测须外部工具。"
+        },
+        "multi_region": {
+          "value": "no",
+          "note": "没有内置多区域主动探测。"
+        },
+        "alerts": {
+          "value": "partial",
+          "note": "事故通知；主动监控告警由集成提供。"
+        },
+        "status_page": {
+          "value": "yes",
+          "note": "事故、维护及组件状态，免费公共页。"
+        },
+        "page_subscribers": {
+          "value": "yes",
+          "note": "免费 100 订阅者，按组件订阅 Business 起。"
+        },
+        "custom_domain": {
+          "value": "paid",
+          "note": "公共页 Hobby 起自定义域名。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "托管 SaaS。"
+        },
+        "browser_check": {
+          "value": "no",
+          "note": "多步流程需外部探针。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "免费限流管理 REST API。"
+        }
+      },
+      "sources": [
+        "https://www.atlassian.com/software/statuspage/pricing",
+        "https://support.atlassian.com/statuspage/docs/what-do-i-get-on-a-free-plan/",
+        "https://support.atlassian.com/statuspage/docs/what-is-statuspage/",
+        "https://support.atlassian.com/statuspage/docs/know-when-to-automate-your-status-page/",
+        "https://www.atlassian.com/legal/product-terms"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "instatus",
+      "name": "Instatus",
+      "official_url": "https://instatus.com/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "内置主动探针、值班与对外状态页；免费计划适合小型项目，付费支持域名、私有页和更多人员。",
+      "price_summary": "Starter 免费；Pro US$20/月或 US$180/年；Business US$300/月或 US$2,700/年。Enterprise 询价。",
+      "free_tier_limits": "按当前定价页：Starter 15 项监控、2 分钟检查、5 成员、2 值班人员、公共页、200 订阅者，不含自定义域名及私有页；Pro 50 项、30 秒、50 成员、20 值班、5000 订阅者、1 个升级项目的域名，私有页为付费附加项，14 天试用；Business 1000 项、30 秒、无限团队成员、50 值班、25000 订阅者、3 个升级状态页、SAML SSO、电话通知，30 天试用。年付 25% 优惠需预付。免费 SMS 需第三方集成；未核实证书/域名到期、真实浏览器多步脚本，不能从 HTTPS 通过推断。开源项目/非营利 Pro 优待需向官方申请，并非自动开通。",
+      "prices": [
+        {
+          "plan": "Starter",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "15 监控、2 分钟、200 订阅者。"
+        },
+        {
+          "plan": "Pro",
+          "price": "20",
+          "currency": "USD",
+          "period": "month",
+          "note": "50 监控、30 秒。"
+        },
+        {
+          "plan": "Pro annual",
+          "price": "180",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付折合 US$15/月。"
+        },
+        {
+          "plan": "Business",
+          "price": "300",
+          "currency": "USD",
+          "period": "month",
+          "note": "1000 监控、3 个升级页。"
+        },
+        {
+          "plan": "Business annual",
+          "price": "2700",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付折合 US$225/月。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "自定义资源与 SLA。"
+        }
+      ],
+      "features": {
+        "http": {
+          "value": "yes",
+          "note": "Website 与 API 支持 HTTP(S) 探测。"
+        },
+        "network": {
+          "value": "yes",
+          "note": "TCP、UDP、Ping、DNS 监控类型。"
+        },
+        "assertions": {
+          "value": "yes",
+          "note": "状态码、响应体、响应时间、头部断言。"
+        },
+        "heartbeat": {
+          "value": "yes",
+          "note": "Cron 心跳及失败信号。"
+        },
+        "ssl_expiry": {
+          "value": "unknown",
+          "note": "未核实产品级证书到期提醒。"
+        },
+        "domain_expiry": {
+          "value": "unknown",
+          "note": "未核实域名注册到期提醒。"
+        },
+        "multi_region": {
+          "value": "yes",
+          "note": "美国、加拿大、欧洲、亚洲轮询；不承诺并发每地。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "免费邮件和多渠道集成，原生 SMS/电话随套餐。"
+        },
+        "status_page": {
+          "value": "yes",
+          "note": "免费公共状态页。"
+        },
+        "page_subscribers": {
+          "value": "yes",
+          "note": "免费 200 人，更多需付费。"
+        },
+        "custom_domain": {
+          "value": "paid",
+          "note": "Pro 起，更多域名需升级更多项目。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "托管服务，不提供完整自建。"
+        },
+        "browser_check": {
+          "value": "unknown",
+          "note": "未验证真实多步浏览器脚本。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "官方 REST API 支持管理集成。"
+        }
+      },
+      "sources": [
+        "https://instatus.com/pricing",
+        "https://instatus.com/status-pages",
+        "https://instatus.com/help/monitoring",
+        "https://instatus.com/help/monitoring/types",
+        "https://instatus.com/help/monitoring/cron",
+        "https://instatus.com/help/status-page/custom-domain",
+        "https://instatus.com/help/status-page/subscribers",
+        "https://instatus.com/help/api/monitoring-integrations",
+        "https://instatus.com/policies/terms"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "cachet",
+      "name": "Cachet",
+      "official_url": "https://cachethq.io/",
+      "github_url": "https://github.com/cachethq/cachet",
+      "license": "Cachet License（3.x 源码可见；旧版 BSD-3-Clause）",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "自建状态页与事件管理。最新正式发布为旧版 2.4.1；3.x 正在开发，当前许可证限制独立再分发。",
+      "price_summary": "自建免费，服务器、数据库、邮件与运维自理；3.x 自定义许可证与旧 BSD-3-Clause 不同。",
+      "free_tier_limits": "官网称开源，但 3.x 应用与 Core 当前 LICENSE.md 均允许自用、商用项目及修改，禁止将软件或修改版作为独立产品再分发，因此当前系列按源码可见而非开源标记；Core README 的 MIT 描述与实际许可证冲突。2.4.1 的历史 LICENSE 是 BSD 三条款，2023-11-07 UTC 正式发布，不能把历史许可外推到 3.x。3.x 官方文档说明仍开发中、部分功能未完成或变化，不作为稳定生产版本保证；应用锁定依赖需 PHP 8.4.1 以上，Composer、MariaDB/MySQL/PostgreSQL/SQLite。状态页应独立于被监控服务的基础设施。状态、事件、维护、订阅、指标由控制台/API 及外部探针提供，非主动探针。3.x 文档支持全局订阅邮件与 RSS，具体功能留意版本差异；未安装或验证生产部署。",
+      "prices": [
+        {
+          "plan": "Self-host",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自供基础设施；3.x 源码可见，不能独立再分发。"
+        }
+      ],
+      "features": {
+        "http": {
+          "value": "no",
+          "note": "状态发布与指标 API，非 HTTP 探针。"
+        },
+        "network": {
+          "value": "no",
+          "note": "网络主动探测需外部工具。"
+        },
+        "assertions": {
+          "value": "no",
+          "note": "断言由外部监控提供。"
+        },
+        "heartbeat": {
+          "value": "unknown",
+          "note": "无内置任务心跳证据。"
+        },
+        "ssl_expiry": {
+          "value": "no",
+          "note": "证书到期需外部探针。"
+        },
+        "domain_expiry": {
+          "value": "no",
+          "note": "域名到期需外部探针。"
+        },
+        "multi_region": {
+          "value": "no",
+          "note": "不是托管多地域探针。"
+        },
+        "alerts": {
+          "value": "partial",
+          "note": "3.x 事件邮件通知；外部监控传入。"
+        },
+        "status_page": {
+          "value": "yes",
+          "note": "自建公共状态、事件和计划维护。"
+        },
+        "page_subscribers": {
+          "value": "partial",
+          "note": "3.x 开发文档含邮件与 RSS，当前全局订阅。"
+        },
+        "custom_domain": {
+          "value": "yes",
+          "note": "自主服务器域名及 TLS。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "自建免费，3.x 许可限制独立再分发。"
+        },
+        "browser_check": {
+          "value": "no",
+          "note": "非真实浏览器流程探针。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "v2 JSON API，v3 管理 API 开发中。"
+        }
+      },
+      "sources": [
+        "https://cachethq.io/",
+        "https://github.com/cachethq/cachet/blob/3.x/LICENSE.md",
+        "https://github.com/cachethq/core/blob/main/LICENSE.md",
+        "https://github.com/cachethq/core",
+        "https://github.com/cachethq/cachet/blob/v2.4.1/LICENSE",
+        "https://github.com/cachethq/cachet/releases/tag/v2.4.1",
+        "https://docs.cachethq.io/docs/v3.x/introduction",
+        "https://docs.cachethq.io/docs/v2.x/introduction",
+        "https://docs.cachethq.io/docs/v3.x/guide/subscribers",
+        "https://docs.cachethq.io/docs/api-reference/introduction",
+        "https://github.com/cachethq/cachet"
+      ],
+      "github_stars": 15276,
+      "latest_release": "v2.4.1",
+      "latest_release_date": "2023-11-08 05:31",
+      "latest_release_date_note": "最新正式发布 published_at 2023-11-07T21:31:56Z；3.x 当前开发分支不作为稳定发布。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "cstate",
+      "name": "cState",
+      "official_url": "https://cstate.mnts.lt/",
+      "github_url": "https://github.com/cstate/cstate",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Hugo 静态状态页，使用 Markdown/Git 记录事故，附只读 JSON 与 RSS；监控需另配 MonitorBot 等。",
+      "price_summary": "MIT 静态站点免费；托管、域名和另行部署的监控服务成本自理。",
+      "free_tier_limits": "稳定 6.0.2；v7-r1 为预发布，不计入稳定功能。静态 HTML/CSS 可显示基本状态，Hugo 构建后托管；Git/Markdown 或 cState CLI 更新内容，状态页读 API/RSS，不是内置写 API。6.0 公告引入独立 MonitorBot；该独立项目当前 MPL-2.0、无正式 GitHub Release，另行自建 HTTP、SSL 到期、DNS、TCP、Ping 检查，通知可扩展，不当作 cState 主站内置。6.0.2 修正 JSON/RSS 与新 Hugo 兼容；V6 最初最低 Hugo 0.110，6.0.2 回归包含较早版本，不将测试范围当成所有配置支持承诺。避免公开内部事故细节；无实际安装或探测。",
+      "prices": [
+        {
+          "plan": "Self-host",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MIT；静态托管和独立探针自理。"
+        }
+      ],
+      "features": {
+        "http": {
+          "value": "partial",
+          "note": "独立 MonitorBot HTTP 检查，不是主站内置。"
+        },
+        "network": {
+          "value": "partial",
+          "note": "MonitorBot 独立提供 DNS/TCP/Ping。"
+        },
+        "assertions": {
+          "value": "partial",
+          "note": "MonitorBot HTTP 状态码；非完整内容断言。"
+        },
+        "heartbeat": {
+          "value": "unknown",
+          "note": "未核实任务推送心跳。"
+        },
+        "ssl_expiry": {
+          "value": "partial",
+          "note": "独立 MonitorBot 证书到期检查。"
+        },
+        "domain_expiry": {
+          "value": "unknown",
+          "note": "未核实域名到期。"
+        },
+        "multi_region": {
+          "value": "partial",
+          "note": "自行布置独立探针，非托管网络。"
+        },
+        "alerts": {
+          "value": "partial",
+          "note": "独立 MonitorBot 可扩展通知；不标内置渠道。"
+        },
+        "status_page": {
+          "value": "yes",
+          "note": "Hugo 静态事故与组件状态页。"
+        },
+        "page_subscribers": {
+          "value": "partial",
+          "note": "RSS/Atom 订阅，不等于内置邮件订阅。"
+        },
+        "custom_domain": {
+          "value": "yes",
+          "note": "自己的静态托管与域名。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "MIT 静态生成；另配监控。"
+        },
+        "browser_check": {
+          "value": "no",
+          "note": "静态状态页不运行真实浏览器流程。"
+        },
+        "api": {
+          "value": "partial",
+          "note": "状态只读 JSON；CLI/写文件发布。"
+        }
+      },
+      "sources": [
+        "https://github.com/cstate/cstate",
+        "https://github.com/cstate/cstate/releases/tag/6.0.2",
+        "https://github.com/cstate/cstate/releases",
+        "https://github.com/cstate/cstate/wiki/Usage",
+        "https://github.com/cstate/cstate/wiki/Customization",
+        "https://github.com/cstate/monitorbot",
+        "https://github.com/cstate/cstate-cli"
+      ],
+      "github_stars": 2909,
+      "latest_release": "6.0.2",
+      "latest_release_date": "2026-10-16 00:43",
+      "latest_release_date_note": "GitHub published_at 2026-10-15T16:43:38Z；v7-r1 为预发布。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "upptime",
+      "name": "Upptime",
+      "official_url": "https://upptime.js.org/",
+      "github_url": "https://github.com/upptime/upptime",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "GitHub Actions"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "使用 GitHub Actions、Issues 和 Pages 的 Git 原生监控及状态页，数据保存在仓库；可选自建 runner 或 Globalping。",
+      "price_summary": "MIT 软件免费；公共仓库标准 runner 免费，私有仓库配额、外部通知/探测、托管和自建资源另计。",
+      "free_tier_limits": "以当前文档和模板为准，GitHub 最新正式 tag v2.0.0 是 2020 年，模板仍更新，不是组件当前版本。默认每 5 分钟调度，GitHub Actions 高负载可能延迟或丢弃，不保证实时；公共仓库 60 天无活动可停用定时任务。检查结果、事故 Issue 和 Git 历史可公开；敏感 URL/凭据不得放进公开仓库，私有仓库状态页默认不发布，除非明确配置。外部告警需配置凭据及服务，和访客自助订阅不同。短于 15 分钟事故默认删除，可配置保留；Globalping 可按位置 HTTP/ TCP Ping，存在第三方额度，不支持 POST 或 icmp-ping 选项。自建 runner 不等于完整替代 GitHub Issues/Pages；未安装、发请求或使用任何凭据。",
+      "prices": [
+        {
+          "plan": "Software / public standard runner",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MIT；公共仓库标准 Actions runner 免费。"
+        }
+      ],
+      "features": {
+        "http": {
+          "value": "yes",
+          "note": "HTTP(S) 检查由 Actions runner 执行。"
+        },
+        "network": {
+          "value": "partial",
+          "note": "TCP Ping 可经 Globalping，非完整 TCP/Ping/DNS 三项。"
+        },
+        "assertions": {
+          "value": "yes",
+          "note": "期望状态码、响应时间和响应体字符串。"
+        },
+        "heartbeat": {
+          "value": "unknown",
+          "note": "任务主动 Push 心跳未核实。"
+        },
+        "ssl_expiry": {
+          "value": "unknown",
+          "note": "TLS 验证不等于证书到期提醒。"
+        },
+        "domain_expiry": {
+          "value": "unknown",
+          "note": "域名到期未核实。"
+        },
+        "multi_region": {
+          "value": "partial",
+          "note": "可选 Globalping 定位与额度或自行 runner。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "Slack/Telegram/SMTP/SMS 等需配置外部服务。"
+        },
+        "status_page": {
+          "value": "yes",
+          "note": "GitHub Pages 静态状态与事故 Issue。"
+        },
+        "page_subscribers": {
+          "value": "partial",
+          "note": "可关注 GitHub Issues；无已核实原生自助通知订阅。"
+        },
+        "custom_domain": {
+          "value": "yes",
+          "note": "GitHub Pages CNAME 自定义域名。"
+        },
+        "self_host": {
+          "value": "partial",
+          "note": "可自建 runner，仍依赖 GitHub 仓库/Issues。"
+        },
+        "browser_check": {
+          "value": "unknown",
+          "note": "未核实原生多步浏览器检查。"
+        },
+        "api": {
+          "value": "partial",
+          "note": "GitHub repository dispatch/API，不是独立完整管理 API。"
+        }
+      },
+      "sources": [
+        "https://github.com/upptime/upptime",
+        "https://github.com/upptime/upptime/releases/tag/v2.0.0",
+        "https://upptime.js.org/docs/",
+        "https://upptime.js.org/docs/configuration/",
+        "https://upptime.js.org/docs/triggers/",
+        "https://upptime.js.org/docs/notifications/",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule",
+        "https://docs.github.com/en/actions/concepts/billing-and-usage"
+      ],
+      "github_stars": 17241,
+      "latest_release": "v2.0.0",
+      "latest_release_date": "2020-10-14 05:00",
+      "latest_release_date_note": "正式 tag published_at 2020-10-13T21:00:25Z；模板和组件仍更新，不是当前组件版本。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
     }
   ]
 }
