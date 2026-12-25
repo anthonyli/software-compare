@@ -9,10 +9,10 @@ test('API quality tools display bilingual license and usage boundaries',async({p
    for(const id of ['spectral','redocly-cli','vacuum-api-linter','oasdiff'])await expect(list.locator('[data-product-id="'+id+'"]')).toBeVisible();
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
    for(const [id,zh,en] of [
-    ['spectral','DO_NOT_TRACK=1','DO_NOT_TRACK=1'],
-    ['redocly-cli','diff 为实验性','Experimental diff'],
+    ['spectral','Docker 镜像启动匿名版本/平台统计','Docker sends an anonymous version/platform startup ping'],
+    ['redocly-cli','diff 为实验性，OpenAPI 3.x','Experimental diff has compatibility rules'],
     ['vacuum-api-linter','doctor v0.0.91 为 Apache-2.0','doctor v0.0.91 is Apache-2.0'],
-    ['oasdiff','严重级别固定','fixed severity'],
+    ['oasdiff','严重级别固定，不是 Spectral 式自定义风格检查','fixed severity, not Spectral-style customizable style lint'],
    ]){
     await page.goto('/p/api-spec-quality/'+id+'/');
     await page.locator('[data-lang="'+lang+'"]').click();
