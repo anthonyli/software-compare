@@ -662,3 +662,9 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 - [pdf-xchange-editor](https://www.pdf-xchange.com/pdf-xchange-media-resources.html)：[Product_icons_EU_V6/PDF-XChange Editor/220x220.png, matches current vendor product page bytes](https://www.pdf-xchange.com/Product_icons_EU_V6.zip)，原稿 SHA-256 `3ff26e211eda9d6f3cdbd44126fa0546f662d08dded2271449a536d59a59ebba`，96×96 无损 WebP SHA-256 `88ef07756ffad03d5ec62a5bebf827727e0ae15a7f7a8fd46ff8dbc4fa3abeb0`，等比缩放。
 
 - [Atlassian Statuspage 官方商标图标](https://www.atlassian.com/legal/trademark)（一般公众可为辨识产品使用官方未修改标志，非背书；[官方媒体库](https://www.atlassian.com/company/news/press-kit)）。[官方原始 SVG](https://dam-cdn.atl.orangelogic.com/AssetLink/lqi8tu7l1410n17363000480rmdeb877.svg) SHA-256 `ba899bd3f73a86d248757c1fb3ecc597667059b7bba023f48748738f587536d5`；等比缩放 96×71 并在 96×96 透明画布居中，无损 WebP SHA-256 `5221da3f8d4ab0dfe11e326d423f398bf239bc15ba043b42eb07f558ba9c0d6e`；无改色、裁切、组合、赞助暗示。
+
+### 云盘同步官方媒体标志
+
+- [filen 官方媒体资料](https://filen.io/pricing)，[指定图标/套件](https://cdn.filen.io/PressKit.zip) 的 PressKit/PNG/Logo_black.png；原图 SHA-256 `f165e7cd84f598b0fb98b3dff7cb76a7575672c172d3b2b6de24c09cd2da3e40`，等比例 96×96 无损 WebP SHA-256 `286cee8f6bebb472fc46fccf02680cd7f0cc381b93d0c8e8f1e2cd5ab6433a21`。保留颜色、比例和完整图标，不暗示赞助或背书。
+- [koofr 官方媒体资料](https://koofr.eu/press-information/)，[指定图标/套件](https://app.koofr.net/content/links/543d1c14-664e-4362-8e5e-d6b00bff144f/files/get/Koofr%20Logo%20icononly%20512px.png?path=%2F1%20-%20Logo%2FKoofr%20Logo%20icononly%20512px.png) 的 Koofr Logo icononly 512px.png；原图 SHA-256 `77aef52c930d44f8b84990a4d61afac6ea58f35f9aee10b8f9357b92ebce3a0f`，等比例 96×96 无损 WebP SHA-256 `ec61363320657e18052f0f081e216e56d3daa5f1cfd06d13c3dd76e0f1130de7`。保留颜色、比例和完整图标，不暗示赞助或背书。
+- [Koofr 品牌指南](https://k00.fr/brandguidelines)：彩色 glyph 只能显示在白底，现有 ProductLogo 固定白底；不裁切、不改色、不重绘。
