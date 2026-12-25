@@ -12,6 +12,7 @@ for (const [category, id, height] of [
   ['ai-agent-workbenches', 'paradev', 96],
   ['transactional-email', 'resend', 96],
   ['cycling-tools', 'rouvy', 96],
+  ['time-tracking-tools', 'kimai', 96],
 ] as const) {
   test(`official ${id} mark renders locally in tables, cards and the detail page`, async ({ page }) => {
     const path = `/product-logos/${id}.webp`;
