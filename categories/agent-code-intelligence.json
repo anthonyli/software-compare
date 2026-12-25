@@ -1,0 +1,397 @@
+{
+  "category_slug": "agent-code-intelligence",
+  "category_name_zh": "Agent 源码索引与语义导航",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "为 Agent 提供源码结构、符号查询及变更上下文。静态图、语义索引与 IDE 语言服务并不等价；索引覆盖和动态调用解析随语言及项目而异。相关测试不代表运行或通过，供应商测量的 Token 节省不保证适用于其他代码库。即使索引在本地，返回的源码仍可能交给已连接的 Agent 或模型；不能代替访问控制。",
+  "features": [
+    {
+      "key": "mcp",
+      "label": "MCP 工具接入"
+    },
+    {
+      "key": "local_index",
+      "label": "本地预建持久代码图"
+    },
+    {
+      "key": "incremental",
+      "label": "增量更新索引"
+    },
+    {
+      "key": "symbols",
+      "label": "符号与引用查询"
+    },
+    {
+      "key": "impact",
+      "label": "调用路径及影响分析"
+    },
+    {
+      "key": "semantic_edit",
+      "label": "符号级源码编辑"
+    },
+    {
+      "key": "visual",
+      "label": "图形化代码导航"
+    },
+    {
+      "key": "offline",
+      "label": "核心查询无需云端模型"
+    },
+    {
+      "key": "test_impact",
+      "label": "变更相关测试分析"
+    },
+    {
+      "key": "cross_projects",
+      "label": "跨独立项目关联与检索"
+    }
+  ],
+  "products": [
+    {
+      "id": "codegraph",
+      "name": "CodeGraph",
+      "official_url": "https://colbymchenry.github.io/codegraph/",
+      "github_url": "https://github.com/colbymchenry/codegraph",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Colby McHenry 的本地结构代码图，提供 MCP、CLI、TypeScript 库及浏览器查看器。",
+      "price_summary": "MIT 本地版本免费；未来托管平台价格未核实，外部 Agent 与模型费用另计。",
+      "free_tier_limits": "v1.6.7 支持 macOS/Linux/Windows x64 与 arm64，自带 Node 运行时，Rust 原生解析内核和 Tree-sitter；本地图 SQLite/FTS5，文件变化触发增量同步。默认 MCP 只列 codegraph_explore，另外 7 个查询工具可启用；返回当前符号带行号原始源码、调用路径与影响范围，projectPath 只能选择已有索引的项目。CLI 安装、配置 Agent 和项目建索引是三步骤；安装器可能修改代理配置、指令及权限。卸载代理配置不会自动清除各项目索引。安装器询问匿名使用统计，可关闭；项目源码本地索引不意味着统计默认永不联网，更不保证连接模型不读取代码。与 codegraph-ai/CodeGraph 不是同一项目。 每次调用选择一个已索引项目，同会话可切换，不等于对全部独立项目统一搜索。官方 2026-08-05 在 7 个代码库的 Sonnet 5 三轮测试中，总处理 Token 平均少 56%，但检索结果残留 Token 平均多 82%；两种指标不同，不代表其他模型、会话长度或本项目实测。",
+      "prices": [
+        {
+          "plan": "本地开源版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自备资源；Agent 模型费用另计。"
+        }
+      ],
+      "features": {
+        "mcp": {
+          "value": "yes",
+          "note": "MCP 默认只列一个 explore 查询，CLI 也可查询。"
+        },
+        "local_index": {
+          "value": "yes",
+          "note": "SQLite 持久符号、边与 FTS5。"
+        },
+        "incremental": {
+          "value": "yes",
+          "note": "项目文件变化触发增量同步。"
+        },
+        "symbols": {
+          "value": "yes",
+          "note": "返回符号和引用位置及源码。"
+        },
+        "impact": {
+          "value": "yes",
+          "note": "调用路径及影响范围，语言、动态调用等覆盖有差别。"
+        },
+        "semantic_edit": {
+          "value": "no",
+          "note": "列出的 MCP 查询工具无符号级改写能力，Agent 编辑另计。"
+        },
+        "visual": {
+          "value": "yes",
+          "note": "本机浏览器图查看器。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "本地索引查询无需模型 API；统计可关闭。"
+        },
+        "test_impact": {
+          "value": "yes",
+          "note": "CLI affected 支持相关测试选择，默认在进程边界停止。"
+        },
+        "cross_projects": {
+          "value": "partial",
+          "note": "projectPath 每次选择一个已索引项目；同一会话可切换，不是全仓统一搜索。"
+        }
+      },
+      "sources": [
+        "https://github.com/colbymchenry/codegraph/blob/v1.6.7/README.md",
+        "https://github.com/colbymchenry/codegraph/blob/v1.6.7/LICENSE",
+        "https://github.com/colbymchenry/codegraph/blob/v1.6.7/TELEMETRY.md",
+        "https://github.com/colbymchenry/codegraph/releases/tag/v1.6.7",
+        "https://colbymchenry.github.io/codegraph/reference/mcp-server/",
+        "https://colbymchenry.github.io/codegraph/reference/cli/",
+        "https://colbymchenry.github.io/codegraph/guides/viewer/",
+        "https://github.com/colbymchenry/codegraph/blob/v1.6.7/docs/benchmarks/residual-context-occupancy.md"
+      ],
+      "github_stars": 81055,
+      "latest_release": "1.6.7",
+      "latest_release_date": "2026-11-30 23:13",
+      "latest_release_date_note": "GitHub 官方版本发布时间已转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "codebase-memory-mcp",
+      "name": "codebase-memory-mcp",
+      "official_url": "https://deusdata.github.io/codebase-memory-mcp/",
+      "github_url": "https://github.com/DeusData/codebase-memory-mcp",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "本地持久图连接代码、文档、配置和基础设施，17 个 MCP 工具及可选 CBM Lens 界面。",
+      "price_summary": "MIT 本地工具免费；接入的外部 Agent 模型和团队图存储/传输资源另计。",
+      "free_tier_limits": "v0.13.0 C 原生后端带 165 语言语法，hybrid LSP 类型解析限支持的语言子集。macOS/Linux/Windows 发布 x64、arm64；Linux portable 包与普通系统 ABI 包不同。标准 native 发布内置 CBM Lens（开放 beta v0.0.1），Nix 默认包与无 UI 源码构建不带界面；可选浏览器 AI 模型需主动启用下载，推理在端上、聊天不编辑文件或执行工具。官方说明索引及查询无遥测、无需托管服务；diagnostics 是用户选择的本机日志。query_graph 只读但 manage_adr 可写架构记录，ingest_traces 写入另行获取的运行观测；静态图不证明实际运行。实验性 Smart CI 将静态关系与受支持 C/C++ 测试工具的覆盖数据结合，证据不足扩大测试范围，不能无条件跳过测试。 同一存储中对多个已索引仓库显式运行 cross-repo-intelligence 才建立跨仓类型边；关系连接不等于对全仓集合统一排序搜索。重建索引会清除该项目跨仓边及状态；index_status.cross_repo 的 never_run 与 ran（零结果）应区分。",
+      "prices": [
+        {
+          "plan": "本地开源版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "索引和图查询不要求服务 API Key。"
+        }
+      ],
+      "features": {
+        "mcp": {
+          "value": "yes",
+          "note": "17 个 MCP 工具，CLI 可直接查询。"
+        },
+        "local_index": {
+          "value": "yes",
+          "note": "持久知识图，连接代码、文档及支持的基础设施格式。"
+        },
+        "incremental": {
+          "value": "yes",
+          "note": "活动会话可增量同步，范围按项目及配置。"
+        },
+        "symbols": {
+          "value": "yes",
+          "note": "结构、BM25、语义检索及原始源码。"
+        },
+        "impact": {
+          "value": "yes",
+          "note": "detect_changes、调用路径；运行观测单独输入。"
+        },
+        "semantic_edit": {
+          "value": "no",
+          "note": "核心 17 个工具不提供符号级源码改写；可写图与 ADR。"
+        },
+        "visual": {
+          "value": "yes",
+          "note": "标准原生发布内置 CBM Lens beta。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "官方声明本地索引/查询无遥测，无托管服务。"
+        },
+        "test_impact": {
+          "value": "yes",
+          "note": "相关测试与变更影响；实验性 Smart CI 有覆盖限制。"
+        },
+        "cross_projects": {
+          "value": "partial",
+          "note": "同一存储可显式建立跨仓关系；未证实跨全部仓库统一排序搜索。"
+        }
+      },
+      "sources": [
+        "https://github.com/DeusData/codebase-memory-mcp/blob/v0.13.0/README.md",
+        "https://github.com/DeusData/codebase-memory-mcp/blob/v0.13.0/LICENSE",
+        "https://github.com/DeusData/codebase-memory-mcp/releases/tag/v0.13.0",
+        "https://github.com/DeusData/codebase-memory-mcp/blob/v0.13.0/README.md#cross-repo-intelligence"
+      ],
+      "github_stars": 50358,
+      "latest_release": "0.13.0",
+      "latest_release_date": "2026-12-10 04:37",
+      "latest_release_date_note": "GitHub 官方版本发布时间已转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "serena",
+      "name": "Serena",
+      "official_url": "https://oraios.github.io/serena/",
+      "github_url": "https://github.com/oraios/serena",
+      "license": "GPL-3.0-or-later (application); MIT (SolidLSP)",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向 Agent 的 MCP IDE 能力，由 LSP 或 JetBrains 语义后端执行符号导航、编辑和重构。",
+      "price_summary": "默认 LSP 后端免费开源；JetBrains 插件另付费、有试用，具体价格未核实；IDE 与外部模型费用另计。",
+      "free_tier_limits": "v2.1.0 的 SolidLSP 为 MIT，Serena 应用为 GPL-3.0-or-later，组合分发整体受 GPL 约束。Python >=3.11、<3.15，推荐 uv/Python 3.13；不同语言服务器可能需独立安装。默认 LSP 支持 40+ 编程语言且语义能力不一；付费 JetBrains 后端额外支持依赖检索、类型层次、移动/内联及调试，Rider 和 CLion 不支持。v2 REPL 接收并执行 Python；read_only 阻止 Serena 自己的编辑操作但不阻止 REPL 代码改文件，绝非安全沙箱。MCP 连接外部 Agent；项目记忆资料不是完整预建调用图。",
+      "prices": [
+        {
+          "plan": "默认 LSP",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "应用 GPL，SolidLSP MIT。"
+        },
+        {
+          "plan": "JetBrains 插件",
+          "price": "未核实",
+          "currency": null,
+          "period": null,
+          "note": "付费、有试用，当前价格以官方为准。"
+        }
+      ],
+      "features": {
+        "mcp": {
+          "value": "yes",
+          "note": "传统工具与 v2 REPL 工作方式。"
+        },
+        "local_index": {
+          "value": "no",
+          "note": "语言服务/IDE 后端与项目记忆，不是统一预建持久代码图。"
+        },
+        "incremental": {
+          "value": "partial",
+          "note": "语言服务器或 IDE 处理索引与同步，能力依后端与语言。"
+        },
+        "symbols": {
+          "value": "yes",
+          "note": "符号检索、引用、实现等，具体能力依语言。"
+        },
+        "impact": {
+          "value": "partial",
+          "note": "符号引用与部分语义导航，不等同跨服务完整调用图。"
+        },
+        "semantic_edit": {
+          "value": "yes",
+          "note": "改写符号、重命名等真实写入；高级重构限 JetBrains。"
+        },
+        "visual": {
+          "value": "partial",
+          "note": "使用 IDE 后端/仪表盘，非独立知识图查看器。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "本地语言服务执行查询，Agent 模型另计且依赖可能需联网。"
+        },
+        "test_impact": {
+          "value": "unknown",
+          "note": "未核实独立变更测试选择工具。"
+        },
+        "cross_projects": {
+          "value": "partial",
+          "note": "语言后端可查询外部项目；未核实全项目统一搜索。"
+        }
+      },
+      "sources": [
+        "https://github.com/oraios/serena/blob/v2.1.0/README.md",
+        "https://github.com/oraios/serena/blob/v2.1.0/LICENSE",
+        "https://github.com/oraios/serena/blob/v2.1.0/pyproject.toml",
+        "https://github.com/oraios/serena/releases/tag/v2.1.0",
+        "https://oraios.github.io/serena/02-usage/070_security.html",
+        "https://oraios.github.io/serena/01-about/035_tools.html",
+        "https://oraios.github.io/serena/02-usage/025_jetbrains_plugin.html",
+        "https://plugins.jetbrains.com/plugin/28946-serena/pricing"
+      ],
+      "github_stars": 32507,
+      "latest_release": "2.1.0",
+      "latest_release_date": "2026-10-20 01:30",
+      "latest_release_date_note": "GitHub 官方版本发布时间已转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "codegraph-ai",
+      "name": "CodeGraph (codegraph-ai)",
+      "official_url": "https://github.com/codegraph-ai/CodeGraph",
+      "github_url": "https://github.com/codegraph-ai/CodeGraph",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "独立同名 Rust 服务，用 Tree-sitter、RocksDB 与可选本地嵌入提供 MCP 和 IDE 代码分析。",
+      "price_summary": "Apache-2.0 Community 免费，Pro 增加工具，具体价格未核实；外部 Agent、模型和资源另计。",
+      "free_tier_limits": "v0.21.0 共 42 社区工具、27 个 Pro 增强工具。默认社区构建支持 32 种语言，完整构建 38 种（额外 COBOL、Fortran、Perl、Dart、Zig、R）；默认最大索引 5000 文件，可配置。RocksDB 持久图及本地嵌入，模型需要首次下载；graph-only 跳过嵌入并禁用语义检索/记忆，升级 0.21 会重嵌入一次、旧 watcher 需重启。跨项目搜索、部分相似度、安全分析和 Git 历史工具属于 Pro，不等于社区免费能力。macOS/Linux x64/arm64；Windows x64（ARM 经模拟），Linux glibc ≥2.30 且 GCC11+ libstdc++。VS Code/JetBrains 可获用户同意下载原生引擎；遥测的实际数据范围未核实。不是 colbymchenry/codegraph。",
+      "prices": [
+        {
+          "plan": "Community",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "42 个社区工具，默认社区语言范围。"
+        },
+        {
+          "plan": "Pro",
+          "price": "未核实",
+          "currency": null,
+          "period": null,
+          "note": "27 个额外工具，价格待官方确认。"
+        }
+      ],
+      "features": {
+        "mcp": {
+          "value": "yes",
+          "note": "MCP 与 LSP、可选工具 profile。"
+        },
+        "local_index": {
+          "value": "yes",
+          "note": "RocksDB 持久图和嵌入。"
+        },
+        "incremental": {
+          "value": "yes",
+          "note": "文件内容哈希判断变化，支持增量索引。"
+        },
+        "symbols": {
+          "value": "yes",
+          "note": "BM25/本地语义检索；graph-only 不含语义检索。"
+        },
+        "impact": {
+          "value": "yes",
+          "note": "调用图、影响范围与 PR 上下文。"
+        },
+        "semantic_edit": {
+          "value": "unknown",
+          "note": "核心工具有编辑上下文和记忆写入，不保证符号级源码编辑。"
+        },
+        "visual": {
+          "value": "yes",
+          "note": "VS Code/JetBrains 扩展的图面板。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "结构查询可用 graph-only，无嵌入模型；本地模型下载另核。"
+        },
+        "test_impact": {
+          "value": "yes",
+          "note": "find_related_tests 与 PR 测试缺口，非真实测试结果。"
+        },
+        "cross_projects": {
+          "value": "partial",
+          "note": "cross_project_search 属于 Pro，非默认免费社区。"
+        }
+      },
+      "sources": [
+        "https://github.com/codegraph-ai/CodeGraph/blob/v0.21.0/README.md",
+        "https://github.com/codegraph-ai/CodeGraph/blob/v0.21.0/LICENSE",
+        "https://github.com/codegraph-ai/CodeGraph/releases/tag/v0.21.0",
+        "https://codegraph.astudioplus.com/"
+      ],
+      "github_stars": 194,
+      "latest_release": "0.21.0",
+      "latest_release_date": "2026-10-06 10:50",
+      "latest_release_date_note": "GitHub 官方版本发布时间已转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
