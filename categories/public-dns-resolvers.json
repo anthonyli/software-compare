@@ -1,0 +1,633 @@
+{
+  "category_slug": "public-dns-resolvers",
+  "category_name_zh": "公共 DNS 与过滤解析服务",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "公共递归 DNS 面向设备、路由器与应用查询，不是域名注册、权威 DNS 托管、CDN、VPN 或自部署过滤器。加密 DNS 保护设备到解析器的查询链路，不隐藏所有访问流量，不能保证网站可达、全球延迟或办公内网兼容。仅核对官方文档，不实际发起解析请求或测速。",
+  "features": [
+    {
+      "key": "dual_stack",
+      "label": "IPv4 / IPv6"
+    },
+    {
+      "key": "encrypted_dns",
+      "label": "加密解析协议"
+    },
+    {
+      "key": "dnssec",
+      "label": "DNSSEC 验证"
+    },
+    {
+      "key": "threat_block",
+      "label": "恶意域名过滤"
+    },
+    {
+      "key": "ad_family",
+      "label": "广告 / 家庭过滤"
+    },
+    {
+      "key": "custom_rules",
+      "label": "自定义规则与配置"
+    },
+    {
+      "key": "privacy_logs",
+      "label": "日志与 ECS 边界"
+    },
+    {
+      "key": "free_limits",
+      "label": "免费额度与超额"
+    }
+  ],
+  "products": [
+    {
+      "id": "cloudflare-public-dns",
+      "name": "Cloudflare 1.1.1.1",
+      "official_url": "https://developers.cloudflare.com/1.1.1.1/",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "iOS",
+        "Android",
+        "路由器"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "免费公共递归 DNS，独立标准、不良网站与家庭过滤端点，区别于 WARP 与企业 Gateway。",
+      "price_summary": "公共解析免费，不需账户。",
+      "free_tier_limits": "标准端点不进行内容过滤；Families 有恶意网站过滤、恶意加成人内容过滤两种。IPv4/IPv6、DoH/DoT、DNSSEC。标准公共解析器不把客户端 IP 的 ECS 发给权威方；截断源 IP 和受限解析日志 25 小时内删除，最多 0.05% 随机网络包用于排障及攻击应对例外；匿名聚合统计可能保留。未核实具体免费请求上限和 SLA；不是匿名网络。",
+      "prices": [
+        {
+          "plan": "公共 DNS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "不需要账户。"
+        }
+      ],
+      "features": {
+        "dual_stack": {
+          "value": "yes",
+          "note": "有 IPv4 和 IPv6 端点。"
+        },
+        "encrypted_dns": {
+          "value": "yes",
+          "note": "DoH、DoT；DoQ 未核实。"
+        },
+        "dnssec": {
+          "value": "yes",
+          "note": "验证 DNSSEC 签名。"
+        },
+        "threat_block": {
+          "value": "partial",
+          "note": "Families 恶意端点；标准无内容过滤。"
+        },
+        "ad_family": {
+          "value": "partial",
+          "note": "Families 成人过滤；不承诺广告过滤。"
+        },
+        "custom_rules": {
+          "value": "no",
+          "note": "公共端点按固定模式选择，不是企业 Gateway。"
+        },
+        "privacy_logs": {
+          "value": "partial",
+          "note": "25 小时日志边界、0.05% 包采样例外、标准无客户端 ECS。"
+        },
+        "free_limits": {
+          "value": "yes",
+          "note": "免费公共端点，无需账户，具体限流/SLA 未核实。"
+        }
+      },
+      "sources": [
+        "https://developers.cloudflare.com/1.1.1.1/",
+        "https://developers.cloudflare.com/1.1.1.1/ip-addresses/",
+        "https://developers.cloudflare.com/1.1.1.1/faq/",
+        "https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/",
+        "https://developers.cloudflare.com/1.1.1.1/encryption/dnskey/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "google-public-dns",
+      "name": "Google Public DNS",
+      "official_url": "https://developers.google.com/speed/public-dns/",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "iOS",
+        "Android",
+        "路由器"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "免费全球公共递归 DNS，以标准解析为主，不是 Cloud DNS 权威托管。",
+      "price_summary": "免费，无需 Google 账号，无 SLA。",
+      "free_tier_limits": "没有通用内容/广告过滤，罕见安全保护或法律要求例外；DoH/DoT、DNSSEC。临时日志完整 IP 和查询通常保存 24–48 小时，滥用安全调查可能延长；永久抽样日志移除 IP，保留区域、域名等，部分权威服务器获得 ECS 前缀。免费服务无 SLA，地点及网络可达性不同，不承诺匿名或加速。",
+      "prices": [
+        {
+          "plan": "公共 DNS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "不需要账号；无 SLA。"
+        }
+      ],
+      "features": {
+        "dual_stack": {
+          "value": "yes",
+          "note": "有 IPv4/IPv6 端点。"
+        },
+        "encrypted_dns": {
+          "value": "yes",
+          "note": "DoH、DoT；其他协议未核实。"
+        },
+        "dnssec": {
+          "value": "yes",
+          "note": "DNSSEC 验证。"
+        },
+        "threat_block": {
+          "value": "partial",
+          "note": "非常规安全或法律例外，不提供通用安全过滤计划。"
+        },
+        "ad_family": {
+          "value": "no",
+          "note": "无广告或家庭过滤。"
+        },
+        "custom_rules": {
+          "value": "no",
+          "note": "无用户专属规则。"
+        },
+        "privacy_logs": {
+          "value": "partial",
+          "note": "24–48 小时完整 IP 临时日志及安全例外；部分 ECS。"
+        },
+        "free_limits": {
+          "value": "yes",
+          "note": "免费无账号、无 SLA。"
+        }
+      },
+      "sources": [
+        "https://developers.google.com/speed/public-dns/",
+        "https://developers.google.com/speed/public-dns/faq",
+        "https://developers.google.com/speed/public-dns/privacy",
+        "https://developers.google.com/speed/public-dns/docs/secure-transports",
+        "https://developers.google.com/speed/public-dns/docs/doh/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "quad9-public-dns",
+      "name": "Quad9",
+      "official_url": "https://quad9.net/",
+      "github_url": null,
+      "license": "非营利公共服务",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "iOS",
+        "Android",
+        "路由器"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "瑞士非营利公共递归 DNS，提供恶意域名拦截及不同 ECS 端点。",
+      "price_summary": "家用和企业均免费，不需账户。",
+      "free_tier_limits": "9.9.9.9 默认威胁拦截、不带 ECS；9.9.9.10 无威胁拦截、不带 ECS；9.9.9.11 威胁拦截且带 ECS；9.9.9.12 无威胁拦截、带 ECS。2026-06-15 起所有端点均做 DNSSEC 验证，旧无验证说法已过时。官方声明不记录终端 IP；选择 ECS 端点会把部分客户端地址传给权威方。DNSCrypt、DoH/DoT 和 IPv4/v6；不是广告或家长控制服务。",
+      "prices": [
+        {
+          "plan": "公共 DNS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "家用、企业均可，具体 SLA 未核实。"
+        }
+      ],
+      "features": {
+        "dual_stack": {
+          "value": "yes",
+          "note": "各端点提供 IPv4 和 IPv6。"
+        },
+        "encrypted_dns": {
+          "value": "yes",
+          "note": "DoH、DoT、DNSCrypt；DoQ 未核实。"
+        },
+        "dnssec": {
+          "value": "yes",
+          "note": "2026-06-15 起全部端点验证 DNSSEC。"
+        },
+        "threat_block": {
+          "value": "yes",
+          "note": "默认 .9 威胁拦截；.10 无拦截；.11/.12 为 ECS 变体。"
+        },
+        "ad_family": {
+          "value": "no",
+          "note": "无专属广告/成人过滤。"
+        },
+        "custom_rules": {
+          "value": "no",
+          "note": "固定端点，不提供个人过滤规则。"
+        },
+        "privacy_logs": {
+          "value": "partial",
+          "note": "不记录终端 IP；ECS 端点会转交地址前缀。"
+        },
+        "free_limits": {
+          "value": "yes",
+          "note": "免费非营利公共服务，无具体配额确认。"
+        }
+      },
+      "sources": [
+        "https://quad9.net/",
+        "https://docs.quad9.net/",
+        "https://quad9.net/service/service-addresses-and-features/",
+        "https://quad9.net/news/blog/quad9-enables-dnssec-on-all-service-endpoints/",
+        "https://quad9.net/dnscrypt/quad9-resolvers.toml",
+        "https://docs.quad9.net/FAQs/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "nextdns",
+      "name": "NextDNS",
+      "official_url": "https://nextdns.io/",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "iOS",
+        "Android",
+        "路由器"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "可定制 DNS 过滤、统计和日志，个人可创建多设备配置，企业和教育有独立计费。",
+      "price_summary": "每月 300,000 次免费查询；Pro €19.90/年或 €1.99/月；Business / Education €199/年或 €19.90/月（每 50 员工 / 250 学生）。",
+      "free_tier_limits": "免费含全部功能、不限设备和配置；用尽月 300,000 次后继续解析但停止过滤，不自动计费。个人 Pro 与家庭适用；企业按每 50 员工、教育按每 250 学生计价，欧元官方页面当日快照，其他地区可能不同。可选择禁用日志、1 小时至 2 年保留及数据区域；官方称未要求日志时丢弃请求/响应，个性化 ECS 不把终端 IP 发给权威方。自定义规则和 API 涉及账号授权；免费档是否需付款方式未核实。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每月 300,000 次，超额继续无过滤解析。"
+        },
+        {
+          "plan": "Pro 年付",
+          "price": "19.90",
+          "currency": "EUR",
+          "period": "year",
+          "note": "个人或近亲家庭，EUR。"
+        },
+        {
+          "plan": "Pro 月付",
+          "price": "1.99",
+          "currency": "EUR",
+          "period": "month",
+          "note": "EUR。"
+        },
+        {
+          "plan": "Business 年付",
+          "price": "199",
+          "currency": "EUR",
+          "period": "year",
+          "note": "每 50 员工，EUR。"
+        },
+        {
+          "plan": "Education 年付",
+          "price": "199",
+          "currency": "EUR",
+          "period": "year",
+          "note": "每 250 学生，EUR。"
+        }
+      ],
+      "features": {
+        "dual_stack": {
+          "value": "yes",
+          "note": "支持 IPv4/IPv6。"
+        },
+        "encrypted_dns": {
+          "value": "yes",
+          "note": "DoH、DoT；DoQ 未核实。"
+        },
+        "dnssec": {
+          "value": "yes",
+          "note": "官方 DNSSEC 分析接口记录验证状态；非保证所有过滤响应签名。"
+        },
+        "threat_block": {
+          "value": "yes",
+          "note": "安全过滤和威胁列表可配置。"
+        },
+        "ad_family": {
+          "value": "yes",
+          "note": "广告、跟踪器、家长控制及 SafeSearch。"
+        },
+        "custom_rules": {
+          "value": "yes",
+          "note": "多配置、黑白名单、API；认证与权限边界。"
+        },
+        "privacy_logs": {
+          "value": "yes",
+          "note": "日志可关、保留和地区可选；个性化 ECS 不传真实终端 IP。"
+        },
+        "free_limits": {
+          "value": "partial",
+          "note": "每月 300,000；超额继续无过滤解析。"
+        }
+      },
+      "sources": [
+        "https://nextdns.io/",
+        "https://nextdns.io/pricing",
+        "https://nextdns.io/privacy",
+        "https://docs.nextdns.io/api-reference/profiles/get",
+        "https://docs.nextdns.io/api-reference/analytics/dnssec"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "adguard-public-dns",
+      "name": "AdGuard DNS",
+      "official_url": "https://adguard-dns.io/",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "iOS",
+        "Android",
+        "路由器"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "公共免费固定 DNS 与登录后可配置的 Private DNS，区别于自建 AdGuard Home 或 VPN。",
+      "price_summary": "公共 DNS 免费；Private Starter 免费；Personal 原价 US$29.88/年，Team 100M 基础档原价 US$359.77/年（官方节日价格快照，未含 VAT）。",
+      "free_tier_limits": "公共默认过滤广告、跟踪器和钓鱼，家庭端点额外成人过滤及 SafeSearch，另有无过滤端点；无需账号。Private Starter 需账号，30 万请求/月、5 设备、2 服务器、100 规则；Personal 1000 万/月、20/5/1000；Team 基础档 1 亿/月、200/50/5000、2 个专用 IPv4。2026-12-25 核对官网近期索引的 US$29.88/年和 US$359.77/年原价，促销与地区结算另计；Enterprise 报价。Private 超额行为和免费绑卡未核实。公共端点匿名聚合统计；私有面板可显示查询日志，具体保留/授权应核实。公开 DNS 服务器组件双重许可不等于云服务整体开源。",
+      "prices": [
+        {
+          "plan": "公共 DNS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "无需账号。"
+        },
+        {
+          "plan": "Private Starter",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每月 300,000 次，5 设备/2 服务器/100 规则。"
+        },
+        {
+          "plan": "Personal 年付原价",
+          "price": "29.88",
+          "currency": "USD",
+          "period": "year",
+          "note": "官方近期价格快照，税费另计，10M/月。"
+        },
+        {
+          "plan": "Team 年付原价",
+          "price": "359.77",
+          "currency": "USD",
+          "period": "year",
+          "note": "100M 基础档，税费另计。"
+        }
+      ],
+      "features": {
+        "dual_stack": {
+          "value": "yes",
+          "note": "公共 IPv4/IPv6。"
+        },
+        "encrypted_dns": {
+          "value": "yes",
+          "note": "公共 DoH/DoT/DoQ/DNSCrypt。"
+        },
+        "dnssec": {
+          "value": "unknown",
+          "note": "本轮未核实全部端点 DNSSEC 验证口径。"
+        },
+        "threat_block": {
+          "value": "yes",
+          "note": "公共默认及家庭端点提供恶意/钓鱼过滤。"
+        },
+        "ad_family": {
+          "value": "yes",
+          "note": "默认广告/跟踪器；家庭成人过滤与 SafeSearch。"
+        },
+        "custom_rules": {
+          "value": "partial",
+          "note": "公共固定规则，账号 Private 可定制。"
+        },
+        "privacy_logs": {
+          "value": "partial",
+          "note": "公共聚合统计与私人查询日志区别；ECS 细节未核实。"
+        },
+        "free_limits": {
+          "value": "partial",
+          "note": "公共免费，私有 Starter 每月 300k，超额不作保证。"
+        }
+      },
+      "sources": [
+        "https://adguard-dns.io/",
+        "https://adguard-dns.io/kb/public-dns/overview/",
+        "https://adguard-dns.io/kb/private-dns/overview/",
+        "https://adguard-dns.io/en/license.html",
+        "https://adguard-dns.io/kb/general/subscription/",
+        "https://adguard-dns.io/en/privacy.html",
+        "https://adguard-dns.io/en/eula.html"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "tencent-dnspod-public-dns",
+      "name": "腾讯 DNSPod Public DNS",
+      "official_url": "https://cloud.tencent.com/document/product/302/110744",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "iOS",
+        "Android",
+        "路由器"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "腾讯云旗下公共递归解析，面向普通设备与网络，不是 DNSPod 权威域名托管或移动 HTTPDNS。",
+      "price_summary": "公共免费版；官方说明单域名 20 QPS、无 SLA。",
+      "free_tier_limits": "公共 IPv4 119.29.29.29、IPv6 2402:4e00:: / 2402:4e00:1::，DoH、DoT。免费单域名限制 20 QPS，无 SLA。DoT 版本不支持劫持拦截或黑白名单规则；不可据此推断所有协议都默认安全过滤。官方文档描述中国大陆、香港和北美 BGP，实际可达性未测试。日志保留、ECS、其他付费公共递归档未核实；移动 HTTPDNS 和权威 DNS 独立计费。",
+      "prices": [
+        {
+          "plan": "公共免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "单域名 20 QPS，无 SLA。"
+        }
+      ],
+      "features": {
+        "dual_stack": {
+          "value": "yes",
+          "note": "IPv4 与 IPv6。"
+        },
+        "encrypted_dns": {
+          "value": "yes",
+          "note": "DoH、DoT；其余未核实。"
+        },
+        "dnssec": {
+          "value": "unknown",
+          "note": "未核实 DNSSEC 验证。"
+        },
+        "threat_block": {
+          "value": "unknown",
+          "note": "默认恶意域名过滤范围未核实。"
+        },
+        "ad_family": {
+          "value": "unknown",
+          "note": "未核实广告/家庭过滤。"
+        },
+        "custom_rules": {
+          "value": "partial",
+          "note": "DoT 不支持黑白名单；其他协议具体范围未核实。"
+        },
+        "privacy_logs": {
+          "value": "unknown",
+          "note": "未核实日志保留和 ECS。"
+        },
+        "free_limits": {
+          "value": "partial",
+          "note": "免费单域名 20 QPS、无 SLA。"
+        }
+      },
+      "sources": [
+        "https://cloud.tencent.com/document/product/302/110744",
+        "https://cloud.tencent.com/document/product/302/110786",
+        "https://buy.cloud.tencent.com/price/httpdns"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "alibaba-public-dns",
+      "name": "阿里云公共 DNS",
+      "official_url": "https://alidns.com/",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "iOS",
+        "Android",
+        "路由器"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "阿里云公共递归 DNS 免费端点；与账号付费 HTTPDNS 和递归网关分开。",
+      "price_summary": "免费公共端点；账号 HTTPDNS 免费 1000 万 HTTP 等价请求/月，超额 CNY0.04/万等价请求（加密请求按 5 倍）。",
+      "free_tier_limits": "免费 IPv4 223.5.5.5 / 223.6.6.6、IPv6 2400:3200::1 / 2400:3200:baba::1，另有免费加密公共访问方式。公共免费版不承诺 SLA、按递归节点与来源 IP 动态限速，不是固定 QPS，可能延迟、丢弃或暂停，非关键场景使用。账号 HTTPDNS 是独立计费入口：每月 1000 万 HTTP 等价免费，HTTPS/DoH/DoT 每次按 5 等价计，若全加密实际 200 万次/月；超额 CNY0.04/万等价（仅加密为 CNY0.20/万实际请求），按日计费。免费额度不等于 SLA；开通、付款资格和日志政策未核实。递归网关按绑定出口 IP 是独立服务，不能混同权威 DNS 或域名注册。",
+      "prices": [
+        {
+          "plan": "免费公共 DNS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "动态限速，无 SLA。"
+        }
+      ],
+      "features": {
+        "dual_stack": {
+          "value": "yes",
+          "note": "公共 IPv4 与 IPv6。"
+        },
+        "encrypted_dns": {
+          "value": "yes",
+          "note": "DoH/DoT；账号付费端点与免费公用端点分开。"
+        },
+        "dnssec": {
+          "value": "unknown",
+          "note": "DNSSEC 验证覆盖未核实。"
+        },
+        "threat_block": {
+          "value": "unknown",
+          "note": "未核实默认恶意过滤。"
+        },
+        "ad_family": {
+          "value": "unknown",
+          "note": "未核实广告与家庭过滤。"
+        },
+        "custom_rules": {
+          "value": "partial",
+          "note": "HTTPDNS 账户有独立配置，不等于公共端点自定义。"
+        },
+        "privacy_logs": {
+          "value": "unknown",
+          "note": "未核实公共日志及 ECS。"
+        },
+        "free_limits": {
+          "value": "partial",
+          "note": "免费动态限流；独立 HTTPDNS 有 10M 等价/月，超额付费。"
+        }
+      },
+      "sources": [
+        "https://alidns.com/",
+        "https://help.aliyun.com/zh/dns/public-dns-free-version-access-speed-limit-notification-dns",
+        "https://help.aliyun.com/zh/dns/free-service-disclaimer",
+        "https://help.aliyun.com/en/dns/choose-dns-services",
+        "https://help.aliyun.com/en/dns/httpdns-product-billing",
+        "https://help.aliyun.com/zh/dns/httpdns-access-configuration"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": null,
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
