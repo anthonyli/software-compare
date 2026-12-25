@@ -1,0 +1,381 @@
+{
+  "category_slug": "cli-task-runners",
+  "category_name_zh": "项目命令与任务编排 CLI",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较项目中统一运行构建、测试、检查等命令的本地 CLI，不是完整 CI 托管服务、编译器或安全沙箱。增量跳过、恢复产物及工具版本锁定不等同；脚本、动态变量和远程任务均可能执行代码或改变文件。预览模式有例外，仅运行已审查的可信项目配置；外部工具、网络和 CI 资源费用另计。",
+  "features": [
+    {
+      "key": "named",
+      "label": "命名命令与参数"
+    },
+    {
+      "key": "deps",
+      "label": "依赖及执行顺序"
+    },
+    {
+      "key": "parallel",
+      "label": "并行任务"
+    },
+    {
+      "key": "incremental",
+      "label": "增量检测与缓存"
+    },
+    {
+      "key": "env",
+      "label": "环境变量与 dotenv"
+    },
+    {
+      "key": "tools",
+      "label": "项目工具版本管理"
+    },
+    {
+      "key": "preview",
+      "label": "任务发现与执行预览"
+    },
+    {
+      "key": "reuse",
+      "label": "跨文件任务复用"
+    },
+    {
+      "key": "watch",
+      "label": "文件变化触发"
+    }
+  ],
+  "products": [
+    {
+      "id": "just-command-runner",
+      "name": "just",
+      "official_url": "https://just.systems/",
+      "github_url": "https://github.com/casey/just",
+      "license": "CC0-1.0",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "以可读 justfile 保存常用项目命令，强调轻量命名配方而非通用构建系统。",
+      "price_summary": "本地开源 CLI 免费；任务调用的外部工具和服务费用自理。",
+      "free_tier_limits": "1.60.0，CC0-1.0。配方可带参数、依赖、模块和并行属性，同一次调用相同参数的依赖仅执行一次。不是 Make 的时间戳构建图；1.54 起 [cache] 为不稳定脚本配方缓存功能，未显式声明的上下文可能漏掉，输出文件存在检查不是产物完整性证明。dry-run 默认 all 跳过命令求值，但项目可设 recipes 模式执行反引号、shell 函数或 dotenv-command；不要把预览当沙箱。Windows 可使用 Git 提供的 sh 或配置 PowerShell，具体脚本必须适配平台。构建源码 Rust >=1.89；预编译版不要求 Rust。",
+      "prices": [
+        {
+          "plan": "全部本地功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "无需托管账户；外部依赖与资源另计。"
+        }
+      ],
+      "features": {
+        "named": {
+          "value": "yes",
+          "note": "命名配方、默认及可变数量参数。"
+        },
+        "deps": {
+          "value": "yes",
+          "note": "依赖顺序，同参数同次调用避免重复执行。"
+        },
+        "parallel": {
+          "value": "yes",
+          "note": "parallel 属性及 jobs 并发限制。"
+        },
+        "incremental": {
+          "value": "partial",
+          "note": "不稳定脚本配方缓存；不是通用增量构建图。"
+        },
+        "env": {
+          "value": "yes",
+          "note": "配方变量、环境及 dotenv 设置。"
+        },
+        "tools": {
+          "value": "no",
+          "note": "命令运行器不安装或锁定工具版本。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "列出配方、预览；recipes 模式可能执行求值。"
+        },
+        "reuse": {
+          "value": "yes",
+          "note": "本地 import/mod，跨文件组织命令。"
+        },
+        "watch": {
+          "value": "unknown",
+          "note": "未核实核心文件监听；外部监听器可组合。"
+        }
+      },
+      "sources": [
+        "https://github.com/casey/just/blob/1.60.0/LICENSE",
+        "https://github.com/casey/just/blob/1.60.0/Cargo.toml",
+        "https://github.com/casey/just/blob/1.60.0/src/dry_run.rs",
+        "https://github.com/casey/just/blob/1.60.0/tests/dry_run.rs",
+        "https://github.com/casey/just/blob/1.60.0/tests/cache.rs",
+        "https://github.com/casey/just/releases/tag/1.60.0",
+        "https://just.systems/man/en/",
+        "https://just.systems/man/en/dependencies.html",
+        "https://just.systems/man/en/parallelism.html",
+        "https://just.systems/man/en/prerequisites.html",
+        "https://just.systems/man/en/cached-recipes.html",
+        "https://just.systems/man/en/output-files.html"
+      ],
+      "github_stars": 37217,
+      "latest_release": "1.60.0",
+      "latest_release_date": "2026-12-20 11:39",
+      "latest_release_date_note": "GitHub 官方 Release 发布时间转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "go-task",
+      "name": "Task (go-task)",
+      "official_url": "https://taskfile.dev/",
+      "github_url": "https://github.com/go-task/task",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "以 YAML Taskfile 组织跨平台命令和依赖，适合团队项目与 CI 的统一入口。",
+      "price_summary": "本地开源 CLI 免费；任务调用的外部工具和服务费用自理。",
+      "free_tier_limits": "v3.55.0，MIT；Go 源码需 1.26.8，预编译二进制无需 Go。内置 Go sh 解释器与常用 Windows 核心工具，但不是所有外部程序都自带。deps 默认可并发，要求顺序用 cmds 任务调用。sources/generates/status 提供校验和或时间戳跳过；仅 generates 不能指纹输入，不等于远程产物缓存。v3.53 起远程 Taskfile 默认可用，首次信任与变更检查、固定校验和及离线选项，不能把信任当隔离。dry-run 解析动态 sh 变量，可能执行命令。secret 标志仅遮掩 Task 自身部分日志，不保证子进程不泄露。",
+      "prices": [
+        {
+          "plan": "全部本地功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "无需托管账户；外部依赖与资源另计。"
+        }
+      ],
+      "features": {
+        "named": {
+          "value": "yes",
+          "note": "YAML 任务、参数、命令行变量。"
+        },
+        "deps": {
+          "value": "yes",
+          "note": "deps 依赖和 cmds 有序任务调用。"
+        },
+        "parallel": {
+          "value": "yes",
+          "note": "并发依赖与独立任务并行执行。"
+        },
+        "incremental": {
+          "value": "yes",
+          "note": "sources/generates/status 与 checksum/时间戳检测。"
+        },
+        "env": {
+          "value": "yes",
+          "note": "env、dotenv 与模板变量。"
+        },
+        "tools": {
+          "value": "no",
+          "note": "不内置通用工具版本安装与锁定。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "任务列表、JSON、dry-run；动态 sh 变量可能执行。"
+        },
+        "reuse": {
+          "value": "yes",
+          "note": "本地 includes 及远程 Taskfiles 信任/固定校验。"
+        },
+        "watch": {
+          "value": "yes",
+          "note": "内置 watch 文件变化重跑。"
+        }
+      },
+      "sources": [
+        "https://github.com/go-task/task/blob/v3.55.0/LICENSE",
+        "https://github.com/go-task/task/blob/v3.55.0/go.mod",
+        "https://github.com/go-task/task/releases/tag/v3.55.0",
+        "https://taskfile.dev/docs/getting-started",
+        "https://taskfile.dev/docs/guide/platforms",
+        "https://taskfile.dev/docs/guide/dependencies",
+        "https://taskfile.dev/docs/guide/up-to-date",
+        "https://taskfile.dev/docs/remote-taskfiles",
+        "https://taskfile.dev/docs/guide/running-tasks",
+        "https://taskfile.dev/docs/guide/variables",
+        "https://taskfile.dev/docs/reference/cli",
+        "https://taskfile.dev/docs/reference/environment"
+      ],
+      "github_stars": 16502,
+      "latest_release": "3.55.0",
+      "latest_release_date": "2026-12-02 05:23",
+      "latest_release_date_note": "GitHub 官方 Release 发布时间转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "mise",
+      "name": "mise",
+      "official_url": "https://mise.jdx.dev/",
+      "github_url": "https://github.com/jdx/mise",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "将工具版本、项目环境和任务编排合在一个 CLI，适合可复用工具链与开发流程。",
+      "price_summary": "本地开源 CLI 免费；任务调用的外部工具和服务费用自理。",
+      "free_tier_limits": "v2026.12.17 的 GitHub 实际发布为 12 月 25 日北京时间，MIT，源码 Rust >=1.97。TOML 与独立脚本任务、依赖和并行、项目及任务级环境；普通 sources/outputs 检查跳过，产物恢复缓存仍实验性且需明确声明输入输出。普通运行可能自动安装缺少的工具（task.run_auto_install），版本前缀不等于精确锁文件。默认配置按路径信任，修改后可能继续可信，部分命令隐式信任且 CI 默认信任项目；paranoid 配置可提高确认要求，不能把信任等同隔离。watch 依赖外部 watchexec。Windows 支持的工具、shell 及脚本需分别核验。",
+      "prices": [
+        {
+          "plan": "全部本地功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "无需托管账户；外部依赖与资源另计。"
+        }
+      ],
+      "features": {
+        "named": {
+          "value": "yes",
+          "note": "TOML 和脚本任务，usage 参数约束。"
+        },
+        "deps": {
+          "value": "yes",
+          "note": "depends、wait_for、depends_post 及顺序步骤。"
+        },
+        "parallel": {
+          "value": "yes",
+          "note": "并行任务与输出模式。"
+        },
+        "incremental": {
+          "value": "yes",
+          "note": "sources/outputs freshness；产物恢复为实验性。"
+        },
+        "env": {
+          "value": "yes",
+          "note": "项目环境及任务级变量，支持 dotenv。"
+        },
+        "tools": {
+          "value": "yes",
+          "note": "开发工具版本安装、切换与锁文件。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "任务列表、信息、dry-run；配置可能有执行副作用。"
+        },
+        "reuse": {
+          "value": "yes",
+          "note": "本地文件、模板和远程脚本，需信任来源。"
+        },
+        "watch": {
+          "value": "partial",
+          "note": "mise watch 依赖外部 watchexec。"
+        }
+      },
+      "sources": [
+        "https://github.com/jdx/mise/blob/v2026.12.17/LICENSE",
+        "https://github.com/jdx/mise/blob/v2026.12.17/Cargo.toml",
+        "https://github.com/jdx/mise/blob/v2026.12.17/docs/security.md",
+        "https://github.com/jdx/mise/blob/v2026.12.17/docs/tasks/caching.md",
+        "https://github.com/jdx/mise/releases/tag/v2026.12.17",
+        "https://mise.jdx.dev/tasks/",
+        "https://mise.jdx.dev/tasks/task-configuration.html",
+        "https://mise.jdx.dev/getting-started.html",
+        "https://mise.jdx.dev/tasks/file-tasks.html",
+        "https://mise.jdx.dev/cli/watch.html",
+        "https://mise.jdx.dev/about.html"
+      ],
+      "github_stars": 37388,
+      "latest_release": "2026.12.17",
+      "latest_release_date": "2026-12-25 06:37",
+      "latest_release_date_note": "GitHub 官方 Release 发布时间转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "gnu-make",
+      "name": "GNU Make",
+      "official_url": "https://www.gnu.org/software/make/",
+      "github_url": null,
+      "license": "GPL-3.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "以 Makefile 描述目标、依赖和生成规则，成熟的构建工具，也常作项目命令入口。",
+      "price_summary": "本地开源 CLI 免费；任务调用的外部工具和服务费用自理。",
+      "free_tier_limits": "官方稳定 4.4.1，GNU/Savannah 官方仓库与发布目录，不用非官方 GitHub 镜像统计 Star。时间戳驱动文件依赖图、隐式规则、phony 目标、并行作业。普通文件名目标可能因已存在而跳过，与专门的命令运行器不同。dry-run 可执行更新所包含 Makefile 的规则、递归 make、带 + 的规则及 shell 求值，不保证无副作用。不内置工具版本管理或 dotenv。系统自带 Make 版本与实现可能不同；Windows/类 Unix 配方的 shell 与工具有差异。开源 GPL-3.0-or-later。",
+      "prices": [
+        {
+          "plan": "全部本地功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "无需托管账户；外部依赖与资源另计。"
+        }
+      ],
+      "features": {
+        "named": {
+          "value": "yes",
+          "note": "Makefile 目标与变量参数；普通目标可能被判为最新。"
+        },
+        "deps": {
+          "value": "yes",
+          "note": "目标/先决条件、隐式及显式规则。"
+        },
+        "parallel": {
+          "value": "yes",
+          "note": "并行作业与依赖图。"
+        },
+        "incremental": {
+          "value": "yes",
+          "note": "文件时间戳判定增量重建；不是产物恢复缓存。"
+        },
+        "env": {
+          "value": "partial",
+          "note": "环境和变量导出；无内置 dotenv 解析器。"
+        },
+        "tools": {
+          "value": "no",
+          "note": "调用现有编译器等工具，不负责版本安装。"
+        },
+        "preview": {
+          "value": "partial",
+          "note": "dry-run 与数据库输出，有执行例外；非清晰任务列表。"
+        },
+        "reuse": {
+          "value": "yes",
+          "note": "include 本地 Makefile 与递归构建。"
+        },
+        "watch": {
+          "value": "unknown",
+          "note": "未核实核心内置文件监听。"
+        }
+      },
+      "sources": [
+        "https://www.gnu.org/software/make/",
+        "https://savannah.gnu.org/projects/make/",
+        "https://ftpmirror.gnu.org/make/",
+        "https://ftpmirror.gnu.org/make/make-4.4.1.tar.gz",
+        "https://www.mail-archive.com/bug-make@gnu.org/msg14877.html",
+        "https://www.gnu.org/software/make/manual/make.pdf",
+        "https://www.gnu.org/s/automake/manual/automake.pdf#page=175"
+      ],
+      "github_stars": null,
+      "latest_release": "4.4.1",
+      "latest_release_date": "2023-02-27 04:19",
+      "latest_release_date_note": "维护者发布邮件时间转北京时间，非 GitHub Release。",
+      "maintenance_status": "未评估",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
