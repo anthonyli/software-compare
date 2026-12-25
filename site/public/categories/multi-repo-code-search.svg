@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="Multi-repository code search illustration">
+ <defs>
+  <pattern id="dots-multi-repo-code-search" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#889da3" opacity=".29"/></pattern>
+  <radialGradient id="wash-multi-repo-code-search"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <filter id="soft-multi-repo-code-search" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#40585f" flood-opacity=".14"/></filter>
+ </defs>
+ <rect width="480" height="260" fill="#E6EEF0"/><rect width="480" height="260" fill="url(#dots-multi-repo-code-search)"/><ellipse cx="240" cy="130" rx="206" ry="118" fill="url(#wash-multi-repo-code-search)"/>
+ <g stroke="#435b64" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="#fff" filter="url(#soft-multi-repo-code-search)">
+  <path d="M67 49h31l10 9h54v43H67zM67 109h31l10 9h54v43H67zM67 169h31l10 9h54v43H67z" fill="#f5fafb"/>
+  <path d="M162 80h28l25 51m-53 9h28l25-9m-53 69h28l25-69" fill="none"/>
+  <rect x="215" y="51" width="195" height="159" rx="12"/><path d="M215 78h195m-181-14h4m8 0h4m8 0h4" fill="none"/>
+  <rect x="232" y="92" width="161" height="25" rx="9" fill="#e4eff2"/><circle cx="248" cy="104" r="6" fill="#fff"/><path d="M252 108l5 5m13-9h98" fill="none"/>
+  <rect x="232" y="130" width="161" height="16" rx="4"/><rect x="232" y="153" width="161" height="16" rx="4" fill="#e8f1f3"/><rect x="232" y="176" width="161" height="16" rx="4"/>
+  <path d="M242 138h84m-84 23h102m-102 23h70" fill="none"/>
+ </g>
+</svg>

@@ -16,7 +16,7 @@ test('code intelligence keeps the two CodeGraph projects and their tool/privacy/
 test('agent code intelligence facts have bilingual notes, cover and correct developer group',()=>{
  for(const v of [c.notes,...c.products.flatMap(p=>[p.summary,p.price_summary,p.free_tier_limits,p.latest_release_date_note,...p.prices.map(x=>x.note),...Object.values(p.features).map(x=>x.note)])]){assert.equal(typeof en[v],'string',v);assert(en[v].length>0);assert.doesNotMatch(en[v],/[\u4e00-\u9fff]/,v)}
  const t=p=>fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8');
- assert.match(t('site/src/config.ts'),/"managed-code-sandboxes", "agent-code-intelligence", "mcp-testing-tools"/);
+ assert.match(t('site/src/config.ts'),/"managed-code-sandboxes", "agent-code-intelligence", "multi-repo-code-search", "mcp-testing-tools"/);
  assert.match(t('site/src/i18n/labels.ts'),/"agent-code-intelligence": \{ zh: "Agent 源码索引与语义导航", en: "Agent code indexing and semantic navigation" \}/);
  assert.match(t('site/public/categories/agent-code-intelligence.svg'),/viewBox="0 0 480 260"/);
 });
