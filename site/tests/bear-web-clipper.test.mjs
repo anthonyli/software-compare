@@ -5,5 +5,6 @@ test('Bear clipping has direct official evidence without stale unknown note',()=
  assert.deepEqual(p.features.web_clipper,{value:'yes'});
  assert(p.sources.includes('https://bear.app/faq/browser-extensions/'));
  assert.equal(p.features.sync.value,'paid');assert.equal(p.features.e2e_encrypt.value,'partial');
- assert.deepEqual(p.platforms,['macOS','iOS']);
+ assert.deepEqual(p.platforms,['macOS','iOS','Web']);
+ assert.match(p.free_tier_limits,/Web 是原生 Mac\/iPhone\/iPad 的付费浏览器伴侣/);
 });
