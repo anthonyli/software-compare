@@ -46,6 +46,14 @@ const SCROLLING_CAPTURE_QUERIES = new Set([
   'scrolling screenshot', 'scrolling screenshots', 'scrolling capture',
 ]);
 
+// Exact, verified compact email queries only. Preserve ordinary matches and
+// existing inclusion questions; alias the entire query, never drop modifiers.
+const COMPACT_MAIL_QUERIES = new Map([
+  ['gmail邮件客户端', 'gmail 邮件客户端'],
+  ['苹果邮件客户端', '苹果 邮件客户端'],
+  ['邮件api', '邮件 api'],
+]);
+
 // Only handle explicit inclusion questions, and only after normal search misses.
 function includedProductQuestion(normalized) {
   const chineseName = normalized.match(/^(?:这个\s*)?(.+?)\s*(?:这个\s*)?(?:有没有收录|有收录(?:吗|嘛|么|不)?|收录了(?:吗|嘛|么|不)?)\s*\??$/u)?.[1].trim() || '';
@@ -89,7 +97,11 @@ export function searchCatalog(index, query, limit = 12) {
   }).filter(Boolean).sort((a, b) => a.score - b.score || a.item.name.localeCompare(b.item.name, 'zh-CN'));
   if (ranked.length) return ranked.slice(0, limit).map(entry => entry.item);
   const name = includedProductQuestion(normalized);
-  if (!name) return [];
+  if (!name) {
+    const alias = COMPACT_MAIL_QUERIES.get(normalized);
+    // Each target contains a space and is not an alias key: one bounded retry.
+    return alias ? searchCatalog(index, alias, limit) : [];
+  }
   const exact = index.filter(entry => entry.id === name || entry.names.includes(name));
   if (exact.length === 1) return [exact[0].item].slice(0, limit);
   // A single product may have multiple category URLs. Preserve those rows,
