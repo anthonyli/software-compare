@@ -14,7 +14,7 @@ export const siteConfig = {
 
 /** 首页分组：slug 必须与数据里的品类 id 一致。 */
 export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
-  { id: "cloud", name: "云服务与开发基础设施", slugs: ["transactional-email", "domain-registration", "international-payments", "cross-border-transfers", "web-hosting", "cdn-edge-security", "cloud-sql-databases", "object-storage", "object-storage-clients", "backend-as-a-service", "uptime-monitoring", "log-management", "error-tracking", "database-migrations", "web-analytics"] },
+  { id: "cloud", name: "云服务与开发基础设施", slugs: ["transactional-email", "domain-registration", "authoritative-dns-hosting", "international-payments", "cross-border-transfers", "web-hosting", "cdn-edge-security", "cloud-sql-databases", "object-storage", "object-storage-clients", "backend-as-a-service", "uptime-monitoring", "log-management", "error-tracking", "database-migrations", "web-analytics"] },
   { id: "network", name: "网络工具", slugs: ["proxy-clients", "browsers", "network-packet-analyzers", "public-dns-resolvers", "self-hosted-dns", "http-debugging", "telegram-desktop-clients"] },
   { id: "lifestyle", name: "运动与户外", slugs: ["fitness-training", "habit-tracking-tools", "cycling-tools", "outdoor-navigation"] },
   { id: "ai", name: "AI 工具", slugs: ["ai-assistants", "ai-coding", "ai-agent-workbenches", "ai-image-workflows", "ai-memory", "personal-ai-assistants", "ai-agent-observability", "ai-api-gateways"] },
@@ -77,6 +77,7 @@ export const categoryMonograms: Record<string, string> = {
   "terminal-emulators": "窗",
   "desktop-virtual-machines": "虚",
   "local-container-environments": "容",
+  "authoritative-dns-hosting": "域",
   "self-hosted-dns": "解",
   "public-dns-resolvers": "析",
   "podcast-clients": "播",
@@ -227,6 +228,7 @@ export const categoryTints: Record<string, string> = {
   "terminal-emulators": "#EEEAF7",
   "desktop-virtual-machines": "#E7EFF2",
   "local-container-environments": "#E5EFF5",
+  "authoritative-dns-hosting": "#E9EDF5",
   "self-hosted-dns": "#E8EEE4",
   "public-dns-resolvers": "#E7EFF2",
   "podcast-clients": "#E8EDF4",
