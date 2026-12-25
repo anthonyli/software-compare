@@ -15,7 +15,7 @@ test('managed sandbox pricing distinguishes introductory credits, recurring cred
 test('managed sandbox facts have bilingual notes and remain grouped with local isolation',()=>{
  for(const s of [c.notes,...c.products.flatMap(p=>[p.summary,p.price_summary,p.free_tier_limits,p.latest_release_date_note,...p.prices.map(x=>x.note),...Object.values(p.features).map(x=>x.note)])]){assert.equal(typeof en[s],'string',s);assert(en[s].length>0);assert.doesNotMatch(en[s],/[\u4e00-\u9fff]/,s)}
  const t=p=>fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8');
- assert.match(t('site/src/config.ts'),/"agent-execution-sandboxes", "managed-code-sandboxes", "mcp-testing-tools"/);
+ assert.match(t('site/src/config.ts'),/"agent-execution-sandboxes", "managed-code-sandboxes", "agent-code-intelligence", "mcp-testing-tools"/);
  assert.match(t('site/src/i18n/labels.ts'),/"managed-code-sandboxes": \{ zh: "托管代码沙箱服务", en: "Managed code sandbox services" \}/);
  assert.match(t('site/public/categories/managed-code-sandboxes.svg'),/viewBox="0 0 480 260"/);
 });
