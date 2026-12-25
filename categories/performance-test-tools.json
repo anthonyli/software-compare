@@ -1,0 +1,426 @@
+{
+  "category_slug": "performance-test-tools",
+  "category_name_zh": "API 与 Web 性能测试",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "仅比较授权测试环境中的软件性能评估，不是生产站点流量攻击工具。HTTP 协议计时不同于真实浏览器渲染耗时；场景执行完成不代表断言或性能目标通过。先确定授权范围、合成数据、资源预算和停止条件；软件许可免费不包含计算、流量、第三方 API 或托管报告费用。",
+  "features": [
+    {
+      "key": "http",
+      "label": "HTTP / API 性能测试"
+    },
+    {
+      "key": "browser",
+      "label": "真实浏览器性能测试"
+    },
+    {
+      "key": "other_protocol",
+      "label": "其他协议或系统"
+    },
+    {
+      "key": "scenario",
+      "label": "脚本化测试场景"
+    },
+    {
+      "key": "visual",
+      "label": "可视化设计与录制"
+    },
+    {
+      "key": "distributed",
+      "label": "分布式执行"
+    },
+    {
+      "key": "report",
+      "label": "结果报告与实时指标"
+    },
+    {
+      "key": "ci",
+      "label": "断言、性能门禁与 CI"
+    },
+    {
+      "key": "local",
+      "label": "本地运行（不依赖托管）"
+    }
+  ],
+  "products": [
+    {
+      "id": "grafana-k6",
+      "name": "Grafana k6",
+      "official_url": "https://grafana.com/oss/k6/",
+      "github_url": "https://github.com/grafana/k6",
+      "license": "AGPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Go 引擎和 JavaScript/TypeScript 场景，支持协议与真实浏览器性能评估、性能门禁及可选云报告。",
+      "price_summary": "本地开源免费；Cloud Free 500 VUh/月，Pro $19/月加超额用量。",
+      "free_tier_limits": "本地开源 CLI 与自建 k6 Operator 免费，资源自备。k6 自带 JavaScript 运行时而非 Node.js，npm 包兼容性有限。真实浏览器 API 类似 Playwright，但不是完整 Playwright 测试运行器；k6 Studio 是独立可视化编写工具。CLI 默认每次运行匿名统计，v2.3 起含本地随机 ID，可设 K6_NO_USAGE_REPORT=true 关闭。Cloud Free 每月 500 VUh、14 天留存；Pro $19/月含 500 VUh，超额起价 $0.15/VUh、量折扣、30 天留存。新订阅 Fractional VUH v2，浏览器 VU 按协议 VU 的 10 倍计费，实际分钟、最低用量及折扣另按账单；本地运行但向 Cloud 流式报告仍计 VUh。企业年承诺起 $25,000。",
+      "prices": [
+        {
+          "plan": "本地开源版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自备计算及网络。"
+        },
+        {
+          "plan": "Cloud Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "500 VUh/月、14 天留存。"
+        },
+        {
+          "plan": "Cloud Pro",
+          "price": "19",
+          "currency": "USD",
+          "period": "month",
+          "note": "500 VUh/月内含，额外用量起 $0.15/VUh，浏览器计量不同。"
+        },
+        {
+          "plan": "Cloud Enterprise",
+          "price": "25000",
+          "currency": "USD",
+          "period": "year",
+          "note": "最低年度承诺，实际价格按合同。"
+        }
+      ],
+      "features": {
+        "http": {
+          "value": "yes",
+          "note": "内置 HTTP/HTTPS。"
+        },
+        "browser": {
+          "value": "yes",
+          "note": "真实 Chromium 与页面性能指标，不等于原版 Playwright。"
+        },
+        "other_protocol": {
+          "value": "yes",
+          "note": "内置 WebSocket 与 gRPC；更多协议需扩展。"
+        },
+        "scenario": {
+          "value": "yes",
+          "note": "JavaScript/TypeScript，独立运行时。到达率执行器目标是迭代启动率；dropped_iterations 计未启动迭代，非 HTTP 错误。"
+        },
+        "visual": {
+          "value": "partial",
+          "note": "另有开源 k6 Studio 图形编写及录制。"
+        },
+        "distributed": {
+          "value": "yes",
+          "note": "自建 Kubernetes Operator；托管服务另计。"
+        },
+        "report": {
+          "value": "yes",
+          "note": "本地 Web dashboard/HTML 报告，云报告另计。"
+        },
+        "ci": {
+          "value": "yes",
+          "note": "性能 thresholds 与 CI 集成。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "开源本地 CLI；云输出及匿名统计单独控制。"
+        }
+      },
+      "sources": [
+        "https://github.com/grafana/k6/blob/v2.4.0/LICENSE.md",
+        "https://github.com/grafana/k6/blob/v2.4.0/README.md",
+        "https://github.com/grafana/k6/releases/tag/v2.4.0",
+        "https://grafana.com/docs/k6/latest/using-k6/protocols/",
+        "https://grafana.com/docs/k6/latest/using-k6/javascript-typescript-compatibility-mode/",
+        "https://grafana.com/docs/k6/latest/results-output/web-dashboard/",
+        "https://grafana.com/docs/k6/latest/set-up/set-up-distributed-k6/",
+        "https://grafana.com/docs/k6/latest/set-up/usage-collection/",
+        "https://grafana.com/products/cloud/performance-load-testing-k6/",
+        "https://grafana.com/docs/grafana-cloud/platform/pricing-and-usage/performance-testing/",
+        "https://grafana.com/oss/k6/",
+        "https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/",
+        "https://grafana.com/docs/k6/latest/using-k6/metrics/reference/"
+      ],
+      "github_stars": 32620,
+      "latest_release": "2.4.0",
+      "latest_release_date": "2026-11-12 21:27",
+      "latest_release_date_note": "GitHub 官方 Release 发布时间转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "apache-jmeter",
+      "name": "Apache JMeter",
+      "official_url": "https://jmeter.apache.org/",
+      "github_url": "https://github.com/apache/jmeter",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "成熟的 Java 协议级性能测试工具，带可视化测试计划、采样器、报表和分布式执行。",
+      "price_summary": "开源本地版免费，计算与网络资源自备。",
+      "free_tier_limits": "官方当前稳定下载 5.6.3，Java 8+ 运行、推荐 Java 17+，构建源码需 Java 17。图形 IDE 用于设计和调试，实际性能测量官方建议 CLI 模式；JMeter 不是浏览器，不执行 HTML 中 JavaScript，也不测真实页面渲染。HTTP、SOAP、FTP、JDBC、LDAP、JMS、SMTP/POP3/IMAP、TCP 等协议原生支持。分布式支持多节点但需维护一致的 JMeter/Java 版本及受控测试网络。提供断言与报告，CI 需按测试结果/指标决定是否失败，不能只看进程执行完成。",
+      "prices": [
+        {
+          "plan": "开源版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费；自备测试环境。"
+        }
+      ],
+      "features": {
+        "http": {
+          "value": "yes",
+          "note": "HTTP/HTTPS 与 SOAP/REST。"
+        },
+        "browser": {
+          "value": "no",
+          "note": "协议级请求，不执行网页 JavaScript 或渲染。"
+        },
+        "other_protocol": {
+          "value": "yes",
+          "note": "JDBC、JMS、FTP、LDAP、邮件、TCP 等。"
+        },
+        "scenario": {
+          "value": "yes",
+          "note": "测试计划、控制器及 JSR223/Groovy。Constant Throughput Timer 目标是每分钟样本数，实际可能较低。"
+        },
+        "visual": {
+          "value": "yes",
+          "note": "原生图形测试计划和录制；实际测试用 CLI。"
+        },
+        "distributed": {
+          "value": "yes",
+          "note": "自建控制器与工作节点。"
+        },
+        "report": {
+          "value": "yes",
+          "note": "动态 HTML、CSV/XML 结果与离线分析。"
+        },
+        "ci": {
+          "value": "partial",
+          "note": "断言和第三方 CI 集成，需检查报告指标。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "Apache-2.0 本地 Java 应用。"
+        }
+      },
+      "sources": [
+        "https://github.com/apache/jmeter/blob/rel/v5.6.3/LICENSE",
+        "https://github.com/apache/jmeter/releases/tag/rel/v5.6.3",
+        "https://jmeter.apache.org/",
+        "https://jmeter.apache.org/changes.html",
+        "https://jmeter.apache.org/download_jmeter.cgi",
+        "https://jmeter.apache.org/usermanual/get-started.html",
+        "https://jmeter.apache.org/usermanual/component_reference.html",
+        "https://jmeter.apache.org/usermanual/jmeter_distributed_testing_step_by_step.html",
+        "https://jmeter.apache.org/usermanual/component_reference.html#Constant_Throughput_Timer"
+      ],
+      "github_stars": 9637,
+      "latest_release": "5.6.3",
+      "latest_release_date": "2024-01-09 16:29",
+      "latest_release_date_note": "GitHub 官方 Release 发布时间转北京时间。",
+      "maintenance_status": "未评估",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "locust",
+      "name": "Locust",
+      "official_url": "https://locust.io/",
+      "github_url": "https://github.com/locustio/locust",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "使用 Python 编写可复用测试场景，提供本地实时 Web 统计与分布式执行。",
+      "price_summary": "开源本地版免费，计算与网络资源自备。",
+      "free_tier_limits": "2.48.0 需 Python 3.11+。内置 HTTP/HTTPS；其他协议通过 Python 客户端及社区扩展，需要核验 gevent 兼容性，部分阻塞的 C 扩展可能阻塞整个进程。真实浏览器需要外部 Selenium/Playwright 等插件，不是核心能力。网页实时统计、无 UI 模式、CSV 导出、分布式主控与工作节点皆为开源；依赖 fork 的多进程便利选项不适用 Windows，但 Windows 可运行普通客户端。失败样本退出与自定义质量条件可用于 CI；第三方云服务的当前可购买计划未获证实，比较范围仅为本地 MIT 版。",
+      "prices": [
+        {
+          "plan": "开源版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费；自备测试环境。"
+        }
+      ],
+      "features": {
+        "http": {
+          "value": "yes",
+          "note": "核心 HttpUser 支持 HTTP(S)。"
+        },
+        "browser": {
+          "value": "partial",
+          "note": "需外部 Selenium/Playwright 等插件。"
+        },
+        "other_protocol": {
+          "value": "partial",
+          "note": "自定义 Python 客户端，非所有协议原生。"
+        },
+        "scenario": {
+          "value": "yes",
+          "note": "普通 Python 代码，场景可版本管理。constant_throughput 控制每用户任务运行节奏，不是全局 HTTP RPS。"
+        },
+        "visual": {
+          "value": "no",
+          "note": "网页控制与图表不等于图形场景编排或录制。"
+        },
+        "distributed": {
+          "value": "yes",
+          "note": "自建控制端/工作端。"
+        },
+        "report": {
+          "value": "yes",
+          "note": "实时 Web 统计、CSV 导出。"
+        },
+        "ci": {
+          "value": "yes",
+          "note": "无界面模式、失败退出及自定义质量判定。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "本地 MIT 包，无需托管订阅。"
+        }
+      },
+      "sources": [
+        "https://github.com/locustio/locust/blob/2.48.0/LICENSE",
+        "https://github.com/locustio/locust/blob/2.48.0/pyproject.toml",
+        "https://github.com/locustio/locust/blob/2.48.0/README.md",
+        "https://github.com/locustio/locust/blob/2.48.0/docs/testing-other-systems.rst",
+        "https://github.com/locustio/locust/blob/2.48.0/docs/running-distributed.rst",
+        "https://github.com/locustio/locust/blob/2.48.0/docs/configuration.rst",
+        "https://github.com/locustio/locust/releases/tag/2.48.0",
+        "https://docs.locust.io/en/stable/what-is-locust.html",
+        "https://docs.locust.io/en/2.43.4/running-without-web-ui.html",
+        "https://docs.locust.io/en/stable/api.html#locust.wait_time.constant_throughput"
+      ],
+      "github_stars": 28372,
+      "latest_release": "2.48.0",
+      "latest_release_date": "2026-12-02 18:58",
+      "latest_release_date_note": "GitHub 官方 Release 发布时间转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "artillery",
+      "name": "Artillery",
+      "official_url": "https://www.artillery.io/",
+      "github_url": "https://github.com/artilleryio/artillery",
+      "license": "MPL-2.0 (core); BSL-1.1 (Azure modules)",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Node.js 脚本和 Playwright 浏览器性能测试，支持本地及自有云资源，可选托管报告。",
+      "price_summary": "本地开源核心免费；Cloud Free 30 报告/月；Team $199/月，Business $499/月；Azure 商业许可及云费另计。",
+      "free_tier_limits": "2.0.34 需 Node.js >=22.18.0。核心大部分为 MPL-2.0，Azure 相关模块 BSL-1.1，免费限评估/非生产，当前商业或生产用途需商业许可，且许可不允许对第三方托管/嵌入，按版本四年后转 MPL。AWS/Azure 运行消耗自有云资源，费用另计。Artillery Cloud Free 表列 30 报告/月、1 个月留存、2 成员、每次 5 工作端/30 分钟、25 E2E 用例/报告；Team $199/月、1000 报告/月、6 月留存；Business $499/月、2500 报告/月、18 月留存。年订 20% 折扣，具体付款金额未验；报告配额含提前停止和删除的报告，不把云计划配额直接当本地开源引擎限制。默认退出 0 只代表场景完成，网络/HTTP 错误需用 ensure 明确检查。匿名 CLI 统计可用 ARTILLERY_DISABLE_TELEMETRY=true 关闭，Cloud 报告另须启用。",
+      "prices": [
+        {
+          "plan": "本地核心",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MPL 核心，不包含受限 Azure 模块商业权益。"
+        },
+        {
+          "plan": "Cloud Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "30 报告/月，1 月留存。"
+        },
+        {
+          "plan": "Cloud Team",
+          "price": "199",
+          "currency": "USD",
+          "period": "month",
+          "note": "1000 报告/月，6 月留存。"
+        },
+        {
+          "plan": "Cloud Business",
+          "price": "499",
+          "currency": "USD",
+          "period": "month",
+          "note": "2500 报告/月，18 月留存。"
+        }
+      ],
+      "features": {
+        "http": {
+          "value": "yes",
+          "note": "HTTP 引擎支持 API 测试。"
+        },
+        "browser": {
+          "value": "yes",
+          "note": "真实 Playwright 浏览器引擎，非所有 Test Runner 功能。"
+        },
+        "other_protocol": {
+          "value": "yes",
+          "note": "WebSocket 与 Socket.IO 引擎，可扩展。"
+        },
+        "scenario": {
+          "value": "yes",
+          "note": "YAML、JavaScript、TypeScript。arrivalRate 计每秒新虚拟用户，单个用户可能执行多步，不等于实测 HTTP RPS。"
+        },
+        "visual": {
+          "value": "unknown",
+          "note": "未核实核心图形设计与录制；报告页面不算。"
+        },
+        "distributed": {
+          "value": "partial",
+          "note": "自有 AWS/Azure，云费与 Azure 商业许可另行。"
+        },
+        "report": {
+          "value": "yes",
+          "note": "CLI JSON、托管报告及可选监控集成。"
+        },
+        "ci": {
+          "value": "yes",
+          "note": "ensure 指标门禁；默认退出码不表示请求无错误。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "MPL 核心本地运行，云报告/统计可独立控制。"
+        }
+      },
+      "sources": [
+        "https://github.com/artilleryio/artillery/blob/artillery-2.0.34/README.md",
+        "https://github.com/artilleryio/artillery/blob/artillery-2.0.34/LICENSE.txt",
+        "https://github.com/artilleryio/artillery/blob/artillery-2.0.34/LICENSE-BSL.txt",
+        "https://github.com/artilleryio/artillery/blob/artillery-2.0.34/packages/artillery/package.json",
+        "https://github.com/artilleryio/artillery/releases/tag/artillery-2.0.34",
+        "https://www.artillery.io/pricing",
+        "https://www.artillery.io/docs/get-started/get-artillery",
+        "https://www.artillery.io/docs/reference/engines",
+        "https://www.artillery.io/docs/playwright",
+        "https://www.artillery.io/docs/reference/cli/exit-codes",
+        "https://www.artillery.io/docs/reference/extensions/ensure",
+        "https://www.artillery.io/docs/resources/telemetry",
+        "https://www.artillery.io/docs/get-started/core-concepts"
+      ],
+      "github_stars": 9138,
+      "latest_release": "2.0.34",
+      "latest_release_date": "2026-08-14 21:20",
+      "latest_release_date_note": "GitHub 官方 Release 发布时间转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
