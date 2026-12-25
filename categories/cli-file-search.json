@@ -1,0 +1,486 @@
+{
+  "category_slug": "cli-file-search",
+  "category_name_zh": "命令行文件与文本搜索",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "区分按文件名查找、文本匹配和基于语法树的代码结构检索。默认忽略规则不同；隐藏文件、二进制、符号链接、网络挂载及压缩档案可能扩大检索范围。限定授权目录，检查敏感路径及输出，实际修改前确认补丁。性能取决于磁盘、文件量、编码、模式与配置，不以单一数字排名。",
+  "features": [
+    {
+      "key": "names",
+      "label": "文件名与路径查找"
+    },
+    {
+      "key": "text",
+      "label": "文件内容检索"
+    },
+    {
+      "key": "syntax",
+      "label": "语法树结构搜索"
+    },
+    {
+      "key": "patterns",
+      "label": "正则、布尔与模糊条件"
+    },
+    {
+      "key": "ignore",
+      "label": "忽略规则与范围"
+    },
+    {
+      "key": "archives",
+      "label": "压缩文件与归档"
+    },
+    {
+      "key": "documents",
+      "label": "文档内容提取"
+    },
+    {
+      "key": "output",
+      "label": "机器可读输出"
+    },
+    {
+      "key": "interactive",
+      "label": "交互搜索或审核"
+    },
+    {
+      "key": "rewrite",
+      "label": "实际文件改写"
+    },
+    {
+      "key": "privacy",
+      "label": "本地运行与权限"
+    }
+  ],
+  "products": [
+    {
+      "id": "ripgrep",
+      "name": "ripgrep",
+      "official_url": "https://github.com/BurntSushi/ripgrep",
+      "github_url": "https://github.com/BurntSushi/ripgrep",
+      "license": "Unlicense OR MIT",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "递归源码与文本正则检索工具 rg，默认遵循项目忽略规则。",
+      "price_summary": "Unlicense 或 MIT 双授权，免费开源。",
+      "free_tier_limits": "16.0.0 稳定版，Linux/macOS/Windows 原生发行。以文本内容检索为核心，默认跳过隐藏和二进制文件以及 .gitignore/.ignore/.rgignore，文件类型/路径 glob、编码及多行检索可配置。默认 Rust regex 支持 Unicode，但不支持回溯引用和环视；可选 PCRE2 依构建。可列出候选文件，非专用文件名搜索器。压缩输入需启用对应选项和解压工具；PDF 等内容可通过外部预处理提取，不等于内置 PDF 阅读器。JSON 流式输出和标准输出可用于编辑器/脚本；--replace 只修改输出，不改写源文件。未经授权不要扩大至隐藏文件、符号链接或敏感目录。",
+      "prices": [
+        {
+          "plan": "ripgrep",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源本地命令行工具；外部助手独立。"
+        }
+      ],
+      "features": {
+        "names": {
+          "value": "partial",
+          "note": "可按 glob 列候选文件；专注内容搜索。"
+        },
+        "text": {
+          "value": "yes",
+          "note": "递归文本、行/多行及编码。"
+        },
+        "syntax": {
+          "value": "no",
+          "note": "普通文本正则，不解析 AST。"
+        },
+        "patterns": {
+          "value": "yes",
+          "note": "Unicode 正则，可选 PCRE2；非天然模糊索引。"
+        },
+        "ignore": {
+          "value": "yes",
+          "note": "默认忽略隐藏、二进制及项目忽略规则。"
+        },
+        "archives": {
+          "value": "partial",
+          "note": "压缩输入依解压工具，非通用嵌套归档。"
+        },
+        "documents": {
+          "value": "partial",
+          "note": "可配置外部预处理器（如 PDF 文本工具）。"
+        },
+        "output": {
+          "value": "yes",
+          "note": "流式 JSON 及文本输出。"
+        },
+        "interactive": {
+          "value": "partial",
+          "note": "可接编辑器/外部选取器，CLI 本身非 TUI。"
+        },
+        "rewrite": {
+          "value": "no",
+          "note": "--replace 仅替换输出。"
+        },
+        "privacy": {
+          "value": "yes",
+          "note": "本地范围，外部预处理权限需检查。"
+        }
+      },
+      "sources": [
+        "https://github.com/BurntSushi/ripgrep/releases/tag/16.0.0",
+        "https://github.com/BurntSushi/ripgrep/blob/16.0.0/README.md",
+        "https://github.com/BurntSushi/ripgrep/blob/16.0.0/GUIDE.md",
+        "https://github.com/BurntSushi/ripgrep/blob/16.0.0/Cargo.toml"
+      ],
+      "github_stars": 71221,
+      "latest_release": "16.0.0",
+      "latest_release_date": "2026-11-23 06:59",
+      "latest_release_date_note": "GitHub 发布 2026-11-22T22:59:48Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "fd",
+      "name": "fd",
+      "official_url": "https://github.com/sharkdp/fd",
+      "github_url": "https://github.com/sharkdp/fd",
+      "license": "MIT OR Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "并行文件系统条目查找器，文件名、路径、类型和过滤条件。",
+      "price_summary": "MIT 或 Apache-2.0 双授权，免费开源。",
+      "free_tier_limits": "v10.5.2。Linux/macOS/Windows 原生；命令 fd，部分发行版命名 fdfind。搜索文件名和目录项，可选完整路径，正则或 glob、smart case、扩展名/类型/大小/时间等过滤。默认不显示隐藏文件并遵循 Git 等忽略规则，可配置 .fdignore；符号链接遍历和忽略行为依选项。没有内置文件内容检索，常与 ripgrep、fzf 配合。支持 NUL 分隔的文件路径输出与按条/批量调用外部命令；外部命令可能改动或删除文件，使用前先检查匹配结果并限定目录。",
+      "prices": [
+        {
+          "plan": "fd",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源本地命令行工具；外部助手独立。"
+        }
+      ],
+      "features": {
+        "names": {
+          "value": "yes",
+          "note": "文件名或完整路径、目录项过滤。"
+        },
+        "text": {
+          "value": "no",
+          "note": "不直接检索文件内容。"
+        },
+        "syntax": {
+          "value": "no",
+          "note": "文件系统名称查找。"
+        },
+        "patterns": {
+          "value": "yes",
+          "note": "正则、glob、smart case，非内容布尔引擎。"
+        },
+        "ignore": {
+          "value": "yes",
+          "note": "默认隐藏/Git ignore，可配 .fdignore。"
+        },
+        "archives": {
+          "value": "no",
+          "note": "不检索压缩包内部文件。"
+        },
+        "documents": {
+          "value": "no",
+          "note": "不提取文档正文。"
+        },
+        "output": {
+          "value": "partial",
+          "note": "路径及 NUL 分隔，非结构化 JSON 结果。"
+        },
+        "interactive": {
+          "value": "partial",
+          "note": "可配合 fzf 等选择器。"
+        },
+        "rewrite": {
+          "value": "partial",
+          "note": "自身查找；外部命令可改文件。"
+        },
+        "privacy": {
+          "value": "yes",
+          "note": "本地文件范围，执行外部命令需谨慎。"
+        }
+      },
+      "sources": [
+        "https://github.com/sharkdp/fd/releases/tag/v10.5.2",
+        "https://github.com/sharkdp/fd/blob/v10.5.2/README.md",
+        "https://github.com/sharkdp/fd/blob/v10.5.2/Cargo.toml",
+        "https://github.com/sharkdp/fd/blob/v10.5.2/doc/fd.1"
+      ],
+      "github_stars": 45576,
+      "latest_release": "10.5.2",
+      "latest_release_date": "2026-11-07 15:23",
+      "latest_release_date_note": "GitHub 发布 2026-11-07T07:23:35Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "ugrep",
+      "name": "ugrep",
+      "official_url": "https://ugrep.com/",
+      "github_url": "https://github.com/Genivia/ugrep",
+      "license": "BSD-3-Clause",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "BSD",
+        "Android (Termux)"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "功能丰富的 grep 替代品，布尔/模糊查询、TUI、归档与格式化输出。",
+      "price_summary": "BSD-3-Clause 免费开源；文档过滤助手独立。",
+      "free_tier_limits": "v7.8.5。Linux/macOS/Windows/BSD、Android Termux，官方 Windows x64 ZIP。ug 可读取本地或用户目录 .ugrep 配置，ugrep 本身不使用默认配置，未指定目标时递归当前目录、显式目录需按选项递归。忽略 Git 文件规则、二进制及隐藏范围依配置，不等同于 ripgrep 默认。Unicode 扩展正则、PCRE 模式、布尔 AND/OR/NOT、模糊匹配和交互查询；可选搜索嵌套 ZIP/7z/tar 等归档、gzip/xz 等压缩格式，具体依构建。ug+/ugrep+ 通过过滤器搜索 PDF 等文档与图像元数据，不是所有格式都内置解码。支持 JSON/XML/CSV、自定义格式与可选文件索引器；索引文件/外部命令和搜索输出由用户保护。",
+      "prices": [
+        {
+          "plan": "ugrep",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源本地命令行工具；外部助手独立。"
+        }
+      ],
+      "features": {
+        "names": {
+          "value": "partial",
+          "note": "按文件名 glob 限定、列匹配文件。"
+        },
+        "text": {
+          "value": "yes",
+          "note": "文本、多行、Unicode 及二进制内容选项。"
+        },
+        "syntax": {
+          "value": "no",
+          "note": "文本检索非 AST。"
+        },
+        "patterns": {
+          "value": "yes",
+          "note": "正则、Boolean、Fuzzy。"
+        },
+        "ignore": {
+          "value": "yes",
+          "note": "忽略与递归可配置，ug/ugrep 默认不同。"
+        },
+        "archives": {
+          "value": "yes",
+          "note": "可选嵌套归档/压缩搜索，依构建。"
+        },
+        "documents": {
+          "value": "partial",
+          "note": "ug+ 文档外部过滤助手。"
+        },
+        "output": {
+          "value": "yes",
+          "note": "JSON/XML/CSV 与自定义格式。"
+        },
+        "interactive": {
+          "value": "yes",
+          "note": "内置增量 TUI 查询。"
+        },
+        "rewrite": {
+          "value": "no",
+          "note": "搜索与格式化输出，不直接改写源文档。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地查询与可选索引/外部过滤器。"
+        }
+      },
+      "sources": [
+        "https://github.com/Genivia/ugrep/releases/tag/v7.8.5",
+        "https://github.com/Genivia/ugrep/blob/v7.8.5/README.md",
+        "https://github.com/Genivia/ugrep/blob/v7.8.5/LICENSE.txt",
+        "https://ugrep.com/"
+      ],
+      "github_stars": 3352,
+      "latest_release": "7.8.5",
+      "latest_release_date": "2026-09-15 19:46",
+      "latest_release_date_note": "GitHub 发布 2026-09-15T11:46:12Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "the-silver-searcher",
+      "name": "The Silver Searcher",
+      "official_url": "https://geoff.greer.fm/ag/",
+      "github_url": "https://github.com/ggreer/the_silver_searcher",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "BSD",
+        "Windows (community builds)"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "经典命令行源码检索工具 ag，文本正则和项目忽略规则。",
+      "price_summary": "Apache-2.0 免费开源；官方源包与社区 Windows 构建独立。",
+      "free_tier_limits": "官方签名源包最新 2.2.0，GitHub tag 对应 2018 年 8 月 7 日提交；无可核实精确发布时刻，仓库最近仍有提交但稳定版更新低频。Linux/macOS/BSD 为官方文档平台，Windows 可自行构建或使用独立社区 Win32 包，非官方最新原生发行。PCRE 正则及编译依赖决定 JIT，默认尊重 .gitignore/.hgignore/.ignore，隐藏、二进制、遍历范围依选项。支持文件名筛选、文本上下文、gz/xz 压缩输入、Vim/AckMate 格式输出，不是通用文档提取/语法树分析或批量改写工具。",
+      "prices": [
+        {
+          "plan": "The Silver Searcher",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源本地命令行工具；外部助手独立。"
+        }
+      ],
+      "features": {
+        "names": {
+          "value": "partial",
+          "note": "文件名正则过滤及查找。"
+        },
+        "text": {
+          "value": "yes",
+          "note": "递归源码和文本检索。"
+        },
+        "syntax": {
+          "value": "no",
+          "note": "非 AST。"
+        },
+        "patterns": {
+          "value": "yes",
+          "note": "PCRE 正则，JIT 依构建。"
+        },
+        "ignore": {
+          "value": "yes",
+          "note": ".gitignore/.hgignore/.ignore 及隐藏规则。"
+        },
+        "archives": {
+          "value": "partial",
+          "note": "官方手册列 gz/xz，非嵌套归档。"
+        },
+        "documents": {
+          "value": "no",
+          "note": "非通用文档提取。"
+        },
+        "output": {
+          "value": "partial",
+          "note": "Vim/AckMate 结果格式，非已核实 JSON。"
+        },
+        "interactive": {
+          "value": "partial",
+          "note": "编辑器插件，非内置 TUI。"
+        },
+        "rewrite": {
+          "value": "no",
+          "note": "搜索不改源文件。"
+        },
+        "privacy": {
+          "value": "yes",
+          "note": "本地检索范围与输出由用户控制。"
+        }
+      },
+      "sources": [
+        "https://geoff.greer.fm/ag/",
+        "https://github.com/ggreer/the_silver_searcher/blob/2.2.0/README.md",
+        "https://github.com/ggreer/the_silver_searcher/blob/2.2.0/doc/ag.1.md",
+        "https://github.com/ggreer/the_silver_searcher/commit/520ff29c528503668020c8cbedb5b03bccf4c7e0",
+        "https://github.com/k-takata/the_silver_searcher-win32"
+      ],
+      "github_stars": 27137,
+      "latest_release": "2.2.0",
+      "latest_release_date": "2018-08-07",
+      "latest_release_date_note": "官网最新源包；对应 tag 提交日 2018-08-07，确切发布时刻未核实。",
+      "maintenance_status": "低频维护",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "ast-grep",
+      "name": "ast-grep",
+      "official_url": "https://ast-grep.github.io/",
+      "github_url": "https://github.com/ast-grep/ast-grep",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "基于 Tree-sitter 语法树的跨语言结构搜索、规则检查与可审查改写。",
+      "price_summary": "MIT 免费开源，本地 CLI、规则和语言绑定。",
+      "free_tier_limits": "0.51.4。Linux/macOS/Windows 原生；ast-grep/sg 使用 Tree-sitter 将指定语言代码解析成语法树，代码模式匹配节点、元变量和 YAML 规则，可检查多种语言。不是一般内容 grep、完整语义/类型分析或跨项目编译器。按语言、路径 glob 与忽略范围检索，支持 JSON 数组或流式输出、规则 lint/test、编辑器及程序接口，也可从标准输入读代码。改写预览与实际写入区别：交互审核可以选择接受/跳过，显式 update-all 会直接接受修改；先限定目录、审查补丁及运行真实项目测试。默认本地分析，不需要上传源码，插件/外部命令另行考虑。",
+      "prices": [
+        {
+          "plan": "ast-grep",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源本地命令行工具；外部助手独立。"
+        }
+      ],
+      "features": {
+        "names": {
+          "value": "partial",
+          "note": "语言及路径 glob 限定，不是通用文件名搜索。"
+        },
+        "text": {
+          "value": "partial",
+          "note": "解析支持语言代码，不是普通文本全文检索。"
+        },
+        "syntax": {
+          "value": "yes",
+          "note": "Tree-sitter AST 匹配；不保证类型语义。"
+        },
+        "patterns": {
+          "value": "partial",
+          "note": "元变量、规则、正则约束，非通用模糊搜索。"
+        },
+        "ignore": {
+          "value": "yes",
+          "note": "忽略及路径/语言范围。"
+        },
+        "archives": {
+          "value": "no",
+          "note": "不直接遍历归档内容。"
+        },
+        "documents": {
+          "value": "no",
+          "note": "非通用文档提取。"
+        },
+        "output": {
+          "value": "yes",
+          "note": "JSON 数组、流式、诊断格式。"
+        },
+        "interactive": {
+          "value": "yes",
+          "note": "交互代码改写审核。"
+        },
+        "rewrite": {
+          "value": "yes",
+          "note": "明确接受或 update-all 写入，需审核。"
+        },
+        "privacy": {
+          "value": "yes",
+          "note": "本地语法分析，实际改写要限定范围。"
+        }
+      },
+      "sources": [
+        "https://github.com/ast-grep/ast-grep/releases/tag/0.51.4",
+        "https://github.com/ast-grep/ast-grep/blob/0.51.4/README.md",
+        "https://ast-grep.github.io/guide/introduction",
+        "https://ast-grep.github.io/reference/cli/run",
+        "https://ast-grep.github.io/guide/rewrite-code",
+        "https://ast-grep.github.io/guide/tools/json"
+      ],
+      "github_stars": 17197,
+      "latest_release": "0.51.4",
+      "latest_release_date": "2026-12-13 05:32",
+      "latest_release_date_note": "GitHub 发布 2026-12-12T21:32:46Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
