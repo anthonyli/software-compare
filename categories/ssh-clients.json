@@ -1,0 +1,512 @@
+{
+  "category_slug": "ssh-clients",
+  "category_name_zh": "SSH 客户端与连接管理",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较有权访问自有或组织服务器的用户所用 SSH 客户端和连接管理器，区别于本地终端渲染器和远程桌面控制工具。主机身份、证书、凭据库、跨设备同步、远程执行和 Agent 权限为独立能力；支持远程连接不等于提供服务器、VPN 或自动获得访问权。",
+  "features": [
+    {
+      "key": "ssh_sessions",
+      "label": "SSH 与连接会话"
+    },
+    {
+      "key": "host_management",
+      "label": "主机、标签与配置管理"
+    },
+    {
+      "key": "sftp_transfer",
+      "label": "SFTP/SCP 文件传输"
+    },
+    {
+      "key": "tunnels_jump",
+      "label": "跳板与端口转发"
+    },
+    {
+      "key": "key_credentials",
+      "label": "密钥与凭据管理"
+    },
+    {
+      "key": "logs_automation",
+      "label": "日志与自动化"
+    },
+    {
+      "key": "sync_collaboration",
+      "label": "跨设备同步与团队协作"
+    },
+    {
+      "key": "agent_api",
+      "label": "AI、CLI 与 API/MCP"
+    },
+    {
+      "key": "other_protocols",
+      "label": "其他远程协议"
+    }
+  ],
+  "products": [
+    {
+      "id": "termius",
+      "name": "Termius",
+      "official_url": "https://termius.com/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "iOS",
+        "iPadOS",
+        "Android"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "现代多平台 SSH/SFTP 客户端，免费管理本机主机与密钥，付费同步已加密凭据与团队协作。",
+      "price_summary": "Starter 免费且可商用；Pro US$120/年，Team US$240/席/年，Business US$360/席/年，Enterprise 询价。",
+      "free_tier_limits": "2026-12-25 官网年付价格，分别月折 $10/$20/$30；月付实际价和试用天数未核实。Windows 官方 FAQ：首次打开提示创建免费账号并提供 Pro 试用，可退出账号在本机使用，无卡试用不会转付费；若填写付款信息或使用不同渠道，遵循对应条款。Starter 支持本地 Vault、SSH/SFTP/Mosh/Telnet、端口转发和跳板、AI 自动补全，Windows x86/x64，无原生 ARM64。Pro 含个人云 Vault、跨端同步、会话日志及 Snippets 自动化；Team 一个共享库、实时协作与共享日志；Business 多库、细粒度权限，SAML 作为可选项；Enterprise 定制。云 Vault 采用客户端派生密钥加密，厂商称本地缓存加密，密钥和主密码不上传明文；此处仅指 Vault，AI 服务列有第三方模型处理商，精确保留期未核实。REST API Bridge 可创建/删除主机及创建分组，实际订阅层级需核实，并非通用 MCP 或任意终端执行接口。iOS 美国商店免费下载安装含内购，8.3.0 需 iOS 17+，此版本仅手机端。",
+      "prices": [
+        {
+          "plan": "Starter",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "可商用，本地 Vault，不需绑卡。"
+        },
+        {
+          "plan": "Pro 年付",
+          "price": "120",
+          "currency": "USD",
+          "period": "year",
+          "note": "个人；跨端同步与日志。"
+        },
+        {
+          "plan": "Team 年付",
+          "price": "240",
+          "currency": "USD",
+          "period": "year",
+          "note": "每席，共享一个团队 Vault。"
+        },
+        {
+          "plan": "Business 年付",
+          "price": "360",
+          "currency": "USD",
+          "period": "year",
+          "note": "每席，多 Vault 与细粒度权限。"
+        }
+      ],
+      "features": {
+        "ssh_sessions": {
+          "value": "yes",
+          "note": "SSH/Mosh/Telnet 等，多端会话。"
+        },
+        "host_management": {
+          "value": "yes",
+          "note": "主机分组、标签、多标签与分屏。"
+        },
+        "sftp_transfer": {
+          "value": "yes",
+          "note": "Starter 含图形 SFTP。"
+        },
+        "tunnels_jump": {
+          "value": "yes",
+          "note": "Starter 支持跳板与端口转发。"
+        },
+        "key_credentials": {
+          "value": "yes",
+          "note": "本地加密库、密钥、证书与客户端支持的生物认证。"
+        },
+        "logs_automation": {
+          "value": "paid",
+          "note": "会话日志及 Snippets 自动化 Pro 起。"
+        },
+        "sync_collaboration": {
+          "value": "paid",
+          "note": "Pro 云同步、Team 单共享库、Business 多库。"
+        },
+        "agent_api": {
+          "value": "partial",
+          "note": "免费 AI autocomplete，REST API Bridge 管理主机，适用档位未核实；官方 MCP 未核实。"
+        },
+        "other_protocols": {
+          "value": "partial",
+          "note": "Mosh、Telnet、Serial（按平台），不支持 RDP/VNC/X11。"
+        }
+      },
+      "sources": [
+        "https://termius.com/pricing",
+        "https://termius.com/free-ssh-client-for-windows",
+        "https://termius.com/free-ssh-client-for-iphone",
+        "https://termius.com/security",
+        "https://termius.com/vault",
+        "https://security.termius.com/subprocessors",
+        "https://termius.com/api-docs/",
+        "https://termius.com/terms-of-use",
+        "https://apps.apple.com/us/app/termius-modern-ssh-client/id549039908",
+        "https://itunes.apple.com/lookup?id=549039908&country=us"
+      ],
+      "github_stars": null,
+      "latest_release": "8.3.0 (iOS)",
+      "latest_release_date": "2026-12-17 05:03",
+      "latest_release_date_note": "美国 App Store 发布时间转北京时间，仅 iOS，并非所有桌面版本。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "electerm",
+      "name": "electerm",
+      "official_url": "https://electerm.org/",
+      "github_url": "https://github.com/electerm/electerm",
+      "license": "MIT (source)",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "开源多协议终端、文件管理与远程连接工具，有本地 MCP 和可配置权限的 AI Agent，支持独立自托管网页版本。",
+      "price_summary": "MIT 客户端免费；自托管资源、第三方 AI API 另计，开发者免费 AI 服务有限额。",
+      "free_tier_limits": "Desktop v6.8.6（2026-12-22），Android/HarmonyOS/iOS 独立项目；美国 iOS 商店免费下载 v6.8.6，iOS15+，iOS 源码文档注明不支持本机终端或串口，分发 EULA 与 MIT 源码许可区分。网页托管版需 GitHub 登录，连接发起自服务端；electerm-web 自托管单人版从自有后端发起，非本机接入。同步可用 GitHub/Gitee secret gist、WebDAV、自建或 electerm cloud；可选加密密码只保护书签和配置文件，快捷命令等可能为可读文本；下载替换所选数据，外部密钥文件路径不会复制原文件。开发者 AI 服务复用有限免费额度、不保证连续可用；第三方 OpenAI Chat/Responses、Anthropic Messages 或本地兼容模型由用户授权，远程模型可能记录输入。Agent 最多150工具步骤，默认手动批准行动，但普通读取及部分只读命令无需确认；自动模式可执行、批量删除书签仍确认、最多200个精确单行命令许可仅本机保存。内置 MCP 是可选 Streamable HTTP 本地监听、Bearer key、分组权限；终端管理始终启用，文档书签/SFTP 默认启用、设置默认关闭，外部客户端不能假定继承应用内人工确认。",
+      "prices": [
+        {
+          "plan": "客户端",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MIT 源码，AI/自建服务资源另计。"
+        }
+      ],
+      "features": {
+        "ssh_sessions": {
+          "value": "yes",
+          "note": "SSH、代理和证书；iOS 本地终端不支持。"
+        },
+        "host_management": {
+          "value": "yes",
+          "note": "书签分组、标签、分屏、工作区与批量操作。"
+        },
+        "sftp_transfer": {
+          "value": "yes",
+          "note": "图形 SFTP/FTP，拖放、编辑远程文件。"
+        },
+        "tunnels_jump": {
+          "value": "yes",
+          "note": "跳板、SSH 隧道及端口转发。"
+        },
+        "key_credentials": {
+          "value": "yes",
+          "note": "密钥、证书、Agent；可选加密同步需单独密码。"
+        },
+        "logs_automation": {
+          "value": "yes",
+          "note": "快捷命令、触发器、终端和背景任务日志。"
+        },
+        "sync_collaboration": {
+          "value": "partial",
+          "note": "跨设备同步、自建；非实时共享终端证明，云端数据类别加密有条件。"
+        },
+        "agent_api": {
+          "value": "yes",
+          "note": "本地 MCP 与 Agent 需要独立授权；远程模型可能收费。"
+        },
+        "other_protocols": {
+          "value": "yes",
+          "note": "RDP/VNC/SPICE/FTP/Telnet/串口（平台有差异，iOS 无串口）。"
+        }
+      },
+      "sources": [
+        "https://github.com/electerm/electerm",
+        "https://github.com/electerm/electerm/blob/master/LICENSE",
+        "https://github.com/electerm/electerm/releases/tag/v6.8.6",
+        "https://docs.electerm.org/about/",
+        "https://docs.electerm.org/editions/",
+        "https://docs.electerm.org/sync/",
+        "https://docs.electerm.org/ai-setup/",
+        "https://docs.electerm.org/ai-agent/",
+        "https://docs.electerm.org/extensions/",
+        "https://github.com/electerm/electerm/wiki/MCP-Widget-Usage-Guide",
+        "https://github.com/electerm/electerm-ios",
+        "https://github.com/electerm/electerm/wiki/EULA-iOS",
+        "https://github.com/electerm/electerm-harmony",
+        "https://apps.apple.com/us/app/electerm/id6792971552",
+        "https://ai.electerm.org/about/"
+      ],
+      "github_stars": 15936,
+      "latest_release": "v6.8.6",
+      "latest_release_date": "2026-12-22 09:00",
+      "latest_release_date_note": "GitHub published_at 2026-12-22T01:00:27Z 转北京时间；桌面发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25",
+      "last_push_at": "2026-12-25T09:10:30Z"
+    },
+    {
+      "id": "windterm",
+      "name": "WindTerm",
+      "official_url": "https://github.com/kingToolbox/WindTerm",
+      "github_url": "https://github.com/kingToolbox/WindTerm",
+      "license": "部分源码 Apache-2.0（完整应用未开源）",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "免费桌面 SSH/SFTP 多会话工具，整合终端、文件传输和 Tmux。部分源码开放，完整应用不是已核实的开源软件。",
+      "price_summary": "官方明确免费商用与非商用，无软件付费限制。",
+      "free_tier_limits": "作者说明是部分开放源码的项目；已发布源码除第三方目录按 Apache-2.0，但完整可重建应用源码并未全部公开，因此不标完整开源。官方最后稳定 2.7.0（北京时间 2025-03-12 03:12），GitHub 32,929 Stars；截至 2026-12-25 仓库未归档，但约21个月无新 push/release，不能断言项目彻底停更，注意维护风险。该发行资产仅 Windows x86/x64、Linux x86_64、macOS Intel x86_64，未发布原生 Apple Silicon ARM64；Rosetta 兼容未实测。SSH 公钥、密码、交互、GSSAPI，SFTP/SCP、本地 shell、Tmux、Telnet、Serial、端口转发及本地主密码保护，不能把传统命令补全当作 AI Agent。",
+      "prices": [
+        {
+          "plan": "客户端",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "官方免费商用与个人使用。"
+        }
+      ],
+      "features": {
+        "ssh_sessions": {
+          "value": "yes",
+          "note": "SSH 与终端会话。"
+        },
+        "host_management": {
+          "value": "yes",
+          "note": "会话管理、多标签、分屏、Tmux 集成。"
+        },
+        "sftp_transfer": {
+          "value": "yes",
+          "note": "图形 SFTP/SCP，上传下载与文件操作。"
+        },
+        "tunnels_jump": {
+          "value": "yes",
+          "note": "SSH 端口转发；跳板细节按实际版本核实。"
+        },
+        "key_credentials": {
+          "value": "yes",
+          "note": "本地登录认证与主密码保护数据。"
+        },
+        "logs_automation": {
+          "value": "partial",
+          "note": "会话日志、命令历史与补全，完整自动化能力未核实。"
+        },
+        "sync_collaboration": {
+          "value": "unknown",
+          "note": "厂商跨设备云同步/团队协作未核实。"
+        },
+        "agent_api": {
+          "value": "unknown",
+          "note": "命令补全不是 Agent，官方 MCP 未核实。"
+        },
+        "other_protocols": {
+          "value": "partial",
+          "note": "Telnet、串口、本地 shell 与 Tmux，非通用远程桌面。"
+        }
+      },
+      "sources": [
+        "https://github.com/kingToolbox/WindTerm",
+        "https://github.com/kingToolbox/WindTerm/blob/master/README.md",
+        "https://github.com/kingToolbox/WindTerm/blob/master/src/README.md",
+        "https://github.com/kingToolbox/WindTerm/blob/master/src/LICENSE",
+        "https://github.com/kingToolbox/WindTerm/releases/tag/2.7.0"
+      ],
+      "github_stars": 32929,
+      "latest_release": "2.7.0",
+      "latest_release_date": "2025-03-12 03:12",
+      "latest_release_date_note": "GitHub published_at 2025-03-11T19:12:09Z 转北京时间。",
+      "maintenance_status": "低频维护",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25",
+      "last_push_at": "2025-03-11T19:12:09Z"
+    },
+    {
+      "id": "royal-tsx",
+      "name": "Royal TS / TSX",
+      "official_url": "https://www.royalapps.com/ts/mac/features",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向管理多台服务器的远程连接管理器，统一 Windows Royal TS 与 macOS Royal TSX 桌面许可，可选 Royal Server。",
+      "price_summary": "V26 免费版无限记录、一个用户文档、最多两个打开连接；Desktop Individual US$79/年，官网永久版标价 US$349 含五年维护；Server 另计。",
+      "free_tier_limits": "Windows v26.0，Mac v26.0.1（2026-12-15），Mac V26 需 macOS 15+。免费版无需注册/密钥、无期限；可保存不限主机和凭据，除应用文档外只可打开 1 个用户文档，两个连接标签或窗口限制包含已断开但尚未关闭的标签，Mac AppleScript/Automation 需许可。免费商用条款未核实，付费 Desktop Individual 可商用且每个命名用户多设备；美国商店 $79/年、Site $1349、Global $2849，官方新许可公告买断标价 $349（五年维护，非实际结账，税及区域影响）。桌面+服务器 Personal bundle $115/年，仅私用；服务器 Individual $189/年。30 天全功能试用需提交申请，厂商预计 2–4 个工作日回复。年付过期后有30天宽限，桌面可回免费版；永久许可保留维护期内发行版，五年后新版本需另购。凭据可和共享连接文档分离，文件共享并非厂商强制云端；Royal Server Secure Gateway 和中央文档库为独立产品。Royal TSi/TSD Lite 是独立移动应用，新 Royal Connect Desktop Linux 尚未确认正式发行。",
+      "prices": [
+        {
+          "plan": "Free Edition",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "1 个用户文档与 2 个打开连接，Mac AppleScript 需许可。"
+        },
+        {
+          "plan": "Desktop Individual 年付",
+          "price": "79",
+          "currency": "USD",
+          "period": "year",
+          "note": "每命名用户，Win 和 Mac；可商用。"
+        },
+        {
+          "plan": "Desktop Individual 买断标价",
+          "price": "349",
+          "currency": "USD",
+          "period": "once",
+          "note": "官方公告美元标价，五年维护，结账税费另核。"
+        },
+        {
+          "plan": "Personal Bundle 年付",
+          "price": "115",
+          "currency": "USD",
+          "period": "year",
+          "note": "桌面+服务器，仅私人非商业。"
+        }
+      ],
+      "features": {
+        "ssh_sessions": {
+          "value": "yes",
+          "note": "SSH 和多远程协议，Free 两个打开连接。"
+        },
+        "host_management": {
+          "value": "yes",
+          "note": "不限保存主机，文档、标签和快捷任务。"
+        },
+        "sftp_transfer": {
+          "value": "yes",
+          "note": "FTP/SFTP/SCP/S3 文件传输。"
+        },
+        "tunnels_jump": {
+          "value": "partial",
+          "note": "SSH Secure Gateway 支持；Royal Server 独立部署与许可。"
+        },
+        "key_credentials": {
+          "value": "yes",
+          "note": "凭据库与连接可分离文档、密码保护。"
+        },
+        "logs_automation": {
+          "value": "partial",
+          "note": "命令任务、动态文件夹，Mac AppleScript 需要许可。"
+        },
+        "sync_collaboration": {
+          "value": "yes",
+          "note": "共享连接文档可走文件共享，权限和自建资源另计。"
+        },
+        "agent_api": {
+          "value": "partial",
+          "note": "自定义任务和脚本，未核实官方 AI/MCP。"
+        },
+        "other_protocols": {
+          "value": "yes",
+          "note": "RDP/VNC/SSH/Telnet 与 Web，功能按平台。"
+        }
+      },
+      "sources": [
+        "https://www.royalapps.com/ts/mac/features",
+        "https://www.royalapps.com/ts/win/features",
+        "https://www.royalapps.com/ts/mac/download",
+        "https://www.royalapps.com/ts/mac/features-new",
+        "https://www.royalapps.com/blog/licensing-and-versioning",
+        "https://community.royalapps.com/t/licensing-faqs/213",
+        "https://community.royalapps.com/t/royal-tsx-release-notes/2212",
+        "https://community.royalapps.com/t/royal-tsx-system-requirements/240",
+        "https://my.royalapps.com/shop/products",
+        "https://my.royalapps.com/shop/trial"
+      ],
+      "github_stars": null,
+      "latest_release": "26.0.1 (macOS)",
+      "latest_release_date": "2026-12-15",
+      "latest_release_date_note": "Mac 官方发布日期；Windows 当前为 26.0。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "openssh",
+      "name": "OpenSSH",
+      "official_url": "https://www.openssh.org/",
+      "github_url": "https://github.com/openssh/openssh-portable",
+      "license": "BSD 及更宽松组件许可",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "BSD",
+        "Unix"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "经典开源 SSH 命令行套件，提供客户端、服务端和 SFTP/SCP，适合可审查的文本配置与自动化。",
+      "price_summary": "免费开源，可商用；远程服务器、操作系统和外部服务另计。",
+      "free_tier_limits": "上游 Portable 10.6p2 官方发布日 2026-11-05，GitHub 仓库为 portable 镜像，无普通 Releases；BSD 或更宽松的多组件许可，官方 LICENCE 明确无 GPL 代码，不填单一 SPDX。OpenBSD 原生与 Portable 版本周期独立；macOS/Linux 系统内置或包管理版本不同。Windows 10 1809+、Windows Server 2019+ 可通过系统特性使用微软维护的 OpenSSH 分支，Server 2025 已装未开启，不能将上游最新 10.6p2 宣称为每台电脑的内置版本。配置主机与连接选项、密钥/证书、Agent、跳板、端口转发和 SCP/SFTP 均为 CLI；没有自带图形主机管理、厂商云 Vault、团队共享或内置 AI Agent。连接需要用户控制的网络可达性和服务端授权。",
+      "prices": [
+        {
+          "plan": "客户端",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源 CLI，第三方服务资源另计。"
+        }
+      ],
+      "features": {
+        "ssh_sessions": {
+          "value": "yes",
+          "note": "SSH 协议2 客户端与服务端，CLI。"
+        },
+        "host_management": {
+          "value": "partial",
+          "note": "文本主机配置与连接复用，无内置标签或图形管理。"
+        },
+        "sftp_transfer": {
+          "value": "yes",
+          "note": "命令行 SFTP/SCP，不提供图形文件管理。"
+        },
+        "tunnels_jump": {
+          "value": "yes",
+          "note": "跳板与本地/远程/动态端口转发，依服务器策略。"
+        },
+        "key_credentials": {
+          "value": "yes",
+          "note": "OpenSSH 密钥、证书、Agent 与本地配置。"
+        },
+        "logs_automation": {
+          "value": "yes",
+          "note": "适用于可审查的脚本、CLI 选项与诊断日志。"
+        },
+        "sync_collaboration": {
+          "value": "no",
+          "note": "没有厂商同步库或实时团队协作，外部方案另计。"
+        },
+        "agent_api": {
+          "value": "partial",
+          "note": "CLI 可被授权的工具调用，无内置 AI/MCP。"
+        },
+        "other_protocols": {
+          "value": "partial",
+          "note": "SSH、SFTP、SCP 及 X11 转发依平台，不含 RDP/VNC。"
+        }
+      },
+      "sources": [
+        "https://www.openssh.org/releasenotes.html",
+        "https://www.openssh.org/portable.html",
+        "https://github.com/openssh/openssh-portable",
+        "https://github.com/openssh/openssh-portable/blob/master/LICENCE",
+        "https://man.openbsd.org/ssh",
+        "https://man.openbsd.org/ssh_config",
+        "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-overview"
+      ],
+      "github_stars": 4266,
+      "latest_release": "10.6p2",
+      "latest_release_date": "2026-11-05",
+      "latest_release_date_note": "官方 Portable 发布日期；系统厂商版本与其不同，非 GitHub Release。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25",
+      "last_push_at": "2026-12-23T22:40:27Z"
+    }
+  ]
+}
