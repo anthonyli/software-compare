@@ -1,0 +1,527 @@
+{
+  "category_slug": "email-clients",
+  "category_name_zh": "邮件客户端",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较已拥有邮箱的用户如何阅读、统一管理、查找与处理邮件。邮箱客户端不同于邮箱托管或事务邮件 API；免费软件不等于第三方邮箱、AI 服务免费。区分离线缓存和独立归档、传输加密和邮件端到端加密，以及 Agent 读取、修改、发送的独立授权。",
+  "features": [
+    {
+      "key": "accounts_protocols",
+      "label": "邮箱账号与协议"
+    },
+    {
+      "key": "unified_search",
+      "label": "统一收件箱与搜索"
+    },
+    {
+      "key": "filter_rules",
+      "label": "分类、筛选与规则"
+    },
+    {
+      "key": "schedule_send",
+      "label": "定时发送与撤销"
+    },
+    {
+      "key": "offline",
+      "label": "离线阅读"
+    },
+    {
+      "key": "local_archive_export",
+      "label": "本地归档与导出"
+    },
+    {
+      "key": "extensions_agent",
+      "label": "扩展、CLI 与 AI Agent"
+    },
+    {
+      "key": "message_encryption",
+      "label": "邮件加密与签名"
+    },
+    {
+      "key": "team_collaboration",
+      "label": "共享邮箱与协作"
+    }
+  ],
+  "products": [
+    {
+      "id": "thunderbird",
+      "name": "Thunderbird",
+      "official_url": "https://www.thunderbird.net/",
+      "github_url": null,
+      "license": "MPL-2.0 (Desktop); Apache-2.0 (Android)",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "免费的开源邮件客户端，桌面端还支持日历、通讯录、自定义规则、离线保留与邮件签名加密。",
+      "price_summary": "客户端永久免费开源；独立 Thundermail 邮箱托管和可选服务另计，不是桌面订阅。",
+      "free_tier_limits": "Desktop 162.0（2026-12-08），ESR 153.9.0；Android 26.1 于北京时间 12 月 15 日 00:41 发布，安卓独立 Apache-2.0 仓库 14,456 Stars，不是桌面 Stars。iOS 尚在开发，不能视为稳定版。桌面支持 IMAP/POP/SMTP、Exchange EWS 和 Microsoft Graph（建议 157+；162.0 新增 Graph 委托共享邮箱，较早帮助页未更新）；EWS/Graph 日历通讯录、Android 原生 EWS/Graph、内部部署实例 OAuth 未支持。Microsoft Exchange Online EWS 正在淘汰，Graph 是独立路径，非自动迁移。邮件正文离线需要提前下载，未选中子文件夹不会自动同步，完整正文搜索依赖下载。Profile ZIP 导出上限 2 GB；更大需独立备份 Profile，导入 Outlook 邮件要求安装 Outlook，单独 PST 不足。客户端可关闭遥测，不等于所有外部邮箱服务本地或默认端到端加密。",
+      "prices": [
+        {
+          "plan": "客户端",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "不含邮箱服务及第三方扩展费用。"
+        }
+      ],
+      "features": {
+        "accounts_protocols": {
+          "value": "yes",
+          "note": "桌面 IMAP/POP/SMTP、EWS/Graph，Android 后两项尚无原生支持。"
+        },
+        "unified_search": {
+          "value": "yes",
+          "note": "桌面多账号、搜索与本地索引；正文搜索依赖已下载内容。"
+        },
+        "filter_rules": {
+          "value": "yes",
+          "note": "桌面邮件规则按账号设置，自动规则以收件箱为主。"
+        },
+        "schedule_send": {
+          "value": "partial",
+          "note": "定时发送可借助独立扩展，版本兼容需核实。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "选中文件夹并同步正文才可完整离线阅读。"
+        },
+        "local_archive_export": {
+          "value": "yes",
+          "note": "桌面本地文件夹和 Profile 备份，ZIP 导出上限 2 GB。"
+        },
+        "extensions_agent": {
+          "value": "yes",
+          "note": "桌面 WebExtensions，安装时要求权限；官方内置 MCP 未核实。"
+        },
+        "message_encryption": {
+          "value": "yes",
+          "note": "桌面 OpenPGP/S/MIME，需收信人密钥或证书。"
+        },
+        "team_collaboration": {
+          "value": "partial",
+          "note": "162.0 Graph 委托共享邮箱；旧 EWS 与 Android 不等同。"
+        }
+      },
+      "sources": [
+        "https://www.thunderbird.net/en-US/thunderbird/162.0/releasenotes/",
+        "https://www.thunderbird.net/en-US/thunderbird/releases/",
+        "https://support.mozilla.org/en-US/kb/thunderbird-and-exchange",
+        "https://support.mozilla.org/en-US/kb/microsoft-ews-graph-migration",
+        "https://support.mozilla.org/en-US/kb/imap-synchronization",
+        "https://support.mozilla.org/en-US/kb/thunderbird-export",
+        "https://support.mozilla.org/en-US/kb/thunderbird-import",
+        "https://support.mozilla.org/en-US/kb/introduction-to-e2e-encryption",
+        "https://support.mozilla.org/en-US/kb/organize-your-messages-using-filters",
+        "https://developer.thunderbird.net/add-ons/about-add-ons",
+        "https://addons.thunderbird.net/en-US/thunderbird/addon/send-later-3/",
+        "https://github.com/thunderbird/thunderbird-android/releases/tag/THUNDERBIRD_26_1",
+        "https://github.com/thunderbird/thunderbird-android",
+        "https://roadmap.thunderbird.net/en-US/ios/",
+        "https://www.mozilla.org/en-US/privacy/thunderbird/",
+        "https://updates.thunderbird.net/en-US/thunderbird/about/rights/"
+      ],
+      "github_stars": null,
+      "latest_release": "162.0",
+      "latest_release_date": "2026-12-08",
+      "latest_release_date_note": "桌面官方发布日；Android 使用独立版本和仓库，时间另见说明。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "apple-mail",
+      "name": "Apple Mail",
+      "official_url": "https://support.apple.com/guide/mail/welcome/mac",
+      "github_url": null,
+      "license": "专有软件（系统内置）",
+      "open_source": false,
+      "platforms": [
+        "macOS",
+        "iOS",
+        "iPadOS"
+      ],
+      "pricing_model": "系统内置",
+      "summary": "苹果设备内置的原生邮件客户端，可添加不同邮箱账号，支持定时发送、邮件分类和 Mac 本地规则。",
+      "price_summary": "随 Apple 设备系统免费；iCloud+、邮箱托管等另计。",
+      "free_tier_limits": "Mac、iPhone、iPad 内置，无客户端订阅。支持 iCloud、Google、Exchange 及其他邮箱；各功能随系统版本、邮箱协议而异。Mac 支持 On My Mac 本地邮箱与 MBOX 导入导出、规则自动回复/转发需 Mail 打开；iPhone/iPad 可定时发送和撤销，电脑、手机的定时投递离线行为未独立核实。Apple Intelligence 摘要与写作需相容硬件、系统、语言和地区，iOS 27 部分云模型功能有每日上限，不是无限免费 AI。Mail Privacy Protection 隐藏 IP 并减少打开追踪，不是默认端到端加密；Mac S/MIME 要求双方适配证书，iCloud 高级数据保护不使 iCloud Mail 端到端加密。Hide My Email 属可选付费 iCloud+。",
+      "prices": [
+        {
+          "plan": "系统内置",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "邮箱与设备费用另计。"
+        }
+      ],
+      "features": {
+        "accounts_protocols": {
+          "value": "yes",
+          "note": "支持主流邮件账户和其他 IMAP/POP 账号，能力按系统与协议。"
+        },
+        "unified_search": {
+          "value": "yes",
+          "note": "统一收件箱、搜索、分类和 VIP。"
+        },
+        "filter_rules": {
+          "value": "partial",
+          "note": "Mac 本地规则；iOS 独立规则机制未核实。"
+        },
+        "schedule_send": {
+          "value": "yes",
+          "note": "Mac/iOS 原生定时发送及撤销，离线投递未核实。"
+        },
+        "offline": {
+          "value": "partial",
+          "note": "本地邮件可阅读，未下载内容依赖连接，完整外部账户离线未核实。"
+        },
+        "local_archive_export": {
+          "value": "yes",
+          "note": "Mac On My Mac 与 MBOX 导入导出，移动端不等同。"
+        },
+        "extensions_agent": {
+          "value": "partial",
+          "note": "Mac Mail 扩展与支持设备的 Apple Intelligence，官方 MCP 未核实。"
+        },
+        "message_encryption": {
+          "value": "partial",
+          "note": "Mac S/MIME 需配置证书；隐私保护和 TLS 不等于 E2E。"
+        },
+        "team_collaboration": {
+          "value": "unknown",
+          "note": "不同公司邮箱的委托与共享功能未完整核实。"
+        }
+      },
+      "sources": [
+        "https://support.apple.com/guide/mail/welcome/mac",
+        "https://support.apple.com/guide/mail/mlhlp1030/mac",
+        "https://support.apple.com/guide/mail/read-and-respond-to-emails-mlhlp1010/mac",
+        "https://support.apple.com/guide/mail/mlhlp1098/mac",
+        "https://support.apple.com/guide/mail/mail35803/mac",
+        "https://support.apple.com/guide/mail/change-privacy-settings-mlhlae4a4fe6/mac",
+        "https://support.apple.com/en-mide/guide/mail/mlhlp1205/mac",
+        "https://support.apple.com/en-ca/guide/mail/mlhla9a93cd5/mac",
+        "https://support.apple.com/en-gb/guide/iphone/iph742b6abb1/27/ios/27",
+        "https://support.apple.com/en-us/102651"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "mimestream",
+      "name": "Mimestream",
+      "official_url": "https://mimestream.com/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "macOS"
+      ],
+      "pricing_model": "付费 / 免费试用",
+      "summary": "面向 Gmail 与 Google Workspace 的原生 Mac 邮件客户端，直连 Gmail API，支持标签、筛选器和账户焦点配置。",
+      "price_summary": "14 天无卡试用，US$49.99/年或 US$4.99/月，最多 5 台设备；团体每席同价。",
+      "free_tier_limits": "无永久免费或买断；个人许可的 5 台设备可与同住伴侣、子女、父母共享，但共享许可不等于共享邮件；团体集中计费。1.10.8 稳定版本需 macOS 12+，未来新版本将要求 14+；iOS 26+ TestFlight 仅年付或月付至少 6 个月者有资格，容量有限，非稳定发行。仅 Gmail/Workspace，不支持其他 IMAP、JMAP、Outlook 账号；Gmail 必需，联系人、日历、Gmail Settings 独立授权。正文与 OAuth Token 本机存储，Token 在 Keychain，邮件直连 Gmail API；默认 Private Push 只转发邮件地址和不透明 history ID，不接收 Google OAuth 凭据或邮件内容，不能称零云数据。缓存操作联网后同步；全文搜索依赖 Gmail API 的整词匹配。官方撤销发送 5/10/20/30 秒，真正未来定时发送未核实。",
+      "prices": [
+        {
+          "plan": "个人年付",
+          "price": "49.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "5 台设备，家庭共享上限不增加；税另计。"
+        },
+        {
+          "plan": "个人月付",
+          "price": "4.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "14 天无卡试用后订阅。"
+        },
+        {
+          "plan": "团体年付",
+          "price": "49.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "每席，集中账单。"
+        }
+      ],
+      "features": {
+        "accounts_protocols": {
+          "value": "partial",
+          "note": "只支持 Google 账号 Gmail API，不支持 IMAP/JMAP/Outlook。"
+        },
+        "unified_search": {
+          "value": "yes",
+          "note": "多 Google 账号、分类、整词搜索。"
+        },
+        "filter_rules": {
+          "value": "yes",
+          "note": "可编辑 Gmail 服务端筛选器，需 Gmail Settings 授权。"
+        },
+        "schedule_send": {
+          "value": "partial",
+          "note": "确认撤销发送 5–30 秒；未来定时发送未核实。"
+        },
+        "offline": {
+          "value": "partial",
+          "note": "缓存及离线修改后同步；完整离线搜索与归档未核实。"
+        },
+        "local_archive_export": {
+          "value": "unknown",
+          "note": "本地缓存不是独立邮件归档；独立导出未核实。"
+        },
+        "extensions_agent": {
+          "value": "unknown",
+          "note": "官方 Agent CLI/MCP 未核实。"
+        },
+        "message_encryption": {
+          "value": "unknown",
+          "note": "传输 TLS 和本地缓存不代表消息端到端加密。"
+        },
+        "team_collaboration": {
+          "value": "partial",
+          "note": "团体许可与集中账单，非共享收件箱保证。"
+        }
+      },
+      "sources": [
+        "https://mimestream.com/pricing/",
+        "https://mimestream.com/faqs",
+        "https://mimestream.com/help/user-guide/supported-accounts",
+        "https://mimestream.com/trust/security-and-privacy",
+        "https://mimestream.com/help/user-guide/push-notifications",
+        "https://mimestream.com/help/user-guide/connecting-google-services",
+        "https://mimestream.com/help/user-guide/filters",
+        "https://mimestream.com/help/user-guide/searching",
+        "https://mimestream.com/help/user-guide/composing-settings",
+        "https://mimestream.com/blog/macos-14-required",
+        "https://mimestream.com/releases",
+        "https://mimestream.com/appcast.xml"
+      ],
+      "github_stars": null,
+      "latest_release": "1.10.8",
+      "latest_release_date": "2026-09-05 05:40",
+      "latest_release_date_note": "官方 appcast 的 2026-09-04 17:40 EDT 转北京时间；Mac 稳定版，非 iOS Beta。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "spark-mail",
+      "name": "Spark",
+      "official_url": "https://sparkmailapp.com/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "iOS",
+        "iPadOS",
+        "Android"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "多平台邮箱客户端，统一收件箱、智能分类、团队协作和面向外部 AI Agent 的桌面 CLI。",
+      "price_summary": "Free 不限邮箱账号；Plus US$99/人/年或 $10/月；Pro US$199/人/年或 $20/月；Enterprise 询价。",
+      "free_tier_limits": "官网 USD 年付方案，Plus/Pro 应用内直接订阅可试用 7 天。Free 不限邮箱账号、基础智能收件箱及 CLI Read；Plus 40 条 AI 会议纪要每月，Pro 无限会议纪要不代表不限 AI 推理，AI 有月度额度和另购包。CLI 普通关键词搜索不限历史，语义检索 Free 1 个月、Plus 与旧 Premium 1 年、Pro 不限；Triage/Send 仅 Pro，逐账号分别授权，外部模型可能处理邮箱内容。Raycast 本地 MCP 集成通过 Spark CLI，不等于公共远程 MCP。发送前可撤销 1 分钟（Agent Send）。邮件权威数据在 IMAP/EWS/Graph 邮箱提供方，Wi-Fi 缓存过去 1 月供离线读，不可离线移动/复制或另存为独立文件。定时发送及团队功能使用加密厂商服务存储相关邮件；推送相关加密信息在发送后 4h 删除，AI 按任务发送相关文本。Gmail 搜索默认不含垃圾/废纸篓，其他邮箱默认收件箱及归档可指定文件夹。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "无限邮箱账号，CLI Read，AI 预览有限。"
+        },
+        {
+          "plan": "Plus 年付",
+          "price": "99",
+          "currency": "USD",
+          "period": "year",
+          "note": "每人，月付 $10。"
+        },
+        {
+          "plan": "Pro 年付",
+          "price": "199",
+          "currency": "USD",
+          "period": "year",
+          "note": "每人，月付 $20；CLI Triage/Send。"
+        }
+      ],
+      "features": {
+        "accounts_protocols": {
+          "value": "yes",
+          "note": "IMAP、EWS、Graph 等按账号配置。"
+        },
+        "unified_search": {
+          "value": "yes",
+          "note": "统一智能收件箱，搜索范围依提供方。"
+        },
+        "filter_rules": {
+          "value": "partial",
+          "note": "Smart 分类与 Gatekeeper；复杂通用规则未完整核实。"
+        },
+        "schedule_send": {
+          "value": "yes",
+          "note": "Send Later 原生且走服务端；权限与账号状态独立。"
+        },
+        "offline": {
+          "value": "partial",
+          "note": "Wi-Fi 缓存过去一个月，仅离线阅读，不能离线移动复制。"
+        },
+        "local_archive_export": {
+          "value": "partial",
+          "note": "可打印或保存单封邮件 PDF；官方明确离线缓存不能另存为本地邮件文件，不是独立归档。"
+        },
+        "extensions_agent": {
+          "value": "yes",
+          "note": "CLI Read 全计划；Triage/Send Pro，按账号授权，Raycast 本地 MCP。"
+        },
+        "message_encryption": {
+          "value": "unknown",
+          "note": "TLS/服务器加密不是收信人 E2E；OpenPGP/S/MIME 未核实。"
+        },
+        "team_collaboration": {
+          "value": "yes",
+          "note": "Plus 基础团队，Pro 共享收件箱及高级协作。"
+        }
+      },
+      "sources": [
+        "https://sparkmailapp.com/pricing?currency=usd",
+        "https://sparkmailapp.com/blog/introducing-spark-cli",
+        "https://sparkmailapp.com/help/spark-cli/use-spark-with-raycast",
+        "https://sparkmailapp.com/blog/spark-for-raycast",
+        "https://sparkmailapp.com/help/general/email-storage-and-backups",
+        "https://sparkmailapp.com/help/privacy-data/spark-email-privacy-everything-you-need-to-know",
+        "https://sparkmailapp.com/features/spark-ai",
+        "https://sparkmailapp.com/help/manage-your-inbox/use-smart-search",
+        "https://sparkmailapp.com/help/sending-emails/schedule-an-email-to-send-later",
+        "https://sparkmailapp.com/help/tips-tricks/how-can-i-print-an-email"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "microsoft-outlook",
+      "name": "Microsoft Outlook",
+      "official_url": "https://www.microsoft.com/en-us/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "iOS",
+        "iPadOS",
+        "Android",
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "微软邮件与日历客户端。新版 Windows 及 Mac 可免费管理个人邮箱，传统桌面版、企业许可和 Copilot 套餐另有条件。",
+      "price_summary": "个人免费版含广告。美国 Microsoft 365 Basic US$19.99/年、Personal $99.99/年（首年 $69.99 限时）、Family $129.99/年；为套件而非纯邮件收费。",
+      "free_tier_limits": "新 Outlook Windows 与 Mac 个人邮箱免费含广告；经典 Win32 桌面、企业与学校账户许可不同，Web Outlook.com 不再通过 Connected Accounts 添加第三方邮箱（桌面和手机仍支持）。Basic 年付 $19.99 或月付 $1.99，100 GB Outlook 邮箱、去广告；Personal $99.99/年或 $9.99/月（首年限时 $69.99），Family $129.99/年或 $12.99/月，最多 6 人、AI 仅订阅者。新版 Windows All Accounts 需至少两个合资格账号、离线启用及功能已推出；仅搜索本地缓存邮件，7/30/90/180 天，默认 30 天；更早邮件需打开单账号在线搜索。非微软账号云同步会把邮件、日历、联系人副本同步至微软数据中心；Mac/移动 Gmail/Yahoo/iCloud/IMAP（仅邮件），Windows 文档列 Gmail/Yahoo。新 Windows 在第三方 Gmail/Yahoo/iCloud 账号与 Microsoft 365 订阅相同邮箱身份时可链接享受高级功能，Copilot 需 Personal/Family/Premium 等合资格授权；非所有第三方账号或免费版均可。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "个人邮箱客户端含广告；企业许可另计。"
+        },
+        {
+          "plan": "Basic 年付",
+          "price": "19.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "套件；月付 $1.99。"
+        },
+        {
+          "plan": "Personal 年付",
+          "price": "99.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "通常续费价格；当日首年 $69.99 限时。"
+        },
+        {
+          "plan": "Family 年付",
+          "price": "129.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "1–6 人；AI 仅订阅者，月付 $12.99。"
+        }
+      ],
+      "features": {
+        "accounts_protocols": {
+          "value": "yes",
+          "note": "客户端支持 Microsoft 与第三方邮箱，Web 连接限制不同。"
+        },
+        "unified_search": {
+          "value": "partial",
+          "note": "新版 Windows All Accounts 受推出、缓存和账号限制。"
+        },
+        "filter_rules": {
+          "value": "yes",
+          "note": "邮箱规则和分类，能力按新旧客户端/提供方不同。"
+        },
+        "schedule_send": {
+          "value": "partial",
+          "note": "新版 Windows 定时发送不适用于 IMAP/POP，经典版延迟发送机制不同。"
+        },
+        "offline": {
+          "value": "partial",
+          "note": "新版 Windows 可选择 7/30/90/180 天缓存，并非完整离线。"
+        },
+        "local_archive_export": {
+          "value": "partial",
+          "note": "经典 Outlook PST/OST 与新版支持范围不同；不能视为所有平台同等归档。"
+        },
+        "extensions_agent": {
+          "value": "partial",
+          "note": "Copilot 与附加组件按订阅、账号及客户端许可；官方通用 MCP 未核实。"
+        },
+        "message_encryption": {
+          "value": "partial",
+          "note": "新旧 Windows 支持 S/MIME 或 Purview 加密，需合资格账户、证书及许可，非默认 E2E。"
+        },
+        "team_collaboration": {
+          "value": "partial",
+          "note": "合资格工作/学校账户支持共享邮箱，旧版完整委托，新版部分委托。"
+        }
+      },
+      "sources": [
+        "https://www.microsoft.com/en-us/microsoft-365/outlook/outlook-email-plans-and-pricing",
+        "https://www.microsoft.com/en-us/microsoft-365/outlook/outlook-for-windows",
+        "https://www.microsoft.com/en-us/microsoft-365/outlook/outlook-for-mac",
+        "https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products",
+        "https://support.microsoft.com/en-us/outlook/getstarted/sync-your-account-in-outlook-to-the-microsoft-cloud",
+        "https://support.microsoft.com/en-us/outlook/getstarted/how-to-work-offline-in-outlook-for-windows",
+        "https://support.microsoft.com/en-us/outlook/mail/all-accounts-view-in-new-outlook-for-windows",
+        "https://support.microsoft.com/en-us/outlook/link-non-microsoft-email-accounts-to-your-existing-microsoft-subscription-for-premium-benefits",
+        "https://support.microsoft.com/en-us/outlook/getstarted/add-an-email-account-to-outlook-for-windows",
+        "https://support.microsoft.com/en-us/outlook/connected-email-accounts-like-gmail-and-yahoo-not-working-in-outlook-com",
+        "https://support.microsoft.com/en-us/outlook/how-licensing-and-access-works-in-outlook-for-mac",
+        "https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook",
+        "https://support.microsoft.com/en-us/outlook/mail/delay-or-schedule-sending-email-messages-in-outlook",
+        "https://support.microsoft.com/en-us/outlook/sharing/open-and-use-a-shared-mailbox-in-outlook"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
