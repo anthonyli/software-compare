@@ -1,0 +1,604 @@
+{
+  "category_slug": "business-intelligence",
+  "category_name_zh": "商业智能与数据可视化",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "面向企业报表与交互分析，不等同于网站流量统计。免费核心、托管、数据仓库查询、嵌入式查看及 AI 是独立费用和权限边界。部署前按数据源实际权限、行级过滤、嵌入身份及 AI 数据流评估；示例只基于公开文档，无账号注册、真实数据库连接或测试。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "免费自建核心"
+    },
+    {
+      "key": "visual_reports",
+      "label": "可视化报表"
+    },
+    {
+      "key": "sql",
+      "label": "SQL 数据查询"
+    },
+    {
+      "key": "semantic",
+      "label": "统一指标/语义模型"
+    },
+    {
+      "key": "scheduling",
+      "label": "定时报表或订阅"
+    },
+    {
+      "key": "rls",
+      "label": "行级数据权限"
+    },
+    {
+      "key": "embed",
+      "label": "嵌入式分析"
+    },
+    {
+      "key": "mcp",
+      "label": "官方数据访问 MCP"
+    },
+    {
+      "key": "git",
+      "label": "Git / 代码化开发"
+    }
+  ],
+  "products": [
+    {
+      "id": "metabase",
+      "name": "Metabase",
+      "official_url": "https://www.metabase.com/",
+      "github_url": "https://github.com/metabase/metabase",
+      "license": "AGPL-3.0（开源核心）",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向业务人员的自助报表与仪表盘，可视化查询、SQL、数据库连接、模型与指标；开源版可自建。",
+      "price_summary": "开源核心免费；Starter 年付 $1,080（5 用户）、Pro 年付 $6,210（10 用户），额外座位另计；Enterprise 每年 $20,000 起。",
+      "free_tier_limits": "开源 AGPL-3.0，企业源码另用商业许可；免费自建不限用户、查询与仪表盘，基础 guest 嵌入有品牌标识，不能将商业嵌入、SSO、行列级数据权限和审计视为免费。Starter $100/月或 $1,080/年含5名登录用户，每额外用户 $6/月或 $65/年；Pro $575/月或 $6,210/年含10名，额外 $12/月或 $130/年。登录用户（含 SSO 嵌入）计座位，guest 查看不计。Starter/Pro 云试用 14 天，需邮箱和信用卡，期满后才收费；开源版下载无需账号或绑卡。自建基础设施、数据源及 AI 额度另计。官方 MCP 可 OAuth 连接，各套餐均可用；JWT 及工具访问控制在 Pro+，可查询且部分操作会写报表；原生 SQL 需要 SQL 权限。避免把数据库数据或结果交给未经批准的客户端。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自建基础设施及数据源另计。"
+        },
+        {
+          "plan": "年度基础套餐",
+          "price": "1080",
+          "currency": "USD",
+          "period": "year",
+          "note": "Starter 含5用户；额外 $65/年/用户。"
+        },
+        {
+          "plan": "月付基础套餐",
+          "price": "100",
+          "currency": "USD",
+          "period": "month",
+          "note": "Starter 含5用户；额外 $6/月/用户。"
+        },
+        {
+          "plan": "Pro",
+          "price": "6210",
+          "currency": "USD",
+          "period": "year",
+          "note": "含10用户；额外 $130/年/用户。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "20000",
+          "currency": "USD",
+          "period": "year",
+          "note": "起价，按报价和部署支持范围。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "AGPL 核心，自己维护服务器。"
+        },
+        "visual_reports": {
+          "value": "yes",
+          "note": "无代码查询与可视化。"
+        },
+        "sql": {
+          "value": "yes",
+          "note": "原生 SQL 与权限控制。"
+        },
+        "semantic": {
+          "value": "yes",
+          "note": "模型和指标。"
+        },
+        "scheduling": {
+          "value": "yes",
+          "note": "邮件订阅、告警。"
+        },
+        "rls": {
+          "value": "paid",
+          "note": "高级行/列级访问控制在 Pro+。"
+        },
+        "embed": {
+          "value": "partial",
+          "note": "免费 branded guest，商业交互嵌入另计。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "官方 OAuth MCP；JWT 与工具限制 Pro+。"
+        },
+        "git": {
+          "value": "paid",
+          "note": "Pro+ 的 YAML serialization 支持版本管理。"
+        }
+      },
+      "sources": [
+        "https://www.metabase.com/",
+        "https://www.metabase.com/pricing",
+        "https://www.metabase.com/license",
+        "https://www.metabase.com/docs/latest/ai/mcp",
+        "https://www.metabase.com/articles/start-free-open-source-or-cloud",
+        "https://github.com/metabase/metabase",
+        "https://github.com/metabase/metabase/releases/tag/v0.66.3"
+      ],
+      "github_stars": null,
+      "latest_release": "v0.66.3",
+      "latest_release_date": null,
+      "latest_release_date_note": "已核官方 GitHub 最新开源标签；精确发布时间未核。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "apache-superset",
+      "name": "Apache Superset",
+      "official_url": "https://superset.apache.org/",
+      "github_url": "https://github.com/apache/superset",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Apache 开源 BI 平台，SQL Lab 与可视化探索器连接多种 SQL 数据库，适合已有数据仓库及运维能力的团队。",
+      "price_summary": "Apache-2.0 免费自建，基础设施、数据仓库与第三方托管另计。",
+      "free_tier_limits": "软件本身无订阅费，数据库驱动按 DB-API/SQLAlchemy 兼容性，支持数据集、指标、可视化、图表、缓存及告警。Superset 权限不能替代数据库防火墙，管理员是受信任角色；生产须最小权限数据库凭据、限制 SQL Lab 与模板能力。6.1.0 官方 MCP 为独立进程，可列仪表盘、查数据、执行 SQL、创建图表，开发无认证固定用户模式不能生产使用，生产采用受验证身份/JWT，限制工具范围。嵌入需受信任的 guest token 与数据规则，不是公开匿名数据访问。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "无软件许可费，部署及查询费用另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 自建。"
+        },
+        "visual_reports": {
+          "value": "yes",
+          "note": "Explore 可视化与仪表盘。"
+        },
+        "sql": {
+          "value": "yes",
+          "note": "SQL Lab。"
+        },
+        "semantic": {
+          "value": "yes",
+          "note": "虚拟数据集与指标。"
+        },
+        "scheduling": {
+          "value": "yes",
+          "note": "Alerts/Reports，需配置后台任务。"
+        },
+        "rls": {
+          "value": "yes",
+          "note": "RLS、角色；数据库最小权限仍必要。"
+        },
+        "embed": {
+          "value": "yes",
+          "note": "嵌入 SDK 与 guest token 规则。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "6.1.0 官方 MCP；不能生产使用开发无认证模式。"
+        },
+        "git": {
+          "value": "partial",
+          "note": "导入导出与配置可版本管理，不是完整 dbt 语义层。"
+        }
+      },
+      "sources": [
+        "https://superset.apache.org/",
+        "https://superset.apache.org/admin-docs/security/",
+        "https://superset.apache.org/admin-docs/6.1.0/configuration/mcp-server/",
+        "https://superset.apache.org/user-docs/6.1.0/using-superset/using-ai-with-superset/",
+        "https://github.com/apache/superset",
+        "https://github.com/apache/superset/releases/tag/6.1.0"
+      ],
+      "github_stars": null,
+      "latest_release": "6.1.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方 GitHub 正式发布，时间戳未核。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "lightdash",
+      "name": "Lightdash",
+      "official_url": "https://www.lightdash.com/",
+      "github_url": "https://github.com/lightdash/lightdash",
+      "license": "MIT（核心）/ Source Available（企业模块）",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "以语义指标和代码化分析为核心的 BI，支持 dbt 与独立 YAML、版本管理、可视化和 AI 数据应用。",
+      "price_summary": "自建开源核心免费；Cloud Pro $3,000/月起，不按座位，Enterprise 询价。",
+      "free_tier_limits": "仓库核心 MIT，企业目录另有 Source Available 许可，需有效订阅。Cloud Pro 由 $3,000/月起，用户不限，含每月 5,000 AI credits，更多额度可购买或按使用量，单价未公开；BYOK 不消耗平台 AI credits，支付模型提供商费用，设置价格询问厂商。21 天云试用无需付款资料。嵌入单独按图表加载计费：定价表列前 1,000 次免费、之后 $0.05/次，或者每个嵌入工作实例 $790/月，含 100,000 次；以实际合同计量期为准。Enterprise 自建或云托管，SSO/SCIM 等受套餐约束，不能当作免费核心。官方数据 MCP 与公开文档 MCP 是不同服务；后者只答文档，不访问工作区数据，连接实际项目应按用户权限和工具范围审批。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "仅 MIT 核心，部署与企业功能另计。"
+        },
+        {
+          "plan": "云端 Pro 起价",
+          "price": "3000",
+          "currency": "USD",
+          "period": "month",
+          "note": "不限用户；AI 和嵌入有独立用量。"
+        },
+        {
+          "plan": "商业版询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "Enterprise 可自建或云托管。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "核心 MIT，EE 另许可。"
+        },
+        "visual_reports": {
+          "value": "yes",
+          "note": "图表与可探索仪表盘。"
+        },
+        "sql": {
+          "value": "partial",
+          "note": "围绕仓库与模型，普通用户需按权限使用 SQL。"
+        },
+        "semantic": {
+          "value": "yes",
+          "note": "dbt 或独立 YAML 指标。"
+        },
+        "scheduling": {
+          "value": "yes",
+          "note": "支持调度，方案限制见价格表。"
+        },
+        "rls": {
+          "value": "partial",
+          "note": "用户属性、语义/嵌入权限需核对套餐。"
+        },
+        "embed": {
+          "value": "paid",
+          "note": "独立嵌入计价。"
+        },
+        "mcp": {
+          "value": "paid",
+          "note": "云端官方项目 MCP；公开文档端点不是数据 MCP。"
+        },
+        "git": {
+          "value": "yes",
+          "note": "Git 与内容即代码。"
+        }
+      },
+      "sources": [
+        "https://www.lightdash.com/",
+        "https://www.lightdash.com/pricing",
+        "https://github.com/lightdash/lightdash",
+        "https://github.com/lightdash/lightdash/blob/main/LICENSE",
+        "https://github.com/lightdash/lightdash/blob/main/packages/backend/src/ee/LICENSE",
+        "https://github.com/lightdash/lightdash/releases/tag/3.554.0",
+        "https://docs.lightdash.com/agents",
+        "https://docs.lightdash.com/agents/lightdash-docs-mcp",
+        "https://docs.lightdash.com/workspace-admin/ai-settings",
+        "https://www.lightdash.com/media-kit"
+      ],
+      "github_stars": null,
+      "latest_release": "3.554.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方 GitHub 最新正式标签；精确发布时间未核。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "evidence",
+      "name": "Evidence",
+      "official_url": "https://evidence.dev/",
+      "github_url": "https://github.com/evidence-dev/evidence",
+      "license": "MIT（Evidence Core）",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "SQL 与 Markdown 驱动数据报告；当前 Evidence Core 通过服务端连接仓库，Studio 是付费托管与团队能力。",
+      "price_summary": "Core 免费自建；Studio Team $2,500/月，不限用户/项目，Enterprise 询价。",
+      "free_tier_limits": "官方明确区分旧版静态生成（构建时打包数据、浏览器 DuckDB WASM）与当前 Core（Markdoc、单数据仓库、SQL 后端执行）。自建当前 Core 用官方 Docker 的 evidence serve 与 direct connector，非默认包含 Studio 用户认证、访问规则、Evidence Agent/MCP；可用共享 Basic Auth 或自行部署反代/SSO，必须妥善保护仓库凭据、加强认证和权限。Studio Team $2,500/月含20,000 AI credits/月，超出 $0.01/credit；30天试用，是否绑卡未核。Enterprise 提供 SSO/SCIM、行级权限、外部嵌入与 BYOK 等，嵌入 MCP 为已启用的 Enterprise beta。公开文档 MCP 不等于查询工作区。数据仓库查询仍计费。旧版 GitHub release 不作为当前 Core CLI 版本。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MIT Core，自行承担服务器及查询支出。"
+        },
+        {
+          "plan": "托管团队版",
+          "price": "2500",
+          "currency": "USD",
+          "period": "month",
+          "note": "不限用户和项目，AI credits 另有配额。"
+        },
+        {
+          "plan": "商业版询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "Enterprise 用户认证、嵌入等。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Core MIT，生产 server 自建。"
+        },
+        "visual_reports": {
+          "value": "yes",
+          "note": "Markdown 交互图表。"
+        },
+        "sql": {
+          "value": "yes",
+          "note": "当前 Core 后端 SQL。"
+        },
+        "semantic": {
+          "value": "yes",
+          "note": "模型、指标和变量。"
+        },
+        "scheduling": {
+          "value": "paid",
+          "note": "Studio 定时报表。"
+        },
+        "rls": {
+          "value": "paid",
+          "note": "Studio Enterprise；自建需自行保障。"
+        },
+        "embed": {
+          "value": "paid",
+          "note": "Studio Enterprise 外部嵌入；自建是独立部署。"
+        },
+        "mcp": {
+          "value": "paid",
+          "note": "Studio MCP；嵌入 MCP beta Enterprise。"
+        },
+        "git": {
+          "value": "yes",
+          "note": "SQL/Markdown 与版本管理。"
+        }
+      },
+      "sources": [
+        "https://evidence.dev/",
+        "https://evidence.dev/pricing",
+        "https://docs.evidence.dev/",
+        "https://docs.evidence.dev/self-host",
+        "https://docs.evidence.dev/migration-guide",
+        "https://docs.evidence.dev/mcp/embedded",
+        "https://github.com/evidence-dev/evidence",
+        "https://github.com/evidence-dev/evidence/blob/main/LICENSE",
+        "https://github.com/evidence-dev/evidence/releases/latest"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub 最新包标签属于旧版，当前 Core CLI 精确版本未核。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "power-bi",
+      "name": "Microsoft Power BI",
+      "official_url": "https://www.microsoft.com/en-us/power-platform/products/power-bi",
+      "github_url": null,
+      "license": "专有商业软件",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Microsoft 的商业智能报表与语义模型平台，Windows Desktop 编报、Fabric 云端协作及移动端查看。",
+      "price_summary": "Desktop 和个人免费使用；Pro $168/人/年，PPU $288/人/年；容量、嵌入另计。",
+      "free_tier_limits": "美国公示价格 Pro 每人 $14/月、按年付 $168；Premium Per User 每人 $24/月、按年付 $288。免费个人工作区及 Desktop 不等于免费团队发布共享，无需绑定信用卡的免费注册仍受组织账号及区域限制。共享工作区通常要求创作者和查看者 Pro，符合 F64+ 或 P1+ 容量的 Viewer 可免费查看；PPU 内容通常需要 PPU，不能用普通免费账户访问。Pro 模型1GB、每天8次刷新；PPU 模型100GB、每天48次刷新。容量与 Azure 嵌入按独立规则，Windows Desktop 非原生 macOS；中国世纪互联版产品和价格另核。官方 MCP 区分可写模型 Authoring（本地 Desktop/PBIP 或 hosted preview）与只读 Fabric IQ，后者按原有权限、RLS/OLS 查询；Hosted endpoint 须租户管理员许可，不是任意公开 API。",
+      "prices": [
+        {
+          "plan": "免费个人使用",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费 Desktop 与个人工作区，不是免费团队协作。"
+        },
+        {
+          "plan": "Pro 年费（每用户）",
+          "price": "168",
+          "currency": "USD",
+          "period": "year",
+          "note": "按年结算，美国公开价。"
+        },
+        {
+          "plan": "PPU 年费（每用户）",
+          "price": "288",
+          "currency": "USD",
+          "period": "year",
+          "note": "按年结算，容量另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "no",
+          "note": "Desktop 免费不等于开源服务器。"
+        },
+        "visual_reports": {
+          "value": "yes",
+          "note": "桌面可视化报告、Web 查看。"
+        },
+        "sql": {
+          "value": "partial",
+          "note": "SQL 连接与 native query；语义查询以 DAX 为主。"
+        },
+        "semantic": {
+          "value": "yes",
+          "note": "语义模型与 DAX。"
+        },
+        "scheduling": {
+          "value": "partial",
+          "note": "订阅刷新权限、频率受套餐/容量约束。"
+        },
+        "rls": {
+          "value": "yes",
+          "note": "语义模型 RLS/OLS，工作区角色有区别。"
+        },
+        "embed": {
+          "value": "paid",
+          "note": "容量/许可证与身份模式有独立规则。"
+        },
+        "mcp": {
+          "value": "partial",
+          "note": "官方 Authoring 可写与 Fabric IQ 只读，Hosted preview/租户审批。"
+        },
+        "git": {
+          "value": "yes",
+          "note": "PBIP/TMDL 可版本管理。"
+        }
+      },
+      "sources": [
+        "https://www.microsoft.com/en-us/power-platform/products/power-bi",
+        "https://www.microsoft.com/en-us/microsoft-fabric/features/power-bi/pricing",
+        "https://learn.microsoft.com/en-us/power-bi/service-features-license-type",
+        "https://learn.microsoft.com/en-us/power-bi/consumer/end-user-features",
+        "https://learn.microsoft.com/en-us/power-bi/developer/mcp/remote-mcp-server-tools",
+        "https://learn.microsoft.com/en-us/power-bi/developer/mcp/mcp-servers-overview",
+        "https://learn.microsoft.com/en-us/fabric/iq/connectors/fabric-iq-mcp"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "google-data-studio",
+      "name": "Google Data Studio (Looker Studio)",
+      "official_url": "https://cloud.google.com/data-studio",
+      "github_url": null,
+      "license": "专有商业软件",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Google 的免代码数据报告与仪表盘，原名 Looker Studio，连接 Sheets、Analytics、BigQuery 等；不同于企业 Looker。",
+      "price_summary": "基本版个人免费；Pro $9/用户/项目/月，即 $108/年（持续12个月）。",
+      "free_tier_limits": "2026 年 Google 将 Looker Studio 改回 Data Studio，免费版报表归个人，Pro 由组织所有、团队工作区与支持。自助 Pro 按每个分配座位、每项目、每月 $9 计，即使不使用仍计；普通被分享的查看者不必为同一份 Pro 报表买座位，大型 MAU 商业合同另定。Pro 订阅连接 Google Cloud Billing，基础免费报表不代表 BigQuery、收费连接器或外部数据查询免费。数据凭据区分所有者/查看者/服务账号；所有者凭据报表可能让无需底层授权的查看者访问数据，必须限制共享范围。官方 Linking API 与资产权限 API 不等同于可查询业务数据 MCP；未核实 Data Studio 自身的官方数据 MCP，不能套用 Looker 或 BigQuery 的 MCP。",
+      "prices": [
+        {
+          "plan": "免费个人使用",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "个人报表，数据源与连接器可能收费。"
+        },
+        {
+          "plan": "Pro（每用户每项目）",
+          "price": "9",
+          "currency": "USD",
+          "period": "month",
+          "note": "分配座位即计费；Cloud Billing；大型 MAU 方案另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "no",
+          "note": "Google 托管，非自建 OSS。"
+        },
+        "visual_reports": {
+          "value": "yes",
+          "note": "拖放报表与图表。"
+        },
+        "sql": {
+          "value": "partial",
+          "note": "部分连接器支持自定义查询，非通用 SQL 工作台。"
+        },
+        "semantic": {
+          "value": "partial",
+          "note": "计算字段/数据源，非完整 Looker 语义层。"
+        },
+        "scheduling": {
+          "value": "partial",
+          "note": "定期发送，额度与套餐需核。"
+        },
+        "rls": {
+          "value": "partial",
+          "note": "按查看者邮箱过滤与数据凭据配置，不替代仓库权限。"
+        },
+        "embed": {
+          "value": "yes",
+          "note": "报表嵌入，分享与数据凭据仍适用。"
+        },
+        "mcp": {
+          "value": "unknown",
+          "note": "未核实 Data Studio 自身官方数据 MCP。"
+        },
+        "git": {
+          "value": "partial",
+          "note": "资产管理 API 与连接器开发，不等同于完整报表 Git workflow。"
+        }
+      },
+      "sources": [
+        "https://cloud.google.com/data-studio",
+        "https://docs.cloud.google.com/data-studio/welcome",
+        "https://docs.cloud.google.com/data-studio/pro-subscription-overview",
+        "https://docs.cloud.google.com/data-studio/data-credentials-article",
+        "https://docs.cloud.google.com/data-studio/filter-by-email-address",
+        "https://docs.cloud.google.com/data-studio/schedule-automatic-report-delivery",
+        "https://cloud.google.com/blog/products/data-analytics/looker-studio-is-data-studio",
+        "https://developers.google.com/looker-studio/integrate"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
