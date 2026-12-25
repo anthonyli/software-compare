@@ -493,8 +493,8 @@
     },
     {
       "id": "owncloud",
-      "name": "ownCloud",
-      "official_url": "https://owncloud.com/",
+      "name": "ownCloud Classic",
+      "official_url": "https://owncloud.com/download-server/",
       "github_url": "https://github.com/owncloud/core",
       "platforms": [
         "Windows",
@@ -505,32 +505,39 @@
         "Web"
       ],
       "open_source": true,
-      "license": "AGPL-3.0（owncloud/core；企业产品另有商业许可）",
+      "license": "AGPL-3.0（Classic core；商业组件另有许可）",
       "pricing_model": "免费增值",
-      "price_summary": "社区版可自建。企业版与官方托管价格本次未提取，价格未知。",
+      "price_summary": "社区自建免费、不限用户；Standard/Enterprise 最少 25 用户、按年合同询价；官方托管为独立付费服务。",
       "prices": [
         {
           "plan": "社区自建",
           "price": "免费",
           "currency": null,
           "period": null,
-          "note": "开源社区版"
+          "note": "不限用户，软件免费，基础设施自备。"
         },
         {
-          "plan": "Enterprise / 官方云",
-          "price": "未知",
+          "plan": "商业支持 / 企业模块",
+          "price": "询价",
           "currency": null,
           "period": null,
-          "note": "请以 owncloud.com 为准"
+          "note": "Standard/Enterprise 从 25 用户起，按年签约。"
+        },
+        {
+          "plan": "官方托管（独立服务）",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "ownCloud.online 14 天试用，不等同自建。"
         }
       ],
-      "free_tier_limits": "社区版软件可自建，服务器和运维自备。原生安装的 Classic 10 升到 Classic 11 需要迁移至 Docker，不是原地替换软件包。Infinite Scale 是另一套产品，其标准迁移不包括日历和通讯录。未安装或实测迁移。",
-      "github_stars": 8849,
+      "free_tier_limits": "社区版软件可自建且不限用户，服务器和运维自备。Classic 10 在 2026-12-31 支持结束，并非当天自动停机；原生安装的 Classic 10 升到 Classic 11（PHP 8.3）需迁移至 Docker，不是原地替换软件包。Desktop 6 系列支持 Classic 10/11（6.0.3 已发布）；Desktop 7 系列仅兼容 Infinite Scale，7.0 未向公众发布，不应将 Classic 客户端升级到 7.1。Infinite Scale 是另一套产品，其标准迁移不包括日历和通讯录；ocis-groupware 处于测试反馈阶段。Standard/Enterprise 从 25 用户起、年付询价；Enterprise 30 天试用，官方 ownCloud.online 14 天试用，均非长期免费托管，支付要求未核实。Classic 服务端加密不阻止管理员读取；旧 Enterprise E2EE 浏览器插件在 Classic 11 的具体兼容性未核实。未安装或实测迁移。",
+      "github_stars": 8857,
       "latest_release": "11.1.0",
       "latest_release_date": "2026-11-03 17:51",
-      "latest_release_date_note": "GitHub 标签 v11.1.0，已转换为 Asia/Shanghai。stargazers_count=8849。注意 ownCloud Infinite Scale 等新产品线可能不在 core 仓库发版。",
+      "latest_release_date_note": "Classic 11 维护线正式 GitHub Release v11.1.0，发布时间 2026-11-03T09:51:47Z，已转北京时间。GitHub releases/latest 指向 10.16.8（10.x 旧维护线），不覆盖此条目。",
       "maintenance_status": "活跃",
-      "summary": "此条目对比开源自建的 ownCloud Classic。Classic 10 支持至 2026 年 12 月 31 日；仍在维护的 Classic 11 只支持 Docker 部署。",
+      "summary": "此条目对比开源自建的 ownCloud Classic。Classic 10 支持至 2026 年 12 月 31 日；仍在维护的 Classic 11 只支持 Docker 部署，必须使用 Desktop 6.x。",
       "features": {
         "realtime": {
           "value": "partial",
@@ -546,7 +553,7 @@
         },
         "e2e_encrypt": {
           "value": "unknown",
-          "note": "企业功能可能包含加密，未打开功能页"
+          "note": "服务端加密不是端到端；旧 Enterprise 浏览器 E2EE 插件存在，Classic 11 兼容性未确认。"
         },
         "versions": {
           "value": "yes",
@@ -554,7 +561,7 @@
         },
         "conflict": {
           "value": "yes",
-          "note": "同步冲突处理"
+          "note": "Desktop 6.x 保留本地冲突副本，可选上传冲突文件。"
         },
         "self_host": {
           "value": "yes",
@@ -562,7 +569,7 @@
         },
         "mobile": {
           "value": "yes",
-          "note": "有移动客户端"
+          "note": "iOS、Android 支持 Classic；桌面端须 6.x。"
         },
         "share_link": {
           "value": "yes",
@@ -570,21 +577,142 @@
         },
         "block_level": {
           "value": "unknown",
-          "note": "未确认当前客户端实现"
+          "note": "Classic 6.x 客户端当前块级实现未确认。"
         },
         "ignore_rules": {
           "value": "yes"
         }
       },
       "sources": [
-        "https://owncloud.com/",
+        "https://owncloud.com/download-server/",
         "https://github.com/owncloud/core",
-        "https://doc.owncloud.com/desktop/7.1/using.html",
+        "https://github.com/owncloud/core/blob/v11.1.0/COPYING",
+        "https://github.com/owncloud/core/releases/tag/v11.1.0",
+        "https://github.com/owncloud/core/releases/tag/v10.16.8",
+        "https://doc.owncloud.com/desktop_release_notes.html",
+        "https://doc.owncloud.com/desktop/6.0/using.html",
+        "https://doc.owncloud.com/desktop/6.0/conflicts.html",
         "https://owncloud.com/blogs/oc-classic-10-reaches-end-of-support-on-31-december-2026-your-two-paths-forward/",
         "https://doc.owncloud.com/server/11.1/admin_manual/installation/installing_with_docker.html",
-        "https://doc.owncloud.com/server/11.1/admin_manual/maintenance/migrate_owncloud/migrating.html"
+        "https://doc.owncloud.com/server/11.1/admin_manual/maintenance/migrate_owncloud/migrating.html",
+        "https://owncloud.com/pricing/",
+        "https://doc.owncloud.com/server/11.1/admin_manual/configuration/files/encryption/encryption_configuration.html",
+        "https://marketplace.owncloud.com/apps/e2eeshare/",
+        "https://doc.owncloud.com/index.html"
       ],
-      "collected_at": "2026-11-30"
+      "collected_at": "2026-12-26",
+      "release_source": "catalog",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "owncloud-infinite-scale",
+      "name": "ownCloud Infinite Scale (oCIS)",
+      "official_url": "https://owncloud.com/infinite-scale/",
+      "github_url": "https://github.com/owncloud/ocis",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iOS",
+        "Web",
+        "Self-hosted"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0（oCIS 9.0 服务器与发布二进制；客户端等独立许可）",
+      "pricing_model": "免费增值",
+      "price_summary": "oCIS 9.0 Apache-2.0 自建免费，硬件和运维自备；商业支持与托管合同另行询价。",
+      "prices": [
+        {
+          "plan": "社区自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "9.0 发布二进制也采用 Apache-2.0。"
+        },
+        {
+          "plan": "商业支持",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "托管、商业支持与云资源不包含在免费软件许可内。"
+        }
+      ],
+      "free_tier_limits": "oCIS 9.0（Frances）官方发布日为 2026-12-09，GitHub 正式发布 12-22；发布二进制已移除 EULA，Apache-2.0。Go 微服务、Spaces 权限、WebDAV、LibreGraph、OIDC，单二进制或 Docker/Kubernetes 自建。Desktop 7.1 仅支持 oCIS，macOS 最低 13；7 系列取消命令行同步客户端、带宽限速和上传冲突文件功能，仍保留本地冲突副本。9.0 移除 posixfs 和 owncloudsql 存储驱动（不等于普通 POSIX 文件系统不支持），decomposedfs 默认方案不受影响；厂商无这两种驱动的迁移工具，需先另行迁出数据、验证备份及新存储，不能盲目原地升级，8.2 已不再更新。Safe 是 MFA 保护的隔离存储，可受控群组分享，但无公共链接，不等于客户端端到端加密。日历/通讯录的 ocis-groupware 仍在测试，标准 Classic 迁移不含这两类。官方独立 ocis-mcp-server 1.1.0 支持上传、共享、用户和权限等工具，修复旧 HTTP 无 bearer 校验问题；使用最小权限独立凭据，限制网络和写入，不视作只读，也不保证数据从不被外部 AI 客户端读取。未安装或实测。",
+      "github_stars": 2222,
+      "latest_release": "v9.0.0",
+      "latest_release_date": "2026-12-22 23:17",
+      "latest_release_date_note": "GitHub Release 2026-12-22T15:17:40Z 已转北京时间；厂商公告另记发行日期 2026-12-09。此行跟踪正式生产版本。",
+      "release_source": "catalog",
+      "maintenance_status": "活跃",
+      "summary": "独立于 PHP Classic 的 Go 云原生文件同步与共享服务器，9.0 正式版使用 Apache-2.0、支持 Spaces、移动端和独立 MCP。",
+      "features": {
+        "realtime": {
+          "value": "partial",
+          "note": "桌面后台同步，官方容量估算以默认 30 秒检查为例，不承诺每次立即。"
+        },
+        "selective": {
+          "value": "yes",
+          "note": "7.1 可选择文件夹；VFS 取决于系统，Windows 文档明确支持。"
+        },
+        "p2p_lan": {
+          "value": "no",
+          "note": "客户端通过服务器 WebDAV 同步，非局域网 P2P。"
+        },
+        "e2e_encrypt": {
+          "value": "unknown",
+          "note": "MFA Safe/隔离存储不等同端到端加密，未确认 oCIS 9.0 客户端 E2EE。"
+        },
+        "versions": {
+          "value": "yes",
+          "note": "文件版本与回收站，保留依配置及角色。"
+        },
+        "conflict": {
+          "value": "yes",
+          "note": "Desktop 7.1 保留本地冲突副本；不再支持上传这些冲突文件。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 服务器，单二进制 / Docker / Kubernetes；9.0 旧驱动限制见说明。"
+        },
+        "mobile": {
+          "value": "yes",
+          "note": "官方 iOS/Android 支持 oCIS 和 Classic。"
+        },
+        "share_link": {
+          "value": "yes",
+          "note": "普通 Spaces 支持分享链接，Safe 禁止公共链接。"
+        },
+        "block_level": {
+          "value": "unknown",
+          "note": "可恢复上传和 WebDAV 不等同于文件块差异同步，当前实现未核实。"
+        },
+        "ignore_rules": {
+          "value": "yes",
+          "note": "Desktop 7.1 含内置排除规则和自定义筛选。"
+        }
+      },
+      "sources": [
+        "https://owncloud.com/infinite-scale/",
+        "https://github.com/owncloud/ocis",
+        "https://github.com/owncloud/ocis/blob/v9.0.0/LICENSE",
+        "https://github.com/owncloud/ocis/releases/tag/v9.0.0",
+        "https://owncloud.com/blogs/owncloud-infinite-scale-9-0-frances-is-here/",
+        "https://doc.owncloud.com/desktop_release_notes.html",
+        "https://doc.owncloud.com/desktop/7.1/using.html",
+        "https://doc.owncloud.com/desktop/7.1/conflicts.html",
+        "https://doc.owncloud.com/ocis/9.0/admin/prerequisites/prerequisites.html",
+        "https://doc.owncloud.com/ocis/9.0/developer/ocis/storage/storagedrivers.html",
+        "https://doc.owncloud.com/ocis/9.0/admin/migration/upgrading-ocis.html",
+        "https://doc.owncloud.com/index.html",
+        "https://owncloud.com/blogs/oc-classic-10-reaches-end-of-support-on-31-december-2026-your-two-paths-forward/",
+        "https://owncloud.com/blogs/owncloud-infinite-scale-8-1-0-mfa-gated-vault-storage-arrives/",
+        "https://owncloud.com/blogs/owncloud-infinite-scale-mcp-server-1-1-0-bearer-secret-enforcement-closes-unauthenticated-tool-access-on-the-http-transport/",
+        "https://github.com/owncloud/ocis-mcp-server/releases/tag/v1.1.0",
+        "https://owncloud.com/pricing/"
+      ],
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
     },
     {
       "id": "dropbox",
