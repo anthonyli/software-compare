@@ -1,0 +1,722 @@
+{
+  "category_slug": "vector-databases",
+  "category_name_zh": "向量数据库与相似度搜索",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "按实际使用方式比较 RAG、语义检索和数据管理。向量存储字节、对象、搜索空间、RU/WU/vCU 与模型 Token 是不同计费单位；先核数据维度、查询量、租户权限、持久化与备份，不能直接把产品吞吐宣传当实测。免费托管可能因不活跃删数据。Chroma Cloud 于 2026-12-22 停止读请求，OSS ChromaDB 仍继续；PyMilvus SDK 3.0.6 与 3.1.0rc122 曾有供应链事件，官方建议升级安全版本并按公告检查。以下为官方资料，未安装、调用 MCP 或连接真实数据库。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "免费自建"
+    },
+    {
+      "key": "free_cloud",
+      "label": "长期免费托管"
+    },
+    {
+      "key": "embedded",
+      "label": "本地进程内使用"
+    },
+    {
+      "key": "dense",
+      "label": "稠密向量检索"
+    },
+    {
+      "key": "hybrid",
+      "label": "稀疏/关键词及混合检索"
+    },
+    {
+      "key": "filters",
+      "label": "结构化元数据过滤"
+    },
+    {
+      "key": "scale",
+      "label": "多节点扩展"
+    },
+    {
+      "key": "backup",
+      "label": "备份 / 快照"
+    },
+    {
+      "key": "auth",
+      "label": "访问控制"
+    },
+    {
+      "key": "embedding",
+      "label": "嵌入模型集成"
+    },
+    {
+      "key": "mcp",
+      "label": "官方数据访问 MCP"
+    },
+    {
+      "key": "api",
+      "label": "查询 API / SDK"
+    }
+  ],
+  "products": [
+    {
+      "id": "qdrant",
+      "name": "Qdrant",
+      "official_url": "https://qdrant.tech/",
+      "github_url": "https://github.com/qdrant/qdrant",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "macOS（Docker）",
+        "Windows（Docker/WSL）",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Rust 向量搜索引擎，多向量/稀疏混合检索、JSON payload 过滤与分片，支持本地自建或托管。",
+      "price_summary": "Apache-2.0 自建免费；托管 Free 0.5 vCPU、1GB RAM、4GB 磁盘；Standard 按资源计费，Premium 询价。",
+      "free_tier_limits": "免费托管单节点 0.5 vCPU / 1GB RAM / 4GB disk，无高可用；官方创建集群明确需要绑定信用卡，不使用 7 天暂停，连续 4 周不使用且未恢复将删除数据。Standard 按 CPU、内存、磁盘和备份使用量，99.5% SLA；Premium 99.9% SLA、SSO/私有 VPC 等另约最低消费。Hybrid 自带基础设施由厂商管理与 Private 隔离部署是商业方案，非开源自建费。云端推理支持部分免费档厂商模型，额外模型与精确使用限额以集群 Inference 页面为准；厂商 FAQ 提到付费集群每模型每月 500 万免费 Token，文档另称其托管模型无 Token 费，不能据此承诺无条件无限。第三方模型由其 API key 直接计费。内置 HNSW、稠密/稀疏/多向量与 RRF/DBSF；本地 Edge 与 Python 本地模式不同于分布式服务。默认快速启动无认证，不应公开暴露；显式 API key/TLS 和最小权限。官方提示 Windows Docker/WSL 主机目录挂载存在文件系统数据丢失风险，优先使用命名卷；持久化要求 POSIX 块级存储，不支持直接用 NFS/S3 作为数据盘。官方独立 MCP 是语义记忆查找/存储工具，对端口开放会以服务凭据执行，设置独立鉴权、限制连接与写入。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "运维、硬件与模型另计。"
+        },
+        {
+          "plan": "免费托管",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "1GB RAM、4GB disk；需绑卡并关注休眠删除。"
+        },
+        {
+          "plan": "按资源计费",
+          "price": "按量",
+          "currency": null,
+          "period": null,
+          "note": "Standard 按 CPU/RAM/磁盘/备份。"
+        },
+        {
+          "plan": "商业版询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "Premium/Hybrid/Private 不同许可。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 OSS 服务。"
+        },
+        "free_cloud": {
+          "value": "yes",
+          "note": "永久免费单节点但需信用卡、闲置删除。"
+        },
+        "embedded": {
+          "value": "partial",
+          "note": "Qdrant Edge beta/Python 本地模式另有限制。"
+        },
+        "dense": {
+          "value": "yes",
+          "note": "HNSW 与准确检索。"
+        },
+        "hybrid": {
+          "value": "yes",
+          "note": "稀疏/稠密融合、多向量。"
+        },
+        "filters": {
+          "value": "yes",
+          "note": "Payload JSON 索引和过滤。"
+        },
+        "scale": {
+          "value": "yes",
+          "note": "分片与副本需配置。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "自建快照，托管高级备份。"
+        },
+        "auth": {
+          "value": "yes",
+          "note": "鉴权配置与集合级权限按版本/档位。"
+        },
+        "embedding": {
+          "value": "yes",
+          "note": "FastEmbed、云推理或模型服务费用另计。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "官方独立记忆 MCP，存储工具可写。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "REST/gRPC 与语言 SDK。"
+        }
+      },
+      "sources": [
+        "https://qdrant.tech/",
+        "https://qdrant.tech/pricing/",
+        "https://qdrant.tech/cloud/",
+        "https://qdrant.tech/documentation/cloud/create-cluster/",
+        "https://qdrant.tech/documentation/cloud/pricing-payments/",
+        "https://qdrant.tech/documentation/cloud/inference/",
+        "https://qdrant.tech/documentation/embeddings/qdrant-cloud-inference/",
+        "https://qdrant.tech/documentation/security/",
+        "https://qdrant.tech/documentation/installation/",
+        "https://github.com/qdrant/qdrant",
+        "https://github.com/qdrant/qdrant/releases/tag/v1.21.0",
+        "https://github.com/qdrant/mcp-server-qdrant"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.21.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方 GitHub 最新正式标签，精确发布时间未确认。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "weaviate",
+      "name": "Weaviate",
+      "official_url": "https://weaviate.io/",
+      "github_url": "https://github.com/weaviate/weaviate",
+      "license": "BSD-3-Clause Community；wl 企业及平台模块商业许可",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "Linux",
+        "macOS",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "兼顾对象、向量与文本索引的向量数据库，支持混合搜索、嵌入模块、云托管与社区自建。",
+      "price_summary": "Community 自建免费；Cloud Free 一库、10万对象、1GB 内存、10GB 磁盘；Flex $45/月最低，Premium/Enterprise 询价。",
+      "free_tier_limits": "Community 核心 BSD-3-Clause，公开仓库 wl 目录企业/平台模块另有商业许可，看到源代码不表示有权使用；Windows 官方不支持原生服务器，可用 Docker/WSL。免费托管无需绑卡，每用户一个数据库（AWS 可选区域、Cost Optimized），10万对象、1GB 内存、10GB 磁盘；嵌入最多每日2,000次，Query Agent 每月1,000请求；7天闲置暂停、累计30天永久删除，恢复期限内可手动恢复或升档。Flex 最少 $45/月包含向量维度与存储的基础账单，备份额外；报价随区域、索引、压缩、数据量，免费流量促销不是永久。Query Agent 高额度、模型、转出等按实际用量。向量、BM25 与 hybrid 搜索和过滤，存储对象及多租户需配置权限。官方数据库 MCP 云端始终开启，默认非只读，可配置关闭写能力；自建开启后同 REST 端口鉴权，read_mcp 和集合/数据/tenant RBAC 仍适用。工具列举不代表有执行权限。另有只读 Query Agent MCP 和公开文档 MCP，不等同数据库写入；外部模型与数据权限另控。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "BSD 社区核心，企业模块另计。"
+        },
+        {
+          "plan": "免费托管",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "一库、10万对象；无需卡但30天闲置删除。"
+        },
+        {
+          "plan": "Flex 最低月费",
+          "price": "45",
+          "currency": "USD",
+          "period": "month",
+          "note": "最低消费，备份另计。"
+        },
+        {
+          "plan": "商业版询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "高级托管/企业自建。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Community BSD 核心。"
+        },
+        "free_cloud": {
+          "value": "yes",
+          "note": "免费一库，闲置删除。"
+        },
+        "embedded": {
+          "value": "partial",
+          "note": "Embedded 适用场景有限，官方建议部署服务器。"
+        },
+        "dense": {
+          "value": "yes",
+          "note": "HNSW/HFresh 等索引，依版本。"
+        },
+        "hybrid": {
+          "value": "yes",
+          "note": "BM25/向量混合。"
+        },
+        "filters": {
+          "value": "yes",
+          "note": "对象字段和元数据过滤。"
+        },
+        "scale": {
+          "value": "yes",
+          "note": "分片、副本、多节点。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "备份模块及托管备份另计。"
+        },
+        "auth": {
+          "value": "yes",
+          "note": "API key 与 RBAC/企业模块区分。"
+        },
+        "embedding": {
+          "value": "yes",
+          "note": "嵌入模块、外部模型、云 embeddings。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "数据库 MCP 可写；Query Agent MCP 只读。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "GraphQL/REST/gRPC 与 SDK。"
+        }
+      },
+      "sources": [
+        "https://weaviate.io/",
+        "https://weaviate.io/pricing",
+        "https://github.com/weaviate/weaviate",
+        "https://github.com/weaviate/weaviate/blob/main/LICENSE",
+        "https://github.com/weaviate/weaviate/releases/tag/v1.41.3",
+        "https://docs.weaviate.io/cloud/manage-clusters/create",
+        "https://docs.weaviate.io/deploy/enterprise",
+        "https://docs.weaviate.io/deploy/installation-guides",
+        "https://docs.weaviate.io/weaviate/configuration/mcp-server",
+        "https://docs.weaviate.io/query-agent/clients/mcp"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.41.3",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方 GitHub 最新正式标签，精确发布时间未确认。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26",
+      "source_availability": "partial"
+    },
+    {
+      "id": "milvus",
+      "name": "Milvus (Zilliz Cloud)",
+      "official_url": "https://milvus.io/",
+      "github_url": "https://github.com/milvus-io/milvus",
+      "license": "Apache-2.0（Milvus）；Zilliz Cloud 商业服务",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "高扩展向量数据库，Milvus Lite、本地服务器与 Kubernetes 分布式；Zilliz Cloud 是另计费的托管实现。",
+      "price_summary": "Milvus OSS 免费自建；Zilliz Free 5GB / 每月 250 万 vCUs / 5 collections；Serverless 按操作量，Dedicated 按 CU/存储。",
+      "free_tier_limits": "Milvus Apache-2.0，Lite 是 Python 本地库；3.x Lite 路径为目录、2.x 单文件需导出迁移，Windows pip 需明确装 Lite 包；Standalone 和 Distributed 依赖、版本及运维不同，不把云版当完全免费。Zilliz Free 5GB、250万月 vCUs、最多5 collections，无需付费方法，7天闲置暂停可恢复；存储超限需清理数据或升档；vCU 是月操作额度，删数据不能重置额度，超限具体停用方式未确认，主动删除的免费集群不能通过回收站恢复。工作邮箱注册可获30天 $100 试用金，个人邮箱不符合；加付款方式额外 $100，试用结束未有效支付时商业集群进回收站30天，Free 仍可访问。Serverless vCU 按读写工作量，Dedicated CU/存储，付费暂停仍可能有存储费，BYOC 另约。自建需显式认证、轮换初始管理员凭据、TLS 和最小权限；官方独立 Milvus MCP 含检索及数据管理，Zilliz MCP 则云端授权。官方 2026-12-22 PyMilvus SDK 3.0.6、3.1.0rc122 供应链事件，12-24 更新建议升级 3.0.7 并重建受影响环境；仅已装受影响版者按公告检查，不要通过导入包验证，若导入过或不确定，应轮换该环境可访问凭据；厂商称暂无成功传输数据证据，不代表已实测用户环境。不混淆 Milvus 服务端与 Python SDK 版本。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Milvus 服务器/Lite 免费，部署另计。"
+        },
+        {
+          "plan": "免费托管",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Zilliz 5GB、250万 vCU/月、5 collections。"
+        },
+        {
+          "plan": "按操作计费",
+          "price": "按量",
+          "currency": null,
+          "period": null,
+          "note": "Zilliz Serverless 读写 vCUs 与存储。"
+        },
+        {
+          "plan": "商业版询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "Dedicated / BYOC 等资源计费。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 自建。"
+        },
+        "free_cloud": {
+          "value": "yes",
+          "note": "Zilliz Free 是独立云服务。"
+        },
+        "embedded": {
+          "value": "yes",
+          "note": "Milvus Lite Python，功能小于服务器。"
+        },
+        "dense": {
+          "value": "yes",
+          "note": "多种 ANN 索引与精确查询。"
+        },
+        "hybrid": {
+          "value": "yes",
+          "note": "稀疏/稠密与 BM25 混合，版本区分。"
+        },
+        "filters": {
+          "value": "yes",
+          "note": "标量、JSON 字段条件。"
+        },
+        "scale": {
+          "value": "yes",
+          "note": "分布式版本按组件扩展。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "备份工具/云备份，部署配置。"
+        },
+        "auth": {
+          "value": "yes",
+          "note": "需显式认证、TLS、RBAC。"
+        },
+        "embedding": {
+          "value": "yes",
+          "note": "Function 向量化及外部模型，费用权限另控。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "Zilliz 官方 Milvus 和 Zilliz MCP。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "语言 SDK、REST/gRPC，避开受影响 SDK。"
+        }
+      },
+      "sources": [
+        "https://milvus.io/",
+        "https://milvus.io/docs/install-overview.md",
+        "https://milvus.io/docs/authenticate.md",
+        "https://milvus.io/docs/users_and_roles.md",
+        "https://milvus.io/blog/pymilvus-3-0-6-security-advisory.md",
+        "https://github.com/milvus-io/milvus",
+        "https://github.com/milvus-io/milvus/releases/tag/v3.0.8",
+        "https://zilliz.com/pricing",
+        "https://docs.zilliz.com/docs/register-with-zilliz-cloud",
+        "https://docs.zilliz.com/docs/free-and-serverless-clusters",
+        "https://docs.zilliz.com/docs/faq-get-started",
+        "https://docs.zilliz.com/docs/serverless-cluster-cost",
+        "https://github.com/zilliztech/mcp-server-milvus",
+        "https://github.com/zilliztech/zilliz-mcp-server"
+      ],
+      "github_stars": null,
+      "latest_release": "v3.0.8",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方 GitHub 服务端正式标签，不代表 Python SDK 同版本；发布时间未确认。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "chromadb",
+      "name": "ChromaDB",
+      "official_url": "https://www.trychroma.com/products/chromadb",
+      "github_url": "https://github.com/chroma-core/chroma",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "嵌入型/单节点 AI 检索数据库，Python 本地内存或持久化、HTTP 服务。Chroma Cloud 已停止读写，不列为可用免费云。",
+      "price_summary": "开源 ChromaDB 免费自建；旧 Chroma Cloud 2026-12-07 写停止、12-22 读停止；独立单租户商业托管须询价。",
+      "free_tier_limits": "官方 2026-10-23 公告：旧 Chroma Cloud 12-07 停止写入、12-22 停止读取，原云套餐与旧教程不得继续作为免费云推荐。OSS ChromaDB Apache-2.0 继续、Replit 将继续贡献；产品页另有单租户专用集群询价，不是已停用旧云。Python Client 内存退出丢数据，PersistentClient 持久化；JS/TS 与 Rust 使用 HTTP 客户端连接服务器。基本 Query 为稠密相似度、metadata 和文档全文/正则过滤；云 Search API 文档仍在，但本地稀疏混排及分布式能力需按当前引擎和版本核对，不能用退役服务功能推导本地。默认嵌入函数可在客户端，首次可能需下载模型；外部 embedding 会传数据并另计费。不要把历史认证文档当最新版生产鉴权保证，1.0 版维护者说明旧内置认证不受支持；当前自建部署建议网络隔离和可靠身份授权，tenant/database ID 不等同权限隔离。官方独立 Chroma MCP 支持本地/自建模式，可建集合及检索，需审查写权限和模型连接。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Apache-2.0 本地/自建，部署成本另计。"
+        },
+        {
+          "plan": "商业版询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "单租户专用云，区别退役 Chroma Cloud。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 OSS 仍在。"
+        },
+        "free_cloud": {
+          "value": "no",
+          "note": "旧 Chroma Cloud 已停止读写。"
+        },
+        "embedded": {
+          "value": "yes",
+          "note": "Python 内存与 PersistentClient。"
+        },
+        "dense": {
+          "value": "yes",
+          "note": "Dense Query 及 HNSW 配置。"
+        },
+        "hybrid": {
+          "value": "partial",
+          "note": "全文过滤；旧云 Search API 与本地能力须区分。"
+        },
+        "filters": {
+          "value": "yes",
+          "note": "metadata 及文档条件。"
+        },
+        "scale": {
+          "value": "partial",
+          "note": "常规单节点；专用/分布式部署需核配置。"
+        },
+        "backup": {
+          "value": "partial",
+          "note": "持久化不等于自动云备份；自建需自行维护。"
+        },
+        "auth": {
+          "value": "unknown",
+          "note": "旧内置认证非现行保证，需外部安全层。"
+        },
+        "embedding": {
+          "value": "yes",
+          "note": "本地/外部嵌入函数。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "官方独立 MCP，本地/自建。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "Python、JS/TS、Rust、HTTP。"
+        }
+      },
+      "sources": [
+        "https://www.trychroma.com/products/chromadb",
+        "https://www.trychroma.com/cloud-wind-down",
+        "https://docs.trychroma.com/docs/run-chroma/clients",
+        "https://docs.trychroma.com/docs/querying-collections/query-and-get",
+        "https://docs.trychroma.com/cloud/search-api/overview",
+        "https://github.com/chroma-core/chroma",
+        "https://github.com/chroma-core/chroma/releases/tag/1.5.9",
+        "https://github.com/chroma-core/chroma/issues/4288",
+        "https://github.com/chroma-core/chroma-mcp"
+      ],
+      "github_stars": null,
+      "latest_release": "1.5.9",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方 GitHub 最新 OSS 正式标签，精确发布时间未确认。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "pinecone",
+      "name": "Pinecone Database",
+      "official_url": "https://www.pinecone.io/",
+      "github_url": null,
+      "license": "专有商业托管服务（pg_pinecone 扩展另开源）",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "托管向量和文档检索服务，按数据存储、读写单位、返回流量和嵌入分别计费。",
+      "price_summary": "Starter 免费；Builder $20/月固定费；Standard $50/月最低、Enterprise $500/月最低（使用量抵最低消费）。",
+      "free_tier_limits": "Starter AWS us-east-1 单区域，组织总存储2GB、100万 RU/月、200万 WU/月、1GB egress/月、2用户；Builder $20/月存储10GB、200万 RU/月、500万 WU/月、10GB egress/月、5用户、可选区域，超限阻断而非自动超额收费。Standard $50/月最低、Enterprise $500/月最低，使用量抵扣而非底价再加全部用量；Standard 三周 $300 credits 试用，绑卡条件未确认。普通查询每 GB 所搜 namespace 1RU，最低0.25；返回结果数量不改变 RU，但影响 egress；混合一次请求计一次，两次检索各计。upsert 每 KB 请求 1WU、最低5，替换记录还计旧记录大小；响应流量按返回字节、备份额外。集成模型按 embedding Token 另计，重复/重试写入也产生推理；Starter 部分模型每月500万 Token、Builder 每月1000万，部分模型截至2026-12-31 翻倍促销，非长期额度；Starter 不含 Gemini embedding 2。官方独立 MCP 具查询、upsert、新建集成索引等，可产生写入和费用；读写 API key/命名空间并非天然租户安全，需服务端授权。另有 Apache-2.0 的 pg_pinecone PostgreSQL 扩展，本地原生引擎无需 Pinecone，但 remote engine 对托管索引计费，不能把专有 Pinecone Database 当做可完整自建。",
+      "prices": [
+        {
+          "plan": "免费托管",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "2GB、1M RU、2M WU 与 1GB 月转出。"
+        },
+        {
+          "plan": "Builder 月费",
+          "price": "20",
+          "currency": "USD",
+          "period": "month",
+          "note": "10GB、2M RU、5M WU、10GB 月转出；超限阻断。"
+        },
+        {
+          "plan": "Standard 最低月费",
+          "price": "50",
+          "currency": "USD",
+          "period": "month",
+          "note": "使用量抵最低消费，超额按量。"
+        },
+        {
+          "plan": "Enterprise 最低月费",
+          "price": "500",
+          "currency": "USD",
+          "period": "month",
+          "note": "使用量抵最低消费，合同可另约。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "no",
+          "note": "托管 Database 非开源自建；pg_pinecone 扩展另计。"
+        },
+        "free_cloud": {
+          "value": "yes",
+          "note": "Starter 固定配额免费。"
+        },
+        "embedded": {
+          "value": "no",
+          "note": "托管数据库，不是本地嵌入式引擎。"
+        },
+        "dense": {
+          "value": "yes",
+          "note": "稠密向量索引。"
+        },
+        "hybrid": {
+          "value": "yes",
+          "note": "稀疏、Document 全文及混合。"
+        },
+        "filters": {
+          "value": "yes",
+          "note": "Metadata/schema 过滤。"
+        },
+        "scale": {
+          "value": "paid",
+          "note": "托管扩展与专用节点按套餐/资源。"
+        },
+        "backup": {
+          "value": "paid",
+          "note": "Standard+ 备份恢复另计。"
+        },
+        "auth": {
+          "value": "partial",
+          "note": "API 权限与租户隔离需区分，RBAC/SSO 按档。"
+        },
+        "embedding": {
+          "value": "yes",
+          "note": "Integrated embedding/rerank 按 token 等。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "官方独立 MCP 具写入/新建索引。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "REST/SDK，limit 按套餐。"
+        }
+      },
+      "sources": [
+        "https://www.pinecone.io/",
+        "https://www.pinecone.io/pricing/",
+        "https://docs.pinecone.io/guides/cost/understand-cost",
+        "https://docs.pinecone.io/reference/api/database-limits/object-limits",
+        "https://docs.pinecone.io/reference/api/database-limits/rate-limits",
+        "https://github.com/pinecone-io/pinecone-mcp",
+        "https://www.pinecone.io/brand/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "pgvector",
+      "name": "pgvector",
+      "official_url": "https://github.com/pgvector/pgvector",
+      "github_url": "https://github.com/pgvector/pgvector",
+      "license": "PostgreSQL License",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "PostgreSQL 的向量相似度扩展，向量、事务、结构化数据和普通 SQL 放在同一数据库，无需独立向量服务。",
+      "price_summary": "扩展 PostgreSQL License 完全免费，数据库服务器/托管和模型另计。",
+      "free_tier_limits": "pgvector v1.0.0 支持 PostgreSQL 15+，旧版支持范围不同；数据库内启用扩展，不是可单独托管的服务器。默认精确近邻；HNSW 高召回/查询性能与建索引时间、内存权衡，IVFFlat 需要先准备数据训练索引；1.0.0 HNSW 默认迭代扫描，IVFFlat probes 默认 sqrt(lists)，不是所有过滤都必定返回 k 条。vector 存储上限16,000维、HNSW/IVFFlat 普通 vector 索引2000维，halfvec 索引4000、bit 索引64000，具体类型/索引与操作符区别。Postgres SQL 全文搜索可与向量结果合并（RRF 等自行实现），不是原生一键向量+BM25 托管 Agent。数据库权限、RLS、备份、事务、复制/分片依赖 PostgreSQL 与部署，使用 hnsw/ivfflat 不自动解决多租户。生成嵌入需应用或外部扩展/模型，费用另计；未确认 pgvector 团队的官方数据 MCP，第三方 Postgres MCP 不等同支持扩展专用能力。",
+      "prices": [
+        {
+          "plan": "本地扩展",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "PostgreSQL License，宿主数据库和模型可能收费。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "免费 Postgres 扩展。"
+        },
+        "free_cloud": {
+          "value": "no",
+          "note": "扩展本身不提供托管云。"
+        },
+        "embedded": {
+          "value": "no",
+          "note": "必须运行 PostgreSQL 服务。"
+        },
+        "dense": {
+          "value": "yes",
+          "note": "精确、HNSW、IVFFlat。"
+        },
+        "hybrid": {
+          "value": "partial",
+          "note": "SQL 全文与搜索结果自行融合。"
+        },
+        "filters": {
+          "value": "yes",
+          "note": "SQL WHERE、关系过滤。"
+        },
+        "scale": {
+          "value": "partial",
+          "note": "Postgres 复制/分片方案，不是扩展独立集群。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "Postgres 备份/WAL，按部署。"
+        },
+        "auth": {
+          "value": "yes",
+          "note": "Postgres SQL grant/RLS。"
+        },
+        "embedding": {
+          "value": "no",
+          "note": "核心存储/搜索向量，不生成模型嵌入。"
+        },
+        "mcp": {
+          "value": "unknown",
+          "note": "未确认官方扩展专用 MCP。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "PostgreSQL SQL/语言客户端。"
+        }
+      },
+      "sources": [
+        "https://github.com/pgvector/pgvector",
+        "https://github.com/pgvector/pgvector/blob/v1.0.0/README.md",
+        "https://github.com/pgvector/pgvector/blob/v1.0.0/CHANGELOG.md",
+        "https://github.com/pgvector/pgvector/blob/master/LICENSE",
+        "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+        "https://www.postgresql.org/about/licence/"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.0.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方 v1.0.0 标签 CHANGELOG 标注 2026-12-08；无 GitHub Release 发布时间确认。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
