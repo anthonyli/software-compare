@@ -16,5 +16,8 @@ test('public DNS distinguishes endpoint variants, quotas and scoped billing',()=
 test('public DNS translations, placeholders and group',()=>{
  for(const x of [c.notes,...c.products.flatMap(p=>[p.summary,p.price_summary,p.free_tier_limits,...p.prices.map(y=>y.note),...Object.values(p.features).map(y=>y.note)])]){assert.equal(typeof en[x],'string',x);assert(en[x].length);assert.doesNotMatch(en[x],/[\u4e00-\u9fff]/,x)}
  const logos=read('site/src/lib/product-logo-sources.json');for(const p of c.products)assert.equal(logos[p.id],undefined);
- assert.match(fs.readFileSync(new URL('../src/config.ts',import.meta.url),'utf8'),/network-packet-analyzers", "public-dns-resolvers", "http-debugging"/);
+ const config=fs.readFileSync(new URL('../src/config.ts',import.meta.url),'utf8');
+ const group=config.match(/id: "network", name: "[^"]+", slugs: \[([^\]]+)\]/)?.[1];
+ assert(group,'network group');
+ assert(group.includes('"public-dns-resolvers"'));
 });
