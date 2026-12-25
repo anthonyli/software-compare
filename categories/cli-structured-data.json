@@ -1,0 +1,361 @@
+{
+  "category_slug": "cli-structured-data",
+  "category_name_zh": "命令行结构化数据处理",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "对比本地 CLI 的查询、转换与保存边界。支持读取不代表支持同格式写出，多个 JSON 文档逐个处理不等于单个超大 JSON 增量解析。操作真实配置前备份，不执行不可信查询表达式。",
+  "features": [
+    {
+      "key": "json",
+      "label": "JSON 筛选与转换"
+    },
+    {
+      "key": "yaml",
+      "label": "YAML 读取与写出"
+    },
+    {
+      "key": "toml",
+      "label": "TOML 读取与写出"
+    },
+    {
+      "key": "xml",
+      "label": "XML 读取与写出"
+    },
+    {
+      "key": "csv",
+      "label": "CSV 读取与写出"
+    },
+    {
+      "key": "interactive",
+      "label": "交互浏览"
+    },
+    {
+      "key": "stream",
+      "label": "单个超大 JSON 增量解析"
+    },
+    {
+      "key": "inplace",
+      "label": "原格式原地修改"
+    },
+    {
+      "key": "preserve",
+      "label": "保留原格式注释与样式"
+    }
+  ],
+  "products": [
+    {
+      "id": "jq",
+      "name": "jq",
+      "official_url": "https://jqlang.org",
+      "github_url": "https://github.com/jqlang/jq",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "轻量 C 语言 JSON 筛选器，适合脚本、API 响应和大型 JSON 增量处理。",
+      "price_summary": "免费开源。源码 MIT；文档与第三方组件有各自许可。",
+      "free_tier_limits": "1.8.2 含安全与错误修复，新增 Windows arm64 构建。--stream 将单个文档拆成路径与叶值，--slurp 则将整个输入读为数组；二者不可混用概念。CSV/TSV 仅从数组编码输出，不是通用 CSV 输入。没有直接原地编辑选项，请另写文件再核对。查询可访问环境变量，不能视为安全沙箱。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地开源 CLI 无订阅费用。"
+        }
+      ],
+      "features": {
+        "json": {
+          "value": "yes",
+          "note": "原生 JSON 筛选、映射、组合与生成。"
+        },
+        "yaml": {
+          "value": "no",
+          "note": "无原生 YAML 解析器。"
+        },
+        "toml": {
+          "value": "no",
+          "note": "无原生 TOML 解析器。"
+        },
+        "xml": {
+          "value": "no",
+          "note": "无原生 XML 解析器。"
+        },
+        "csv": {
+          "value": "partial",
+          "note": "数组可编码为 CSV/TSV，不是通用 CSV 输入。"
+        },
+        "interactive": {
+          "value": "no",
+          "note": "普通命令行筛选器，不是交互树查看器。"
+        },
+        "stream": {
+          "value": "yes",
+          "note": "--stream 为单个大型 JSON 输出路径及叶值。"
+        },
+        "inplace": {
+          "value": "no",
+          "note": "输出到 stdout，需独立输出文件。"
+        },
+        "preserve": {
+          "value": "no",
+          "note": "JSON 筛选和美化不保留原始排版。"
+        }
+      },
+      "sources": [
+        "https://jqlang.org/manual/",
+        "https://github.com/jqlang/jq/blob/jq-1.8.2/README.md",
+        "https://github.com/jqlang/jq/blob/jq-1.8.2/COPYING",
+        "https://github.com/jqlang/jq/releases/tag/jq-1.8.2"
+      ],
+      "github_stars": 36538,
+      "latest_release": "1.8.2",
+      "latest_release_date": "2026-06-20 22:11",
+      "latest_release_date_note": "GitHub 官方发布页的发布时间已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "mikefarah-yq",
+      "name": "yq (Mike Farah)",
+      "official_url": "https://mikefarah.gitbook.io/yq/",
+      "github_url": "https://github.com/mikefarah/yq",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "FreeBSD"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Go 实现的多格式 CLI，尤其适合 YAML 配置、Kubernetes 清单及跨格式处理。",
+      "price_summary": "免费 MIT，独立 Go 二进制，无订阅。",
+      "free_tier_limits": "v4.55.1，Go 版 yq 而非 Python 同名工具，语法类似 jq 但非完整兼容。固定版本源码已具备 TOML 解码器与编码器，旧文档仍写不支持输出；TOML 根映射可编码，标量选取直接输出，顶层数组会报错。-i 更新首个文件，若输入为符号链接则替换链接而非目标。YAML 注释及空白仅尽力保留。文件及环境变量操作可显式禁用，系统命令操作默认关闭；不视为安全沙箱。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地开源 CLI 无订阅费用。"
+        }
+      ],
+      "features": {
+        "json": {
+          "value": "yes",
+          "note": "可处理 JSON，语法类似 jq。"
+        },
+        "yaml": {
+          "value": "yes",
+          "note": "YAML 原生查询及输出。"
+        },
+        "toml": {
+          "value": "yes",
+          "note": "v4.55.1 源码同时含 TOML 解码与编码，根类型有限制。"
+        },
+        "xml": {
+          "value": "yes",
+          "note": "支持 XML 输入输出，转换需核对结构。"
+        },
+        "csv": {
+          "value": "yes",
+          "note": "支持 CSV/TSV，表格形状受格式限制。"
+        },
+        "interactive": {
+          "value": "no",
+          "note": "非交互 CLI。"
+        },
+        "stream": {
+          "value": "unknown",
+          "note": "逐文件/文档读取与 eval-all 不证明单个巨型 JSON 增量处理。"
+        },
+        "inplace": {
+          "value": "yes",
+          "note": "-i 更新首个文件；符号链接会被替换。"
+        },
+        "preserve": {
+          "value": "partial",
+          "note": "YAML 尝试保留注释和空白，不保证全场景。"
+        }
+      },
+      "sources": [
+        "https://github.com/mikefarah/yq/blob/v4.55.1/README.md",
+        "https://github.com/mikefarah/yq/blob/v4.55.1/LICENSE",
+        "https://github.com/mikefarah/yq/blob/v4.55.1/pkg/yqlib/format.go",
+        "https://github.com/mikefarah/yq/blob/v4.55.1/pkg/yqlib/encoder_toml.go",
+        "https://github.com/mikefarah/yq/blob/v4.55.1/cmd/root.go",
+        "https://github.com/mikefarah/yq/releases/tag/v4.55.1",
+        "https://mikefarah.gitbook.io/yq/"
+      ],
+      "github_stars": 16519,
+      "latest_release": "4.55.1",
+      "latest_release_date": "2026-12-13 12:23",
+      "latest_release_date_note": "GitHub 官方发布页的发布时间已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "dasel",
+      "name": "dasel",
+      "official_url": "https://daseldocs.tomwright.me",
+      "github_url": "https://github.com/TomWright/dasel",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "统一多格式查询、修改和转换的 Go CLI 与库，适合需要处理多种配置格式的开发者。",
+      "price_summary": "免费 MIT；CLI 和 Go 库均开源。",
+      "free_tier_limits": "v3.12.1，支持 JSON/YAML/TOML/XML/CSV/INI/HCL/KDL。v3 重做查询语法，移除旧 put/delete 子命令，查询中修改并用 --root 输出完整文档；不要照搬 v2 命令。交互命令源码仍标 alpha。此版改善 Unicode 长度、UTF-8 BOM 和 YAML flow 样式，不能由此推断全部格式无损。查询能读文件，避免不可信表达式。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地开源 CLI 无订阅费用。"
+        }
+      ],
+      "features": {
+        "json": {
+          "value": "yes",
+          "note": "统一选择器处理 JSON。"
+        },
+        "yaml": {
+          "value": "yes",
+          "note": "YAML 读写；v3.12.1 改良 flow 样式。"
+        },
+        "toml": {
+          "value": "yes",
+          "note": "TOML 读写，注意根类型和日期等格式差异。"
+        },
+        "xml": {
+          "value": "yes",
+          "note": "XML 读写，结构映射存在格式差异。"
+        },
+        "csv": {
+          "value": "yes",
+          "note": "CSV 读写，需符合表格结构。"
+        },
+        "interactive": {
+          "value": "partial",
+          "note": "交互命令仍为 alpha。"
+        },
+        "stream": {
+          "value": "unknown",
+          "note": "未核实单个巨大 JSON 的增量解析。"
+        },
+        "inplace": {
+          "value": "yes",
+          "note": "官方 README 支持修改原文件；v3 查询语法与旧版不同。"
+        },
+        "preserve": {
+          "value": "partial",
+          "note": "v3.12.1 保留 YAML flow 样式；不保证任意格式注释与排版。"
+        }
+      },
+      "sources": [
+        "https://github.com/TomWright/dasel/blob/v3.12.1/README.md",
+        "https://github.com/TomWright/dasel/blob/v3.12.1/LICENSE",
+        "https://github.com/TomWright/dasel/blob/v3.12.1/CHANGELOG.md",
+        "https://github.com/TomWright/dasel/blob/v3.12.1/internal/cli/command.go",
+        "https://github.com/TomWright/dasel/releases/tag/v3.12.1"
+      ],
+      "github_stars": 8191,
+      "latest_release": "3.12.1",
+      "latest_release_date": "2026-12-12 07:35",
+      "latest_release_date_note": "GitHub 官方发布页的发布时间已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "fx-json",
+      "name": "fx",
+      "official_url": "https://fx.wtf/",
+      "github_url": "https://github.com/antonmedv/fx",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "可交互浏览 JSON 的终端工具，内嵌 JavaScript 查询与转换，适合探索 API 响应和配置。",
+      "price_summary": "免费 MIT，独立本地 Go CLI。",
+      "free_tier_limits": "40.0.2，Go 内嵌 JavaScript 引擎，终端交互树和脚本查询并存。默认宽松 JSON，严格校验需 --strict；读取 YAML、TOML、EDN、MAML、XML 和 HTML 会转换成 JSON。只写 JSON，不允许保存覆盖非 JSON 格式。支持逐条处理 NDJSON/连续 JSON，--slurp 收集全流，不证明单个超大 JSON 增量解析。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地开源 CLI 无订阅费用。"
+        }
+      ],
+      "features": {
+        "json": {
+          "value": "yes",
+          "note": "交互和 JavaScript 查询转换 JSON。"
+        },
+        "yaml": {
+          "value": "partial",
+          "note": "读取 YAML 转 JSON，不写回 YAML。"
+        },
+        "toml": {
+          "value": "partial",
+          "note": "读取 TOML 转 JSON，不写回 TOML。"
+        },
+        "xml": {
+          "value": "partial",
+          "note": "读取 XML/HTML 转 JSON，不写回 XML。"
+        },
+        "csv": {
+          "value": "no",
+          "note": "官方输入格式未列 CSV；原始文本不等于 CSV 解析。"
+        },
+        "interactive": {
+          "value": "yes",
+          "note": "可展开节点、搜索和交互查询，界面与数据输出分开。"
+        },
+        "stream": {
+          "value": "unknown",
+          "note": "NDJSON 与连续 JSON 流支持不证明单个超大 JSON 的增量解析。"
+        },
+        "inplace": {
+          "value": "partial",
+          "note": "交互保存 JSON；不允许覆盖 YAML/TOML 等非 JSON 源文件。"
+        },
+        "preserve": {
+          "value": "no",
+          "note": "多种输入转换为 JSON，不能原样保留非 JSON 注释及样式。"
+        }
+      },
+      "sources": [
+        "https://fx.wtf/getting-started",
+        "https://fx.wtf/input-formats",
+        "https://fx.wtf/commands",
+        "https://github.com/antonmedv/fx/blob/40.0.2/LICENSE",
+        "https://github.com/antonmedv/fx/releases/tag/40.0.2"
+      ],
+      "github_stars": 20756,
+      "latest_release": "40.0.2",
+      "latest_release_date": "2026-11-20 23:15",
+      "latest_release_date_note": "GitHub 官方发布页的发布时间已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
