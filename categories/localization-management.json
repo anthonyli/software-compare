@@ -1,0 +1,701 @@
+{
+  "category_slug": "localization-management",
+  "category_name_zh": "软件国际化与本地化管理",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "选择适合网站、客户端、移动 App 与开源项目的翻译管理系统。托管词数、字符串数、实际处理词数以及模型翻译用量是不同计费口径，不能直接等比换算。自建费用含自己的基础设施与运维；外部翻译引擎可能传输待翻译内容并另收费。MCP/API 权限可修改甚至删除翻译，使用前应按项目限制权限。官方公开资料快照，不代表实际安装、开通、付费或翻译质量实测。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "自建部署"
+    },
+    {
+      "key": "free_cloud",
+      "label": "长期免费托管"
+    },
+    {
+      "key": "git_sync",
+      "label": "Git 仓库同步"
+    },
+    {
+      "key": "formats",
+      "label": "软件资源文件支持"
+    },
+    {
+      "key": "collaboration",
+      "label": "多人翻译与审校"
+    },
+    {
+      "key": "translation_memory",
+      "label": "翻译记忆库"
+    },
+    {
+      "key": "glossary",
+      "label": "术语表"
+    },
+    {
+      "key": "qa",
+      "label": "翻译质量检查"
+    },
+    {
+      "key": "context",
+      "label": "截图 / 上下文"
+    },
+    {
+      "key": "machine_translation",
+      "label": "机器 / AI 翻译"
+    },
+    {
+      "key": "ota",
+      "label": "应用 OTA 语言包"
+    },
+    {
+      "key": "mcp",
+      "label": "官方 MCP"
+    },
+    {
+      "key": "api",
+      "label": "API / CLI"
+    }
+  ],
+  "products": [
+    {
+      "id": "weblate",
+      "name": "Weblate",
+      "official_url": "https://weblate.org/",
+      "github_url": "https://github.com/WeblateOrg/weblate",
+      "license": "GPL-3.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux（自建）"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向 Git 工作流的开源持续本地化平台，支持自建或购买托管，尤其适用于社区与需要控制翻译数据的团队。",
+      "price_summary": "自建免费；共享托管 10k 字符串 €47/月或 €470/年，40k €70/月或 €700/年，160k €114/月或 €1,140/年；更大档可选。",
+      "free_tier_limits": "自建 GPL-3.0-or-later 不需购买许可证，基础设施、备份及升级自理。托管普通商业项目 14 天试用，是否需卡未核实；满足条件的公开自由软件项目可申请 Libre 免费托管，160k 字符串。托管字符串 = 源字符串×（目标语言数+1），各套餐语言、项目、组件和译员不限；容量档 10k/40k/160k/640k/2.56M/10.24M。年付总额 €470/700/1,140/1,930/3,420/6,160，月付 €47/70/114/193/342/616，税另计；官方说明欧盟终端用户及捷克企业另计 21% VAT。专用托管可用 SSO、自有域名，付费支持可选。Hosted Weblate 客户数据及备份位于欧盟，但外部仓库、邮件、翻译或其他集成可能传输数据；自建也须配置本地翻译引擎才可避免外部传输。未验证达到托管额度后的具体停用策略。",
+      "prices": [
+        {
+          "plan": "Self-host",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自建资源自理。"
+        },
+        {
+          "plan": "Libre",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "批准后公开自由软件，160k 字符串。"
+        },
+        {
+          "plan": "10k monthly",
+          "price": "47",
+          "currency": "EUR",
+          "period": "month",
+          "note": "共享托管 10k 字符串。"
+        },
+        {
+          "plan": "10k annual",
+          "price": "470",
+          "currency": "EUR",
+          "period": "year",
+          "note": "共享托管 10k 字符串。"
+        },
+        {
+          "plan": "40k annual",
+          "price": "700",
+          "currency": "EUR",
+          "period": "year",
+          "note": "共享托管 40k 字符串。"
+        },
+        {
+          "plan": "160k annual",
+          "price": "1140",
+          "currency": "EUR",
+          "period": "year",
+          "note": "共享托管 160k 字符串。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "完整自由软件可自建。"
+        },
+        "free_cloud": {
+          "value": "partial",
+          "note": "公开自由软件需申请 Libre，普通商业托管非长期免费。"
+        },
+        "git_sync": {
+          "value": "yes",
+          "note": "Git 等版本控制集成。"
+        },
+        "formats": {
+          "value": "yes",
+          "note": "PO、JSON、Android XML、iOS strings、XLIFF 等。"
+        },
+        "collaboration": {
+          "value": "yes",
+          "note": "角色、审校与工作区。"
+        },
+        "translation_memory": {
+          "value": "yes",
+          "note": "匹配过往译文。"
+        },
+        "glossary": {
+          "value": "yes",
+          "note": "项目术语约束。"
+        },
+        "qa": {
+          "value": "yes",
+          "note": "占位符等质量检查。"
+        },
+        "context": {
+          "value": "yes",
+          "note": "关联截图及源码上下文。"
+        },
+        "machine_translation": {
+          "value": "yes",
+          "note": "可选外部引擎或本地服务。"
+        },
+        "ota": {
+          "value": "unknown",
+          "note": "未确认内置移动 SDK OTA。"
+        },
+        "mcp": {
+          "value": "unknown",
+          "note": "未确认官方 MCP 服务。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "REST API、WLC CLI，凭据权限受限。"
+        }
+      },
+      "sources": [
+        "https://weblate.org/",
+        "https://weblate.org/en/hosting/",
+        "https://weblate.org/en/features/",
+        "https://docs.weblate.org/en/weblate-2026.12.1/admin/translating.html",
+        "https://docs.weblate.org/en/weblate-2026.10/security/data-residency.html",
+        "https://docs.weblate.org/en/latest/python.html",
+        "https://github.com/WeblateOrg/weblate",
+        "https://github.com/WeblateOrg/weblate/releases/tag/weblate-2026.12.2"
+      ],
+      "github_stars": 6223,
+      "latest_release": "weblate-2026.12.2",
+      "latest_release_date": "2026-12-12 02:38",
+      "latest_release_date_note": "官方 GitHub 最新正式发布于北京时间 2026-12-12。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "tolgee",
+      "name": "Tolgee",
+      "official_url": "https://tolgee.io/",
+      "github_url": "https://github.com/tolgee/tolgee-platform",
+      "license": "Apache-2.0 核心；Tolgee EE 商业条款",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "Linux（自建）"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "开源核心的开发者本地化平台，强调应用内上下文、SDK 与 AI 翻译，托管与自建均可选。",
+      "price_summary": "Cloud Free 30,000 托管词和 3 席；官方欧元入门示例年付 Translate €708、Optimise €1,668、Manage €4,320；自建官方镜像免费至 10 席，商用也可。",
+      "free_tier_limits": "Cloud 免费免绑卡、项目和 key 不限，30,000 托管词及 3 席，源文本及各语言实际翻译词均计入，分支同 key 各语言按最长版本计一次；超过容量不能新增，MT 额度耗尽暂停机器翻译，免费具体 MT 数未核实。付费词数档默认自动升级（可以关闭），越档允许导入，账期末按实际词数升级，年付差额按比例结算；每月 MT credits 独立计量，欧元入门报价展示 400,000 credits，传统翻译约按字符，AI 随模型 token 用量；付费档额外 MT credits 次账单收费，不能把词数支付与模型用量混为一谈。非商业开源公开仓可申请 Optimise 500,000 词。自建核心 Apache-2.0，官方镜像含 EE，最多 10 个启用用户免费商用，API/CI key 不占席；更多用户及高级任务、术语、分支等需许可证，不能规避校验。授权实例向云端发许可证和用量数字，断网 2 天后付费功能暂停；自建调用 Tolgee Cloud AI 或第三方翻译仍可能传出文字。此外可配置自有本地模型。迁移可导出 key、语言、译文，但截图、内容分发配置和历史不随迁移。",
+      "prices": [
+        {
+          "plan": "Cloud Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "30,000 托管词及 3 席。"
+        },
+        {
+          "plan": "Self-host Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "官方镜像 10 席，自建成本自理。"
+        },
+        {
+          "plan": "Translate annual",
+          "price": "708",
+          "currency": "EUR",
+          "period": "year",
+          "note": "€59/月折合，词数档可调。"
+        },
+        {
+          "plan": "Optimise annual",
+          "price": "1668",
+          "currency": "EUR",
+          "period": "year",
+          "note": "€139/月折合，词数档可调。"
+        },
+        {
+          "plan": "Manage annual",
+          "price": "4320",
+          "currency": "EUR",
+          "period": "year",
+          "note": "€360/月折合，词数档可调。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "官方自建镜像与源码部署。"
+        },
+        "free_cloud": {
+          "value": "yes",
+          "note": "长期免费 30,000 词/3 席。"
+        },
+        "git_sync": {
+          "value": "partial",
+          "note": "CLI/CI 文件推拉；直接 Git 同步具体范围需看配置。"
+        },
+        "formats": {
+          "value": "yes",
+          "note": "JSON、PO、Apple strings、Android 等。"
+        },
+        "collaboration": {
+          "value": "yes",
+          "note": "多人及社区翻译，任务/权限按档。"
+        },
+        "translation_memory": {
+          "value": "partial",
+          "note": "高级共享记忆库需相应许可证。"
+        },
+        "glossary": {
+          "value": "partial",
+          "note": "术语功能按付费档/自建许可证。"
+        },
+        "qa": {
+          "value": "partial",
+          "note": "高级 QA 按档。"
+        },
+        "context": {
+          "value": "yes",
+          "note": "应用内翻译、上下文与截图。"
+        },
+        "machine_translation": {
+          "value": "yes",
+          "note": "自带 API key 或平台计量服务，可选本地模型。"
+        },
+        "ota": {
+          "value": "yes",
+          "note": "Content Delivery 语言文件分发，配置数按档。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "Cloud/自建官方 MCP；OAuth 项目限定、PAK/PAT 按权限，支持增删改。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "REST、CLI 与 SDK。"
+        }
+      },
+      "sources": [
+        "https://tolgee.io/",
+        "https://tolgee.io/pricing",
+        "https://tolgee.io/pricing/self-hosted",
+        "https://tolgee.io/licencing",
+        "https://tolgee.io/opensource/apply",
+        "https://docs.tolgee.io/platform/",
+        "https://docs.tolgee.io/platform/projects_and_organizations/organization_settings",
+        "https://docs.tolgee.io/platform/projects_and_organizations/machine-translation-settings",
+        "https://docs.tolgee.io/platform/integrations/mcp_server/about",
+        "https://docs.tolgee.io/platform/integrations/mcp_server/setup",
+        "https://github.com/tolgee/tolgee-platform/releases/tag/v3.269.4"
+      ],
+      "github_stars": 4177,
+      "latest_release": "v3.269.4",
+      "latest_release_date": "2026-12-24 01:53",
+      "latest_release_date_note": "官方 GitHub 最新正式发布于北京时间 2026-12-24。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26",
+      "source_availability": "partial"
+    },
+    {
+      "id": "crowdin",
+      "name": "Crowdin",
+      "official_url": "https://crowdin.com/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "云端翻译管理与社区众包本地化平台，针对 Git、移动端、设计及文档自动化；免费供个人与公开项目，注意翻译记忆库共享条件。",
+      "price_summary": "Free 40k 托管词、1 私有项目；Pro 80k 起 US$900/年，Team 500k 起 US$5,400/年仅年付，Business 询价。",
+      "free_tier_limits": "免费托管词按源词数×目标语言数计算，账号内所有项目合计 40k；公开项目不限、1 个私有项目，但免费邀请译员仅限公开项目。免费用户的译文捐入 Crowdin 翻译记忆库，私有项目也不能据此推断保密不共享，应避免放敏感内容；Pro 捐赠可选、私有项目和译员不限，经理席另计。超过托管词配额通知后有 10 天调整，否则译员访问暂停，账号设置与数据保留。Pro 首项目触发 14 天试用、Enterprise 30 天 Business 试用，是否需绑卡未核实。Team 含 5 经理，价格随词数及附加席变化，税另计。AI/MT 可 BYOK 或 Crowdin Credits，启用功能不等于无限代付；可按日/月限制支出。OTA 移动 SDK 付费档才含，独立流量/请求计费，每月 1M 请求及 10GB 免费；超额按总用量块向上计费而不是仅超出部分：每 1M US$3、每 10GB US$2，官方示例每月 1,000,001 次请求收 US$6，10GB 加 1 字节收 US$4；下期订阅账单结算，Credits 不抵 CDN。符合条件的非营利开源项目可申请免费授权。MCP V2 提供读资源及写工具，按 OAuth/PAT scope 和已有权限；无账号/凭据使用。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "40k 托管词；免费捐赠翻译记忆。"
+        },
+        {
+          "plan": "Pro annual from",
+          "price": "900",
+          "currency": "USD",
+          "period": "year",
+          "note": "80k 起，经理席另计，税另计。"
+        },
+        {
+          "plan": "Team annual from",
+          "price": "5400",
+          "currency": "USD",
+          "period": "year",
+          "note": "500k 起，含 5 经理；仅年付。"
+        },
+        {
+          "plan": "Business",
+          "price": "联系销售",
+          "currency": null,
+          "period": null,
+          "note": "按需报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "no",
+          "note": "云服务，不是开源自建服务器。"
+        },
+        "free_cloud": {
+          "value": "yes",
+          "note": "40k 托管词及 1 私有项目，私有协作受限。"
+        },
+        "git_sync": {
+          "value": "yes",
+          "note": "GitHub/GitLab 等集成。"
+        },
+        "formats": {
+          "value": "yes",
+          "note": "Android XML、iOS strings、JSON、XLIFF、Markdown 等。"
+        },
+        "collaboration": {
+          "value": "partial",
+          "note": "免费邀请译员仅限公开项目，私有协作付费。"
+        },
+        "translation_memory": {
+          "value": "yes",
+          "note": "免费记忆捐赠，Pro 可选。"
+        },
+        "glossary": {
+          "value": "yes",
+          "note": "术语表入门也可用。"
+        },
+        "qa": {
+          "value": "yes",
+          "note": "标准 QA 免费，自定义 QA 按档。"
+        },
+        "context": {
+          "value": "partial",
+          "note": "免费截图；应用内可视化编辑付费档。"
+        },
+        "machine_translation": {
+          "value": "yes",
+          "note": "自带 key 或 Credits，独立成本。"
+        },
+        "ota": {
+          "value": "partial",
+          "note": "付费 Android/iOS SDK，CDN 独立计量。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "官方 MCP V2，OAuth/PAT scope，读写权限可分。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "REST API/CLI；Webhook 按档。"
+        }
+      },
+      "sources": [
+        "https://crowdin.com/",
+        "https://crowdin.com/pricing",
+        "https://support.crowdin.com/changing-subscription-plan/",
+        "https://support.crowdin.com/creating-project/",
+        "https://support.crowdin.com/developer/crowdin-mcp-server/",
+        "https://support.crowdin.com/developer/understanding-scopes/",
+        "https://support.crowdin.com/crowdin-ai/",
+        "https://support.crowdin.com/cdn-distributions/",
+        "https://support.crowdin.com/project-settings/security-permissions/",
+        "https://support.crowdin.com/terms/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "lokalise",
+      "name": "Lokalise",
+      "official_url": "https://lokalise.com/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "订阅",
+      "summary": "商业软件本地化协作平台，提供 API、Git/设计工具连接、任务、翻译记忆、AI 与移动 OTA，以处理词数及高级席位计费。",
+      "price_summary": "Explorer US$169/月或 US$1,788/年；Growth US$439/月或 US$4,548/年；Advanced US$12,588/年；Enterprise 询价。14 天免卡试用，不是通用永久免费。",
+      "free_tier_limits": "当前四个付费套餐；符合条件的非营利开源项目可免费，申请制。已存储词在付费计划不限，但实际创建或更新翻译等操作计入年度 processed words，初次导入源文本和目标翻译均可能计数，删除后重导可重复计数。Explorer 5 高级席（最多 10）、5 项目、10 种语言含源和目标、60,000 处理词/年、240,000 标准 AI/MT 字符/年，无内含 Pro AI 词但可购买；25 自动化、2 集成、10GB OTA/月。Growth 10 高级席、225,000 处理词/年、40,000 Pro AI 词/年、50GB OTA/月、语言项目不限；Advanced 15 席、1M 处理词/年、150k Pro AI 词、200GB OTA/月；Enterprise 40 席、3M 处理词/年、400k Pro AI 词、500GB OTA/月。附加容量与席另购；达到具体配额相应功能暂停至恢复或调档，并非无上限翻译。译员/审校标准席付费档不限；管理者和开发者高级席受限。GitHub OAuth repo 权限可覆盖其他仓库，官方称仅操作配置仓库/分支；若需限制应使用适当专用账号。第三方 AI 处理内容需检查设置。",
+      "prices": [
+        {
+          "plan": "Explorer monthly",
+          "price": "169",
+          "currency": "USD",
+          "period": "month",
+          "note": "5 高级席，60k 处理词/年。"
+        },
+        {
+          "plan": "Explorer annual",
+          "price": "1788",
+          "currency": "USD",
+          "period": "year",
+          "note": "US$149/月折合，年付总额。"
+        },
+        {
+          "plan": "Growth monthly",
+          "price": "439",
+          "currency": "USD",
+          "period": "month",
+          "note": "10 高级席，225k 处理词/年。"
+        },
+        {
+          "plan": "Growth annual",
+          "price": "4548",
+          "currency": "USD",
+          "period": "year",
+          "note": "US$379/月折合，年付总额。"
+        },
+        {
+          "plan": "Advanced annual",
+          "price": "12588",
+          "currency": "USD",
+          "period": "year",
+          "note": "US$1,049/月折合；15 高级席。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "联系销售",
+          "currency": null,
+          "period": null,
+          "note": "定制报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "no",
+          "note": "官方托管商业服务。"
+        },
+        "free_cloud": {
+          "value": "partial",
+          "note": "通用 14 天试用；非营利开源审核后免费。"
+        },
+        "git_sync": {
+          "value": "yes",
+          "note": "GitHub 应用推拉文件，按连接权限配置。"
+        },
+        "formats": {
+          "value": "yes",
+          "note": "JSON、YAML、Strings、XLSX 等。"
+        },
+        "collaboration": {
+          "value": "yes",
+          "note": "标准翻译/审校席不限，管理席按档。"
+        },
+        "translation_memory": {
+          "value": "partial",
+          "note": "Growth 起翻译记忆库。"
+        },
+        "glossary": {
+          "value": "partial",
+          "note": "Growth 起术语表。"
+        },
+        "qa": {
+          "value": "partial",
+          "note": "检查与高级 AI 质量能力分档。"
+        },
+        "context": {
+          "value": "partial",
+          "note": "Growth 截图及 WEB/移动上下文编辑。"
+        },
+        "machine_translation": {
+          "value": "yes",
+          "note": "标准 AI/MT 与 Pro AI 独立用量。"
+        },
+        "ota": {
+          "value": "yes",
+          "note": "OTA 付费档按月流量。"
+        },
+        "mcp": {
+          "value": "unknown",
+          "note": "未确认独立官方 MCP 服务。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "REST、CLI、webhooks，凭据授权。"
+        }
+      },
+      "sources": [
+        "https://lokalise.com/",
+        "https://lokalise.com/pricing/",
+        "https://docs.lokalise.com/en/articles/5159153-available-plans-and-payment-methods",
+        "https://docs.lokalise.com/en/articles/11775990-understanding-processed-words-how-lokalise-measures-usage",
+        "https://docs.lokalise.com/en/articles/6050840-team-quotas",
+        "https://docs.lokalise.com/en/articles/5170163-trial-period",
+        "https://docs.lokalise.com/en/articles/1684090-github",
+        "https://docs.lokalise.com/en/articles/11776521-what-is-standard-ai-mt-and-pro-ai",
+        "https://developers.lokalise.com/reference/lokalise-rest-api",
+        "https://developers.lokalise.com/reference/api-authentication"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "poeditor",
+      "name": "POEditor",
+      "official_url": "https://poeditor.com/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "按术语与已翻译字符串合计计费的在线本地化平台，适合小团队管理多语言资源，提供 API 与官方 MCP。",
+      "price_summary": "Free 1,000 字符串、5 位协作者；Start US$20/月或 US$204/年、Plus US$60/月或 US$612/年、Premium US$160/月或 US$1,632/年、Enterprise US$260/月或 US$2,652/年。",
+      "free_tier_limits": "永久免费 1,000 字符串、无限项目、5 协作者、20 张图片，无需绑卡；首项目自动开 10 天试用 30,000 字符串，结束可回免费或购买。字符串=所有项目实际术语数+各语言已填译文数，不是每月额度；贡献其他人项目占项目拥有者额度。Start 3k、Plus 10k、Premium 30k、Enterprise 100k；半年预付 10% 折扣，年付 15% 折扣。免费无翻译记忆/历史、Git 服务集成和术语表；Start 开记忆/历史及 Git，Premium 增术语、5 工作流、webhook，Enterprise 含备份与 SSO。免费 API 最多 60 并发、每分钟 100、每小时 2,000，请求超限返 429；官方 MCP 每 token 60 次/分钟独立于普通 API，OAuth 请求读写范围，API token 继承用户角色。AI 自有 key 承担第三方费用；自动翻译传统字符每账号赠 10,000，额外需购买，赠送周期未核实。官方说明数据托管于欧盟自有基础设施，第三方 AI 请求传文本。OSI 开源项目可申请免费不限额；不提供自建版。未确认试用结束超额字段的具体保留/停用策略。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "1,000 字符串，5 协作者。"
+        },
+        {
+          "plan": "Start monthly",
+          "price": "20",
+          "currency": "USD",
+          "period": "month",
+          "note": "3,000 字符串。"
+        },
+        {
+          "plan": "Start annual",
+          "price": "204",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付折合 US$17/月。"
+        },
+        {
+          "plan": "Plus annual",
+          "price": "612",
+          "currency": "USD",
+          "period": "year",
+          "note": "10,000 字符串，年付折合 US$51/月。"
+        },
+        {
+          "plan": "Premium annual",
+          "price": "1632",
+          "currency": "USD",
+          "period": "year",
+          "note": "30,000 字符串，年付折合 US$136/月。"
+        },
+        {
+          "plan": "Enterprise annual",
+          "price": "2652",
+          "currency": "USD",
+          "period": "year",
+          "note": "100,000 字符串，年付折合 US$221/月。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "no",
+          "note": "官方仅 SaaS。"
+        },
+        "free_cloud": {
+          "value": "yes",
+          "note": "免费 1,000 字符串、5 位协作者。"
+        },
+        "git_sync": {
+          "value": "partial",
+          "note": "Start 起 Git 集成，Free 可手动导入及 API。"
+        },
+        "formats": {
+          "value": "yes",
+          "note": "PO、JSON、XLIFF、ARB、RESX 等。"
+        },
+        "collaboration": {
+          "value": "yes",
+          "note": "在线多人翻译，免费限 5 协作者。"
+        },
+        "translation_memory": {
+          "value": "partial",
+          "note": "Start 起记忆库及历史。"
+        },
+        "glossary": {
+          "value": "partial",
+          "note": "Premium 起术语表。"
+        },
+        "qa": {
+          "value": "yes",
+          "note": "自动 QA 及可选 AI 质量评估。"
+        },
+        "context": {
+          "value": "partial",
+          "note": "免费最多 20 张图片。"
+        },
+        "machine_translation": {
+          "value": "yes",
+          "note": "BYOK AI、传统 AT 字符另计。"
+        },
+        "ota": {
+          "value": "unknown",
+          "note": "未确认内置官方移动 SDK OTA。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "官方 MCP 读写，独立每分钟每 token 60 次。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "API 各档可用，CLI 未核实。"
+        }
+      },
+      "sources": [
+        "https://poeditor.com/",
+        "https://poeditor.com/pricing/",
+        "https://poeditor.com/help/faq",
+        "https://poeditor.com/features/",
+        "https://poeditor.com/kb/how-to-set-up-and-use-the-poeditor-mcp-server",
+        "https://poeditor.com/kb/poeditor-api-limits",
+        "https://poeditor.com/kb/free-software-localization"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
