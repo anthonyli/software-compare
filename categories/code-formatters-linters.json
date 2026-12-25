@@ -1,0 +1,681 @@
+{
+  "category_slug": "code-formatters-linters",
+  "category_name_zh": "代码格式化与 Lint 工具",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "选择适合语言和项目的静态质量工具。格式化只处理代码呈现，Lint 是规则检查，类型检查和完整安全分析是另一些能力，不能相互替代。先以不写文件的检查模式验证，再审阅修复差异；JavaScript 配置、插件、远程依赖及外部进程可执行代码，仅使用可信配置和固定版本。工具自身免费不代表第三方 CI、编辑器、支持服务或插件全部免费。公开官方资料，未安装这些工具或跑性能基准。",
+  "features": [
+    {
+      "key": "formatter",
+      "label": "自动代码格式化"
+    },
+    {
+      "key": "lint",
+      "label": "静态规则检查"
+    },
+    {
+      "key": "fix",
+      "label": "自动修复规则问题"
+    },
+    {
+      "key": "js_ts",
+      "label": "JavaScript / TypeScript"
+    },
+    {
+      "key": "python",
+      "label": "Python / Notebook"
+    },
+    {
+      "key": "web_markup",
+      "label": "Web / 配置 / 文档格式"
+    },
+    {
+      "key": "type_aware",
+      "label": "类型感知规则 / 检查"
+    },
+    {
+      "key": "plugins",
+      "label": "插件扩展"
+    },
+    {
+      "key": "editor",
+      "label": "编辑器集成"
+    },
+    {
+      "key": "ci_check",
+      "label": "CI 只读检查"
+    },
+    {
+      "key": "offline",
+      "label": "本地离线运行"
+    }
+  ],
+  "products": [
+    {
+      "id": "biome",
+      "name": "Biome",
+      "official_url": "https://biomejs.dev/",
+      "github_url": "https://github.com/biomejs/biome",
+      "license": "MIT OR Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Rust 实现的 Web 工具链，合并代码格式化、Lint 与 assist，内置编辑器 LSP，适合减少多个 Web 工具的配置。",
+      "price_summary": "免费开源；MIT 或 Apache-2.0，企业支持服务可另购。",
+      "free_tier_limits": "官方 2.6.12 CLI 双许可 MIT OR Apache-2.0，独立二进制无需 Node.js，npm 包要求 Node >=14.21.3。JavaScript、TypeScript、JSX、TSX、JSON/JSONC、CSS、SCSS、YAML、GraphQL、Markdown 的解析/格式化/Lint 已列支持；HTML/SVG 格式化仍实验，HTML 需明确启用，Vue/Svelte/Astro 整体支持仍实验（Svelte 4 及以下不支持）；嵌入模板 CSS/GraphQL 实验默认关。JS/TS 的 GritQL 和 JavaScript 插件列为支持，JSON/CSS 主要 GritQL，不能认为所有语言都支持插件。官方报告数百项规则，Lint 的有限语义/类型感知不替代完整编译器或类型检查。默认 check 不写，明确 --write 才改，安全及不安全修复需区分；项目应审阅修复、忽略规则与插件。线上 playground 与本地 CLI 不同，敏感代码保持本地。",
+      "prices": [
+        {
+          "plan": "开源工具",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地软件无使用费；CI、插件与支持可另计。"
+        }
+      ],
+      "features": {
+        "formatter": {
+          "value": "yes",
+          "note": "内置 AST/CST 格式化。"
+        },
+        "lint": {
+          "value": "yes",
+          "note": "内置静态规则。"
+        },
+        "fix": {
+          "value": "yes",
+          "note": "安全修复及显式不安全修复。"
+        },
+        "js_ts": {
+          "value": "yes",
+          "note": "原生 JS/TS/JSX/TSX。"
+        },
+        "python": {
+          "value": "no",
+          "note": "不是 Python 或 Notebook 格式化工具。"
+        },
+        "web_markup": {
+          "value": "partial",
+          "note": "JSON/CSS/SCSS/YAML/GraphQL/Markdown 支持；HTML 格式化需 opt-in，Vue/Svelte/Astro 实验。"
+        },
+        "type_aware": {
+          "value": "partial",
+          "note": "部分类型感知规则，不是完整 tsc。"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "GritQL/JS 插件受语言范围限制。"
+        },
+        "editor": {
+          "value": "yes",
+          "note": "内置 LSP 与编辑器扩展。"
+        },
+        "ci_check": {
+          "value": "yes",
+          "note": "check 默认只读；CI 有专用命令。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "本地 CLI，插件/安装需要预取。"
+        }
+      },
+      "sources": [
+        "https://biomejs.dev/",
+        "https://biomejs.dev/introduction/language-support/",
+        "https://biomejs.dev/guides/formatter/",
+        "https://biomejs.dev/guides/linter/",
+        "https://biomejs.dev/guides/plugins/",
+        "https://biomejs.dev/introduction/why-biome/",
+        "https://github.com/biomejs/biome",
+        "https://github.com/biomejs/biome/releases/tag/%40biomejs%2Fbiome%402.6.12",
+        "https://registry.npmjs.org/@biomejs%2fbiome/2.6.12"
+      ],
+      "github_stars": 26540,
+      "latest_release": "2.6.12",
+      "latest_release_date": "2026-12-23 04:09",
+      "latest_release_date_note": "官方 CLI 2.6.12 发布，北京时间 2026-12-23。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "eslint",
+      "name": "ESLint",
+      "official_url": "https://eslint.org/",
+      "github_url": "https://github.com/eslint/eslint",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "成熟的 JavaScript 静态检查器，依靠可配置规则、解析器及插件覆盖 TypeScript 与框架生态；不应把诊断输出 formatter 当成源代码格式化器。",
+      "price_summary": "核心 CLI 完全免费 MIT；第三方插件及 CI 服务另计。",
+      "free_tier_limits": "当前 ESLint 10.17.0 要求 Node ^20.19.0、^22.13.0 或 >=24（Node 21/23 不在支持范围），v10 已移除旧 eslintrc，flat config 从待检查文件所在目录查找而不是仅从工作目录查找。JS/JSX 原生，TypeScript 通常需 typescript-eslint，JSON、Markdown、CSS 等其他语言由插件提供，不能把 ESLint 核心写成全语言格式化器。核心内置样式规则弃用，推荐与 Prettier/Oxfmt 等专用 formatter 搭配。--fix 改文件，--fix-dry-run 可生成修复结果但不落盘；--cache 缓存与 CI 退出码支持，警告是否失败由选项决定。类型感知取决于 TypeScript 插件和项目配置，不等于完整类型检查。JavaScript 配置、解析器及插件可能执行代码，审查依赖和配置再运行。",
+      "prices": [
+        {
+          "plan": "开源工具",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地软件无使用费；CI、插件与支持可另计。"
+        }
+      ],
+      "features": {
+        "formatter": {
+          "value": "no",
+          "note": "专用 formatter 另配；旧样式规则不推荐。"
+        },
+        "lint": {
+          "value": "yes",
+          "note": "可配置静态规则与语言插件。"
+        },
+        "fix": {
+          "value": "yes",
+          "note": "--fix 及 --fix-dry-run。"
+        },
+        "js_ts": {
+          "value": "yes",
+          "note": "JS/JSX 原生，TS 通常插件。"
+        },
+        "python": {
+          "value": "no",
+          "note": "不面向 Python/Notebook。"
+        },
+        "web_markup": {
+          "value": "partial",
+          "note": "JSON/Markdown/CSS 等由语言插件提供 Lint，不是格式化。"
+        },
+        "type_aware": {
+          "value": "partial",
+          "note": "typescript-eslint 扩展需项目配置。"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "自定义规则、解析器与共享配置。"
+        },
+        "editor": {
+          "value": "yes",
+          "note": "编辑器扩展与 CLI 集成。"
+        },
+        "ci_check": {
+          "value": "yes",
+          "note": "默认检查不写；--fix 才落盘。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "配置和依赖预取后本地执行。"
+        }
+      },
+      "sources": [
+        "https://eslint.org/",
+        "https://eslint.org/docs/latest/use/getting-started/",
+        "https://eslint.org/docs/latest/use/core-concepts",
+        "https://eslint.org/docs/latest/use/configure/plugins",
+        "https://eslint.org/docs/latest/use/core-concepts/glossary",
+        "https://eslint.org/docs/latest/use/command-line-interface",
+        "https://eslint.org/blog/2026/02/eslint-v10.0.0-released/",
+        "https://github.com/eslint/eslint/releases/tag/v10.17.0",
+        "https://registry.npmjs.org/eslint/10.17.0"
+      ],
+      "github_stars": 27817,
+      "latest_release": "10.17.0",
+      "latest_release_date": "2026-12-12 03:36",
+      "latest_release_date_note": "官方 ESLint 正式发布，北京时间 2026-12-12。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "prettier",
+      "name": "Prettier",
+      "official_url": "https://prettier.io/",
+      "github_url": "https://github.com/prettier/prettier",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "以统一排版为目的的跨 Web 语言代码格式化器，把源代码解析后重新打印；不提供完整静态问题检查。",
+      "price_summary": "完全免费 MIT；第三方插件与 CI 服务另计。",
+      "free_tier_limits": "官方 npm 3.10.3 声明 Node >=14（与主分支未来开发版的要求区别），建议使用受支持的 Node LTS。内置 JS/TS/JSX、Flow、CSS/SCSS/Less、HTML、Vue、Angular、JSON、YAML、GraphQL、Markdown/MDX 等；Python、Rust、Go 等需各自工具或兼容第三方插件，不能视为内置。--check 只检查，--write 才改文件，--debug-check 可检查格式化前后 AST 一致性，不与 --write 同用，且不代替行为测试。插件是 JS 模块，配置也可含代码；固定版本、审查来源并用 .prettierignore 排除生成物。与 ESLint 搭配时避免重复样式规则；内置 formatter 是排版，不会执行 Lint 的业务语义检查或类型检查。",
+      "prices": [
+        {
+          "plan": "开源工具",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地软件无使用费；CI、插件与支持可另计。"
+        }
+      ],
+      "features": {
+        "formatter": {
+          "value": "yes",
+          "note": "强意见代码排版。"
+        },
+        "lint": {
+          "value": "no",
+          "note": "没有通用 Lint 规则分析。"
+        },
+        "fix": {
+          "value": "no",
+          "note": "格式化重写不是 Lint 修复。"
+        },
+        "js_ts": {
+          "value": "yes",
+          "note": "内置 JS/TS/JSX。"
+        },
+        "python": {
+          "value": "partial",
+          "note": "非内置 Python；第三方插件兼容性须查。"
+        },
+        "web_markup": {
+          "value": "yes",
+          "note": "常用 Web、配置、Markdown 等。"
+        },
+        "type_aware": {
+          "value": "no",
+          "note": "不进行类型检查。"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "JavaScript 插件扩展格式与语言。"
+        },
+        "editor": {
+          "value": "yes",
+          "note": "多编辑器集成。"
+        },
+        "ci_check": {
+          "value": "yes",
+          "note": "--check 不改文件。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "安装依赖后本地执行。"
+        }
+      },
+      "sources": [
+        "https://prettier.io/",
+        "https://prettier.io/docs/",
+        "https://prettier.io/docs/cli/",
+        "https://prettier.io/docs/install",
+        "https://prettier.io/docs/plugins",
+        "https://github.com/prettier/prettier",
+        "https://github.com/prettier/prettier/releases/tag/3.10.3",
+        "https://registry.npmjs.org/prettier/3.10.3",
+        "https://github.com/prettier/prettier-logo"
+      ],
+      "github_stars": 52854,
+      "latest_release": "3.10.3",
+      "latest_release_date": "2026-12-14 11:01",
+      "latest_release_date_note": "官方 Prettier 正式发布，北京时间 2026-12-14。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "ruff",
+      "name": "Ruff",
+      "official_url": "https://docs.astral.sh/ruff/",
+      "github_url": "https://github.com/astral-sh/ruff",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Python 的 Rust Linter 与格式化器，可合并许多 Flake8、isort、Black 工作流；独立 ty/mypy/Pyright 类型检查仍有价值。",
+      "price_summary": "完全免费 MIT；本地 CLI 无账号或订阅。",
+      "free_tier_limits": "独立二进制、pip/uv 安装均可，不需 Rust 工具链；支持 Python 语法（官方 FAQ 支持 3.7 起到 3.15）及 .ipynb、类型 stub，运行 Ruff 的宿主安装要求与被分析 Python 版本不同。lint 用 check，format 单独执行；ruff format --check 不写文件，ruff check --fix 才改可以修复的问题，默认安全修复，--unsafe-fixes 明确启用可能改变行为的修复。导入排序由 Lint 规则选择如 I，格式化不等于自动启用全部规则。部分 Python Markdown 代码块可格式化，不是通用 Markdown 排版或全语言工具。官方接近 Black，但非逐字符保证，Flake8 插件不能假定可直接加载。Ruff 不进行完整类型检查，需要 ty、mypy 或 Pyright。LSP 原生支持 Notebook，外部 uv 工具环境选项需审查。",
+      "prices": [
+        {
+          "plan": "开源工具",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地软件无使用费；CI、插件与支持可另计。"
+        }
+      ],
+      "features": {
+        "formatter": {
+          "value": "yes",
+          "note": "独立 Python formatter。"
+        },
+        "lint": {
+          "value": "yes",
+          "note": "Python 静态规则。"
+        },
+        "fix": {
+          "value": "yes",
+          "note": "safe 默认，unsafe 显式启用。"
+        },
+        "js_ts": {
+          "value": "no",
+          "note": "不是 JS/TS 工具。"
+        },
+        "python": {
+          "value": "yes",
+          "note": "Python、stub、Jupyter Notebook。"
+        },
+        "web_markup": {
+          "value": "partial",
+          "note": "支持 Markdown 内某些 Python 示例，不是通用 Web 格式化。"
+        },
+        "type_aware": {
+          "value": "no",
+          "note": "完整类型检查交给独立工具。"
+        },
+        "plugins": {
+          "value": "partial",
+          "note": "重实现许多 Flake8 规则，非任意插件直接加载。"
+        },
+        "editor": {
+          "value": "yes",
+          "note": "原生 LSP、编辑器与 Notebook。"
+        },
+        "ci_check": {
+          "value": "yes",
+          "note": "check 默认只读、format --check。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "本地 CLI/缓存；安装依赖预取。"
+        }
+      },
+      "sources": [
+        "https://docs.astral.sh/ruff/",
+        "https://docs.astral.sh/ruff/faq/",
+        "https://docs.astral.sh/ruff/formatter/",
+        "https://docs.astral.sh/ruff/linter/",
+        "https://docs.astral.sh/ruff/editors/features/",
+        "https://docs.astral.sh/ruff/integrations/",
+        "https://github.com/astral-sh/ruff",
+        "https://github.com/astral-sh/ruff/releases/tag/0.17.8"
+      ],
+      "github_stars": 52151,
+      "latest_release": "0.17.8",
+      "latest_release_date": "2026-12-18 01:08",
+      "latest_release_date_note": "官方 Ruff 正式发布，北京时间 2026-12-18。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "oxlint",
+      "name": "Oxlint",
+      "official_url": "https://oxc.rs/docs/guide/usage/linter",
+      "github_url": "https://github.com/oxc-project/oxc",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Oxc 的 JavaScript/TypeScript 静态检查器，提供 Rust 原生规则、跨文件分析与可选类型感知；与独立 Oxfmt 配套。",
+      "price_summary": "完全免费 MIT；npm/独立二进制，不另收 Lint 费用。",
+      "free_tier_limits": "Oxlint 1.99.0 与 Oxfmt 0.84.0 是同项目不同发行；GitHub Star 为共享仓库，避免在 Oxfmt 重复计算。npm 包 Node ^20.19.0 或 >=22.12.0。原生 JS/TS/JSX/TSX 规则、多文件及编辑器 LSP；TypeScript 感知可装 oxlint-tsgolint 或 tsrs 并启用 --type-aware，官方当前覆盖 60/62 typescript-eslint 类型规则，--type-check 可同时报告受 Lint 文件的 TypeScript 错误，但被 ignore 的文件不检查，全项目仍 tsc --noEmit。tsgolint 基于 TS7 Go、tsrs 基于 TS7.1 Rust，旧 TS 配置选项可能需迁移；不是默认启用或无配置保证。兼容 ESLint v9+ JS 插件仍 alpha，需 Node 版，部分 token API、IDE suggestions 与类型规则不支持，不能承诺全替代。默认检查不写，自动修复显式选择，审查规则及迁移配置。",
+      "prices": [
+        {
+          "plan": "开源工具",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地软件无使用费；CI、插件与支持可另计。"
+        }
+      ],
+      "features": {
+        "formatter": {
+          "value": "no",
+          "note": "Oxfmt 是独立 formatter。"
+        },
+        "lint": {
+          "value": "yes",
+          "note": "原生 Lint 规则及跨文件。"
+        },
+        "fix": {
+          "value": "yes",
+          "note": "显式修复模式。"
+        },
+        "js_ts": {
+          "value": "yes",
+          "note": "原生 JS/TS/JSX/TSX。"
+        },
+        "python": {
+          "value": "no",
+          "note": "不支持 Python Lint。"
+        },
+        "web_markup": {
+          "value": "partial",
+          "note": "JS/TS 为主，框架规则不是全部 Web 语言。"
+        },
+        "type_aware": {
+          "value": "partial",
+          "note": "可选 tsgolint 或 tsrs；type-check 只覆盖 Lint 文件。"
+        },
+        "plugins": {
+          "value": "partial",
+          "note": "原生插件与 JS alpha，不保证完整 ESLint 兼容。"
+        },
+        "editor": {
+          "value": "yes",
+          "note": "LSP 与编辑器诊断。"
+        },
+        "ci_check": {
+          "value": "yes",
+          "note": "默认检查不改源文件。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "本地工具，依赖需先安装。"
+        }
+      },
+      "sources": [
+        "https://oxc.rs/docs/guide/usage/linter",
+        "https://oxc.rs/docs/guide/usage/linter/quickstart",
+        "https://oxc.rs/docs/guide/usage/linter/type-aware",
+        "https://oxc.rs/docs/guide/usage/linter/js-plugins",
+        "https://oxc.rs/docs/guide/usage/linter/config",
+        "https://oxc.rs/docs/guide/usage/linter/config-file-reference",
+        "https://github.com/oxc-project/oxc/releases/tag/oxlint_v1.99.0",
+        "https://registry.npmjs.org/oxlint/1.99.0"
+      ],
+      "github_stars": 24030,
+      "latest_release": "1.99.0",
+      "latest_release_date": "2026-12-22 03:10",
+      "latest_release_date_note": "共享 Oxc 仓库统计；单独 Oxlint 正式发布。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "oxfmt",
+      "name": "Oxfmt",
+      "official_url": "https://oxc.rs/docs/guide/usage/formatter",
+      "github_url": "https://github.com/oxc-project/oxc",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Oxc 的代码格式化器，以 Prettier 风格兼容为目标，把常见 Web 语言逐步移到 Rust 原生；与 Oxlint 分开安装与计量。",
+      "price_summary": "完全免费 MIT；npm 包提供全部能力，独立二进制能力较少。",
+      "free_tier_limits": "Oxfmt 0.84.0 独立发行，不把 Oxlint 1.99.0 当作 formatter 版本，不重复 Oxc 星数。当前 npm 包要求 Node ^20.19.0 或 >=22.12.0；官方独立二进制无需 Node，但跳过 bundled Prettier 格式且不支持动态 TS 配置、Tailwind 排序和 LSP。原生 JS/TS/JSX/TSX、JSON/JSONC/JSON5、CSS/SCSS/Less、GraphQL、TOML、YAML、Markdown、HTML、Vue/Angular/Astro/Svelte；MDX、Handlebars、MJML 通过 npm 包内置 Prettier（独立二进制不能格式化），MDX 内特殊 Svelte/Astro 代码块另需依赖及设置。Prettier 兼容并非输出完全相同，默认 printWidth 100 vs 80，功能及配置尚有差异；不支持通用第三方 Prettier 插件等需看官方兼容矩阵。谨慎：直接运行 oxfmt 默认改当前目录，CI 应用 --check；不是 Linter、类型检查器，也不应把格式化中的排序当作 Lint 自动修复。",
+      "prices": [
+        {
+          "plan": "开源工具",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地软件无使用费；CI、插件与支持可另计。"
+        }
+      ],
+      "features": {
+        "formatter": {
+          "value": "yes",
+          "note": "专用代码 formatter。"
+        },
+        "lint": {
+          "value": "no",
+          "note": "Oxlint 是独立 Linter。"
+        },
+        "fix": {
+          "value": "no",
+          "note": "格式化写入不是 Lint 修复。"
+        },
+        "js_ts": {
+          "value": "yes",
+          "note": "原生 JS/TS/JSX/TSX。"
+        },
+        "python": {
+          "value": "no",
+          "note": "不面向 Python。"
+        },
+        "web_markup": {
+          "value": "yes",
+          "note": "多种 Rust 原生及 npm 包内置 Prettier 格式。"
+        },
+        "type_aware": {
+          "value": "no",
+          "note": "不做类型检查。"
+        },
+        "plugins": {
+          "value": "partial",
+          "note": "内置语言和配置；不等于任意 Prettier 插件。"
+        },
+        "editor": {
+          "value": "partial",
+          "note": "npm 版 LSP，独立二进制不含。"
+        },
+        "ci_check": {
+          "value": "yes",
+          "note": "--check，不带选项默认写入。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "本地工具，依赖预取。"
+        }
+      },
+      "sources": [
+        "https://oxc.rs/docs/guide/usage/formatter",
+        "https://oxc.rs/docs/guide/usage/formatter/quickstart",
+        "https://oxc.rs/docs/guide/usage/formatter/language-support",
+        "https://oxc.rs/docs/guide/usage/formatter/unsupported-features",
+        "https://oxc.rs/docs/guide/usage/formatter/migrate-from-prettier",
+        "https://oxc.rs/docs/guide/usage/formatter/beyond-prettier",
+        "https://github.com/oxc-project/oxc/releases/tag/oxfmt_v0.84.0",
+        "https://registry.npmjs.org/oxfmt/0.84.0"
+      ],
+      "github_stars": null,
+      "latest_release": "0.84.0",
+      "latest_release_date": "2026-12-22 03:10",
+      "latest_release_date_note": "Oxfmt 0.84.0 独立正式发布；GitHub Star 见 Oxlint 的共享 Oxc 仓库。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "dprint",
+      "name": "dprint",
+      "official_url": "https://dprint.dev/",
+      "github_url": "https://github.com/dprint/dprint",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "以 Rust CLI 和可插拔 Wasm/进程插件统一多语言格式化流程，可复用现有 formatter，适合固定插件版本的大型代码库。",
+      "price_summary": "完全免费 MIT；各插件、外部 formatter 与 CI 服务独立许可。",
+      "free_tier_limits": "dprint 0.67.2 自身是格式化平台，不内置所有语言引擎；由配置中的 Wasm、npm 或进程插件提供 JS/TS/JSON/Markdown、Biome/Oxc/Ruff 适配、Rust/Go/PHP 等语言，Swift 等可通过进程插件，插件稳定性及许可各异。CLI check 只读、fmt 写文件，支持增量缓存。初用可能下载插件与远程配置，可预先安装并缓存或使用本地文件，所有依赖准备好后可离线格式化。Wasm 默认增加隔离，进程插件及其执行的命令能够访问网络/文件；远程过程插件必须校验 checksum，本地过程插件可能不要求，已安装的插件仍可能执行。校验和锁定的是内容而非信任证明；远程共享配置若带校验和还可配置进程命令，因此仅信任审阅过的配置、固定版本/校验和并限制网络。dprint 自身不执行通用 Lint/类型检查，不因适配 Ruff/Biome 就等价其完整能力。",
+      "prices": [
+        {
+          "plan": "开源工具",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地软件无使用费；CI、插件与支持可另计。"
+        }
+      ],
+      "features": {
+        "formatter": {
+          "value": "yes",
+          "note": "按插件统一格式化。"
+        },
+        "lint": {
+          "value": "no",
+          "note": "平台不是通用 Linter。"
+        },
+        "fix": {
+          "value": "no",
+          "note": "不提供通用 Lint 规则修复。"
+        },
+        "js_ts": {
+          "value": "yes",
+          "note": "JS/TS 插件。"
+        },
+        "python": {
+          "value": "partial",
+          "note": "Ruff Python formatter 适配；Notebook 未确认。"
+        },
+        "web_markup": {
+          "value": "yes",
+          "note": "配置插件提供 Web/文档格式。"
+        },
+        "type_aware": {
+          "value": "no",
+          "note": "不进行完整类型检查。"
+        },
+        "plugins": {
+          "value": "yes",
+          "note": "Wasm 与进程插件；信任边界不同。"
+        },
+        "editor": {
+          "value": "yes",
+          "note": "编辑器插件与 LSP。"
+        },
+        "ci_check": {
+          "value": "yes",
+          "note": "check 不写，fmt 写。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "全部插件预取或本地化后离线。"
+        }
+      },
+      "sources": [
+        "https://dprint.dev/",
+        "https://dprint.dev/overview/",
+        "https://dprint.dev/plugins/",
+        "https://dprint.dev/config/",
+        "https://dprint.dev/setup/",
+        "https://dprint.dev/plugin-dev/",
+        "https://github.com/dprint/dprint",
+        "https://github.com/dprint/dprint/releases/tag/0.67.2"
+      ],
+      "github_stars": 4176,
+      "latest_release": "0.67.2",
+      "latest_release_date": "2026-12-22 04:45",
+      "latest_release_date_note": "官方 dprint 正式发布，北京时间 2026-12-22。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
