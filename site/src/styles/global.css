@@ -1146,6 +1146,29 @@ html[data-compare-view="cards"] [data-card-list] { display: flex; }
 .empty-state p { margin-bottom: 0.85rem; }
 
 /* Product detail */
+/* Product text (including slash-delimited runtime names and license terms)
+   must wrap rather than enlarging the viewport on narrow detail pages. */
+.product-detail {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.product-detail .detail-hero h1,
+.product-detail .hero-price,
+.product-detail .pill,
+.product-detail .price-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+.product-detail .meta-list {
+  grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr);
+}
+.product-detail .meta-list > * {
+  min-width: 0;
+}
+.product-detail .sources-details a {
+  overflow-wrap: anywhere;
+}
+
 .detail-hero h1 {
   font-weight: 800;
   letter-spacing: -0.04em;
