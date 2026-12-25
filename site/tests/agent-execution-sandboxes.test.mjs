@@ -15,7 +15,7 @@ test('sandbox tools preserve process, language, OCI and VM differences and cost 
 test('sandbox facts have bilingual notes and exact developer grouping',()=>{
  for(const s of [c.notes,...c.products.flatMap(p=>[p.summary,p.price_summary,p.free_tier_limits,p.latest_release_date_note,...p.prices.map(x=>x.note),...Object.values(p.features).map(x=>x.note)])]){assert.equal(typeof en[s],'string',s);assert(en[s].length>0);assert.doesNotMatch(en[s],/[\u4e00-\u9fff]/,s)}
  const t=p=>fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8');
- assert.match(t('site/src/config.ts'),/"agent-browser-tools", "agent-execution-sandboxes", "managed-code-sandboxes", "agent-code-intelligence", "mcp-testing-tools"/);
+ assert.match(t('site/src/config.ts'),/"agent-browser-tools", "agent-execution-sandboxes", "managed-code-sandboxes", "agent-code-intelligence", "multi-repo-code-search", "mcp-testing-tools"/);
  assert.match(t('site/src/i18n/labels.ts'),/"agent-execution-sandboxes": \{ zh: "代码执行隔离与 Agent 沙箱", en: "Code execution isolation and agent sandboxes" \}/);
  assert.match(t('site/public/categories/agent-execution-sandboxes.svg'),/viewBox="0 0 480 260"/);
 });
