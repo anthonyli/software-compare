@@ -22,8 +22,8 @@ const guides = [
   "/guides/free-pdf-alternatives/",
   "/guides/video-to-gif-or-mp3/",
 ];
-const hubOnlyGuides = ["/guides/adobe-workflow-alternatives/"];
-const allGuides = [...guides, ...hubOnlyGuides];
+const adobeGuide = "/guides/adobe-workflow-alternatives/";
+const allGuides = [...guides, adobeGuide];
 
 // Astro emits quoted attributes. Match by name, regardless of their order.
 function tags(page, name) {
@@ -154,7 +154,7 @@ test("OBS Studio titles distinguish recording contexts in both languages", () =>
 
 
 test("Adobe workflow guide renders eight real anchored sections with bilingual hub entry and actual catalog links before scripts", () => {
-  const guide = hubOnlyGuides[0];
+  const guide = adobeGuide;
   const keys = ["photoshop", "illustrator", "lightroom", "premiere", "after-effects", "indesign", "acrobat", "audition"];
   for (const locale of ["", "/en"]) {
     const route = locale + guide;
@@ -180,4 +180,32 @@ test("Adobe workflow guide renders eight real anchored sections with bilingual h
     assert.match(pageMain, locale ? /full ready-to-run vendor download is paid/ : /完整预编译版需要付费获取/);
   }
   assert.ok(!tags(html("/").split("<main")[1].split("</main>")[0], "a").some(x => x.href === guide || x.href === "/en" + guide));
+});
+
+test("Photoshop task links target a unique bilingual section in initial HTML, without widening other navigation", () => {
+  const targets = [
+    ["zh-CN", adobeGuide + "#photoshop", "换掉 Photoshop 前，先用 PSD 副本验证迁移"],
+    ["en", "/en" + adobeGuide + "#photoshop", "Before switching from Photoshop: test a PSD copy"],
+  ];
+  for (const from of ["/c/image-editors/", "/p/image-editors/adobe-photoshop/"]) {
+    const main = html(from).split("<main")[1].split("</main>")[0];
+    const links = tags(main, "a");
+    assert.equal(tags(main, "p").filter(p => p["data-contextual-guide"] === "adobe-photoshop").length, 1, from);
+    for (const [lang, href, label] of targets) {
+      const match = links.filter(l => l.href === href && l.hreflang === lang && l.lang === lang);
+      assert.equal(match.length, 1, from + " → " + href);
+      assert.equal(match[0]["aria-label"], label);
+      const target = new URL(href, origin);
+      assert.equal(target.origin, origin);
+      assert.ok(existsSync(new URL(target.pathname.slice(1) + "index.html", dist)), href);
+      const section = tags(html(target.pathname), "section").filter(s => "#" + s.id === target.hash);
+      assert.equal(section.length, 1, href);
+      assert.equal(section[0]["data-adobe-workflow"], "photoshop");
+    }
+  }
+  for (const unrelated of ["/", "/c/pdf-tools/", "/p/image-editors/gimp/", "/p/image-editors/krita/", "/p/pdf-tools/libreoffice/"]) {
+    const main = html(unrelated).split("<main")[1].split("</main>")[0];
+    assert.ok(!tags(main, "a").some(l => targets.some(([, href]) => l.href === href)), unrelated);
+  }
+  assert.ok(sitemap.every(url => new URL(url).hash === ""), "fragments are not sitemap URLs");
 });
