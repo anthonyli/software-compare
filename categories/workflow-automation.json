@@ -1,0 +1,671 @@
+{
+  "category_slug": "workflow-automation",
+  "category_name_zh": "工作流自动化与应用集成",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "按实际计费单位及部署方式比较，不把一次执行、一步操作、一个 AI credits 或并发席位当成一样。开源、源码可见及免费自建的条款不同；托管与独立部署、第三方模型/API/资源费用分开。工作流与 MCP 可以读取数据、发消息以及修改外部系统，设定低权限连接、分离测试和生产、人工审批及用量限制。Pipedream Workflows 已于 2026-12-17 弃用，不作为可运行的替代品；Pipedream Connect 是独立 API/MCP 产品。公开官方资料，未创建账号、运行工作流、连接外部应用或支付。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "免费自建"
+    },
+    {
+      "key": "hosted_free",
+      "label": "长期免费托管"
+    },
+    {
+      "key": "visual",
+      "label": "可视化流程"
+    },
+    {
+      "key": "schedule",
+      "label": "定时/事件触发"
+    },
+    {
+      "key": "http",
+      "label": "HTTP / Webhook"
+    },
+    {
+      "key": "code",
+      "label": "自定义代码"
+    },
+    {
+      "key": "ai",
+      "label": "AI 模型/Agent"
+    },
+    {
+      "key": "mcp",
+      "label": "官方工作流 MCP"
+    },
+    {
+      "key": "governance",
+      "label": "团队权限与审计"
+    },
+    {
+      "key": "git",
+      "label": "Git 与版本管理"
+    }
+  ],
+  "products": [
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "official_url": "https://n8n.io/",
+      "github_url": "https://github.com/n8n-io/n8n",
+      "license": "Sustainable Use License / n8n Enterprise License（源码可见，非 OSI 开源）",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "可编排传统业务、API、代码和 AI Agent，提供社区自建与商业托管，按工作流执行次数而非节点数收费。",
+      "price_summary": "社区自建免费；云 Starter €240/年，Pro €600/年；自建 Business 年付折合 €667/月，按显示值约 €8,004/年；Enterprise 询价。",
+      "free_tier_limits": "Sustainable Use License 是源码可见而非 OSI 开源，企业模块另许可。社区版允许内部业务、咨询收费、代客户构建固定流程和自有产品后台处理，包括用户触发固定流程并接自己的账号；客户不能经界面、API、MCP 或 Agent 自行决定或编辑工作流逻辑，白标托管、自有竞争 iPaaS 和企业功能需商业许可。云 14 天 Pro 功能试用限制 1,000 次执行与 Starter 算力，无需信用卡，到期不付费实例删除，90 天内可下载工作流。Starter 年付 €240 含每月 2,500 次、5 并发、1 共享项目和 1,600 Assistant credits/月；Pro €600/年含每月 10,000 次、最多 50 并发、3 共享项目及最多 9,600 Assistant credits/月；Business 自建年付折合 €667/月，按显示值约 €8,004/年（实际账单核对），每月 40,000 次，SSO/Git/多环境与队列扩展。超量可能另收费，具体档位与账期按合同；执行记录保留上限不是执行上限。自建商业密钥需每日联系许可服务、遥测默认可关闭。实例级 MCP 可搜索用户可见流程预览，运行需逐个启用并受用户权限约束；不同客户端不能分别限制已启用流程。2.13+ 支持创建/编辑，生产运行已发布版本；单工作流 MCP Trigger 节点是另一种范围。外部 AI/API/服务器另计。",
+      "prices": [
+        {
+          "plan": "社区自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "社区许可限制对外配置与托管；基础设施另计。"
+        },
+        {
+          "plan": "Starter 年费",
+          "price": "240",
+          "currency": "EUR",
+          "period": "year",
+          "note": "欧元年付，2,500 次执行/月。"
+        },
+        {
+          "plan": "Pro 年费",
+          "price": "600",
+          "currency": "EUR",
+          "period": "year",
+          "note": "欧元年付，10,000 次执行/月。"
+        },
+        {
+          "plan": "Business 年费",
+          "price": "8004",
+          "currency": "EUR",
+          "period": "year",
+          "note": "官网年付显示 €667/月，乘12为约值，实际账单可能因舍入差异，自建不含服务器。"
+        },
+        {
+          "plan": "商业版询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "Enterprise 云或自建。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "社区版可自建；非 OSI 开源。"
+        },
+        "hosted_free": {
+          "value": "no",
+          "note": "14 天试用非长期免费托管。"
+        },
+        "visual": {
+          "value": "yes",
+          "note": "节点化可视化。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "定时、事件、手动触发。"
+        },
+        "http": {
+          "value": "yes",
+          "note": "HTTP 节点和 Webhook。"
+        },
+        "code": {
+          "value": "yes",
+          "note": "JS/Python 等，版本及部署限制。"
+        },
+        "ai": {
+          "value": "yes",
+          "note": "AI 节点、Agent，额度独立。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "实例级和工作流级 MCP 不同。"
+        },
+        "governance": {
+          "value": "paid",
+          "note": "SSO/Git/审计等高级治理按商业档。"
+        },
+        "git": {
+          "value": "partial",
+          "note": "商业 Git 源控与免费 JSON 导出不同。"
+        }
+      },
+      "sources": [
+        "https://n8n.io/",
+        "https://n8n.io/pricing/",
+        "https://github.com/n8n-io/n8n",
+        "https://github.com/n8n-io/n8n/blob/master/LICENSE.md",
+        "https://github.com/n8n-io/n8n-docs/blob/main/docs/n8n-community-license/license-faq.md",
+        "https://docs.n8n.io/deploy/use-n8n-cloud/start-your-free-trial.md",
+        "https://docs.n8n.io/connect/connect-to-n8n-mcp-server.md",
+        "https://github.com/n8n-io/n8n/releases/tag/n8n@3.7.6",
+        "https://n8n.io/press/",
+        "https://guidelines.n8n.design/logo"
+      ],
+      "github_stars": null,
+      "latest_release": "3.7.6",
+      "latest_release_date": null,
+      "latest_release_date_note": "已核官方 GitHub 最新正式标签，精确发布时间未确认。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "activepieces",
+      "name": "Activepieces",
+      "official_url": "https://www.activepieces.com/",
+      "github_url": "https://github.com/activepieces/activepieces",
+      "license": "MIT 社区核心；EE 独立商业许可",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "工作流、Agent、数据表和 MCP 平台，社区版可自建，托管按月用量分档，不按普通流程步骤数。",
+      "price_summary": "社区版免费自建，Cloud Free 每月 1,000 credits；Plus $20/月 10,000，Team $200/月 50,000；付费超额 $0.007/credit。",
+      "free_tier_limits": "MIT 社区核心，EE 目录独立商业许可；开源核心可自建，不把付费托管特性带入社区版。Cloud Free 无需绑卡、每月 1,000 credits、最多5用户、无限流程，超限流程保持启用但新运行等待下月额度。Plus $20/月、10,000 credits、最多5用户；Team $200/月、50,000 credits、25用户且 SSO/标准角色/无限项目。付费超额 $0.007/credit、企业年度合同；嵌入 builder $36,000/年起，商业自建/隔离网络版询价。普通流程无论多少步一次运行 1 credit；平台 AI 调用按实际模型费用转成 credits，Agent 工具调用每次 1 credit；Plus+ BYOK 时 AI 步骤消耗 1 credit 外加模型厂商账单。MCP OAuth 结合项目权限和工具级范围，查看、编辑、运行与设置写入范围不同，设置写入默认关闭，账单和密钥/角色创建不对 AI 开放。第三方应用和模型费另计。",
+      "prices": [
+        {
+          "plan": "社区自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MIT 社区版，企业功能不同。"
+        },
+        {
+          "plan": "免费托管",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每月 1,000 credits，最多5用户。"
+        },
+        {
+          "plan": "Plus",
+          "price": "20",
+          "currency": "USD",
+          "period": "month",
+          "note": "10,000 credits/月。"
+        },
+        {
+          "plan": "Team",
+          "price": "200",
+          "currency": "USD",
+          "period": "month",
+          "note": "50,000 credits/月，25用户。"
+        },
+        {
+          "plan": "Embed",
+          "price": "36000",
+          "currency": "USD",
+          "period": "year",
+          "note": "起价，独立商业方案。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "社区 MIT 核心。"
+        },
+        "hosted_free": {
+          "value": "yes",
+          "note": "每月 1,000 credits。"
+        },
+        "visual": {
+          "value": "yes",
+          "note": "可视化流程。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "定时和事件触发。"
+        },
+        "http": {
+          "value": "yes",
+          "note": "自定义 HTTP 和 Webhook。"
+        },
+        "code": {
+          "value": "yes",
+          "note": "代码步骤与 TypeScript pieces。"
+        },
+        "ai": {
+          "value": "yes",
+          "note": "Agent、AI steps，模型消耗额外。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "官方 OAuth MCP 与流程中的 MCP Client。"
+        },
+        "governance": {
+          "value": "paid",
+          "note": "Team SSO/角色，Ultimate 审计/密钥。"
+        },
+        "git": {
+          "value": "paid",
+          "note": "发布和 Git Sync 在 Ultimate。"
+        }
+      },
+      "sources": [
+        "https://www.activepieces.com/",
+        "https://www.activepieces.com/pricing",
+        "https://www.activepieces.com/blog/activepieces-credits-pricing-and-usage-2026-guide",
+        "https://www.activepieces.com/blog/is-activepieces-free-automation-plans-and-limits",
+        "https://www.activepieces.com/docs/mcp/overview",
+        "https://www.activepieces.com/docs/admin-guide/guides/mcp-server",
+        "https://github.com/activepieces/activepieces",
+        "https://github.com/activepieces/activepieces/blob/main/LICENSE",
+        "https://github.com/activepieces/activepieces/releases/tag/0.95.0"
+      ],
+      "github_stars": null,
+      "latest_release": "0.95.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "已核官方 GitHub 最新正式标签，精确发布时间未确认。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26",
+      "source_availability": "partial"
+    },
+    {
+      "id": "zapier",
+      "name": "Zapier",
+      "official_url": "https://zapier.com/",
+      "github_url": null,
+      "license": "专有商业软件",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "成熟 SaaS 应用集成，Zaps、数据表和 AI 代理连接；每次成功的常规动作按 task 计量。",
+      "price_summary": "长期 Free 100 tasks/月；Professional $239.88/年起（750 tasks/月），Team $828/年起，按用量档次。",
+      "free_tier_limits": "Free 每月 100 tasks 在 Zaps 与 MCP 等产品间共享、流程与资产数量不限、表格合计 2,500 条记录；基础普通 Zap 单动作，多动作或高级应用需付费，试用结束不合格流程停用。常规成功 action 计一个 task，触发器、部分过滤/分支/格式化不计；AI、代码和高级执行按官方 rate card。Professional 按年付 $239.88 起、每月750 tasks，Team 年付 $828 起、实际配额随档次。付费可开启按 task 超额计费，具体费率见账户，最多可用常规额度的 3 倍（含原额度）；关闭后到上限暂停新运行，额外 task 即使年付也按月计。普通 14 天升级试用；官方在 2026 年 12 月至 31 日给 Free 账户 Pro 试用机会，MCP 成功调用当前限时不计 task，之后按 1 task/次恢复，MCP 免费活动的确切结束日未确认；不能当永久免费。Agent 创建/执行 Zap 可触发写入与收费，管理连接权限、审阅不熟悉工具及外部操作。",
+      "prices": [
+        {
+          "plan": "免费托管",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每月100 tasks；试用不计入长期额度。"
+        },
+        {
+          "plan": "Professional 年费",
+          "price": "239.88",
+          "currency": "USD",
+          "period": "year",
+          "note": "起价，750 tasks/月。"
+        },
+        {
+          "plan": "Team 年费",
+          "price": "828",
+          "currency": "USD",
+          "period": "year",
+          "note": "起价，按用量档。"
+        },
+        {
+          "plan": "商业版询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "Enterprise 合同。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "no",
+          "note": "商业托管 SaaS，非自建服务器。"
+        },
+        "hosted_free": {
+          "value": "yes",
+          "note": "每月100 tasks。"
+        },
+        "visual": {
+          "value": "yes",
+          "note": "可视化 Zaps 与代码 Agent 构建。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "定时与事件，频率按档。"
+        },
+        "http": {
+          "value": "partial",
+          "note": "Webhook 高级应用按套餐核对。"
+        },
+        "code": {
+          "value": "partial",
+          "note": "代码 action 与代码 Zap 套餐不同。"
+        },
+        "ai": {
+          "value": "yes",
+          "note": "AI 工具/Agent 独立用量。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "官方 MCP；长期 task 计量，限时活动另计。"
+        },
+        "governance": {
+          "value": "paid",
+          "note": "团队协作、SSO、治理商业档。"
+        },
+        "git": {
+          "value": "partial",
+          "note": "版本历史/代码化，不等同自建 Git 平台。"
+        }
+      },
+      "sources": [
+        "https://zapier.com/",
+        "https://zapier.com/pricing",
+        "https://zapier.com/blog/zapier-pricing/",
+        "https://zapier.com/blog/agent-built-zaps/",
+        "https://docs.zapier.com/mcp/overview/usage",
+        "https://help.zapier.com/hc/en-us/articles/32337438839565-What-s-included-in-Zapier-s-Free-plan",
+        "https://help.zapier.com/hc/en-us/articles/15279018245901-How-pay-per-task-billing-works-in-Zapier",
+        "https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "make",
+      "name": "Make (formerly Integromat)",
+      "official_url": "https://www.make.com/",
+      "github_url": null,
+      "license": "专有商业软件",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "可视化应用集成与多分支 Scenarios，模块操作/AI 用量折算为 credits，而不是按整个流程一次计费。",
+      "price_summary": "Free 1,000 credits/月。官网 10,000 credits/月年付档 Core $132/年、Pro $240/年、Teams $432/年。",
+      "free_tier_limits": "Free 每月1,000 credits，定时最短间隔15分钟，1MB 数据存储/一个 data store。官网选择年付和10,000 credits/月时 Core 折合 $11/月（$132/年）、Pro $20/月（$240/年）、Teams $36/月（$432/年）；更高用量另价。Core 增加无限活跃场景、分钟级定时与 API，Pro 优先执行及日志搜索，Teams 角色，Enterprise 询价。每次普通模块动作通常1 credit，按 bundle 执行；AI 内置模型动态按输入/输出 Token 折算，使用第三方 AI 连接则 Make 操作 credits 加模型厂商账单。超额可升级、按订阅价格加购1,000/10,000 bundles 或付费档开启自动购买10,000，额度到期按实际订阅。官方 MCP 全套餐可运行暴露的场景，付费档另有管理范围，可配置 OAuth 或 token；权限范围和真实系统写入需审阅。Enterprise 本地网络连接代理仅让 SaaS 场景访问内网 API，不是完整软件自建。Free 是否要求卡未单独验证，外部服务与模型费另计。",
+      "prices": [
+        {
+          "plan": "免费托管",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "1,000 credits/月，15分钟最短计划间隔。"
+        },
+        {
+          "plan": "Core 年费",
+          "price": "132",
+          "currency": "USD",
+          "period": "year",
+          "note": "10,000 credits/月档，年付。"
+        },
+        {
+          "plan": "Pro 年费",
+          "price": "240",
+          "currency": "USD",
+          "period": "year",
+          "note": "10,000 credits/月档，年付。"
+        },
+        {
+          "plan": "Teams 年费",
+          "price": "432",
+          "currency": "USD",
+          "period": "year",
+          "note": "10,000 credits/月档，年付。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "no",
+          "note": "本地网络代理非完整自建。"
+        },
+        "hosted_free": {
+          "value": "yes",
+          "note": "1,000 credits/月。"
+        },
+        "visual": {
+          "value": "yes",
+          "note": "Scenario 可视化、router/filter。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "免费15分钟定时，付费分钟级。"
+        },
+        "http": {
+          "value": "yes",
+          "note": "HTTP 与 Webhooks。"
+        },
+        "code": {
+          "value": "partial",
+          "note": "Code app 自定义代码，部分函数付费档。"
+        },
+        "ai": {
+          "value": "yes",
+          "note": "AI Agents beta、工具箱；动态 credits。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "全档运行场景，管理权限付费。"
+        },
+        "governance": {
+          "value": "paid",
+          "note": "团队角色与高级安全。"
+        },
+        "git": {
+          "value": "partial",
+          "note": "Scenario 蓝图导出，不等同自建 Git 工作流。"
+        }
+      },
+      "sources": [
+        "https://www.make.com/",
+        "https://www.make.com/pricing?billing=yearly",
+        "https://help.make.com/credits",
+        "https://help.make.com/make-mcp-server",
+        "https://help.make.com/on-premise-agent"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "node-red",
+      "name": "Node-RED",
+      "official_url": "https://nodered.org/",
+      "github_url": "https://github.com/node-red/node-red",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "用于事件驱动应用与 IoT 的开源低代码节点连接器，支持本地设备、消息协议、Webhook 与自定义 JavaScript。",
+      "price_summary": "软件 Apache-2.0 完全免费自建，服务器、第三方节点/API 和托管另计。",
+      "free_tier_limits": "开源核心不限制运行次数、不提供官方免费托管保证。Node-RED 5.0.12 包要求 Node.js >=22.9；可在 Windows/macOS/Linux 或 Docker 自建、浏览器编辑。节点与 Function JavaScript 可以触发真实网络、设备和命令，第三方 Node 库有独立权限及许可证。默认编辑器没有身份验证，勿直接暴露公网；生产配置 HTTPS、adminAuth 保护编辑器和管理 API、httpNodeAuth 保护 HTTP 节点，两个身份边界不同。Git Projects 是内置项目版本能力，按部署配置；AI 节点和 MCP 主要社区插件/外接，未核实核心官方 MCP 数据访问服务。没有原生 SaaS 团队审批/审计就不要假称具备；服务器与外部服务成本另计。",
+      "prices": [
+        {
+          "plan": "社区自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Apache-2.0 软件，不含服务器与第三方服务费用。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 自建。"
+        },
+        "hosted_free": {
+          "value": "unknown",
+          "note": "未确认官方长期免费托管。"
+        },
+        "visual": {
+          "value": "yes",
+          "note": "节点和连线编辑器。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "事件、inject 定时、MQTT 等。"
+        },
+        "http": {
+          "value": "yes",
+          "note": "HTTP in/out 与 request。"
+        },
+        "code": {
+          "value": "yes",
+          "note": "Function JavaScript 和自定义节点。"
+        },
+        "ai": {
+          "value": "partial",
+          "note": "外部模型 API 或社区节点。"
+        },
+        "mcp": {
+          "value": "unknown",
+          "note": "未核核心官方 MCP；第三方节点不等于内置。"
+        },
+        "governance": {
+          "value": "partial",
+          "note": "运行时身份验证，不等同原生企业审计审批。"
+        },
+        "git": {
+          "value": "yes",
+          "note": "Projects Git 版本管理。"
+        }
+      },
+      "sources": [
+        "https://nodered.org/",
+        "https://nodered.org/docs/user-guide/runtime/securing-node-red",
+        "https://nodered.org/docs/user-guide/projects/",
+        "https://github.com/node-red/node-red",
+        "https://github.com/node-red/node-red/blob/main/LICENSE",
+        "https://github.com/node-red/node-red/releases/tag/5.0.12",
+        "https://github.com/node-red/node-red/blob/main/packages/node_modules/node-red/package.json"
+      ],
+      "github_stars": null,
+      "latest_release": "5.0.12",
+      "latest_release_date": null,
+      "latest_release_date_note": "已核官方 GitHub 最新正式标签，精确发布时间未确认。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "windmill",
+      "name": "Windmill",
+      "official_url": "https://www.windmill.dev/",
+      "github_url": "https://github.com/windmill-labs/windmill",
+      "license": "Apache-2.0 与 AGPL-3.0 源码；预构建 Community/EE 另有商业限制",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向研发和业务协作的代码优先脚本、流程、内部应用与 Agent 运行平台，按计算资源和用户类型比较。",
+      "price_summary": "Community 免费自建无限执行，计算和席位自担；自建商业档 $120/月起，具体配置报价。",
+      "free_tier_limits": "官方仓库含 Apache-2.0、AGPL-3.0 与 proprietary EE；不带 enterprise feature 编译的二进制适用 AGPLv3，官方预构建 Community 镜像/二进制条款另有使用限制：内部原样使用或 API 调用免费，销售/转售/代管、修改/包装或作为产品功能向用户再暴露（公开 iframe 应用例外）需商业许可。社区自建无限执行、最多10名 SSO 用户、全局3 workspace，100 名不同 guest 邮箱按滚动30天免费无席位；guest 是登录或签名 JWT 访问单一应用，不等同公开匿名 app。付费自建起价 $120/月；示例配置 1 builder $20、2 个普通执行实例各 $50、8 个原生子执行实例 $50 合计 $170/月，非统一价格；non-builder 等 $10/月，超100 guest 每4名计1席并向上取整。云定价/免费执行额度须核实际选择，勿把社区无限执行当云免费。付费自建许可遥测发送厂商。官方 MCP 可只读、读并运行、构建运行或只暴露脚本和流程；授权可写/部署，按用户角色与 token 范围且运行身份可能另配置，敏感流程启用明确审批与隔离。",
+      "prices": [
+        {
+          "plan": "社区自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "社区版按许可和配置限制使用，基础设施另计。"
+        },
+        {
+          "plan": "Enterprise 起价",
+          "price": "120",
+          "currency": "USD",
+          "period": "month",
+          "note": "自建商业档公开起价；席位和计算配置为准。"
+        },
+        {
+          "plan": "商业版询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "云、白标及企业特性报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "免费 Community 有许可限制；纯开源构建另条款。"
+        },
+        "hosted_free": {
+          "value": "unknown",
+          "note": "云免费额度未确认。"
+        },
+        "visual": {
+          "value": "yes",
+          "note": "流程和内部应用编辑。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "计划、Webhook、触发器。"
+        },
+        "http": {
+          "value": "yes",
+          "note": "Webhook 与 HTTP，令牌按运行权限。"
+        },
+        "code": {
+          "value": "yes",
+          "note": "多语言脚本、代码工作流。"
+        },
+        "ai": {
+          "value": "yes",
+          "note": "AI、脚本工具与外部 MCP。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "官方 MCP 具读/写/运行分级。"
+        },
+        "governance": {
+          "value": "partial",
+          "note": "社区有限 SSO；企业审计/高级治理。"
+        },
+        "git": {
+          "value": "partial",
+          "note": "CLI 本地版本管理，企业 Git Sync 等。"
+        }
+      },
+      "sources": [
+        "https://www.windmill.dev/",
+        "https://www.windmill.dev/pricing",
+        "https://www.windmill.dev/docs/misc/plans_details/",
+        "https://www.windmill.dev/docs/core_concepts/mcp",
+        "https://www.windmill.dev/docs/core_concepts/roles_and_permissions",
+        "https://www.windmill.dev/docs/core_concepts/user_tokens",
+        "https://www.windmill.dev/docs/core_concepts/ai_agents",
+        "https://github.com/windmill-labs/windmill",
+        "https://github.com/windmill-labs/windmill/blob/main/LICENSE",
+        "https://github.com/windmill-labs/windmill/releases/tag/v1.920.0"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.920.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "已核官方 GitHub 最新正式标签，精确发布时间未确认。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26",
+      "source_availability": "partial"
+    }
+  ]
+}
