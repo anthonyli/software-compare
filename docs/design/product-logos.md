@@ -668,3 +668,7 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 - [filen 官方媒体资料](https://filen.io/pricing)，[指定图标/套件](https://cdn.filen.io/PressKit.zip) 的 PressKit/PNG/Logo_black.png；原图 SHA-256 `f165e7cd84f598b0fb98b3dff7cb76a7575672c172d3b2b6de24c09cd2da3e40`，等比例 96×96 无损 WebP SHA-256 `286cee8f6bebb472fc46fccf02680cd7f0cc381b93d0c8e8f1e2cd5ab6433a21`。保留颜色、比例和完整图标，不暗示赞助或背书。
 - [koofr 官方媒体资料](https://koofr.eu/press-information/)，[指定图标/套件](https://app.koofr.net/content/links/543d1c14-664e-4362-8e5e-d6b00bff144f/files/get/Koofr%20Logo%20icononly%20512px.png?path=%2F1%20-%20Logo%2FKoofr%20Logo%20icononly%20512px.png) 的 Koofr Logo icononly 512px.png；原图 SHA-256 `77aef52c930d44f8b84990a4d61afac6ea58f35f9aee10b8f9357b92ebce3a0f`，等比例 96×96 无损 WebP SHA-256 `ec61363320657e18052f0f081e216e56d3daa5f1cfd06d13c3dd76e0f1130de7`。保留颜色、比例和完整图标，不暗示赞助或背书。
 - [Koofr 品牌指南](https://k00.fr/brandguidelines)：彩色 glyph 只能显示在白底，现有 ProductLogo 固定白底；不裁切、不改色、不重绘。
+
+### 表单工具官方媒体标志
+
+- [Tally 官方媒体资料](https://tally.so/help/press-kit)明确提供 Tally Icon.zip（SHA-256 `4d439bf3feffba08ca3edf9a65365cb80fb6a1d90d4a2923f8e38860d3055709`），指定 Tally Icon/Tally Icon - Black.png 原图 SHA-256 `3c6cb6578dda97038ef977182f78f7cba3aba7341efd849242ee2f9a29dd3038`。等比缩至 96×96 无损 WebP SHA-256 `33f26c0b978e2ae4bd2828c1f699d7e685d6657f715b8213f10f6aa94d5fb84b`，不裁切、不重绘、不暗示代言，与官方站点链接配套。媒体资料为单独分发的图标，服务条款 https://tally.so/help/terms-conditions 的 Tool 权利保留不代表开放软件。
