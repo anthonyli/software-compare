@@ -1,0 +1,441 @@
+{
+  "category_slug": "mind-mapping-tools",
+  "category_name_zh": "思维导图",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较可编辑的思维导图应用，区分本地文件、应用内数据库、云同步和实时协作；可导出不等于全部样式无损迁移。AI 助手和 MCP 可读取或修改内容，具体权限与外部模型的数据处理取决于实际配置。",
+  "features": [
+    {
+      "key": "map_editing",
+      "label": "基础导图编辑"
+    },
+    {
+      "key": "local_storage",
+      "label": "本地文件或设备内存储"
+    },
+    {
+      "key": "outliner",
+      "label": "大纲与节点组织"
+    },
+    {
+      "key": "rich_content",
+      "label": "图片、备注与关联"
+    },
+    {
+      "key": "export_image",
+      "label": "图片 / PDF 导出"
+    },
+    {
+      "key": "export_open",
+      "label": "Markdown / OPML 等可迁移格式"
+    },
+    {
+      "key": "sync_collaboration",
+      "label": "同步与多人协作"
+    },
+    {
+      "key": "ai",
+      "label": "原生 AI 辅助"
+    },
+    {
+      "key": "mcp",
+      "label": "MCP 接入"
+    }
+  ],
+  "products": [
+    {
+      "id": "xmind",
+      "name": "Xmind",
+      "official_url": "https://xmind.com/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "iOS",
+        "iPadOS",
+        "Android",
+        "Web",
+        "HarmonyOS",
+        "visionOS"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "跨平台思维导图、演示和项目任务工具，同时支持本地文件与在线工作区。",
+      "price_summary": "免费版；Pro 年付约 US$59、Premium 年付约 US$99，按官网年付月均 US$4.92 / US$8.25 折算，结算与税费可能不同。",
+      "free_tier_limits": "免费版可手动创建 10 张在线导图，3 天历史版本、5 页 Pitch、注册一次性 50 AI credits；在线导图数量上限不等于本地文件上限。有有效 AI credits 时，AI 创建的在线导图不受手动创建数量上限限制。Pro 手动在线导图 50 张、基础协作、无水印导出、Pitch 不限页，注册 50 AI credits；Premium 在线协作导图不限、实时协作、30 天历史、Gantt 和任务功能、每月 500 AI credits。免费 PNG 单张且有水印，高级格式需付费。桌面和移动端可选本地位置，完整离线激活能力未核实；Web 和部分 AI 功能需联网，功能因平台而异。Agent 导入 Google 文件的相关内容可交给第三方 AI 处理，撤销授权不自动删除已导入数据。年付官网购买有 7 天退款保障，不等于无需付款的试用；试用绑卡要求未核实。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "基本导图；10 张手动在线导图，50 注册赠送 AI credits。"
+        },
+        {
+          "plan": "Pro（年付估算）",
+          "price": "59",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付约 US$59（官网折算 US$4.92/月），非结算实测。"
+        },
+        {
+          "plan": "Premium（年付估算）",
+          "price": "99",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付约 US$99（官网折算 US$8.25/月），500 AI credits/月。"
+        }
+      ],
+      "features": {
+        "map_editing": {
+          "value": "yes",
+          "note": "免费基础导图、布局和样式。"
+        },
+        "local_storage": {
+          "value": "yes",
+          "note": "支持 Current Device 本地文件，并可选在线空间；不是完整离线激活保证。"
+        },
+        "outliner": {
+          "value": "yes",
+          "note": "大纲和结构；不同平台能力不同。"
+        },
+        "rich_content": {
+          "value": "partial",
+          "note": "基础标记和备注；更多链接、附件与主题需要付费。"
+        },
+        "export_image": {
+          "value": "partial",
+          "note": "免费 PNG 单张有水印，Pro/Premium 增加 PDF 和无水印。"
+        },
+        "export_open": {
+          "value": "partial",
+          "note": "Pro/Premium 支持 Markdown、OPML、SVG、Office 等。"
+        },
+        "sync_collaboration": {
+          "value": "partial",
+          "note": "My Works 同步，Pro 基础协作，Premium 实时协作与更长历史。"
+        },
+        "ai": {
+          "value": "yes",
+          "note": "Xmind AI：免费/Pro 注册额度；Premium 月度额度，受平台和 credit 约束。"
+        },
+        "mcp": {
+          "value": "unknown",
+          "note": "内置 Agent 不等同于公开 MCP Server，未核实对应接口。"
+        }
+      },
+      "sources": [
+        "https://xmind.com/pricing",
+        "https://xmind.com/download",
+        "https://xmind.com/whats-new",
+        "https://xmind.com/help/differences-free-pro-premium-business",
+        "https://xmind.com/user-guide/file-location",
+        "https://xmind.com/help/save-sync-manage-files-macos",
+        "https://xmind.com/help/feature-differences-across-platforms",
+        "https://xmind.com/help/files-end-subscription-expires",
+        "https://xmind.com/legal/privacy",
+        "https://xmind.com/blog/top-5-software-tools-for-effective-strategic-planning"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "mindnode",
+      "name": "MindNode",
+      "official_url": "https://www.mindnode.com/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "macOS",
+        "iOS",
+        "iPadOS",
+        "watchOS",
+        "visionOS"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向 Apple 生态的原生思维导图与大纲工具，当前版支持 iCloud 和本地 MCP。",
+      "price_summary": "Free；One US$70 一次性；Plus US$2.99/月或 US$24.99/年。",
+      "free_tier_limits": "当前版 MindNode 2026.8.1（原 MindNode Next），与 Classic 分开。免费可编辑基础导图、导入导出并加入共享文档；One 与 Plus 解锁大纲、图片备注、任务、Apple Intelligence、创建协作、Apple Watch 和自动化。Plus 提供试用，未核实试用时长，未取消会收费。One 同 Apple Account 跨支持设备，部分未来大功能可能另购，不包含 Family Sharing 或网页发布；Plus 网页发布供浏览器查看 14 天，不是实时协作。应用内部管理资料，可选 iCloud 同步，不等同于 Classic 可直接编辑任意磁盘文件；Mac MCP 仅本地 stdio，默认只读，修改需单独授权，AI 助手仍可能将访问内容发给供应商。Watch 编辑部分操作需附近的配对 iPhone。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "基础绘图和导入导出。"
+        },
+        {
+          "plan": "One",
+          "price": "70",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "当前版买断；未来部分大功能可能另收费。"
+        },
+        {
+          "plan": "Plus",
+          "price": "2.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "月付订阅。"
+        },
+        {
+          "plan": "Plus",
+          "price": "24.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付订阅；网页发布和家庭共享。"
+        }
+      ],
+      "features": {
+        "map_editing": {
+          "value": "yes",
+          "note": "免费基础导图编辑。"
+        },
+        "local_storage": {
+          "value": "partial",
+          "note": "设备内应用数据库和可选 iCloud；文件导入导出而非直接编辑任意文件。"
+        },
+        "outliner": {
+          "value": "partial",
+          "note": "付费 One/Plus 大纲。"
+        },
+        "rich_content": {
+          "value": "partial",
+          "note": "One/Plus 图片、备注、关联和任务。"
+        },
+        "export_image": {
+          "value": "yes",
+          "note": "免费导入导出；PDF、PNG、SVG。"
+        },
+        "export_open": {
+          "value": "yes",
+          "note": "支持 Markdown、OPML、FreeMind 等。"
+        },
+        "sync_collaboration": {
+          "value": "partial",
+          "note": "iCloud 同步；One/Plus 创建实时协作，免费可加入。"
+        },
+        "ai": {
+          "value": "partial",
+          "note": "One/Plus Apple Intelligence，受系统及地区限制。"
+        },
+        "mcp": {
+          "value": "partial",
+          "note": "Mac MCP 仅本地 stdio；默认只读，可选授权编辑。"
+        }
+      },
+      "sources": [
+        "https://www.mindnode.com/download",
+        "https://www.mindnode.com/support/guides/mindnode-one",
+        "https://www.mindnode.com/support/guides/mindnode-plus?slug=mindnode-plus-faq",
+        "https://www.mindnode.com/support/guides/mindnode-next",
+        "https://www.mindnode.com/support/guides/how-does-mindnode-store-documents-in-the-cloud",
+        "https://www.mindnode.com/support/guides/import-and-export",
+        "https://www.mindnode.com/support/guides/mcp",
+        "https://www.mindnode.com/blog/2026.8",
+        "https://www.mindnode.com/classic",
+        "https://www.mindnode.com/releases/2026.8.1",
+        "https://www.mindnode.com/terms"
+      ],
+      "github_stars": null,
+      "latest_release": "2026.8.1",
+      "latest_release_date": "2026-12-09",
+      "latest_release_date_note": "官方发布记录仅列日期。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "freeplane",
+      "name": "Freeplane",
+      "official_url": "https://docs.freeplane.org/",
+      "github_url": "https://github.com/freeplane/freeplane/",
+      "license": "GPL-2.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "可本地运行的开源 Java 思维导图，支持丰富节点属性、公式、脚本和可配置 AI。",
+      "price_summary": "桌面开源 GPL-2.0-or-later 免费，接入外部模型须自备服务或密钥，可能产生模型费用。",
+      "free_tier_limits": "稳定版 1.13.5，可本地或便携运行，支持 .mm 文件、备份、节点属性、公式、扩展和多种导出。Java 支持按发行包和版本不同选择；该版本 Linux 官方启动器检查 Java 8 至 23（排除 10），不能保证更新 Java 可直接运行，优先使用相应官方发行包。AI 自 1.13.1 引入，1.13.3 后扩展；OpenRouter/Gemini 自备 key 或配置 Ollama 服务，可用本地模型但不保证任意模型兼容。MCP 默认关闭，仅回环地址且需要 token，依赖 AI 工具权限，客户端仍可能把内容送到外部服务。Groovy 脚本和插件可能访问本地数据或执行动作；公式可在打开时求值并有权限限制，避免执行不可信脚本。未核实原生实时多人协作。",
+      "prices": [
+        {
+          "plan": "开源桌面版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件本身不收费；外部 AI 服务和自备运行资源另计。"
+        }
+      ],
+      "features": {
+        "map_editing": {
+          "value": "yes",
+          "note": "本地开源基础与进阶导图。"
+        },
+        "local_storage": {
+          "value": "yes",
+          "note": "本地 .mm 文件、备份和便携模式。"
+        },
+        "outliner": {
+          "value": "partial",
+          "note": "节点树、折叠、过滤；专门大纲编辑视图未核实。"
+        },
+        "rich_content": {
+          "value": "yes",
+          "note": "节点图片、备注、属性、连接、公式与脚本。"
+        },
+        "export_image": {
+          "value": "yes",
+          "note": "PNG、SVG、PDF 等。"
+        },
+        "export_open": {
+          "value": "yes",
+          "note": "Markdown、OPML、Freeplane 文件等；格式有迁移差异。"
+        },
+        "sync_collaboration": {
+          "value": "unknown",
+          "note": "未核实内置云同步或实时协作。"
+        },
+        "ai": {
+          "value": "yes",
+          "note": "自备 OpenRouter/Gemini 或 Ollama 服务；不含模型用量。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "本机回环 MCP 默认关闭，需 token；读写依设置。"
+        }
+      },
+      "sources": [
+        "https://docs.freeplane.org/",
+        "https://docs.freeplane.org/attic/old-mediawiki-content/Home.html",
+        "https://github.com/freeplane/freeplane/blob/release-1.13.5/license.txt",
+        "https://github.com/freeplane/freeplane/releases/tag/release-1.13.5",
+        "https://github.com/freeplane/freeplane/blob/release-1.13.5/freeplane_framework/script/freeplane.sh",
+        "https://docs.freeplane.org/getting-started/Distributions.html",
+        "https://docs.freeplane.org/user-documentation/working-w-mindmap-files.html",
+        "https://docs.freeplane.org/ai/ai-integration-getting-started.html",
+        "https://docs.freeplane.org/ai/model-context-protocol-server.html",
+        "https://docs.freeplane.org/scripting/Security_considerations.html",
+        "https://docs.freeplane.org/scripting/Formulas.html"
+      ],
+      "github_stars": 4603,
+      "latest_release": "1.13.5",
+      "latest_release_date": "2026-11-12 03:30",
+      "latest_release_date_note": "GitHub 官方 Release 发布时间转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "simplemind",
+      "name": "SimpleMind",
+      "official_url": "https://simplemind.eu/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "iOS",
+        "iPadOS",
+        "Android"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "注重本地绘图和多种布局的跨平台工具，Pro 为按平台买断，可选第三方云同步。",
+      "price_summary": "Mac 和移动端有基础免费版；Mac/Windows Pro 各 US$29.99，双平台 US$54.99，一次性未含 VAT；移动商店价格按地区。",
+      "free_tier_limits": "免费版可创建不限数量的基础导图，无广告、无需注册；不含 PDF 分享、图片/高级布局及部分同步能力。Mac App Store 免费版与移动免费版可用；Windows 30 天完整试用，免费 Viewer 不等于免费编辑。Pro 按平台买断，官方桌面价未含 VAT，移动版分开购买；当前 Mac Pro 2.10.3，Windows Pro 2.10.1，2.11.0 尚未发布。Pro 可用本地文件或支持的第三方云，厂商称不存取用户导图；不支持实时多人编辑，同一导图应一次只由一人编辑，否则可能生成副本。OPML/FreeMind 导出仅保留基础结构等信息，不保证无损；与 AI 应用交换 OPML 不等同于内置 AI 或 MCP。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Mac App Store、iPhone/iPad、Android 基础免费版；Windows 免费 Viewer 仅浏览。"
+        },
+        {
+          "plan": "Pro Mac / Windows",
+          "price": "29.99",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "一次性单平台，官网未含 VAT。"
+        },
+        {
+          "plan": "Pro Mac + Windows",
+          "price": "54.99",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "一次性双平台，官网未含 VAT。"
+        }
+      ],
+      "features": {
+        "map_editing": {
+          "value": "yes",
+          "note": "基础布局和编辑；Windows 编辑长期使用需购买。"
+        },
+        "local_storage": {
+          "value": "yes",
+          "note": "设备内本地导图；Pro 任意文件位置依平台支持而异。"
+        },
+        "outliner": {
+          "value": "partial",
+          "note": "Pro 大纲视图、搜索和筛选；免费版能力有限。"
+        },
+        "rich_content": {
+          "value": "partial",
+          "note": "Pro 图片、备注、链接、图标和高级布局。"
+        },
+        "export_image": {
+          "value": "partial",
+          "note": "Pro PNG/PDF 分享；免费不含 PDF 分享。"
+        },
+        "export_open": {
+          "value": "partial",
+          "note": "Pro OPML/FreeMind 基础信息导出，不保证完整。"
+        },
+        "sync_collaboration": {
+          "value": "partial",
+          "note": "第三方云同步可用；不支持实时协作。"
+        },
+        "ai": {
+          "value": "unknown",
+          "note": "OPML 导入 AI 生成内容；未核实内置模型服务。"
+        },
+        "mcp": {
+          "value": "unknown",
+          "note": "未核实 MCP 服务器。"
+        }
+      },
+      "sources": [
+        "https://simplemind.eu/features-pricing/",
+        "https://simplemind.eu/download/full-edition/",
+        "https://simplemind.eu/download/free-edition/",
+        "https://simplemind.eu/faq/differences-free-paid/",
+        "https://simplemind.eu/faq/how-does-licensing-work/",
+        "https://simplemind.eu/faq/share-with-other-simplemind-users/",
+        "https://simplemind.eu/faq/share-in-mind-map-formats/",
+        "https://simplemind.eu/faq/what-data-do-you-collect/",
+        "https://simplemind.eu/support/new-features/mac/",
+        "https://simplemind.eu/support/new-features/windows/",
+        "https://apps.apple.com/us/app/simplemind-mind-mapping/id439654198?mt=12"
+      ],
+      "github_stars": null,
+      "latest_release": "2.10.3 (Mac Pro)",
+      "latest_release_date": "2026-11-02",
+      "latest_release_date_note": "Mac Pro 官方版本日期，Windows 版本另列于描述。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}

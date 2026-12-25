@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="Mind mapping illustration">
+ <defs>
+  <pattern id="dots-mind-mapping-tools" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#a6a096" opacity=".3"/></pattern>
+  <radialGradient id="wash-mind-mapping-tools"><stop offset="0" stop-color="#fff" stop-opacity=".84"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <filter id="soft-mind-mapping-tools" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#71675d" flood-opacity=".15"/></filter>
+ </defs>
+ <rect width="480" height="260" fill="#F1EDE4"/><rect width="480" height="260" fill="url(#dots-mind-mapping-tools)"/><ellipse cx="240" cy="130" rx="207" ry="119" fill="url(#wash-mind-mapping-tools)"/>
+ <g stroke="#625d55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft-mind-mapping-tools)">
+  <path d="M151 130h34m-34 0q18 0 18-46v-19h14m-32 65q18 0 18 46v20h14m82-114h37m-37 112h37M267 130h37" fill="none"/>
+  <rect x="47" y="101" width="104" height="59" rx="16" fill="#fff"/><circle cx="67" cy="130" r="8" fill="#dce8d7"/><path d="M84 123h52m-52 14h39" fill="none"/>
+  <rect x="183" y="47" width="82" height="37" rx="10" fill="#fff"/><rect x="185" y="111" width="82" height="37" rx="10" fill="#fff"/><rect x="183" y="176" width="82" height="37" rx="10" fill="#fff"/>
+  <path d="M199 65h49M200 130h51M199 194h49" fill="none"/>
+  <rect x="302" y="49" width="123" height="53" rx="9" fill="#fff"/><path d="M319 65h87m-87 12h67m-67 11h74" fill="none"/>
+  <rect x="304" y="113" width="90" height="34" rx="9" fill="#e4ebdf"/><path d="M318 130h60" fill="none"/>
+  <rect x="302" y="175" width="123" height="45" rx="9" fill="#fff"/><path d="M319 190h88m-88 12h61" fill="none"/>
+ </g>
+</svg>
