@@ -143,29 +143,43 @@
       "open_source": true,
       "license": "GPL-3.0",
       "pricing_model": "免费增值",
-      "price_summary": "应用防火墙本身免费开源。官网博客 2026-02-24 写明 Portmaster Pro 现价 80 欧元/年。SPN 等高级网络功能是否另计本轮未逐项打开定价页核对。",
+      "price_summary": "核心永久免费；Plus €40/年，Pro €80/年或 €8/月。",
       "prices": [
         {
-          "plan": "Portmaster（基础应用防火墙）",
+          "plan": "Free",
           "price": "免费",
           "currency": null,
           "period": null,
-          "note": "官网写明 free and open-source"
+          "note": "核心规则、监视、安全 DNS。"
         },
         {
-          "plan": "Portmaster Pro",
+          "plan": "Plus",
+          "price": "40",
+          "currency": "EUR",
+          "period": "year",
+          "note": "仅年付。"
+        },
+        {
+          "plan": "Pro",
           "price": "80",
           "currency": "EUR",
           "period": "year",
-          "note": "来源：Safing 博客 “Portmaster Pro price drop: €80/year starting today”（2026-02-24）"
+          "note": "年付总额，含 SPN。"
+        },
+        {
+          "plan": "Pro",
+          "price": "8",
+          "currency": "EUR",
+          "period": "month",
+          "note": "可月付，含 SPN。"
         }
       ],
-      "free_tier_limits": "核心应用防火墙与连接监控免费；Pro/SPN 的完整功能边界以官网定价与博客为准，本轮未打开完整对照表",
+      "free_tier_limits": "免费含隐私过滤、安全 DNS 和网络监视；Plus/Pro 有调查工具、各最多 5 台设备。SPN 仅 Pro，非通用 VPN 等价承诺，官方未提供 SPN 免费试用。桌面仅 Windows/Linux，Mac、移动端计划不能算已发布。",
       "github_stars": 14062,
       "latest_release": "2.2.1",
       "latest_release_date": "2026-07-17",
       "latest_release_date_note": "官网博客 “Split Tunneling arrives in Portmaster 2.2.1” 标注 17 Jul 2026；未提供时刻。本轮未拉取 GitHub Release",
-      "summary": "开源应用防火墙，可按应用管控联网并拦截跟踪器；不是传统杀毒软件，Pro 按年收费。",
+      "summary": "按应用管理网络连接、DNS 与隐私过滤的开源核心应用防火墙，额外调查工具/SPN 按档付费。",
       "features": {
         "realtime_protection": {
           "value": "partial",
@@ -197,7 +211,7 @@
         },
         "vpn_bundle": {
           "value": "paid",
-          "note": "官方有 SPN 等网络隐私产品，具体是否捆绑在 Pro 本轮未逐项核对"
+          "note": "SPN 包含在 Pro，非普通 VPN；免费核心无 SPN。"
         },
         "password_manager": {
           "value": "no"
@@ -211,12 +225,20 @@
         }
       },
       "sources": [
-        "https://safing.io",
-        "https://github.com/safing/portmaster"
+        "https://safing.io/",
+        "https://github.com/safing/portmaster",
+        "https://safing.io/pricing/",
+        "https://safing.io/features/",
+        "https://docs.safing.io/portmaster/faq",
+        "https://docs.safing.io/portmaster/settings",
+        "https://safing.io/business-model/",
+        "https://safing.io/blog/2026/02/24/price-update/"
       ],
       "archived": false,
       "last_push_at": null,
-      "maintenance_status": "活跃"
+      "maintenance_status": "活跃",
+      "verified_at": "2026-12-26",
+      "collected_at": "2026-12-26"
     },
     {
       "id": "wazuh",
@@ -410,21 +432,22 @@
       "open_source": true,
       "license": "GPL-3.0",
       "pricing_model": "完全免费",
-      "price_summary": "完全免费的 Linux 应用防火墙。",
+      "price_summary": "GPL-3.0 开源，免费。",
       "prices": [
         {
           "plan": "全部功能",
           "price": "免费",
           "currency": null,
-          "period": null
+          "period": null,
+          "note": "项目无付费软件档。"
         }
       ],
-      "free_tier_limits": "无付费档；仅 Linux",
+      "free_tier_limits": "v1.8.0 正式版 GUI 已迁移到 PyQt6，默认不兼容 Linux Mint 21.2、Ubuntu 22.04、openSUSE 15.5 或更早版本；新系统兼容性以依赖为准。应用级出站规则与系统入站规则不同，GUI 系统规则配置要求 nftables，iptables 下 GUI 不支持该配置。",
       "github_stars": 14286,
-      "latest_release": null,
+      "latest_release": "v1.8.0",
       "latest_release_date": null,
-      "latest_release_date_note": "仓库约在 2026-07-26 仍有推送；本轮未拉取 Release 标签",
-      "summary": "Linux 开源应用防火墙，拦截未知出站连接，不是杀毒引擎。",
+      "latest_release_date_note": "GitHub Latest 为 v1.8.0，未核实发布年份及时间。",
+      "summary": "Linux 开源应用防火墙，未知联网交互规则，并能配置系统防火墙。",
       "features": {
         "realtime_protection": {
           "value": "partial",
@@ -466,11 +489,15 @@
         }
       },
       "sources": [
-        "https://github.com/evilsocket/opensnitch"
+        "https://github.com/evilsocket/opensnitch",
+        "https://github.com/evilsocket/opensnitch/releases/tag/v1.8.0",
+        "https://github.com/evilsocket/opensnitch/wiki/System-rules"
       ],
       "archived": false,
       "last_push_at": "2026-07-26",
-      "maintenance_status": "活跃"
+      "maintenance_status": "活跃",
+      "verified_at": "2026-12-26",
+      "collected_at": "2026-12-26"
     },
     {
       "id": "lulu",
@@ -483,21 +510,22 @@
       "open_source": true,
       "license": "GPL-3.0",
       "pricing_model": "完全免费",
-      "price_summary": "完全免费的 macOS 出站防火墙，需 macOS 10.15+。",
+      "price_summary": "免费开源，macOS 10.15+。",
       "prices": [
         {
           "plan": "全部功能",
           "price": "免费",
           "currency": null,
-          "period": null
+          "period": null,
+          "note": "项目无付费软件档。"
         }
       ],
-      "free_tier_limits": "无付费档；仅 macOS",
+      "free_tier_limits": "需用户批准系统扩展和网络过滤器；默认设置可能允许 Apple 与已安装软件联网，不等于默认阻止所有连接。专注出站连接，而非杀毒。",
       "github_stars": 13561,
-      "latest_release": "4.5.7",
+      "latest_release": "4.6.0",
       "latest_release_date": null,
-      "latest_release_date_note": "官网产品页显示 Download v4.5.7 · macOS 10.15+，未在摘录中给出发布时刻",
-      "summary": "Objective-See 出品的免费开源 macOS 防火墙，用于拦截未知出站连接。",
+      "latest_release_date_note": "官网下载 v4.6.0，发布时间未核实。",
+      "summary": "Objective-See 的 Mac 免费开源出站连接防火墙，提示未知连接并允许设定规则。",
       "features": {
         "realtime_protection": {
           "value": "partial",
@@ -544,7 +572,9 @@
       ],
       "archived": false,
       "last_push_at": null,
-      "maintenance_status": "活跃"
+      "maintenance_status": "活跃",
+      "verified_at": "2026-12-26",
+      "collected_at": "2026-12-26"
     },
     {
       "id": "microsoft-defender",

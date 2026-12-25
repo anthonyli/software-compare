@@ -87,3 +87,13 @@ test('FitNotes 2 has a distinct local iOS product logo and media source', () => 
   const notice = readFileSync(new URL('site/public/licenses/product-logos/fitnotes-2.txt', root), 'utf8');
   assert.ok(notice.includes(sources['fitnotes-2']));
 });
+
+ test('Kimai uses the official CC BY-SA product mark with the public attribution notice', () => {
+  assert.ok(read('categories/time-tracking-tools.json').products.some(p => p.id === 'kimai'));
+  assert.equal(sources.kimai, 'https://raw.githubusercontent.com/kimai/images/main/logo-transparent.png');
+  assert.equal(extensionOf('kimai'), 'webp');
+  const logo = readFileSync(new URL('kimai.webp', assetDir));
+  assert.equal(createHash('sha256').update(logo).digest('hex'), 'd8911c4b0a771754aa2bb581f102f2eea0211ee31555f2628e8a684cfa930ea6');
+  const notice = readFileSync(new URL('site/public/licenses/product-logos/kimai.txt', root), 'utf8');
+  for (const value of [sources.kimai, 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://www.kimai.org/en/trademark-policy.html', 'no crop, recolor', 'same CC BY-SA 4.0 license']) assert.ok(notice.includes(value), value);
+});

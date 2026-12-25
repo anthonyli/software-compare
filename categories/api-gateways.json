@@ -1,0 +1,635 @@
+{
+  "category_slug": "api-gateways",
+  "category_name_zh": "API 网关与 API 管理",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较常规业务 API 的流量转发、鉴权、限流和管理。管理控制台不等于对外开发者门户；转发已有 MCP 服务不等于把 REST API 变成 MCP 工具，也不等于完整的 Agent 身份治理。开源自建软件免费不代表服务器、数据库、身份服务或商用组件免费。这里不与 AI API 网关转发模型调用混为一谈。未部署、压测或连接真实 API。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "免费自建核心"
+    },
+    {
+      "key": "key_auth",
+      "label": "API Key 鉴权"
+    },
+    {
+      "key": "jwt_oidc",
+      "label": "JWT / OIDC 鉴权"
+    },
+    {
+      "key": "rate_limits",
+      "label": "限流 / 配额"
+    },
+    {
+      "key": "declarative",
+      "label": "声明式配置"
+    },
+    {
+      "key": "grpc",
+      "label": "原生 gRPC 代理"
+    },
+    {
+      "key": "admin_gui",
+      "label": "管理控制台"
+    },
+    {
+      "key": "developer_portal",
+      "label": "开发者门户"
+    },
+    {
+      "key": "otel",
+      "label": "指标 / 链路追踪"
+    },
+    {
+      "key": "mcp_proxy",
+      "label": "现有 MCP 代理"
+    },
+    {
+      "key": "mcp_tools",
+      "label": "API 转 MCP 工具"
+    }
+  ],
+  "products": [
+    {
+      "id": "kong-gateway",
+      "name": "Kong Gateway",
+      "official_url": "https://konghq.com/products/kong-gateway",
+      "github_url": "https://github.com/Kong/kong",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Kubernetes",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "summary": "插件化 API 网关，开源 3.9.x 核心与后续 Kong Gateway Enterprise / Konnect 的许可和版本必须分开。",
+      "price_summary": "OSS 自建免费；Konnect API Management Plus US$25/月起另计用量，Enterprise 询价。",
+      "free_tier_limits": "GitHub OSS 最新核实 3.9.5，Apache-2.0；Enterprise 3.10 起取消无许可证 Free Mode，许可证过期后数据面按已有配置处理流量但管理配置只读，不能当作免费完整版。官方 OIDC 插件为 Enterprise only，OSS 有 API Key、JWT、基础限流与免费 Kong Manager 管理界面。Konnect Plus 30 天试用无需信用卡；Serverless US$25/控制平面/月（最多 5 个），Hybrid US$200（最多 2），Dedicated US$500（最多 2）另 US$0.15/GB；包含每月 100 万请求，额外每 100 万 US$200/月，上限 1000 万/月。自建 OSS 不受上述托管用量定价限制。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件代码免费，基础设施自行承担。"
+        },
+        {
+          "plan": "Konnect Plus",
+          "price": "25",
+          "currency": "USD",
+          "period": "month",
+          "note": "US$25/月起，控制平面和请求用量另计。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "企业组件 / 托管服务条款及费用另核。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 OSS 3.9.5；3.10+ Enterprise 不是无许可证免费。"
+        },
+        "key_auth": {
+          "value": "yes",
+          "note": "OSS key-auth。"
+        },
+        "jwt_oidc": {
+          "value": "partial",
+          "note": "OSS JWT；官方 OIDC 插件仅 Enterprise。"
+        },
+        "rate_limits": {
+          "value": "partial",
+          "note": "标准限流免费，高级限流/治理另核企业档。"
+        },
+        "declarative": {
+          "value": "yes",
+          "note": "声明式配置及 DB-less；版本能力不同。"
+        },
+        "grpc": {
+          "value": "yes",
+          "note": "支持 gRPC 协议路由。"
+        },
+        "admin_gui": {
+          "value": "yes",
+          "note": "Kong Manager OSS；不是 Konnect 登录端。"
+        },
+        "developer_portal": {
+          "value": "paid",
+          "note": "Konnect/Enterprise 开发者门户。"
+        },
+        "otel": {
+          "value": "yes",
+          "note": "OSS Prometheus/OpenTelemetry 插件。"
+        },
+        "mcp_proxy": {
+          "value": "partial",
+          "note": "商业 AI Gateway/MCP 服务能力非 OSS 3.9.5 保证。"
+        },
+        "mcp_tools": {
+          "value": "unknown",
+          "note": "未核实 OSS 3.9.5 原生 API 转 MCP。"
+        }
+      },
+      "sources": [
+        "https://github.com/Kong/kong",
+        "https://github.com/Kong/kong/blob/3.9.5/LICENSE",
+        "https://github.com/Kong/kong/releases/tag/3.9.5",
+        "https://github.com/Kong/kong-manager",
+        "https://developer.konghq.com/gateway/changelog/",
+        "https://developer.konghq.com/gateway/entities/license/",
+        "https://developer.konghq.com/plugins/openid-connect/",
+        "https://developer.konghq.com/plugins/key-auth/",
+        "https://developer.konghq.com/plugins/jwt/",
+        "https://developer.konghq.com/plugins/rate-limiting/",
+        "https://konghq.com/pricing"
+      ],
+      "github_stars": null,
+      "latest_release": "3.9.5",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方稳定 GitHub Release 标签 3.9.5，具体发布时间未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "apache-apisix",
+      "name": "Apache APISIX",
+      "official_url": "https://apisix.apache.org/",
+      "github_url": "https://github.com/apache/apisix",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Kubernetes",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "开源动态云原生 API 网关，丰富插件、配置模式和官方 OpenAPI 转 MCP 能力。",
+      "price_summary": "Apache-2.0 自建软件免费。",
+      "free_tier_limits": "3.21.0 OSS；传统模式可用 etcd，Standalone 配置模式可不依赖 etcd。官方 Dashboard 管理 API 网关，不是给消费者订阅 API 的开发者门户。OpenAPI-to-MCP 插件把 HTTP API 暴露为 MCP tools；3.20 移除了原 stdio MCP bridge，不能视为支持任意 stdio MCP 服务。AI 插件和外部模型、IdP、计算资源的费用另核。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件代码免费，基础设施自行承担。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 核心。"
+        },
+        "key_auth": {
+          "value": "yes",
+          "note": "key-auth 插件。"
+        },
+        "jwt_oidc": {
+          "value": "yes",
+          "note": "jwt-auth、openid-connect 插件。"
+        },
+        "rate_limits": {
+          "value": "yes",
+          "note": "limit-count/limit-req 等插件。"
+        },
+        "declarative": {
+          "value": "yes",
+          "note": "传统 etcd 与 Standalone 文件配置。"
+        },
+        "grpc": {
+          "value": "yes",
+          "note": "gRPC Proxy/Transcoding 等。"
+        },
+        "admin_gui": {
+          "value": "yes",
+          "note": "官方 Dashboard。"
+        },
+        "developer_portal": {
+          "value": "unknown",
+          "note": "未确认自带消费者订阅门户。"
+        },
+        "otel": {
+          "value": "yes",
+          "note": "Prometheus、OpenTelemetry 插件。"
+        },
+        "mcp_proxy": {
+          "value": "partial",
+          "note": "HTTP MCP 与 stdio bridge 不同；3.20 已移除 stdio bridge。"
+        },
+        "mcp_tools": {
+          "value": "yes",
+          "note": "openapi-to-mcp。"
+        }
+      },
+      "sources": [
+        "https://github.com/apache/apisix",
+        "https://github.com/apache/apisix/releases/tag/3.21.0",
+        "https://apisix.apache.org/docs/apisix/getting-started/README/",
+        "https://apisix.apache.org/docs/apisix/architecture-design/apisix/",
+        "https://apisix.apache.org/docs/apisix/dashboard/",
+        "https://apisix.apache.org/docs/apisix/plugins/openapi-to-mcp/",
+        "https://apisix.apache.org/blog/2026/11/11/release-apache-apisix-3.20.0/",
+        "https://apisix.apache.org/ai-gateway/"
+      ],
+      "github_stars": null,
+      "latest_release": "3.21.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方稳定 GitHub Release 标签 3.21.0，具体发布时间未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "tyk-gateway",
+      "name": "Tyk Gateway",
+      "official_url": "https://tyk.io/",
+      "github_url": "https://github.com/TykTechnologies/tyk",
+      "license": "MPL-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Kubernetes",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "summary": "开源 Tyk Gateway 与 Pump 提供 API 转发及原始分析，企业平台附加管理、开发者门户和商业治理。",
+      "price_summary": "Gateway Community + Pump 免费；Core US$24,000/年起，Enterprise 询价。",
+      "free_tier_limits": "Gateway 和 Pump MPL-2.0，自建免费。生产环境依赖 Redis，分布式限流和会话依赖共享 Redis；Redis 故障期间限流会停止，JWT 请求可能继续。Dashboard、Developer Portal、Kubernetes Operator 等完整平台组件在付费许可范围。Core US$2,000/月按年支付即 US$24,000/年起，包含 25 个 API、1 个数据平面，额外 API 与数据平面另计；请求与网关数量不限不表示云传输不限。云试用 48 小时，自建试用 14 天。Tyk AI Studio 是独立产品；网关的 MCP 细粒度功能及 Community/EE 差异未逐项核实，不把营销页面上的完整功能标为免费。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件代码免费，基础设施自行承担。"
+        },
+        {
+          "plan": "Core",
+          "price": "24000",
+          "currency": "USD",
+          "period": "year",
+          "note": "US$2,000/月按年支付的总额；25 APIs、1 数据平面起。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "企业组件 / 托管服务条款及费用另核。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Gateway Community 与 Pump。"
+        },
+        "key_auth": {
+          "value": "yes",
+          "note": "Token / API Key 鉴权。"
+        },
+        "jwt_oidc": {
+          "value": "yes",
+          "note": "OSS JWT/OIDC 接入；身份提供商另计。"
+        },
+        "rate_limits": {
+          "value": "yes",
+          "note": "OSS 共享 Redis 限流和配额；Redis 故障时限流停止。"
+        },
+        "declarative": {
+          "value": "partial",
+          "note": "配置/API 免费；Operator 商业平台另计。"
+        },
+        "grpc": {
+          "value": "yes",
+          "note": "Gateway 支持 gRPC。"
+        },
+        "admin_gui": {
+          "value": "paid",
+          "note": "Dashboard 付费。"
+        },
+        "developer_portal": {
+          "value": "paid",
+          "note": "Developer Portal 付费。"
+        },
+        "otel": {
+          "value": "yes",
+          "note": "Pump 导出原始分析，包括 OpenTelemetry。"
+        },
+        "mcp_proxy": {
+          "value": "partial",
+          "note": "产品有 MCP Gateway，但社区能力边界未核实。"
+        },
+        "mcp_tools": {
+          "value": "unknown",
+          "note": "未逐项核实 v5.17.0 社区 API 转 MCP。"
+        }
+      },
+      "sources": [
+        "https://github.com/TykTechnologies/tyk",
+        "https://github.com/TykTechnologies/tyk/releases/tag/v5.17.0",
+        "https://tyk.io/docs/tyk-oss-gateway",
+        "https://tyk.io/docs/portal/overview/intro",
+        "https://tyk.io/self-managed/",
+        "https://tyk.io/pricing/"
+      ],
+      "github_stars": null,
+      "latest_release": "v5.17.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方稳定 GitHub Release 标签 v5.17.0，具体发布时间未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "krakend",
+      "name": "KrakenD",
+      "official_url": "https://www.krakend.io/",
+      "github_url": "https://github.com/krakend/krakend-ce",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Kubernetes",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "summary": "无状态 BFF/API 网关，擅长聚合多个上游、转换响应；社区版与企业版 MCP、鉴权、gRPC 有明确区别。",
+      "price_summary": "Community 自建免费；Enterprise 询价。",
+      "free_tier_limits": "CE 3.0.8 Apache-2.0；官方功能表明确 CE 可代理已有 MCP 服务，但内置 MCP Server（API 转工具）属于 EE；API Key、Basic Auth、Redis 分布式限流、持久配额、原生 gRPC client/server、先进 SSE/WebSockets 和 3.0 起动态 Go 插件均属 EE。CE 支持 JWT、配置级本/后端限流、Lua 和 OpenTelemetry；协议转换不能等同于原生 gRPC client/server。AI Gateway 也是 EE，官方不公布固定商业价格。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件代码免费，基础设施自行承担。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "企业组件 / 托管服务条款及费用另核。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 CE。"
+        },
+        "key_auth": {
+          "value": "paid",
+          "note": "API Key、Basic Auth 属 EE。"
+        },
+        "jwt_oidc": {
+          "value": "yes",
+          "note": "CE 支持 JWT 验证及 OAuth/OIDC 相关能力。"
+        },
+        "rate_limits": {
+          "value": "partial",
+          "note": "CE 基础限流；Redis 分布式与持久配额 EE。"
+        },
+        "declarative": {
+          "value": "yes",
+          "note": "无状态声明式配置。"
+        },
+        "grpc": {
+          "value": "paid",
+          "note": "原生 gRPC client/server EE；CE 协议转换另有边界。"
+        },
+        "admin_gui": {
+          "value": "partial",
+          "note": "配置工具不代表完整运行时管理控制台。"
+        },
+        "developer_portal": {
+          "value": "unknown",
+          "note": "官方功能表未确认 CE 消费者门户。"
+        },
+        "otel": {
+          "value": "yes",
+          "note": "CE、EE 都可 OpenTelemetry。"
+        },
+        "mcp_proxy": {
+          "value": "yes",
+          "note": "CE 代理已有 MCP server。"
+        },
+        "mcp_tools": {
+          "value": "paid",
+          "note": "MCP Server API 转 tools EE。"
+        }
+      },
+      "sources": [
+        "https://github.com/krakend/krakend-ce",
+        "https://github.com/krakend/krakend-ce/releases/tag/v3.0.8",
+        "https://www.krakend.io/open-source/",
+        "https://www.krakend.io/features/",
+        "https://www.krakend.io/docs/enterprise/overview/",
+        "https://www.krakend.io/blog/krakend-3.0.8-ee-3.0.8-ce-release-notes/"
+      ],
+      "github_stars": null,
+      "latest_release": "v3.0.8",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方稳定 GitHub Release 标签 v3.0.8，具体发布时间未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "envoy-gateway",
+      "name": "Envoy Gateway",
+      "official_url": "https://gateway.envoyproxy.io/",
+      "github_url": "https://github.com/envoyproxy/gateway",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Kubernetes",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "面向 Kubernetes Gateway API 的轻量网关控制平面，配置 Envoy Proxy 数据平面，不是单独 Envoy Proxy 本体。",
+      "price_summary": "Apache-2.0 开源，免费自建。",
+      "free_tier_limits": "v1.10.1 核心开源。通过 Kubernetes Gateway API 与扩展策略配置 HTTP/gRPC、API Key、JWT/OIDC/mTLS 和本地/全局限流；全局限流依赖外部 rate-limit 服务和 Redis 等资源。非 Kubernetes 方案有独立部署边界，不能把 Envoy Proxy 的裸配置或 Envoy AI Gateway 直接当本项目功能；没有核实内置消费者开发者门户或原生 MCP 工具生成。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件代码免费，基础设施自行承担。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 核心。"
+        },
+        "key_auth": {
+          "value": "yes",
+          "note": "SecurityPolicy API key。"
+        },
+        "jwt_oidc": {
+          "value": "yes",
+          "note": "JWT、OIDC、mTLS 策略。"
+        },
+        "rate_limits": {
+          "value": "yes",
+          "note": "本地/全局限流；全局依赖服务与 Redis。"
+        },
+        "declarative": {
+          "value": "yes",
+          "note": "Gateway API 及 CRD 声明。"
+        },
+        "grpc": {
+          "value": "yes",
+          "note": "Gateway API GRPCRoute。"
+        },
+        "admin_gui": {
+          "value": "unknown",
+          "note": "未核实官方通用管理 GUI。"
+        },
+        "developer_portal": {
+          "value": "unknown",
+          "note": "未核实内置开发者门户。"
+        },
+        "otel": {
+          "value": "yes",
+          "note": "指标、访问日志、链路追踪。"
+        },
+        "mcp_proxy": {
+          "value": "partial",
+          "note": "HTTP 路由可能转发 MCP；未核实专用 MCP 政策。"
+        },
+        "mcp_tools": {
+          "value": "unknown",
+          "note": "Envoy AI Gateway 是独立项目；未核实原生工具转换。"
+        }
+      },
+      "sources": [
+        "https://github.com/envoyproxy/gateway",
+        "https://github.com/envoyproxy/gateway/releases/tag/v1.10.1",
+        "https://gateway.envoyproxy.io/docs/concepts/",
+        "https://gateway.envoyproxy.io/docs/concepts/gateway-api/",
+        "https://gateway.envoyproxy.io/docs/tasks/traffic/global-rate-limit/",
+        "https://gateway.envoyproxy.io/docs/tasks/security/apikey-auth/"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.10.1",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方稳定 GitHub Release 标签 v1.10.1，具体发布时间未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "gravitee-apim",
+      "name": "Gravitee APIM",
+      "official_url": "https://www.gravitee.io/platform/api-management",
+      "github_url": "https://github.com/gravitee-io/gravitee-api-management",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Kubernetes",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "summary": "API 全生命周期管理平台，社区版包括网关、管理 API、Console 和 Developer Portal。",
+      "price_summary": "开源社区版免费；Planet 网关模式 US$2,500/月，Galaxy / Universe 询价。",
+      "free_tier_limits": "社区版网关、管理 API、Console 和开发者门户可自建；不保证商业高级策略、联邦、变现与告警均免费。官方 4.14 系列已公布，GitHub 仓库未提供可核实的最新 Release 标签，不编造补丁号。Planet 网关计价包括 1 个生产和 1 个非生产网关、任选 1 个模块、用户不限；Galaxy/Universe 自定义报价，可选消费模式。APIM、Event Management、Agent Management 是模块边界：MCP/A2A/LLM 代理及 MCP Tool Server 不等于 APIM 社区版免费能力。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件代码免费，基础设施自行承担。"
+        },
+        {
+          "plan": "Planet",
+          "price": "2500",
+          "currency": "USD",
+          "period": "month",
+          "note": "网关计价；1 生产 + 1 非生产、1 模块。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "企业组件 / 托管服务条款及费用另核。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 CE 基础平台。"
+        },
+        "key_auth": {
+          "value": "yes",
+          "note": "API Key plan / policy。"
+        },
+        "jwt_oidc": {
+          "value": "partial",
+          "note": "JWT plan，完整 OIDC 策略按模块/许可核对。"
+        },
+        "rate_limits": {
+          "value": "yes",
+          "note": "基础 Rate Limit 与 Quota 策略。"
+        },
+        "declarative": {
+          "value": "partial",
+          "note": "Management API、定义导入；GitOps 组件许可另核。"
+        },
+        "grpc": {
+          "value": "partial",
+          "note": "gRPC/高级连接能力依版本及商业模块；CE 未核实。"
+        },
+        "admin_gui": {
+          "value": "yes",
+          "note": "社区 Console UI。"
+        },
+        "developer_portal": {
+          "value": "yes",
+          "note": "社区 Developer Portal。"
+        },
+        "otel": {
+          "value": "partial",
+          "note": "基础分析 / 指标；高级追踪及托管日志归档按档。"
+        },
+        "mcp_proxy": {
+          "value": "paid",
+          "note": "Agent Management 模块的代理能力。"
+        },
+        "mcp_tools": {
+          "value": "paid",
+          "note": "Agent Management MCP Tool Server；非 APIM CE。"
+        }
+      },
+      "sources": [
+        "https://github.com/gravitee-io/gravitee-api-management",
+        "https://github.com/gravitee-io/gravitee-api-management/blob/master/LICENSE.txt",
+        "https://www.gravitee.io/blog/gravitee-gateway/",
+        "https://www.gravitee.io/pricing",
+        "https://www.gravitee.io/blog/gravitee-4-14-make-every-agent-accountable",
+        "https://documentation.gravitee.io/apim/developer-portal",
+        "https://documentation.gravitee.io/apim/secure-and-expose-apis",
+        "https://documentation.gravitee.io/apim/create-and-configure-apis/apply-policies/policy-reference/rate-limit"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "官方宣布 4.14 系列；GitHub latest release 标签未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
