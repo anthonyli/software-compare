@@ -1617,6 +1617,395 @@
         "https://flathub.org/apps/com.github.flxzt.rnote"
       ],
       "collected_at": "2026-12-14"
+    },
+    {
+      "id": "pdf-expert",
+      "name": "PDF Expert",
+      "official_url": "https://pdfexpert.com/",
+      "github_url": null,
+      "platforms": [
+        "macOS",
+        "iOS",
+        "iPadOS",
+        "Web"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "免费增值",
+      "summary": "苹果平台原生 PDF 阅读与编辑器，另有功能较少的 Web 版；按 Essential、Pro 订阅档区分完整功能。",
+      "price_summary": "美国标价 Essential US$49.99/年，Pro US$79.99/年，Mac 买断 US$139.99；地区标价不同。",
+      "free_tier_limits": "Mac 免费打开、阅读、打印；iPhone/iPad 免费批注与填表；Web 免费上传阅读、批注和有限 Copilot。Essential 含原文编辑、页面整理和 50 次 Copilot 问题/月；Pro 含签名、Office 转换、OCR、密码保护、涂黑、合并/压缩和 200 次问题/月。两档同一账户跨原生设备与 Web，Web 不提供原文/页编辑、签名、填表或合并/压缩等原生功能。7 天试用：移动端两档、Mac/Web 仅 Pro，需要付款信息且到期自动续订，提前至少 24 小时取消；官网直接购买可能无试用。买断仅 Mac，未来新功能可能另收费，不保证永久 AI。现行完整计划需 macOS 15+、iOS/iPadOS 16+；旧 macOS 构建功能不同。原生本地文件工具可离线，Web/AI 不等于离线；Copilot 专门隐私说明列 OpenAI 与 Google Vertex AI，相关数据可保留至删除文档或清除 AI 聊天记录。未上传文件、订阅或试用。",
+      "prices": [
+        {
+          "plan": "免费阅读档",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "平台免费权限不同，见说明。"
+        },
+        {
+          "plan": "Essential 年付",
+          "price": "49.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "美国价，同一账户跨 Apple 设备与 Web。"
+        },
+        {
+          "plan": "Pro 年付",
+          "price": "79.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "美国价，含更多原生编辑功能及 200 个 Copilot 问题/月。"
+        },
+        {
+          "plan": "Mac 买断",
+          "price": "139.99",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "仅 Mac；新功能可能收费。"
+        }
+      ],
+      "features": {
+        "read": {
+          "value": "yes",
+          "note": "原生及 Web 基本阅读免费。"
+        },
+        "annotate": {
+          "value": "partial",
+          "note": "iPhone/iPad 和 Web 基础批注免费，Mac 批注需 Essential 或 Pro。"
+        },
+        "edit_text": {
+          "value": "paid",
+          "note": "Essential 或 Pro 原生可编辑文字、图像和链接；Web 暂不支持。"
+        },
+        "ocr": {
+          "value": "paid",
+          "note": "Pro 原生 OCR；各平台能力不同，未核实 Web OCR。"
+        },
+        "merge_split": {
+          "value": "paid",
+          "note": "Pro 合并与压缩；Essential 支持页面整理，Web 暂不支持。"
+        },
+        "convert": {
+          "value": "paid",
+          "note": "Pro PDF 与 Office 格式转换，在线工具可有计划限制。"
+        },
+        "form_fill": {
+          "value": "partial",
+          "note": "iPhone/iPad 免费填表；Mac 需 Essential/Pro，Web 暂不支持。"
+        },
+        "sign": {
+          "value": "paid",
+          "note": "Pro 原生签名，Web 暂无签名工具；不等于证书数字签名。"
+        },
+        "encrypt": {
+          "value": "paid",
+          "note": "Pro 密码保护和涂黑，不把 App 锁当作 PDF 加密。"
+        },
+        "compress": {
+          "value": "paid",
+          "note": "Pro 原生压缩，Web 暂不支持合并与压缩。"
+        }
+      },
+      "sources": [
+        "https://pdfexpert.com/pricing",
+        "https://support.readdle.com/pdfexpert/en_US/billing-subscription/pdf-expert-plans-essential-and-pro",
+        "https://support.readdle.com/pdfexpert/billing-subscription/how-to-get-pdf-expert",
+        "https://support.readdle.com/pdfexpert/en_US/billing-subscription/cancel-the-free-trial",
+        "https://pdfexpert.com/online",
+        "https://copilot.pdfexpert.com/legal/privacy",
+        "https://support.readdle.com/pdfexpert/en_US/managing-files-and-folders/reduce-the-pdf-file-size",
+        "https://itunes.apple.com/lookup?id=743974925,1055273043&country=us",
+        "https://readdle.com/press"
+      ],
+      "github_stars": null,
+      "latest_release": "7.26.6 (iOS)",
+      "latest_release_date": "2026-12-23 16:47",
+      "latest_release_date_note": "美国 App Store iOS 发布时间转北京时间；Mac 商店 3.13.6（11 月 25 日）；直接下载版另计。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "pdf-xchange-editor",
+      "name": "PDF-XChange Editor",
+      "official_url": "https://www.pdf-xchange.com/product/pdf-xchange-editor",
+      "github_url": null,
+      "platforms": [
+        "Windows"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "免费增值",
+      "summary": "Windows PDF 编辑器，基础阅读、批注、填表和基础 OCR 免费；高级编辑与 Plus 功能按永久许可证购买。",
+      "price_summary": "免费功能可商用（不随其他软件捆绑牟利）；Editor US$62，Editor Plus US$79 单人永久许可证，含首年维护。",
+      "free_tier_limits": "官方称超过 70% 功能无需许可证，可私人和商用；标有 PRO 的功能在无许可证时输出会加试用水印，高级 OCR 首次安装后试用 14 天。普通 Editor 不包含 Plus 的增强 OCR、可编辑扫描结果、创建/编辑可填写表单、表单识别、文档比较和动态印章；基础 OCR 生成可搜索文本层不等于可编辑扫描原文。许可证永久适用于已获得版本，维护到期后新版本需另续，及时续费通常约原许可证价格的 25%/年；应自行保留已许可安装包。Printer Lite 免费版非商用，不能与 Editor 免费商用混为一谈。Windows 10+，官网有 ARM64、x86/x64 安装包；可本地工作，AI 助手需要自备 AI 账户 Key 并另行处理数据。未安装或测试真实文档。",
+      "prices": [
+        {
+          "plan": "免费功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "基础功能不限时，许可功能试用输出水印。"
+        },
+        {
+          "plan": "Editor 单人买断",
+          "price": "62",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "含首年维护，不含 Plus 功能。"
+        },
+        {
+          "plan": "Editor Plus 单人买断",
+          "price": "79",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "含首年维护，增强 OCR、创建表单、比较文档。"
+        }
+      ],
+      "features": {
+        "read": {
+          "value": "yes",
+          "note": "免费本地查看 PDF。"
+        },
+        "annotate": {
+          "value": "yes",
+          "note": "免费高亮、下划线、删除线和基础批注。"
+        },
+        "edit_text": {
+          "value": "paid",
+          "note": "编辑非扫描 PDF 原始内容属于许可功能；无许可输出水印。"
+        },
+        "ocr": {
+          "value": "partial",
+          "note": "基础 OCR 免费；增强 OCR 与可编辑结果需 Plus（增强 OCR 14 天试用）。"
+        },
+        "merge_split": {
+          "value": "paid",
+          "note": "合并文件及按输出大小拆分属于许可功能。"
+        },
+        "convert": {
+          "value": "paid",
+          "note": "Word、Excel、PowerPoint/图片转换属于许可功能。"
+        },
+        "form_fill": {
+          "value": "yes",
+          "note": "可免费填已有表单；创建/修改字段需 Plus。"
+        },
+        "sign": {
+          "value": "yes",
+          "note": "官方产品表列免费数字签名支持。"
+        },
+        "encrypt": {
+          "value": "yes",
+          "note": "官方产品表列免费 PDF 加密及权限。"
+        },
+        "compress": {
+          "value": "paid",
+          "note": "高级压缩及优化控制属许可功能；部分 MRC 能力免费。"
+        }
+      },
+      "sources": [
+        "https://www.pdf-xchange.com/product/pdf-xchange-editor",
+        "https://www.pdf-xchange.com/product/downloads/pdf-xchange-editor",
+        "https://www.pdf-xchange.com/pricing",
+        "https://www.pdf-xchange.com/product/pdf-xchange-editor/demo-limitations",
+        "https://www.pdf-xchange.com/pdf-xchange-products-comparison-chart",
+        "https://help.pdf-xchange.com/sysadmin/licensing.html",
+        "https://forum.pdf-xchange.com/viewtopic.php?p=124491",
+        "https://www.pdf-xchange.com/pdf-xchange-media-resources.html"
+      ],
+      "github_stars": null,
+      "latest_release": "11.1.2.0",
+      "latest_release_date": "2026-11-09",
+      "latest_release_date_note": "官网下载稳定版本及更新日期，未公布具体时区与时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "updf",
+      "name": "UPDF",
+      "official_url": "https://updf.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "iOS",
+        "iPadOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "免费增值",
+      "summary": "跨平台 PDF 编辑器，免费版限制保存、转换和 OCR；个人 Pro 可年付或买断，AI 与高级签名服务各有额外条件。",
+      "price_summary": "个人 Pro 常规 US$64.99/年、US$94.99 买断；当前官方节日优惠各减 US$5（US$59.99/89.99），地区和活动条款可能变化。",
+      "free_tier_limits": "免费无卡；许多本地工具无需登录，OCR、转换、云需账户。免费保存 PDF 有试用水印，OCR 共 5 次，转换 2 文件/天（PDF/A/X/E 同额度但无试用水印），批处理 2 文件/批，PDF 对比只看差异数、云 1GB/每文件 10MB。基础签名请求免费共 5 次且不重置（每份 10MB）；年付 20 次/年、买断共 50 次（每份 30MB），高级证书签名另属 UPDF Sign。年付云 10GB、个人永久版 2GB（每文件 2GB）；个人买断含未来 Pro 升级，不含永久 AI。AI 额度单独，免费分析 5 PDF/100 问题，Pro+AI 有每月 credits，选择 7 天 AI 试用包会当日支付 Pro，AI 到期按 US$69/年续订。单账户最多 4 台设备同时登录（含 Web）；Web AI 不等于完整编辑器。Windows OCR；Mac 仅 Apple Silicon 官网下载版有 OCR，Intel/Mac App Store 版无。激活及 AI/云/签名请求需要联网，后者需传输文件或内容，本地文件工具可离线。未登录、购买或上传。",
+      "prices": [
+        {
+          "plan": "免费试用功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "部分保存含试用水印，转换和 OCR 限额。"
+        },
+        {
+          "plan": "Pro 常规年付",
+          "price": "64.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "活动另有 5 美元优惠，不保证持续。"
+        },
+        {
+          "plan": "Pro 个人常规买断",
+          "price": "94.99",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "未来个人 Pro 升级包含；AI 年订阅另计。"
+        }
+      ],
+      "features": {
+        "read": {
+          "value": "yes",
+          "note": "基础本地阅读免费。"
+        },
+        "annotate": {
+          "value": "partial",
+          "note": "免费批注后保存 PDF 会有试用水印。"
+        },
+        "edit_text": {
+          "value": "paid",
+          "note": "免费可试用，PDF 保存带水印；Pro 无试用水印。"
+        },
+        "ocr": {
+          "value": "partial",
+          "note": "免费共 5 次；Windows 或 Mac Apple Silicon 官网版，Mac App Store/Intel 不支持 OCR。"
+        },
+        "merge_split": {
+          "value": "paid",
+          "note": "组织/合并/拆分，免费保存有试用水印。"
+        },
+        "convert": {
+          "value": "partial",
+          "note": "免费转换 2 文件/天，PDF/A/X/E 共用额度且无试用水印。"
+        },
+        "form_fill": {
+          "value": "partial",
+          "note": "表单可试用，免费保存带水印。"
+        },
+        "sign": {
+          "value": "partial",
+          "note": "基础签名请求免费 5 次共计，年付/买断不同；证书签名另有服务。"
+        },
+        "encrypt": {
+          "value": "paid",
+          "note": "密码保护及涂黑，免费保存有试用水印。"
+        },
+        "compress": {
+          "value": "partial",
+          "note": "桌面支持压缩，免费保存限制和平台差异见说明。"
+        }
+      },
+      "sources": [
+        "https://updf.com/pricing-individuals/",
+        "https://updf.com/knowledge/updf-lifetime/",
+        "https://updf.com/updf-faqs/",
+        "https://updf.com/whats-new/",
+        "https://updf.com/edit-pdf/pdf-workflow-automation/"
+      ],
+      "github_stars": null,
+      "latest_release": "3.0.2 (Windows)",
+      "latest_release_date": "2026-11-23",
+      "latest_release_date_note": "Windows 官网版本；Mac 3.0.1 11 月 19 日，iOS 3.0.0 12 月 18 日；官网仅提供日期。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "apple-preview",
+      "name": "Apple Preview",
+      "official_url": "https://support.apple.com/guide/preview/welcome/mac",
+      "github_url": null,
+      "platforms": [
+        "macOS",
+        "iOS",
+        "iPadOS"
+      ],
+      "open_source": false,
+      "license": "专有软件",
+      "pricing_model": "完全免费",
+      "summary": "苹果系统自带的文档、图像与 PDF 预览工具；适合常规批注、表单、合并、压缩和手写签名，不是完整原文编辑器。",
+      "price_summary": "随 macOS 与 iOS/iPadOS 26 或更新版本提供，无单独订阅费用。",
+      "free_tier_limits": "系统自带；本地已下载文件可直接处理。Mac 可增删排序页面、合并文档、设置打开/所有者权限密码、压缩且可能有损、移动页面。iPhone/iPad 26+ 预览可插入 PDF/图像、扫描页面、裁剪旋转重排、填表、手写签名；iPadOS 27 指南确认扫描为可搜索 PDF。Live Text 图像取字不等于对已有扫描 PDF 批量加 OCR 层或编辑原始文本。不能编辑 PDF 原文；导出图像或压缩不等于 Office 文档转换。手写签名不等于证书数字签名。iCloud 文件与本机文件处理区分，未测试设备或更改设置。",
+      "prices": [
+        {
+          "plan": "系统内置",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "随所支持的 Apple 系统提供。"
+        }
+      ],
+      "features": {
+        "read": {
+          "value": "yes",
+          "note": "macOS 与 iPhone/iPad 26+ 查看 PDF。"
+        },
+        "annotate": {
+          "value": "yes",
+          "note": "系统标记工具支持批注和高亮。"
+        },
+        "edit_text": {
+          "value": "no",
+          "note": "Apple 明确说明不能编辑 PDF 原文。"
+        },
+        "ocr": {
+          "value": "partial",
+          "note": "iPad 扫描保存可搜索 PDF；图像 Live Text 不等于已有 PDF 批量 OCR。"
+        },
+        "merge_split": {
+          "value": "yes",
+          "note": "Mac 支持合并及抽取/转移页面；iPhone/iPad 支持插入和重排。"
+        },
+        "convert": {
+          "value": "partial",
+          "note": "支持 PDF 或图像导出，如 JPEG/PNG；非 Office 转换。"
+        },
+        "form_fill": {
+          "value": "yes",
+          "note": "支持填表及系统 AutoFill（支持的字段）。"
+        },
+        "sign": {
+          "value": "yes",
+          "note": "画出或保存手写签名；不代表证书签名。"
+        },
+        "encrypt": {
+          "value": "yes",
+          "note": "Mac 支持打开密码与所有者权限；其它平台细节未核实。"
+        },
+        "compress": {
+          "value": "yes",
+          "note": "Mac 与移动端有压缩导出选项，可能降低图像质量。"
+        }
+      },
+      "sources": [
+        "https://support.apple.com/guide/preview/welcome/mac",
+        "https://support.apple.com/en-tm/guide/preview/prvw11580/mac",
+        "https://support.apple.com/en-jo/guide/preview/prvw11793/mac",
+        "https://support.apple.com/en-mide/guide/preview/prvw587dd90f/mac",
+        "https://support.apple.com/en-lamr/guide/preview/prvw1509/mac",
+        "https://www.apple.com/newsroom/2025/06/ipados-26-introduces-powerful-new-features-that-push-ipad-even-further/",
+        "https://support.apple.com/en-ie/guide/ipad/ipadee2d1363/27/ipados/27",
+        "https://support.apple.com/en-ie/guide/iphone/iphbf4977cff/26/ios/26",
+        "https://support.apple.com/en-ae/guide/ipad/ipad78347fa8/ipados"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "系统组件随 OS 更新；无独立版本号。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
     }
   ]
 }
