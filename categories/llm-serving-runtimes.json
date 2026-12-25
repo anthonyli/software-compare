@@ -1,0 +1,589 @@
+{
+  "category_slug": "llm-serving-runtimes",
+  "category_name_zh": "本地大模型推理与服务框架",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "这里比较实际托管模型的运行时，不是套壳聊天客户端或 API 转发网关。开源代码免费不等于算力、模型权重、商业授权或云托管免费。先确认模型架构、量化格式、上下文长度、KV cache、并发和实际剩余内存；16GB 统一内存不是可全部用于权重的独立显存。初始化下载或第三方工具可能联网。旧 Hugging Face TGI 已进入维护并归档，不列作新建服务的活跃推荐。未下载模型、运行推理或测试生产速度。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "本地 / 自建推理"
+    },
+    {
+      "key": "apple_gpu",
+      "label": "Apple Silicon GPU"
+    },
+    {
+      "key": "cpu",
+      "label": "CPU 推理"
+    },
+    {
+      "key": "nvidia",
+      "label": "NVIDIA GPU"
+    },
+    {
+      "key": "amd",
+      "label": "AMD GPU"
+    },
+    {
+      "key": "openai_api",
+      "label": "OpenAI 兼容 API"
+    },
+    {
+      "key": "embeddings",
+      "label": "嵌入模型 API"
+    },
+    {
+      "key": "quantized",
+      "label": "量化模型"
+    },
+    {
+      "key": "batching",
+      "label": "动态批处理"
+    },
+    {
+      "key": "distributed",
+      "label": "多设备并行"
+    },
+    {
+      "key": "auth",
+      "label": "服务访问控制"
+    }
+  ],
+  "products": [
+    {
+      "id": "llama-cpp",
+      "name": "llama.cpp",
+      "official_url": "https://github.com/ggml-org/llama.cpp",
+      "github_url": "https://github.com/ggml-org/llama.cpp",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "原生 C/C++ 大模型推理引擎，GGUF、本地 CPU/GPU 和 HTTP 服务，适合从个人电脑到自建服务。",
+      "price_summary": "MIT 代码免费；模型权重及硬件另计。",
+      "free_tier_limits": "支持 CPU 与 Apple Metal、CUDA、ROCm、Vulkan 等多后端，GGUF 多种量化；具体模型与芯片支持看构建和模型清单。允许 CPU/GPU 分层卸载、多 GPU 拆分；连续批处理和多用户序列不代表任意模型在 16GB Mac 上可高并发。HTTP 服务含 OpenAI 风格 chat、completions、responses、embeddings（需适合模型）。默认无需 API key，建议回环/反向代理鉴权；router 的 Unix service.sock 可无 HTTP key 调用完整路由 API，应限制文件权限。工具与 MCP 代理需显式控制，远程访问不代表天然安全；不要放开私网 URL 权限。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "运行硬件、模型权重许可及外部服务另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "离线推理需预先下载模型。"
+        },
+        "apple_gpu": {
+          "value": "yes",
+          "note": "Metal 后端。"
+        },
+        "cpu": {
+          "value": "yes",
+          "note": "CPU SIMD 等构建。"
+        },
+        "nvidia": {
+          "value": "yes",
+          "note": "CUDA。"
+        },
+        "amd": {
+          "value": "yes",
+          "note": "ROCm/Vulkan 等依设备功能。"
+        },
+        "openai_api": {
+          "value": "yes",
+          "note": "兼容 chat/completions/responses。"
+        },
+        "embeddings": {
+          "value": "yes",
+          "note": "独立嵌入模型。"
+        },
+        "quantized": {
+          "value": "yes",
+          "note": "GGUF 多种位宽。"
+        },
+        "batching": {
+          "value": "yes",
+          "note": "服务端连续批处理。"
+        },
+        "distributed": {
+          "value": "yes",
+          "note": "多 GPU 层/张量拆分依构建。"
+        },
+        "auth": {
+          "value": "partial",
+          "note": "HTTP key 可配，Unix service socket 无 HTTP key。"
+        }
+      },
+      "sources": [
+        "https://github.com/ggml-org/llama.cpp",
+        "https://github.com/ggml-org/llama.cpp/blob/v1.2.0/LICENSE",
+        "https://github.com/ggml-org/llama.cpp/blob/v1.2.0/docs/build.md",
+        "https://github.com/ggml-org/llama.cpp/blob/v1.2.0/tools/server/README.md",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+        "https://github.com/ggml-org/llama-brand/blob/master/BRAND-USAGE.md"
+      ],
+      "github_stars": 140681,
+      "latest_release": "v1.2.0",
+      "latest_release_date": "2026-12-16 18:52",
+      "latest_release_date_note": "GitHub Release 发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "vllm",
+      "name": "vLLM",
+      "official_url": "https://vllm.ai/",
+      "github_url": "https://github.com/vllm-project/vllm",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS（CPU / Metal 插件）",
+        "Windows（WSL）",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "面向高吞吐模型服务的调度与 KV cache 引擎，适合多用户与服务器部署。",
+      "price_summary": "Apache-2.0 自建免费；GPU、云和模型费用另计。",
+      "free_tier_limits": "Linux GPU/CPU 各有支持矩阵，CUDA、ROCm、Intel 等不能混用安装包。原生 macOS 核心只支持 CPU 源码构建；Apple Silicon GPU 通过社区维护 vLLM-Metal 插件使用 MLX，插件安装文档要求 macOS 15+，不是 CUDA 内核原生移植。Windows 通过 WSL 或社区移植，不宣称原生官方。兼容 OpenAI 服务、连续批处理、前缀缓存与多节点并行依据模型及部署。--api-key 保护特定 API 路径，不能代替全部管理端点网络安全；需外层认证、权限和访问限制。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "运行硬件、模型权重许可及外部服务另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "自建 GPU/CPU 运行时。"
+        },
+        "apple_gpu": {
+          "value": "partial",
+          "note": "独立社区 Metal 插件，macOS 15+。"
+        },
+        "cpu": {
+          "value": "yes",
+          "note": "Linux 多平台 CPU，macOS 源码构建。"
+        },
+        "nvidia": {
+          "value": "yes",
+          "note": "Linux CUDA。"
+        },
+        "amd": {
+          "value": "yes",
+          "note": "AMD ROCm 对应设备。"
+        },
+        "openai_api": {
+          "value": "yes",
+          "note": "OpenAI 风格多路由。"
+        },
+        "embeddings": {
+          "value": "yes",
+          "note": "适配 embedding/pooling 模型。"
+        },
+        "quantized": {
+          "value": "yes",
+          "note": "多种权重和 KV 量化依设备。"
+        },
+        "batching": {
+          "value": "yes",
+          "note": "连续批处理和缓存。"
+        },
+        "distributed": {
+          "value": "yes",
+          "note": "TP/PP/DP/MoE 多种并行。"
+        },
+        "auth": {
+          "value": "partial",
+          "note": "特定 API key 路径，管理面另防护。"
+        }
+      },
+      "sources": [
+        "https://github.com/vllm-project/vllm",
+        "https://github.com/vllm-project/vllm/blob/v0.36.0/LICENSE",
+        "https://docs.vllm.ai/en/stable/getting_started/installation/",
+        "https://docs.vllm.ai/en/stable/getting_started/installation/gpu/",
+        "https://docs.vllm.ai/en/stable/getting_started/installation/cpu/",
+        "https://docs.vllm.ai/projects/vllm-metal/en/stable/installation/",
+        "https://github.com/vllm-project/vllm/blob/main/docs/serving/online_serving/openai_compatible_server.md",
+        "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/",
+        "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+        "https://github.com/vllm-project/media-kit"
+      ],
+      "github_stars": 99582,
+      "latest_release": "v0.36.0",
+      "latest_release_date": "2026-12-25 18:21",
+      "latest_release_date_note": "GitHub Release 发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "sglang",
+      "name": "SGLang",
+      "official_url": "https://docs.sglang.io/",
+      "github_url": "https://github.com/sgl-project/sglang",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS（Apple Silicon）",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "大模型高吞吐运行时，RadixAttention 前缀缓存和多 GPU 调度，官方也提供 Apple Silicon 部署路径。",
+      "price_summary": "Apache-2.0 自建免费，模型和算力另计。",
+      "free_tier_limits": "官网 1.x 稳定版文档区分 Linux CUDA/ROCm、Intel CPU 等不同执行后端。Apple Silicon LLM 使用 MLX 后端，macOS 14+、稳定 PyTorch 2.13.x 与 MLX 0.32.0+；源安装文档中可选 Metal 内核编译需完整 Xcode，CUDA graph 不适用。支持预量化模型或加载时 q4/q8。另有 PyTorch MPS 路径及 Diffusion，能力不同。OpenAI 兼容性、RadixAttention、并行、结构化输出、工具调用均依模型和执行后端。启用 API key 与独立管理面鉴权，日志内容和外部工具权限需自己控制；不把 M5 特定 OCR 实测当 M4 性能。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "运行硬件、模型权重许可及外部服务另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "密码与模型需自行管理。"
+        },
+        "apple_gpu": {
+          "value": "yes",
+          "note": "官方 Apple Silicon MLX 路径（macOS 14+）。"
+        },
+        "cpu": {
+          "value": "partial",
+          "note": "Intel 等 CPU 后端，模型与功能有限制。"
+        },
+        "nvidia": {
+          "value": "yes",
+          "note": "CUDA GPU。"
+        },
+        "amd": {
+          "value": "yes",
+          "note": "支持的 ROCm 平台。"
+        },
+        "openai_api": {
+          "value": "yes",
+          "note": "兼容 OpenAI chat/completions。"
+        },
+        "embeddings": {
+          "value": "yes",
+          "note": "模型适配的 embeddings。"
+        },
+        "quantized": {
+          "value": "yes",
+          "note": "按硬件适配量化；MLX q4/q8。"
+        },
+        "batching": {
+          "value": "yes",
+          "note": "批处理、前缀缓存。"
+        },
+        "distributed": {
+          "value": "yes",
+          "note": "支持多个 GPU 的调度。"
+        },
+        "auth": {
+          "value": "partial",
+          "note": "可设置推理 key 与 admin key。"
+        }
+      },
+      "sources": [
+        "https://github.com/sgl-project/sglang",
+        "https://github.com/sgl-project/sglang/blob/v1.0.1/LICENSE",
+        "https://github.com/sgl-project/sglang/releases/tag/v1.0.1",
+        "https://docs.sglang.io/docs/hardware-platforms/apple_metal",
+        "https://docs.sglang.io/docs/get-started/examples",
+        "https://docs.sglang.io/docs/hardware-platforms/amd_gpu",
+        "https://docs.sglang.io/docs/advanced_features/observability",
+        "https://docs.sglang.io/docs/get-started/quickstart"
+      ],
+      "github_stars": 40207,
+      "latest_release": "v1.0.1",
+      "latest_release_date": "2026-12-22 13:08",
+      "latest_release_date_note": "GitHub Release 发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "mlx-lm",
+      "name": "MLX LM",
+      "official_url": "https://github.com/ml-explore/mlx-lm",
+      "github_url": "https://github.com/ml-explore/mlx-lm",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS（Apple Silicon）",
+        "Linux（可选 CPU/CUDA 后端）",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "MLX 的 LLM 推理、量化、微调及轻量 API 服务，重点面向 Apple Silicon。",
+      "price_summary": "MIT 代码免费，硬件和模型许可另计。",
+      "free_tier_limits": "v0.32.2 正式版 README 面向 Apple Silicon，可量化、微调和分布式推理；pyproject 提供 Linux CPU/CUDA 等可选 MLX 后端，不等同 Apple GPU 功能。macOS 15+ 大模型可尝试 wiring memory，统一内存需要同时保留模型、缓存和系统空间。正式版 server.py 仅确认 /v1/chat/completions、/v1/completions、/v1/models、/health；主分支 SERVER_V2 文档新增 Anthropic 等不是已发布能力。服务明确不建议直接用于生产（基础安全），默认绑定回环优先，线上需独立鉴权。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "运行硬件、模型权重许可及外部服务另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "预下载模型后本地推理。"
+        },
+        "apple_gpu": {
+          "value": "yes",
+          "note": "MLX Metal。"
+        },
+        "cpu": {
+          "value": "partial",
+          "note": "可选 CPU 后端。"
+        },
+        "nvidia": {
+          "value": "partial",
+          "note": "可选 CUDA Linux 后端，模型能力需验证。"
+        },
+        "amd": {
+          "value": "unknown",
+          "note": "未确认正式版 AMD GPU 路径。"
+        },
+        "openai_api": {
+          "value": "yes",
+          "note": "正式版 chat/completions/models。"
+        },
+        "embeddings": {
+          "value": "no",
+          "note": "正式版 HTTP 服务无 embeddings 路由。"
+        },
+        "quantized": {
+          "value": "yes",
+          "note": "MLX 量化与已量化模型。"
+        },
+        "batching": {
+          "value": "yes",
+          "note": "正式 server 对可批处理模型使用 BatchGenerator。"
+        },
+        "distributed": {
+          "value": "yes",
+          "note": "mx.distributed 依模型与环境。"
+        },
+        "auth": {
+          "value": "partial",
+          "note": "基础安全，不建议直接生产。"
+        }
+      },
+      "sources": [
+        "https://github.com/ml-explore/mlx-lm",
+        "https://github.com/ml-explore/mlx-lm/blob/v0.32.2/LICENSE",
+        "https://github.com/ml-explore/mlx-lm/blob/v0.32.2/README.md",
+        "https://github.com/ml-explore/mlx-lm/blob/v0.32.2/mlx_lm/server.py",
+        "https://github.com/ml-explore/mlx-lm/blob/v0.32.2/pyproject.toml",
+        "https://github.com/ml-explore/mlx-lm/releases/tag/v0.32.2"
+      ],
+      "github_stars": 8076,
+      "latest_release": "v0.32.2",
+      "latest_release_date": "2026-10-16 10:49",
+      "latest_release_date_note": "GitHub Release 发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "localai",
+      "name": "LocalAI",
+      "official_url": "https://localai.io/",
+      "github_url": "https://github.com/mudler/LocalAI",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS（Apple Silicon）",
+        "Windows（实验性）",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "组合多个本地模型后端的统一 API 和 Web UI，模型、聊天、Agent、权限与部署管理。",
+      "price_summary": "MIT 核心免费；后端、权重、硬件和调用外部服务另计。",
+      "free_tier_limits": "v5.3.1 提供独立模型后端，Linux x86/ARM64 客户端、Apple Silicon DMG、Windows x64 实验性；Intel Mac 可根据官方容器路径，GPU 加速因主机后端而异。CPU/NVIDIA/AMD/Intel/Apple 等支持需核对应引擎。OpenAI/Anthropic 风格 API，嵌入与其他模态依实际模型；本地数据不意味着下载、外部检索和 add-on 无网络。默认关闭用户认证；共享 legacy API key 是管理员权限，启用用户鉴权后有角色、每用户 key、OAuth/OIDC 与配额（具体功能依版本）。多实例共享账户用 PostgreSQL，不共享单个 SQLite 文件；生产限制工具、模型来源及上传。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "运行硬件、模型权重许可及外部服务另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "自带模型和服务器。"
+        },
+        "apple_gpu": {
+          "value": "yes",
+          "note": "Apple Silicon 原生/Metal 后端。"
+        },
+        "cpu": {
+          "value": "yes",
+          "note": "CPU 资源和后端匹配。"
+        },
+        "nvidia": {
+          "value": "yes",
+          "note": "CUDA 后端。"
+        },
+        "amd": {
+          "value": "yes",
+          "note": "ROCm/Vulkan 兼容后端。"
+        },
+        "openai_api": {
+          "value": "yes",
+          "note": "统一 OpenAI 兼容 API；部分 Anthropic。"
+        },
+        "embeddings": {
+          "value": "yes",
+          "note": "需嵌入模型/后端。"
+        },
+        "quantized": {
+          "value": "yes",
+          "note": "依模型引擎和格式。"
+        },
+        "batching": {
+          "value": "partial",
+          "note": "依选用后端而非统一保证。"
+        },
+        "distributed": {
+          "value": "yes",
+          "note": "分布式模式/后端可分机器。"
+        },
+        "auth": {
+          "value": "yes",
+          "note": "角色与每用户 key，需显式启用。"
+        }
+      },
+      "sources": [
+        "https://github.com/mudler/LocalAI",
+        "https://github.com/mudler/LocalAI/blob/v5.3.1/README.md",
+        "https://github.com/mudler/LocalAI/blob/v5.3.1/LICENSE",
+        "https://github.com/mudler/LocalAI/releases/tag/v5.3.1",
+        "https://localai.io/docs/overview/",
+        "https://localai.io/docs/administration/authentication/",
+        "https://localai.io/docs/concepts/users-and-sharing/",
+        "https://github.com/mudler/LocalAI/blob/v5.3.1/BRAND-USAGE.md"
+      ],
+      "github_stars": 51144,
+      "latest_release": "v5.3.1",
+      "latest_release_date": "2026-12-24 01:11",
+      "latest_release_date_note": "GitHub Release 发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "tensorrt-llm",
+      "name": "TensorRT-LLM",
+      "official_url": "https://nvidia.github.io/TensorRT-LLM/",
+      "github_url": "https://github.com/NVIDIA/TensorRT-LLM",
+      "license": "Apache-2.0 主体 / 指定内核 NVIDIA 专有条款",
+      "open_source": false,
+      "platforms": [
+        "Linux",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "NVIDIA GPU 优化的推理运行时，模型并行、批处理与高吞吐服务；软件和硬件许可分别核对。",
+      "price_summary": "Apache-2.0 主体代码免费；指定内核和 NVIDIA 软件、企业服务及硬件成本另核。",
+      "free_tier_limits": "v1.3.0 LICENSE 的主体以 Apache-2.0 为主，但七个内核目录（包括 internal CUTLASS、FMHA 与 GEMM cubins 等）受 NVIDIA 软件协议及 AI 产品条款约束；不能用完整开源标记。CUDA/TensorRT SDK 和模型权重另有条款。支持的系统为 Linux x86_64/aarch64 和对应 NVIDIA GPU 架构，WSL 部分 GPU/模型历史支持不等于完整原生 Windows。trtllm-serve 兼容 OpenAI chat/completions，模型支持、量化、并行和嵌入端点依据正式版本/硬件矩阵；不把 1.4 RC 新能力当 1.3 稳定。服务访问层采用网络隔离和独立鉴权，无实测吞吐或接受专有条款。",
+      "prices": [
+        {
+          "plan": "混合许可自建",
+          "price": "需核实许可",
+          "currency": null,
+          "period": null,
+          "note": "开源主体免费，指定 NVIDIA 组件和商用条款需单独核实。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "自建 NVIDIA GPU 服务，组件条款另核。"
+        },
+        "apple_gpu": {
+          "value": "no",
+          "note": "不是 Apple GPU 运行时。"
+        },
+        "cpu": {
+          "value": "no",
+          "note": "不是通用 CPU 推理框架。"
+        },
+        "nvidia": {
+          "value": "yes",
+          "note": "支持的 NVIDIA GPU 架构。"
+        },
+        "amd": {
+          "value": "no",
+          "note": "未支持 AMD GPU 后端。"
+        },
+        "openai_api": {
+          "value": "yes",
+          "note": "trtllm-serve chat/completions。"
+        },
+        "embeddings": {
+          "value": "partial",
+          "note": "取决于服务版本、模型；最新文档非稳定版保证。"
+        },
+        "quantized": {
+          "value": "yes",
+          "note": "FP8/INT4 等组合依设备。"
+        },
+        "batching": {
+          "value": "yes",
+          "note": "in-flight batching，依引擎。"
+        },
+        "distributed": {
+          "value": "yes",
+          "note": "多 GPU TP/PP 等。"
+        },
+        "auth": {
+          "value": "partial",
+          "note": "不把管理端控制 key 当完整访问隔离。"
+        }
+      },
+      "sources": [
+        "https://github.com/NVIDIA/TensorRT-LLM",
+        "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/LICENSE",
+        "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0",
+        "https://nvidia.github.io/TensorRT-LLM/reference/support-matrix.html",
+        "https://nvidia.github.io/TensorRT-LLM/supported-hardware.html",
+        "https://nvidia.github.io/TensorRT-LLM/commands/trtllm-serve/trtllm-serve.html",
+        "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/"
+      ],
+      "github_stars": 15366,
+      "latest_release": "v1.3.0",
+      "latest_release_date": "2026-11-20 10:45",
+      "latest_release_date_note": "GitHub Release 发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26",
+      "source_availability": "partial"
+    }
+  ]
+}
