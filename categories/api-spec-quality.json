@@ -1,0 +1,390 @@
+{
+  "category_slug": "api-spec-quality",
+  "category_name_zh": "API 规范质量与兼容性检查",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "适用于设计阶段与 CI 自动检查 API 契约，不是请求客户端或 Mock 服务。规范语法、团队命名风格、版本兼容及运行时契约验证不同；工具识别的破坏性变更不等于真实客户端一定受影响，未报警也不等于完全兼容。外部引用、插件、脚本与在线服务可能访问本地数据或网络，仅使用可信输入及规则。",
+  "features": [
+    {
+      "key": "oas",
+      "label": "OpenAPI 规范校验"
+    },
+    {
+      "key": "async_arazzo",
+      "label": "AsyncAPI / Arazzo 校验"
+    },
+    {
+      "key": "style_rules",
+      "label": "企业风格与自定义规则"
+    },
+    {
+      "key": "breaking",
+      "label": "破坏性变更检查"
+    },
+    {
+      "key": "bundle",
+      "label": "规范合并与引用解析"
+    },
+    {
+      "key": "static_docs",
+      "label": "静态 API 文档生成"
+    },
+    {
+      "key": "editor",
+      "label": "编辑器实时诊断"
+    },
+    {
+      "key": "ci",
+      "label": "CI 门禁与机器报告"
+    },
+    {
+      "key": "local_cli",
+      "label": "本地命令行处理"
+    }
+  ],
+  "products": [
+    {
+      "id": "spectral",
+      "name": "Spectral",
+      "official_url": "https://github.com/stoplightio/spectral",
+      "github_url": "https://github.com/stoplightio/spectral",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "通用 JSON/YAML 规则引擎，适合将团队 API 设计规范写成可重复执行的风格检查。",
+      "price_summary": "开源 CLI 免费；与商业平台或托管服务分开。",
+      "free_tier_limits": "v6.17.1 文档含 OpenAPI 2/3.0/3.1/3.2、AsyncAPI 2/3、Arazzo v1 规则集；Node.js ^22.0 或 >=24.0（npm CLI），也有官方二进制。自定义规则可包含 JavaScript 函数，需信任规则来源。Docker 镜像启动匿名版本/平台统计可用 DO_NOT_TRACK=1 或 SCARF_NO_ANALYTICS=true 退出，npm 安装统计另有配置。代码 Apache-2.0，与 Stoplight 商业平台分开。固定版本 rulesets 依赖 @asyncapi/specs 6.11.1，不把历史供应链事件等同当前包风险；仍需按实际锁文件审计。",
+      "prices": [
+        {
+          "plan": "开源 CLI",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地运行，计算资源自备。"
+        }
+      ],
+      "features": {
+        "oas": {
+          "value": "yes",
+          "note": "支持 OpenAPI 2 和 3.0/3.1/3.2 内置规则。"
+        },
+        "async_arazzo": {
+          "value": "yes",
+          "note": "内置 AsyncAPI 2/3 与 Arazzo v1。"
+        },
+        "style_rules": {
+          "value": "yes",
+          "note": "JSONPath 规则集、内置及自定义函数。"
+        },
+        "breaking": {
+          "value": "unknown",
+          "note": "未核实内置两版本语义兼容比较，不把风格检查当 diff。"
+        },
+        "bundle": {
+          "value": "partial",
+          "note": "lint 解析引用，不把规则集打包当规范输出。"
+        },
+        "static_docs": {
+          "value": "unknown",
+          "note": "未核实 CLI 内置静态文档生成。"
+        },
+        "editor": {
+          "value": "yes",
+          "note": "官方 VS Code 扩展，规则集按工作区配置。"
+        },
+        "ci": {
+          "value": "yes",
+          "note": "严重级别可控失败状态、JSON 与 GitHub Actions 等报告。"
+        },
+        "local_cli": {
+          "value": "yes",
+          "note": "本地解析文件；远程引用及 Docker 统计需按需限制。"
+        }
+      },
+      "sources": [
+        "https://github.com/stoplightio/spectral/blob/v6.17.1/README.md",
+        "https://github.com/stoplightio/spectral/blob/v6.17.1/LICENSE",
+        "https://github.com/stoplightio/spectral/blob/v6.17.1/docs/reference/openapi-rules.md",
+        "https://github.com/stoplightio/spectral/blob/v6.17.1/docs/reference/asyncapi-rules.md",
+        "https://github.com/stoplightio/spectral/blob/v6.17.1/docs/guides/2-cli.md",
+        "https://github.com/stoplightio/spectral/blob/v6.17.1/packages/rulesets/package.json",
+        "https://github.com/stoplightio/spectral/releases/tag/v6.17.1",
+        "https://github.com/stoplightio/vscode-spectral",
+        "https://registry.npmjs.org/@stoplight%2fspectral-cli"
+      ],
+      "github_stars": 3276,
+      "latest_release": "6.17.1",
+      "latest_release_date": "2026-11-06 15:57",
+      "latest_release_date_note": "GitHub 官方发布时刻转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "redocly-cli",
+      "name": "Redocly CLI",
+      "official_url": "https://redocly.com/redocly-cli",
+      "github_url": "https://github.com/Redocly/redocly-cli",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "将 API 规范校验、拆分合并、文档构建与版本差异串进同一开发流程的 CLI。",
+      "price_summary": "开源 CLI 免费；与商业平台或托管服务分开。",
+      "free_tier_limits": "@redocly/cli 2.99.0 需 Node.js >=22.13、npm >=10；基础 lint/bundle 不要求商业平台订阅。diff 为实验性，OpenAPI 3.x 和 AsyncAPI 3 有兼容规则，其他类型只分类为 minor/patch，不同规范类型不能直接比较；规则和输出可能变化。build-docs 默认由 CDN 加载 Redoc CE3 脚本，inlineBundle 嵌入脚本但默认侧栏标志仍需 CDN；不是完全无外链保证。CLI 及生成文档统计默认开启，可设 REDOCLY_TELEMETRY=off。Respect 另用于运行 Arazzo 测试流程，可能请求实际 API，不属于只读规范检查。",
+      "prices": [
+        {
+          "plan": "开源 CLI",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地运行，计算资源自备。"
+        }
+      ],
+      "features": {
+        "oas": {
+          "value": "yes",
+          "note": "lint 支持 Swagger/OpenAPI 3.x，含 3.2。"
+        },
+        "async_arazzo": {
+          "value": "yes",
+          "note": "AsyncAPI 与 Arazzo 规则，发布修复 Arazzo 1.1 配置。"
+        },
+        "style_rules": {
+          "value": "yes",
+          "note": "规则集、配置规则和自定义插件。"
+        },
+        "breaking": {
+          "value": "partial",
+          "note": "实验性 diff，OpenAPI 3.x / AsyncAPI 3 才有兼容规则。"
+        },
+        "bundle": {
+          "value": "yes",
+          "note": "bundle/split/join，引用及装饰器按配置。"
+        },
+        "static_docs": {
+          "value": "yes",
+          "note": "build-docs 生成 Redoc CE HTML，默认远程脚本，可嵌入。"
+        },
+        "editor": {
+          "value": "yes",
+          "note": "Redocly VS Code 扩展读取项目规则。"
+        },
+        "ci": {
+          "value": "yes",
+          "note": "lint 与实验 diff 支持 CI 返回码和多种报告。"
+        },
+        "local_cli": {
+          "value": "yes",
+          "note": "本地 CLI；远程引用、统计及 Respect 网络请求另管控。"
+        }
+      },
+      "sources": [
+        "https://github.com/Redocly/redocly-cli/blob/@redocly/cli@2.99.0/packages/cli/package.json",
+        "https://github.com/Redocly/redocly-cli/blob/@redocly/cli@2.99.0/packages/cli/CHANGELOG.md",
+        "https://github.com/Redocly/redocly-cli/blob/@redocly/cli@2.99.0/LICENSE.md",
+        "https://github.com/Redocly/redocly-cli/releases/tag/@redocly/cli@2.99.0",
+        "https://redocly.com/docs/cli/commands/lint",
+        "https://redocly.com/docs/cli/commands/bundle",
+        "https://redocly.com/docs/cli/commands/diff",
+        "https://redocly.com/docs/cli/commands/build-docs",
+        "https://redocly.com/docs/cli/usage-data",
+        "https://redocly.com/redocly-cli"
+      ],
+      "github_stars": 1575,
+      "latest_release": "2.99.0",
+      "latest_release_date": "2026-12-24 17:36",
+      "latest_release_date_note": "GitHub 官方发布时刻转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "vacuum-api-linter",
+      "name": "vacuum",
+      "official_url": "https://quobix.com/vacuum/",
+      "github_url": "https://github.com/daveshanley/vacuum",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Go 实现的规范质量工具，结合规则校验、版本变化、可读报告和编辑器诊断。",
+      "price_summary": "开源 CLI 免费；与商业平台或托管服务分开。",
+      "free_tier_limits": "v0.44.0 支持 OpenAPI 3.0/3.1/3.2、AsyncAPI 3、Arazzo 1.0/1.1、JSON Schema；兼容许多 Spectral 规则，但自定义 JS 行为需核验，OpenLint 兼容模式单独。原规范与新规范比较可把破坏性变化注入错误；globbed-files 批量模式忽略 original/changes，需逐对执行。官方二进制含 HTML 报告界面，通过 go install 构建不含该资源。源码 go.mod 声明 Go 1.26.10，当前 doctor v0.0.91 为 Apache-2.0，旧 BUSL 讨论不是现行依赖许可（非完整依赖审计）。普通命令可能提示更新；OWASP 规则仅检查描述，不证明服务运行时安全。",
+      "prices": [
+        {
+          "plan": "开源 CLI",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地运行，计算资源自备。"
+        }
+      ],
+      "features": {
+        "oas": {
+          "value": "yes",
+          "note": "OpenAPI 3.0/3.1/3.2 校验与内置规则。"
+        },
+        "async_arazzo": {
+          "value": "yes",
+          "note": "内置 AsyncAPI 3 和 Arazzo 1.0/1.1。"
+        },
+        "style_rules": {
+          "value": "yes",
+          "note": "自定义规则集及 Go/JS 函数，Spectral 兼容需核验。"
+        },
+        "breaking": {
+          "value": "yes",
+          "note": "OpenAPI original 与 error-on-breaking；批量模式限制。"
+        },
+        "bundle": {
+          "value": "yes",
+          "note": "bundle、外部引用与 Overlay。"
+        },
+        "static_docs": {
+          "value": "yes",
+          "note": "docs 生成 OpenAPI/AsyncAPI3 静态参考文档。"
+        },
+        "editor": {
+          "value": "yes",
+          "note": "语言服务器与 VS Code 插件。"
+        },
+        "ci": {
+          "value": "yes",
+          "note": "严重级别失败条件、Spectral JSON 与 HTML 报告。"
+        },
+        "local_cli": {
+          "value": "yes",
+          "note": "本地二进制；远程引用、更新提示及插件另行控制。"
+        }
+      },
+      "sources": [
+        "https://github.com/daveshanley/vacuum/blob/v0.44.0/README.md",
+        "https://github.com/daveshanley/vacuum/blob/v0.44.0/LICENSE",
+        "https://github.com/daveshanley/vacuum/blob/v0.44.0/go.mod",
+        "https://github.com/pb33f/doctor/blob/v0.0.91/LICENSE.md",
+        "https://github.com/daveshanley/vacuum/releases/tag/v0.44.0",
+        "https://quobix.com/vacuum/start/",
+        "https://quobix.com/vacuum/commands/change-detection/",
+        "https://quobix.com/vacuum/commands/",
+        "https://quobix.com/vacuum/rulesets/custom-rulesets/",
+        "https://quobix.com/vacuum/rulesets/owasp/"
+      ],
+      "github_stars": 1169,
+      "latest_release": "0.44.0",
+      "latest_release_date": "2026-12-24 00:11",
+      "latest_release_date_note": "GitHub 官方发布时刻转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "oasdiff",
+      "name": "oasdiff",
+      "official_url": "https://www.oasdiff.com/",
+      "github_url": "https://github.com/oasdiff/oasdiff",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "侧重 OpenAPI 版本语义差异与破坏性修改检测，也提供独立规范结构校验。",
+      "price_summary": "免费 CLI/Action；托管 Pro $100/月（5审查者/5仓库）；Enterprise 询价。",
+      "free_tier_limits": "v1.46.0 支持 OpenAPI 3.0/3.1，读取 3.2；不声称覆盖所有 3.2 新语义。validate 检查规范和 JSON Schema 结构，严重级别固定，不是 Spectral 式自定义风格检查；外部引用默认允许，处理不可信规范可关。breaking/changelog 可针对基线文件或 Git 版本，支持严重级别及版本号门禁。免费 CLI 与 GitHub Action 有检查、标注和可分享只读审查网页；网页加密上传并非本地处理。Pro 每月 $100、最多5审查者/5仓库，30天无卡试用，逐变更审批/拒绝与审计门禁；Enterprise 报价。托管 MCP 不是本地 CLI；不要上传非公开规范。",
+      "prices": [
+        {
+          "plan": "Free CLI / Action",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "基础校验、版本比较与 CI 注释；网页审查只读。"
+        },
+        {
+          "plan": "Pro",
+          "price": "100",
+          "currency": "USD",
+          "period": "month",
+          "note": "逐变更审批、审计门禁，最多5审查者/5仓库。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "不限仓库及审查者，具体合同和数据边界另核。"
+        }
+      ],
+      "features": {
+        "oas": {
+          "value": "yes",
+          "note": "validate 检查 OpenAPI 结构；3.2 可读取。"
+        },
+        "async_arazzo": {
+          "value": "no",
+          "note": "产品范围为 OpenAPI，不是 AsyncAPI/Arazzo 校验器。"
+        },
+        "style_rules": {
+          "value": "partial",
+          "note": "规范校验固定严重级别；可配置破坏性变更检查。"
+        },
+        "breaking": {
+          "value": "yes",
+          "note": "breaking/changelog/diff，支持版本号与严重等级门禁。"
+        },
+        "bundle": {
+          "value": "partial",
+          "note": "解析引用、合并用于比较，不把它当通用 bundle 输出。"
+        },
+        "static_docs": {
+          "value": "no",
+          "note": "HTML 差异报告不是 API 参考文档生成。"
+        },
+        "editor": {
+          "value": "unknown",
+          "note": "未核实官方实时编辑器诊断。"
+        },
+        "ci": {
+          "value": "yes",
+          "note": "免费 CLI/Action 注释及失败检查；审查审批门禁为 Pro。"
+        },
+        "local_cli": {
+          "value": "yes",
+          "note": "本地 CLI；托管审查/MCP 与远程引用分开。"
+        }
+      },
+      "sources": [
+        "https://github.com/oasdiff/oasdiff/blob/v1.46.0/LICENSE",
+        "https://github.com/oasdiff/oasdiff/blob/v1.46.0/docs/README.md",
+        "https://github.com/oasdiff/oasdiff/blob/v1.46.0/docs/VALIDATE.md",
+        "https://github.com/oasdiff/oasdiff/blob/v1.46.0/docs/OPENAPI-31.md",
+        "https://github.com/oasdiff/oasdiff/blob/v1.46.0/docs/BREAKING-CHANGES.md",
+        "https://github.com/oasdiff/oasdiff/blob/v1.46.0/docs/VERSIONING.md",
+        "https://github.com/oasdiff/oasdiff/releases/tag/v1.46.0",
+        "https://www.oasdiff.com/pricing"
+      ],
+      "github_stars": 1528,
+      "latest_release": "1.46.0",
+      "latest_release_date": "2026-12-17 06:28",
+      "latest_release_date_note": "GitHub 官方发布时刻转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
