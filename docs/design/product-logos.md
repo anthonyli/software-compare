@@ -635,3 +635,5 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 - [FitNotes 2](https://www.getfitnotes.com/)（`fitnotes-2`）：采用官网指向的[媒体包](https://impresskit.net/4f7ab21e-bc6a-4e0c-866c-1657bb8c844e/files)内专用 Logo PNG，保持原比例与颜色，转换为最长边 96 px 的无损 WebP；与 James Gay 的 Android FitNotes（`fitnotes`）分开。原稿哈希、用途、转换说明见 `site/public/licenses/product-logos/fitnotes-2.txt`。仅用于独立软件对比指认，不暗示合作或背书。
 
 - [superfile](https://superfile.dev/branding/)：官方明确指定独立 mark 可用于软件列表，配小写名称，保持比例、原色及留白；[固定原稿](https://github.com/yorukot/superfile/blob/8c80d8a85f8954701991de84d733358edc6c5c2d/website/public/logo.svg) SHA-256 `3985147334424d2a8fb51f9fe03eae1affbe428925d9fbb9599d18f8c2cdf3ea`。等比例渲染 80×65 px，透明留白居中到 96×96 WebP；不暗示背书。
+
+播客客户端：AntennaPod 使用[官方媒体包](https://antennapod.org/media-kit/)列出的 [App Icon PNG](https://antennapod.org/assets/branding/logos/logo-icon.png)（SHA-256 `264ad10ec1aee1c9ea2a771a1b35b3d42bfebd89ee2ed776a1a3f04b1818aa9e`），媒体包明确提供新闻与媒体用途，保持原色原比例等比缩放为 96px WebP，不加效果，不暗示合作或背书。不是从程序 GPL 推断 Logo 许可。

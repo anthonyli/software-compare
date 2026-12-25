@@ -1,0 +1,512 @@
+{
+  "category_slug": "podcast-clients",
+  "category_name_zh": "播客客户端与学习工具",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "面向播客访谈、学习和日常收听。播客客户端与托管服务不同；免费听音频不等于所有节目免费、无插播广告、AI 转录免费或保留完整导出。区分公开节目检索与授权访问私人播放记录。",
+  "features": [
+    {
+      "key": "rss_private",
+      "label": "RSS 与私有订阅"
+    },
+    {
+      "key": "opml",
+      "label": "OPML 订阅迁移"
+    },
+    {
+      "key": "offline_audio",
+      "label": "离线下载与播放"
+    },
+    {
+      "key": "playback_tools",
+      "label": "倍速、静音与音量"
+    },
+    {
+      "key": "queue_sync",
+      "label": "播放队列与同步"
+    },
+    {
+      "key": "transcripts",
+      "label": "逐字稿与 AI 摘要"
+    },
+    {
+      "key": "notes_export",
+      "label": "笔记、书签与导出"
+    },
+    {
+      "key": "agent_mcp",
+      "label": "AI Agent 与 MCP"
+    },
+    {
+      "key": "privacy_ads",
+      "label": "隐私与广告控制"
+    }
+  ],
+  "products": [
+    {
+      "id": "antennapod",
+      "name": "AntennaPod",
+      "official_url": "https://antennapod.org/",
+      "github_url": "https://github.com/AntennaPod/AntennaPod",
+      "license": "GPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Android"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "免费开源 Android 播客，直接使用 RSS，无厂商账户和应用内广告，可选择自己控制同步。",
+      "price_summary": "完全免费；Google Play 与 F-Droid。",
+      "free_tier_limits": "免费不限订阅和应用收听；发布方插播广告不会自动消失。OPML 仅迁移节目订阅而非完整播放记录；数据库备份恢复后需重新下载媒体。可用 gpodder.net 或自建 Nextcloud gPodder Sync（第三方服务与设备资源另计）；并非即时跨端同步保证。支持节目提供的逐字稿，不自带 AI 语音转录。自身不嵌广告 SDK 或第三方分析，但 RSS 主机可获取 IP 等连接信息，选用搜索和同步服务会向对应第三方发送必要数据。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费开源，服务和网络费用另计。"
+        }
+      ],
+      "features": {
+        "rss_private": {
+          "value": "yes",
+          "note": "RSS，私有 feed 依提供方访问规则。"
+        },
+        "opml": {
+          "value": "yes",
+          "note": "OPML 导入导出节目订阅，数据库备份另计。"
+        },
+        "offline_audio": {
+          "value": "yes",
+          "note": "下载音频本地播放。"
+        },
+        "playback_tools": {
+          "value": "yes",
+          "note": "倍速与跳过静音；具体音量补偿依版本。"
+        },
+        "queue_sync": {
+          "value": "partial",
+          "note": "本地队列，第三方同步服务可选。"
+        },
+        "transcripts": {
+          "value": "partial",
+          "note": "显示及复制节目方逐字稿，不提供自动转录。"
+        },
+        "notes_export": {
+          "value": "partial",
+          "note": "逐字稿可复制，未核实完整笔记导出。"
+        },
+        "agent_mcp": {
+          "value": "no",
+          "note": "无内置 Agent/MCP 服务。"
+        },
+        "privacy_ads": {
+          "value": "yes",
+          "note": "无应用广告，节目宿主和可选第三方仍能收集必要信息。"
+        }
+      },
+      "sources": [
+        "https://antennapod.org/",
+        "https://antennapod.org/documentation/getting-started/subscribe",
+        "https://antennapod.org/documentation/general/backup",
+        "https://antennapod.org/documentation/general/synchronization",
+        "https://antennapod.org/documentation/general/ads",
+        "https://antennapod.org/documentation/general/central-distributed",
+        "https://antennapod.org/privacy/",
+        "https://github.com/AntennaPod/AntennaPod",
+        "https://github.com/AntennaPod/AntennaPod/releases",
+        "https://antennapod.org/media-kit/"
+      ],
+      "github_stars": 8488,
+      "latest_release": "3.13.0",
+      "latest_release_date": "2026-11-22 22:12",
+      "latest_release_date_note": "GitHub 正式版发布时间转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "pocket-casts",
+      "name": "Pocket Casts",
+      "official_url": "https://pocketcasts.com/",
+      "github_url": "https://github.com/Automattic/pocket-casts-ios",
+      "license": "MPL-2.0（移动客户端）",
+      "open_source": true,
+      "platforms": [
+        "iOS",
+        "iPadOS",
+        "Android",
+        "macOS",
+        "Windows",
+        "Web",
+        "Apple Watch",
+        "Apple TV",
+        "Android TV"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "跨设备播客客户端；免费核心播放与桌面端，付费书签、文件云存储和生成逐字稿；公共 MCP 搜索独立免费。",
+      "price_summary": "免费；Plus US$39.99/年或 US$3.99/月；Patron US$99.99/年或 US$9.99/月（美国 App Store）。",
+      "free_tier_limits": "官方支持页现行 Plus 年付 39.99 美元，旧用户可能保留历史价；美国 Apple 内购价，地区、税费及优惠有差异。免费 Web/桌面、电视及基本收听、手机端创作者 RSS 逐字稿；独立手表播放、书签及文件云存储为付费功能，Plus 20GB 且单文件 1GB，Patron 100GB 且单文件 5GB；生成逐字稿为 Plus/Patron。AI 节目问答 Beta 当前允许已登录免费用户，将转为 Plus，仅限厂商已生成逐字稿的节目，不支持自有音频文件。公共只读 MCP 不需账户、Plus 或 Patron，只检索公开节目/单集/榜单等元数据，不访问私人订阅、历史、队列、不修改书签，也不返回逐字稿或音频。移动 iOS/Android 源码 MPL-2.0 并不等于服务端和 Web 开源。节目方广告不会因升级消失。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "基本听播客与桌面/电视。"
+        },
+        {
+          "plan": "Plus 年付",
+          "price": "39.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "美国 App Store。"
+        },
+        {
+          "plan": "Plus 月付",
+          "price": "3.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "美国 App Store。"
+        },
+        {
+          "plan": "Patron 年付",
+          "price": "99.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "美国 App Store。"
+        },
+        {
+          "plan": "Patron 月付",
+          "price": "9.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "美国 App Store。"
+        }
+      ],
+      "features": {
+        "rss_private": {
+          "value": "yes",
+          "note": "支持私有 RSS 链接；基本认证有限制，不替代服务登录。"
+        },
+        "opml": {
+          "value": "yes",
+          "note": "OPML 迁移订阅，不是完整账号导出。"
+        },
+        "offline_audio": {
+          "value": "yes",
+          "note": "手机端下载；云文件为付费选项。"
+        },
+        "playback_tools": {
+          "value": "yes",
+          "note": "倍速、Trim Silence、Volume Boost。"
+        },
+        "queue_sync": {
+          "value": "yes",
+          "note": "账户同步队列与进度。"
+        },
+        "transcripts": {
+          "value": "partial",
+          "note": "免费创作者逐字稿；厂商生成及 AI 问答有计划/内容限制。"
+        },
+        "notes_export": {
+          "value": "partial",
+          "note": "付费书签，单条分享不能视作批量导出。"
+        },
+        "agent_mcp": {
+          "value": "partial",
+          "note": "公共只读 MCP 无账户、无私人数据、无执行权限。"
+        },
+        "privacy_ads": {
+          "value": "partial",
+          "note": "云同步及服务端数据处理；节目方广告不随付费去除。"
+        }
+      },
+      "sources": [
+        "https://pocketcasts.com/",
+        "https://support.pocketcasts.com/knowledge-base/pocket-casts-plus-pricing/",
+        "https://support.pocketcasts.com/knowledge-base/desktop-app/",
+        "https://support.pocketcasts.com/knowledge-base/apps/",
+        "https://support.pocketcasts.com/knowledge-base/supported-file-types-audio-video/",
+        "https://support.pocketcasts.com/knowledge-base/ads-in-episodes/",
+        "https://support.pocketcasts.com/knowledge-base/episode-transcripts/",
+        "https://support.pocketcasts.com/knowledge-base/ask-about-this-episode/",
+        "https://support.pocketcasts.com/knowledge-base/bookmarks/",
+        "https://support.pocketcasts.com/knowledge-base/pocket-casts-mcp-server-connect-claude-chatgpt-or-cursor/",
+        "https://support.pocketcasts.com/knowledge-base/opml-export/",
+        "https://support.pocketcasts.com/knowledge-base/private-or-members-only-feeds/",
+        "https://support.pocketcasts.com/knowledge-base/password-protected-podcasts/",
+        "https://blog.pocketcasts.com/2026/07/27/pocket-casts-on-the-big-screen/",
+        "https://apps.apple.com/us/app/pocket-casts-podcast-player/id414834813",
+        "https://github.com/Automattic/pocket-casts-ios",
+        "https://github.com/Automattic/pocket-casts-android"
+      ],
+      "github_stars": 1846,
+      "latest_release": "8.26.3",
+      "latest_release_date": "2026-12-17 02:15",
+      "latest_release_date_note": "iOS GitHub 发布，不代表 Android 和桌面版本；星标仅 iOS 仓库。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "overcast",
+      "name": "Overcast",
+      "official_url": "https://overcast.fm/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "iOS",
+        "iPadOS",
+        "Apple Watch"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "苹果设备轻量播客应用，主打 Smart Speed、Voice Boost、智能播放列表和独立 Watch 播放。",
+      "price_summary": "免费核心功能；Premium US$19.99/年（美国 App Store）。",
+      "free_tier_limits": "免费核心收听，应用内有视觉广告；年费 Premium 隐藏应用广告，提供收听统计与 48 小时历史撤销等。节目自身的插播广告并非 App 可删除。可选择匿名账户，服务端仍存储节目、收听状态、可选私有订阅凭据或上传文件；不是完全本地。支持 OPML 导入和导出订阅（非完整收听数据），iOS 原生应用和 Watch，Mac Apple Silicon 可运行 iPad 版不等于独立 Mac 客户端；当前 Web 播放能力未核实。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "基本收听带应用视觉广告。"
+        },
+        {
+          "plan": "Premium 年付",
+          "price": "19.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "美国 App Store 内购，地区价不同。"
+        }
+      ],
+      "features": {
+        "rss_private": {
+          "value": "yes",
+          "note": "RSS 和授权私有订阅，音频直接从宿主下载。"
+        },
+        "opml": {
+          "value": "yes",
+          "note": "OPML 导入与导出订阅，非完整状态。"
+        },
+        "offline_audio": {
+          "value": "yes",
+          "note": "离线下载与 Apple Watch 播放。"
+        },
+        "playback_tools": {
+          "value": "yes",
+          "note": "Smart Speed 与 Voice Boost。"
+        },
+        "queue_sync": {
+          "value": "yes",
+          "note": "智能列表和服务端收听状态同步。"
+        },
+        "transcripts": {
+          "value": "unknown",
+          "note": "当前逐字稿/AI 摘要未核实。"
+        },
+        "notes_export": {
+          "value": "unknown",
+          "note": "当前笔记批量导出未核实。"
+        },
+        "agent_mcp": {
+          "value": "unknown",
+          "note": "未核实官方 MCP。"
+        },
+        "privacy_ads": {
+          "value": "partial",
+          "note": "匿名账号仍有服务端数据；Premium 移除应用视觉广告。"
+        }
+      },
+      "sources": [
+        "https://overcast.fm/",
+        "https://overcast.fm/privacy",
+        "https://overcast.fm/podcasterinfo",
+        "https://apps.apple.com/us/app/overcast-podcast-app/id888422857",
+        "https://support.snipd.com/en/articles/10225394-import-podcasts-from-overcast-to-snipd"
+      ],
+      "github_stars": null,
+      "latest_release": "2026.12",
+      "latest_release_date": "2026-12-04 04:42",
+      "latest_release_date_note": "美国 App Store iOS 版本时间，北京时间；iOS 18+。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "apple-podcasts",
+      "name": "Apple Podcasts",
+      "official_url": "https://www.apple.com/apple-podcasts/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "iOS",
+        "iPadOS",
+        "macOS",
+        "Apple Watch",
+        "Web",
+        "CarPlay"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "苹果系统播客客户端，免费基础收听、队列与设备同步，节目订阅、逐字稿、视频按地区和内容区分。",
+      "price_summary": "系统免费基础收听；部分节目另行付费，非统一订阅价。",
+      "free_tier_limits": "Apple 官方地区矩阵：中国大陆支持免费音频播客，不列免费视频或付费播客订阅；日本、香港和美国矩阵含这些项目。创作者 Apple Podcasters Program 年费不是听众费用。逐字稿仅限目录中的符合条件节目，可由厂商生成或节目方提供；官方列英语、丹麦语、荷兰语、芬兰语、法语、德语、意大利语、挪威语、葡萄牙语、西班牙语、瑞典语，中文和日语不在当前名单。私有 RSS 无 Apple 逐字稿。可通过 URL 添加 RSS，原生 OPML 批量导出未获官方证实；Web/系统平台能力不完全相同。",
+      "prices": [
+        {
+          "plan": "基础收听",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "部分节目另行收费；地区限制见官方矩阵。"
+        }
+      ],
+      "features": {
+        "rss_private": {
+          "value": "yes",
+          "note": "Mac/iPhone 支持按 URL 添加 RSS；节目须有合法访问权。"
+        },
+        "opml": {
+          "value": "unknown",
+          "note": "未核实原生 OPML 批量导出。"
+        },
+        "offline_audio": {
+          "value": "yes",
+          "note": "系统应用下载节目离线播放。"
+        },
+        "playback_tools": {
+          "value": "partial",
+          "note": "自定义播放倍速及 Enhance Dialogue（语音增强），跳过静音和统一音量未核实。"
+        },
+        "queue_sync": {
+          "value": "yes",
+          "note": "同 Apple 账户同步订阅、播放进度与站点。"
+        },
+        "transcripts": {
+          "value": "partial",
+          "note": "目录逐字稿受语言与地区限制，不涵盖私有 RSS 或所有中文。"
+        },
+        "notes_export": {
+          "value": "partial",
+          "note": "支持分享节目/链接；完整笔记导出未核实。"
+        },
+        "agent_mcp": {
+          "value": "unknown",
+          "note": "未核实官方 MCP 服务。"
+        },
+        "privacy_ads": {
+          "value": "partial",
+          "note": "Apple 账户与内容提供方独立处理；节目广告不保证移除。"
+        }
+      },
+      "sources": [
+        "https://www.apple.com/apple-podcasts/",
+        "https://support.apple.com/en-us/118205",
+        "https://podcasters.apple.com/support/904-availability-of-apple-podcasts-features",
+        "https://podcasters.apple.com/support/5316-transcripts-on-apple-podcasts",
+        "https://support.apple.com/en-euro/118668",
+        "https://support.apple.com/guide/podcasts/choose-show-and-episode-settings-pod48cadb787/1.1.0/mac/27",
+        "https://support.apple.com/en-ng/guide/podcasts/podf17151dc/mac",
+        "https://support.apple.com/en-tm/guide/podcasts/pod4130f48/1.1.0/mac/26"
+      ],
+      "github_stars": null,
+      "latest_release": "4.8",
+      "latest_release_date": "2026-12-12 01:06",
+      "latest_release_date_note": "美国 App Store iOS 版本记录，北京时间；系统内置版本另计。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "snipd",
+      "name": "Snipd",
+      "official_url": "https://www.snipd.com/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "iOS",
+        "iPadOS",
+        "Android",
+        "Apple Watch"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "AI 播客学习客户端，生成逐字稿与摘要、耳机快速捕捉笔记、导出知识库及授权账户 MCP。",
+      "price_summary": "免费核心播放；Premium 官方年付折合 US$6.99/月，约 US$83.88/年（四舍五入折算，实际结算以地区商店为准）。",
+      "free_tier_limits": "免费收听不限，AI 功能限每周 2 个已处理节目；Premium 已处理节目 AI 不限，新内容处理 900 分钟/月，支持私人 RSS 的合规内容，目前官方 AI 语言清单 26 种不含中文和日语（翻译能力另计），笔记导出至 Notion、Obsidian、Readwise 等。官方年付选中展示 $6.99/月，按月折算约 $83.88/年；美国 App Store 金额 $83.90/$11.99 的周期未单独核实，一周试用依资格且到期按商店条款。MCP 是授权账户读写，包含关注/取消关注、标签、删除 snip、调整队列；搜索、摘要、完整逐字稿等 AI 工具计独立月 credits，不等于应用 900 分钟，完整逐字稿/上传/TTS 限 Premium。额度耗尽时 AI 工具停止且不自动收费，其余工具继续；升级或额外购买为可选，实际每条调用计量由服务返回。MCP 插件开源不表示整个 App 开源。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "基本收听，每周 2 个已处理节目 AI。"
+        },
+        {
+          "plan": "Premium 年付（折算）",
+          "price": "83.88",
+          "currency": "USD",
+          "period": "year",
+          "note": "官方年付月折 6.99，实际地区结算可能不同。"
+        }
+      ],
+      "features": {
+        "rss_private": {
+          "value": "yes",
+          "note": "可添加私人 RSS，须有合法访问权。"
+        },
+        "opml": {
+          "value": "partial",
+          "note": "支持 OPML 导入；完整订阅导出未核实。"
+        },
+        "offline_audio": {
+          "value": "yes",
+          "note": "自动和智能下载。"
+        },
+        "playback_tools": {
+          "value": "partial",
+          "note": "播放倍速及睡眠计时；静音/音量功能范围未核实。"
+        },
+        "queue_sync": {
+          "value": "yes",
+          "note": "账户同步和播放队列。"
+        },
+        "transcripts": {
+          "value": "partial",
+          "note": "已处理节目免费限额和新内容处理分钟；AI 功能受计划限制。"
+        },
+        "notes_export": {
+          "value": "yes",
+          "note": "笔记/snips 可 Markdown 导出或接 Note 服务，具体计划需核实。"
+        },
+        "agent_mcp": {
+          "value": "partial",
+          "note": "授权读写账户；AI credits 与应用处理分钟独立。"
+        },
+        "privacy_ads": {
+          "value": "partial",
+          "note": "AI 云分析；连接账户/知识库和 API 应考虑数据流向。"
+        }
+      },
+      "sources": [
+        "https://www.snipd.com/",
+        "https://www.snipd.com/pricing",
+        "https://www.snipd.com/all-features",
+        "https://www.snipd.com/mcp",
+        "https://www.snipd.com/privacy-policy",
+        "https://github.com/snipd-app/snipd-mcp",
+        "https://apps.apple.com/us/app/snipd-ai-podcast-player/id1557206126",
+        "https://support.snipd.com/en/articles/10226052-adding-private-rss-feeds",
+        "https://support.snipd.com/en/articles/10226246-export-your-snips-to-markdown-and-other-apps",
+        "https://support.snipd.com/en/articles/15202164-can-i-purchase-more-ai-processing-minutes"
+      ],
+      "github_stars": null,
+      "latest_release": "4.3.32",
+      "latest_release_date": "2026-12-15 22:35",
+      "latest_release_date_note": "美国 iOS App Store 版本日期，北京时间；iOS 15+。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
