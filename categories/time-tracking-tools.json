@@ -137,7 +137,7 @@
     },
     {
       "id": "toggl",
-      "name": "Toggl (Track)",
+      "name": "Toggl",
       "official_url": "https://toggl.com/",
       "github_url": null,
       "license": "专有软件",
@@ -151,9 +151,9 @@
         "Android"
       ],
       "pricing_model": "免费增值",
-      "summary": "面向个人和团队的云计时、项目规划和报工时工具；当前 Toggl 2.0 与旧 Track 仍并存。",
-      "price_summary": "当前 Toggl 2.0 免费最多 3 人；Starter US$108/人/年或 US$12/月；Premium US$192/人/年或 US$24/月；Enterprise 询价。旧 Track 套餐另见官方。",
-      "free_tier_limits": "以下功能以当前 Toggl 2.0 为准，旧 Track/Plan 仍受支持，不能混用价格或权益；旧 Track 新组织免费 3 人，2026-06-25 前旧组织保留 5 人限制。当前 Free 支持计时、项目任务、基础报告及带品牌 PDF；基本发票可手填金额，自动保存费率等需 Starter，固定价/费用与工时审批需 Premium。CSV/XLSX 报告 Starter 起，公共报告链接与成员共享不同。MCP/CLI 免费报告数据请求每组织每月 30 次，与 Web 端共用，不是所有 API 或 MCP 调用的统一限额；按账号权限及计划读写，不绕过授权。Toggl AI 免费每人每组织每周 $0.20 模型成本额度，Starter $1、Premium $2、Enterprise $4，周一当地 00:00 重置且不结转；新请求耗尽后等待重置。30 天试用无需信用卡。新版 Mac 13+/Win11 原生，桌面 1.12+ 可离线操作近期项目计时，联网后同步，不等于完整离线管理。个人活动记录为可选功能，Auto mode Beta 会发送活动摘要给 Toggl AI 和其模型服务，不能将全部活动处理称为本地。",
+      "summary": "面向个人和团队的云计时、项目规划和工时报表工具；新版 Toggl（原 Toggl 2.0）自 2026-12-04 起为新用户默认旗舰，旧 Toggl Track/Plan 仍受支持。",
+      "price_summary": "当前新版 Toggl Free 最多 3 人；Starter US$108/人/年或 US$12/月；Premium US$192/人/年或 US$24/月；Enterprise 询价。官方已公告 2027-02-01 起主要套餐调价约 10%，具体新价未公开确认。旧 Track 套餐独立。",
+      "free_tier_limits": "以下功能以当前 Toggl 2.0 为准，旧 Track/Plan 仍受支持，不能混用价格或权益；旧 Track 新组织免费 3 人，2026-06-25 前旧组织保留 5 人限制。当前 Free 支持计时、项目任务、基础报告及带品牌 PDF；基本发票可手填金额，自动保存费率等需 Starter，固定价/费用与工时审批需 Premium。CSV/XLSX 报告 Starter 起，公共报告链接与成员共享不同。MCP/CLI 免费报告数据请求每组织每月 30 次，与 Web 端共用，不是所有 API 或 MCP 调用的统一限额；按账号权限及计划读写，不绕过授权。Toggl AI 免费每人每组织每周 $0.20 模型成本额度，Starter $1、Premium $2、Enterprise $4，周一当地 00:00 重置且不结转；新请求耗尽后等待重置。30 天试用无需信用卡。新版 Mac 13+/Win11 原生，桌面 1.12+ 可离线操作近期项目计时，联网后同步，不等于完整离线管理。个人活动记录为可选功能，Auto mode Beta 会发送活动摘要给 Toggl AI 和其模型服务，不能将全部活动处理称为本地。2026-12-04 官方确认新版为新注册用户默认，老 Track 可继续使用，无强制迁移或关停日期。活跃付费 Track 组织可在原订阅有效期间不加购而获得同档新版与相同许可证席位数；选择更高档或付费模块会改变费用。两产品共用账号但不是自动共用全部数据与成员，迁移由管理员执行工作区导入（复制，原数据保留），可选择后续单向/双向同步；同步为后写覆盖并传播删除，成员、部分费率、提醒等字段不自动同步，已锁定期间的 Track→新版工时修改被跳过，解锁后不自动补同步。返回 Track 不等于回滚新版数据。2027-02-01 起新用户按新价，现有用户首次自该日或之后续订时涨价，官方称约 10%，具体按套餐、舍入和折扣实际邮件；附加模块价格不变，不将涨幅推算为正式价格。",
       "prices": [
         {
           "plan": "Free",
@@ -230,7 +230,11 @@
         "https://docs.toggl.com/exporting-reports-from-toggl",
         "https://docs.toggl.com/toggl-faq-for-toggl-track-users",
         "https://community.toggl.com/t/payment-plans-at-toggl-track/99",
-        "https://toggl.com/features/time-tracking-invoicing"
+        "https://toggl.com/features/time-tracking-invoicing",
+        "https://toggl.com/product/toggl-flagship-product",
+        "https://docs.toggl.com/toggl-prices-are-changing-from-february-1-2027",
+        "https://docs.toggl.com/set-up-your-new-toggl-importing-from-track-live-sync",
+        "https://docs.toggl.com/admin-guide-switching-to-toggl-from-toggl-track"
       ],
       "github_stars": null,
       "latest_release": null,
