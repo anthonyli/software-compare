@@ -1387,6 +1387,691 @@
         "https://freefilesync.org/manual.php?topic=realtimesync"
       ],
       "collected_at": "2026-11-15"
+    },
+    {
+      "id": "icloud-drive",
+      "name": "iCloud Drive",
+      "official_url": "https://support.apple.com/guide/icloud/mm19ef899373/icloud",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "macOS",
+        "iOS",
+        "iPadOS",
+        "Windows",
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "苹果原生云盘，跨 Apple 设备、Windows 和网页同步文件；iCloud+ 空间与照片、备份共享，非独立云盘容量。",
+      "price_summary": "共享免费 5 GB；中国大陆 50 GB ¥6/月、200 GB ¥21/月、2 TB ¥68/月、6 TB ¥198/月、12 TB ¥398/月；美国 US$0.99/2.99/9.99/29.99/59.99 每月。",
+      "free_tier_limits": "免费 5 GB 与 iCloud 照片、设备备份等共用，并非只给云盘。日本上述容量 JPY180/540/1800/5500/11000 每月；地区按 Apple 账户，部分美国州另税；中国大陆服务由云上贵州运营，适用其条款。默认 iCloud Drive 标准保护为传输和服务器加密，非端到端；可选高级数据保护（ADP）把 Drive 纳入端到端，需符合设备/账户/地区要求、个人恢复方式，Apple 无法代为恢复端到端数据。英国新用户不可启用 ADP；中国大陆有官方中文步骤和运营说明，但不据此保证每个账户可启用。共享文件夹只有所有参与者启用 ADP 才保持端到端，任何拥有链接的用户与 iWork 协作不支持；部分元数据仍标准保护。ADP 默认关闭网页访问，可由可信设备临时批准。删除会同步各设备，最近删除 30 天内或本机废纸篓可恢复（永久删除不可恢复）；不把应用自身历史版本等同普遍文件版本系统。Windows 可固定下载；Mac、iOS、Web 能力不同，无官方 Android/Linux 完整同步客户端。没有测试购买、账户或安全设置。",
+      "prices": [
+        {
+          "plan": "Free shared 5 GB",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "照片、备份和 Drive 共用。"
+        },
+        {
+          "plan": "China mainland 50 GB",
+          "price": "6",
+          "currency": "CNY",
+          "period": "month",
+          "note": "中国大陆账户定价。"
+        },
+        {
+          "plan": "China mainland 200 GB",
+          "price": "21",
+          "currency": "CNY",
+          "period": "month",
+          "note": "中国大陆账户定价。"
+        },
+        {
+          "plan": "China mainland 2 TB",
+          "price": "68",
+          "currency": "CNY",
+          "period": "month",
+          "note": "中国大陆账户定价。"
+        },
+        {
+          "plan": "China mainland 6 TB",
+          "price": "198",
+          "currency": "CNY",
+          "period": "month",
+          "note": "中国大陆账户定价。"
+        },
+        {
+          "plan": "China mainland 12 TB",
+          "price": "398",
+          "currency": "CNY",
+          "period": "month",
+          "note": "中国大陆账户定价。"
+        },
+        {
+          "plan": "Japan 50 GB",
+          "price": "180",
+          "currency": "JPY",
+          "period": "month",
+          "note": "日本账户定价。"
+        },
+        {
+          "plan": "Japan 200 GB",
+          "price": "540",
+          "currency": "JPY",
+          "period": "month",
+          "note": "日本账户定价。"
+        },
+        {
+          "plan": "Japan 2 TB",
+          "price": "1800",
+          "currency": "JPY",
+          "period": "month",
+          "note": "日本账户定价。"
+        },
+        {
+          "plan": "US 50 GB",
+          "price": "0.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "美国账户，部分州另税。"
+        },
+        {
+          "plan": "Japan 6 TB",
+          "price": "5500",
+          "currency": "JPY",
+          "period": "month",
+          "note": "按 Apple 账户对应地区计价。"
+        },
+        {
+          "plan": "Japan 12 TB",
+          "price": "11000",
+          "currency": "JPY",
+          "period": "month",
+          "note": "按 Apple 账户对应地区计价。"
+        },
+        {
+          "plan": "US 200 GB",
+          "price": "2.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "按 Apple 账户对应地区计价。"
+        },
+        {
+          "plan": "US 2 TB",
+          "price": "9.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "按 Apple 账户对应地区计价。"
+        },
+        {
+          "plan": "US 6 TB",
+          "price": "29.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "按 Apple 账户对应地区计价。"
+        },
+        {
+          "plan": "US 12 TB",
+          "price": "59.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "按 Apple 账户对应地区计价。"
+        }
+      ],
+      "features": {
+        "realtime": {
+          "value": "yes",
+          "note": "文件新增、重命名、删除自动同步。"
+        },
+        "selective": {
+          "value": "partial",
+          "note": "固定下载/优化空间，非任意目录选择规则。"
+        },
+        "p2p_lan": {
+          "value": "no",
+          "note": "云服务同步，不是设备直连。"
+        },
+        "e2e_encrypt": {
+          "value": "partial",
+          "note": "ADP 可选且受账户/地区与共享边界限制。"
+        },
+        "versions": {
+          "value": "partial",
+          "note": "最近删除 30 天，应用版本不等同通用历史。"
+        },
+        "conflict": {
+          "value": "unknown",
+          "note": "未核实跨应用通用冲突策略。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "Apple/地区运营方托管。"
+        },
+        "mobile": {
+          "value": "yes",
+          "note": "iPhone/iPad 系统文件；Android 无正式完整同步。"
+        },
+        "share_link": {
+          "value": "yes",
+          "note": "共享权限及链接；公开链接不受 ADP。"
+        },
+        "block_level": {
+          "value": "unknown",
+          "note": "校验和或去重不等同块级增量实证。"
+        },
+        "ignore_rules": {
+          "value": "unknown",
+          "note": "未核实通用忽略规则。"
+        }
+      },
+      "sources": [
+        "https://support.apple.com/en-us/108047",
+        "https://support.apple.com/zh-cn/108047",
+        "https://support.apple.com/ja-jp/108047",
+        "https://support.apple.com/zh-cn/111754",
+        "https://support.apple.com/zh-cn/102651",
+        "https://support.apple.com/zh-cn/108756",
+        "https://support.apple.com/en-euro/122234",
+        "https://support.apple.com/zh-cn/102630",
+        "https://support.apple.com/en-gb/guide/icloud/mm19ef899373/icloud",
+        "https://support.apple.com/guide/icloud-windows/keep-files-downloaded-icw8531ad6b7/icloud"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "pcloud",
+      "name": "pCloud",
+      "official_url": "https://www.pcloud.com/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "iOS",
+        "Android",
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "瑞士云存储，虚拟云盘与双向同步分开；提供按月、按年和定义有限的买断，独立 Crypto 文件夹加密。",
+      "price_summary": "免费注册 2 GB，可解锁最高 10 GB；500 GB US$4.99/月或 $49.99/年，2 TB $9.99/月或 $99.99/年，买断页面另列折扣价。",
+      "free_tier_limits": "免费初始 2 GB，通过新手任务和邀请等最多 10 GB，公共分享流量 50 GB/月，免费账户 30 天未验证邮箱会安排删除。500 GB、2 TB、10 TB 月付 US$4.99/9.99/29.99，年付 $49.99/99.99/299.99；本次美国标价买断展示 $219/499/1499（页面对照 $279/709/2799），活动/地区会变。买断定义为 99 年或持有人寿命较短者，不是永久服务保证。付费空间替代免费额度；分享流量每月为容量两倍。个人 Crypto 独立付费 $4.99/月、$49.99/年或本次买断 $150（对照 $229），仅 Crypto 文件夹采用客户端零知识端到端，普通同步不是全部 E2EE。最新版帮助中心 Trash/Revisions/Rewind 免费 30 天、付费 60 天，EFH 365 天仅从启用起，无法恢复永久删除及 Crypto 删除；定价宣传页仍泛称 30 天，以细项帮助文档为准。虚拟盘按需、Sync 选本机与云端文件夹；官方说明同步文件更新仅上传变化，不保证具体块大小或 Crypto 支持相同路径。冲突副本和排除列表存在，活动数据库/系统文件需谨慎。",
+      "prices": [
+        {
+          "plan": "Basic",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "初始 2 GB；最多解锁 10 GB。"
+        },
+        {
+          "plan": "500 GB",
+          "price": "4.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "500 GB。"
+        },
+        {
+          "plan": "500 GB annual",
+          "price": "49.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付总价。"
+        },
+        {
+          "plan": "2 TB",
+          "price": "9.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "2 TB。"
+        },
+        {
+          "plan": "2 TB annual",
+          "price": "99.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付总价。"
+        },
+        {
+          "plan": "10 TB annual",
+          "price": "299.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "月付 US$29.99。"
+        },
+        {
+          "plan": "500 GB Lifetime",
+          "price": "219",
+          "currency": "USD",
+          "period": null,
+          "note": "页面显示优惠，参考 $279，一次支付。"
+        },
+        {
+          "plan": "2 TB Lifetime",
+          "price": "499",
+          "currency": "USD",
+          "period": null,
+          "note": "页面显示优惠，参考 $709，一次支付。"
+        },
+        {
+          "plan": "10 TB Lifetime",
+          "price": "1499",
+          "currency": "USD",
+          "period": null,
+          "note": "页面显示优惠，参考 $2799，一次支付。"
+        },
+        {
+          "plan": "Encryption",
+          "price": "4.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "独立加密附加服务。"
+        },
+        {
+          "plan": "Encryption annual",
+          "price": "49.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "独立年付。"
+        },
+        {
+          "plan": "Encryption Lifetime",
+          "price": "150",
+          "currency": "USD",
+          "period": null,
+          "note": "页面展示优惠价，参考 $229。"
+        },
+        {
+          "plan": "10 TB",
+          "price": "29.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "常规月价。"
+        }
+      ],
+      "features": {
+        "realtime": {
+          "value": "yes",
+          "note": "本机与云端 Sync 自动双向。"
+        },
+        "selective": {
+          "value": "yes",
+          "note": "选择本机/云端目录，虚拟盘按需。"
+        },
+        "p2p_lan": {
+          "value": "no",
+          "note": "托管云存储，非 P2P/LAN 同步。"
+        },
+        "e2e_encrypt": {
+          "value": "paid",
+          "note": "个人 Crypto 文件夹独立付费，不覆盖普通云盘。"
+        },
+        "versions": {
+          "value": "yes",
+          "note": "细项帮助页免费 30 天/付费 60 天，EFH 365 天不追溯。"
+        },
+        "conflict": {
+          "value": "yes",
+          "note": "同时修改产生冲突副本。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "托管服务。"
+        },
+        "mobile": {
+          "value": "yes",
+          "note": "iOS 和 Android。"
+        },
+        "share_link": {
+          "value": "yes",
+          "note": "免费公共分享流量 50 GB/月，付费随容量。"
+        },
+        "block_level": {
+          "value": "partial",
+          "note": "同步只上传变化，块大小未核实。"
+        },
+        "ignore_rules": {
+          "value": "yes",
+          "note": "Drive Exclusions 排除文件/目录。"
+        }
+      },
+      "sources": [
+        "https://www.pcloud.com/cloud-storage-pricing-plans?period=lifetime",
+        "https://www.pcloud.com/encrypted-cloud-storage",
+        "https://help.pcloud.com/article/plan-details",
+        "https://help.pcloud.com/article/subscriptions-types-management",
+        "https://help.pcloud.com/article/file-recovery-and-history",
+        "https://help.pcloud.com/article/pcloud-drive-vs-pcloud-sync",
+        "https://help.pcloud.com/article/uploading-downloading-organizing",
+        "https://help.pcloud.com/article/pcloud-drive-settings-overview",
+        "https://help.pcloud.com/article/files-not-recommended-for-sync-backup-or-uploads",
+        "https://help.pcloud.com/article/managing-account-settings"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "koofr",
+      "name": "Koofr",
+      "official_url": "https://koofr.eu/",
+      "github_url": null,
+      "license": "云服务专有；Koofr Vault 客户端 MIT",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "iOS",
+        "Android",
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "欧盟托管云盘与多网盘连接，普通双向同步及独立客户端加密 Vault；可自建 Vault 界面不等于自建整个云盘。",
+      "price_summary": "10 GB 免费；附加 10/25/100/250/500 GB 与 1 TB 年付 €6/12/24/48/84/120（页面按月折算），另含原免费 10 GB。",
+      "free_tier_limits": "免费 10 GB，无卡；1 个 Vault Safe Box，免费共享最多 10 个用户、10 个公开链接（14 天）、10 个接收链接、50 GB/日公开传输、删除文件 7 天。付费仅支持年付，页面月折算，含 22% VAT 的展示价按地区税率变化；追加容量另加 10 GB 免费空间，与已连接外部盘不合并计费。Briefcase 3、Suitcase 5、Crate 10 个 Safe Box，付费删除文件保留 30 天，公开传输限额分别 200 GB/1 TB/4 TB 每日。文件历史最多 5 个旧版本，免费 120 天、付费 2 年，超过 5 GB 的文件不参与版本管理；删除文件保留不是版本保留。Vault 客户端 MIT，独立浏览器界面或 rclone，官方普通桌面同步 App 不支持 Vault，非全部普通云盘端到端。支持自定义双向目录与 .syncignore；规则不会删除已同步文件，不同步某些链接、系统/锁定文件。可选 Local folders 需源计算机在线，非自动 P2P。冲突及块级传输未核实；无账号登录测试。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "10 GB。"
+        },
+        {
+          "plan": "Briefcase S +10 GB",
+          "price": "6",
+          "currency": "EUR",
+          "period": "year",
+          "note": "€0.50/月折合，额外 10 GB。"
+        },
+        {
+          "plan": "Briefcase M +25 GB",
+          "price": "12",
+          "currency": "EUR",
+          "period": "year",
+          "note": "€1/月折合。"
+        },
+        {
+          "plan": "Briefcase L +100 GB",
+          "price": "24",
+          "currency": "EUR",
+          "period": "year",
+          "note": "€2/月折合。"
+        },
+        {
+          "plan": "Suitcase +250 GB",
+          "price": "48",
+          "currency": "EUR",
+          "period": "year",
+          "note": "€4/月折合。"
+        },
+        {
+          "plan": "Suitcase +500 GB",
+          "price": "84",
+          "currency": "EUR",
+          "period": "year",
+          "note": "€7/月折合。"
+        },
+        {
+          "plan": "Suitcase +1 TB",
+          "price": "120",
+          "currency": "EUR",
+          "period": "year",
+          "note": "€10/月折合。"
+        },
+        {
+          "plan": "Crate +2.5 TB",
+          "price": "240",
+          "currency": "EUR",
+          "period": "year",
+          "note": "€20/月折合。"
+        },
+        {
+          "plan": "Crate +5 TB",
+          "price": "420",
+          "currency": "EUR",
+          "period": "year",
+          "note": "€35/月折合。"
+        }
+      ],
+      "features": {
+        "realtime": {
+          "value": "yes",
+          "note": "桌面多设备目录自动双向同步。"
+        },
+        "selective": {
+          "value": "yes",
+          "note": "自选同步目录，可通过规则筛选。"
+        },
+        "p2p_lan": {
+          "value": "partial",
+          "note": "付费 Local folders 需计算机在线，非普通 P2P。"
+        },
+        "e2e_encrypt": {
+          "value": "partial",
+          "note": "独立 Vault 客户端加密，普通桌面同步不支持。"
+        },
+        "versions": {
+          "value": "yes",
+          "note": "≤5 个旧版本，免费 120 天/付费 2 年，>5 GB 不版本化。"
+        },
+        "conflict": {
+          "value": "unknown",
+          "note": "未核实通用冲突策略。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "Vault 界面可本地部署但云端仍依赖 Koofr。"
+        },
+        "mobile": {
+          "value": "yes",
+          "note": "Android、iOS。"
+        },
+        "share_link": {
+          "value": "yes",
+          "note": "免费 10 个 14 天公开链接，付费更多。"
+        },
+        "block_level": {
+          "value": "unknown",
+          "note": "未核实块级增量。"
+        },
+        "ignore_rules": {
+          "value": "yes",
+          "note": ".syncignore 每个同步根目录独立。"
+        }
+      },
+      "sources": [
+        "https://koofr.eu/",
+        "https://koofr.eu/pricing/",
+        "https://koofr.eu/tos/",
+        "https://github.com/koofr/vault",
+        "https://koofr.eu/help/koofr-vault/can-i-use-koofr-vault-in-the-koofr-desktop-application/",
+        "https://koofr.eu/help/create-upload-and-rename-files/how-many-past-versions-of-the-files-are-stored-in-koofr/",
+        "https://koofr.eu/help/linking-koofr-with-desktops/how-do-i-exclude-files-from-sync/",
+        "https://koofr.eu/help/linking-koofr-with-desktops/how-to-create-new-syncs-to-koofr/",
+        "https://koofr.eu/blog/posts/what-does-koofr-offer-besides-cloud-storage-space"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "filen",
+      "name": "Filen",
+      "official_url": "https://filen.io/",
+      "github_url": null,
+      "license": "客户端 AGPL-3.0；云服务非自建开源",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "iOS",
+        "Android",
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "端到端加密云盘，支持桌面目录同步、五种同步模式与跨平台客户端；Web 4.0 新版与桌面独立发布。",
+      "price_summary": "符合条件的新账户 10 GB 免费；100 GiB 年付 €11.99、200 GiB €1.99/月或 €19.99/年、500 GiB €3.99/月或 €39.99/年、2 TiB €8.99/月或 €89.99/年。",
+      "free_tier_limits": "2026-02/03 官方确认新注册 IP 分类一次，符合正常消费网络者获得 10 GB；被判为 VPN/代理等匿名化网络仍可注册但需付费使用且不能获推荐奖励，现有账户不重查。免费 3 个月未登录、历史买断 3 年未登录可能删除数据；不等于无期限备份。2026 黑五 11/27–12/3 的首期优惠不是现价，官网公告常规年付 100/200/500 GiB、2/10 TiB €11.99/19.99/39.99/89.99/399.99，月付 200/500 GiB、2/10 TiB €1.99/3.99/8.99/39.99；可叠加独立账期。新买断已停止且不再恢复，旧买断有效但有不活跃要求。文件及目录客户端加密；官方客户端/SDK 开源，服务端不等于可自建；客户端本机 WebDAV/S3 接口也不是自建云端服务。桌面文档支持五种模式，双向会传播删除，Backup 模式不传播相应方向删除；本机垃圾桶与排除隐藏文件。2026-12-06 Web 4.0 正式上线，新增客户端本地编辑、可选本地 AI、名称冲突处理及分享预览；新桌面引擎另行公告，不将 Web 或 GitHub main 内容当作稳定桌面功能。块级增量未获核实，分块加密不等于只传变更块。无账号或真实传输测试。",
+      "prices": [
+        {
+          "plan": "Eligible Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "符合注册网络条件 10 GB。"
+        },
+        {
+          "plan": "Starter 100 GiB",
+          "price": "11.99",
+          "currency": "EUR",
+          "period": "year",
+          "note": "仅年度方案。"
+        },
+        {
+          "plan": "Pro I 200 GiB",
+          "price": "1.99",
+          "currency": "EUR",
+          "period": "month",
+          "note": "常规月价。"
+        },
+        {
+          "plan": "Pro I annual",
+          "price": "19.99",
+          "currency": "EUR",
+          "period": "year",
+          "note": "常规年价。"
+        },
+        {
+          "plan": "Pro II 500 GiB",
+          "price": "3.99",
+          "currency": "EUR",
+          "period": "month",
+          "note": "常规月价。"
+        },
+        {
+          "plan": "Pro II annual",
+          "price": "39.99",
+          "currency": "EUR",
+          "period": "year",
+          "note": "常规年价。"
+        },
+        {
+          "plan": "Pro III 2 TiB",
+          "price": "8.99",
+          "currency": "EUR",
+          "period": "month",
+          "note": "常规月价。"
+        },
+        {
+          "plan": "Pro III annual",
+          "price": "89.99",
+          "currency": "EUR",
+          "period": "year",
+          "note": "常规年价。"
+        },
+        {
+          "plan": "Pro X 10 TiB",
+          "price": "39.99",
+          "currency": "EUR",
+          "period": "month",
+          "note": "常规月价。"
+        },
+        {
+          "plan": "Pro X annual",
+          "price": "399.99",
+          "currency": "EUR",
+          "period": "year",
+          "note": "常规年价。"
+        }
+      ],
+      "features": {
+        "realtime": {
+          "value": "yes",
+          "note": "桌面五种同步模式。"
+        },
+        "selective": {
+          "value": "yes",
+          "note": "选择本机及远程目录，可暂停。"
+        },
+        "p2p_lan": {
+          "value": "no",
+          "note": "云端服务非 P2P。"
+        },
+        "e2e_encrypt": {
+          "value": "yes",
+          "note": "客户端加密文件和目录数据。"
+        },
+        "versions": {
+          "value": "yes",
+          "note": "支持还原旧版本，具体时长未核实。"
+        },
+        "conflict": {
+          "value": "partial",
+          "note": "Web 4.0 名称冲突；不外推新桌面引擎。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "客户端开源/本机 S3 WebDAV 不等同自建服务。"
+        },
+        "mobile": {
+          "value": "yes",
+          "note": "iOS/Android 客户端。"
+        },
+        "share_link": {
+          "value": "yes",
+          "note": "公开链接与私有共享，Web 4.0 扩展预览。"
+        },
+        "block_level": {
+          "value": "unknown",
+          "note": "分块加密不等于增量传输。"
+        },
+        "ignore_rules": {
+          "value": "partial",
+          "note": "桌面排除 dotfiles，CLI 可配 ignore。"
+        }
+      },
+      "sources": [
+        "https://filen.io/pricing",
+        "https://filen.io/hub/the-black-friday-sale-2026-is-live/",
+        "https://filen.io/hub/an-update-on-free-account-creation/",
+        "https://filen.io/hub/status-update-february-march-2026/",
+        "https://filen.io/hub/filen-web-app-4-0-is-now-available/",
+        "https://filen.io/hub/filen-web-app-4-0-whats-changed/",
+        "https://docs.filen.io/docs/web/facts/",
+        "https://docs.filen.io/docs/desktop/setup/",
+        "https://docs.filen.io/docs/cli/syncing/",
+        "https://docs.filen.io/docs/api/guides/files/",
+        "https://github.com/FilenCloudDienste/filen-desktop",
+        "https://github.com/FilenCloudDienste/filen-ts",
+        "https://github.com/FilenCloudDienste/filen-web"
+      ],
+      "github_stars": null,
+      "latest_release": "Web 4.0",
+      "latest_release_date": "2026-12-06",
+      "latest_release_date_note": "厂商 Web 正式发布日；不等同不同桌面和移动客户端版本。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
     }
   ]
 }
