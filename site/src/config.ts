@@ -42,12 +42,12 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "security",
     name: "安全隐私",
-    slugs: ["antivirus-security", "application-firewalls", "password-managers", "authenticators", "vpn-clients"],
+    slugs: ["antivirus-security", "application-firewalls", "identity-platforms", "password-managers", "authenticators", "vpn-clients"],
   },
   {
     id: "dev",
     name: "开发工具",
-    slugs: ["code-editors", "code-formatters-linters", "documentation-site-generators", "git-clients", "git-code-hosting", "git-hook-managers", "remote-desktop", "ssh-clients", "database-clients", "api-clients", "agent-browser-tools", "agent-execution-sandboxes", "managed-code-sandboxes", "agent-code-intelligence", "multi-repo-code-search", "mcp-testing-tools", "api-mocking-tools", "api-spec-quality", "performance-test-tools", "mobile-development-ides", "mobile-frameworks", "localization-management", "mobile-app-ui-testing", "cli-task-runners", "cli-frameworks", "tui-frameworks", "terminal-emulators", "shell-prompt-tools", "terminal-multiplexers", "shell-history-tools", "cli-file-search", "cli-directory-jump", "cli-file-viewers", "cli-structured-data", "cli-diff-tools", "desktop-virtual-machines", "website-to-desktop", "local-container-environments", "container-management", "kubernetes-clients", "ci-cd-platforms", "github-actions-workflow-tools", "feature-flag-platforms", "kubernetes-gitops", "oci-container-registries", "package-artifact-repositories", "dependency-update-automation", "software-vulnerability-scanners", "application-secrets-management", "diagrams-as-code", "workflow-automation", "vector-databases", "llm-serving-runtimes", "api-gateways"],
+    slugs: ["code-editors", "code-formatters-linters", "documentation-site-generators", "git-clients", "git-code-hosting", "git-hook-managers", "remote-desktop", "ssh-clients", "database-clients", "api-clients", "agent-browser-tools", "agent-execution-sandboxes", "managed-code-sandboxes", "agent-code-intelligence", "multi-repo-code-search", "mcp-testing-tools", "api-mocking-tools", "api-spec-quality", "performance-test-tools", "mobile-development-ides", "mobile-frameworks", "localization-management", "mobile-app-ui-testing", "cli-task-runners", "cli-frameworks", "tui-frameworks", "terminal-emulators", "shell-prompt-tools", "terminal-multiplexers", "shell-history-tools", "cli-file-search", "cli-directory-jump", "cli-file-viewers", "cli-structured-data", "cli-diff-tools", "desktop-virtual-machines", "website-to-desktop", "local-container-environments", "container-management", "kubernetes-clients", "ci-cd-platforms", "github-actions-workflow-tools", "feature-flag-platforms", "kubernetes-gitops", "oci-container-registries", "package-artifact-repositories", "dependency-update-automation", "software-vulnerability-scanners", "application-secrets-management", "diagrams-as-code", "workflow-automation", "vector-databases", "llm-serving-runtimes", "api-gateways", "api-documentation-tools"],
   },
 ];
 
@@ -77,6 +77,8 @@ export const categoryMonograms: Record<string, string> = {
   "terminal-emulators": "窗",
   "desktop-virtual-machines": "虚",
   "local-container-environments": "容",
+  "api-documentation-tools": "文",
+  "identity-platforms": "鉴",
   "api-gateways": "关",
   "application-firewalls": "网",
   "llm-serving-runtimes": "推",
@@ -238,6 +240,8 @@ export const categoryTints: Record<string, string> = {
   "terminal-emulators": "#EEEAF7",
   "desktop-virtual-machines": "#E7EFF2",
   "local-container-environments": "#E5EFF5",
+  "api-documentation-tools": "#E5EFF4",
+  "identity-platforms": "#E9EDF6",
   "api-gateways": "#E6EFF2",
   "application-firewalls": "#FDEBE9",
   "llm-serving-runtimes": "#E9EEF7",

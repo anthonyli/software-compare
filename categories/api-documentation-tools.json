@@ -1,0 +1,628 @@
+{
+  "category_slug": "api-documentation-tools",
+  "category_name_zh": "API 文档与交互式参考",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较从 OpenAPI 等描述生成可读 API 文档与交互式参考的工具，不是 API 调试客户端或规范校验工具。在线 Try 会实际访问配置的 API；公共示例、真实密钥、CORS/代理和授权要区分。文档中展示 MCP 规范、把 API 暴露成可调用工具、文档检索 MCP 以及托管 MCP 是不同能力；免费开源渲染不等于免费云发布。未运行任何真实 API/外部 AI 请求。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "免费自建渲染"
+    },
+    {
+      "key": "openapi31",
+      "label": "OpenAPI 3.1"
+    },
+    {
+      "key": "try_request",
+      "label": "在线请求体验"
+    },
+    {
+      "key": "multi_spec",
+      "label": "其他规范渲染"
+    },
+    {
+      "key": "guides",
+      "label": "指南 / 文档门户"
+    },
+    {
+      "key": "theme",
+      "label": "主题与品牌"
+    },
+    {
+      "key": "search",
+      "label": "文档内搜索"
+    },
+    {
+      "key": "git_versions",
+      "label": "Git 同步 / 版本站"
+    },
+    {
+      "key": "mcp",
+      "label": "MCP 导出 / 服务"
+    },
+    {
+      "key": "free_hosting",
+      "label": "免费发布托管"
+    }
+  ],
+  "products": [
+    {
+      "id": "swagger-ui",
+      "name": "Swagger UI",
+      "official_url": "https://swagger.io/open-source/swagger-ui/",
+      "github_url": "https://github.com/swagger-api/swagger-ui",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "经典开源 OpenAPI 交互式参考渲染器，适合直接嵌入应用文档。",
+      "price_summary": "Apache-2.0 免费自建。Swagger Studio/Portal 商业平台另计。",
+      "free_tier_limits": "稳定 v5.36.0；Swagger 2.0 / OAS 3.x 渲染和 Try it out；新 OAS 3.2 特性依版本逐项确认，不能笼统宣称全部支持。可部署静态资源或 Docker 自建；Try it out 会调用已配置的 API，鉴权及跨域由 API 和浏览器策略决定。Swagger UI 本体免费、不是 Swagger Studio 设计协作或 Swagger Portal 托管服务。同样不能把 Swagger Studio MCP 或商业门户功能算成 Swagger UI。",
+      "prices": [
+        {
+          "plan": "免费自建渲染",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "渲染组件免费，服务器/外部 API 成本另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "静态 HTML/JS 或 Docker。"
+        },
+        "openapi31": {
+          "value": "yes",
+          "note": "OpenAPI 3.1；3.2 细节依版本。"
+        },
+        "try_request": {
+          "value": "yes",
+          "note": "Try it out。"
+        },
+        "multi_spec": {
+          "value": "no",
+          "note": "不把非 OpenAPI/Swagger 规范当支持。"
+        },
+        "guides": {
+          "value": "partial",
+          "note": "参考文档嵌入，不是完整协作门户。"
+        },
+        "theme": {
+          "value": "yes",
+          "note": "CSS、配置与扩展。"
+        },
+        "search": {
+          "value": "partial",
+          "note": "操作过滤/查找，不等于跨站搜索。"
+        },
+        "git_versions": {
+          "value": "partial",
+          "note": "可自行版本化静态文件；内建 Git 同步未核实。"
+        },
+        "mcp": {
+          "value": "no",
+          "note": "UI 本体不是 MCP 工具服务。"
+        },
+        "free_hosting": {
+          "value": "no",
+          "note": "开源资源免费，自备主机。"
+        }
+      },
+      "sources": [
+        "https://github.com/swagger-api/swagger-ui",
+        "https://github.com/swagger-api/swagger-ui/releases/tag/v5.36.0",
+        "https://swagger.io/open-source/swagger-ui/",
+        "https://swagger.io/open-source/swagger-ui/download/",
+        "https://swagger.io/docs/open-source-tools/swagger-ui/usage/version-detection/"
+      ],
+      "github_stars": null,
+      "latest_release": "v5.36.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方最新 GitHub 稳定标签，发布日期未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "redoc-ce",
+      "name": "Redoc CE",
+      "official_url": "https://redocly.com/docs/redoc",
+      "github_url": "https://github.com/Redocly/redoc",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "summary": "多规范开源 API 文档渲染器，三栏或堆叠布局，适合公开、可离线生成的参考文档。",
+      "price_summary": "CE 免费；Redocly Pro US$2,988/年、Scale US$8,748/年，Enterprise 询价。",
+      "free_tier_limits": "npm 官方 registry redoc 3.4.2，GitHub Latest redoc@3.4.1，两个发布渠道独立。CE 3.x 同一渲染器可展示 OpenAPI、AsyncAPI、GraphQL、gRPC 与 x-mcp 描述，支持搜索、深链、示例、静态 HTML；没有核实 CE 发送真实 API 请求的完整 Try-it，商业 Redocly 平台才明确提供交互请求、托管文档、Mock 与检索 MCP。CE 的 Open in Claude/ChatGPT 把规格片段或链接送入外部 AI，不能当作本地私密功能或 MCP 服务。Redocly Pro 年付 US$2,988（US$249/月折合）含 3 项目、无限席位（仍受合理构建/托管限制），30 天试用无需卡；Scale US$8,748/年含 10 项目与 SSO；额外项目 US$390/年。",
+      "prices": [
+        {
+          "plan": "免费自建渲染",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "渲染组件免费，服务器/外部 API 成本另计。"
+        },
+        {
+          "plan": "Redocly Pro",
+          "price": "2988",
+          "currency": "USD",
+          "period": "year",
+          "note": "3 项目，US$249/月按年。"
+        },
+        {
+          "plan": "Redocly Scale",
+          "price": "8748",
+          "currency": "USD",
+          "period": "year",
+          "note": "10 项目，US$729/月按年。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "企业支持和托管方案报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "MIT CE、CLI 静态 HTML。"
+        },
+        "openapi31": {
+          "value": "yes",
+          "note": "OpenAPI 3.x。"
+        },
+        "try_request": {
+          "value": "partial",
+          "note": "CE 真实请求未核实；商业平台明确提供。"
+        },
+        "multi_spec": {
+          "value": "yes",
+          "note": "CE AsyncAPI、GraphQL、gRPC、x-mcp 描述。"
+        },
+        "guides": {
+          "value": "partial",
+          "note": "CE Markdown 描述；完整门户为平台。"
+        },
+        "theme": {
+          "value": "yes",
+          "note": "CSS 变量和亮暗布局。"
+        },
+        "search": {
+          "value": "yes",
+          "note": "操作、schema 与描述的内置搜索。"
+        },
+        "git_versions": {
+          "value": "paid",
+          "note": "托管 Git 预览/多产品版本由商业平台提供。"
+        },
+        "mcp": {
+          "value": "partial",
+          "note": "CE 展示 x-mcp；商业文档检索 MCP。"
+        },
+        "free_hosting": {
+          "value": "no",
+          "note": "商业平台仅限时试用；CE 自建免费。"
+        }
+      },
+      "sources": [
+        "https://github.com/Redocly/redoc",
+        "https://github.com/Redocly/redoc/releases/tag/redoc@3.4.1",
+        "https://registry.npmjs.org/redoc/latest",
+        "https://redocly.com/docs/redoc",
+        "https://redocly.com/docs/redoc/supported-specifications",
+        "https://redocly.com/pricing"
+      ],
+      "github_stars": null,
+      "latest_release": "redoc@3.4.1",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub 最新标签；npm 组件最新版 3.4.2 独立核对。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "scalar-api-reference",
+      "name": "Scalar API Reference",
+      "official_url": "https://scalar.com/solutions/openapi-documentation",
+      "github_url": "https://github.com/scalar/scalar",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "summary": "MIT 开源 API 参考渲染器与配套 API Client，可嵌入框架；Scalar Docs 云发布、SDK/MCP 服务属于不同方案。",
+      "price_summary": "渲染器免费；云 Free 编辑试用后发布需付费，Pro US$150/月或 US$1,500/年，Business US$6,000/年。",
+      "free_tier_limits": "npm @scalar/api-reference 1.89.0，GitHub latest 为 monorepo release-2026-12-16-5031386；API client 与 renderer MIT。当前官方 pricing canonical 说明：新团队 7 日 Pro 限制试用含 Docs 发布，试用结束后 Docs 发布需付费，不能把旧营销文案“免费托管”当永久发布许可。Free 3 APIs、1 SDK（25 endpoints）、1 editor、50 Agent credits，无需信用卡；Pro US$150/月或 US$1,500/年、15 APIs/100 endpoints/5 editors/500 credits；Business US$600/月或 US$6,000/年、25 APIs/250 endpoints/10 editors/2000 credits。额外 SDK 按语言×API 计费，100 endpoints 内 US$150/月/个、101–250 US$600/月/个；1 credit 可覆盖 200 MCP calls 或 2 Docs chat 消息（非不限量）。Hosted MCP 属 Pro+，调用真实 API 与 auth/cors 风险另管。",
+      "prices": [
+        {
+          "plan": "免费自建渲染",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "渲染组件免费，服务器/外部 API 成本另计。"
+        },
+        {
+          "plan": "Cloud Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "7 日 Pro 限制试用后发布需付费。"
+        },
+        {
+          "plan": "Pro",
+          "price": "150",
+          "currency": "USD",
+          "period": "month",
+          "note": "月付。"
+        },
+        {
+          "plan": "Pro",
+          "price": "1500",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付总额。"
+        },
+        {
+          "plan": "Business",
+          "price": "6000",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付总额。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "MIT renderer 免费嵌入。"
+        },
+        "openapi31": {
+          "value": "yes",
+          "note": "OpenAPI 3.x。"
+        },
+        "try_request": {
+          "value": "yes",
+          "note": "Test Request 打开 API Client。"
+        },
+        "multi_spec": {
+          "value": "partial",
+          "note": "OpenAPI 与 JSON Schema；其它规范完整渲染未核实。"
+        },
+        "guides": {
+          "value": "paid",
+          "note": "完整 Docs Markdown/MDX 和门户为商业档。"
+        },
+        "theme": {
+          "value": "yes",
+          "note": "开源 renderer 主题；云自定义品牌依档。"
+        },
+        "search": {
+          "value": "yes",
+          "note": "参考内搜索。"
+        },
+        "git_versions": {
+          "value": "paid",
+          "note": "云 Git Sync / version deploys Pro+。"
+        },
+        "mcp": {
+          "value": "paid",
+          "note": "官方托管 MCP Pro+，开源 renderer 不等于服务。"
+        },
+        "free_hosting": {
+          "value": "no",
+          "note": "7 日试用后发布 Docs 需要付费。"
+        }
+      },
+      "sources": [
+        "https://github.com/scalar/scalar",
+        "https://github.com/scalar/scalar/releases/tag/release-2026-12-16-5031386",
+        "https://registry.npmjs.org/@scalar%2fapi-reference/latest",
+        "https://scalar.com/pricing",
+        "https://scalar.com/products/docs",
+        "https://scalar.com/solutions/openapi-documentation",
+        "https://scalar.com/products/api-client",
+        "https://scalar.com/brand"
+      ],
+      "github_stars": null,
+      "latest_release": "release-2026-12-16-5031386",
+      "latest_release_date": null,
+      "latest_release_date_note": "monorepo GitHub 标签；npm API Reference 1.89.0 独立核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "stoplight-elements",
+      "name": "Stoplight Elements",
+      "official_url": "https://github.com/stoplightio/elements",
+      "github_url": "https://github.com/stoplightio/elements",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "summary": "基于 OpenAPI 与 Markdown 的开源 React/Web Components，支持嵌入参考文档和交互操作。",
+      "price_summary": "Apache-2.0 Elements 自建免费；Stoplight 工作区独立 Free、Basic US$528/年起。",
+      "free_tier_limits": "npm @stoplight/elements 9.0.30；GitHub Latest v6.1.10 是仓库标签，不代表当前 npm 组件版本。支持 React 与 Web Components、OpenAPI 3.1/3.0/2.0 参考和 Try it；实际 API 请求需检查 CORS、授权。官方 README 有匿名分析说明，需要按部署政策检查关闭方式；不等价于默认完全离线。Stoplight SaaS 不等于开源组件，Free 工作区 1 人、1 项目；Basic US$44/月年付 US$528/年含 3 人，或 US$56/月，额外用户另计。Startup/Pro Team 另有私有项目、SSO 和治理。",
+      "prices": [
+        {
+          "plan": "免费自建渲染",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "渲染组件免费，服务器/外部 API 成本另计。"
+        },
+        {
+          "plan": "Stoplight Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "工作区 1 用户、1 项目。"
+        },
+        {
+          "plan": "Basic",
+          "price": "528",
+          "currency": "USD",
+          "period": "year",
+          "note": "3 用户，年付总额。"
+        },
+        {
+          "plan": "Basic",
+          "price": "56",
+          "currency": "USD",
+          "period": "month",
+          "note": "3 用户，月付。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 React/Web Components。"
+        },
+        "openapi31": {
+          "value": "yes",
+          "note": "OpenAPI 3.1 支持。"
+        },
+        "try_request": {
+          "value": "yes",
+          "note": "API Console / Try it。"
+        },
+        "multi_spec": {
+          "value": "no",
+          "note": "主要 OpenAPI 与 Markdown，不是多规范 API 渲染器。"
+        },
+        "guides": {
+          "value": "yes",
+          "note": "Markdown 与多个 API 的 Dev Portal 组件。"
+        },
+        "theme": {
+          "value": "yes",
+          "note": "组件布局/CSS 可定制。"
+        },
+        "search": {
+          "value": "partial",
+          "note": "组件内导航，完整跨项目搜索未核实。"
+        },
+        "git_versions": {
+          "value": "partial",
+          "note": "开源集成自行配置；SaaS 工作区 Git 同步按档。"
+        },
+        "mcp": {
+          "value": "unknown",
+          "note": "未核实 Elements 原生 MCP 服务。"
+        },
+        "free_hosting": {
+          "value": "partial",
+          "note": "Elements 自建免费；独立 SaaS 免费工作区有上限。"
+        }
+      },
+      "sources": [
+        "https://github.com/stoplightio/elements",
+        "https://github.com/stoplightio/elements/releases/tag/v6.1.10",
+        "https://registry.npmjs.org/@stoplight%2felements/latest",
+        "https://stoplight.io/pricing"
+      ],
+      "github_stars": null,
+      "latest_release": "v6.1.10",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub Latest 标签；npm Elements 9.0.30 独立核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "rapidoc",
+      "name": "RapiDoc",
+      "official_url": "https://rapidocui.com/",
+      "github_url": "https://github.com/rapi-doc/RapiDoc",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "轻量单 Web Component API 参考，配套 RapiDoc 家族另有 Portal、Mock、CLI、Arazzo 工作流与 MCP 导出。",
+      "price_summary": "MIT 开源、自建免费。",
+      "free_tier_limits": "官方 npm rapidoc 16.0.2；GitHub Latest @rapidoc/cli@2.2.0 是独立 CLI 包标签，并非组件版本；官网 docs 的 v15.1 标题也不是当前 npm 版本。RapiDoc 渲染 OAS 3.0/3.1/Swagger 2，Try 向配置的 API 请求、可用浏览器 mock；可选择 MCP 导出 ZIP，真正运行须自备运行时、API base URL、授权并审查 tools，不能把导出按钮当已托管服务。@rapidoc/portal、@rapidoc/mock、RapiFlow、@rapidoc/cli 是不同家族工具包，不能混作单一 Web Component 默认能力。",
+      "prices": [
+        {
+          "plan": "免费自建渲染",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "渲染组件免费，服务器/外部 API 成本另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "MIT Web Component。"
+        },
+        "openapi31": {
+          "value": "yes",
+          "note": "OpenAPI 3.0/3.1/Swagger 2。"
+        },
+        "try_request": {
+          "value": "yes",
+          "note": "Try、浏览器 mock。"
+        },
+        "multi_spec": {
+          "value": "partial",
+          "note": "Arazzo 工作流由 RapiFlow 独立组件。"
+        },
+        "guides": {
+          "value": "partial",
+          "note": "RapiDoc Portal 为独立家族包。"
+        },
+        "theme": {
+          "value": "yes",
+          "note": "主题、slot、颜色自定义。"
+        },
+        "search": {
+          "value": "yes",
+          "note": "参考搜索与操作定位。"
+        },
+        "git_versions": {
+          "value": "partial",
+          "note": "docs-as-code Portal/CLI 独立工具，自行接 CI。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "可选 MCP 导出 ZIP，自己部署/配置授权。"
+        },
+        "free_hosting": {
+          "value": "no",
+          "note": "软件免费自建，不保证官方免费托管。"
+        }
+      },
+      "sources": [
+        "https://github.com/rapi-doc/RapiDoc",
+        "https://github.com/rapi-doc/RapiDoc/releases/tag/@rapidoc/cli@2.2.0",
+        "https://registry.npmjs.org/rapidoc/latest",
+        "https://rapidocui.com/docs/",
+        "https://rapidocui.com/docs/rapidoc/mcp-export/",
+        "https://rapidocui.com/docs/mcp/",
+        "https://rapidocui.com/docs/cli/mcp/",
+        "https://github.com/rapi-doc/RapiDoc/blob/6c62e5948579486a16efe3f2654958fea97dc564/brand/README.md"
+      ],
+      "github_stars": null,
+      "latest_release": "@rapidoc/cli@2.2.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub 最新 CLI 标签；npm rapidoc 组件 16.0.2 独立核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "readme-api-docs",
+      "name": "ReadMe",
+      "official_url": "https://readme.com/",
+      "github_url": null,
+      "license": "商业专有",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "商业托管 API 文档与开发者门户，支持 OpenAPI、指南、Git 同步和文档搜索 MCP。",
+      "price_summary": "Starter 免费；Pro US$250/月按年 US$3,000/年，Enterprise 询价。",
+      "free_tier_limits": "Starter 含 1 项目、1 发布版本、1 管理员、7 天文档指标，支持自定义域、双向 Git sync、API Reference、MCP search/read、Ask AI 和 AI Writer 等，官方文章说明 100 AI credits/月；未核实无需绑卡及超额处理，不能称 AI 无限。Pro US$3,000/年，5 个管理员、额外 US$20/人、私有文档与协作/分支审查；延长 API logs 历史另计 US$100/月；接入 Metrics SDK 时用户请求日志会送 ReadMe。Hosted MCP server 以文档检索为主，不等价于直接操作真实 API 的工具；本体不是开源自建，开放 CLI 不代表平台开源。",
+      "prices": [
+        {
+          "plan": "Starter",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "1 项目、1 版本、1 管理员。"
+        },
+        {
+          "plan": "Pro",
+          "price": "3000",
+          "currency": "USD",
+          "period": "year",
+          "note": "US$250/月按年付费。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "企业支持和托管方案报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "no",
+          "note": "托管专有平台；CLI 开源不代表平台。"
+        },
+        "openapi31": {
+          "value": "yes",
+          "note": "OpenAPI 3.0/3.1。"
+        },
+        "try_request": {
+          "value": "yes",
+          "note": "Try It 控制台。"
+        },
+        "multi_spec": {
+          "value": "partial",
+          "note": "OpenAPI 为核心；其他规范未逐项核实。"
+        },
+        "guides": {
+          "value": "yes",
+          "note": "指南与参考、托管门户。"
+        },
+        "theme": {
+          "value": "partial",
+          "note": "基础域名免费；自定义 CSS/HTML、去品牌按档。"
+        },
+        "search": {
+          "value": "yes",
+          "note": "站内文档搜索。"
+        },
+        "git_versions": {
+          "value": "partial",
+          "note": "Starter 双向同步，1 版本；Pro 多版本和分支。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "Starter 文档检索 MCP search/read。"
+        },
+        "free_hosting": {
+          "value": "yes",
+          "note": "Starter 1 项目/1 版本免费发布。"
+        }
+      },
+      "sources": [
+        "https://readme.com/",
+        "https://readme.com/pricing",
+        "https://readme.com/blog/is-readme-worth-it",
+        "https://docs.readme.com/main/docs/sync-docs-with-openapi",
+        "https://docs.readme.com/main/docs/quickstart",
+        "https://docs.readme.com/main/docs/api-reference",
+        "https://docs.readme.com/main/docs/my-developers"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
