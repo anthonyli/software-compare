@@ -10,6 +10,8 @@ test('calendar management preserves booking, data and MCP limits',()=>{
  assert.match(g.free_tier_limits,/每项目每产品每天 5000 请求/);assert.match(g.free_tier_limits,/2027-04-01 起 Scaled MCP/);
  assert.match(a.free_tier_limits,/iCloud Calendar 也无端到端加密/);assert.equal(a.pricing_model,'完全免费');
  assert.match(f.free_tier_limits,/日历镜像范围 2 周（Premium 6 个月）/);assert.match(f.free_tier_limits,/Android 手机、平板、折叠屏宣布 2027 规划/);
+ assert.match(f.free_tier_limits,/固定回溯过去 2 周/);assert.match(f.free_tier_limits,/关闭规则不删除既有副本/);assert(f.sources.includes('https://flexibits.com/support/kb/219'));
+ assert.match(m.free_tier_limits,/Calendar Propagation 则向其他日历写入忙碌副本/);assert.match(m.free_tier_limits,/停用后是否删除既有副本未核实/);
  assert.match(m.free_tier_limits,/外部 Todoist\/Notion 等任务仅只读/);assert.match(m.free_tier_limits,/不能给此类事件加入访客/);
 });
 test('calendar category has bilingual notes and office placement',()=>{

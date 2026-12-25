@@ -266,7 +266,7 @@
       "pricing_model": "免费增值",
       "summary": "多账户日历及任务客户端，原生自然语言输入、进阶预约、日历镜像、Mac 本地 MCP。",
       "price_summary": "免费基础版；官网个人/团队年付折合 US$4.75/月（约 US$57/年），家庭 US$7.50/月（约 US$90/年，最多 5 人）；月付 US$6.99/10.49，团队按人。含 Fantastical、Scheduling 和 Cardhop。",
-      "free_tier_limits": "2026-12-25 官网实际渲染核实：免费支持账户、事件、任务、新建/删除、通知、日周月季度年视图、多平台、小组件、一个日历集；日历镜像范围 2 周（Premium 6 个月），3 天天气（高级 10 天）。Premium 含无限日历集、跨设备同步和自动切换、Openings、Proposals、RSVP、高级提醒、Apple Watch 支持和旅行时间；多主持人预约及 SSO 属团队。官网年付折合显示四舍五入，实际结算以所在地为准；美国商店分别列个人 $56.99、家庭 $89.99 的内购价格，旧升级项目另列。14 天试用，取消须提前至少 24h。Mac 4.2.5；4.1.17 起官方内置本地 MCP，当前日历集可查询、创建、调整、删除，AI 客户端的逐工具确认独立；MCP 是否免费未核实。仅 Googlebook 已支持，Android 手机、平板、折叠屏宣布 2027 规划。日历与凭据通常存设备、由原账户同步；Watch 数据 E2E 同步；Proposals 在服务器保存，Openings 会发送账户和日历名称、活动起止时间及预约请求者等信息，不发送既有活动标题、地点、备注或参会者；转发邮件由 Google Cloud Vertex AI 处理，结果存服务端、厂商称原邮件立即删除、不训练。未核实全平台完整离线。",
+      "free_tier_limits": "2026-12-25 官网实际渲染核实：免费支持账户、事件、任务、新建/删除、通知、日周月季度年视图、多平台、小组件、一个日历集；日历镜像范围 2 周（Premium 6 个月），均为未来范围，并固定回溯过去 2 周；镜像会向目标日历写入副本，需直接加入 Fantastical 账户且可写、支持自定义属性的目标日历（如 CalDAV、Exchange、Graph），关闭规则不删除既有副本，只停止新增和更新。标题、地点可分别隐藏；时间、时区、重复及忙闲状态仍复制。规则元数据（含日历名称）经 Flexibits 加密服务器同步，事件在设备上创建并直接写入目标日历提供方，须考虑该日历的共享权限；仅聚合显示无需写副本。3 天天气（高级 10 天）。Premium 含无限日历集、跨设备同步和自动切换、Openings、Proposals、RSVP、高级提醒、Apple Watch 支持和旅行时间；多主持人预约及 SSO 属团队。官网年付折合显示四舍五入，实际结算以所在地为准；美国商店分别列个人 $56.99、家庭 $89.99 的内购价格，旧升级项目另列。14 天试用，取消须提前至少 24h。Mac 4.2.5；4.1.17 起官方内置本地 MCP，当前日历集可查询、创建、调整、删除，AI 客户端的逐工具确认独立；MCP 是否免费未核实。仅 Googlebook 已支持，Android 手机、平板、折叠屏宣布 2027 规划。日历与凭据通常存设备、由原账户同步；Watch 数据 E2E 同步；Proposals 在服务器保存，Openings 会发送账户和日历名称、活动起止时间及预约请求者等信息，不发送既有活动标题、地点、备注或参会者；转发邮件由 Google Cloud Vertex AI 处理，结果存服务端、厂商称原邮件立即删除、不训练。未核实全平台完整离线。",
       "prices": [
         {
           "plan": "Free",
@@ -320,7 +320,7 @@
         },
         "mirroring": {
           "value": "partial",
-          "note": "镜像免费 2 周，高级 6 个月。"
+          "note": "免费未来 2 周、Premium 未来 6 个月，固定回溯 2 周；向目标写副本，停用不清除既有副本。"
         },
         "offline": {
           "value": "unknown",
@@ -349,7 +349,8 @@
         "https://flexibits.com/fantastical/faq",
         "https://flexibits.com/blog/2026/10/your-googlebook-just-got-a-whole-lot-more-fantastical/",
         "https://apps.apple.com/us/app/fantastical-calendar/id718043190",
-        "https://itunes.apple.com/lookup?id=718043190&country=us"
+        "https://itunes.apple.com/lookup?id=718043190&country=us",
+        "https://flexibits.com/support/kb/219"
       ],
       "github_stars": null,
       "latest_release": "4.2.5 (iOS)",
@@ -378,7 +379,7 @@
       "pricing_model": "订阅制",
       "summary": "多日历、多任务应用聚合与时间块计划器，支持预约页及官方 MCP Beta。",
       "price_summary": "无长期免费套餐；个人 Pro 常规 US$180/年或 $30/月，12/24–2/14 新个人订阅优惠 US$144/年或 $24/月；Team US$120/人/年或 $25/人/月，至少 2 人。",
-      "free_tier_limits": "14 天无卡试用，结束后不订阅则锁定，不自动扣费；新个人订阅活动 2026-12-24 至 2027-02-14，价格在连续订阅续费中保留，不适用于团队，欧元区同数字欧元、其他区美元含税。桌面 4.7.0（12/21），Mac 12+、Windows 10+；4.6.0 起 Morgen 托管原生日历可跨设备同步、不需另一个日历账户，但不能给此类事件加入访客，需用 Google/Outlook/iCloud 等。4.7.0 Mac 本地日历 Beta，不含任务、Frames、颜色、视频房间；v4 不支持 Exchange 本地部署或仅局域网/VPN 可达的 CalDAV 部署及部分服务。日历镜像默认可把个人事件复制为忙碌时间块，避免公开详情；Planner 提案需用户确认。官方 MCP Beta：有效试用或付费时可读取并修改日历和 Morgen 任务标签，外部 Todoist/Notion 等任务仅只读；会话内容适用 AI 提供方政策，OAuth 可撤销，新增参与者或删除已邀请事件可发送通知；无有效订阅可连接但不能读取或修改。外部账户事件留原提供方，原生托管日历数据与账户/任务/元数据另在云端，支持政策所列处理与遥测；不能称为全部本地/E2E。手机与网页后台同步可按小时，不保证完整离线。",
+      "free_tier_limits": "14 天无卡试用，结束后不订阅则锁定，不自动扣费；新个人订阅活动 2026-12-24 至 2027-02-14，价格在连续订阅续费中保留，不适用于团队，欧元区同数字欧元、其他区美元含税。桌面 4.7.0（12/21），Mac 12+、Windows 10+；4.6.0 起 Morgen 托管原生日历可跨设备同步、不需另一个日历账户，但不能给此类事件加入访客，需用 Google/Outlook/iCloud 等。4.7.0 Mac 本地日历 Beta，不含任务、Frames、颜色、视频房间；v4 不支持 Exchange 本地部署或仅局域网/VPN 可达的 CalDAV 部署及部分服务。普通双向同步只是查看或修改原日历内的活动；Calendar Propagation 则向其他日历写入忙碌副本，默认隐藏个人活动详情。传播工作流支持 Google、Outlook、iCloud 和 Fastmail，不支持其他 CalDAV 服务；停用后是否删除既有副本未核实。Planner 提案需用户确认。官方 MCP Beta：有效试用或付费时可读取并修改日历和 Morgen 任务标签，外部 Todoist/Notion 等任务仅只读；会话内容适用 AI 提供方政策，OAuth 可撤销，新增参与者或删除已邀请事件可发送通知；无有效订阅可连接但不能读取或修改。外部账户事件留原提供方，原生托管日历数据与账户/任务/元数据另在云端，支持政策所列处理与遥测；不能称为全部本地/E2E。手机与网页后台同步可按小时，不保证完整离线。",
       "prices": [
         {
           "plan": "个人 Pro 年付",
@@ -425,7 +426,7 @@
         },
         "mirroring": {
           "value": "yes",
-          "note": "跨账户规则镜像，可默认复制忙碌时段。"
+          "note": "独立传播规则向目标写入忙碌副本，和原日历双向同步不同；停用清理方式未核实。"
         },
         "offline": {
           "value": "unknown",
@@ -454,7 +455,8 @@
         "https://www.morgen.so/guides/how-to-connect-claude-chatgpt-cursor-to-morgen",
         "https://changelog.morgen.so/",
         "https://changelog.morgen.so/morgen-4-6",
-        "https://itunes.apple.com/lookup?id=1604574131&country=us"
+        "https://itunes.apple.com/lookup?id=1604574131&country=us",
+        "https://www.morgen.so/guides/how-to-sync-your-google-and-outlook-calendars"
       ],
       "github_stars": null,
       "latest_release": "2.2.0 (iOS)",
