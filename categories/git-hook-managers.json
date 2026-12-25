@@ -1,0 +1,402 @@
+{
+  "category_slug": "git-hook-managers",
+  "category_name_zh": "Git 钩子与提交检查",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较本地 Git 生命周期钩子管理器，而不是具体格式化器、代码扫描器或强制性的服务端安全门禁。项目配置、远程钩子及依赖可能执行代码、联网和改变工作区或暂存区，只使用已审查来源。客户端钩子可被跳过或修改，关键规则仍应由独立 CI 对实际提交和各引用检查。",
+  "features": [
+    {
+      "key": "stages",
+      "label": "Git 生命周期钩子"
+    },
+    {
+      "key": "filters",
+      "label": "暂存文件与路径筛选"
+    },
+    {
+      "key": "parallel",
+      "label": "独立钩子并行"
+    },
+    {
+      "key": "envs",
+      "label": "自动管理语言工具链"
+    },
+    {
+      "key": "reuse",
+      "label": "配置与远程钩子复用"
+    },
+    {
+      "key": "stage_fixes",
+      "label": "自动暂存格式修复"
+    },
+    {
+      "key": "monorepo",
+      "label": "多项目与目录范围"
+    },
+    {
+      "key": "manual",
+      "label": "手动执行与 CI"
+    },
+    {
+      "key": "builtin",
+      "label": "内置无需外部工具的检查"
+    }
+  ],
+  "products": [
+    {
+      "id": "pre-commit",
+      "name": "pre-commit",
+      "official_url": "https://pre-commit.com/",
+      "github_url": "https://github.com/pre-commit/pre-commit",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向多语言项目的钩子框架，通过固定远程版本、独立环境和文件选择复用检查。",
+      "price_summary": "本地 MIT 免费；可选托管 pre-commit.ci 开源仓库免费，私有仓库 $10/$20/$100 每月分档。",
+      "free_tier_limits": "v4.7.0 要求 Python >=3.11；可为多语言钩子下载依赖及运行环境，支持固定 rev 和 autoupdate --freeze。普通提交会临时搁置未暂存的工作区改动，检查后恢复，格式化修改通常要求复核及重新提交。pre-push 源码在首个符合条件的引用返回，不覆盖一次推送的所有引用；应独立检查实际提交。v4.6 改进 Git 2.54+ 配置式钩子支持，现有 install 迁移模式仍可运行原有钩子。全局模板可能自动执行不可信仓库配置，不建议默认启用。可选 pre-commit.ci 不要求用于本地 CLI；开源仓库 $0，私有个人 $10/月，组织不超过25用户 $20/月、不超过100用户 $100/月，单租户/更大规模询价；绑卡和试用未核实。托管 Lite 是 GitHub Actions 自动修复，不含完整服务的定期更新。",
+      "prices": [
+        {
+          "plan": "本地 CLI",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源本地运行；外部工具与基础设施成本自理。"
+        },
+        {
+          "plan": "Hosted OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源仓库，独立托管服务。"
+        },
+        {
+          "plan": "Hosted Individual",
+          "price": "10",
+          "currency": "USD",
+          "period": "month",
+          "note": "个人账户私有仓库。"
+        },
+        {
+          "plan": "Hosted Startup",
+          "price": "20",
+          "currency": "USD",
+          "period": "month",
+          "note": "组织私有仓库，最多25用户。"
+        },
+        {
+          "plan": "Hosted Business",
+          "price": "100",
+          "currency": "USD",
+          "period": "month",
+          "note": "组织私有仓库，最多100用户。"
+        }
+      ],
+      "features": {
+        "stages": {
+          "value": "yes",
+          "note": "pre-commit、pre-push、commit-msg 等阶段。"
+        },
+        "filters": {
+          "value": "yes",
+          "note": "暂存文件、路径正则及类型规则。"
+        },
+        "parallel": {
+          "value": "partial",
+          "note": "钩子内部文件批次可并行；并非独立钩子调度。"
+        },
+        "envs": {
+          "value": "yes",
+          "note": "按钩子语言管理环境、依赖与版本。"
+        },
+        "reuse": {
+          "value": "yes",
+          "note": "远程钩子仓库固定 rev，可冻结更新。"
+        },
+        "stage_fixes": {
+          "value": "no",
+          "note": "通常检测修改并要求重新提交，不内置自动暂存修复。"
+        },
+        "monorepo": {
+          "value": "partial",
+          "note": "单项目配置可过滤子目录；多个独立配置需自行组织。"
+        },
+        "manual": {
+          "value": "yes",
+          "note": "run、all-files、from-ref/to-ref 和 manual 阶段。"
+        },
+        "builtin": {
+          "value": "partial",
+          "note": "内置 meta 检查及部分语言适配；常用检查由独立钩子提供。"
+        }
+      },
+      "sources": [
+        "https://github.com/pre-commit/pre-commit/blob/v4.7.0/LICENSE",
+        "https://github.com/pre-commit/pre-commit/blob/v4.7.0/setup.cfg",
+        "https://github.com/pre-commit/pre-commit/blob/v4.7.0/pre_commit/commands/hook_impl.py",
+        "https://github.com/pre-commit/pre-commit/releases/tag/v4.7.0",
+        "https://pre-commit.com/",
+        "https://pre-commit.ci/",
+        "https://github.com/marketplace/pre-commit-ci",
+        "https://pre-commit.ci/lite.html"
+      ],
+      "github_stars": 15745,
+      "latest_release": "4.7.0",
+      "latest_release_date": "2026-10-13 23:35",
+      "latest_release_date_note": "GitHub 官方 Release 发布时间转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "lefthook",
+      "name": "Lefthook",
+      "official_url": "https://lefthook.dev/",
+      "github_url": "https://github.com/evilmartians/lefthook",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Go 实现的轻量钩子执行器，适合并行或串行组织已有的代码检查命令。",
+      "price_summary": "本地 MIT 免费；外部命令和 CI 资源另计。",
+      "free_tier_limits": "v2.3.3 提供独立二进制，源码构建 Go 1.27.4。jobs 支持 parallel/piped、文件筛选和模板；依赖命令由项目提供，不等于自动安装隔离语言环境。stage_fixed 只在 pre-commit 生效，按筛选调用 git add，需复核暂存差异。远程配置会下载合并，顺序为本地主配置、远程、个人本地覆盖；refetch 失败时记录警告，采用旧配置或忽略远程，不是失败即拦截的门禁。已有 core.hooksPath 时 install 默认停止，需维护者明确处理，不能随意覆盖。",
+      "prices": [
+        {
+          "plan": "本地 CLI",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源本地运行；外部工具与基础设施成本自理。"
+        }
+      ],
+      "features": {
+        "stages": {
+          "value": "yes",
+          "note": "Git 多阶段钩子和事件命令。"
+        },
+        "filters": {
+          "value": "yes",
+          "note": "glob/exclude/root 与 staged_files 等模板。"
+        },
+        "parallel": {
+          "value": "yes",
+          "note": "parallel/piped 与嵌套 jobs。"
+        },
+        "envs": {
+          "value": "no",
+          "note": "运行项目已有工具，不管理多语言工具链。"
+        },
+        "reuse": {
+          "value": "yes",
+          "note": "extends、remotes、local override，可共享远程配置。"
+        },
+        "stage_fixes": {
+          "value": "yes",
+          "note": "stage_fixed 仅 pre-commit，匹配路径 git add。"
+        },
+        "monorepo": {
+          "value": "yes",
+          "note": "jobs 分组、root 和路径筛选。"
+        },
+        "manual": {
+          "value": "yes",
+          "note": "lefthook run，可在 CI 显式运行。"
+        },
+        "builtin": {
+          "value": "no",
+          "note": "检查命令由项目提供。"
+        }
+      },
+      "sources": [
+        "https://github.com/evilmartians/lefthook/blob/v2.3.3/LICENSE",
+        "https://github.com/evilmartians/lefthook/blob/v2.3.3/go.mod",
+        "https://github.com/evilmartians/lefthook/blob/v2.3.3/README.md",
+        "https://github.com/evilmartians/lefthook/releases/tag/v2.3.3",
+        "https://lefthook.dev/configuration/jobs/",
+        "https://lefthook.dev/configuration/stage_fixed/",
+        "https://lefthook.dev/configuration/remotes/",
+        "https://lefthook.dev/configuration/refetch_frequency/",
+        "https://lefthook.dev/usage/commands/install/",
+        "https://lefthook.dev/usage/"
+      ],
+      "github_stars": 9125,
+      "latest_release": "2.3.3",
+      "latest_release_date": "2026-12-14 15:14",
+      "latest_release_date_note": "GitHub 官方 Release 发布时间转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "husky",
+      "name": "Husky",
+      "official_url": "https://typicode.github.io/husky/",
+      "github_url": "https://github.com/typicode/husky",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "适合 Node 项目的原生 Git 钩子薄封装，在 .husky 中直接维护脚本。",
+      "price_summary": "本地 MIT 免费；独立检查工具和 CI 费用另计。",
+      "free_tier_limits": "最新稳定 v9.1.7 的包要求 Node >=18；通过 core.hooksPath 和 .husky 脚本接入13种客户端钩子，支持 npm prepare。官方 GUI 使用说明强调 Node 版本管理器可能未初始化 PATH；Windows 脚本需兼容 POSIX shell 或自选适配。文件筛选、自动暂存及并行由自写脚本或 lint-staged 等外部工具完成。HUSKY=0 可关闭钩子，不能代替 CI 检查；不提供多语言环境管理。稳定版发布于2024年11月，默认分支已核实2026年3月仍有提交，不推断已停止维护。",
+      "prices": [
+        {
+          "plan": "本地 CLI",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源本地运行；外部工具与基础设施成本自理。"
+        }
+      ],
+      "features": {
+        "stages": {
+          "value": "yes",
+          "note": "接入13种 Git 客户端钩子。"
+        },
+        "filters": {
+          "value": "partial",
+          "note": "可脚本筛选或用 lint-staged，非内置规则引擎。"
+        },
+        "parallel": {
+          "value": "partial",
+          "note": "脚本可自行并行；无内置调度器。"
+        },
+        "envs": {
+          "value": "no",
+          "note": "依赖现有 Node 和其他工具。"
+        },
+        "reuse": {
+          "value": "partial",
+          "note": "项目共享 .husky 脚本；无远程钩子配置库。"
+        },
+        "stage_fixes": {
+          "value": "partial",
+          "note": "自写脚本或外部工具可暂存修复。"
+        },
+        "monorepo": {
+          "value": "yes",
+          "note": "支持嵌套项目、monorepo，自行组织脚本。"
+        },
+        "manual": {
+          "value": "partial",
+          "note": "可运行底层脚本/命令；非统一检查 CLI。"
+        },
+        "builtin": {
+          "value": "no",
+          "note": "检查命令由项目提供。"
+        }
+      },
+      "sources": [
+        "https://github.com/typicode/husky/blob/v9.1.7/LICENSE",
+        "https://github.com/typicode/husky/blob/v9.1.7/package.json",
+        "https://github.com/typicode/husky/blob/v9.1.7/README.md",
+        "https://github.com/typicode/husky/releases/tag/v9.1.7",
+        "https://github.com/typicode/husky/commit/3f0023dc10d7003d70f2e31aa56300eab80e76d6",
+        "https://typicode.github.io/husky/",
+        "https://typicode.github.io/husky/get-started.html",
+        "https://typicode.github.io/husky/how-to.html"
+      ],
+      "github_stars": 35424,
+      "latest_release": "9.1.7",
+      "latest_release_date": "2024-11-18 23:27",
+      "latest_release_date_note": "GitHub 官方 Release 发布时间转北京时间。",
+      "maintenance_status": "未评估",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "prek",
+      "name": "prek",
+      "official_url": "https://prek.j178.dev/",
+      "github_url": "https://github.com/j178/prek",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Rust 实现的多语言钩子框架，兼容常见 pre-commit 配置，增加并行、共享环境和 workspace。",
+      "price_summary": "本地 MIT 免费；外部依赖和 CI 资源另计。",
+      "free_tier_limits": "v0.6.2 MIT，预编译独立二进制，源码 Rust 1.98。兼容 pre-commit YAML 核心，但 TOML、workspace、repo: builtin 和 stage_fixed 是特有扩展，不能保证原工具读取。原生检查可离线运行；自动快速路径与原钩子的参数和边界可能不同。共享环境、按优先级并行和子项目并发；可按配置自动下载语言工具链，校验和不是独立信任依据。stage_fixed 明确启用后可将匹配的修复暂存并保留未暂存修改，手动 run 仍需复核。pre-push 只检查第一个有待检查提交的引用，并使用当前工作树，不覆盖批量推送；应独立 CI。Git 2.54+ 支持仓库/工作树/全局安装范围，不能在不可信项目默认启用全局钩子。",
+      "prices": [
+        {
+          "plan": "本地 CLI",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源本地运行；外部工具与基础设施成本自理。"
+        }
+      ],
+      "features": {
+        "stages": {
+          "value": "yes",
+          "note": "多种 Git 阶段及 manual。"
+        },
+        "filters": {
+          "value": "yes",
+          "note": "暂存文件、路径/类型规则及 workspace 范围。"
+        },
+        "parallel": {
+          "value": "yes",
+          "note": "按 priority 并行，独立同深度子项目并发。"
+        },
+        "envs": {
+          "value": "yes",
+          "note": "共享环境与自动管理受支持的语言工具链。"
+        },
+        "reuse": {
+          "value": "yes",
+          "note": "固定远程配置与内置快路径；特有扩展不可混用。"
+        },
+        "stage_fixes": {
+          "value": "yes",
+          "note": "显式 stage_fixed，保留未暂存修改，手动运行仍需复核。"
+        },
+        "monorepo": {
+          "value": "yes",
+          "note": "workspace 可分别管理子项目配置。"
+        },
+        "manual": {
+          "value": "yes",
+          "note": "run、文件/项目筛选、dry-run 预览选择。"
+        },
+        "builtin": {
+          "value": "yes",
+          "note": "repo: builtin 提供部分无需外部工具的原生检查。"
+        }
+      },
+      "sources": [
+        "https://github.com/j178/prek/blob/v0.6.2/LICENSE",
+        "https://github.com/j178/prek/blob/v0.6.2/Cargo.toml",
+        "https://github.com/j178/prek/blob/v0.6.2/README.md",
+        "https://github.com/j178/prek/blob/v0.6.2/docs/diff.md",
+        "https://github.com/j178/prek/blob/v0.6.2/docs/compatibility.md",
+        "https://github.com/j178/prek/blob/v0.6.2/docs/reference/configuration.md",
+        "https://github.com/j178/prek/blob/v0.6.2/docs/built-in-hooks.md",
+        "https://github.com/j178/prek/releases/tag/v0.6.2",
+        "https://prek.j178.dev/0.6.2/"
+      ],
+      "github_stars": 8994,
+      "latest_release": "0.6.2",
+      "latest_release_date": "2026-12-21 13:40",
+      "latest_release_date_note": "GitHub 官方 Release 发布时间转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
