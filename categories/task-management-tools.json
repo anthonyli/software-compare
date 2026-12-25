@@ -1,0 +1,493 @@
+{
+  "category_slug": "task-management-tools",
+  "category_name_zh": "待办事项与任务管理",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "以个人或小团队的待办、任务项目与提醒为主。官方 MCP 的读写权限与内置 AI、订阅、离线、数据所在位置分别核对；不把连接 AI 等同于授权任意操作。",
+  "features": [
+    {
+      "key": "tasks",
+      "label": "待办与子任务"
+    },
+    {
+      "key": "recurrence",
+      "label": "重复任务与提醒"
+    },
+    {
+      "key": "calendar",
+      "label": "日历与时间安排"
+    },
+    {
+      "key": "views",
+      "label": "项目和多视图"
+    },
+    {
+      "key": "collaboration",
+      "label": "多人协作"
+    },
+    {
+      "key": "offline",
+      "label": "离线工作"
+    },
+    {
+      "key": "self_host",
+      "label": "自行托管"
+    },
+    {
+      "key": "export",
+      "label": "导出和迁移"
+    },
+    {
+      "key": "mcp",
+      "label": "官方 MCP 集成"
+    },
+    {
+      "key": "mcp_permissions",
+      "label": "AI 权限边界"
+    }
+  ],
+  "products": [
+    {
+      "id": "todoist",
+      "name": "Todoist",
+      "official_url": "https://www.todoist.com/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux",
+        "iOS",
+        "iPadOS",
+        "Android",
+        "watchOS",
+        "Wear OS"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "跨平台任务系统，支持自然语言快速收集、项目协作、提醒及官方 AI 集成。",
+      "price_summary": "Beginner 免费；Pro US$60/年或 US$7/月；Business US$96/人/年或 US$10/人/月，另计当地税。",
+      "free_tier_limits": "Beginner 最多 5 个个人项目和一个免费团队的 5 个团队项目，每个项目各套餐最多 300 个活跃任务；3 个自定义筛选器，自动日期时间提醒，列表和看板。Ramble 与 Task Capture Assist 每月共享 10 次会话，月初重置，耗尽后等待或升级；Pro 与 Business 无限会话受合理使用限制。Pro 300 个个人项目、日历布局、自定义提醒、时长和截止日期；Business 500 个团队项目，付费成员含个人 Pro，团队角色、权限与集中计费。旧 Pro Legacy 不是现行权益。普通任务 MCP 可选 OAuth 只读或读写；Beginner 活动历史保留 7 天，自动化 MCP 不含在 Beginner 或旧 Pro 中。初次联网后可离线编辑并待同步，退出、关机或清除本地数据前须同步。可按项目导出 CSV；付费自动备份活跃项目，不是全部账号数据的无损备份。",
+      "prices": [
+        {
+          "plan": "Beginner",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "5 个个人项目、5 个团队项目。"
+        },
+        {
+          "plan": "Pro 年付",
+          "price": "60",
+          "currency": "USD",
+          "period": "year",
+          "note": "个人年付，月付 7 美元。"
+        },
+        {
+          "plan": "Business 年付",
+          "price": "96",
+          "currency": "USD",
+          "period": "year",
+          "note": "每人每年，月付每人 10 美元。"
+        }
+      ],
+      "features": {
+        "tasks": {
+          "value": "yes",
+          "note": "任务、子任务和自然语言录入。"
+        },
+        "recurrence": {
+          "value": "yes",
+          "note": "自动日期时间提醒；自定义提醒需付费。"
+        },
+        "calendar": {
+          "value": "partial",
+          "note": "日历布局、时长与截止日期需 Pro。"
+        },
+        "views": {
+          "value": "yes",
+          "note": "免费列表、看板与有限项目。"
+        },
+        "collaboration": {
+          "value": "yes",
+          "note": "免费团队 5 项目，Business 更高额度。"
+        },
+        "offline": {
+          "value": "partial",
+          "note": "已同步任务可离线更改；未同步更改有丢失风险。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "官方 SaaS，非自托管任务服务。"
+        },
+        "export": {
+          "value": "yes",
+          "note": "单项目 CSV，付费自动备份。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "官方任务 MCP、API 与 CLI；自动化 MCP 是独立功能。"
+        },
+        "mcp_permissions": {
+          "value": "yes",
+          "note": "OAuth 只读或读写，授权可撤销。"
+        }
+      },
+      "sources": [
+        "https://www.todoist.com/pricing",
+        "https://www.todoist.com/help/account-and-billing/plans/usage-limits-in-todoist-e5rcSY",
+        "https://www.todoist.com/help/account-and-billing/plans/todoist-plans-pricing-and-billing-faq-Vq2z0HWL6",
+        "https://www.todoist.com/help/todoist/todoist-and-ai/connect-todoist-to-an-ai-assistant-xMSzFfHng",
+        "https://www.todoist.com/help/automations/get-started/connect-todoist-automations-to-chatgpt-claude-and-other-mcp-clients-0zotSjxm6",
+        "https://www.todoist.com/help/todoist/features/use-todoist-while-offline-4rbaZw",
+        "https://www.todoist.com/help/account-and-billing/security/download-or-restore-backups-in-todoist-ywaJeQbN",
+        "https://www.todoist.com/downloads/linux",
+        "https://developer.todoist.com/api/v1/",
+        "https://itunes.apple.com/lookup?id=572688855&country=us"
+      ],
+      "github_stars": null,
+      "latest_release": "26.12.21 (iOS)",
+      "latest_release_date": "2026-12-21 18:58",
+      "latest_release_date_note": "美国区 Apple Lookup 发布时间转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "ticktick",
+      "name": "TickTick / 滴答清单",
+      "official_url": "https://ticktick.com/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux",
+        "iOS",
+        "iPadOS",
+        "Android",
+        "watchOS"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "集待办、日历、番茄钟和习惯于一体；国内及国际定价分别核实。",
+      "price_summary": "国际官网 Premium US$49.99/年；美国商店列 US$4.99/月；国内滴答清单官网 ¥139/年，账户和权益能否互通未核实。",
+      "free_tier_limits": "国际免费 9 清单、每清单 99 条任务与笔记、每日 1 附件、每任务 19 检查项/2 提醒、2 共享成员和 5 项习惯；Premium 对应 299 清单、999 条、199 附件、199 检查项/5 提醒、29 成员、299 习惯，增加多种日历视图与时长等。国内官网同样列基础数量，但微信提醒和国际邮件提醒不同。MCP 支持 Streamable HTTP、OAuth 或 Bearer Token，可读写、删除任务、操作清单、习惯及专注记录、查询连接日历；未核实 MCP 免费权益/调用额度，不代表所有功能。内置 AI 按需处理输入与任务上下文，第三方 AI 服务商参与处理（官方政策）；国内隐私政策列无账号本地模式、卸载丢本地数据且无跨设备同步，未确认国际等同。网页版备份生成和导入可迁移，未核实完整离线与全量导出。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "基础清单、看板与提醒。"
+        },
+        {
+          "plan": "国际 Premium 年付",
+          "price": "49.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "国际官网年费。"
+        },
+        {
+          "plan": "美国 iOS 月付示例",
+          "price": "4.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "美国区商店列示月费，实际购买页面为准。"
+        },
+        {
+          "plan": "国内高级会员年付",
+          "price": "139",
+          "currency": "CNY",
+          "period": "year",
+          "note": "国内滴答清单官网人民币年费；非国际套餐。"
+        }
+      ],
+      "features": {
+        "tasks": {
+          "value": "yes",
+          "note": "待办、子任务、检查项和标签。"
+        },
+        "recurrence": {
+          "value": "yes",
+          "note": "重复与多提醒，按套餐上限。"
+        },
+        "calendar": {
+          "value": "partial",
+          "note": "多视图完整日历和任务时长需 Premium。"
+        },
+        "views": {
+          "value": "yes",
+          "note": "列表、看板及分类管理。"
+        },
+        "collaboration": {
+          "value": "partial",
+          "note": "免费 2 共享成员，Premium 29。"
+        },
+        "offline": {
+          "value": "unknown",
+          "note": "国际完整离线编辑能力与限制未核实。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "官方云服务；非自托管方案。"
+        },
+        "export": {
+          "value": "yes",
+          "note": "网页生成、导入备份；不保证全量记录。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "官方 MCP 和 CLI，部分功能未支持。"
+        },
+        "mcp_permissions": {
+          "value": "partial",
+          "note": "OAuth/令牌；工具含写入删除，未核实细粒度只读范围。"
+        }
+      },
+      "sources": [
+        "https://ticktick.com/upgrade",
+        "https://dida365.com/upgrade?language=zh_CN",
+        "https://ticktick.com/download",
+        "https://ticktick.com/privacy",
+        "https://dida365.com/privacy?language=zh_cn",
+        "https://help.ticktick.com/articles/7438129581631995904",
+        "https://help.ticktick.com/articles/7465251130025443328",
+        "https://help.ticktick.com/articles/7055792921664028672",
+        "https://apps.apple.com/us/app/ticktick-to-do-list-calendar/id626144601",
+        "https://itunes.apple.com/lookup?id=626144601&country=us"
+      ],
+      "github_stars": null,
+      "latest_release": "8.3.10 (iOS)",
+      "latest_release_date": "2026-11-23 14:17",
+      "latest_release_date_note": "美国区 Apple Lookup 发布时间转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "things-3",
+      "name": "Things 3",
+      "official_url": "https://culturedcode.com/things/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "macOS",
+        "iOS",
+        "iPadOS",
+        "watchOS",
+        "visionOS"
+      ],
+      "pricing_model": "一次性付费",
+      "summary": "Apple 生态个人待办工具，独立平台买断、可选云同步及本地/云两类 MCP。",
+      "price_summary": "美国区 Mac US$49.99、iPhone/Watch US$9.99、iPad US$19.99、Vision US$29.99，分别一次性购买，跨设备同步免费。",
+      "free_tier_limits": "Mac 15 天试用；无长期免费编辑套餐，移动端与 Vision 不提供试用，买断按平台而非跨平台包。Mac 3.26 需要 macOS 13.3+。设备持有完整本地数据库，可不注册账号离线使用，可选免费的 Things Cloud 同步；家庭共享是应用购买共享，不是实时共享待办或协作。Windows、Linux、Android 及浏览器端不支持。3.26 公共测试新增独立默认关闭的 Mac 本地 MCP 和云 MCP：本地服务可读取、创建、编辑与组织任务/项目、管理窗口和设置；授予 AI 服务提供者完整 Things 数据访问。云 MCP 为写入用途，可创建任务项目与更新同一聊天中创建的项目，不能读取既有清单；启用前全部设备须升级至 3.26+，旧版本不能继续同步。系统复制、JSON 和本地数据库备份等导出方式不等于通用无损迁移。",
+      "prices": [
+        {
+          "plan": "Mac",
+          "price": "49.99",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "美国区 Mac 单独购买。"
+        },
+        {
+          "plan": "iPhone / Watch",
+          "price": "9.99",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "美国区，Watch 随 iPhone 包含。"
+        },
+        {
+          "plan": "iPad",
+          "price": "19.99",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "美国区 iPad 单独购买。"
+        },
+        {
+          "plan": "Vision Pro",
+          "price": "29.99",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "美国区 Vision 单独购买。"
+        }
+      ],
+      "features": {
+        "tasks": {
+          "value": "yes",
+          "note": "待办、项目、区域、检查表和标签。"
+        },
+        "recurrence": {
+          "value": "yes",
+          "note": "重复任务、提醒；支持例外调整。"
+        },
+        "calendar": {
+          "value": "partial",
+          "note": "计划日期、截止日期、日历事件展示，不是完整日历编辑器。"
+        },
+        "views": {
+          "value": "partial",
+          "note": "Today、Upcoming、项目区域列表，不主打看板。"
+        },
+        "collaboration": {
+          "value": "no",
+          "note": "官方明确无实时待办共享。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "完整本地数据库，无账号亦可使用。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "本地单设备与托管同步，不提供自托管服务器。"
+        },
+        "export": {
+          "value": "partial",
+          "note": "文本/JSON、PDF 与本地数据库备份；不承诺无损跨产品迁移。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "3.26 官方本地与云 MCP 公测，独立启用。"
+        },
+        "mcp_permissions": {
+          "value": "partial",
+          "note": "Mac 本地完整访问；云 MCP 只写，不读取已有列表。"
+        }
+      },
+      "sources": [
+        "https://culturedcode.com/things/",
+        "https://culturedcode.com/things/support/articles/2803552/",
+        "https://culturedcode.com/things/support/articles/2803551/",
+        "https://culturedcode.com/things/support/articles/2803586/",
+        "https://culturedcode.com/things/support/articles/1100684/",
+        "https://culturedcode.com/things/support/articles/8842121/",
+        "https://culturedcode.com/things/support/articles/2982272/",
+        "https://culturedcode.com/things/vision/appstore/",
+        "https://itunes.apple.com/lookup?id=904280696&country=us",
+        "https://itunes.apple.com/lookup?id=904237743&country=us",
+        "https://itunes.apple.com/lookup?id=904244226&country=us"
+      ],
+      "github_stars": null,
+      "latest_release": "3.26 (macOS)",
+      "latest_release_date": "2026-12-22 23:45",
+      "latest_release_date_note": "美国区 Apple Mac Lookup 发布时间转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "vikunja",
+      "name": "Vikunja",
+      "official_url": "https://vikunja.io/",
+      "github_url": "https://github.com/go-vikunja/vikunja",
+      "license": "AGPL-3.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android (Beta)"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "可自托管开源任务系统，支持团队、列表/看板/Gantt、CalDAV 与有权限的 MCP。",
+      "price_summary": "核心自托管免费；托管 Personal €40/年、Family €99/年最多 5 人、Organization €50/人/年。可选自托管 Pro 私测，账单未开始。",
+      "free_tier_limits": "AGPL-3.0-or-later 适用仓库主要代码，另有素材协议；自托管核心不限任务、项目、用户，基本提醒、重复、列表/看板/Gantt/Table、团队和 CalDAV。用户承担服务器运维。Cloud 托管位于 EU，Personal €4/月或 €40/年、10GB 附件，Family €10/月或 €99/年、最多 5 人，Organization €5/人/月或 €50/人/年、50GB 附件。Cloud 14 天试用需要支付方式，试用结束才扣费，含 VAT。自托管 Pro 私测尚未开始计费，计划 Homelab €70/年最多 5 位，Team €20/人/年、Business €30/人/年、Scale €50/人/年；管理面板、工时和部分审核日志需许可激活，不适用于 Cloud，访客及开票尚未完成。核心不会因不付费失效。2.9.1 主程序；安卓新 App 可离线使用但仍处 Beta，iPhone/iPad 开发中；桌面与 Web 仍连接实例，不承诺离线。2.7.0 起官方 MCP 允许读权限或粒度化读写令牌，只访问已有权限的项目，官方文档称 ChatGPT Web 暂不支持直接 Bearer 认证；Codex 支持可达实例。支持数据导出及迁移；私有部署仍需保护令牌与网络访问。",
+      "prices": [
+        {
+          "plan": "自托管核心",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "不限任务、项目、用户；基础运维自理。"
+        },
+        {
+          "plan": "Cloud Personal 年付",
+          "price": "40",
+          "currency": "EUR",
+          "period": "year",
+          "note": "欧元个人年费，月付 €4。"
+        },
+        {
+          "plan": "Cloud Family 年付",
+          "price": "99",
+          "currency": "EUR",
+          "period": "year",
+          "note": "欧元家庭年费，最多 5 用户，月付 €10。"
+        },
+        {
+          "plan": "Cloud Organization 年付",
+          "price": "50",
+          "currency": "EUR",
+          "period": "year",
+          "note": "欧元每人每年，月付每人 €5。"
+        }
+      ],
+      "features": {
+        "tasks": {
+          "value": "yes",
+          "note": "任务、层级/关系和提醒。"
+        },
+        "recurrence": {
+          "value": "yes",
+          "note": "重复、到期日期与提醒。"
+        },
+        "calendar": {
+          "value": "partial",
+          "note": "Gantt、时间安排及 CalDAV；不等同完整日历客户端。"
+        },
+        "views": {
+          "value": "yes",
+          "note": "列表、Kanban、Gantt、Table。"
+        },
+        "collaboration": {
+          "value": "yes",
+          "note": "免费自托管团队和共享项目；Cloud 团队需相应计划。"
+        },
+        "offline": {
+          "value": "partial",
+          "note": "新版 Android Beta 可离线，桌面/Web 未验证。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "核心开放源代码、自行部署。"
+        },
+        "export": {
+          "value": "yes",
+          "note": "数据导出/导入，支持迁移多种任务工具。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "2.7.0+ 官方 MCP，API 与 CalDAV。"
+        },
+        "mcp_permissions": {
+          "value": "yes",
+          "note": "只读或粒度化令牌，继承项目权限。"
+        }
+      },
+      "sources": [
+        "https://vikunja.io/",
+        "https://vikunja.io/pricing/",
+        "https://vikunja.io/pro/",
+        "https://vikunja.io/help/mcp/",
+        "https://vikunja.io/help/settings/",
+        "https://vikunja.io/docs/desktop-packages/",
+        "https://vikunja.io/changelog/vikunja-2.9.0-was-released/",
+        "https://vikunja.io/help/mobile/",
+        "https://github.com/go-vikunja/vikunja/releases/tag/v2.9.1",
+        "https://github.com/go-vikunja/vikunja/blob/v2.9.1/README.md",
+        "https://github.com/go-vikunja/vikunja/blob/v2.9.1/LICENSE"
+      ],
+      "github_stars": 6470,
+      "latest_release": "2.9.1",
+      "latest_release_date": "2026-12-18 22:52",
+      "latest_release_date_note": "GitHub 官方 Release 发布时间转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
