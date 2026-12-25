@@ -1,0 +1,412 @@
+{
+  "category_slug": "dependency-update-automation",
+  "category_name_zh": "依赖版本更新自动化",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "对比依赖版本管理与自动更新工具，而不是软件成分扫描或构建服务。版本更新、已知漏洞修复、锁文件重解析和 CI 验证并非同一能力。新版本并不保证安全或兼容，自动更新可能执行项目及依赖脚本、访问私有仓库或改变文件及分支；按可信配置和最小凭证使用，合并前仍需独立检查。 提出升级前的冷却期不等于限制锁文件中所有间接依赖的发布时间，具体取决于包管理器、版本和配置；安全修复可能有例外，仍应审查锁文件差异并运行 CI。",
+  "features": [
+    {
+      "key": "ecosystems",
+      "label": "跨语言与依赖生态"
+    },
+    {
+      "key": "security",
+      "label": "基于漏洞告警的修复更新"
+    },
+    {
+      "key": "locks",
+      "label": "锁文件更新与维护"
+    },
+    {
+      "key": "pr",
+      "label": "自动创建 PR / MR"
+    },
+    {
+      "key": "policy",
+      "label": "分组与更新策略"
+    },
+    {
+      "key": "schedule",
+      "label": "调度与版本冷却期"
+    },
+    {
+      "key": "custom",
+      "label": "自定义文件与数据源"
+    },
+    {
+      "key": "private",
+      "label": "私有仓库与依赖凭证"
+    },
+    {
+      "key": "selfhost",
+      "label": "本地或自建执行"
+    }
+  ],
+  "products": [
+    {
+      "id": "dependabot",
+      "name": "Dependabot",
+      "official_url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-version-updates",
+      "github_url": "https://github.com/dependabot/dependabot-core",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "GitHub 集成的版本与漏洞修复更新，开源 Core 可作为自建依赖更新引擎。",
+      "price_summary": "GitHub 标准更新任务免费；MIT Core 免费；大型执行器及自建资源另计。",
+      "free_tier_limits": "v0.409.0 为 MIT Core 版本，不代表 GitHub 托管服务开源。GitHub 原生版本更新适用所有仓库；安全更新需启用依赖图和 Dependabot alerts。默认版本冷却期 3 天，仅普通版本更新；默认最多5个开放版本 PR，可调；漏洞更新另有固定10个开放 PR。标准 GitHub-hosted 或自建更新执行器不扣包含的 Actions 分钟，大型执行器按常规费率；公开仓库不支持自建 Dependabot runner，更新 PR 触发普通 CI 的费用另计。核心可为多个 Git 平台提供更新逻辑；独立 CLI 只产生变更差异，不直接创建 PR，需要自行接入；官方 Mac/Linux 安装说明，Docker 环境自备，Windows 本地执行未核实。部分生态会运行依赖代码，应隔离凭证。 冷却期约束更新候选，不能据此认为锁文件中所有间接依赖均满足最小发布时长。",
+      "prices": [
+        {
+          "plan": "本地开源工具",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "计算资源及外部服务自备。"
+        },
+        {
+          "plan": "GitHub standard runner",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "仅 Dependabot 更新任务；不扣包含的 Actions 分钟。"
+        },
+        {
+          "plan": "Larger runner",
+          "price": "按使用量",
+          "currency": null,
+          "period": null,
+          "note": "按 GitHub 常规大型执行器费率，配置决定。"
+        }
+      ],
+      "features": {
+        "ecosystems": {
+          "value": "yes",
+          "note": "npm、uv、Cargo、Docker、GitHub Actions 等，按生态支持表。"
+        },
+        "security": {
+          "value": "yes",
+          "note": "GitHub alerts 驱动安全更新；不是独立全量漏洞扫描器。"
+        },
+        "locks": {
+          "value": "yes",
+          "note": "更新清单及支持生态的锁文件，能力因包管理器而异。"
+        },
+        "pr": {
+          "value": "yes",
+          "note": "GitHub 原生生成 PR；独立 CLI 只输出差异。"
+        },
+        "policy": {
+          "value": "yes",
+          "note": "groups、跨生态分组、allow/ignore；目录分组有兼容条件。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "版本更新调度与冷却期；安全更新不受普通冷却。"
+        },
+        "custom": {
+          "value": "partial",
+          "note": "支持明确生态和文件格式，不是通用任意模式更新。"
+        },
+        "private": {
+          "value": "yes",
+          "note": "私有 Git 仓库/注册表需配置凭证及网络；支持范围按生态。"
+        },
+        "selfhost": {
+          "value": "partial",
+          "note": "MIT Core/CLI 可自建，PR 工作流和运行资源自行负责。"
+        }
+      },
+      "sources": [
+        "https://github.com/dependabot/dependabot-core/blob/v0.409.0/LICENSE",
+        "https://github.com/dependabot/dependabot-core/blob/v0.409.0/README.md",
+        "https://github.com/dependabot/dependabot-core/releases/tag/v0.409.0",
+        "https://github.com/dependabot/cli",
+        "https://github.com/dependabot/example-cli-usage",
+        "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-version-updates",
+        "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates",
+        "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-on-actions",
+        "https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference",
+        "https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories"
+      ],
+      "github_stars": 5922,
+      "latest_release": "0.409.0",
+      "latest_release_date": "2026-12-15 05:41",
+      "latest_release_date_note": "GitHub 官方 Release 发布时间转北京时间；产品托管服务版本不等同。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "renovate",
+      "name": "Renovate",
+      "official_url": "https://docs.renovatebot.com/",
+      "github_url": "https://github.com/renovatebot/renovate",
+      "license": "AGPL-3.0-only",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "多语言多 Git 平台的规则化依赖更新机器人，可自建 CLI 或选用 Mend 托管。",
+      "price_summary": "AGPL CLI 免费；Community Cloud 公开/私有仓库不限数量；Enterprise 询价。",
+      "free_tier_limits": "45.51.3 CLI 要求 Node ^24.22.3 或 ^26.13.1，源码 pnpm ^11；开源自建 CLI 与闭源 EULA 的 Mend CE/EE 分开。Community Cloud 免费不限公开/私有仓库，组织1并发、活跃仓库每4小时调度、1 vCPU/3GB/15GB、30分钟任务上限；OSS 优惠需申请，2并发/4小时/6GB/25GB/60分钟并含 Merge Confidence；Enterprise 询价，16并发、每小时（Bitbucket 每4小时）、2 vCPU/8GB/40GB/60分钟；绑卡和试用未核实。vulnerabilityAlerts 依赖 GitHub 告警、依赖图和读取权限，默认选最早修复版本，普通调度限制不适用，可设独立并发上限。lockFileMaintenance 默认关闭，启用后包管理器重解析。自定义 regex/JSONata 支持特定格式；更新脚本、插件和凭证需管理，预览不是安全沙箱。 最小发布时长与包管理器的锁文件解析不同；例如 npm 的部分更新在旧锁文件与截止日期冲突时可能警告后重试。",
+      "prices": [
+        {
+          "plan": "本地开源工具",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "计算资源及外部服务自备。"
+        },
+        {
+          "plan": "Community Cloud",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "不限仓库；组织1并发、30分钟任务、活跃仓库每4小时。"
+        },
+        {
+          "plan": "Community OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "需申请获批；2并发、60分钟与额外分析。"
+        },
+        {
+          "plan": "Enterprise Cloud",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "16并发及更高资源，具体合同另核。"
+        }
+      ],
+      "features": {
+        "ecosystems": {
+          "value": "yes",
+          "note": "多语言包管理器与 Docker、CI 工作流，按 manager 支持范围。"
+        },
+        "security": {
+          "value": "partial",
+          "note": "vulnerabilityAlerts 依赖 GitHub 告警；不等于所有平台漏洞扫描。"
+        },
+        "locks": {
+          "value": "yes",
+          "note": "包管理器更新锁；可选 lockFileMaintenance 重解析。"
+        },
+        "pr": {
+          "value": "yes",
+          "note": "多个 Git 平台 PR/MR；Forking 模式只公开仓库且无 automerge。"
+        },
+        "policy": {
+          "value": "yes",
+          "note": "packageRules、group、dashboard 审批、规则化合并。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "管理员调度与仓库允许窗口分开；minimumReleaseAge 等策略。"
+        },
+        "custom": {
+          "value": "yes",
+          "note": "regex 和 JSONata 自定义提取及数据源。"
+        },
+        "private": {
+          "value": "yes",
+          "note": "hostRules、平台凭证、私有仓库；托管需要授权。"
+        },
+        "selfhost": {
+          "value": "yes",
+          "note": "OSS CLI 自建，本地运行后退出；外部负责调度。"
+        }
+      },
+      "sources": [
+        "https://github.com/renovatebot/renovate/blob/45.51.3/license",
+        "https://github.com/renovatebot/renovate/blob/45.51.3/package.json",
+        "https://github.com/renovatebot/renovate/releases/tag/45.51.3",
+        "https://docs.renovatebot.com/getting-started/running/",
+        "https://docs.renovatebot.com/mend-hosted/overview/",
+        "https://docs.renovatebot.com/configuration-options/#vulnerabilityalerts",
+        "https://docs.renovatebot.com/configuration-options/#lockfilemaintenance",
+        "https://docs.renovatebot.com/key-concepts/dashboard/",
+        "https://docs.renovatebot.com/key-concepts/scheduling/",
+        "https://docs.renovatebot.com/modules/manager/regex/",
+        "https://docs.renovatebot.com/modules/manager/jsonata/",
+        "https://docs.renovatebot.com/self-hosted-configuration/#dryrun",
+        "https://docs.renovatebot.com/key-concepts/minimum-release-age/"
+      ],
+      "github_stars": 23645,
+      "latest_release": "45.51.3",
+      "latest_release_date": "2026-12-25 09:56",
+      "latest_release_date_note": "GitHub 官方 Release 发布时间转北京时间；产品托管服务版本不等同。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "npm-check-updates",
+      "name": "npm-check-updates",
+      "official_url": "https://github.com/raineorshine/npm-check-updates",
+      "github_url": "https://github.com/raineorshine/npm-check-updates",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "面向 JavaScript/TypeScript 项目的本地依赖版本检查与清单更新 CLI。",
+      "price_summary": "Apache-2.0 CLI 免费；外部注册表和 CI 另计。",
+      "free_tier_limits": "v23.1.1 要求 Node ^22.22.2、^24.15.0 或 >=26.0.0，npm >=10。支持 npm、Yarn、pnpm、Deno、Bun 和 workspace。默认预览更新，-u 修改清单，普通升级不更新锁文件或已安装包，需另运行包管理器。doctor 模式会实际安装及运行测试，再逐项检查，不能当只读预览。--cooldown 未显式配置时读取对应包管理器自身的配置，互不套用；默认 latest 遇冷却期会退回合格版本，严格跳过需 @latest 目标。它不是漏洞扫描器或 PR 机器人；脚本配置和依赖需信任。 候选版本的冷却期不保证随后包管理器解析出的间接依赖也满足相同条件。",
+      "prices": [
+        {
+          "plan": "本地开源工具",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "计算资源及外部服务自备。"
+        }
+      ],
+      "features": {
+        "ecosystems": {
+          "value": "partial",
+          "note": "JavaScript/TypeScript 包生态及多包管理器，不覆盖所有语言。"
+        },
+        "security": {
+          "value": "no",
+          "note": "版本检查与冷却期不提供基于告警的修复工作流。"
+        },
+        "locks": {
+          "value": "partial",
+          "note": "普通 -u 仅修改清单；doctor 可调用包管理器。"
+        },
+        "pr": {
+          "value": "no",
+          "note": "本地 CLI 输出或改文件；自动 PR 需外部流程。"
+        },
+        "policy": {
+          "value": "yes",
+          "note": "目标版本、过滤、排除、workspace 和交互选择。"
+        },
+        "schedule": {
+          "value": "partial",
+          "note": "版本冷却期；定期执行由外部调度。"
+        },
+        "custom": {
+          "value": "partial",
+          "note": "指定清单路径、glob、JS 自定义函数；非通用任意文件更新器。"
+        },
+        "private": {
+          "value": "partial",
+          "note": "支持注册表设置；各管理器私有认证细节需核验。"
+        },
+        "selfhost": {
+          "value": "yes",
+          "note": "本地 CLI 或模块 API；不要求托管账户。"
+        }
+      },
+      "sources": [
+        "https://github.com/raineorshine/npm-check-updates/blob/v23.1.1/LICENSE",
+        "https://github.com/raineorshine/npm-check-updates/blob/v23.1.1/package.json",
+        "https://github.com/raineorshine/npm-check-updates/blob/v23.1.1/README.md",
+        "https://github.com/raineorshine/npm-check-updates/releases/tag/v23.1.1"
+      ],
+      "github_stars": 10334,
+      "latest_release": "23.1.1",
+      "latest_release_date": "2026-10-11 06:01",
+      "latest_release_date_note": "GitHub 官方 Release 发布时间转北京时间；产品托管服务版本不等同。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "updatecli",
+      "name": "Updatecli",
+      "official_url": "https://www.updatecli.io/",
+      "github_url": "https://github.com/updatecli/updatecli",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "通过声明式来源、条件与目标管理跨项目版本或配置变更，无需常驻服务。",
+      "price_summary": "Apache-2.0 CLI 免费；自备 CI、注册表及运行资源。",
+      "free_tier_limits": "v0.127.0 Apache-2.0，源码 Go 1.27.5。使用 source、condition、target 插件更新版本或其他配置；SCM 处理分支提交，action 才创建 GitHub PR 或 GitLab MR。支持 crawler 自动发现多种生态，以及 OCI 策略复用；锁文件 npm 示例通过 shell 调用包管理器，非通用自动解算。pipeline diff 仍会运行 shell 插件，脚本收到 DRY_RUN=true 后须自行遵守，不能把预览当作安全隔离。调度由 CI 外部负责；访问私有源和分支操作按插件提供凭证、权限。条件可以自定义验证要求，不等同通用漏洞告警修复。",
+      "prices": [
+        {
+          "plan": "本地开源工具",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "计算资源及外部服务自备。"
+        }
+      ],
+      "features": {
+        "ecosystems": {
+          "value": "yes",
+          "note": "Docker、Helm、Terraform、Go 等插件和自动发现，范围按插件。"
+        },
+        "security": {
+          "value": "partial",
+          "note": "可写条件验证升级候选，非通用漏洞告警机器人。"
+        },
+        "locks": {
+          "value": "partial",
+          "note": "npm 示例调用包管理器更新锁，其他生态按插件。"
+        },
+        "pr": {
+          "value": "yes",
+          "note": "SCM 提交及 GitHub PR、GitLab MR action。"
+        },
+        "policy": {
+          "value": "yes",
+          "note": "条件、版本过滤、pipelineid 可复用并组合更新。"
+        },
+        "schedule": {
+          "value": "partial",
+          "note": "CI 调度；版本条件可配置，不承诺内置统一冷却期。"
+        },
+        "custom": {
+          "value": "yes",
+          "note": "自定义文件、HTTP/API、YAML/JSON及 shell 等插件。"
+        },
+        "private": {
+          "value": "yes",
+          "note": "SCM/action 按权限及插件凭证；不要硬编码密钥。"
+        },
+        "selfhost": {
+          "value": "yes",
+          "note": "独立 CLI，无常驻服务器和数据库要求。"
+        }
+      },
+      "sources": [
+        "https://github.com/updatecli/updatecli/blob/v0.127.0/LICENSE",
+        "https://github.com/updatecli/updatecli/blob/v0.127.0/go.mod",
+        "https://github.com/updatecli/updatecli/releases/tag/v0.127.0",
+        "https://www.updatecli.io/docs/prologue/introduction/",
+        "https://www.updatecli.io/docs/core/configuration/",
+        "https://www.updatecli.io/docs/plugins/resource/shell/",
+        "https://www.updatecli.io/docs/guides/npm/",
+        "https://www.updatecli.io/docs/plugins/scm/github/",
+        "https://www.updatecli.io/docs/plugins/actions/github/",
+        "https://www.updatecli.io/docs/plugins/actions/gitlab/"
+      ],
+      "github_stars": 1038,
+      "latest_release": "0.127.0",
+      "latest_release_date": "2026-12-15 19:34",
+      "latest_release_date_note": "GitHub 官方 Release 发布时间转北京时间；产品托管服务版本不等同。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
