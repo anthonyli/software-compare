@@ -1,0 +1,569 @@
+{
+  "category_slug": "search-engines",
+  "category_name_zh": "全文与应用搜索引擎",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "对比面向网站、商品、文档和业务数据的全文搜索引擎，与只存储向量的数据库分开。中文分词不代表自动纠错或语义理解；混合检索需要向量、模型和排序配置。自建免费不含服务器、存储、模型或第三方 API；托管按实例、请求或记录计费。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "免费自建"
+    },
+    {
+      "key": "keyword",
+      "label": "全文关键词搜索"
+    },
+    {
+      "key": "typo",
+      "label": "拼写容错"
+    },
+    {
+      "key": "facets",
+      "label": "筛选与分面"
+    },
+    {
+      "key": "chinese",
+      "label": "中文分词"
+    },
+    {
+      "key": "hybrid",
+      "label": "向量与混合检索"
+    },
+    {
+      "key": "cluster",
+      "label": "多节点高可用"
+    },
+    {
+      "key": "rank",
+      "label": "自定义相关性"
+    }
+  ],
+  "products": [
+    {
+      "id": "elasticsearch",
+      "name": "Elasticsearch",
+      "official_url": "https://www.elastic.co/elasticsearch",
+      "github_url": "https://github.com/elastic/elasticsearch",
+      "license": "ELv2 (default); AGPL-3.0 / SSPL-1.0 / ELv2 (eligible source)",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "基于 Lucene 的通用分布式搜索和分析引擎，适合复杂查询与聚合，支持向量检索。",
+      "price_summary": "默认发行版 Basic 免费自建；Platinum/Enterprise 等高级许可及 Elastic Cloud 另计。",
+      "free_tier_limits": "默认二进制发行采用 ELv2，并非 OSI 开源许可证；只有合格的免费源码部分可选择 AGPL-3.0、SSPL-1.0 或 ELv2，不代表整个默认发行或付费源码均为 AGPL。ELv2 限制提供 Elasticsearch 本身作为托管服务等。Basic 包含常规全文、聚合和向量检索；官方订阅表中的 RRF/linear retriever、文本相似度重排、模型推理不能一概算入 Basic。可自行生成向量并通过查询组合实现基本混合检索。Elastic Cloud 试用不是永久免费托管。",
+      "prices": [
+        {
+          "plan": "Basic",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "默认 ELv2 发行版免费功能。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "付费许可或托管服务独立报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Basic 允许免费自建，受 ELv2 限制。"
+        },
+        "keyword": {
+          "value": "yes",
+          "note": "Lucene 全文匹配及 BM25。"
+        },
+        "typo": {
+          "value": "yes",
+          "note": "需配置 fuzzy 查询。"
+        },
+        "facets": {
+          "value": "yes",
+          "note": "查询过滤、聚合分面。"
+        },
+        "chinese": {
+          "value": "yes",
+          "note": "可配置中文分析器或插件。"
+        },
+        "hybrid": {
+          "value": "partial",
+          "note": "Basic 向量和查询组合；专用 RRF/高级推理有许可边界。"
+        },
+        "cluster": {
+          "value": "yes",
+          "note": "分片与副本，需配置节点。"
+        },
+        "rank": {
+          "value": "partial",
+          "note": "字段权重、脚本等免费；高级 retrievers 按许可。"
+        }
+      },
+      "sources": [
+        "https://www.elastic.co/downloads/elasticsearch",
+        "https://www.elastic.co/pricing/faq/licensing",
+        "https://www.elastic.co/licensing/elastic-license",
+        "https://www.elastic.co/subscriptions",
+        "https://www.elastic.co/docs/solutions/search/querying-for-search",
+        "https://www.elastic.co/docs/solutions/search/vector",
+        "https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/semantic-text",
+        "https://www.elastic.co/docs/reference/elasticsearch/plugins/analysis-smartcn"
+      ],
+      "github_stars": null,
+      "latest_release": "9.6.0",
+      "latest_release_date": "2026-12-07",
+      "latest_release_date_note": "官方下载页当前版本。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "opensearch",
+      "name": "OpenSearch",
+      "official_url": "https://opensearch.org/",
+      "github_url": "https://github.com/opensearch-project/OpenSearch",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Apache-2.0 的分布式搜索、分析与向量引擎，适合自建或托管部署。",
+      "price_summary": "引擎及官方开源插件免费；AWS 等托管服务另计。",
+      "free_tier_limits": "3.10.1 为当前 3.x 补丁；3.10 的 fusion mode 支持在 hybrid 查询中直接组合分数，无需预设 pipeline，但全部集群节点必须升级到 3.10 或更高。模型推理服务可能产生费用。中文分析器需要安装对应插件。3.10 不再发布 macOS x64 原生归档，不代表 Apple Silicon 或容器同样受限。",
+      "prices": [
+        {
+          "plan": "免费开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，服务器及模型费用另计。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "付费许可或托管服务独立报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0。"
+        },
+        "keyword": {
+          "value": "yes",
+          "note": "Lucene 关键词检索。"
+        },
+        "typo": {
+          "value": "yes",
+          "note": "fuzzy 查询配置。"
+        },
+        "facets": {
+          "value": "yes",
+          "note": "聚合、过滤、post_filter。"
+        },
+        "chinese": {
+          "value": "yes",
+          "note": "安装中文分析插件。"
+        },
+        "hybrid": {
+          "value": "yes",
+          "note": "向量及 hybrid；外部模型可收费。"
+        },
+        "cluster": {
+          "value": "yes",
+          "note": "分片、副本和集群。"
+        },
+        "rank": {
+          "value": "yes",
+          "note": "权重、pipeline、fusion、rescore。"
+        }
+      },
+      "sources": [
+        "https://opensearch.org/downloads/",
+        "https://docs.opensearch.org/latest/version-history/",
+        "https://docs.opensearch.org/latest/query-dsl/compound/hybrid/",
+        "https://docs.opensearch.org/latest/query-dsl/term/fuzzy/",
+        "https://docs.opensearch.org/latest/analyzers/search-analyzers/",
+        "https://docs.opensearch.org/latest/install-and-configure/additional-plugins/index/",
+        "https://opensearch.org/blog/hybrid-search-as-a-building-block-enable-fusion-mode-in-opensearch-3-10/",
+        "https://opensearch.org/blog/explore-opensearch-3-10/",
+        "https://github.com/opensearch-project/OpenSearch"
+      ],
+      "github_stars": null,
+      "latest_release": "3.10.1",
+      "latest_release_date": "2026-11-24",
+      "latest_release_date_note": "官方版本记录。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "apache-solr",
+      "name": "Apache Solr",
+      "official_url": "https://solr.apache.org/",
+      "github_url": "https://github.com/apache/solr",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "基于 Lucene 的搜索服务器，强项是复杂全文查询、分面和可配置 schema。",
+      "price_summary": "Apache-2.0 免费自建，基础设施另计。",
+      "free_tier_limits": "推荐已修补的 10.1.0 或 9.11.0（9.x 末版），Solr 10.x 服务端 Java 21+，SolrJ 17+。SolrCloud 使用集群和副本；向量与全文可通过查询组合、重排实现。中文需选择相应分析链，外部 LLM 编码服务成本不包含在免费软件内。",
+      "prices": [
+        {
+          "plan": "免费开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，服务器及模型费用另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0。"
+        },
+        "keyword": {
+          "value": "yes",
+          "note": "Lucene 全文、命中高亮。"
+        },
+        "typo": {
+          "value": "yes",
+          "note": "Fuzzy 查询配置。"
+        },
+        "facets": {
+          "value": "yes",
+          "note": "Facet 与过滤查询。"
+        },
+        "chinese": {
+          "value": "yes",
+          "note": "配置中文分析链。"
+        },
+        "hybrid": {
+          "value": "yes",
+          "note": "向量查询与重排，模型自行准备。"
+        },
+        "cluster": {
+          "value": "yes",
+          "note": "SolrCloud 集群、副本。"
+        },
+        "rank": {
+          "value": "yes",
+          "note": "查询权重及重排。"
+        }
+      },
+      "sources": [
+        "https://solr.apache.org/downloads",
+        "https://solr.apache.org/news.html",
+        "https://solr.apache.org/guide/solr/latest/upgrade-notes/major-changes-in-solr-10.html",
+        "https://solr.apache.org/guide/solr/10_0/deployment-guide/system-requirements.html",
+        "https://solr.apache.org/guide/solr/latest/query-guide/dense-vector-search.html",
+        "https://solr.apache.org/guide/solr/latest/query-guide/faceting.html",
+        "https://solr.apache.org/guide/solr/latest/indexing-guide/language-analysis.html"
+      ],
+      "github_stars": null,
+      "latest_release": "10.1.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方推荐修补版本。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "meilisearch",
+      "name": "Meilisearch",
+      "official_url": "https://www.meilisearch.com/",
+      "github_url": "https://github.com/meilisearch/meilisearch",
+      "license": "MIT (Community); BUSL-1.1 (Enterprise)",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "轻量 Rust 搜索引擎，默认即时搜索和拼写容错，可配置混合检索。",
+      "price_summary": "MIT 社区版免费；Cloud US$20/月起，14 天试用；企业高可用功能另计。",
+      "free_tier_limits": "社区版 MIT（第三方代码另有许可）；企业版如分片与复制采用 BSL 1.1，生产使用需商业许可。Cloud 官网 XS US$20/月起，0.5 vCPU/1 GB RAM，起价包含最低 32 GiB 磁盘；实例及地区价格不同，磁盘 US$0.165/GiB（至少 32 GiB）和出站 US$0.15/GB 计入实际账单。默认 5 字符起容许 1 个拼写错误、9 字符起 2 个；中文 1.15 改进 tokenizer，升级旧索引需重建。混合搜索可配置本地或第三方 embedding，重建向量可能产生费用。",
+      "prices": [
+        {
+          "plan": "免费开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，服务器及模型费用另计。"
+        },
+        {
+          "plan": "Cloud XS",
+          "price": "20",
+          "currency": "USD",
+          "period": "month",
+          "note": "起价包含 32 GiB 磁盘；超出磁盘、出站及地区影响实际账单。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "付费许可或托管服务独立报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "MIT 社区版。"
+        },
+        "keyword": {
+          "value": "yes",
+          "note": "默认全文即时搜索。"
+        },
+        "typo": {
+          "value": "yes",
+          "note": "可配置 1–2 字符错误阈值。"
+        },
+        "facets": {
+          "value": "yes",
+          "note": "设置 filterableAttributes。"
+        },
+        "chinese": {
+          "value": "yes",
+          "note": "Charabia 中文分词；旧索引需重建。"
+        },
+        "hybrid": {
+          "value": "yes",
+          "note": "Hybrid + embedder，模型可能收费。"
+        },
+        "cluster": {
+          "value": "paid",
+          "note": "企业分片与复制，社区版非原生 HA。"
+        },
+        "rank": {
+          "value": "yes",
+          "note": "排名规则、同义词、字段权重。"
+        }
+      },
+      "sources": [
+        "https://www.meilisearch.com/pricing",
+        "https://www.meilisearch.com/open-source",
+        "https://www.meilisearch.com/solutions/enterprise",
+        "https://www.meilisearch.com/docs/capabilities/full_text_search/relevancy/typo_tolerance_settings",
+        "https://www.meilisearch.com/blog/meilisearch-1-15",
+        "https://www.meilisearch.com/docs/capabilities/hybrid_search/overview",
+        "https://github.com/meilisearch/meilisearch/blob/main/LICENSE-EE",
+        "https://github.com/meilisearch/meilisearch/releases/tag/v1.60.2"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.60.2",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub 安全补丁版本。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "typesense",
+      "name": "Typesense",
+      "official_url": "https://typesense.org/",
+      "github_url": "https://github.com/typesense/typesense",
+      "license": "GPL-3.0 (server); Apache-2.0 (JS client)",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows (Docker)",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "注重即时搜索、拼写容错及易用 API 的搜索引擎，支持关键词与向量混合。",
+      "price_summary": "GPL-3.0 服务端免费自建；Cloud 按集群运行时间计费，免费额度为一次性。",
+      "free_tier_limits": "服务器 GPL-3.0，客户端库与服务端许可区分。Cloud 新账号符合配置的一次性 720 小时和 10 GB 带宽额度，不是每月刷新；集群运行即使空闲也收费。支持多节点 HA，各节点持有完整数据集副本，并非自动将索引分片扩容。中文字段 locale=zh；keyword/vector rank fusion 可以用自动 embedding 或外部向量，模型费用另计。",
+      "prices": [
+        {
+          "plan": "免费开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，服务器及模型费用另计。"
+        },
+        {
+          "plan": "Cloud",
+          "price": "按量计费",
+          "currency": null,
+          "period": null,
+          "note": "按集群配置与运行时间计费；适用的一次性额度。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "GPL-3.0 免费自建。"
+        },
+        "keyword": {
+          "value": "yes",
+          "note": "全文即时搜索。"
+        },
+        "typo": {
+          "value": "yes",
+          "note": "字段级 typo 配置。"
+        },
+        "facets": {
+          "value": "yes",
+          "note": "filter_by 与 facet_by。"
+        },
+        "chinese": {
+          "value": "yes",
+          "note": "locale=zh 字段。"
+        },
+        "hybrid": {
+          "value": "yes",
+          "note": "关键词和向量 rank fusion。"
+        },
+        "cluster": {
+          "value": "yes",
+          "note": "多节点完整数据副本 HA。"
+        },
+        "rank": {
+          "value": "yes",
+          "note": "字段权重、排序、自定义规则。"
+        }
+      },
+      "sources": [
+        "https://typesense.org/downloads/",
+        "https://typesense.org/docs/30.2/api/collections.html",
+        "https://typesense.org/docs/30.2/api/vector-search.html",
+        "https://typesense.org/docs/30.0/api/search.html",
+        "https://typesense.org/docs/guide/high-availability.html",
+        "https://typesense.org/docs/guide/typesense-cloud-vs-self-hosted.html",
+        "https://cloud-help.typesense.org/article/how-does-the-free-tier-work",
+        "https://cloud-help.typesense.org/article/billing-process",
+        "https://github.com/typesense/typesense",
+        "https://github.com/typesense/typesense-js/blob/master/LICENSE"
+      ],
+      "github_stars": null,
+      "latest_release": "v30.2",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方下载及版本文档。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "algolia",
+      "name": "Algolia",
+      "official_url": "https://www.algolia.com/",
+      "github_url": null,
+      "license": "商业专有",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "托管搜索与发现服务，常用于电商、文档和站内即时搜索，无需维护搜索集群。",
+      "price_summary": "Free：每月 10,000 搜索请求、50,000 条记录；Grow / Grow Plus 按量；Elevate 年度合同询价。",
+      "free_tier_limits": "Free 无需信用卡，另含每月 5,000 推荐请求及 5,000 crawls。Grow/Grow Plus 各含每月 10,000 搜索请求及 100,000 记录，额外搜索分别 US$0.50/千次和 US$1.75/千次，额外记录 US$0.40/千条；标准副本计入记录，虚拟副本不计。Grow Plus 有 AI 排名等，不等于 NeuralSearch；关键词+语义混合 NeuralSearch 属 Elevate 年度合同。中文支持分词/语言配置，但官方明确中文、日文、韩文不支持一般字符距离拼写容错；不得推断中文子词匹配。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "10,000 搜索请求/月，50,000 记录。"
+        },
+        {
+          "plan": "Grow",
+          "price": "按量计费",
+          "currency": null,
+          "period": null,
+          "note": "额外搜索 US$0.50/千次，记录 US$0.40/千条。"
+        },
+        {
+          "plan": "Grow Plus",
+          "price": "按量计费",
+          "currency": null,
+          "period": null,
+          "note": "额外搜索 US$1.75/千次，记录 US$0.40/千条。"
+        },
+        {
+          "plan": "Elevate",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "年度合同，含 NeuralSearch。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "no",
+          "note": "托管服务，非自建引擎。"
+        },
+        "keyword": {
+          "value": "yes",
+          "note": "Free 核心关键词检索。"
+        },
+        "typo": {
+          "value": "partial",
+          "note": "支持拼音文字语言的一般 typo；中文等不支持。"
+        },
+        "facets": {
+          "value": "yes",
+          "note": "过滤、分面和浏览。"
+        },
+        "chinese": {
+          "value": "yes",
+          "note": "CJK 词检测；非任意子词匹配。"
+        },
+        "hybrid": {
+          "value": "paid",
+          "note": "NeuralSearch 属 Elevate；非 Grow Plus。"
+        },
+        "cluster": {
+          "value": "partial",
+          "note": "托管可扩展；Elevate 增强 SLA，非自建集群。"
+        },
+        "rank": {
+          "value": "partial",
+          "note": "基本排名配置；AI 排名和规则额度依套餐。"
+        }
+      },
+      "sources": [
+        "https://www.algolia.com/pricing",
+        "https://www.algolia.com/pricing/free-plan",
+        "https://www.algolia.com/pricing/grow-plan",
+        "https://www.algolia.com/pricing/grow-plus",
+        "https://www.algolia.com/pricing/elevate",
+        "https://www.algolia.com/doc/guides/ai-relevance/neuralsearch/get-started",
+        "https://support.algolia.com/hc/en-us/articles/15745996583441-How-am-I-billed-on-the-Grow-plan",
+        "https://support.algolia.com/hc/en-us/articles/9468559590161-Why-is-typoTolerance-not-working-in-Korean",
+        "https://support.algolia.com/hc/en-us/articles/4406975245073-Which-languages-are-supported-by-the-engine",
+        "https://support.algolia.com/hc/en-us/articles/7789576203281-Does-Algolia-support-languages-that-don-t-use-spaces-such-as-Japanese-or-Thai"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
