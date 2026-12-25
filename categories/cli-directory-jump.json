@@ -1,0 +1,363 @@
+{
+  "category_slug": "cli-directory-jump",
+  "category_name_zh": "命令行目录跳转",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "这些工具根据使用过的目录检索路径，不是整盘文件内容搜索，也不等于通用文件管理。路径历史可能暴露项目名或私人目录；迁移前备份、确认目录后再执行命令，不建议无意间同步工作和个人历史。",
+  "features": [
+    {
+      "key": "ranked",
+      "label": "历史权重跳转"
+    },
+    {
+      "key": "interactive",
+      "label": "交互式选择"
+    },
+    {
+      "key": "child",
+      "label": "子目录范围"
+    },
+    {
+      "key": "parent",
+      "label": "项目根与父目录"
+    },
+    {
+      "key": "migration",
+      "label": "历史迁移"
+    },
+    {
+      "key": "exclude",
+      "label": "路径排除"
+    },
+    {
+      "key": "cleanup",
+      "label": "历史清理"
+    },
+    {
+      "key": "shells",
+      "label": "多 Shell 集成"
+    },
+    {
+      "key": "sync",
+      "label": "内置跨设备同步"
+    }
+  ],
+  "products": [
+    {
+      "id": "zoxide",
+      "name": "zoxide",
+      "official_url": "https://github.com/ajeetdsouza/zoxide",
+      "github_url": "https://github.com/ajeetdsouza/zoxide",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "FreeBSD",
+        "Windows (WSL2)"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "跨 Shell 的智能目录跳转，按近期访问及频率排名，可选 fzf 交互筛选。",
+      "price_summary": "免费开源，MIT；本地使用无需订阅。",
+      "free_tier_limits": "v0.11.0。Rust 程序，Linux/WSL、macOS、Windows、BSD；Bash、Zsh、Fish、PowerShell、Nushell（0.106.0+）、其他支持的 Shell 需初始化。默认根据目录变化更新权重；zi 交互选择依赖 fzf 0.51.0+，并非基础跳转的必需组件。支持从 Atuin、autojump、fasd、z、z.lua、Zsh-z 导入目录历史。0.11.0 自动迁移 db.zo 到明文 db.txt 并移除旧数据库，macOS 默认目录也发生迁移；升级前备份。_ZO_EXCLUDE_DIRS 可排除路径，设置时会替换默认 HOME 规则；本地路径明文不是加密数据库，不提供内置云同步。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地工具免费；可选外部依赖独立安装。"
+        }
+      ],
+      "features": {
+        "ranked": {
+          "value": "yes",
+          "note": "按频率与近期访问排名。"
+        },
+        "interactive": {
+          "value": "yes",
+          "note": "zi 需要可选 fzf；部分 Shell 支持交互补全。"
+        },
+        "child": {
+          "value": "yes",
+          "note": "支持指定子目录范围。"
+        },
+        "parent": {
+          "value": "partial",
+          "note": "支持上一级和上次目录；未见项目根标记定位。"
+        },
+        "migration": {
+          "value": "yes",
+          "note": "多种历史工具的目录导入；先备份。"
+        },
+        "exclude": {
+          "value": "yes",
+          "note": "_ZO_EXCLUDE_DIRS 会替换默认 HOME 排除项。"
+        },
+        "cleanup": {
+          "value": "yes",
+          "note": "可移除条目、老化并延迟清理。"
+        },
+        "shells": {
+          "value": "yes",
+          "note": "多 Shell 初始化；交互补全范围更窄。"
+        },
+        "sync": {
+          "value": "no",
+          "note": "本地数据库；外部备份自行管理。"
+        }
+      },
+      "sources": [
+        "https://github.com/ajeetdsouza/zoxide/releases/tag/v0.11.0",
+        "https://github.com/ajeetdsouza/zoxide/blob/v0.11.0/README.md",
+        "https://github.com/ajeetdsouza/zoxide/blob/v0.11.0/LICENSE",
+        "https://github.com/ajeetdsouza/zoxide/wiki/Algorithm",
+        "https://github.com/ajeetdsouza/zoxide/blob/v0.11.0/man/man1/zoxide-query.1"
+      ],
+      "github_stars": 41255,
+      "latest_release": "0.11.0",
+      "latest_release_date": "2026-12-03 18:33",
+      "latest_release_date_note": "GitHub 发布 2026-12-03T10:33:45Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "z-lua",
+      "name": "z.lua",
+      "official_url": "https://github.com/skywind3000/z.lua",
+      "github_url": "https://github.com/skywind3000/z.lua",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Windows (WSL2)"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Lua 脚本支持多 Shell 历史跳转、号码选择、fzf 和项目根返回。",
+      "price_summary": "免费开源，MIT；本地使用无需订阅。",
+      "free_tier_limits": "v1.8.27。需要 Lua 5.1/5.2/5.3+ 或 LuaJIT；Bash/Zsh 等 POSIX Shell、Fish、Nushell、PowerShell，Windows cmd 通过 Clink 或 Cmder 集成；WSL1 另需 Lua filesystem。近期访问和频率加权，-i 数字列表、-I 可选 fzf，-b 支持项目根标记/父路径跳转；默认 ~/.zlua，_ZL_DATA 可更改，_ZL_EXCLUDE_DIRS 逗号分隔，_ZL_ADD_ONCE 仅在目录变化时更新。可转换 z.sh/autojump 的本地数据，先备份并确认格式。关闭路径检查后需手动清理；无内置云同步。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地工具免费；可选外部依赖独立安装。"
+        }
+      ],
+      "features": {
+        "ranked": {
+          "value": "yes",
+          "note": "近期访问与频率加权。"
+        },
+        "interactive": {
+          "value": "yes",
+          "note": "内置数字选择；-I 可选 fzf。"
+        },
+        "child": {
+          "value": "yes",
+          "note": "-c 限制当前目录下的路径。"
+        },
+        "parent": {
+          "value": "yes",
+          "note": "-b 可跳转项目根、指定父路径。"
+        },
+        "migration": {
+          "value": "partial",
+          "note": "README 提供数据格式转换方式，非专用导入向导。"
+        },
+        "exclude": {
+          "value": "yes",
+          "note": "_ZL_EXCLUDE_DIRS 支持排除目录。"
+        },
+        "cleanup": {
+          "value": "yes",
+          "note": "数据老化；--purge 清理无效路径。"
+        },
+        "shells": {
+          "value": "yes",
+          "note": "POSIX、Fish、Nushell、PowerShell、cmd 需对应集成。"
+        },
+        "sync": {
+          "value": "no",
+          "note": "本地历史文件，无内置同步。"
+        }
+      },
+      "sources": [
+        "https://github.com/skywind3000/z.lua/releases/tag/1.8.27",
+        "https://github.com/skywind3000/z.lua/blob/1.8.27/README.md",
+        "https://github.com/skywind3000/z.lua/blob/1.8.27/README.cn.md",
+        "https://github.com/skywind3000/z.lua/blob/1.8.27/LICENSE"
+      ],
+      "github_stars": 3148,
+      "latest_release": "1.8.27",
+      "latest_release_date": "2026-10-29 00:03",
+      "latest_release_date_note": "GitHub 发布 2026-10-28T16:03:54Z，转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "zsh-z",
+      "name": "Zsh-z",
+      "official_url": "https://github.com/agkozak/zsh-z",
+      "github_url": "https://github.com/agkozak/zsh-z",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows (WSL2)",
+        "Windows (Cygwin/MSYS2)"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "原生 Zsh 脚本，兼容 z.sh 历史，支持排序补全与本地数据保护。",
+      "price_summary": "免费开源，MIT；本地使用无需订阅。",
+      "free_tier_limits": "v2.0.1。仅 Zsh（最低文档版本 4.3.11）；Linux/macOS 及 WSL、Cygwin/MSYS2 中的 Zsh，非原生 cmd 或 PowerShell 插件。Oh My Zsh 已集成 z 插件；版本与独立发行可能不同。默认 ~/.z，可与 rupa/z 共享格式，fasd 同格式、autojump 需转换；先备份。-c 子目录范围，-l 列匹配，-e 仅显示最佳路径；ZSHZ_EXCLUDE_DIRS 排除，-x/-xR 清理历史条目而非真实目录。2.0 默认文件权限 600（旧文件下一次写入时收紧），锁等待默认 1 秒，超时自动记录可能被丢弃；非加密存储。2.0.1 修复 NO_CLOBBER 条件的数据库写入问题；无内置同步。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地工具免费；可选外部依赖独立安装。"
+        }
+      ],
+      "features": {
+        "ranked": {
+          "value": "yes",
+          "note": "近期与访问频率、可按权重或时间。"
+        },
+        "interactive": {
+          "value": "partial",
+          "note": "原生 Tab 补全排序、列表；未核实独立 fzf 选择。"
+        },
+        "child": {
+          "value": "yes",
+          "note": "-c 只匹配当前目录下的子目录。"
+        },
+        "parent": {
+          "value": "no",
+          "note": "未提供项目根标记式父目录定位。"
+        },
+        "migration": {
+          "value": "partial",
+          "note": "兼容 rupa/z 格式；fasd 同格式，autojump 需转换。"
+        },
+        "exclude": {
+          "value": "yes",
+          "note": "ZSHZ_EXCLUDE_DIRS。"
+        },
+        "cleanup": {
+          "value": "yes",
+          "note": "-x/-xR 清理数据库记录，不删除真实目录。"
+        },
+        "shells": {
+          "value": "no",
+          "note": "仅 Zsh，含在对应平台运行的 Zsh。"
+        },
+        "sync": {
+          "value": "no",
+          "note": "本地文本数据且可独立备份。"
+        }
+      },
+      "sources": [
+        "https://github.com/agkozak/zsh-z",
+        "https://github.com/agkozak/zsh-z/releases/tag/v2.0.1",
+        "https://github.com/agkozak/zsh-z/blob/v2.0.1/README.md",
+        "https://github.com/agkozak/zsh-z/blob/v2.0.1/LICENSE"
+      ],
+      "github_stars": 2476,
+      "latest_release": "2.0.1",
+      "latest_release_date": "2026-10-02 10:48",
+      "latest_release_date_note": "GitHub 发布页时间 2026-10-02T02:48:58Z，转换北京时间；版本说明日期 2026-10-01。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "autojump",
+      "name": "autojump",
+      "official_url": "https://github.com/wting/autojump",
+      "github_url": "https://github.com/wting/autojump",
+      "license": "GPL-3.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "BSD"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "经典 Python/Shell 目录跳转，权重数据库、子目录优先和文件管理器唤起。",
+      "price_summary": "免费开源，GPL-3.0-or-later；本地使用无需订阅。",
+      "free_tier_limits": "22.5.3（上游标签及 Homebrew 稳定包已核实；精确发布时间未核实）。传统 Shell/Python 程序；Linux/macOS 与 Bash/Zsh 为官方一级支持，Fish、tcsh、Windows Clink、BSD 为社区支持。目录需先访问或手动加入；按权重及关键词匹配，jc 优先子目录而非严格限定范围，jo/jco 可打开系统文件管理器。autojump.txt 明文本地路径及权重，备份文件也有路径；--purge 清理不存在的历史记录、--stat 查看数据库。未核实内置自定义排除目录规则、迁移导入或内置云同步；长期未核实新版上游发布，安装时检查 Python 和 Shell 兼容性。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地工具免费；可选外部依赖独立安装。"
+        }
+      ],
+      "features": {
+        "ranked": {
+          "value": "yes",
+          "note": "本地访问权重与模糊匹配。"
+        },
+        "interactive": {
+          "value": "partial",
+          "note": "有 Tab 补全；未见内置 fzf 选择。"
+        },
+        "child": {
+          "value": "partial",
+          "note": "jc 只是优先子目录。"
+        },
+        "parent": {
+          "value": "no",
+          "note": "没有项目根标记式父目录跳转。"
+        },
+        "migration": {
+          "value": "unknown",
+          "note": "未核实内置导入。"
+        },
+        "exclude": {
+          "value": "unknown",
+          "note": "除 HOME 特例外，自定义路径过滤未核实。"
+        },
+        "cleanup": {
+          "value": "yes",
+          "note": "--purge 移除不存在的历史路径；可调整权重。"
+        },
+        "shells": {
+          "value": "yes",
+          "note": "Bash/Zsh 一级；Fish/tcsh/Clink 社区支持。"
+        },
+        "sync": {
+          "value": "no",
+          "note": "本地历史和备份文件。"
+        }
+      },
+      "sources": [
+        "https://github.com/wting/autojump",
+        "https://github.com/wting/autojump/blob/release-v22.5.3/bin/autojump",
+        "https://github.com/wting/autojump/blob/release-v22.5.3/LICENSE",
+        "https://github.com/wting/autojump/blob/master/docs/install.md",
+        "https://formulae.brew.sh/formula/autojump",
+        "https://github.com/Homebrew/homebrew-core/blob/3469fbe532b3c0fc805c825e15506544c4a1ba09/Formula/a/autojump.rb"
+      ],
+      "github_stars": 16970,
+      "latest_release": "22.5.3",
+      "latest_release_date": null,
+      "latest_release_date_note": "标签 release-v22.5.3 和 Homebrew 稳定包已核实，未核实上游 GitHub Release 精确时刻。",
+      "maintenance_status": "低频维护",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
