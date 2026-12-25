@@ -1,0 +1,468 @@
+{
+  "category_slug": "appointment-scheduling-tools",
+  "category_name_zh": "预约排程与会议预约",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "面向通过预约链接安排咨询、面试、课程和会议的个人与团队；按主持席位、团队路由、收款、日历冲突、API 额度、MCP 实际授权和自托管边界比较。预约数量与程序化调用限额不同，连接日历不代表授权发送、改期、取消或收款。",
+  "features": [
+    {
+      "key": "booking_links",
+      "label": "预约链接与可用时间"
+    },
+    {
+      "key": "calendar_sync",
+      "label": "日历连接与冲突检查"
+    },
+    {
+      "key": "group_recurring",
+      "label": "多人座位与重复预约"
+    },
+    {
+      "key": "team_routing",
+      "label": "团队轮转与共同主持"
+    },
+    {
+      "key": "payment",
+      "label": "预约收款"
+    },
+    {
+      "key": "notifications",
+      "label": "确认与提醒自动化"
+    },
+    {
+      "key": "embed_branding",
+      "label": "嵌入与品牌定制"
+    },
+    {
+      "key": "api_mcp",
+      "label": "API、Webhook 与 MCP"
+    },
+    {
+      "key": "self_host",
+      "label": "自托管部署"
+    },
+    {
+      "key": "data_privacy",
+      "label": "日历及预约数据边界"
+    }
+  ],
+  "products": [
+    {
+      "id": "cal-com",
+      "name": "Cal.com",
+      "official_url": "https://cal.com/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "Browser extension"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "托管预约排程工具，免费个人不限预约类型与事件；团队轮转、集体预约、企业权限及官方 MCP。",
+      "price_summary": "个人永久免费，无需信用卡；Teams US$144/人/年或 US$16/人/月，Organizations US$336/人/年或 US$37/人/月，企业询价。",
+      "free_tier_limits": "免费 1 位主持人、无限预约链接/日历连接/预约量，支持个人座位预约、确认、改期、取消、Stripe/PayPal 收款、基本邮件/SMS 与工作流；支付服务商费及高级通知限额另计。团队 14 天试用，Teams 加团队轮转、集体及托管链接、路由、团队重复事件、定制通知、品牌去除和分析；Organizations 多子团队、SSO/SCIM、角色及额外 API。自 2026-04-14 商业 Cal.com 转为闭源；可向销售询企业本地部署，MIT Cal.diy 是单独社区版。官方托管 MCP 通过 OAuth 2.1，支持查询/创建/更新/取消预约及事件类型等；由客户端授权和确认。官网个人自带 Agent 连接 MCP 使用自身模型 token 可免费，不能推断无限免费的 API；Cal.ai 电话独立计费 29 credits/分钟（US$0.29），Teams 750、Organizations 1000 credits/人/月，可购买更多。服务端处理日历标题、描述、起止时间、位置和参与者等数据；可用时间对外显示不等于所有数据不上传或端到端加密。",
+      "prices": [
+        {
+          "plan": "个人免费",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "单主持人，不限普通链接、日历与预约。"
+        },
+        {
+          "plan": "Teams 年付",
+          "price": "144",
+          "currency": "USD",
+          "period": "year",
+          "note": "每人每年，月付 $16；14 天试用。"
+        },
+        {
+          "plan": "Organizations 年付",
+          "price": "336",
+          "currency": "USD",
+          "period": "year",
+          "note": "每人每年，月付 $37；14 天试用。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "企业协议与本地部署可询销售。"
+        }
+      ],
+      "features": {
+        "booking_links": {
+          "value": "yes",
+          "note": "免费个人无限链接与普通预约；时区、可用时间、确认。"
+        },
+        "calendar_sync": {
+          "value": "yes",
+          "note": "免费个人不限连接日历；第三方具体权限另计。"
+        },
+        "group_recurring": {
+          "value": "partial",
+          "note": "个人可设座位；团队重复活动为 Teams；不同于多主持。"
+        },
+        "team_routing": {
+          "value": "partial",
+          "note": "轮转、共同主持、路由需 Teams；组织级路由另有权益。"
+        },
+        "payment": {
+          "value": "yes",
+          "note": "个人免费可接 Stripe、PayPal，支付服务商费独立。"
+        },
+        "notifications": {
+          "value": "partial",
+          "note": "基础邮件/SMS 及工作流免费，团队定制和 AI 电话付费。"
+        },
+        "embed_branding": {
+          "value": "partial",
+          "note": "嵌入与链接；去品牌需 Teams，企业子域名 Organizations。"
+        },
+        "api_mcp": {
+          "value": "yes",
+          "note": "官方 MCP、REST API 与 Webhooks，OAuth 权限和套餐配额。"
+        },
+        "self_host": {
+          "value": "partial",
+          "note": "商业版闭源，企业本地交付需另行联系；Cal.diy 独立。"
+        },
+        "data_privacy": {
+          "value": "partial",
+          "note": "托管处理日历与预约数据，授权范围可撤销，不等于 E2E。"
+        }
+      },
+      "sources": [
+        "https://cal.com/pricing",
+        "https://cal.com/about",
+        "https://cal.com/blog/cal-com-goes-closed-source-why",
+        "https://cal.com/blog/cal-diy-open-source-to-closed-source",
+        "https://site.cal.com/blog/how-to-streamline-business-operations-with-on-premise-calendar-scheduling",
+        "https://cal.com/docs/mcp-server",
+        "https://cal.com/ai",
+        "https://cal.com/privacy"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "cal-diy",
+      "name": "Cal.diy",
+      "official_url": "https://www.cal.diy/",
+      "github_url": "https://github.com/calcom/cal.diy",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Self-hosted (Docker)"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "从原 Cal.com 公开仓库演变而来的社区自托管版；核心排程、预约与 API v2，维护和数据安全由部署者负责。",
+      "price_summary": "MIT 源码免费，自备主机、数据库、域名及相关第三方服务；不等于免费的商业托管。",
+      "free_tier_limits": "2026-04-15 官方公布 Cal.diy 与商业 Cal.com 分离，当前主分支改 MIT。官方建议个人、非生产用途，不保证安全性；这是供应商使用建议而非 MIT 许可证禁止商用。支持事件类型、重复、座位、私有链接、预约管理、可用时间、Google/Microsoft/Apple/CalDAV/飞书等日历、Stripe/PayPal、视频会议和嵌入；需要自行配置 OAuth/API 密钥、数据库安全、邮件、备份、升级和相关服务费用。移除团队与组织、轮转、共同主持、路由、工作流、即时预约、AI 电话、SSO、Insights、API v1 与预约审计，保留 REST API v2、API Key、OAuth 与 Webhook；未核实当前社区版官方 MCP。GitHub 仓库承继原 Cal.com 历史与 Star，Latest v6.2.0 (2026-03-01 UTC) 早于拆分，不代表当前 MIT 主分支的新版本；分离后稳定版本未核实。",
+      "prices": [
+        {
+          "plan": "社区自托管",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MIT 代码，无托管服务。基础设施与第三方服务另计。"
+        }
+      ],
+      "features": {
+        "booking_links": {
+          "value": "yes",
+          "note": "事件类型、私人链接、可用时间和预约管理；自行部署。"
+        },
+        "calendar_sync": {
+          "value": "yes",
+          "note": "官方矩阵支持多来源日历，部署者自行配置。"
+        },
+        "group_recurring": {
+          "value": "yes",
+          "note": "重复事件及多人座位，与多主持团体不同。"
+        },
+        "team_routing": {
+          "value": "no",
+          "note": "团队、共同主持、轮转和 routing forms 已移除。"
+        },
+        "payment": {
+          "value": "yes",
+          "note": "Stripe/PayPal 收款集成，支付服务费和配置独立。"
+        },
+        "notifications": {
+          "value": "partial",
+          "note": "邮件及集成需自行配置；官方工作流自动化已移除。"
+        },
+        "embed_branding": {
+          "value": "yes",
+          "note": "保留内嵌、弹窗、悬浮按钮；自有部署域名。"
+        },
+        "api_mcp": {
+          "value": "partial",
+          "note": "API v2、OAuth/Key 与 Webhook；API v1 移除，官方 MCP 未核实。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "MIT 代码可 Docker 自托管；官方建议个人非生产使用。"
+        },
+        "data_privacy": {
+          "value": "partial",
+          "note": "自管 PostgreSQL/服务器；连外部日历、支付和视频仍涉及第三方。"
+        }
+      },
+      "sources": [
+        "https://www.cal.diy/",
+        "https://github.com/calcom/cal.diy",
+        "https://github.com/calcom/cal.diy/releases/tag/v6.2.0",
+        "https://cal.com/blog/cal-diy-open-source-to-closed-source",
+        "https://cal.com/blog/cal-com-goes-closed-source-why",
+        "https://api.github.com/repos/calcom/cal.diy"
+      ],
+      "github_stars": 51080,
+      "latest_release": "v6.2.0",
+      "latest_release_date": "2026-03-02 07:49",
+      "latest_release_date_note": "GitHub 继承旧项目发布；Latest v6.2.0 发布时间转北京时间，早于分拆，不作当前 MIT 稳定版本依据。2026-12-25 核实主仓库近期仍有更新，Star 继承自旧项目。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25",
+      "last_push_at": "2026-12-23T20:36:43Z"
+    },
+    {
+      "id": "calendly",
+      "name": "Calendly",
+      "official_url": "https://calendly.com/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "Browser extension"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "云端预约链接与团队会议排程，免费单类型；付费多类型、集体会议、提醒、支付、路由，开放官方 MCP。",
+      "price_summary": "Free 免费；年付 Standard US$120/席，Standard Plus US$216/席，Teams US$192/席及 Teams Plus US$288/席（前 30 席）；Enterprise US$15,000/年起、50 席起。Plus 含 Notetaker。",
+      "free_tier_limits": "免费 1 个活动类型、1 个日历连接、无限普通会议、嵌入和确认邮件；获邀者不占主持席位。Standard 无限事件类型、最多 6 个日历连接、提醒/自动化、群组（一主持多人）与集体（多主持一人）、Stripe/PayPal；Teams 再加轮转和路由、集中管理；团队年付边际席位阶梯折扣从第 31 位开始，而非前 30 位追溯优惠。Plus 套餐含不限量 Notetaker 及 Callie，地区、账户和英语支持以官网为准；不是免费 MCP 的前置条件。2026-11-03 起 Scheduling API 与 Webhook 全套餐可用，官方 MCP OAuth 也可免费连接，实际读写按授权与功能套餐；免费/试用 API 创建预约每用户每天 5 次，免费通用 API 每用户每分钟 50 次，超额返回 429；付费非 Enterprise 创建预约 10/分钟、50/小时、100/天，通用 API 500/分钟；特定 Webhook 事件仍需相应功能。网页普通预约无数量上限并不意味着 API 无限制。托管 Google Cloud/Kubernetes，传输和静态存储加密，对外预约显示可用时间，不等于云端不处理或 E2E。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "一类事件、一个日历，普通预约无限。"
+        },
+        {
+          "plan": "Standard 年付",
+          "price": "120",
+          "currency": "USD",
+          "period": "year",
+          "note": "每主持席位，最多六个日历连接。"
+        },
+        {
+          "plan": "Standard Plus 年付",
+          "price": "216",
+          "currency": "USD",
+          "period": "year",
+          "note": "每主持席位，含 Notetaker / Callie。"
+        },
+        {
+          "plan": "Teams 年付",
+          "price": "192",
+          "currency": "USD",
+          "period": "year",
+          "note": "前 30 席每席，更多席位阶梯折扣。"
+        },
+        {
+          "plan": "Teams Plus 年付",
+          "price": "288",
+          "currency": "USD",
+          "period": "year",
+          "note": "前 30 席每席，含 AI 功能。"
+        },
+        {
+          "plan": "Enterprise 年付起",
+          "price": "15000",
+          "currency": "USD",
+          "period": "year",
+          "note": "美元，至少 50 席，实际报价。"
+        }
+      ],
+      "features": {
+        "booking_links": {
+          "value": "partial",
+          "note": "免费一种活动、无限普通预约；更多类型需 Standard。"
+        },
+        "calendar_sync": {
+          "value": "partial",
+          "note": "免费接一个日历，Standard 起最多六个。"
+        },
+        "group_recurring": {
+          "value": "partial",
+          "note": "Standard 起 group/collective；不推断自由重复预约。"
+        },
+        "team_routing": {
+          "value": "partial",
+          "note": "互相共同主持 Standard；轮转和路由 Teams。"
+        },
+        "payment": {
+          "value": "partial",
+          "note": "Standard 及以上 Stripe/PayPal，处理费另计。"
+        },
+        "notifications": {
+          "value": "partial",
+          "note": "免费确认邮件；提醒及工作流 Standard。"
+        },
+        "embed_branding": {
+          "value": "partial",
+          "note": "免费可定制链接/嵌入，进阶品牌/页面付费。"
+        },
+        "api_mcp": {
+          "value": "yes",
+          "note": "官方 API、MCP、Webhook 全计划，功能/配额不同。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "官方定位为托管云服务，未提供自托管产品。"
+        },
+        "data_privacy": {
+          "value": "partial",
+          "note": "云端处理、加密传输与静态存储、邀请者只见可用时段。"
+        }
+      },
+      "sources": [
+        "https://calendly.com/pricing/",
+        "https://calendly.com/help/choose-the-right-calendly-plan-for-your-team",
+        "https://calendly.com/blog/calendly-versus-otter",
+        "https://calendly.com/help/connect-calendly-to-your-ai-tools",
+        "https://developer.calendly.com/release-notes/2026/11/3",
+        "https://developer.calendly.com/api-docs/overview/rate-limits",
+        "https://developer.calendly.com/docs/mcp/supported-tools",
+        "https://calendly.com/help/your-privacy-and-security",
+        "https://calendly.com/scheduling/calendar-connections/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "tidycal",
+      "name": "TidyCal",
+      "official_url": "https://tidycal.com/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "AppSumo 预约工具，免费不限链接与预约，另提供个人/Agency 买断、Pro 订阅、收款和官方 MCP。",
+      "price_summary": "Free 免费；Individual Lifetime US$29、Agency Lifetime US$79 一次性，Pro US$99/年或 $12/月。Free 与买断 Stripe OAuth 收款另收 1% 平台费；Pro 无平台费。",
+      "free_tier_limits": "免费无限预约类型和预约量，1 个可读日历、1 个可写主日历，群组、重复与套餐预约、PayPal/Stripe 收款、嵌入、普通邮件及自定义问题。个人买断 10 可读日历、自动视频链接、定制邮件、AI 与导出；Agency 买断新增团队轮转与共同主持，2026-09-01 起新购仅 4 成员（含所有者）、10 日历、每月 10 SMS 段（美国/加拿大）、无自定义域名；此前买断保留 25 日历、无限成员、20 SMS 段及自定义域名，2026 年 4 月 Pro 上线前的个人买断也可保留自定义域名。Pro 无限团队成员、日历和 SMS 段（地区仍限美国/加拿大）、无品牌、自定义域名。Free/买断 Stripe OAuth 收款 1% 平台费叠加 Stripe 手续费，Free 由客户支付、买断可自付；PayPal 无 TidyCal 平台费，非免处理费。API/签名 Webhook/MCP 全计划，60 请求/账号/分钟，超额拒绝至重置，最多 10 个 Webhook（含 Zapier）；API 付费类型仅在优惠券抵至零时可预约，不能直接完成非零收款。MCP OAuth 授权后可查询、预约、批准、取消、建类型/投票/联系人；部分客户端写入另需勾选。读取日历标题与时间、不读描述，写入主日历；数据存托管服务，CSV 导出付费、删除免费自助/付费联系支持，不声称 E2E。无原生移动端。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "无限普通预约/类型；一个可读日历。"
+        },
+        {
+          "plan": "Individual Lifetime",
+          "price": "29",
+          "currency": "USD",
+          "period": "once",
+          "note": "买断，10 日历与进阶个人功能。"
+        },
+        {
+          "plan": "Agency Lifetime",
+          "price": "79",
+          "currency": "USD",
+          "period": "once",
+          "note": "新购 4 人/10 日历/每月 10 SMS 段，旧版另计。"
+        },
+        {
+          "plan": "Pro 年付",
+          "price": "99",
+          "currency": "USD",
+          "period": "year",
+          "note": "月付 $12，无 TidyCal Stripe 平台费。"
+        }
+      ],
+      "features": {
+        "booking_links": {
+          "value": "yes",
+          "note": "无限链接和预约类型，预约页及可用时间。"
+        },
+        "calendar_sync": {
+          "value": "partial",
+          "note": "免费 1、个人/新 Agency 10、Pro 无限；一个可写主日历。"
+        },
+        "group_recurring": {
+          "value": "yes",
+          "note": "免费群组、重复与套餐预约；不是多主持团队功能。"
+        },
+        "team_routing": {
+          "value": "partial",
+          "note": "Agency/Pro 团队轮转、共同主持，新 Agency 四成员。"
+        },
+        "payment": {
+          "value": "yes",
+          "note": "各计划支持 Stripe/PayPal，Stripe OAuth Free/买断加 1%。"
+        },
+        "notifications": {
+          "value": "partial",
+          "note": "普通邮件免费，定制邮件付费；Agency/Pro SMS 地区限制。"
+        },
+        "embed_branding": {
+          "value": "partial",
+          "note": "嵌入免费，Pro 去品牌及自定义域名，旧买断权益不同。"
+        },
+        "api_mcp": {
+          "value": "yes",
+          "note": "免费 OAuth MCP、API、Webhook，额度与支付/写权限限制。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "AppSumo 托管服务，未提供自托管产品。"
+        },
+        "data_privacy": {
+          "value": "partial",
+          "note": "读标题/时间，不读描述；一个主日历写入，数据删除与付费导出。"
+        }
+      },
+      "sources": [
+        "https://tidycal.com/pricing",
+        "https://help.tidycal.com/article/153-what-is-tidycal",
+        "https://help.tidycal.com/article/147-tidycal-automations",
+        "https://help.tidycal.com/article/739-faq",
+        "https://help.tidycal.com/article/751-calendar-configuration-guide",
+        "https://help.tidycal.com/article/722-tidycal-is-gdpr-compliant",
+        "https://help.tidycal.com/article/714-tidycal-vs-calendly",
+        "https://tidycal.com/privacy-policy",
+        "https://tidycal.com/dpa"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
