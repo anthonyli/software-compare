@@ -1,0 +1,431 @@
+{
+  "category_slug": "agent-execution-sandboxes",
+  "category_name_zh": "代码执行隔离与 Agent 沙箱",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "面向本机 Agent 与自建不可信代码运行。进程策略、语言解释器、应用内核和独立虚拟机不是等价的隔离层。应按威胁模型验证权限、挂载、网络及资源预算，不能仅凭支持沙箱就认定多租户安全。自建软件免费不等于云主机或模型调用免费。",
+  "features": [
+    {
+      "key": "native",
+      "label": "任意原生程序运行"
+    },
+    {
+      "key": "process",
+      "label": "宿主进程策略隔离"
+    },
+    {
+      "key": "python",
+      "label": "内置受限 Python 解释器"
+    },
+    {
+      "key": "oci",
+      "label": "OCI 容器运行时"
+    },
+    {
+      "key": "vm",
+      "label": "独立虚拟机隔离"
+    },
+    {
+      "key": "files",
+      "label": "文件系统访问控制"
+    },
+    {
+      "key": "network",
+      "label": "网络访问限制"
+    },
+    {
+      "key": "resources",
+      "label": "CPU / 内存等资源限制"
+    },
+    {
+      "key": "snapshot",
+      "label": "状态快照与恢复"
+    }
+  ],
+  "products": [
+    {
+      "id": "anthropic-sandbox-runtime",
+      "name": "Anthropic Sandbox Runtime (srt)",
+      "official_url": "https://github.com/anthropics/sandbox-runtime",
+      "github_url": "https://github.com/anthropics/sandbox-runtime",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "以操作系统的限制机制约束 Agent、MCP 和普通命令的本地 CLI/库。",
+      "price_summary": "开源自建版本免费；部署资源、外部模型或商业服务另计。",
+      "free_tier_limits": "v0.0.84，Node ≥22.12，研究预览，配置或 API 可能变化。macOS 使用系统 Seatbelt，Linux 使用 bubblewrap 等，Windows 使用专用沙箱账号及 WFP 机制，需要额外设置且官方记录了平台限制。限制文件与代理网络，仍是宿主进程，不是独立 VM；不能当作已经审计的多租户隔离边界。未核实统一 CPU/内存硬限制。",
+      "prices": [
+        {
+          "plan": "开源版本",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自备计算资源，无软件订阅费用。"
+        }
+      ],
+      "features": {
+        "native": {
+          "value": "yes",
+          "note": "以策略包裹宿主支持的命令。"
+        },
+        "process": {
+          "value": "yes",
+          "note": "按宿主系统使用原生进程限制机制。"
+        },
+        "python": {
+          "value": "no",
+          "note": "不提供 Python 专用解释器。"
+        },
+        "oci": {
+          "value": "no",
+          "note": "不是 OCI 容器运行时。"
+        },
+        "vm": {
+          "value": "no",
+          "note": "不创建独立来宾虚拟机。"
+        },
+        "files": {
+          "value": "yes",
+          "note": "可配置文件访问范围，平台限制不同。"
+        },
+        "network": {
+          "value": "yes",
+          "note": "代理政策过滤网络，需核对各系统限制。"
+        },
+        "resources": {
+          "value": "unknown",
+          "note": "未核实跨平台统一 CPU/内存硬上限。"
+        },
+        "snapshot": {
+          "value": "no",
+          "note": "本机进程策略工具，不提供虚拟机状态快照。"
+        }
+      },
+      "sources": [
+        "https://github.com/anthropics/sandbox-runtime/blob/v0.0.84/README.md",
+        "https://github.com/anthropics/sandbox-runtime/blob/v0.0.84/package.json",
+        "https://github.com/anthropics/sandbox-runtime/blob/v0.0.84/LICENSE",
+        "https://github.com/anthropics/sandbox-runtime/releases/tag/v0.0.84"
+      ],
+      "github_stars": 8384,
+      "latest_release": "0.0.84",
+      "latest_release_date": "2026-12-19 06:00",
+      "latest_release_date_note": "GitHub 官方发布页发布时间已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "pydantic-monty",
+      "name": "Pydantic Monty",
+      "official_url": "https://pydantic.dev/docs/monty/",
+      "github_url": "https://github.com/pydantic/monty",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Rust 实现的受限 Python 解释器，帮助 Agent 执行计算和显式授权的宿主能力。",
+      "price_summary": "开源自建版本免费；部署资源、外部模型或商业服务另计。",
+      "free_tier_limits": "v1.7.0 固定版实现 Python 3.14 子集，宿主 Python ≥3.11。PyPI 运行时提供 macOS arm64/x64、Linux 多架构、Windows x86/x64 包。沙箱内默认无宿主文件、环境变量和网络访问，通过显式宿主函数与挂载提供能力；宿主函数运行在沙箱外，必须另行限制。不是完整 CPython，不能直接导入任意第三方包；有资源预算与解释器快照，不等于全操作系统快照。MIT 本地 OSS 免费，商业服务器支持另计，价格未核实。",
+      "prices": [
+        {
+          "plan": "开源版本",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自备计算资源，无软件订阅费用。"
+        }
+      ],
+      "features": {
+        "native": {
+          "value": "no",
+          "note": "运行受限语言，不运行任意宿主二进制。"
+        },
+        "process": {
+          "value": "no",
+          "note": "语言级解释器不是宿主进程隔离策略。"
+        },
+        "python": {
+          "value": "yes",
+          "note": "固定版 Python 3.14 子集。"
+        },
+        "oci": {
+          "value": "no",
+          "note": "不是容器运行时。"
+        },
+        "vm": {
+          "value": "no",
+          "note": "语言解释器不是独立虚拟机。"
+        },
+        "files": {
+          "value": "yes",
+          "note": "默认无宿主文件，通过授权挂载或宿主函数提供。"
+        },
+        "network": {
+          "value": "yes",
+          "note": "默认无网络；授权宿主函数可能访问外部。"
+        },
+        "resources": {
+          "value": "yes",
+          "note": "解释器资源预算，宿主函数须另行约束。"
+        },
+        "snapshot": {
+          "value": "partial",
+          "note": "支持解释器状态保存恢复，不是全系统镜像。"
+        }
+      },
+      "sources": [
+        "https://github.com/pydantic/monty/blob/v1.7.0/README.md",
+        "https://github.com/pydantic/monty/blob/v1.7.0/LICENSE",
+        "https://github.com/pydantic/monty/blob/v1.7.0/docs/limitations/index.md",
+        "https://github.com/pydantic/monty/blob/v1.7.0/docs/limitations/resource_limits.md",
+        "https://pypi.org/project/pydantic-monty-runtime/1.7.0/",
+        "https://github.com/pydantic/monty/releases/tag/v1.7.0"
+      ],
+      "github_stars": 9871,
+      "latest_release": "1.7.0",
+      "latest_release_date": "2026-11-24 22:37",
+      "latest_release_date_note": "GitHub 官方发布页发布时间已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "gvisor",
+      "name": "gVisor",
+      "official_url": "https://gvisor.dev/",
+      "github_url": "https://github.com/gvisor/gvisor",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "由用户空间应用内核提供系统调用隔离的 runsc OCI 运行时，适用于自建容器沙箱。",
+      "price_summary": "开源自建版本免费；部署资源、外部模型或商业服务另计。",
+      "free_tier_limits": "release-20261225.0，Linux 5.9+，x86_64/ARM64。Sentry 应用内核处理系统调用；默认 Systrap 无需虚拟化扩展，KVM 平台可选，均不是 Firecracker 式独立来宾内核。支持 Docker、containerd、Kubernetes，Linux 系统调用及设备兼容性有限；按 OCI 配置指定可访问文件，便利测试模式不代表生产默认配置。支持检查点恢复但有网络、CPU、设备等限制。不同租户应分配独立沙箱，已授权资源和硬件侧信道仍需另外防护。",
+      "prices": [
+        {
+          "plan": "开源版本",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自备计算资源，无软件订阅费用。"
+        }
+      ],
+      "features": {
+        "native": {
+          "value": "yes",
+          "note": "兼容的 Linux 原生工作负载。"
+        },
+        "process": {
+          "value": "partial",
+          "note": "用户态应用内核及宿主防御机制，不等同简单进程沙箱。"
+        },
+        "python": {
+          "value": "no",
+          "note": "无内置受限 Python 解释器。"
+        },
+        "oci": {
+          "value": "yes",
+          "note": "runsc 是 OCI 容器运行时。"
+        },
+        "vm": {
+          "value": "no",
+          "note": "应用内核，不是独立来宾虚拟机；KVM 仅为可选平台。"
+        },
+        "files": {
+          "value": "yes",
+          "note": "OCI 配置明确指定映射范围。"
+        },
+        "network": {
+          "value": "yes",
+          "note": "沙箱网络栈和策略需按工作负载配置。"
+        },
+        "resources": {
+          "value": "yes",
+          "note": "宿主 cgroups 等资源分配与限制。"
+        },
+        "snapshot": {
+          "value": "partial",
+          "note": "支持检查点/恢复，受平台和设备限制。"
+        }
+      },
+      "sources": [
+        "https://gvisor.dev/docs/user_guide/install/",
+        "https://gvisor.dev/docs/architecture_guide/intro/",
+        "https://gvisor.dev/docs/user_guide/production/",
+        "https://gvisor.dev/docs/user_guide/checkpoint_restore/",
+        "https://github.com/gvisor/gvisor/blob/release-20261225.0/LICENSE",
+        "https://github.com/gvisor/gvisor/releases/tag/release-20261225.0"
+      ],
+      "github_stars": 20402,
+      "latest_release": "20261225.0",
+      "latest_release_date": "2026-12-25 08:50",
+      "latest_release_date_note": "GitHub 官方发布页发布时间已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "firecracker",
+      "name": "Firecracker",
+      "official_url": "https://firecracker-microvm.github.io/",
+      "github_url": "https://github.com/firecracker-microvm/firecracker",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "以 Linux KVM 或适用 AWS Nitro 后端运行轻量独立虚拟机的 VMM，用于服务器执行隔离。",
+      "price_summary": "开源自建版本免费；部署资源、外部模型或商业服务另计。",
+      "free_tier_limits": "v1.19.0 普通 microVM 需要 Linux、硬件虚拟化、KVM 和独立来宾内核/rootfs；支持 x86_64/Arm64 同架构来宾。1.18 起另外支持 Nitro Sandbox，须是支持 Nitro Enclaves 的 EC2 实例并启用相应功能，不是普通本机无 KVM 替代；EC2 资源费用另计。Nitro 机密/直接内存模式不同，且无快照、暂停/恢复及内存超分。生产仍需 jailer、宿主加固、网络与租户编排；不是完整托管服务。",
+      "prices": [
+        {
+          "plan": "开源版本",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自备计算资源，无软件订阅费用。"
+        }
+      ],
+      "features": {
+        "native": {
+          "value": "yes",
+          "note": "在兼容的 Linux 来宾系统中运行程序。"
+        },
+        "process": {
+          "value": "partial",
+          "note": "生产 jailer 约束 VMM 进程，但主隔离层是 VM。"
+        },
+        "python": {
+          "value": "no",
+          "note": "无内置受限 Python 解释器。"
+        },
+        "oci": {
+          "value": "no",
+          "note": "本体是 VMM；容器集成需要外部运行时。"
+        },
+        "vm": {
+          "value": "yes",
+          "note": "独立 microVM；适用 EC2 的 Nitro 后端不同。"
+        },
+        "files": {
+          "value": "partial",
+          "note": "来宾独立磁盘/rootfs；宿主文件共享和细粒度授权需额外管理。"
+        },
+        "network": {
+          "value": "partial",
+          "note": "网络设备和速率限制；访问策略需宿主或来宾另行配置。"
+        },
+        "resources": {
+          "value": "yes",
+          "note": "配置来宾 vCPU/内存及设备预算；Nitro 约束不同。"
+        },
+        "snapshot": {
+          "value": "partial",
+          "note": "KVM 支持快照，Nitro 不支持快照或暂停恢复。"
+        }
+      },
+      "sources": [
+        "https://github.com/firecracker-microvm/firecracker/blob/v1.19.0/README.md",
+        "https://github.com/firecracker-microvm/firecracker/blob/v1.19.0/LICENSE",
+        "https://github.com/firecracker-microvm/firecracker/blob/v1.19.0/docs/prod-host-setup.md",
+        "https://github.com/firecracker-microvm/firecracker/blob/v1.19.0/docs/nitro-sandboxes/README.md",
+        "https://github.com/firecracker-microvm/firecracker/blob/v1.19.0/docs/nitro-sandboxes/comparison-with-kvm.md",
+        "https://github.com/firecracker-microvm/firecracker/releases/tag/v1.19.0"
+      ],
+      "github_stars": 38701,
+      "latest_release": "1.19.0",
+      "latest_release_date": "2026-12-18 00:41",
+      "latest_release_date_note": "GitHub 官方发布页发布时间已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "nsjail",
+      "name": "NsJail",
+      "official_url": "https://nsjail.dev/",
+      "github_url": "https://github.com/google/nsjail",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "使用 Linux 命名空间、资源预算及系统调用策略约束普通进程的开源 CLI。",
+      "price_summary": "开源自建版本免费；部署资源、外部模型或商业服务另计。",
+      "free_tier_limits": "3.6，基于 Linux namespaces、cgroups v1/v2、rlimits 和 seccomp-bpf/Kafel；依赖 Linux 内核功能与明确策略。支持 protobuf 配置，文件、网络及资源需要按应用设置，运行在同一宿主内核，不是独立 VM、完整 OCI 运行时或托管平台。仓库 README 明示不是 Google 官方产品。不得把演示配置直接当作生产安全保证。",
+      "prices": [
+        {
+          "plan": "开源版本",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自备计算资源，无软件订阅费用。"
+        }
+      ],
+      "features": {
+        "native": {
+          "value": "yes",
+          "note": "可约束兼容 Linux 原生进程。"
+        },
+        "process": {
+          "value": "yes",
+          "note": "Linux namespaces 与系统调用策略。"
+        },
+        "python": {
+          "value": "no",
+          "note": "无内置受限 Python 解释器。"
+        },
+        "oci": {
+          "value": "no",
+          "note": "不是完整 OCI 容器运行时。"
+        },
+        "vm": {
+          "value": "no",
+          "note": "共享宿主内核，不创建独立 VM。"
+        },
+        "files": {
+          "value": "yes",
+          "note": "通过挂载和进程隔离配置访问范围。"
+        },
+        "network": {
+          "value": "yes",
+          "note": "网络命名空间及策略需适配应用。"
+        },
+        "resources": {
+          "value": "yes",
+          "note": "cgroups/rlimits 支持 CPU、内存、进程数等限制。"
+        },
+        "snapshot": {
+          "value": "no",
+          "note": "未提供虚拟机或解释器状态快照。"
+        }
+      },
+      "sources": [
+        "https://github.com/google/nsjail/blob/3.6/README.md",
+        "https://github.com/google/nsjail/blob/3.6/LICENSE",
+        "https://github.com/google/nsjail/releases/tag/3.6"
+      ],
+      "github_stars": 4246,
+      "latest_release": "3.6",
+      "latest_release_date": "2026-03-19 06:07",
+      "latest_release_date_note": "GitHub 官方发布页发布时间已转换为北京时间。",
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
