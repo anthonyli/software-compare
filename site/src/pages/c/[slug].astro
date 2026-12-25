@@ -4,7 +4,7 @@ import DomainRecoveryGuide from '../../components/DomainRecoveryGuide.astro';
 import AiComparisonGuide from '../../components/AiComparisonGuide.astro';
 import Layout from "../../layouts/Layout.astro";
 import GuideLink from "../../components/GuideLink.astro";
-import { topics } from "../../lib/guides";
+import { topics, contextualGuide } from "../../lib/guides";
 import ExtLinks from "../../components/ExtLinks.astro";
 import FilterMenu from "../../components/FilterMenu.astro";
 import T from "../../components/T.astro";
@@ -45,6 +45,7 @@ export function getStaticPaths() {
 
 const { category } = Astro.props as { category: Category };
 const guide = topics.find(t => t.category.slug === category.slug);
+const taskGuide = contextualGuide(category.slug);
 const catNames = catPair(category.slug, category.name);
 const groupNames = groupPair(category.groupId, category.groupName);
 const platforms = [...new Set(category.products.flatMap((p) => p.platforms))].sort((a, b) =>
@@ -129,6 +130,7 @@ const sortedProducts = [...category.products].sort((a, b) => {
       {category.slug === "app-store-account-tools" && <AppStoreAccountGuide />}
       <GitHubFreshness/>
       {guide && <p class="mt-4"><GuideLink path={guide.path} title={guide.title} /></p>}
+      {taskGuide && <p class="mt-4 text-sm" data-contextual-guide="adobe-photoshop"><GuideLink path={taskGuide.path} title={taskGuide.title} /></p>}
       <AiComparisonGuide slug={category.slug}/>
       {category.slug === "domain-registration" && <DomainRecoveryGuide />}
     </header>

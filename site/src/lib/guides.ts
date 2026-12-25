@@ -3,6 +3,7 @@ import { pdfGuide } from "./guide-pdf";
 import { convertersGuide } from "./guide-converters";
 import { getCategory } from "./load-data";
 import { macSlug } from "./guide-routes";
+import { adobeGuidePath } from "./guide-adobe-workflows";
 export { guides, hubPath } from "./guide-routes";
 
 // The Mac guide has its own interactive comparison. The other two use the task template.
@@ -36,3 +37,18 @@ export const topics = [pdfGuide, mac, convertersGuide].map(guide => {
     path: `/guides/${guide.slug}/`, relatedIds: guide.relatedIds,
   };
 });
+
+// A multi-workflow guide can have a precise task link without being a single-category topic.
+const photoshopMigration = {
+  path: `${adobeGuidePath}#photoshop`,
+  title: {
+    zh: "换掉 Photoshop 前，先用 PSD 副本验证迁移",
+    en: "Before switching from Photoshop: test a PSD copy",
+  },
+};
+
+export function contextualGuide(categorySlug: string, productId?: string) {
+  if (categorySlug !== "image-editors") return undefined;
+  if (productId !== undefined && productId !== "adobe-photoshop") return undefined;
+  return photoshopMigration;
+}
