@@ -16,7 +16,7 @@ export const siteConfig = {
 export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   { id: "cloud", name: "云服务与开发基础设施", slugs: ["transactional-email", "domain-registration", "international-payments", "cross-border-transfers", "web-hosting", "cdn-edge-security", "cloud-sql-databases", "object-storage", "object-storage-clients", "backend-as-a-service", "uptime-monitoring", "log-management", "error-tracking", "database-migrations", "web-analytics"] },
   { id: "network", name: "网络工具", slugs: ["proxy-clients", "browsers", "network-packet-analyzers", "http-debugging", "telegram-desktop-clients"] },
-  { id: "lifestyle", name: "运动与户外", slugs: ["fitness-training", "cycling-tools", "outdoor-navigation"] },
+  { id: "lifestyle", name: "运动与户外", slugs: ["fitness-training", "habit-tracking-tools", "cycling-tools", "outdoor-navigation"] },
   { id: "ai", name: "AI 工具", slugs: ["ai-assistants", "ai-coding", "ai-agent-workbenches", "ai-image-workflows", "ai-memory", "personal-ai-assistants", "ai-agent-observability", "ai-api-gateways"] },
   { id: "creative", name: "设计与摄影", slugs: ["image-editors", "vector-graphics", "cad", "texture-materials", "photo-management", "desktop-publishing", "animation-3d", "3d-print-slicers", "animation-2d", "compositing", "gltf-asset-tools"] },
   {
@@ -77,6 +77,7 @@ export const categoryMonograms: Record<string, string> = {
   "terminal-emulators": "窗",
   "desktop-virtual-machines": "虚",
   "local-container-environments": "容",
+  "habit-tracking-tools": "惯",
   "time-tracking-tools": "时",
   "mind-mapping-tools": "图",
   "github-actions-workflow-tools": "验",
@@ -217,6 +218,7 @@ export const categoryTints: Record<string, string> = {
   "terminal-emulators": "#EEEAF7",
   "desktop-virtual-machines": "#E7EFF2",
   "local-container-environments": "#E5EFF5",
+  "habit-tracking-tools": "#F2EDE4",
   "time-tracking-tools": "#E9EFE8",
   "mind-mapping-tools": "#F1EDE4",
   "github-actions-workflow-tools": "#E7EEF4",
