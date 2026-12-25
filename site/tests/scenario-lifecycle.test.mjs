@@ -40,7 +40,7 @@ class Element {
   contains(element) { return element === this || [...this.children.values()].some(child => child.contains(element)); }
 }
 
-function browser({reducedMotion = false, width = 1440} = {}) {
+function browser({reducedMotion = false, width = 1440, initialScene = 0} = {}) {
   let now = 0, frameId = 0, callbacks = 0;
   const frames = new Map(), root = new Element('carousel'), document = new Element('document');
   root.clientWidth = width; root.clientHeight = 900;
@@ -74,7 +74,7 @@ function browser({reducedMotion = false, width = 1440} = {}) {
     constructor(callback) { this.callback = callback; observers[kind].push(this); }
     observe(target) { this.target = target; }
   };
-  const deterministicMath = Object.create(Math); deterministicMath.random = () => 0;
+  const deterministicMath = Object.create(Math); deterministicMath.random = () => (initialScene + .5) / 6;
   runInNewContext(code, {
     document, Math: deterministicMath, performance: {now: () => now},
     matchMedia: query => { assert.equal(query, '(prefers-reduced-motion: reduce)'); return media; },
@@ -170,6 +170,33 @@ test('a tab hidden beyond six seconds keeps remaining time and resumes moving', 
   page.runFor(500);
   assert.ok(page.progress > progress); assert.notEqual(cardPose(page), pose); assertSharedClock(page);
   page.runFor(500); assert.equal(page.activeIndex, 2);
+});
+
+test('visibility fixture resets the clock from every randomized initial scene', () => {
+  for (let initialScene = 0; initialScene < 6; initialScene++) {
+    const page = browser({initialScene});
+    assert.equal(page.activeIndex, initialScene);
+    page.runFor(1600);
+    if (page.activeIndex === 1) page.click(2);
+    page.click(1);
+    assert.equal(page.activeIndex, 1);
+    assert.equal(page.progress, 0);
+    page.runFor(3800);
+    assert.equal(page.progress, .6333);
+    page.visibility(true);
+    const pose = cardPose(page), callbacks = page.frameCallbacks;
+    page.runFor(10000);
+    assert.equal(page.progress, .6333);
+    assert.equal(page.pendingFrames, 0);
+    assert.equal(page.frameCallbacks, callbacks);
+    page.visibility(false);
+    page.runFor(1000);
+    assert.equal(page.activeIndex, 1);
+    assert.notEqual(cardPose(page), pose);
+    assertSharedClock(page);
+    page.runFor(1400);
+    assert.equal(page.activeIndex, 2);
+  }
 });
 
 test('offscreen and visibility pauses compose, including an unfinished liquid reveal', () => {

@@ -136,9 +136,17 @@ async function clockPage(page:Page) {
  return page.locator('[data-scenario]');
 }
 async function selectScene(root:Locator,index:number) {
- if(await root.locator(`[data-dot="${index}"]`).getAttribute('aria-pressed')==='true')
-  await root.locator(`[data-dot="${(index+1)%6}"]`).click({force:true});
- await root.locator(`[data-dot="${index}"]`).click({force:true});
+ // Fixture setup, not a pointer-hit test: the active dot animates its width,
+ // so consecutive forced coordinate clicks can hit an adjacent moving dot.
+ // Dispatch directly to reset the shared clock even from the initial scene.
+ const target=root.locator(`[data-dot="${index}"]`);
+ if(await target.getAttribute('aria-pressed')==='true') {
+  const other=root.locator(`[data-dot="${(index+1)%6}"]`);
+  await other.dispatchEvent('click');
+  await expect(other).toHaveAttribute('aria-pressed','true');
+ }
+ await target.dispatchEvent('click');
+ await expect(target).toHaveAttribute('aria-pressed','true');
 }
 async function elapsed(root:Locator) {return Number(await root.getAttribute('data-camera-progress'));}
 async function progressScale(root:Locator) {
@@ -226,7 +234,11 @@ test('offscreen pause stops frames and resumes cards, SVG and progress together'
 test('visibility events preserve elapsed time without scheduling hidden frames',async({page})=>{
  // Deterministic event coverage complements the real-tab test below. This does
  // not claim to reproduce browser tab visibility itself.
- const root=await clockPage(page);await selectScene(root,1);await page.clock.runFor(3800);await watchFrames(page);
+ const root=await clockPage(page);await selectScene(root,1);
+ expect(await elapsed(root)).toBeLessThan(.02);
+ await page.clock.runFor(3800);await watchFrames(page);
+ await expect(root.locator('[data-dot="1"]')).toHaveAttribute('aria-pressed','true');
+ expect(await elapsed(root)).toBeCloseTo(3800/6000,2);
  await page.evaluate(()=>{
   Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});
   document.dispatchEvent(new Event('visibilitychange'));
