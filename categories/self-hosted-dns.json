@@ -1,0 +1,470 @@
+{
+  "category_slug": "self-hosted-dns",
+  "category_name_zh": "自建 DNS 与网络过滤",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "这些软件运行在自有设备或服务器上。网络级域名过滤不等于 VPN、代理、权威域名托管，也不能保证拦截同域名中的广告。纯转发器依赖上游，完整递归解析器可以独立查询权威服务器；DNSSEC 验证并非加密。软件免费，自备设备、托管、证书或上游服务可能收费。请限制管理入口和递归客户端，避免公开开放解析器；上游与日志可能包含敏感访问记录。仅核对官方资料，未发起解析请求或实测性能。",
+  "features": [
+    {
+      "key": "network_filter",
+      "label": "网络级域名过滤"
+    },
+    {
+      "key": "client_rules",
+      "label": "按客户端规则"
+    },
+    {
+      "key": "full_recursion",
+      "label": "独立递归解析"
+    },
+    {
+      "key": "encrypted_upstream",
+      "label": "上游加密 DNS"
+    },
+    {
+      "key": "encrypted_client",
+      "label": "客户端加密 DNS"
+    },
+    {
+      "key": "dnssec_validation",
+      "label": "本地 DNSSEC 验证"
+    },
+    {
+      "key": "local_dns",
+      "label": "本地域名 / 重写"
+    },
+    {
+      "key": "dhcp",
+      "label": "DHCP 服务"
+    },
+    {
+      "key": "management",
+      "label": "管理界面 / API"
+    },
+    {
+      "key": "query_logs",
+      "label": "日志保留与隐私"
+    }
+  ],
+  "products": [
+    {
+      "id": "pi-hole",
+      "name": "Pi-hole",
+      "official_url": "https://pi-hole.net/",
+      "github_url": "https://github.com/pi-hole/pi-hole",
+      "license": "EUPL-1.2",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Docker"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "经典自建网络级广告域名过滤器，基于 FTL / dnsmasq，内置管理面板。",
+      "price_summary": "开源软件免费，自备设备与网络。",
+      "free_tier_limits": "Core v6.7 为 EUPL-1.2，配套 FTL v6.9.1；组件版本与许可证分别核对。常规模式转发至上游；独立递归需额外 Unbound，上游加密需额外 dnscrypt-proxy。管理界面 HTTPS 不代表客户端 DNS 已加密。DNSSEC 默认关闭。默认查询统计完整、长期数据库最多保留 91 天；可设置隐私级别或禁用数据库。",
+      "prices": [
+        {
+          "plan": "开源版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件本身免费；自建资源与第三方服务另计。"
+        }
+      ],
+      "features": {
+        "network_filter": {
+          "value": "yes",
+          "note": "客户端使用该解析器时进行域名列表过滤。"
+        },
+        "client_rules": {
+          "value": "yes",
+          "note": "客户端与分组过滤规则。"
+        },
+        "full_recursion": {
+          "value": "partial",
+          "note": "本身转发，配合独立 Unbound 可递归。"
+        },
+        "encrypted_upstream": {
+          "value": "partial",
+          "note": "使用另行部署的 dnscrypt-proxy，不是原生上游加密。"
+        },
+        "encrypted_client": {
+          "value": "unknown",
+          "note": "原生客户端加密 DNS 未核实；管理 HTTPS 不等同。"
+        },
+        "dnssec_validation": {
+          "value": "partial",
+          "note": "启用 dns.dnssec 后验证，默认 false。"
+        },
+        "local_dns": {
+          "value": "yes",
+          "note": "本地记录、hosts 与条件转发。"
+        },
+        "dhcp": {
+          "value": "yes",
+          "note": "可选 DHCP 服务。"
+        },
+        "management": {
+          "value": "yes",
+          "note": "v6 内置 Web 管理及 API。"
+        },
+        "query_logs": {
+          "value": "yes",
+          "note": "隐私级别 0–3、数据库 maxDBdays 可配；默认完整统计与 91 天。"
+        }
+      },
+      "sources": [
+        "https://github.com/pi-hole/pi-hole",
+        "https://github.com/pi-hole/pi-hole/blob/v6.7/LICENSE",
+        "https://github.com/pi-hole/pi-hole/releases/tag/v6.7",
+        "https://docs.pi-hole.net/",
+        "https://docs.pi-hole.net/ftldns/",
+        "https://docs.pi-hole.net/ftldns/configfile/",
+        "https://docs.pi-hole.net/guides/dns/unbound/",
+        "https://docs.pi-hole.net/guides/dns/dnscrypt-proxy/"
+      ],
+      "github_stars": 63028,
+      "latest_release": "v6.7",
+      "latest_release_date": "2026-12-20 23:51",
+      "latest_release_date_note": "Core Release published_at 2026-12-20T15:51:07Z，转为北京时间；配套 FTL v6.9.1。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "adguard-home",
+      "name": "AdGuard Home",
+      "official_url": "https://github.com/AdguardTeam/AdGuardHome",
+      "github_url": "https://github.com/AdguardTeam/AdGuardHome",
+      "license": "GPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "FreeBSD",
+        "OpenBSD",
+        "Docker"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "跨平台自建 DNS 过滤器，有 Web 管理、按客户端配置、加密 DNS 和 DHCP。",
+      "price_summary": "开源软件免费，自备设备与网络。",
+      "free_tier_limits": "免费开源自建，与 AdGuard DNS 云端服务独立。可使用 DoH、DoT、DoQ、DNSCrypt；客户端信任证书、域名与部署配置另计。enable_dnssec 配置向上游设置 DO 标记，并非本地独立密码学验证的证据。查询日志可关闭或设置轮转，1 小时至 1 年；可忽略指定主机名。部分安全与家长过滤功能依赖远程服务。",
+      "prices": [
+        {
+          "plan": "开源版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件本身免费；自建资源与第三方服务另计。"
+        }
+      ],
+      "features": {
+        "network_filter": {
+          "value": "yes",
+          "note": "域名过滤列表与家庭控制选项。"
+        },
+        "client_rules": {
+          "value": "yes",
+          "note": "按客户端设置与规则。"
+        },
+        "full_recursion": {
+          "value": "no",
+          "note": "使用上游解析器，不是完整迭代递归服务器。"
+        },
+        "encrypted_upstream": {
+          "value": "yes",
+          "note": "DoH、DoT、DoQ、DNSCrypt 上游。"
+        },
+        "encrypted_client": {
+          "value": "yes",
+          "note": "提供加密客户端 DNS；证书与端点需正确配置。"
+        },
+        "dnssec_validation": {
+          "value": "partial",
+          "note": "enable_dnssec 设置上游 DO 标记，不能等同本地独立验证。"
+        },
+        "local_dns": {
+          "value": "yes",
+          "note": "DNS 重写、主机名与条件上游。"
+        },
+        "dhcp": {
+          "value": "yes",
+          "note": "内置 DHCP。"
+        },
+        "management": {
+          "value": "yes",
+          "note": "Web 管理面板及 API。"
+        },
+        "query_logs": {
+          "value": "yes",
+          "note": "日志可关、轮转 1h–1y 和忽略主机名。"
+        }
+      },
+      "sources": [
+        "https://github.com/AdguardTeam/AdGuardHome",
+        "https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.3",
+        "https://github.com/AdguardTeam/AdGuardHome/wiki/Configuration",
+        "https://github.com/AdguardTeam/AdGuardHome/wiki/Encryption",
+        "https://github.com/AdguardTeam/AdGuardHome/wiki/Clients"
+      ],
+      "github_stars": 39542,
+      "latest_release": "v1.0.3",
+      "latest_release_date": "2026-12-21 22:03",
+      "latest_release_date_note": "Release published_at 2026-12-21T14:03:28Z，转为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "blocky-dns",
+      "name": "Blocky",
+      "official_url": "https://github.com/0xERR0R/blocky",
+      "github_url": "https://github.com/0xERR0R/blocky",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Docker",
+        "OpenWrt"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Go 编写的 DNS 代理与过滤器，YAML 配置，多架构运行，适合开发者/自建环境。",
+      "price_summary": "开源软件免费，自备设备与网络。",
+      "free_tier_limits": "至少需要一个外部公共或私有上游解析器。DNSSEC 本地验证可选，默认关闭；默认 parallel_best 会并行询问两个加权随机上游。支持客户端分组，REST API 和 Prometheus，不是完整 Web 管理套件。dnstap 导出完整查询/响应与客户端标识，不受 log.privacy 字段隐藏或日志保留时间约束；不要默认认为没有日志。",
+      "prices": [
+        {
+          "plan": "开源版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件本身免费；自建资源与第三方服务另计。"
+        }
+      ],
+      "features": {
+        "network_filter": {
+          "value": "yes",
+          "note": "名单、CNAME/IP 过滤。"
+        },
+        "client_rules": {
+          "value": "yes",
+          "note": "按客户端分组配置过滤。"
+        },
+        "full_recursion": {
+          "value": "no",
+          "note": "至少一个上游，非完整迭代递归。"
+        },
+        "encrypted_upstream": {
+          "value": "yes",
+          "note": "上游 DoH、DoT、DoQ；DNSCrypt 不支持。"
+        },
+        "encrypted_client": {
+          "value": "yes",
+          "note": "DoH、DoT 监听；DoQ 监听未核实。"
+        },
+        "dnssec_validation": {
+          "value": "partial",
+          "note": "dnssec.validate 可选本地验证，默认 false。"
+        },
+        "local_dns": {
+          "value": "yes",
+          "note": "自定义 DNS、条件转发。"
+        },
+        "dhcp": {
+          "value": "unknown",
+          "note": "未核实内置 DHCP。"
+        },
+        "management": {
+          "value": "partial",
+          "note": "REST、Prometheus 和 YAML；未核实完整 GUI。"
+        },
+        "query_logs": {
+          "value": "partial",
+          "note": "可选日志；dnstap 完整请求与客户端标识不受隐私字段隐藏/保留限制。"
+        }
+      },
+      "sources": [
+        "https://github.com/0xERR0R/blocky",
+        "https://github.com/0xERR0R/blocky/releases/tag/v0.39.0",
+        "https://github.com/0xERR0R/blocky/blob/v0.39.0/README.md",
+        "https://github.com/0xERR0R/blocky/blob/v0.39.0/docs/configuration.md"
+      ],
+      "github_stars": 7353,
+      "latest_release": "v0.39.0",
+      "latest_release_date": "2026-12-23 20:58",
+      "latest_release_date_note": "Release published_at 2026-12-23T12:58:42Z，转为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "technitium-dns-server",
+      "name": "Technitium DNS Server",
+      "official_url": "https://technitium.com/dns/",
+      "github_url": "https://github.com/TechnitiumSoftware/DnsServer",
+      "license": "GPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "Linux",
+        "macOS",
+        "Docker",
+        "Raspberry Pi"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "完整递归解析器及权威 DNS 服务，支持网络过滤、管理 API、DHCP 和多用户权限。",
+      "price_summary": "开源软件免费，自备设备与网络。",
+      "free_tier_limits": "免费开源，自备资源。支持根递归或转发、签名权威区、DNSSEC、查询名最小化、DoH/DoT/DoQ；高级按 IP/子网过滤通过 Advanced Blocking DNS 应用。管理面板、多用户角色、API Token、OIDC/LDAP/2FA。日志与访问权限依配置；需要限制管理和递归入口，不应暴露开放递归解析器。官方便携安装依赖 .NET 10，ARM7 支持不代表 ARM6。",
+      "prices": [
+        {
+          "plan": "开源版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件本身免费；自建资源与第三方服务另计。"
+        }
+      ],
+      "features": {
+        "network_filter": {
+          "value": "yes",
+          "note": "域名列表与高级过滤应用。"
+        },
+        "client_rules": {
+          "value": "yes",
+          "note": "Advanced Blocking DNS 应用按 IP/子网配置。"
+        },
+        "full_recursion": {
+          "value": "yes",
+          "note": "完整迭代递归根域查询或转发。"
+        },
+        "encrypted_upstream": {
+          "value": "yes",
+          "note": "DoH、DoT、DoQ 转发。"
+        },
+        "encrypted_client": {
+          "value": "yes",
+          "note": "可自建 DoH、DoT、DoQ 端点。"
+        },
+        "dnssec_validation": {
+          "value": "yes",
+          "note": "递归 DNSSEC 验证。"
+        },
+        "local_dns": {
+          "value": "yes",
+          "note": "本地区、条件转发、可签名权威区。"
+        },
+        "dhcp": {
+          "value": "yes",
+          "note": "内置 DHCP，支持多网络。"
+        },
+        "management": {
+          "value": "yes",
+          "note": "Web、HTTP API、多用户角色与认证。"
+        },
+        "query_logs": {
+          "value": "yes",
+          "note": "系统和查询日志可配；权限及保留需自行管理。"
+        }
+      },
+      "sources": [
+        "https://technitium.com/dns/",
+        "https://technitium.com/dns/help.html",
+        "https://github.com/TechnitiumSoftware/DnsServer",
+        "https://github.com/TechnitiumSoftware/DnsServer/releases/tag/v15.6.2",
+        "https://blog.technitium.com/2026/04/technitium-dns-server-v15-released.html"
+      ],
+      "github_stars": 10689,
+      "latest_release": "v15.6.2",
+      "latest_release_date": "2026-10-17 18:47",
+      "latest_release_date_note": "Release published_at 2026-10-17T10:47:40Z，转为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "unbound-dns",
+      "name": "Unbound",
+      "official_url": "https://nlnetlabs.nl/projects/unbound/about/",
+      "github_url": "https://github.com/NLnetLabs/unbound",
+      "license": "BSD-3-Clause",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "FreeBSD",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "带 DNSSEC 验证的递归缓存解析器，重视隐私与可配置性，不是开箱即用广告过滤套件。",
+      "price_summary": "开源软件免费，自备设备与网络。",
+      "free_tier_limits": "支持完整根递归、转发、DNSSEC、查询名最小化和 RPZ 策略；不是完整权威 DNS 服务器的替代。DoT 上游，入站 DoT/DoH 需依赖构建选项和部署配置；DoH 需要 HTTP/2 支持。查询日志开启时包含查询名与 IP；unbound-control 管理需限制访问。支持 Unix 类系统及 Windows 源码，当前官方 Windows 安装包未核实。",
+      "prices": [
+        {
+          "plan": "开源版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件本身免费；自建资源与第三方服务另计。"
+        }
+      ],
+      "features": {
+        "network_filter": {
+          "value": "partial",
+          "note": "local-zone、RPZ 配置策略，不是自带广告屏蔽套件。"
+        },
+        "client_rules": {
+          "value": "partial",
+          "note": "视图/访问控制与本地策略，非开箱即用客户端过滤面板。"
+        },
+        "full_recursion": {
+          "value": "yes",
+          "note": "原生完整递归缓存解析。"
+        },
+        "encrypted_upstream": {
+          "value": "yes",
+          "note": "上游 DoT。"
+        },
+        "encrypted_client": {
+          "value": "partial",
+          "note": "入站 DoT/DoH 依赖构建及配置，DoH 需 HTTP/2。"
+        },
+        "dnssec_validation": {
+          "value": "yes",
+          "note": "原生 DNSSEC 验证。"
+        },
+        "local_dns": {
+          "value": "yes",
+          "note": "本地区、本地数据、RPZ。"
+        },
+        "dhcp": {
+          "value": "unknown",
+          "note": "未核实内置 DHCP。"
+        },
+        "management": {
+          "value": "partial",
+          "note": "unbound-control 命令行，不是完整管理 Web。"
+        },
+        "query_logs": {
+          "value": "yes",
+          "note": "可配置查询日志，启用时包含查询名及客户端 IP。"
+        }
+      },
+      "sources": [
+        "https://nlnetlabs.nl/projects/unbound/about/",
+        "https://nlnetlabs.nl/projects/unbound/download/",
+        "https://github.com/NLnetLabs/unbound",
+        "https://github.com/NLnetLabs/unbound/releases/tag/release-1.26.3",
+        "https://unbound.docs.nlnetlabs.nl/en/latest/manpages/unbound.html",
+        "https://unbound.docs.nlnetlabs.nl/en/latest/topics/filtering/rpz.html",
+        "https://unbound.docs.nlnetlabs.nl/en/latest/topics/privacy/dns-over-https.html"
+      ],
+      "github_stars": 5191,
+      "latest_release": "release-1.26.3",
+      "latest_release_date": "2026-12-09 18:20",
+      "latest_release_date_note": "Release published_at 2026-12-09T10:20:56Z，转为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
