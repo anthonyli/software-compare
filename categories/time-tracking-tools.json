@@ -1,0 +1,461 @@
+{
+  "category_slug": "time-tracking-tools",
+  "category_name_zh": "时间追踪与工时统计",
+  "collected_at": "2026-12-25",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "区分个人设备活动记录与主动提交的项目工时、计费和审批。自动记录不等于准确的工作量；只记录知情同意范围内的数据，注意窗口标题、网页地址、原始活动记录和已提交工时的访问范围及保留限制。",
+  "features": [
+    {
+      "key": "manual_timer",
+      "label": "主动计时与手工录入"
+    },
+    {
+      "key": "personal_activity",
+      "label": "个人设备活动自动记录"
+    },
+    {
+      "key": "project_tracking",
+      "label": "项目与任务工时"
+    },
+    {
+      "key": "timesheet",
+      "label": "工时表与多人协作"
+    },
+    {
+      "key": "reports",
+      "label": "报告与导出"
+    },
+    {
+      "key": "billing",
+      "label": "计费费率与发票"
+    },
+    {
+      "key": "approvals",
+      "label": "审批与工时锁定"
+    },
+    {
+      "key": "local",
+      "label": "本地数据或自托管"
+    },
+    {
+      "key": "offline",
+      "label": "离线记录"
+    },
+    {
+      "key": "integration",
+      "label": "API / MCP 集成"
+    }
+  ],
+  "products": [
+    {
+      "id": "activitywatch",
+      "name": "ActivityWatch",
+      "official_url": "https://activitywatch.net/",
+      "github_url": "https://github.com/ActivityWatch/activitywatch/",
+      "license": "MPL-2.0",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "Android"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "本地优先的个人时间与应用使用统计工具，可自动记录自己的活动。",
+      "price_summary": "MPL-2.0 开源客户端与本地服务免费，用户选择的同步存储另计。",
+      "free_tier_limits": "v0.14.5（桌面主仓库）与 Android 独立发行版本。自动记录活动窗口、空闲时间，浏览器扩展可增加网页信息，Wayland 支持因环境而异。默认本地存储、无 ActivityWatch 账号。aw-sync 自身不传输网络数据，而是向目录写入各设备数据；用户自行选择同步方式，第三方云可能复制到其服务器，设置与删除事件不自动同步。可导出 JSON、分析分类与时间线；不是团队工时审批或发票系统。本地服务默认无 API 认证，普通发布包不包含可选数据加密功能；对共享设备、本地程序和敏感窗口内容应保持注意。",
+      "prices": [
+        {
+          "plan": "开源本地版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "需要自备设备；外部同步存储不包含。"
+        }
+      ],
+      "features": {
+        "manual_timer": {
+          "value": "partial",
+          "note": "可按活动分类分析和调整，非典型项目打卡计时器。"
+        },
+        "personal_activity": {
+          "value": "yes",
+          "note": "个人应用、窗口及空闲状态；浏览器扩展补充网页信息。"
+        },
+        "project_tracking": {
+          "value": "partial",
+          "note": "自定义活动分类和统计，不是完整客户项目工时管理。"
+        },
+        "timesheet": {
+          "value": "no",
+          "note": "个人活动时间线，不提供专门多人报工时审批流程。"
+        },
+        "reports": {
+          "value": "yes",
+          "note": "本地仪表盘、时间线、分类与 JSON 导出。"
+        },
+        "billing": {
+          "value": "no",
+          "note": "个人分析工具，不是发票或计费管理系统。"
+        },
+        "approvals": {
+          "value": "no",
+          "note": "不提供团队工时审批系统。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "本机存储，可选用户自控同步目录；第三方云传输是独立选择。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "无需供应商网络即可记录本地活动。"
+        },
+        "integration": {
+          "value": "yes",
+          "note": "本地 REST API 与 JSON 数据，权限和共享设备需注意。"
+        }
+      },
+      "sources": [
+        "https://activitywatch.net/",
+        "https://activitywatch.net/downloads/",
+        "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.5",
+        "https://github.com/ActivityWatch/activitywatch/blob/v0.14.5/LICENSE.txt",
+        "https://github.com/ActivityWatch/activitywatch/blob/v0.14.5/README.md",
+        "https://docs.activitywatch.net/en/latest/faq.html",
+        "https://docs.activitywatch.net/en/latest/syncing.html",
+        "https://docs.activitywatch.net/en/latest/security.html",
+        "https://activitywatch.net/blog/syncing-your-activitywatch-devices/",
+        "https://activitywatch.net/blog/activitywatch-android-0-14-stable/"
+      ],
+      "github_stars": 20194,
+      "latest_release": "0.14.5",
+      "latest_release_date": "2026-12-22 04:51",
+      "latest_release_date_note": "GitHub 官方 Release 发布时间转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "toggl",
+      "name": "Toggl (Track)",
+      "official_url": "https://toggl.com/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "macOS",
+        "Windows",
+        "iOS",
+        "iPadOS",
+        "Android"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向个人和团队的云计时、项目规划和报工时工具；当前 Toggl 2.0 与旧 Track 仍并存。",
+      "price_summary": "当前 Toggl 2.0 免费最多 3 人；Starter US$108/人/年或 US$12/月；Premium US$192/人/年或 US$24/月；Enterprise 询价。旧 Track 套餐另见官方。",
+      "free_tier_limits": "以下功能以当前 Toggl 2.0 为准，旧 Track/Plan 仍受支持，不能混用价格或权益；旧 Track 新组织免费 3 人，2026-06-25 前旧组织保留 5 人限制。当前 Free 支持计时、项目任务、基础报告及带品牌 PDF；基本发票可手填金额，自动保存费率等需 Starter，固定价/费用与工时审批需 Premium。CSV/XLSX 报告 Starter 起，公共报告链接与成员共享不同。MCP/CLI 免费报告数据请求每组织每月 30 次，与 Web 端共用，不是所有 API 或 MCP 调用的统一限额；按账号权限及计划读写，不绕过授权。Toggl AI 免费每人每组织每周 $0.20 模型成本额度，Starter $1、Premium $2、Enterprise $4，周一当地 00:00 重置且不结转；新请求耗尽后等待重置。30 天试用无需信用卡。新版 Mac 13+/Win11 原生，桌面 1.12+ 可离线操作近期项目计时，联网后同步，不等于完整离线管理。个人活动记录为可选功能，Auto mode Beta 会发送活动摘要给 Toggl AI 和其模型服务，不能将全部活动处理称为本地。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "最多 3 位成员；个人报告、基本发票。"
+        },
+        {
+          "plan": "Starter",
+          "price": "108",
+          "currency": "USD",
+          "period": "year",
+          "note": "每用户年付，月付 US$12。"
+        },
+        {
+          "plan": "Premium",
+          "price": "192",
+          "currency": "USD",
+          "period": "year",
+          "note": "每用户年付，月付 US$24。"
+        }
+      ],
+      "features": {
+        "manual_timer": {
+          "value": "yes",
+          "note": "主动计时、手工记录、日历集成。"
+        },
+        "personal_activity": {
+          "value": "yes",
+          "note": "桌面可选 My activity，自动建议与 Auto mode 范围不同。"
+        },
+        "project_tracking": {
+          "value": "yes",
+          "note": "项目、客户、任务和标签；高级规划依套餐。"
+        },
+        "timesheet": {
+          "value": "yes",
+          "note": "项目工时表与云同步；免费 3 人，更多成员需付费。"
+        },
+        "reports": {
+          "value": "partial",
+          "note": "免费品牌 PDF 及公共链接；CSV/XLSX Starter 起，进阶报表付费。"
+        },
+        "billing": {
+          "value": "partial",
+          "note": "免费基本发票手填金额，Starter 保存费率，Premium 固定价与费用。"
+        },
+        "approvals": {
+          "value": "partial",
+          "note": "Premium 起支持审批和锁定。"
+        },
+        "local": {
+          "value": "no",
+          "note": "云服务；本地活动缓存不等于可自托管整个平台。"
+        },
+        "offline": {
+          "value": "partial",
+          "note": "新版桌面 1.12+ 可操作近期项目计时，之后同步。"
+        },
+        "integration": {
+          "value": "yes",
+          "note": "API/MCP/CLI 按账号权限；免费报告数据请求 30 次/月共用。"
+        }
+      },
+      "sources": [
+        "https://toggl.com/pricing",
+        "https://docs.toggl.com/toggl-plans-whats-included",
+        "https://docs.toggl.com/toggl-mcp-and-cli",
+        "https://docs.toggl.com/toggl-ai",
+        "https://docs.toggl.com/toggl-2-0-desktop-app",
+        "https://docs.toggl.com/which-toggl-app-should-i-use",
+        "https://docs.toggl.com/invoicing-in-toggl",
+        "https://docs.toggl.com/exporting-reports-from-toggl",
+        "https://docs.toggl.com/toggl-faq-for-toggl-track-users",
+        "https://community.toggl.com/t/payment-plans-at-toggl-track/99",
+        "https://toggl.com/features/time-tracking-invoicing"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "clockify",
+      "name": "Clockify",
+      "official_url": "https://clockify.me/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "macOS",
+        "Windows",
+        "Linux",
+        "iOS",
+        "Android"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "云计时和工时表工具，支持个人本地活动记录，再按需转成团队时间条目。",
+      "price_summary": "当前免费 5 位活跃用户；Basic US$47.88、Standard US$65.88、Pro US$95.88、Enterprise US$143.88 / 人 / 年；月付及区域金额不同。",
+      "free_tier_limits": "当前免费限制为所有者加 4 位活跃成员，计时次数不限，不是不限用户；新工作区开始试用，结束后多余成员停用，旧账户可能未迁移。单份报表最多 31 天范围，不是自动删除旧工时；免费报告只能导出 PDF，项目资料可另行 CSV/Excel 导出；共享报告与 CSV/XLSX 工时报表 Basic 起。免费 API 30 次/小时，最多 3 个活跃 webhook/工作区；付费 Basic/Standard/Pro 20 次/秒、Enterprise 50 次/秒（官方矩阵），付费最多 100 webhook/工作区。Basic 计费费率，Standard 发票、审批、锁定。7 天 Pro 试用不需要信用卡。个人 Auto tracker 原始记录留本地，超过 45 天自动删除，主动加入工时时才按工作区权限共享；Mac App Store 版本不含 Auto tracker/idle detection，官网下载版不同。云工时与本地原始日志是两类数据，另有独立团队功能。桌面可离线新增工时，退出前需同步，未同步数据可能丢失。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "最多 5 位活跃用户，单份报告范围 31 天。"
+        },
+        {
+          "plan": "Basic",
+          "price": "47.88",
+          "currency": "USD",
+          "period": "year",
+          "note": "每用户年付，月付 US$4.99。"
+        },
+        {
+          "plan": "Standard",
+          "price": "65.88",
+          "currency": "USD",
+          "period": "year",
+          "note": "每用户年付，月付 US$6.99。"
+        },
+        {
+          "plan": "Pro",
+          "price": "95.88",
+          "currency": "USD",
+          "period": "year",
+          "note": "每用户年付，月付 US$9.99。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "143.88",
+          "currency": "USD",
+          "period": "year",
+          "note": "每用户年付，月付 US$15.99。"
+        }
+      ],
+      "features": {
+        "manual_timer": {
+          "value": "yes",
+          "note": "实时计时、手动录入、工时表与日历。"
+        },
+        "personal_activity": {
+          "value": "yes",
+          "note": "个人 Auto tracker 需相应桌面版本；原始历史保存在本地。"
+        },
+        "project_tracking": {
+          "value": "yes",
+          "note": "项目、客户与任务。"
+        },
+        "timesheet": {
+          "value": "yes",
+          "note": "云工时表及团队，免费最多 5 位活跃成员。"
+        },
+        "reports": {
+          "value": "partial",
+          "note": "免费 31 天范围/PDF 工时报表；Basic 起 CSV/XLSX；项目导出不同。"
+        },
+        "billing": {
+          "value": "partial",
+          "note": "Basic 费率；Standard 发票及循环发票。"
+        },
+        "approvals": {
+          "value": "partial",
+          "note": "Standard 工时审批与锁定。"
+        },
+        "local": {
+          "value": "partial",
+          "note": "个人原始活动本地；工时云同步，完整自托管未核实。"
+        },
+        "offline": {
+          "value": "partial",
+          "note": "桌面离线录入，退出前同步；完整离线管理非同义。"
+        },
+        "integration": {
+          "value": "yes",
+          "note": "免费 API 30 次/小时及 3 个活跃 webhook；付费提高。"
+        }
+      },
+      "sources": [
+        "https://clockify.me/pricing",
+        "https://clockify.me/free-trial",
+        "https://clockify.me/help/administration/updates-to-clockify-free-plan",
+        "https://clockify.me/help/track-time-and-expenses/auto-tracker",
+        "https://clockify.me/features/auto-tracker",
+        "https://clockify.me/help/apps/mac-desktop-app",
+        "https://clockify.me/help/apps/windows-desktop-app",
+        "https://clockify.me/help/apps/linux-desktop-app",
+        "https://clockify.me/help/administration/subscription-plans"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "kimai",
+      "name": "Kimai",
+      "official_url": "https://www.kimai.org/",
+      "github_url": "https://github.com/kimai/kimai/",
+      "license": "AGPL-3.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux（自托管服务器）"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "开源的多用户网页工时与计费平台，可自托管或购买厂商托管服务。",
+      "price_summary": "AGPL-3.0-or-later 自托管核心免费；Cloud Standard €35.88/人/年（€3.99/月付），Professional €47.88/人/年（€4.99/月付），未含税。",
+      "free_tier_limits": "v2.77.0 核心 PHP 8.2–8.5，需合适服务器、数据库与维护环境；自托管不限用户，基础工时、客户/项目/活动、费率、报表、发票、XLSX/PDF/CSV/HTML 导出与 JSON API 均在核心；部分高级功能需另购插件（如费用、审批工作流），并非所有 Cloud 功能免费。Cloud 无长期免费套餐，30 天试用无需绑卡。Standard 年付折合 €2.99/人/月，Professional €3.99/人/月，均不限客户、项目、活动。标准每周备份、5 发票模板；专业每日备份、10 模板并增加工作时间账户、费用、自定义字段等。服务器部署可在私有网络使用，但仍需连到选定服务器，不能视为客户端完全离线。第三方移动和桌面客户端另行评估许可和费用。",
+      "prices": [
+        {
+          "plan": "自托管核心",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "不限用户；需自备资源，部分增强插件收费。"
+        },
+        {
+          "plan": "Cloud Standard",
+          "price": "35.88",
+          "currency": "EUR",
+          "period": "year",
+          "note": "EUR/用户/年，未含税；月付 €3.99。"
+        },
+        {
+          "plan": "Cloud Professional",
+          "price": "47.88",
+          "currency": "EUR",
+          "period": "year",
+          "note": "EUR/用户/年，未含税；月付 €4.99。"
+        }
+      ],
+      "features": {
+        "manual_timer": {
+          "value": "yes",
+          "note": "主动时间计时、工时记录与打卡模式。"
+        },
+        "personal_activity": {
+          "value": "unknown",
+          "note": "未核实核心个人设备活动自动捕获。"
+        },
+        "project_tracking": {
+          "value": "yes",
+          "note": "客户、项目、活动、费率与标签。"
+        },
+        "timesheet": {
+          "value": "yes",
+          "note": "多用户、角色和团队工时；自托管核心不限用户。"
+        },
+        "reports": {
+          "value": "yes",
+          "note": "统计与 XLSX、PDF、CSV 和 HTML 导出。"
+        },
+        "billing": {
+          "value": "yes",
+          "note": "核心费率、发票与模板，部分插件额外收费。"
+        },
+        "approvals": {
+          "value": "partial",
+          "note": "已导出记录可锁定；正式审批工作流可能需要付费插件。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "自托管 Docker 或手动部署；数据库和维护自备。"
+        },
+        "offline": {
+          "value": "partial",
+          "note": "自托管私网可访问，但须连接本机或网络服务；客户端完整离线未核实。"
+        },
+        "integration": {
+          "value": "yes",
+          "note": "JSON API 读写；第三方集成依各自权限。"
+        }
+      },
+      "sources": [
+        "https://www.kimai.org/en/",
+        "https://www.kimai.org/en/pricing",
+        "https://www.kimai.org/en/blog/2026/kimai-vs-harvest",
+        "https://www.kimai.org/en/blog/2026/fair-pricing",
+        "https://www.kimai.org/en/blog/2024/closing-free-plan",
+        "https://www.kimai.org/en/open-source-time-tracker",
+        "https://www.kimai.org/documentation/installation",
+        "https://github.com/kimai/kimai/releases/tag/2.77.0",
+        "https://github.com/kimai/kimai/blob/2.77.0/composer.json",
+        "https://github.com/kimai/kimai/blob/2.77.0/LICENSE"
+      ],
+      "github_stars": 5230,
+      "latest_release": "2.77.0",
+      "latest_release_date": "2026-12-21 06:57",
+      "latest_release_date_note": "GitHub 官方 Release 发布时间转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-25",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}
