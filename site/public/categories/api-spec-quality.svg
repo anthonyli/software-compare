@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="API specification quality illustration">
+ <defs>
+  <pattern id="dots-api-spec-quality" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#8da2ae" opacity=".28"/></pattern>
+  <radialGradient id="wash-api-spec-quality"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <filter id="soft-api-spec-quality" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#435a68" flood-opacity=".14"/></filter>
+ </defs>
+ <rect width="480" height="260" fill="#E7EFF5"/><rect width="480" height="260" fill="url(#dots-api-spec-quality)"/><ellipse cx="240" cy="130" rx="208" ry="119" fill="url(#wash-api-spec-quality)"/>
+ <g stroke="#465d6a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="#fff" filter="url(#soft-api-spec-quality)">
+  <path d="M69 42h111l29 29v143H69zM180 42v29h29" fill="#f7fbfd"/>
+  <path d="M89 90h98m-98 19h70m-70 19h98m-98 19h51m-51 19h84m-84 19h59" fill="none"/>
+  <path d="M209 128h46m0 0V77h41m-41 51v53h41" fill="none"/>
+  <rect x="296" y="51" width="114" height="51" rx="11"/><circle cx="317" cy="77" r="12" fill="#e1f0e8"/><path d="m311 77 4 4 8-9m12 9h57" fill="none"/>
+  <rect x="296" y="119" width="114" height="93" rx="11"/><path d="M353 119v93" fill="none"/><rect x="306" y="135" width="37" height="12" rx="4" fill="#f5e7d9"/><rect x="363" y="135" width="37" height="12" rx="4" fill="#e1f0e8"/><path d="M312 159h25m-25 15h25m-25 15h17m40-30h25m-25 15h25m-25 15h17" fill="none"/>
+ </g>
+</svg>
