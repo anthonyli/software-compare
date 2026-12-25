@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="Project task runner illustration">
+ <defs>
+ <pattern id="dots-cli-task-runners" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#92a489" opacity=".28"/></pattern>
+ <radialGradient id="wash-cli-task-runners"><stop offset="0" stop-color="#fff" stop-opacity=".78"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <filter id="soft-cli-task-runners" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#50644d" flood-opacity=".14"/></filter>
+ </defs>
+ <rect width="480" height="260" fill="#E9EFE7"/><rect width="480" height="260" fill="url(#dots-cli-task-runners)"/><ellipse cx="240" cy="130" rx="206" ry="117" fill="url(#wash-cli-task-runners)"/>
+ <g stroke="#4a5f49" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="#fff" filter="url(#soft-cli-task-runners)">
+ <rect x="54" y="73" width="184" height="114" rx="12"/><path d="M54 100h184M70 86h5m8 0h5m8 0h5" fill="none"/>
+ <path d="m75 120 8 8-8 8m20 0h72m-93 21 8 8-8 8m20 0h89" fill="none"/>
+ <path d="M238 130h30m0 0V58h28m-28 72h28m-28 0v72h28" fill="none"/>
+ <rect x="296" y="35" width="129" height="46" rx="10"/><rect x="296" y="107" width="129" height="46" rx="10" fill="#e8f2e5"/><rect x="296" y="179" width="129" height="46" rx="10"/>
+ <circle cx="318" cy="58" r="10" fill="#e8f2e5"/><circle cx="318" cy="130" r="10"/><circle cx="318" cy="202" r="10" fill="#e8f2e5"/><path d="m313 58 4 4 7-9m-11 81 4 4 7-9m-11 81 4 4 7-9m12-143h72m-72 72h58m-58 72h65" fill="none"/>
+ </g>
+</svg>

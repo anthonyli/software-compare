@@ -47,7 +47,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "dev",
     name: "开发工具",
-    slugs: ["code-editors", "documentation-site-generators", "git-clients", "git-code-hosting", "remote-desktop", "database-clients", "api-clients", "agent-browser-tools", "agent-execution-sandboxes", "managed-code-sandboxes", "agent-code-intelligence", "multi-repo-code-search", "mcp-testing-tools", "api-mocking-tools", "api-spec-quality", "performance-test-tools", "mobile-development-ides", "mobile-frameworks", "mobile-app-ui-testing", "cli-frameworks", "tui-frameworks", "terminal-emulators", "shell-prompt-tools", "terminal-multiplexers", "shell-history-tools", "cli-file-search", "cli-directory-jump", "cli-file-viewers", "cli-structured-data", "cli-diff-tools", "desktop-virtual-machines", "website-to-desktop", "local-container-environments", "container-management", "kubernetes-clients", "ci-cd-platforms", "feature-flag-platforms", "kubernetes-gitops", "oci-container-registries", "package-artifact-repositories", "software-vulnerability-scanners", "application-secrets-management", "diagrams-as-code"],
+    slugs: ["code-editors", "documentation-site-generators", "git-clients", "git-code-hosting", "remote-desktop", "database-clients", "api-clients", "agent-browser-tools", "agent-execution-sandboxes", "managed-code-sandboxes", "agent-code-intelligence", "multi-repo-code-search", "mcp-testing-tools", "api-mocking-tools", "api-spec-quality", "performance-test-tools", "mobile-development-ides", "mobile-frameworks", "mobile-app-ui-testing", "cli-task-runners", "cli-frameworks", "tui-frameworks", "terminal-emulators", "shell-prompt-tools", "terminal-multiplexers", "shell-history-tools", "cli-file-search", "cli-directory-jump", "cli-file-viewers", "cli-structured-data", "cli-diff-tools", "desktop-virtual-machines", "website-to-desktop", "local-container-environments", "container-management", "kubernetes-clients", "ci-cd-platforms", "feature-flag-platforms", "kubernetes-gitops", "oci-container-registries", "package-artifact-repositories", "software-vulnerability-scanners", "application-secrets-management", "diagrams-as-code"],
   },
 ];
 
@@ -77,6 +77,7 @@ export const categoryMonograms: Record<string, string> = {
   "terminal-emulators": "窗",
   "desktop-virtual-machines": "虚",
   "local-container-environments": "容",
+  "cli-task-runners": "任",
   "performance-test-tools": "测",
   "api-spec-quality": "规",
   "multi-repo-code-search": "搜",
@@ -211,6 +212,7 @@ export const categoryTints: Record<string, string> = {
   "terminal-emulators": "#EEEAF7",
   "desktop-virtual-machines": "#E7EFF2",
   "local-container-environments": "#E5EFF5",
+  "cli-task-runners": "#E9EFE7",
   "performance-test-tools": "#E7F0ED",
   "api-spec-quality": "#E7EFF5",
   "multi-repo-code-search": "#E6EEF0",
