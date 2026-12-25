@@ -18,7 +18,7 @@ test('all public structured-data comparison notes have nonempty English translat
 });
 test('structured-data category is configured and illustrated',()=>{
  const t=p=>fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8');
- assert.match(t('site/src/config.ts'),/"cli-file-viewers", "cli-structured-data", "desktop-virtual-machines"/);
+ assert.match(t('site/src/config.ts'),/"cli-file-viewers", "cli-structured-data", "cli-diff-tools", "desktop-virtual-machines"/);
  assert.match(t('site/src/i18n/labels.ts'),/"cli-structured-data": \{ zh: "命令行结构化数据处理", en: "CLI structured data processing" \}/);
  assert.match(t('site/public/categories/cli-structured-data.svg'),/viewBox="0 0 480 260"/);
 });
