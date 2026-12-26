@@ -1,0 +1,560 @@
+{
+  "category_slug": "document-databases",
+  "category_name_zh": "文档数据库",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "对比 JSON/BSON 文档数据库；文档查询、事务、复制和分片是独立能力。MongoDB wire protocol 兼容不等于每条命令、事务、Change Stream 或磁盘格式完全兼容。离线优先应用需同步客户端、冲突处理与授权。免费自建不含运维、硬件和模型费用。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "免费自建"
+    },
+    {
+      "key": "document",
+      "label": "原生文档查询"
+    },
+    {
+      "key": "mongo_protocol",
+      "label": "MongoDB 协议"
+    },
+    {
+      "key": "transactions",
+      "label": "多文档事务"
+    },
+    {
+      "key": "replication",
+      "label": "副本与高可用"
+    },
+    {
+      "key": "sharding",
+      "label": "多节点分片"
+    },
+    {
+      "key": "search",
+      "label": "全文或向量检索"
+    },
+    {
+      "key": "offline_sync",
+      "label": "离线设备双向同步"
+    }
+  ],
+  "products": [
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "official_url": "https://www.mongodb.com/",
+      "github_url": "https://github.com/mongodb/mongo",
+      "license": "SSPL-1.0 (Community Server)",
+      "open_source": false,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "通用 BSON 文档数据库，支持聚合管道、索引、副本集和分片；社区版源码可见。",
+      "price_summary": "Community Server 免费自建（SSPL）；Atlas M0 512 MB 免费，Flex US$8–30/月按用量。",
+      "free_tier_limits": "官方 9.0.9 为 9.0 当前稳定补丁（9.0.10 尚未发布）。SSPL 并非 OSI 开源许可，普通内部使用和使用 MongoDB 作为自身 SaaS 后端不同于直接向他人提供数据库服务，后者有服务源码要求。Atlas Free 实际运行 8.0，0.5 GB 数据/索引、最多 100 数据库与 500 集合、100 ops/s，通常每项目 1 个，30 天无连接自动暂停；备份仅私有预览，非一般免费特性。Flex 5 GB、US$8–30/月，旧 M2/M5/Serverless 不再新建。自建 8.2+ 免费全文及向量检索已 GA，独立 mongot 与 mongod 配合，仅支持相应 Linux 平台，macOS/Windows 上应把 mongod 和 mongot 一同放入容器，不能混搭原生 mongod 与容器 mongot。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "SSPL 社区服务器；遵循许可。"
+        },
+        {
+          "plan": "Atlas M0",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "512 MB 数据及索引，100 ops/s。"
+        },
+        {
+          "plan": "Atlas Flex",
+          "price": "8–30",
+          "currency": "USD",
+          "period": "month",
+          "note": "5 GB，按用量。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业许可、托管或支持另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "SSPL 非 OSI，普通自建免费。"
+        },
+        "document": {
+          "value": "yes",
+          "note": "BSON、MQL、聚合和索引。"
+        },
+        "mongo_protocol": {
+          "value": "yes",
+          "note": "原生 wire protocol。"
+        },
+        "transactions": {
+          "value": "yes",
+          "note": "副本集和分片集群多文档事务。"
+        },
+        "replication": {
+          "value": "yes",
+          "note": "Replica set，故障切换需配置。"
+        },
+        "sharding": {
+          "value": "yes",
+          "note": "分片集群；Atlas M0/Flex 不是自建分片。"
+        },
+        "search": {
+          "value": "yes",
+          "note": "自建 8.2+ mongot，平台条件。"
+        },
+        "offline_sync": {
+          "value": "unknown",
+          "note": "未确认内置离线设备同步；不把 Change Streams 当离线同步。"
+        }
+      },
+      "sources": [
+        "https://www.mongodb.com/docs/manual/release-notes/",
+        "https://www.mongodb.com/docs/manual/release-notes/9.0/",
+        "https://www.mongodb.com/legal/licensing/server-side-public-license/faq",
+        "https://www.mongodb.com/products/self-managed/community-edition",
+        "https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/",
+        "https://www.mongodb.com/docs/atlas/billing/atlas-flex-costs/",
+        "https://www.mongodb.com/docs/search/self-managed/current/deployment/compatibility-requirements/",
+        "https://www.mongodb.com/company/blog/product-release-announcements/mongodb-search-vector-search-now-run-anywhere",
+        "https://www.mongodb.com/pricing"
+      ],
+      "github_stars": null,
+      "latest_release": "9.0.9",
+      "latest_release_date": "2026-12-08",
+      "latest_release_date_note": "官方稳定补丁发布日期。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26",
+      "release_source": "catalog"
+    },
+    {
+      "id": "apache-couchdb",
+      "name": "Apache CouchDB",
+      "official_url": "https://couchdb.apache.org/",
+      "github_url": "https://github.com/apache/couchdb",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "以 HTTP/JSON 为核心的文档数据库，增量复制与冲突处理适合离线优先同步应用。",
+      "price_summary": "Apache-2.0 免费自建，服务器与托管服务另计。",
+      "free_tier_limits": "当前 3.5.4。文档使用 JSON、REST HTTP、Mango 查询与 MapReduce views。单文档更新具原子性，_bulk_docs 批量操作不是多文档原子事务。双向复制需要配置两个方向，冲突可存在并按业务处理；客户端离线需相应同步实现（如 PouchDB），服务端不是直接装到所有移动端的同步 SDK。集群分片和复制可用；全文需外部 Lucene 服务；3.5.4 发行说明明确取消 Nouveau 实验性标记（旧 API 文档仍有旧标记）。",
+      "prices": [
+        {
+          "plan": "免费开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，部署与运维资源另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0。"
+        },
+        "document": {
+          "value": "yes",
+          "note": "JSON、Mango、views。"
+        },
+        "mongo_protocol": {
+          "value": "no",
+          "note": "HTTP/JSON API 非 MongoDB 协议。"
+        },
+        "transactions": {
+          "value": "no",
+          "note": "单文档原子，批量非原子。"
+        },
+        "replication": {
+          "value": "yes",
+          "note": "复制协议和集群副本。"
+        },
+        "sharding": {
+          "value": "yes",
+          "note": "多节点 CouchDB cluster。"
+        },
+        "search": {
+          "value": "partial",
+          "note": "外部 Lucene；3.5.4 Nouveau 已取消实验性标记。"
+        },
+        "offline_sync": {
+          "value": "yes",
+          "note": "Couch 协议与兼容离线客户端，需要冲突处理。"
+        }
+      },
+      "sources": [
+        "https://couchdb.apache.org/",
+        "https://docs.couchdb.org/en/stable/whatsnew/3.5.html",
+        "https://docs.couchdb.org/en/stable/intro/overview.html",
+        "https://docs.couchdb.org/en/stable/api/database/bulk-api.html",
+        "https://docs.couchdb.org/en/stable/replication/intro.html",
+        "https://docs.couchdb.org/en/stable/ddocs/nouveau.html",
+        "https://docs.couchdb.org/en/stable/api/ddoc/nouveau.html",
+        "https://docs.couchdb.org/en/stable/install/nouveau.html"
+      ],
+      "github_stars": null,
+      "latest_release": "3.5.4",
+      "latest_release_date": null,
+      "latest_release_date_note": "官网当前下载版本。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26",
+      "release_source": "catalog"
+    },
+    {
+      "id": "couchbase-server",
+      "name": "Couchbase Server",
+      "official_url": "https://www.couchbase.com/products/editions/server/",
+      "github_url": null,
+      "license": "Couchbase Community Edition License (binary)",
+      "open_source": false,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "分布式 JSON 文档与键值数据库，提供 SQL++ 查询、索引及多种服务；社区和企业发行边界不同。",
+      "price_summary": "CE 二进制免费供合规内部业务，最多 5 节点/每节点 4 核；Enterprise/Capella 另计。",
+      "free_tier_limits": "官网称 Community 二进制 free, source-available，使用需接受 CE License（7.0+），不能把源码组件许可等同整个发行版。协议允许内部业务及与 CE 交互的产品，限制 5 节点、同工作负载混用商业服务及其他分发/商业化。CE 每节点最多 4 核，缺 XDCR、备份服务（可用 cbbackupmgr）、索引副本/分区、原生静态与节点间加密；企业版更新 8.0.5 不表示 CE 同步拿到所有补丁。社区仅基础全文，无向量索引。离线设备需另部署 Couchbase Lite 与 Sync Gateway，分别受许可限制。Capella Free 每组织 1 个集群，非自建 CE。",
+      "prices": [
+        {
+          "plan": "免费社区版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "5 节点，4 核/节点，CE License 约束。"
+        },
+        {
+          "plan": "Capella Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每组织一个免费集群。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业许可、托管或支持另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "partial",
+          "note": "免费 CE 许可和节点/CPU 限制。"
+        },
+        "document": {
+          "value": "yes",
+          "note": "JSON、KV、SQL++。"
+        },
+        "mongo_protocol": {
+          "value": "no",
+          "note": "自身 SQL++/SDK，不是 MongoDB wire。"
+        },
+        "transactions": {
+          "value": "partial",
+          "note": "Server 支持 SQL++ ACID；CE 具体耐久配置需核对。"
+        },
+        "replication": {
+          "value": "partial",
+          "note": "CE 基础数据复制，XDCR/索引副本企业。"
+        },
+        "sharding": {
+          "value": "partial",
+          "note": "数据分布跨节点，CE 最多 5 节点，分区索引企业。"
+        },
+        "search": {
+          "value": "partial",
+          "note": "CE 基础全文，向量索引企业。"
+        },
+        "offline_sync": {
+          "value": "partial",
+          "note": "另需 Couchbase Lite 与 Sync Gateway。"
+        }
+      },
+      "sources": [
+        "https://www.couchbase.com/downloads/",
+        "https://www.couchbase.com/community-license-agreement/",
+        "https://www.couchbase.com/products/editions/server/",
+        "https://docs.couchbase.com/server/current/introduction/editions.html",
+        "https://docs.couchbase.com/server/current/release-notes/relnotes.html",
+        "https://docs.couchbase.com/server/current/learn/data/transactions.html",
+        "https://docs.couchbase.com/cloud/billing/billing.html"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "官方 Server 8.0.5 发行记录；CE 对应最新二进制未独立确认。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "ferretdb",
+      "name": "FerretDB",
+      "official_url": "https://www.ferretdb.com/",
+      "github_url": "https://github.com/FerretDB/FerretDB",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "将 MongoDB 5.0+ wire protocol 转为 SQL 的代理，v2 依赖 PostgreSQL + DocumentDB 扩展。",
+      "price_summary": "Apache-2.0 免费自建；PostgreSQL、DocumentDB 部署和支持另计。",
+      "free_tier_limits": "GitHub Latest v2.7.0，不能用 v2.8 开发版文档当稳定版。v2 使用 PostgreSQL + DocumentDB，匹配镜像 17-0.107.0-ferretdb-2.7.0；不再支持 v1 的 SQLite 后端。支持 MongoDB 常用驱动和索引，但 v2.7 官方命令表 commitTransaction 尚未实现，OpLog 未支持；底层 PostgreSQL 事务不能直接等同 MongoDB wire 多文档事务。支持 PostgreSQL WAL streaming 复制，逻辑复制可能不可用，故障切换自行管理。向量使用 HNSW/IVF 与 $search，非完整 MongoDB Atlas 搜索语义。",
+      "prices": [
+        {
+          "plan": "免费开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，部署与运维资源另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 代理及自建后端。"
+        },
+        "document": {
+          "value": "yes",
+          "note": "文档命令转 SQL/BSON。"
+        },
+        "mongo_protocol": {
+          "value": "partial",
+          "note": "MongoDB 5.0+ 驱动，命令逐项核对。"
+        },
+        "transactions": {
+          "value": "no",
+          "note": "v2.7 commitTransaction 尚未实现。"
+        },
+        "replication": {
+          "value": "partial",
+          "note": "PostgreSQL WAL streaming，自管切换。"
+        },
+        "sharding": {
+          "value": "unknown",
+          "note": "未验证 MongoDB-style 分片完整实现。"
+        },
+        "search": {
+          "value": "partial",
+          "note": "向量 HNSW/IVF 和 $search，兼容边界。"
+        },
+        "offline_sync": {
+          "value": "unknown",
+          "note": "未确认独立离线设备同步 SDK。"
+        }
+      },
+      "sources": [
+        "https://github.com/FerretDB/FerretDB",
+        "https://github.com/FerretDB/FerretDB/releases/tag/v2.7.0",
+        "https://docs.ferretdb.io/migration/migrating-from-v1/",
+        "https://docs.ferretdb.io/reference/supported-commands/",
+        "https://docs.ferretdb.io/guides/replication/",
+        "https://docs.ferretdb.io/guides/vector-search/",
+        "https://docs.ferretdb.io/installation/documentdb/docker/"
+      ],
+      "github_stars": null,
+      "latest_release": "v2.7.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub Latest；v2.8 文档不代表稳定发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "documentdb-oss",
+      "name": "DocumentDB",
+      "official_url": "https://documentdb.io/",
+      "github_url": "https://github.com/documentdb/documentdb",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Linux Foundation 旗下开源 BSON 文档引擎，PostgreSQL 扩展及官方 MongoDB wire gateway。不是 Amazon DocumentDB 或 Azure 托管产品。",
+      "price_summary": "MIT 免费自建，PostgreSQL、Kubernetes 与外部模型资源另计。",
+      "free_tier_limits": "1.3-0（2026-12-21）官方发行，Linux 包 1.3.0 支持 PostgreSQL 17/18，容器 pg15–18。仅安装扩展时走 SQL，不含 MongoDB gateway；默认 Local 镜像启动和每小时发送用量遥测，可用 DOCUMENTDB_USAGE_TELEMETRY=false 关闭；原生包不发用量遥测，gateway metrics 独立 opt-in。支持 BSON、索引、pgvector 以及事务命令，但事务及 read/write concern 与原生 MongoDB 并不完全等价；enableSharding 是兼容 no-op，不能凭成功响应推断分布式分片。官方 Kubernetes Operator 基于 CloudNativePG 处理 HA、备份和故障切换。不是 FerretDB 使用的匹配扩展发行号。",
+      "prices": [
+        {
+          "plan": "免费开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，部署与运维资源另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "MIT，PostgreSQL 自建。"
+        },
+        "document": {
+          "value": "yes",
+          "note": "原生 BSON，SQL 和文档 query。"
+        },
+        "mongo_protocol": {
+          "value": "partial",
+          "note": "官方 wire gateway；兼容边界见命令表。"
+        },
+        "transactions": {
+          "value": "partial",
+          "note": "commit/abort 支持，concern 语义存在差异。"
+        },
+        "replication": {
+          "value": "yes",
+          "note": "Kubernetes Operator + CloudNativePG。"
+        },
+        "sharding": {
+          "value": "partial",
+          "note": "分片相关 API 存在；enableSharding no-op，多节点实际能力需验证。"
+        },
+        "search": {
+          "value": "yes",
+          "note": "text/pgvector，模型另计。"
+        },
+        "offline_sync": {
+          "value": "unknown",
+          "note": "离线设备同步未核实。"
+        }
+      },
+      "sources": [
+        "https://documentdb.io/",
+        "https://documentdb.io/docs/getting-started/release-notes-1.3/",
+        "https://documentdb.io/docs/getting-started/",
+        "https://documentdb.io/docs/postgres-api/",
+        "https://documentdb.io/docs/documentdb-local/",
+        "https://documentdb.io/docs/reference/commands/diagnostic/compatibility/",
+        "https://documentdb.io/docs/reference/commands/diagnostic/wire-protocol/",
+        "https://documentdb.io/docs/kubernetes-operator/",
+        "https://github.com/documentdb/documentdb"
+      ],
+      "github_stars": null,
+      "latest_release": "1.3-0",
+      "latest_release_date": "2026-12-21",
+      "latest_release_date_note": "官方版本记录，软件包编码 1.3.0。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26",
+      "release_source": "catalog"
+    },
+    {
+      "id": "ravendb",
+      "name": "RavenDB",
+      "official_url": "https://www.ravendb.net/",
+      "github_url": "https://github.com/ravendb/ravendb",
+      "license": "AGPL-3.0 (server); commercial feature licenses",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "多模型 .NET 文档数据库，RQL、自动索引、集群复制、附件和时序数据，服务器 AGPL 与商业功能许可区分。",
+      "price_summary": "Community 免费可商用：每集群 3 节点/3 核/6 GB；开发许可证非商用；付费 Professional/Enterprise/AI。",
+      "free_tier_limits": "当前 7.2.11。AGPL 服务端代码；无许可证运行 AGPL 限制模式仅 1 节点、3 核、6 GB。Community 免费商用、每客户实体含子公司最多 60 核，单集群 3 节点/3 核/6 GB、每年续期，需最新主版本（否则 14 天后 Studio 阻止访问）。Developer 9 核/36 GB/3 节点、6 个月续期，只用于开发/CI/QA，不能生产/商用。Community 支持 vector search、集群事务与文档复制，但社区分片所有 shards 在同一节点，不等于跨机器水平分片；本地备份免费，更多功能按商业许可。",
+      "prices": [
+        {
+          "plan": "Community",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "商用可，3 节点/3 核/6 GB；年度续期。"
+        },
+        {
+          "plan": "Developer",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "仅开发/CI/QA，6 个月续期。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业许可、托管或支持另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "partial",
+          "note": "免费 AGPL 限制模式或 Community 资源与续期限制。"
+        },
+        "document": {
+          "value": "yes",
+          "note": "JSON 文档、RQL、索引。"
+        },
+        "mongo_protocol": {
+          "value": "no",
+          "note": "自身客户端/RQL，非 MongoDB wire。"
+        },
+        "transactions": {
+          "value": "yes",
+          "note": "Community 含集群事务。"
+        },
+        "replication": {
+          "value": "yes",
+          "note": "多节点资料复制，Community 3 节点。"
+        },
+        "sharding": {
+          "value": "paid",
+          "note": "Community shards 同节点，跨节点须适用商业许可。"
+        },
+        "search": {
+          "value": "yes",
+          "note": "Community vector search 与 Corax 索引。"
+        },
+        "offline_sync": {
+          "value": "unknown",
+          "note": "未确认一般移动设备离线 SDK。"
+        }
+      },
+      "sources": [
+        "https://www.ravendb.net/buy",
+        "https://www.ravendb.net/faq",
+        "https://docs.ravendb.net/7.2/licensing/overview",
+        "https://docs.ravendb.net/7.2/start/installation/setup-wizard/provide-license-key",
+        "https://docs.ravendb.net/7.2/server/clustering/overview",
+        "https://github.com/ravendb/ravendb/blob/v7.2/LICENSE.txt",
+        "https://github.com/ravendb/ravendb/releases/tag/7.2.11"
+      ],
+      "github_stars": null,
+      "latest_release": "7.2.11",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub Latest 当前稳定版本。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
