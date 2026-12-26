@@ -1,0 +1,541 @@
+{
+  "category_slug": "data-quality",
+  "category_name_zh": "数据质量与数据契约",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "数据质量工具针对真实数据的完整性、唯一性、类型、时效性和业务规则。数据契约是生产方与使用方共享的结构、语义及质量约定；契约语法校验不等于真实数据校验。历史异常检测需要历史指标，定时检查需要调度，报告不等于实时监控。区分本地开源库、受限源码发行、商业托管控制面及数据处理资源；未验证的云套餐、绑卡和超额费不推测。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "免费本地执行"
+    },
+    {
+      "key": "schema",
+      "label": "结构与类型检查"
+    },
+    {
+      "key": "rules",
+      "label": "数据质量规则"
+    },
+    {
+      "key": "contracts",
+      "label": "标准数据契约"
+    },
+    {
+      "key": "anomaly",
+      "label": "历史异常检测"
+    },
+    {
+      "key": "pipeline",
+      "label": "流水线和 CI 接入"
+    },
+    {
+      "key": "reports",
+      "label": "可视报告"
+    },
+    {
+      "key": "alerts",
+      "label": "内置通知"
+    }
+  ],
+  "products": [
+    {
+      "id": "great-expectations",
+      "name": "Great Expectations (GX Core)",
+      "official_url": "https://greatexpectations.io/",
+      "github_url": "https://github.com/fivetran/great_expectations",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Python",
+        "Linux",
+        "macOS",
+        "Windows",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "用 Python Expectations 描述数据规则，对 pandas、Spark 和 SQL 数据源的批次执行验证，生成 Data Docs。",
+      "price_summary": "GX Core Apache-2.0 完全免费；原 GX Cloud 已关闭，旧云定价不再作为可用方案。",
+      "free_tier_limits": "1.25.0 正式版。2026 年 Fivetran/dbt 接管 GX Core 开源项目，GX Cloud 业务由 FICO 收购。GX Cloud 已关闭，Core 自 1.18.0 起请求 CloudDataContext 就会直接报错，云参数计划在 2.0 删除；本地 file/ephemeral Data Context 正常。不要把旧 Developer/Team 套餐作为当前选择。Expectations、Validation Definitions、Checkpoints、Actions 支持质量验证和通知、Data Docs 报告；定时运行由外部工具负责。GX 1.x 移除了早期 Data Assistants/Profiler；不要默认当前版具有旧自动画像、通用自动异常检测。",
+      "prices": [
+        {
+          "plan": "免费本地执行",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，计算、存储及运维另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 Core，本地上下文。"
+        },
+        "schema": {
+          "value": "yes",
+          "note": "Expectations 检查列结构、数据类型。"
+        },
+        "rules": {
+          "value": "yes",
+          "note": "空值、唯一性、范围及自定义质量规则。"
+        },
+        "contracts": {
+          "value": "no",
+          "note": "Expectation Suite 是自有结构，不是原生 ODCS。"
+        },
+        "anomaly": {
+          "value": "partial",
+          "note": "结果可保存供趋势分析；通用自动历史异常检测未核实。"
+        },
+        "pipeline": {
+          "value": "yes",
+          "note": "Checkpoints 和 Actions 接入 Python/外部编排。"
+        },
+        "reports": {
+          "value": "yes",
+          "note": "本地静态 Data Docs。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "Checkpoint Actions 可配置 Slack、Teams、邮件等。"
+        }
+      },
+      "sources": [
+        "https://docs.greatexpectations.io/docs/core/introduction/gx_overview/",
+        "https://docs.greatexpectations.io/docs/core/changelog/",
+        "https://docs.greatexpectations.io/docs/reference/api/data_context/clouddatacontext_class/",
+        "https://greatexpectations.io/blog/an-update-from-great-expectations/",
+        "https://github.com/fivetran/great_expectations/discussions/12072",
+        "https://github.com/fivetran/great_expectations/blob/1.25.0/LICENSE",
+        "https://github.com/fivetran/great_expectations/releases/tag/1.25.0"
+      ],
+      "github_stars": 12012,
+      "latest_release": "1.25.0",
+      "latest_release_date": "2026-11-13",
+      "latest_release_date_note": "GitHub 最新正式发行日期（北京时间）；星标为采集时快照。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "soda-data-quality",
+      "name": "Soda",
+      "official_url": "https://soda.io/",
+      "github_url": "https://github.com/sodadata/soda-core",
+      "license": "ELv2 (Soda Core v4); proprietary Cloud/Library",
+      "open_source": false,
+      "platforms": [
+        "Python",
+        "CLI",
+        "Linux",
+        "macOS",
+        "Windows",
+        "Cloud",
+        "Self-hosted Agent"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "以数据契约执行为核心的质量引擎，提供本地 Soda Core，以及商业 Agent、Cloud 协作和观测能力。",
+      "price_summary": "Core 可免费内部自建（ELv2 非 OSI 开源）；商业 Cloud 请询价，当前公开定价页跳转。",
+      "free_tier_limits": "v4.35.0 的 LICENSE 明确是 Elastic License 2.0，允许内部使用及修改，限制向第三方提供其主要功能的托管服务，不能绕过许可密钥或删除声明。虽然文档有开源措辞，现版不属于 OSI 开源。Core 的本地数据契约引擎与商业 Soda Library/Agent/Cloud 分开；历史官方资料曾说明 3 数据集免费云层、Team US$750/月，但截至 2026-12-26 官网定价页重定向到首页，新注册可用性、计量、超额与信用卡未核实，不标作当前承诺。Cloud 的协作式 UI、自动异常监控、计划执行及高级数据源扩展不算免费 Core。远端数据访问以部署模式为准，不能把自建 Agent 说成完全离线。",
+      "prices": [
+        {
+          "plan": "Core（内部使用）",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "ELv2 免费内部使用，不能提供主要功能的第三方托管服务。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业服务价格需联系销售。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "本地 Core 免费；源码可用许可限制，不是 OSI 开源。"
+        },
+        "schema": {
+          "value": "yes",
+          "note": "契约结构、类型和列检查。"
+        },
+        "rules": {
+          "value": "yes",
+          "note": "数据契约引擎支持质量规则。"
+        },
+        "contracts": {
+          "value": "partial",
+          "note": "Soda 自有契约语言；ODCS 可借助实验 CLI 翻译，不是直接原样执行承诺。"
+        },
+        "anomaly": {
+          "value": "partial",
+          "note": "Cloud 自动观测；Core 自定义检查不等于历史自动监控。"
+        },
+        "pipeline": {
+          "value": "yes",
+          "note": "本地 CLI/Python 可接入 Airflow、Dagster、Prefect、CI。"
+        },
+        "reports": {
+          "value": "partial",
+          "note": "Cloud 提供协作 UI，Core CLI 输出为主。"
+        },
+        "alerts": {
+          "value": "partial",
+          "note": "商业 Cloud 告警，Core 需调用方处理结果。"
+        }
+      },
+      "sources": [
+        "https://github.com/sodadata/soda-core/blob/v4.35.0/LICENSE",
+        "https://github.com/sodadata/soda-core/releases/tag/v4.35.0",
+        "https://github.com/sodadata/soda-core",
+        "https://docs.soda.io/",
+        "https://soda.io/blog/introducing-soda-4.0",
+        "https://soda.io/blog/guide-to-data-contracts",
+        "https://soda.io/request-free",
+        "https://learn.soda.io/data-quality-tools",
+        "https://www.soda.io/pricing",
+        "https://soda.io/legal/general-terms-and-conditions"
+      ],
+      "github_stars": 2477,
+      "latest_release": "v4.35.0",
+      "latest_release_date": "2026-12-15",
+      "latest_release_date_note": "GitHub 最新正式发行日期（北京时间）；星标为采集时快照。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "deequ",
+      "name": "Deequ",
+      "official_url": "https://github.com/awslabs/deequ",
+      "github_url": "https://github.com/awslabs/deequ",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "JVM",
+        "Scala",
+        "Apache Spark",
+        "Python (PyDeequ)",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "基于 Apache Spark 的大数据质量检测和指标计算库，用约束、分析器以及历史指标发现质量问题。",
+      "price_summary": "Apache-2.0 免费使用；用户承担 Spark 计算、存储和运维成本。",
+      "free_tier_limits": "2.1.0 正式版，Java 11 起步；根据 Spark 和 Scala 版本选择匹配的 Maven 发行物，不能直接用同一个 JAR 覆盖所有 Spark 版本。PyDeequ 是独立 Python 包、对应 JVM 引擎版本需核实。原生 VerificationSuite、Analyzers、ConstraintSuggestion，以及 MetricsRepository 中有时序指标异常检测；需自行持久化和调度。行级结果仅限适用规则，数据集级规则并不逐行判定。Amazon Glue Data Quality 是单独商业云服务，非 Deequ 免费层。",
+      "prices": [
+        {
+          "plan": "免费本地执行",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，计算、存储及运维另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "免费 Spark 库，不需要购买 AWS 服务。"
+        },
+        "schema": {
+          "value": "yes",
+          "note": "列、类型及 completeness 等检查。"
+        },
+        "rules": {
+          "value": "yes",
+          "note": "VerificationSuite 与约束、DQDL。"
+        },
+        "contracts": {
+          "value": "no",
+          "note": "DQDL 是规则表达语言，不是 ODCS 契约生命周期。"
+        },
+        "anomaly": {
+          "value": "yes",
+          "note": "MetricsRepository 与 anomaly strategies，需历史数据。"
+        },
+        "pipeline": {
+          "value": "yes",
+          "note": "嵌入 Spark JVM 或匹配的 PyDeequ 作业。"
+        },
+        "reports": {
+          "value": "no",
+          "note": "库提供指标/结果数据，不提供内置监控 Web 界面。"
+        },
+        "alerts": {
+          "value": "no",
+          "note": "需由 Spark 作业或外部系统处理失败与通知。"
+        }
+      },
+      "sources": [
+        "https://github.com/awslabs/deequ",
+        "https://github.com/awslabs/deequ/blob/master/LICENSE",
+        "https://github.com/awslabs/deequ/releases/tag/2.1.0",
+        "https://github.com/awslabs/python-deequ",
+        "https://github.com/awslabs/deequ/blob/master/src/main/scala/com/amazon/deequ/examples/anomaly_detection_example.md",
+        "https://github.com/awslabs/deequ/blob/master/src/main/scala/com/amazon/deequ/examples/metrics_repository_example.md"
+      ],
+      "github_stars": 3671,
+      "latest_release": "2.1.0",
+      "latest_release_date": "2026-09-17",
+      "latest_release_date_note": "GitHub 最新正式发行日期（北京时间）；星标为采集时快照。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "pandera",
+      "name": "Pandera",
+      "official_url": "https://pandera.readthedocs.io/en/stable/",
+      "github_url": "https://github.com/unionai-oss/pandera",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Python",
+        "CLI",
+        "Linux",
+        "macOS",
+        "Windows",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "针对 DataFrame 和类似数据容器的 Python 类型化结构及质量验证库，可用于输入/输出数据测试。",
+      "price_summary": "MIT 完全免费，第三方计算服务或可选外部模型推理成本另计。",
+      "free_tier_limits": "v0.37.1 替换了被 PyPI 撤回的 0.37.0。支持 pandas、Polars、Ibis、PySpark SQL、PyArrow、DataFusion 等后端，支持程度按后端文档；dask、modin 等复用 pandas 后端。可用 DataFrameModel/Schema、自定义检查和惰性收集错误；CLI 校验本地文件、推断结构及合成示例。可选决策模型可从非结构化文本派生值，需按运行设置判断数据是否传给模型；普通校验不依赖模型或托管账户。单次 Schema 验证不是持续监控或统一数据契约管理。",
+      "prices": [
+        {
+          "plan": "免费本地执行",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，计算、存储及运维另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "MIT 本地 Python 库及 CLI。"
+        },
+        "schema": {
+          "value": "yes",
+          "note": "DataFrameModel/Schema、列类型和约束。"
+        },
+        "rules": {
+          "value": "yes",
+          "note": "Check API、自定义规则、惰性错误汇总。"
+        },
+        "contracts": {
+          "value": "no",
+          "note": "原生 Python Schema/YAML，不是 ODCS 数据契约标准。"
+        },
+        "anomaly": {
+          "value": "no",
+          "note": "单次校验和统计规则不提供内置历史异常监控。"
+        },
+        "pipeline": {
+          "value": "yes",
+          "note": "Python/CLI 返回检查失败，适合测试与 CI。"
+        },
+        "reports": {
+          "value": "no",
+          "note": "CLI 报告/异常结果，不是可视监控平台。"
+        },
+        "alerts": {
+          "value": "no",
+          "note": "自行处理验证异常及通知。"
+        }
+      },
+      "sources": [
+        "https://pandera.readthedocs.io/en/stable/",
+        "https://pandera.readthedocs.io/en/stable/supported_libraries.html",
+        "https://pandera.readthedocs.io/en/latest/cli.html",
+        "https://pandera.readthedocs.io/en/latest/narwhals_backend.html",
+        "https://github.com/unionai-oss/pandera",
+        "https://github.com/unionai-oss/pandera/releases/tag/v0.37.1"
+      ],
+      "github_stars": 4576,
+      "latest_release": "v0.37.1",
+      "latest_release_date": "2026-12-18",
+      "latest_release_date_note": "GitHub 最新正式发行日期（北京时间）；星标为采集时快照。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "elementary-data",
+      "name": "Elementary",
+      "official_url": "https://www.elementary-data.com/",
+      "github_url": "https://github.com/elementary-data/elementary",
+      "license": "Apache-2.0 (OSS CLI); proprietary Cloud",
+      "open_source": true,
+      "platforms": [
+        "Python",
+        "dbt",
+        "CLI",
+        "Self-hosted",
+        "Web",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向 dbt 数据转换流程的观测和质量工具，开源包采集测试、运行及异常指标，CLI 生成报告。",
+      "price_summary": "OSS 免费自建；Cloud 30 天 Essentials 免费试用，正式按席位和环境询价，AI 功能另按 credits。",
+      "free_tier_limits": "CLI v0.26.2，Python 最低 3.11，dbt package 单独版本。2026 年加入 Boomi，官方称既有账户、工作流及 OSS 延续。OSS dbt 包写入独立元数据 schema、采集测试/运行/异常，CLI 可生成报告或向团队通知；用户自行运行、配置监控和调度。Cloud 30 天 Essentials 试用不限席位、环境、受监控表数；正式定价询价，AI agent 另按 credits，超额及绑卡未核实。基础 dbt 集成宣传云端仅只读元数据 schema，支持其他原生连接及客户环境执行的工作流，不能推广为所有配置绝不接触原始数据。",
+      "prices": [
+        {
+          "plan": "免费本地执行",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，计算、存储及运维另计。"
+        },
+        {
+          "plan": "Essentials 试用",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "30 天，无席位、环境或受监控表数限制（试用期）。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业服务价格需联系销售。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 OSS CLI/dbt 包和自有仓库。"
+        },
+        "schema": {
+          "value": "yes",
+          "note": "dbt schema 变化和测试结果。"
+        },
+        "rules": {
+          "value": "yes",
+          "note": "dbt tests、Elementary 数据质量测试。"
+        },
+        "contracts": {
+          "value": "partial",
+          "note": "可观测 dbt 测试与模型契约；未核实原生 ODCS 执行。"
+        },
+        "anomaly": {
+          "value": "yes",
+          "note": "OSS 可配置 dbt 异常测试；Cloud 自动覆盖和集中监控。"
+        },
+        "pipeline": {
+          "value": "yes",
+          "note": "dbt 任务、CLI 与 GitHub Actions。"
+        },
+        "reports": {
+          "value": "yes",
+          "note": "OSS 报告；Cloud 集中 UI 与高级血缘。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "CLI 通知和商业 Cloud 高级告警不同。"
+        }
+      },
+      "sources": [
+        "https://github.com/elementary-data/elementary",
+        "https://github.com/elementary-data/elementary/blob/v0.26.2/LICENSE",
+        "https://github.com/elementary-data/elementary/releases/tag/v0.26.2",
+        "https://www.elementary-data.com/pricing",
+        "https://www.elementary-data.com/post/when-and-why-to-choose-elementary-cloud",
+        "https://www.elementary-data.com/post/elementary-joins-boomi",
+        "https://www.elementary-data.com/post/looking-for-a-metaplane-alternative",
+        "https://docs.elementary-data.com/oss/quickstart"
+      ],
+      "github_stars": 2457,
+      "latest_release": "v0.26.2",
+      "latest_release_date": "2026-11-27",
+      "latest_release_date_note": "GitHub 最新正式发行日期（北京时间）；星标为采集时快照。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "data-contract-cli",
+      "name": "Data Contract CLI",
+      "official_url": "https://cli.datacontract.com/",
+      "github_url": "https://github.com/datacontract/datacontract-cli",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Python",
+        "CLI",
+        "Docker",
+        "Linux",
+        "macOS",
+        "Windows",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "面向 Open Data Contract Standard 的契约 lint、导入导出、实际数据测试与本地编辑器。",
+      "price_summary": "MIT CLI 免费，不需 Entropy Data 商业平台；外部数据库/计算费用另计。",
+      "free_tier_limits": "v1.3.1 正式版。建议新契约使用 ODCS，旧 DCS 可读或转换；具体 ODCS 字段语义和数据源支持随版本变化。lint 只校验契约，test 才连接实际数据源执行结构/质量规则；某些 CSV/JSON/XML/Avro 无独立类型测试，读入失败或 JSON Schema 承担验证。Kafka 支持实验性。按数据源安装 Python extra，Spark 需自备兼容环境。CLI 可启动本地编辑器与 REST API，后者建议配置密钥，测试结果可能含敏感内容，默认禁止读取服务端本地文件。商业 Entropy Data 可选发布结果，不是 CLI 前提。",
+      "prices": [
+        {
+          "plan": "免费本地执行",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，计算、存储及运维另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "MIT Python/CLI，可跑本地文件或自有数据源。"
+        },
+        "schema": {
+          "value": "yes",
+          "note": "test 检查类型和结构；部分文件读取模式有差异。"
+        },
+        "rules": {
+          "value": "yes",
+          "note": "真实数据源执行质量规则，不只是语法 lint。"
+        },
+        "contracts": {
+          "value": "yes",
+          "note": "ODCS 优先，旧 DCS 可读和转换。"
+        },
+        "anomaly": {
+          "value": "no",
+          "note": "单次测试和变更检查不等于持续历史异常监控。"
+        },
+        "pipeline": {
+          "value": "yes",
+          "note": "CLI 退出码、CI、dbt 生成测试与 API。"
+        },
+        "reports": {
+          "value": "partial",
+          "note": "本地契约编辑器可运行测试；非长期监控仪表板。"
+        },
+        "alerts": {
+          "value": "no",
+          "note": "调用方或可选外部平台处理通知。"
+        }
+      },
+      "sources": [
+        "https://cli.datacontract.com/",
+        "https://cli.datacontract.com/testing",
+        "https://cli.datacontract.com/reference",
+        "https://cli.datacontract.com/commands/test",
+        "https://cli.datacontract.com/editor",
+        "https://api.datacontract.com/",
+        "https://github.com/datacontract/datacontract-cli/blob/main/docs/docs/open-data-contract-standard.md",
+        "https://github.com/datacontract/datacontract-cli/releases/tag/v1.3.1"
+      ],
+      "github_stars": 1145,
+      "latest_release": "v1.3.1",
+      "latest_release_date": "2026-12-22",
+      "latest_release_date_note": "GitHub 最新正式发行日期（北京时间）；星标为采集时快照。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
