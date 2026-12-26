@@ -1,0 +1,832 @@
+{
+  "category_slug": "agent-development-frameworks",
+  "category_name_zh": "Agent 开发框架",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "本类比较开发 Agent 的编排运行时与 SDK，不是成品聊天界面、编码工具、追踪平台或独立沙箱。区分图、角色团队与事件循环；会话历史保存不等于任务断点恢复，持久化依赖配置，外部副作用仍需幂等处理。自托管框架不等于模型、存储与工具免费或离线。运行平台指 SDK / 开发环境，未逐平台实测，具体插件可能有限制。Microsoft AutoGen 已归档，仅作迁移参考。",
+  "features": [
+    {
+      "key": "workflow",
+      "label": "显式流程编排"
+    },
+    {
+      "key": "state",
+      "label": "状态与会话"
+    },
+    {
+      "key": "durable_resume",
+      "label": "持久化与恢复"
+    },
+    {
+      "key": "multi_agent",
+      "label": "多 Agent 协作"
+    },
+    {
+      "key": "tools",
+      "label": "函数与工具调用"
+    },
+    {
+      "key": "mcp",
+      "label": "MCP 工具接入"
+    },
+    {
+      "key": "human_review",
+      "label": "人机审批 / 暂停"
+    },
+    {
+      "key": "observability",
+      "label": "追踪与调试"
+    },
+    {
+      "key": "self_host",
+      "label": "自托管框架"
+    },
+    {
+      "key": "managed_host",
+      "label": "官方托管运行"
+    }
+  ],
+  "products": [
+    {
+      "id": "langgraph",
+      "name": "LangGraph",
+      "official_url": "https://docs.langchain.com/oss/python/langgraph/overview",
+      "github_url": "https://github.com/langchain-ai/langgraph",
+      "license": "MIT (framework); LangSmith managed services separate",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "API"
+      ],
+      "pricing_model": "免费开源框架 / 可选付费服务",
+      "summary": "Python / JavaScript 低层有状态编排运行时：节点、边、共享状态或函数式控制流，可组合确定性步骤与 Agent。",
+      "price_summary": "MIT 框架自建免费；LangSmith Developer 免费，Plus US$39/席位/月并按用量收费；企业询价。",
+      "free_tier_limits": "LangGraph 不是 LangSmith Agent Server。开源图运行时可免费自建，模型与检查点存储另计，LangSmith Developer 一席位、每月 5,000 基础 trace（14 天保留）不含 Agent Server；Plus US$39/席位/月、10,000 基础 trace/月，含一个小型 serverless Agent Server，额外计算、内存与数据库按 LSU（US$1/LSU）计费。为生产恢复配置持久 checkpointer；interrupt 所在节点恢复后会从头执行，外部副作用需幂等。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "框架许可免费，模型、工具、服务器、存储及观测服务另计。"
+        },
+        {
+          "plan": "LangSmith Developer",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每月 5,000 基础 trace，1 席，不含 Agent Server。"
+        },
+        {
+          "plan": "LangSmith Plus",
+          "price": "39",
+          "currency": "USD",
+          "period": "month",
+          "note": "每席位；额外用量另计。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业 Agent Server 支持混合/自建部署。"
+        }
+      ],
+      "features": {
+        "workflow": {
+          "value": "yes",
+          "note": "StateGraph 图节点/边，亦可使用函数式 API。"
+        },
+        "state": {
+          "value": "yes",
+          "note": "Checkpointer 保存 thread，Store 跨 thread 记忆。"
+        },
+        "durable_resume": {
+          "value": "yes",
+          "note": "配置持久 checkpointer，按检查点恢复；内存模式不抗重启。"
+        },
+        "multi_agent": {
+          "value": "yes",
+          "note": "可组合 Agent 与子图，并自行定义路由。"
+        },
+        "tools": {
+          "value": "yes",
+          "note": "节点可调用普通代码、模型与 LangChain 工具。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "通过 LangChain MCP 适配；Agent Server 可提供独立入口。"
+        },
+        "human_review": {
+          "value": "yes",
+          "note": "interrupt + Command resume，需 thread ID 与 checkpointer。"
+        },
+        "observability": {
+          "value": "yes",
+          "note": "LangSmith 集成、状态检查与调试；外部追踪服务另计。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "MIT 图运行时独立自建。"
+        },
+        "managed_host": {
+          "value": "yes",
+          "note": "LangSmith Agent Server 是单独收费产品。"
+        }
+      },
+      "sources": [
+        "https://docs.langchain.com/oss/python/langgraph/overview",
+        "https://docs.langchain.com/oss/javascript/langgraph/quickstart",
+        "https://docs.langchain.com/oss/python/langgraph/persistence",
+        "https://docs.langchain.com/oss/python/langgraph/functional-api",
+        "https://docs.langchain.com/oss/javascript/langgraph/interrupts",
+        "https://docs.langchain.com/oss/python/langchain/mcp",
+        "https://docs.langchain.com/langsmith/faq",
+        "https://docs.langchain.com/langsmith/telemetry-and-local-data",
+        "https://www.langchain.com/pricing",
+        "https://github.com/langchain-ai/langgraph/releases/tag/1.3.6"
+      ],
+      "github_stars": 46830,
+      "latest_release": "1.3.6",
+      "latest_release_date": "2026-12-23 02:54",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间；不同语言包版本独立。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "crewai",
+      "name": "CrewAI",
+      "official_url": "https://crewai.com/",
+      "github_url": "https://github.com/crewAIInc/crewAI",
+      "license": "MIT (framework); enterprise platform separate",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "API"
+      ],
+      "pricing_model": "免费开源框架 / 可选付费服务",
+      "summary": "Python 角色/任务团队 Crews 与事件驱动 Flows，支持顺序或管理者层级执行。",
+      "price_summary": "开源框架免费；商业 Basic 免费 50 次工作流执行/月，Enterprise 询价。",
+      "free_tier_limits": "MIT 自建框架不设云工作流额度，模型及运维另计。商业平台 Basic 每月 50 次执行且上限 50、2 个自动化，包含 Studio、GitHub 集成与观察功能；Enterprise 可云、VPC 或客户基础设施，询价。Flow @persist 默认 SQLiteFlowPersistence，复用 ID 延续历史，restore_from_state_id 新建分支，未找到快照时会回退，不能当成恢复成功。人机反馈异步恢复需配置持久化/反馈提供方。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "框架许可免费，模型、工具、服务器、存储及观测服务另计。"
+        },
+        {
+          "plan": "Basic",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每月最多 50 次工作流执行、2 个自动化。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "企业治理、VPC 或专用基础设施。"
+        }
+      ],
+      "features": {
+        "workflow": {
+          "value": "yes",
+          "note": "Crews 顺序/层级，Flows 事件与路由。"
+        },
+        "state": {
+          "value": "yes",
+          "note": "结构化 Flow state、记忆及独立 ID。"
+        },
+        "durable_resume": {
+          "value": "yes",
+          "note": "@persist 快照与恢复；默认 SQLite，可自定义。"
+        },
+        "multi_agent": {
+          "value": "yes",
+          "note": "角色、任务、manager agent 协调。"
+        },
+        "tools": {
+          "value": "yes",
+          "note": "自定义与内置工具，可配置任务上下文。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "MCP DSL 或 MCPServerAdapter，可连接外部服务。"
+        },
+        "human_review": {
+          "value": "yes",
+          "note": "人机反馈与异步暂停恢复。"
+        },
+        "observability": {
+          "value": "yes",
+          "note": "AMP tracing 与 OpenTelemetry；开启外部追踪注意数据。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "MIT Python 框架独立运行。"
+        },
+        "managed_host": {
+          "value": "yes",
+          "note": "CrewAI Cloud Basic/Enterprise。"
+        }
+      },
+      "sources": [
+        "https://docs.crewai.com/v1.15.53/en/installation",
+        "https://docs.crewai.com/v1.15.54/en/concepts/crews",
+        "https://docs.crewai.com/v1.15.54/en/concepts/flows",
+        "https://docs.crewai.com/v1.15.54/en/mcp/overview",
+        "https://docs.crewai.com/v1.15.53/en/learn/human-feedback-in-flows",
+        "https://docs.crewai.com/v1.15.53/en/observability/tracing",
+        "https://crewai.com/pricing",
+        "https://github.com/crewAIInc/crewAI/releases/tag/1.15.54"
+      ],
+      "github_stars": 62274,
+      "latest_release": "1.15.54",
+      "latest_release_date": "2026-12-19 09:12",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间；不同语言包版本独立。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "microsoft-agent-framework",
+      "name": "Microsoft Agent Framework",
+      "official_url": "https://learn.microsoft.com/en-us/agent-framework/user-guide/overview",
+      "github_url": "https://github.com/microsoft/agent-framework",
+      "license": "MIT (SDK); Azure services separate",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "API"
+      ],
+      "pricing_model": "免费开源框架 / 可选付费服务",
+      "summary": "Microsoft 的 Agent SDK 与显式多 Agent 工作流，继承 AutoGen/Semantic Kernel 的经验，Python 与 .NET；Go 为公开预览。",
+      "price_summary": "MIT SDK 自建免费；Microsoft Foundry 托管按分配计算、内存及模型/工具用量计费。",
+      "free_tier_limits": "官方 AutoGen 迁移方向为 Microsoft Agent Framework。Python/C# 正式 SDK，Go 目前公开预览、需 Go 1.26+，各语言不保证功能完全一致。工作流 checkpoint 需持久化配置，不是默认内存可抗重启。Foundry Hosted Agents 属独立云服务，按每会话分配 CPU、内存和运行时长计费，暂停前空闲也可能计费；模型与工具另计，未核实统一免费托管额度。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "框架许可免费，模型、工具、服务器、存储及观测服务另计。"
+        },
+        {
+          "plan": "Foundry Hosted Agents",
+          "price": "未核实",
+          "currency": null,
+          "period": null,
+          "note": "按资源与运行时间计费，具体地区费率另核。"
+        }
+      ],
+      "features": {
+        "workflow": {
+          "value": "yes",
+          "note": "函数式或图工作流，显式执行路径。"
+        },
+        "state": {
+          "value": "yes",
+          "note": "Agent session、上下文提供器与工作流状态。"
+        },
+        "durable_resume": {
+          "value": "yes",
+          "note": "工作流 checkpoint，选择真正持久化存储。"
+        },
+        "multi_agent": {
+          "value": "yes",
+          "note": "连接多 Agent 与函数，指定编排模式。"
+        },
+        "tools": {
+          "value": "yes",
+          "note": "模型客户端、函数工具与中间件。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "MCP 客户端，支持调用外部 MCP 工具。"
+        },
+        "human_review": {
+          "value": "yes",
+          "note": "工作流请求/响应机制，等待人类输入。"
+        },
+        "observability": {
+          "value": "yes",
+          "note": "OpenTelemetry，可接本地 Aspire 或外部后端。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "MIT SDK 可在自有进程/容器运行。"
+        },
+        "managed_host": {
+          "value": "yes",
+          "note": "可接 Foundry Hosted Agents；另计费。"
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/agent-framework/user-guide/overview",
+        "https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/",
+        "https://learn.microsoft.com/en-us/agent-framework/workflows/checkpoints?tabs=py-ckpt-inmemory",
+        "https://learn.microsoft.com/en-us/agent-framework/workflows/human-in-the-loop",
+        "https://learn.microsoft.com/en-us/agent-framework/user-guide/observability",
+        "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents",
+        "https://github.com/microsoft/agent-framework/releases/tag/python-1.29.0",
+        "https://github.com/microsoft/autogen"
+      ],
+      "github_stars": 508,
+      "latest_release": "python-1.29.0",
+      "latest_release_date": "2026-12-18 23:29",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间；不同语言包版本独立。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "ag2",
+      "name": "AG2",
+      "official_url": "https://ag2.ai/",
+      "github_url": "https://github.com/ag2ai/ag2",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "API"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "独立演进的 Python Agent 框架（原 AutoGen 社区路线），提供异步事件、工具委派和网络编排；与已归档 Microsoft AutoGen 不同。",
+      "price_summary": "Apache-2.0 框架免费；模型、持久化存储和部署资源另计。",
+      "free_tier_limits": "采用 Agent.ask/Reply.ask 及事件流，可选 History、Storage、Stream 持久后端如 Redis。跨进程恢复需保存原始事件（resume），不是自动任意流程断点；旧 ConversableAgent/GroupChat 与新网络 API 应按迁移文档区分。未核实官方独立托管执行的价格与免费额度。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "框架许可免费，模型、工具、服务器、存储及观测服务另计。"
+        }
+      ],
+      "features": {
+        "workflow": {
+          "value": "yes",
+          "note": "异步事件、网络路由及协调者模式。"
+        },
+        "state": {
+          "value": "yes",
+          "note": "History/Storage/Stream 等可替换状态后端。"
+        },
+        "durable_resume": {
+          "value": "partial",
+          "note": "保存原始事件后 resume 跨进程继续；应用负责持久化。"
+        },
+        "multi_agent": {
+          "value": "yes",
+          "note": "Agent-as-tool 委派、并行专家与网络协调者。"
+        },
+        "tools": {
+          "value": "yes",
+          "note": "工具函数、依赖与提供商工具。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "MCPToolkit，提供商远程 MCP 或本地 stdio 等。"
+        },
+        "human_review": {
+          "value": "yes",
+          "note": "HumanInputRequest / HumanMessage 事件。"
+        },
+        "observability": {
+          "value": "yes",
+          "note": "事件订阅、TelemetryMiddleware、OpenTelemetry。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 Python 框架自建。"
+        },
+        "managed_host": {
+          "value": "unknown",
+          "note": "官方独立托管执行套餐尚未核实。"
+        }
+      },
+      "sources": [
+        "https://docs.ag2.ai/docs/user-guide/quick-start/",
+        "https://classic.docs.ag2.ai/latest/docs/quick-start/",
+        "https://docs.ag2.ai/docs/user-guide/motivation/",
+        "https://docs.ag2.ai/docs/user-guide/resume/",
+        "https://docs.ag2.ai/docs/user-guide/subagents/",
+        "https://docs.ag2.ai/docs/user-guide/network/pattern_cookbook/coordinator/",
+        "https://docs.ag2.ai/docs/user-guide/tools/mcp_servers/",
+        "https://docs.ag2.ai/docs/user-guide/agents/",
+        "https://docs.ag2.ai/docs/user-guide/telemetry/agent/",
+        "https://github.com/ag2ai/ag2/releases/tag/v1.4.4"
+      ],
+      "github_stars": 5151,
+      "latest_release": "v1.4.4",
+      "latest_release_date": "2026-12-19 02:56",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间；不同语言包版本独立。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "llamaindex",
+      "name": "LlamaIndex",
+      "official_url": "https://developers.llamaindex.ai/python/framework/",
+      "github_url": "https://github.com/run-llama/llama_index",
+      "license": "MIT (Python framework); LlamaCloud services separate",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "API"
+      ],
+      "pricing_model": "免费开源框架 / 可选付费服务",
+      "summary": "面向数据与知识上下文的 Python Agent 和 Workflows：FunctionAgent、AgentWorkflow 及事件编排。",
+      "price_summary": "MIT 框架免费；LlamaAgents 云部署为 Beta，未核实运行价格及免费托管额度。",
+      "free_tier_limits": "AgentWorkflow 默认跨运行无状态，需 Context 保存并在跨进程时序列化。WorkflowServer 是额外包，默认 MemoryWorkflowStore 重启丢失；生产持久化与分布式执行可用另包 DBOSRuntime/Postgres。MCP 工具与 OTel 需配置集成。LlamaAgents 云部署 Beta，未核实独立运行价格；LlamaParse 文档处理 credits 并非 Agent 执行额度。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "框架许可免费，模型、工具、服务器、存储及观测服务另计。"
+        },
+        {
+          "plan": "LlamaAgents Cloud",
+          "price": "未核实",
+          "currency": null,
+          "period": null,
+          "note": "Beta 部署，运行价格与免费额度待核实。"
+        }
+      ],
+      "features": {
+        "workflow": {
+          "value": "yes",
+          "note": "Workflows 步骤与事件驱动编排。"
+        },
+        "state": {
+          "value": "yes",
+          "note": "Context 状态、记忆与检索；默认跨运行无状态。"
+        },
+        "durable_resume": {
+          "value": "yes",
+          "note": "Context 序列化或单独 DBOSRuntime/Postgres；默认内存非持久。"
+        },
+        "multi_agent": {
+          "value": "yes",
+          "note": "AgentWorkflow handoffs、orchestrator agent 与工具子 Agent。"
+        },
+        "tools": {
+          "value": "yes",
+          "note": "FunctionAgent 与自定义处理工具。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "llama-index-tools-mcp 额外包可接 MCP。"
+        },
+        "human_review": {
+          "value": "yes",
+          "note": "InputRequiredEvent / HumanResponseEvent，跨进程可恢复 Context。"
+        },
+        "observability": {
+          "value": "yes",
+          "note": "Instrumentation、OpenTelemetry 及第三方观测集成。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "MIT Python 框架与 WorkflowServer 可自建。"
+        },
+        "managed_host": {
+          "value": "partial",
+          "note": "LlamaAgents 云部署 Beta，非 LlamaParse 文档 API。"
+        }
+      },
+      "sources": [
+        "https://developers.llamaindex.ai/python/framework/understanding/agent/multi_agent/",
+        "https://developers.llamaindex.ai/python/framework/understanding/agent/state/",
+        "https://developers.llamaindex.ai/python/framework/understanding/agent/human_in_the_loop/",
+        "https://developers.llamaindex.ai/python/llamaagents/workflows/deployment/",
+        "https://developers.llamaindex.ai/python/framework/module_guides/mcp/llamaindex_mcp/",
+        "https://developers.llamaindex.ai/python/framework/module_guides/observability/",
+        "https://developers.llamaindex.ai/python/llamaagents/cloud/click-to-deploy/",
+        "https://github.com/run-llama/llama_index/releases/tag/v0.14.26"
+      ],
+      "github_stars": 53391,
+      "latest_release": "v0.14.26",
+      "latest_release_date": "2026-11-14 06:38",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间；不同语言包版本独立。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "mastra",
+      "name": "Mastra",
+      "official_url": "https://mastra.ai/",
+      "github_url": "https://github.com/mastra-ai/mastra",
+      "license": "Apache-2.0 (core); Mastra EE proprietary source-available license",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Web",
+        "API"
+      ],
+      "pricing_model": "免费开源框架 / 可选付费服务",
+      "summary": "TypeScript / Node.js Agent、类型化工作流、记忆与工具编排，提供 Studio 和独立托管平台。",
+      "price_summary": "核心 Apache-2.0 免费，EE 生产需商务协议。Platform Free、Starter US$25/月、Team US$250/月；用量超额另计。",
+      "free_tier_limits": "当前 @mastra/core@1.91.0 根许可将 ee/ 目录（auth、agent-builder、editor 等）从 Apache-2.0 中排除。EE v2 为源码可见非开源，免费开发/测试但不得用于生产或再分发，生产需书面授权与许可；核心许可不受影响。Platform Free 每工作区/月 100,000 观测事件、10GB 共享出口、5 连接；Serverless 及 Sandbox 360 GB-hours 内存、40 vCPU-hours，超额 US$0.25/各单位。不限部署数不等于不限计算。Starter US$25/月、Team US$250/月，模型与外部服务另计。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "框架许可免费，模型、工具、服务器、存储及观测服务另计。"
+        },
+        {
+          "plan": "Platform Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "100,000 观测事件，Serverless 计算配额独立。"
+        },
+        {
+          "plan": "Starter",
+          "price": "25",
+          "currency": "USD",
+          "period": "month",
+          "note": "250,000 事件、720 GB-hours、100 vCPU-hours。"
+        },
+        {
+          "plan": "Team",
+          "price": "250",
+          "currency": "USD",
+          "period": "month",
+          "note": "10M 事件、3,600 GB-hours、400 vCPU-hours。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "高级权限、商业 EE 与支持。"
+        }
+      ],
+      "features": {
+        "workflow": {
+          "value": "yes",
+          "note": "TypeScript workflow 的顺序、分支/并行步骤。"
+        },
+        "state": {
+          "value": "yes",
+          "note": "记忆、线程、工作流快照及存储接口。"
+        },
+        "durable_resume": {
+          "value": "yes",
+          "note": "配置持久化 storage 后 suspend/resume 跨重启；默认内存会丢失。"
+        },
+        "multi_agent": {
+          "value": "yes",
+          "note": "Supervisor、Agent network、子 Agent 作为工具。"
+        },
+        "tools": {
+          "value": "yes",
+          "note": "createTool 类型化工具，Agent/Workflow 可作为工具。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "MCPClient、MCPServer 与已注册工具接入。"
+        },
+        "human_review": {
+          "value": "yes",
+          "note": "工作流暂停与人工输入、工具审批。"
+        },
+        "observability": {
+          "value": "yes",
+          "note": "配置观测 exporter，Studio 与托管观测分开。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "开源核心可自建；EE 生产另需授权。"
+        },
+        "managed_host": {
+          "value": "yes",
+          "note": "Mastra Platform 分套餐与资源计费。"
+        }
+      },
+      "sources": [
+        "https://mastra.ai/docs/deployment/overview",
+        "https://mastra.ai/docs/agents/overview",
+        "https://mastra.ai/docs/agents/tools",
+        "https://mastra.ai/docs/workflows/suspend-and-resume",
+        "https://mastra.ai/docs/storage",
+        "https://mastra.ai/docs/observability/overview",
+        "https://mastra.ai/docs/connections/mcp",
+        "https://mastra.ai/pricing",
+        "https://github.com/mastra-ai/mastra/blob/%40mastra/core%401.91.0/LICENSE.md",
+        "https://github.com/mastra-ai/mastra/blob/%40mastra/core%401.91.0/ee/LICENSE",
+        "https://github.com/mastra-ai/mastra/releases/tag/%40mastra%2Fcore%401.91.0"
+      ],
+      "github_stars": 30386,
+      "latest_release": "@mastra/core@1.91.0",
+      "latest_release_date": "2026-12-18 19:00",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间；不同语言包版本独立。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "openai-agents-sdk",
+      "name": "OpenAI Agents SDK",
+      "official_url": "https://openai.github.io/openai-agents-python/",
+      "github_url": "https://github.com/openai/openai-agents-python",
+      "license": "MIT (SDK); model API terms separate",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "API"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "轻量 Agent 循环、handoffs、agents-as-tools、guardrails 与工具审批；Python SDK，另有 JavaScript SDK。",
+      "price_summary": "MIT SDK 免费，OpenAI API 或其他模型提供商与自建资源按各自用量计费。",
+      "free_tier_limits": "SDK 的 session 保存对话历史，RunState 保存暂停的审批与运行状态；应用需安全存储再恢复，序列化可包含上下文及工具参数，不是自动持久工作流。默认 tracing 开启并可能发送敏感输入输出；若数据不能外发，应在创建运行前关闭（OPENAI_AGENTS_DISABLE_TRACING=1）或使用自定义处理器并设置 trace_include_sensitive_data=False。可对其他提供商配置模型适配，默认 OpenAI Responses API，各模型功能不一致；API、模型和外部工具不因 SDK 免费而免费。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "框架许可免费，模型、工具、服务器、存储及观测服务另计。"
+        }
+      ],
+      "features": {
+        "workflow": {
+          "value": "partial",
+          "note": "Agent runner 循环、handoff 与代码编排，不是通用图运行时。"
+        },
+        "state": {
+          "value": "yes",
+          "note": "Session 与本地上下文；支持独立会话存储。"
+        },
+        "durable_resume": {
+          "value": "partial",
+          "note": "暂停审批的 RunState 可序列化恢复；应用负责存储与恢复协调。"
+        },
+        "multi_agent": {
+          "value": "yes",
+          "note": "Handoffs 与 agents-as-tools 两种协作方式。"
+        },
+        "tools": {
+          "value": "yes",
+          "note": "本地函数、自定义及提供商工具。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "SDK MCP 工具连接。"
+        },
+        "human_review": {
+          "value": "yes",
+          "note": "工具需要审批时暂停，可保存决策再继续。"
+        },
+        "observability": {
+          "value": "yes",
+          "note": "内置 tracing 默认开启，可禁用或替换导出。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "MIT SDK 在自有进程运行，外部模型需另配置。"
+        },
+        "managed_host": {
+          "value": "no",
+          "note": "SDK 自身不是独立托管工作流服务；模型 API 单独。"
+        }
+      },
+      "sources": [
+        "https://openai.github.io/openai-agents-python/",
+        "https://openai.github.io/openai-agents-python/human_in_the_loop/",
+        "https://openai.github.io/openai-agents-python/ref/run_state/",
+        "https://openai.github.io/openai-agents-python/models/",
+        "https://openai.github.io/openai-agents-python/tracing/",
+        "https://openai.github.io/openai-agents-python/context/",
+        "https://openai.com/api/pricing/",
+        "https://github.com/openai/openai-agents-python/releases/tag/v0.30.0"
+      ],
+      "github_stars": 31581,
+      "latest_release": "v0.30.0",
+      "latest_release_date": "2026-12-24 16:30",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间；不同语言包版本独立。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "microsoft-autogen",
+      "name": "Microsoft AutoGen",
+      "official_url": "https://microsoft.github.io/autogen/dev/",
+      "github_url": "https://github.com/microsoft/autogen",
+      "license": "MIT (code); CC-BY-4.0 (documentation)",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "API"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "历史 AgentChat 多 Agent 与 Core 事件驱动框架；2026-11-20 仓库归档，现仅作迁移和参考。",
+      "price_summary": "MIT 代码免费，但项目已归档；不建议新生产项目采用。",
+      "free_tier_limits": "仓库 2026-11-20 归档，只读。微软官方声明不再提供 bug 修复、安全修复、新功能或支持，仍建议不要用于生产，并推荐迁移 Microsoft Agent Framework。API 标示 CC-BY-4.0 对应文档，代码 LICENSE-CODE 为 MIT。历史 AgentChat 的 save_state/load_state 需应用存储；UserProxy 等待输入会阻塞运行，异步场景应先终止/保存再继续，不能当成自动任务 checkpoint。AutoGen Studio 是原型工具。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "框架许可免费，模型、工具、服务器、存储及观测服务另计。"
+        }
+      ],
+      "features": {
+        "workflow": {
+          "value": "yes",
+          "note": "历史 Core 事件运行时与 AgentChat Team。"
+        },
+        "state": {
+          "value": "yes",
+          "note": "历史 Agent/team 状态可保存与加载。"
+        },
+        "durable_resume": {
+          "value": "partial",
+          "note": "应用保存 team 状态后继续；非通用自动断点恢复。"
+        },
+        "multi_agent": {
+          "value": "yes",
+          "note": "历史 AgentChat 团队与选择器、Core 消息。"
+        },
+        "tools": {
+          "value": "yes",
+          "note": "历史函数工具、Workbench 等。"
+        },
+        "mcp": {
+          "value": "yes",
+          "note": "历史 McpWorkbench 扩展。"
+        },
+        "human_review": {
+          "value": "yes",
+          "note": "UserProxy 人机输入；长等待应终止/保存/继续。"
+        },
+        "observability": {
+          "value": "yes",
+          "note": "历史 logging、OpenTelemetry 可配置。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "MIT 代码仍可自建参考，但不再维护。"
+        },
+        "managed_host": {
+          "value": "no",
+          "note": "已归档框架，无现行官方托管运行产品。"
+        }
+      },
+      "sources": [
+        "https://microsoft.github.io/autogen/dev/",
+        "https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/",
+        "https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/tutorial/human-in-the-loop.html",
+        "https://microsoft.github.io/autogen/stable/user-guide/core-user-guide/framework/telemetry.html",
+        "https://github.com/microsoft/autogen",
+        "https://github.com/microsoft/autogen/blob/main/LICENSE-CODE",
+        "https://github.com/microsoft/autogen/releases/tag/python-v0.7.5",
+        "https://learn.microsoft.com/en-us/agent-framework/user-guide/overview"
+      ],
+      "github_stars": 62038,
+      "latest_release": "python-v0.7.5",
+      "latest_release_date": "2025-09-30 14:18",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间；不同语言包版本独立。",
+      "maintenance_status": "已归档",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": true
+    }
+  ]
+}
