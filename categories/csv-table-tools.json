@@ -1,0 +1,460 @@
+{
+  "category_slug": "csv-table-tools",
+  "category_name_zh": "CSV / TSV 查看、编辑与清洗",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "CSV/TSV 是文本表数据，不等于完整电子表格工作簿。区分直接编辑源文件、在内存中探索并导出新文件，以及基于项目历史的清洗；大型文件性能取决于硬件、编码、列数和操作。使用备份，确认分隔符、引号、前导零、日期和文本类型，避免导出时悄然改变原始值。外部插件、远程 URL、数据关联或 AI 可能发送数据，本地软件并不等于绝对离线。",
+  "features": [
+    {
+      "key": "cell_edit",
+      "label": "直接编辑单元格"
+    },
+    {
+      "key": "large_files",
+      "label": "大型文件处理"
+    },
+    {
+      "key": "encoding",
+      "label": "编码及分隔符"
+    },
+    {
+      "key": "filter_sort",
+      "label": "筛选与排序"
+    },
+    {
+      "key": "deduplicate",
+      "label": "重复数据处理"
+    },
+    {
+      "key": "pivot",
+      "label": "数据透视与聚合"
+    },
+    {
+      "key": "formula",
+      "label": "公式与脚本"
+    },
+    {
+      "key": "other_formats",
+      "label": "其他表格格式"
+    },
+    {
+      "key": "local_data",
+      "label": "本地数据处理"
+    }
+  ],
+  "products": [
+    {
+      "id": "tablecruncher",
+      "name": "Tablecruncher",
+      "official_url": "https://www.tablecruncher.com/",
+      "github_url": "https://github.com/Tablecruncher/tablecruncher",
+      "license": "GPL-3.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "轻量原生 CSV 编辑器，提供多编码、大文件、单元格编辑和 JavaScript 宏。",
+      "price_summary": "桌面本体 GPL-3.0-or-later 免费开源；旧版许可键说明不等于新版本收费。",
+      "free_tier_limits": "v1.8.1 只修复 Windows；macOS 使用 1.8，Linux 官方发行包仍为 1.8-beta1。V2 重写计划取消，使用 V1 原生 C++ 版本。大文件表现依硬件与操作；保存前备份并检查编码和引号。独立 Web beta 与桌面版不同。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本体可免费使用；第三方服务或依赖独立。"
+        }
+      ],
+      "features": {
+        "cell_edit": {
+          "value": "yes",
+          "note": "直接编辑单元格并保存 CSV。"
+        },
+        "large_files": {
+          "value": "yes",
+          "note": "官方面向大型 CSV，实际表现依内存与数据。"
+        },
+        "encoding": {
+          "value": "yes",
+          "note": "支持 UTF-8/UTF-16、Latin-1、Windows-1252 等及分隔符。"
+        },
+        "filter_sort": {
+          "value": "partial",
+          "note": "查找替换及标记筛选行；不等于数据库查询。"
+        },
+        "deduplicate": {
+          "value": "partial",
+          "note": "可用 JavaScript 宏处理重复值；不承诺原生一键去重。"
+        },
+        "pivot": {
+          "value": "unknown",
+          "note": "官方文档未明确完整数据透视表。"
+        },
+        "formula": {
+          "value": "yes",
+          "note": "内嵌 JavaScript 宏，可读写单元格。"
+        },
+        "other_formats": {
+          "value": "partial",
+          "note": "CSV 与 JSON 导出，非完整 Excel 工作簿编辑器。"
+        },
+        "local_data": {
+          "value": "yes",
+          "note": "桌面本地读写文件，Web beta 另计。"
+        }
+      },
+      "sources": [
+        "https://www.tablecruncher.com/",
+        "https://www.tablecruncher.com/download/",
+        "https://www.tablecruncher.com/docs/doc.html",
+        "https://www.tablecruncher.com/blog/2025/tablecruncher-going-open-source/",
+        "https://github.com/Tablecruncher/tablecruncher",
+        "https://github.com/Tablecruncher/tablecruncher/releases/tag/v1.8.1"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.8.1",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方 GitHub 最新版为 v1.8.1（Windows 修复）；发布日期年份及精确时区未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "modern-csv",
+      "name": "Modern CSV",
+      "official_url": "https://www.moderncsv.com/",
+      "github_url": null,
+      "license": "专有许可",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向 CSV 的桌面编辑器，支持多单元格操作、流式编辑及高级数据分析。",
+      "price_summary": "免费档长期使用；Premium Subscription 49 美元/年，Premium Perpetual 69 美元一次性。高级插件订阅包含，买断需另买。",
+      "free_tier_limits": "v3.0.3 支持 Windows 10+、macOS 13+，Linux 依发行版。免费档无规定文件大小上限，含多单元格编辑、流式编辑/只读、排序、查找替换、筛选、编码及 JSON/XML/Excel 导入导出；去重、SQL、透视、统计、图表、合并/拆分文件属 Premium。订阅含主要/次要版本升级并自动续费；买断含当前大版本及小版本更新，新大版本发布前 60 天购买才免费升级，否则折扣。按使用者授权，可跨设备及家庭、工作场景；并发共享人数需相应许可。价格为官网标示，税费和地区最终报价以结账为准。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "基础编辑及大型文件处理，无规定文件大小上限。"
+        },
+        {
+          "plan": "Premium Subscription",
+          "price": "49",
+          "currency": "USD",
+          "period": "year",
+          "note": "默认自动续费，包含 Essential Plugins Bundle。"
+        },
+        {
+          "plan": "Premium Perpetual",
+          "price": "69",
+          "currency": "USD",
+          "period": "once",
+          "note": "当前大版本买断；高级插件另购。"
+        }
+      ],
+      "features": {
+        "cell_edit": {
+          "value": "yes",
+          "note": "免费基础多单元格编辑。"
+        },
+        "large_files": {
+          "value": "yes",
+          "note": "免费流式编辑/只读，无规定大小限制。"
+        },
+        "encoding": {
+          "value": "yes",
+          "note": "免费检测分隔符和编码。"
+        },
+        "filter_sort": {
+          "value": "yes",
+          "note": "免费筛选、排序、文本/数字/正则条件。"
+        },
+        "deduplicate": {
+          "value": "paid",
+          "note": "Premium 去重。"
+        },
+        "pivot": {
+          "value": "paid",
+          "note": "Premium 透视、统计和图表。"
+        },
+        "formula": {
+          "value": "paid",
+          "note": "Python 公式与脚本需 Premium 及对应插件。"
+        },
+        "other_formats": {
+          "value": "yes",
+          "note": "免费 JSON、XML、Excel 导入导出；不等于完整 Excel 公式保真。"
+        },
+        "local_data": {
+          "value": "yes",
+          "note": "本地文件处理，外部脚本需自行判断。"
+        }
+      },
+      "sources": [
+        "https://www.moderncsv.com/",
+        "https://www.moderncsv.com/buy/",
+        "https://www.moderncsv.com/download/",
+        "https://www.moderncsv.com/free-version/",
+        "https://www.moderncsv.com/plugins/",
+        "https://www.moderncsv.com/license-terms/"
+      ],
+      "github_stars": null,
+      "latest_release": "3.0.3",
+      "latest_release_date": "2026-12-16",
+      "latest_release_date_note": "官方发行页标注 2026-12-16，时分与时区未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "tad",
+      "name": "Tad",
+      "official_url": "https://www.tadviewer.com/",
+      "github_url": "https://github.com/antonycourtney/tad",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "基于 DuckDB 的本地表格浏览器，擅长大数据探索、透视和导出，而非原地改写原始数据。",
+      "price_summary": "MIT 本体免费开源，不要求付费账户。",
+      "free_tier_limits": "1.0 提供 CSV、TSV、Parquet、SQLite、DuckDB 浏览，派生字段、行列透视、筛选、排序和视图导出。保存 .tad 记录视图设置，不改写源数据。大文件需资源与磁盘空间，CSV 读取和运算可能有额外内存；可溢写磁盘。macOS 13+、Windows 10+；处理 SQLite/Excel 或网页时可能首次下载 DuckDB 扩展，启动更新检查可关闭。官网演示不代表所有设备性能。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本体可免费使用；第三方服务或依赖独立。"
+        }
+      ],
+      "features": {
+        "cell_edit": {
+          "value": "no",
+          "note": "浏览分析而非直接修改源单元格；可以导出结果。"
+        },
+        "large_files": {
+          "value": "yes",
+          "note": "DuckDB 大数据处理及磁盘溢写。"
+        },
+        "encoding": {
+          "value": "partial",
+          "note": "CSV/TSV 支持非 UTF-8 读作 Latin-1；非通用编码转换器。"
+        },
+        "filter_sort": {
+          "value": "yes",
+          "note": "多列筛选、排序和条件搜索。"
+        },
+        "deduplicate": {
+          "value": "partial",
+          "note": "重复行计数模板和筛选后导出，不直接改源。"
+        },
+        "pivot": {
+          "value": "yes",
+          "note": "行列透视、聚合及统计。"
+        },
+        "formula": {
+          "value": "yes",
+          "note": "DuckDB SQL 表达式创建计算列。"
+        },
+        "other_formats": {
+          "value": "yes",
+          "note": "Parquet、SQLite、DuckDB 等，导出 CSV/Parquet。"
+        },
+        "local_data": {
+          "value": "yes",
+          "note": "数据在本机 DuckDB 处理；扩展和更新检查可能联网。"
+        }
+      },
+      "sources": [
+        "https://www.tadviewer.com/",
+        "https://www.tadviewer.com/quickstart",
+        "https://www.tadviewer.com/release-notes",
+        "https://github.com/antonycourtney/tad"
+      ],
+      "github_stars": null,
+      "latest_release": "1.0.0",
+      "latest_release_date": "2026-12-01",
+      "latest_release_date_note": "官方发行页标注 2026-12-01，时分与时区未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "visidata",
+      "name": "VisiData",
+      "official_url": "https://www.visidata.org/",
+      "github_url": "https://github.com/saulpw/visidata",
+      "license": "GPL-3.0-only",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows（WSL / MSYS2）"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "键盘驱动的终端表格探索与整理工具，可交互式清洗并保存多个数据格式。",
+      "price_summary": "GPLv3 稳定版本本体免费，可自愿赞助项目。",
+      "free_tier_limits": "支持 CSV/TSV/JSON/SQLite 等，其他数据格式可能需 Python 依赖；Windows 官方安装说明建议 WSL 或 MSYS2。默认每天一次 MOTD 请求，服务记录 IP、客户端信息等，配置 options.motd_url 为空可关闭。v3.5.1 是 2026-12-14 安全发行版，默认关闭 allow_code；不要为不可信文件开启代码执行，显式调用外部 AI、远端数据源或插件可能传输数据。编辑内存中的表后明确保存，SQL 数据库写入能力按加载器而异。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本体可免费使用；第三方服务或依赖独立。"
+        }
+      ],
+      "features": {
+        "cell_edit": {
+          "value": "yes",
+          "note": "交互编辑表格，明确保存或另存。"
+        },
+        "large_files": {
+          "value": "yes",
+          "note": "面向百万行探索，资源需求依输入和操作。"
+        },
+        "encoding": {
+          "value": "yes",
+          "note": "CSV/TSV 加载器支持分隔符及编码设置。"
+        },
+        "filter_sort": {
+          "value": "yes",
+          "note": "终端交互筛选、排序、选择。"
+        },
+        "deduplicate": {
+          "value": "yes",
+          "note": "重复行值选择与分组清理工具。"
+        },
+        "pivot": {
+          "value": "yes",
+          "note": "频数、聚合及数据透视。"
+        },
+        "formula": {
+          "value": "yes",
+          "note": "Python 表达式及命令日志；代码执行需谨慎。"
+        },
+        "other_formats": {
+          "value": "yes",
+          "note": "JSON、SQLite、Excel 等，部分需依赖。"
+        },
+        "local_data": {
+          "value": "yes",
+          "note": "本地文件可处理；默认 MOTD 请求可关闭。"
+        }
+      },
+      "sources": [
+        "https://www.visidata.org/",
+        "https://www.visidata.org/install/",
+        "https://www.visidata.org/docs/formats/",
+        "https://www.visidata.org/privacy/",
+        "https://www.visidata.org/blog/2026/v3.5.1/",
+        "https://github.com/saulpw/visidata",
+        "https://github.com/saulpw/visidata/blob/develop/setup.py"
+      ],
+      "github_stars": null,
+      "latest_release": "v3.5.1",
+      "latest_release_date": "2026-12-14",
+      "latest_release_date_note": "官方发行页标注 2026-12-14，时分与时区未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "openrefine",
+      "name": "OpenRefine",
+      "official_url": "https://openrefine.org/",
+      "github_url": "https://github.com/OpenRefine/OpenRefine",
+      "license": "BSD-3-Clause",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "以本地 Java 服务与浏览器界面完成表格清洗、值聚类、转换和数据关联。",
+      "price_summary": "BSD-3-Clause 免费开源，外部关联/API 服务费用独立。",
+      "free_tier_limits": "GitHub 3.10.1 与 3.10.0 功能相同，差异为 macOS 公证；官网下载主版本仍列 3.10.0。项目工作区保存操作和原数据，导出清洁结果与导出整个项目不同，分享项目包可能包含原始敏感值及历史。无须把表上传到 SaaS；关联外部服务或从 URL 导入时才按操作访问网络，注意第三方数据边界。大型文件受 Java 内存和操作约束。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本体可免费使用；第三方服务或依赖独立。"
+        }
+      ],
+      "features": {
+        "cell_edit": {
+          "value": "yes",
+          "note": "在项目内修改单元格，清洗后导出新文件。"
+        },
+        "large_files": {
+          "value": "partial",
+          "note": "可导入大表，受 Java 内存和操作约束。"
+        },
+        "encoding": {
+          "value": "yes",
+          "note": "导入时可设置编码、分隔符及列解释。"
+        },
+        "filter_sort": {
+          "value": "yes",
+          "note": "文本/数字/日期 facet、筛选及排序。"
+        },
+        "deduplicate": {
+          "value": "yes",
+          "note": "值聚类与重复项规范化；可按规则去重。"
+        },
+        "pivot": {
+          "value": "partial",
+          "note": "Facet 统计、行/列转换、聚合表达式，非电子表格式透视表。"
+        },
+        "formula": {
+          "value": "yes",
+          "note": "GREL 表达式转换及可复用操作历史。"
+        },
+        "other_formats": {
+          "value": "yes",
+          "note": "CSV/TSV、Excel、JSON 等输入/导出，按格式区分。"
+        },
+        "local_data": {
+          "value": "yes",
+          "note": "本地 Java/浏览器界面，不强制云上传；外部关联另计。"
+        }
+      },
+      "sources": [
+        "https://openrefine.org/",
+        "https://openrefine.org/download.html",
+        "https://docs.openrefine.org/manual/",
+        "https://docs.openrefine.org/manual/exporting",
+        "https://github.com/OpenRefine/OpenRefine",
+        "https://github.com/OpenRefine/OpenRefine/releases/tag/3.10.1"
+      ],
+      "github_stars": null,
+      "latest_release": "3.10.1",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub 最新稳定版 3.10.1，发行页显示 3 月 4 日；年份和时区未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    }
+  ]
+}
