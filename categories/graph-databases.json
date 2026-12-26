@@ -1,0 +1,587 @@
+{
+  "category_slug": "graph-databases",
+  "category_name_zh": "图数据库",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "图数据库用于实体和关系的多跳查询；属性图与 RDF 是不同数据模型。Cypher 兼容不保证驱动和全部语法一致；复制、多租户多图分片和单图跨节点分片不可混为一谈。向量检索不含嵌入模型、LLM 或完整 GraphRAG 应用。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "免费自建"
+    },
+    {
+      "key": "cypher",
+      "label": "Cypher / openCypher"
+    },
+    {
+      "key": "gremlin",
+      "label": "Gremlin"
+    },
+    {
+      "key": "sparql",
+      "label": "RDF / SPARQL"
+    },
+    {
+      "key": "transactions",
+      "label": "多操作 ACID 事务"
+    },
+    {
+      "key": "vector",
+      "label": "向量相似检索"
+    },
+    {
+      "key": "replication",
+      "label": "复制与高可用"
+    },
+    {
+      "key": "distributed_graph",
+      "label": "单图跨节点分片"
+    }
+  ],
+  "products": [
+    {
+      "id": "neo4j",
+      "name": "Neo4j",
+      "official_url": "https://neo4j.com/",
+      "github_url": "https://github.com/neo4j/neo4j",
+      "license": "GPL-3.0 (Community); commercial Enterprise",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Docker",
+        "Cloud",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "原生属性图数据库，Cypher 查询、索引与事务；Community 自建、Enterprise 与 Aura 需区分。",
+      "price_summary": "Community GPLv3 免费；AuraDB Free 20 万节点、40 万关系、1 GB。Professional US$0.09/GB/小时起。",
+      "free_tier_limits": "当前官网 Community 2026.11.0（12 月 10 日），另有 5.26 LTS；GitHub releases/latest 仍是旧 alpha，不代表当前发行。2026.11 起 Block 为新建社区数据库默认格式，Block 上支持原生 VECTOR，旧社区版可存数值列表并建向量索引；社区 Block 的节点/边上限各为 2^35，不等同企业上限。Community 单实例免费，集群、在线备份、细粒度角色及 Infinigraph 自动分片为适用商业版本。Desktop 的 EE Developer 许可用于开发而非生产。Aura Free 以当前定价/限额页为准：单库 20 万节点、40 万关系、1 GB、单区域、自动暂停，无 SLA 和自动 PITR；旧营销页还写 5 万/17.5 万，不沿用。Professional 最小 1 GB、US$0.09/GB/小时，30 天连续运行起约 US$64.80；Business Critical 最小 2 GB、US$0.20/GB/小时。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件与运维另计。"
+        },
+        {
+          "plan": "AuraDB Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "单库 20 万节点、40 万关系、1 GB。"
+        },
+        {
+          "plan": "AuraDB Professional",
+          "price": "0.09",
+          "currency": "USD",
+          "period": "hour",
+          "note": "每 GB/小时起，至少 1 GB。"
+        },
+        {
+          "plan": "AuraDB Business Critical",
+          "price": "0.20",
+          "currency": "USD",
+          "period": "hour",
+          "note": "每 GB/小时起，至少 2 GB。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "付费版本、支持或托管按配置。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Community GPLv3；Enterprise 商业。"
+        },
+        "cypher": {
+          "value": "yes",
+          "note": "原生 Cypher/Bolt。"
+        },
+        "gremlin": {
+          "value": "no",
+          "note": "非原生 Gremlin。"
+        },
+        "sparql": {
+          "value": "partial",
+          "note": "可通过 RDF 插件集成，不是原生 SPARQL 主引擎。"
+        },
+        "transactions": {
+          "value": "yes",
+          "note": "ACID 事务。"
+        },
+        "vector": {
+          "value": "yes",
+          "note": "Community 向量索引；2026.11 Block 原生 VECTOR。"
+        },
+        "replication": {
+          "value": "paid",
+          "note": "集群需适用企业许可；Aura 按计划。"
+        },
+        "distributed_graph": {
+          "value": "paid",
+          "note": "Infinigraph 企业分片，不是普通 CE。"
+        }
+      },
+      "sources": [
+        "https://neo4j.com/deployment-center/",
+        "https://neo4j.com/pricing/",
+        "https://neo4j.com/docs/aura/quotas-and-limits/",
+        "https://neo4j.com/free-graph-database/",
+        "https://neo4j.com/docs/operations-manual/current/database-internals/store-formats/",
+        "https://neo4j.com/docs/cypher-manual/current/values-and-types/vector/",
+        "https://neo4j.com/docs/operations-manual/current/introduction/index.html",
+        "https://neo4j.com/docs/cypher-manual/current/introduction/cypher-neo4j/",
+        "https://github.com/neo4j/neo4j"
+      ],
+      "github_stars": null,
+      "latest_release": "2026.11.0",
+      "latest_release_date": "2026-12-10",
+      "latest_release_date_note": "官网 Community 发行，不采用过时 GitHub Latest。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26",
+      "release_source": "catalog"
+    },
+    {
+      "id": "memgraph",
+      "name": "Memgraph",
+      "official_url": "https://memgraph.com/",
+      "github_url": "https://github.com/memgraph/memgraph",
+      "license": "BSL-1.1 (Community); MEL (Enterprise)",
+      "open_source": false,
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Self-hosted",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "内存属性图数据库，使用 Cypher/Bolt，支持实时查询、向量与算法。",
+      "price_summary": "Community 内部生产免费（BSL）；分发、DBaaS 或竞争产品须商业许可。",
+      "free_tier_limits": "官网 3.15.0 于 2026-12-09 发布且已提供安装包，GitHub Latest 仍 3.14.0，区分发行渠道。BSL 1.1 允许内部生产；嵌入向第三方分发产品、DBaaS 或竞争产品需商业许可，每版本在其 Change Date 或首发满四年较早者转 Apache-2.0。默认事务存储快照隔离，WAL 和快照；Community 有向量/全文、基础算法、手动复制故障切换，动态算法、细粒度 RBAC、自动 HA、多个数据库等 Enterprise。复制持有完整图，不能把一张图的存储容量跨节点叠加；3.15 无有效许可时非默认数据库只读。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "BSL 内部生产用途；许可约束。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "付费版本、支持或托管按配置。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "partial",
+          "note": "源码可见 BSL，内部生产免费，分发/DBaaS 受限。"
+        },
+        "cypher": {
+          "value": "yes",
+          "note": "Cypher/Bolt 兼容，语法不完全等同。"
+        },
+        "gremlin": {
+          "value": "no",
+          "note": "非原生 Gremlin。"
+        },
+        "sparql": {
+          "value": "no",
+          "note": "属性图非 RDF 主引擎。"
+        },
+        "transactions": {
+          "value": "yes",
+          "note": "默认事务模式 ACID；快照隔离。"
+        },
+        "vector": {
+          "value": "yes",
+          "note": "Community 向量检索；细粒度访问控制企业版。"
+        },
+        "replication": {
+          "value": "partial",
+          "note": "Community 手动故障切换，自动 HA 企业。"
+        },
+        "distributed_graph": {
+          "value": "no",
+          "note": "复制完整图，不拆分单图存储。"
+        }
+      },
+      "sources": [
+        "https://memgraph.com/docs/database/help-center/faq",
+        "https://memgraph.com/docs/database/getting-started/community-and-enterprise",
+        "https://memgraph.com/docs/database/release-notes",
+        "https://memgraph.com/docs/database/getting-started/install-memgraph/direct-download-links",
+        "https://memgraph.com/docs/database/database-management/enterprise-license",
+        "https://memgraph.com/pricing",
+        "https://github.com/memgraph/memgraph/releases/latest"
+      ],
+      "github_stars": null,
+      "latest_release": "3.15.0",
+      "latest_release_date": "2026-12-09",
+      "latest_release_date_note": "官网发行记录与安装包，GitHub Latest 仍 3.14.0。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26",
+      "release_source": "catalog"
+    },
+    {
+      "id": "janusgraph",
+      "name": "JanusGraph",
+      "official_url": "https://janusgraph.org/",
+      "github_url": "https://github.com/JanusGraph/janusgraph",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "JVM",
+        "Docker",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "可插拔分布式属性图引擎，使用 Gremlin，借助 Cassandra/HBase 等后端管理存储。",
+      "price_summary": "Apache-2.0 免费自建；存储、索引、集群与运维另计。",
+      "free_tier_limits": "GitHub Latest 1.2.0（2026-10-25），新版增加 Cassandra 5.0 后端支持。JanusGraph 计算层与存储分离；可嵌入 JVM 或 Gremlin Server，底层 Cassandra、HBase 或 BerkeleyDB。提交/回滚接口存在，但一般 Cassandra/HBase 不保证完整 ACID；BerkeleyDB 可配置具 ACID。混合全文、范围及地理索引需 Elasticsearch/OpenSearch、Solr 或 Lucene 等索引后端；分布式形态依后端配置。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件与运维另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0；后端另计。"
+        },
+        "cypher": {
+          "value": "no",
+          "note": "主要 Gremlin，不是原生 Cypher。"
+        },
+        "gremlin": {
+          "value": "yes",
+          "note": "Apache TinkerPop Gremlin。"
+        },
+        "sparql": {
+          "value": "no",
+          "note": "属性图，非原生 RDF。"
+        },
+        "transactions": {
+          "value": "partial",
+          "note": "BerkeleyDB 可配置 ACID；Cassandra/HBase 非通用 ACID。"
+        },
+        "vector": {
+          "value": "unknown",
+          "note": "未核实原生向量索引；混合索引不等同向量。"
+        },
+        "replication": {
+          "value": "yes",
+          "note": "分布式后端与多计算实例需配置。"
+        },
+        "distributed_graph": {
+          "value": "yes",
+          "note": "Cassandra/HBase 分布式后端，非单机 BerkeleyDB。"
+        }
+      },
+      "sources": [
+        "https://github.com/JanusGraph/janusgraph/releases/tag/v1.2.0",
+        "https://docs.janusgraph.org/changelog/",
+        "https://docs.janusgraph.org/getting-started/architecture/",
+        "https://docs.janusgraph.org/master/interactions/transactions/",
+        "https://docs.janusgraph.org/master/index-backend/",
+        "https://docs.janusgraph.org/operations/recovery/"
+      ],
+      "github_stars": null,
+      "latest_release": "1.2.0",
+      "latest_release_date": "2026-10-25",
+      "latest_release_date_note": "GitHub Latest 正式版本。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "nebulagraph",
+      "name": "NebulaGraph",
+      "official_url": "https://www.nebula-graph.io/",
+      "github_url": "https://github.com/vesoft-inc/nebula",
+      "license": "Apache-2.0 (OSS 3.8.0)",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Self-hosted",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "分布式属性图数据库，元数据、图查询与存储服务分离，适合水平扩展。",
+      "price_summary": "3.8.0 OSS Apache-2.0 免费自建；商业 Cloud 5.x 与企业功能另议。",
+      "free_tier_limits": "当前 OSS GitHub Latest 仍 v3.8.0（2024-05-17），文档持续更新但近年未见较新 OSS 稳定发行；官方 Cloud 基于 5.x，不把商业发行当作开源 3.x 更新。nGQL 支持大部分 openCypher 9 查询语法，写入与控制命令不完全兼容，不支持通用多语句事务。Meta、Graph、Storage 分离，Raft 分区副本和横向分区；3.8 全文索引依赖 Elasticsearch 7.x 与 Listener，非自带全文引擎。未确认 OSS 3.8 原生向量。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件与运维另计。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "付费版本、支持或托管按配置。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "明确是 OSS 3.8 Apache-2.0。"
+        },
+        "cypher": {
+          "value": "partial",
+          "note": "nGQL 支持多数 openCypher 9 查询；写与控制不等同。"
+        },
+        "gremlin": {
+          "value": "unknown",
+          "note": "未核实原生 Gremlin 接口。"
+        },
+        "sparql": {
+          "value": "no",
+          "note": "属性图不是 RDF 主引擎。"
+        },
+        "transactions": {
+          "value": "no",
+          "note": "OSS nGQL 非通用多语句事务。"
+        },
+        "vector": {
+          "value": "unknown",
+          "note": "未确认 OSS 3.8 内置向量。"
+        },
+        "replication": {
+          "value": "yes",
+          "note": "Raft 分区副本。"
+        },
+        "distributed_graph": {
+          "value": "yes",
+          "note": "跨存储节点分区。"
+        }
+      },
+      "sources": [
+        "https://github.com/vesoft-inc/nebula/releases/tag/v3.8.0",
+        "https://github.com/vesoft-inc/nebula/blob/v3.8.0/LICENSE",
+        "https://github.com/vesoft-inc",
+        "https://docs.nebula-graph.io/3.8.0/",
+        "https://docs.nebula-graph.io/3.8.0/3.ngql-guide/1.nGQL-overview/1.overview/",
+        "https://docs.nebula-graph.io/3.8.0/3.ngql-guide/15.full-text-index-statements/1.search-with-text-based-index/",
+        "https://docs.nebula-graph.io/3.8.0/4.deployment-and-installation/6.deploy-text-based-index/1.text-based-index-restrictions/"
+      ],
+      "github_stars": null,
+      "latest_release": "3.8.0",
+      "latest_release_date": "2024-05-17",
+      "latest_release_date_note": "OSS 稳定发行较旧；Cloud 5.x 非同一开源版本。",
+      "maintenance_status": "维护状态待核实",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "falkordb",
+      "name": "FalkorDB",
+      "official_url": "https://www.falkordb.com/",
+      "github_url": "https://github.com/FalkorDB/FalkorDB",
+      "license": "AGPL-3.0 OR SSPL-1.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Self-hosted",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "基于稀疏矩阵的属性图查询引擎，Redis/Valkey 协议，适合知识图谱与 GraphRAG。",
+      "price_summary": "当前 AGPL 或 SSPL 二选一免费自建；Cloud 有 Free，Startup US$73/1 GB/月，Pro US$350/8 GB/月起。",
+      "free_tier_limits": "GitHub Latest 6.4.0（2026-12-15），Rust 6.x 与旧 C 4.x 分支分别发行，当前可选 AGPLv3 或 SSPLv1；旧版许可可能不同，Redis/Valkey 和依赖许可独立。Cloud Free 官网资料称 100 MB RAM，支持多图、多租户和图访问控制，但无 TLS、VPC、集群、HA、连续持久化、自动备份；不能当安全的生产默认方案。Startup 1 GB US$73/月含 TLS/12 小时备份；Pro 8 GB US$350/月起含集群 HA。自建集群每张图是一个 Redis key，整个图仅驻一个 shard；不同图分片、异步复制故障切换，不把单个大图拆成多节点。向量/全文与 GraphRAG SDK 独立，嵌入模型另计。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件与运维另计。"
+        },
+        {
+          "plan": "Cloud Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "100 MB RAM；无 TLS、HA 或自动备份。"
+        },
+        {
+          "plan": "Startup",
+          "price": "73",
+          "currency": "USD",
+          "period": "month",
+          "note": "1 GB 起，TLS、12 小时备份。"
+        },
+        {
+          "plan": "Pro",
+          "price": "350",
+          "currency": "USD",
+          "period": "month",
+          "note": "8 GB 起，集群 HA。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "付费版本、支持或托管按配置。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "AGPLv3 或 SSPLv1；第三方依赖另核。"
+        },
+        "cypher": {
+          "value": "yes",
+          "note": "openCypher 查询；Redis/Valkey 连接，非 Neo4j Bolt。"
+        },
+        "gremlin": {
+          "value": "no",
+          "note": "非 Gremlin。"
+        },
+        "sparql": {
+          "value": "no",
+          "note": "非 RDF/SPARQL。"
+        },
+        "transactions": {
+          "value": "unknown",
+          "note": "未核实跨多条图命令完整 ACID；不将单查询原子性等同多操作事务。"
+        },
+        "vector": {
+          "value": "yes",
+          "note": "向量相似查询，模型另计。"
+        },
+        "replication": {
+          "value": "yes",
+          "note": "自建集群异步副本故障切换；Cloud Pro 起。"
+        },
+        "distributed_graph": {
+          "value": "no",
+          "note": "单图仅一个 shard，跨图可分片。"
+        }
+      },
+      "sources": [
+        "https://github.com/FalkorDB/FalkorDB/releases/tag/v6.4.0",
+        "https://docs.falkordb.com/references/license",
+        "https://docs.falkordb.com/operations/cluster",
+        "https://www.falkordb.com/plans/",
+        "https://www.falkordb.com/blog/ai-agent-memory-retrieval-architecture/",
+        "https://www.falkordb.com/graph-database/",
+        "https://www.falkordb.com/products/graphrag/"
+      ],
+      "github_stars": null,
+      "latest_release": "6.4.0",
+      "latest_release_date": "2026-12-15",
+      "latest_release_date_note": "GitHub Latest Rust 6.x。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "amazon-neptune",
+      "name": "Amazon Neptune Database",
+      "official_url": "https://aws.amazon.com/neptune/",
+      "github_url": null,
+      "license": "Proprietary managed service",
+      "open_source": false,
+      "platforms": [
+        "Cloud",
+        "Web",
+        "SDK"
+      ],
+      "pricing_model": "免费试用",
+      "summary": "AWS 托管图数据库，支持属性图 Gremlin/openCypher 与 RDF/SPARQL；另有单独 Neptune Analytics。",
+      "price_summary": "新 Neptune 用户 30 天试用（AWS Paid plan），750 小时指定实例、1000 万 I/O、数据及备份各 1 GB；之后按量。",
+      "free_tier_limits": "从创建首个 Neptune Database 集群开始 30 天免费量：db.t3.medium 或 db.t4g.medium 共 750 小时、1000 万 I/O、1 GB 数据和 1 GB 备份；超过或到期标准费率。需 AWS Paid plan，账号支付要求以注册规则为准；Serverless NCU 不在该指定实例试用量。Database 支持 openCypher 与 Gremlin 的属性图数据、SPARQL RDF（不同数据模型不能混用），事务隔离按 API。自动存储多可用区及可配置读取副本，Global Database 跨区另计。Neptune Analytics 独立部署和计费，提供内置向量搜索和图算法；不把 Analytics 当 Database 自带向量，也不把副本当单图跨计算节点分片。",
+      "prices": [
+        {
+          "plan": "免费试用",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "30 天，750 小时指定实例、1000 万 I/O、各 1 GB 数据与备份。"
+        },
+        {
+          "plan": "按量计费",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "区域、配置和资源用量影响价格。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "no",
+          "note": "AWS 托管。"
+        },
+        "cypher": {
+          "value": "yes",
+          "note": "openCypher 属性图，兼容性文档。"
+        },
+        "gremlin": {
+          "value": "yes",
+          "note": "Gremlin 属性图。"
+        },
+        "sparql": {
+          "value": "yes",
+          "note": "独立 RDF 图使用 SPARQL。"
+        },
+        "transactions": {
+          "value": "yes",
+          "note": "数据库事务，隔离语义依 API。"
+        },
+        "vector": {
+          "value": "partial",
+          "note": "Neptune Analytics 独立产品提供；Database 不能直接等同。"
+        },
+        "replication": {
+          "value": "yes",
+          "note": "付费多 AZ 存储、读副本，跨区域另计。"
+        },
+        "distributed_graph": {
+          "value": "unknown",
+          "note": "未确认一张图跨计算节点分片；存储复制不是分片。"
+        }
+      },
+      "sources": [
+        "https://aws.amazon.com/neptune/pricing/",
+        "https://aws.amazon.com/free/database/",
+        "https://aws.amazon.com/neptune/faqs/",
+        "https://aws.amazon.com/neptune/features/",
+        "https://docs.aws.amazon.com/neptune/latest/userguide/access-graph-queries.html",
+        "https://docs.aws.amazon.com/neptune/latest/userguide/access-graph-opencypher-transactions.html",
+        "https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless.html",
+        "https://docs.aws.amazon.com/neptune-analytics/latest/userguide/what-is-neptune-analytics.html"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
