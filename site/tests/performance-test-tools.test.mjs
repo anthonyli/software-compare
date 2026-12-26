@@ -16,7 +16,7 @@ test('performance tools distinguish actual browsers, open-core licenses, cloud q
 test('performance testing facts have bilingual notes and developer grouping',()=>{
  for(const x of [c.notes,...c.products.flatMap(p=>[p.summary,p.price_summary,p.free_tier_limits,p.latest_release_date_note,...p.prices.map(x=>x.note),...Object.values(p.features).map(x=>x.note)])]){assert.equal(typeof en[x],'string',x);assert(en[x].length>0);assert.doesNotMatch(en[x],/[\u4e00-\u9fff]/,x)}
  const t=p=>fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8');
- assert.match(t('site/src/config.ts'),/"api-spec-quality", "performance-test-tools", "mobile-development-ides"/);
+ assert.match(t('site/src/config.ts'),/"api-spec-quality", "performance-test-tools", "web-e2e-testing", "mobile-development-ides"/);
  assert.match(t('site/src/i18n/labels.ts'),/"performance-test-tools": \{ zh: "API 与 Web 性能测试", en: "API and web performance testing" \}/);
  assert.match(t('site/public/categories/performance-test-tools.svg'),/viewBox="0 0 480 260"/);
 });
