@@ -1,0 +1,542 @@
+{
+  "category_slug": "data-catalogs",
+  "category_name_zh": "数据目录与血缘",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "数据目录负责发现和描述资产，血缘追踪依赖关系；并非所有目录都执行数据转换或底层权限。列级血缘取决于连接器、SQL 解析或 OpenLineage 事件实际提供的信息。元数据可能包含 SQL、样例或敏感字段；不要把自建、只读元数据或 MCP 等同于全部信息不出网。目录 API 和 MCP 可有写入权限；生产部署应限制身份和访问范围。区分开源自建、商业 SaaS、额外的数据计算及 AI 额度。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "免费自建"
+    },
+    {
+      "key": "discovery",
+      "label": "资产目录与搜索"
+    },
+    {
+      "key": "lineage",
+      "label": "数据集与任务血缘"
+    },
+    {
+      "key": "column_lineage",
+      "label": "列级血缘"
+    },
+    {
+      "key": "glossary",
+      "label": "业务术语与分类"
+    },
+    {
+      "key": "governance",
+      "label": "访问治理与权限"
+    },
+    {
+      "key": "quality",
+      "label": "质量规则与结果"
+    },
+    {
+      "key": "agent",
+      "label": "API / MCP 接入"
+    }
+  ],
+  "products": [
+    {
+      "id": "datahub",
+      "name": "DataHub",
+      "official_url": "https://datahub.com/",
+      "github_url": "https://github.com/datahub-project/datahub",
+      "license": "Apache-2.0 (Core); proprietary Cloud",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "Docker",
+        "Kubernetes",
+        "Self-hosted",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "统一搜索、元数据图、业务上下文与跨数据源血缘的平台，可自建 Core 或选商业 Cloud。",
+      "price_summary": "Core Apache-2.0 免费；Cloud 按数据规模、用户及能力询价，没有核实的通用免费云套餐。",
+      "free_tier_limits": "Core v1.10.0。连接器、Python SDK、GraphQL 和 OpenLineage 可摄取与管理元数据，表及列级覆盖随来源变化。Core 提供目录、术语、所有者及元数据权限；商业 Cloud 扩展企业安全、数据质量监测、自动化和支持，不把 Cloud 的断言执行及告警算作免费功能。Core v1.10.0 内置 MCP 可读写目录，官方提示未启用 GMS 鉴权时调用以系统用户执行，不能直接公开给不受信任网络；生产应启用鉴权并限制写工具。不是 datahub.io 数据集网站。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，基础设施和运维另计。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "价格与合同范围需询价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Core 自建，Cloud 另购。"
+        },
+        "discovery": {
+          "value": "yes",
+          "note": "多资产搜索与元数据连接器。"
+        },
+        "lineage": {
+          "value": "yes",
+          "note": "跨平台数据集和任务血缘。"
+        },
+        "column_lineage": {
+          "value": "yes",
+          "note": "支持列级关系，取决于源与映射。"
+        },
+        "glossary": {
+          "value": "yes",
+          "note": "业务术语、标签、所有者与域。"
+        },
+        "governance": {
+          "value": "partial",
+          "note": "元数据权限和治理；底层数据权限及高级企业治理另核。"
+        },
+        "quality": {
+          "value": "partial",
+          "note": "Core 可集成元数据及结果；Cloud 执行高级断言和监测。"
+        },
+        "agent": {
+          "value": "yes",
+          "note": "GraphQL/Python SDK 和 Core MCP；注意鉴权与写权限。"
+        }
+      },
+      "sources": [
+        "https://github.com/datahub-project/datahub/releases/tag/v1.10.0",
+        "https://docs.datahub.com/docs/faq",
+        "https://docs.datahub.com/docs/architecture/metadata-ingestion",
+        "https://docs.datahub.com/docs/features/feature-guides/lineage/",
+        "https://docs.datahub.com/docs/features/feature-guides/mcp/",
+        "https://docs.datahub.com/docs/managed-datahub/managed-datahub-overview",
+        "https://datahub.com/products/cloud-vs-core/",
+        "https://docs.datahub.com/docs/managed-datahub/observe/assertions"
+      ],
+      "github_stars": 13154,
+      "latest_release": "v1.10.0",
+      "latest_release_date": "2026-12-11",
+      "latest_release_date_note": "GitHub 最新正式发行日期（北京时间）；星标为采集时快照。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "openmetadata",
+      "name": "OpenMetadata",
+      "official_url": "https://open-metadata.org/",
+      "github_url": "https://github.com/open-metadata/OpenMetadata",
+      "license": "Apache-2.0 (Core); Collate Community License / commercial SaaS",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "Docker",
+        "Kubernetes",
+        "Self-hosted",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "基于统一元数据图的开源目录、数据血缘、质量、业务术语与 AI 上下文工具。",
+      "price_summary": "Apache-2.0 Core 免费自建；Collate SaaS 免费 5 用户、500 数据资产；付费档询价。",
+      "free_tier_limits": "2.1.2-release。OpenMetadata 核心 Apache-2.0；Collate 的 UI 和连接器另有 Community License，限制竞争托管服务，不能把商业扩展全部称为 OSI 开源。Collate 免费多租户 5 用户、500 数据资产、连接器不限；数据刷新和血缘更新每周、质量测试最多 10 个且每周、告警最多 5 个，四周无人登录会回收集群。资产包括表、视图、流、仪表板、流水线、模型等，术语、标签和支持对象不计入。Premium 25 用户/5000 资产、Enterprise 50 用户/10000 资产，超限可购买额外资源，价格、绑卡和具体超额费未核实；AI 聊天、Agent 与自动化用共享额度，官网 FAQ 称 MCP 调用不扣 AI credits。自建 Core 支持配置鉴权与数据采集；样例、剖析、SQL 和模型调用可能处理实际数据，不能保证永不传出。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，基础设施和运维另计。"
+        },
+        {
+          "plan": "托管免费档",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "5 用户、500 资产、每周刷新；4 周无人登录回收。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "价格与合同范围需询价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Core Docker/Kubernetes/自有机器。"
+        },
+        "discovery": {
+          "value": "yes",
+          "note": "技术及业务元数据搜索。"
+        },
+        "lineage": {
+          "value": "yes",
+          "note": "表、任务、仪表板关系和血缘。"
+        },
+        "column_lineage": {
+          "value": "yes",
+          "note": "连接器及 SQL 日志解析决定覆盖。"
+        },
+        "glossary": {
+          "value": "yes",
+          "note": "术语、分类、所有者与知识图。"
+        },
+        "governance": {
+          "value": "partial",
+          "note": "元数据角色权限、治理工作流；不等于所有源库权限下发。"
+        },
+        "quality": {
+          "value": "yes",
+          "note": "Core 数据质量测试与剖析，Collate 免费档有数量与频率限制。"
+        },
+        "agent": {
+          "value": "yes",
+          "note": "API/SDK 与内置 MCP，需正确鉴权。"
+        }
+      },
+      "sources": [
+        "https://github.com/open-metadata/OpenMetadata/releases/tag/2.1.2-release",
+        "https://open-metadata.org/",
+        "https://docs.open-metadata.org/v2.1.x/deployment",
+        "https://docs.open-metadata.org/v2.1.x/connectors/ingestion/lineage",
+        "https://docs.open-metadata.org/v2.1.x/how-to-guides/mcp",
+        "https://docs.open-metadata.org/v2.1.x/how-to-guides/admin-guide",
+        "https://www.getcollate.io/pricing",
+        "https://open-metadata.org/blog/announcing-openmetadata-2-1-your-business-definitions-in-the-context-graph"
+      ],
+      "github_stars": 16185,
+      "latest_release": "2.1.2-release",
+      "latest_release_date": "2026-12-16",
+      "latest_release_date_note": "GitHub 最新正式发行日期（北京时间）；星标为采集时快照。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "apache-atlas",
+      "name": "Apache Atlas",
+      "official_url": "https://atlas.apache.org/",
+      "github_url": "https://github.com/apache/atlas",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "JVM",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "面向 Hadoop 及企业生态的元数据治理框架，支持类型模型、分类传播、搜索、术语和血缘。",
+      "price_summary": "Apache-2.0 免费；自备元数据后端、索引与运行资源。",
+      "free_tier_limits": "ASF 官方 2.5.0 源码发行日期 2026-04-30；GitHub 没有正式 release 条目。源代码需按官方说明构建和配置依赖；Hadoop 生态的 hooks、bridges 和 API 提供元数据摄取。分类可沿血缘传播；Apache Ranger 集成才可在支持的数据访问路径实施对应授权/掩码，Atlas 本身不是通用数据权限代理。现有模型与具体 hooks 决定血缘粒度；未核实原生质量执行及 MCP 服务。建议使用正式维护版本，按实际依赖和安全配置部署。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，基础设施和运维另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "自建 ASF 源码发行。"
+        },
+        "discovery": {
+          "value": "yes",
+          "note": "类型、分类、属性和全文检索。"
+        },
+        "lineage": {
+          "value": "yes",
+          "note": "实体与过程血缘及分类传播。"
+        },
+        "column_lineage": {
+          "value": "partial",
+          "note": "随元模型与 hooks 实际摄取粒度变化。"
+        },
+        "glossary": {
+          "value": "yes",
+          "note": "业务术语与可扩展分类。"
+        },
+        "governance": {
+          "value": "partial",
+          "note": "Atlas 元数据权限；数据访问授权与掩码依赖 Ranger 等集成。"
+        },
+        "quality": {
+          "value": "unknown",
+          "note": "未核实内置扫描执行质量规则。"
+        },
+        "agent": {
+          "value": "partial",
+          "note": "REST API；原生 MCP 未核实。"
+        }
+      },
+      "sources": [
+        "https://atlas.apache.org/2.4.0/index.html",
+        "https://atlas.apache.org/2.0.0/Glossary.html",
+        "https://atlas.apache.org/2.0.0/Atlas-Authorization-Model.html",
+        "https://github.com/apache/atlas",
+        "https://downloads.apache.org/atlas/2.5.0/",
+        "https://github.com/apache/comdev-site/blob/main/source/blog/2026_04_releases.md"
+      ],
+      "github_stars": 2174,
+      "latest_release": "2.5.0",
+      "latest_release_date": "2026-04-30",
+      "latest_release_date_note": "ASF 源码发行日期（北京时间）；GitHub 无 release 条目，星标为采集时快照。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "marquez",
+      "name": "Marquez",
+      "official_url": "https://marquezproject.ai/",
+      "github_url": "https://github.com/MarquezProject/marquez",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "Docker",
+        "Kubernetes",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "OpenLineage 参考实现，聚合数据集、作业、运行及血缘事件的轻量元数据服务。",
+      "price_summary": "Apache-2.0 免费，自备 PostgreSQL、服务和事件生产端。",
+      "free_tier_limits": "GitHub latest 正式发行仍标记 0.50.0（2024-10-24），项目之后有 0.51.1 标签，当前 README 的推荐版本仍是 0.50.0；不要把 tag 或主分支构建称为最新稳定发行。代码近期有提交，但正式发行偏旧，采用前评估依赖、缺陷和维护风险。API 接收 OpenLineage 事件并保存数据集/作业/运行版本和血缘，列级关系要由生产方提供 facet。官方说明 HTTP API 默认无鉴权及授权，生产必须使用受控网络和鉴权代理；标签不是底层数据授权。不是完整企业治理/质量执行引擎。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，基础设施和运维另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "自建 API、Web UI 与 PostgreSQL。"
+        },
+        "discovery": {
+          "value": "yes",
+          "note": "浏览数据集、作业、运行和元数据。"
+        },
+        "lineage": {
+          "value": "yes",
+          "note": "基于标准事件的输入输出关系及运行。"
+        },
+        "column_lineage": {
+          "value": "yes",
+          "note": "可视化列级血缘，需要对应 facet。"
+        },
+        "glossary": {
+          "value": "partial",
+          "note": "元数据标签与字段标签；未核实完整业务术语审批。"
+        },
+        "governance": {
+          "value": "partial",
+          "note": "API 可管理元数据，默认无鉴权，需外部访问控制。"
+        },
+        "quality": {
+          "value": "partial",
+          "note": "可保存质量相关事件与指标，非内置持续执行引擎。"
+        },
+        "agent": {
+          "value": "partial",
+          "note": "OpenLineage HTTP/REST API；原生 MCP 未核实。"
+        }
+      },
+      "sources": [
+        "https://github.com/MarquezProject/marquez",
+        "https://github.com/MarquezProject/marquez/releases/tag/0.50.0",
+        "https://github.com/MarquezProject/marquez/releases/tag/0.51.1",
+        "https://marquezproject.ai/docs/deployment/",
+        "https://marquezproject.ai/about/",
+        "https://marquezproject.ai/blog/column-lineage-demo/",
+        "https://marquezproject.ai/docs/api/record-lineage/",
+        "https://marquezproject.ai/docs/quickstart/"
+      ],
+      "github_stars": 2328,
+      "latest_release": "0.50.0",
+      "latest_release_date": "2024-10-24",
+      "latest_release_date_note": "GitHub 最新正式发行日期（北京时间）；星标为采集时快照。",
+      "maintenance_status": "有近期提交，正式发行偏旧",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "atlan",
+      "name": "Atlan",
+      "official_url": "https://atlan.com/",
+      "github_url": null,
+      "license": "Proprietary SaaS",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "Cloud"
+      ],
+      "pricing_model": "企业询价",
+      "summary": "商业企业数据目录与上下文层，提供元数据摄取、跨平台血缘、治理和 Agent 接入。",
+      "price_summary": "合同按版本、资产数、付费席位报价；AI Flexi Credits 和额外服务另计。",
+      "free_tier_limits": "管理员及 Member 为付费席位，Guest 可免费加入已付费租户，不代表有免费独立目录套餐。目录浏览、搜索、查看血缘计入平台订阅而不消耗 Flexi Credits；生成说明、对话 AI 与高级 MCP 工具等会消耗组织共享 credits，合同年度续期，即使 Guest 调用 AI 也会扣。高级安全能力与附加服务依版本/合同，自部署 Runtime 是付费附加，不是完整免费自建 Atlan。官网可预约产品导览，未核实免费实际数据租户、统一价格、超额及绑卡；源数据、SQL 查询与质量检查按连接器或源系统的授权运行。",
+      "prices": [
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "价格与合同范围需询价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "no",
+          "note": "商业 SaaS；付费 Runtime 不等于完整免费自建。"
+        },
+        "discovery": {
+          "value": "yes",
+          "note": "元数据连接与资产发现。"
+        },
+        "lineage": {
+          "value": "yes",
+          "note": "跨数据源血缘。"
+        },
+        "column_lineage": {
+          "value": "yes",
+          "note": "支持列级血缘，覆盖取决于连接器。"
+        },
+        "glossary": {
+          "value": "yes",
+          "note": "业务上下文、分类与术语。"
+        },
+        "governance": {
+          "value": "partial",
+          "note": "目录和治理工作流；底层权限及高级安全依连接器与合同。"
+        },
+        "quality": {
+          "value": "partial",
+          "note": "集成质量系统及源侧检查，取决于连接器、合同和源计算。"
+        },
+        "agent": {
+          "value": "yes",
+          "note": "API/MCP；高级 AI 工具用 Flexi Credits。"
+        }
+      },
+      "sources": [
+        "https://atlan.com/",
+        "https://docs.atlan.com/get-started/concepts/how-atlan-pricing-works",
+        "https://docs.atlan.com/faq/getting-started-and-onboarding",
+        "https://docs.atlan.com/faq/data-connections-and-integration"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "aws-glue-data-catalog",
+      "name": "AWS Glue Data Catalog",
+      "official_url": "https://aws.amazon.com/glue/",
+      "github_url": null,
+      "license": "Proprietary managed service",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "Cloud",
+        "AWS API"
+      ],
+      "pricing_model": "按量付费",
+      "summary": "AWS 的托管技术元数据仓库，组织表和资产并连接 Lake Formation、Athena 等分析服务及数据血缘。",
+      "price_summary": "标准元数据每月前 100 万对象与 100 万请求免费；超额对象每 10 万 US$1/月、标准请求每百万 US$1。其他工作负载另计。",
+      "free_tier_limits": "基础目录月度对象含表、版本、分区、索引、统计及数据库/目录；基础存储和请求按官方定价计算。商业上下文读取/定义请求共享标准百万请求额度，SearchAssets 每月前 100 万请求额外免费，资产写请求与业务元数据存储无免费档。AWS 服务发布资产单账户前 50 万免费，额外资产计入基础存储额度；第三方目录摄取按 crawler 计费。血缘功能支持兼容 AWS 服务和 OpenLineage 生产者，当前公开定价未独立列清血缘全部费用，不推断免费。Crawler、统计、Iceberg 优化、Glue Data Quality 及底层查询/存储另外收费，区域有差异。AWS 新注册方式多数用户不需卡，仍可能要求验证，既有/不合格账户可能需付费计划；未核实此产品在每种新账户免费计划中可用。IAM 的 GetLineageNode 可见整个账户血缘，不按目录表权限过滤，可能包含 SQL 等敏感元数据。",
+      "prices": [
+        {
+          "plan": "标准元数据免费档",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每月 100 万对象及 100 万请求。"
+        },
+        {
+          "plan": "超额对象存储",
+          "price": "1",
+          "currency": "USD",
+          "period": "month",
+          "note": "每额外 10 万对象/月 US$1。"
+        },
+        {
+          "plan": "超额元数据请求",
+          "price": "1",
+          "currency": "USD",
+          "period": null,
+          "note": "每额外 100 万标准请求 US$1。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "no",
+          "note": "AWS 托管目录，非本地自建。"
+        },
+        "discovery": {
+          "value": "yes",
+          "note": "技术目录及业务资产搜索。"
+        },
+        "lineage": {
+          "value": "yes",
+          "note": "兼容服务和 OpenLineage 外部事件。"
+        },
+        "column_lineage": {
+          "value": "yes",
+          "note": "实际覆盖由生产者提供的列信息决定。"
+        },
+        "glossary": {
+          "value": "yes",
+          "note": "业务术语与表单；独立计费边界。"
+        },
+        "governance": {
+          "value": "partial",
+          "note": "Lake Formation/IAM 控制，血缘查询权限不是目录表权限。"
+        },
+        "quality": {
+          "value": "partial",
+          "note": "Glue Data Quality 单独计费，与基础目录额度不同。"
+        },
+        "agent": {
+          "value": "partial",
+          "note": "AWS API/CLI；可经 AWS Data Processing MCP 等额外服务接入。"
+        }
+      },
+      "sources": [
+        "https://aws.amazon.com/glue/pricing/",
+        "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html",
+        "https://docs.aws.amazon.com/glue/latest/dg/catalog-lineage-what-is.html",
+        "https://docs.aws.amazon.com/glue/latest/dg/catalog-lineage-authorization.html",
+        "https://docs.aws.amazon.com/glue/latest/dg/catalog-lineage-support-matrix.html",
+        "https://docs.aws.amazon.com/glue/latest/dg/catalog-system-tables.html",
+        "https://aws.amazon.com/resources/create-account/",
+        "https://aws.amazon.com/blogs/big-data/from-silos-to-insights-federated-data-access-patterns-for-ai-agents/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}

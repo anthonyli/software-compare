@@ -14,7 +14,7 @@ export const siteConfig = {
 
 /** 首页分组：slug 必须与数据里的品类 id 一致。 */
 export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
-  { id: "cloud", name: "云服务与开发基础设施", slugs: ["transactional-email", "domain-registration", "authoritative-dns-hosting", "international-payments", "cross-border-transfers", "web-hosting", "cdn-edge-security", "cloud-sql-databases", "object-storage", "object-storage-clients", "backend-as-a-service", "uptime-monitoring", "log-management", "error-tracking", "database-migrations", "public-service-tunnels", "message-brokers", "search-engines", "in-memory-data-stores", "document-databases", "wide-column-databases", "graph-databases", "time-series-databases", "analytical-databases", "data-integration", "pipeline-orchestration", "data-quality", "web-analytics"] },
+  { id: "cloud", name: "云服务与开发基础设施", slugs: ["transactional-email", "domain-registration", "authoritative-dns-hosting", "international-payments", "cross-border-transfers", "web-hosting", "cdn-edge-security", "cloud-sql-databases", "object-storage", "object-storage-clients", "backend-as-a-service", "uptime-monitoring", "log-management", "error-tracking", "database-migrations", "public-service-tunnels", "message-brokers", "search-engines", "in-memory-data-stores", "document-databases", "wide-column-databases", "graph-databases", "time-series-databases", "analytical-databases", "data-integration", "pipeline-orchestration", "data-quality", "data-catalogs", "web-analytics"] },
   { id: "network", name: "网络工具", slugs: ["proxy-clients", "browsers", "network-packet-analyzers", "public-dns-resolvers", "self-hosted-dns", "http-debugging", "telegram-desktop-clients"] },
   { id: "lifestyle", name: "运动与户外", slugs: ["fitness-training", "habit-tracking-tools", "cycling-tools", "outdoor-navigation"] },
   { id: "ai", name: "AI 工具", slugs: ["ai-assistants", "ai-coding", "ai-agent-workbenches", "ai-image-workflows", "ai-memory", "personal-ai-assistants", "ai-agent-observability", "ai-api-gateways"] },
@@ -77,6 +77,7 @@ export const categoryMonograms: Record<string, string> = {
   "terminal-emulators": "窗",
   "desktop-virtual-machines": "虚",
   "local-container-environments": "容",
+  "data-catalogs": "谱",
   "data-quality": "质",
   "pipeline-orchestration": "编",
   "data-integration": "通",
@@ -251,6 +252,7 @@ export const categoryTints: Record<string, string> = {
   "terminal-emulators": "#EEEAF7",
   "desktop-virtual-machines": "#E7EFF2",
   "local-container-environments": "#E5EFF5",
+  "data-catalogs": "#E7EEF5",
   "data-quality": "#E8F1EB",
   "pipeline-orchestration": "#E8EEF6",
   "data-integration": "#E5F0EC",
