@@ -1,0 +1,645 @@
+{
+  "category_slug": "pipeline-orchestration",
+  "category_name_zh": "数据与任务编排",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "数据与任务编排负责定义依赖、调度、重试、补跑和监控，不是直接负责全部数据抽取加载的 ETL 引擎，也不同于以业务连接器为主的自动化产品。DAG 可视化不等于图形化编排，触发事件不等于持续流处理，重试/恢复并不保证外部写入恰好一次。托管控制面、执行计算与外部数据服务的成本需分开。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "免费自建"
+    },
+    {
+      "key": "code",
+      "label": "代码或声明式定义"
+    },
+    {
+      "key": "visual",
+      "label": "可视化编排编辑"
+    },
+    {
+      "key": "schedule",
+      "label": "定时任务"
+    },
+    {
+      "key": "events",
+      "label": "事件触发"
+    },
+    {
+      "key": "retries",
+      "label": "任务重试与恢复"
+    },
+    {
+      "key": "backfill",
+      "label": "历史区间补跑"
+    },
+    {
+      "key": "lineage",
+      "label": "资产血缘"
+    },
+    {
+      "key": "distributed",
+      "label": "分布式执行"
+    }
+  ],
+  "products": [
+    {
+      "id": "apache-airflow",
+      "name": "Apache Airflow",
+      "official_url": "https://airflow.apache.org/",
+      "github_url": "https://github.com/apache/airflow",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Docker",
+        "Kubernetes",
+        "Self-hosted",
+        "Web"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Python DAG 工作流编排器，定时/资产事件调度、任务依赖、补跑和运行监控。",
+      "price_summary": "Apache-2.0 免费自建；第三方商业托管和计算资源另计。",
+      "free_tier_limits": "3.4.1 正式版。Airflow 3 的 Asset-aware scheduling、AssetWatcher 和 event-driven scheduling 可触发有限任务；不是持续流式计算引擎。Python 定义 DAG，可动态映射任务，但并非任意 Python 程序执行中生成完整任意拓扑；UI 主要查看、配置运行、触发、补跑，不是无代码作者工具。历史补跑按 schedule/partition 日期范围，能够限制同时运行数；3.x 资产依赖和 OpenLineage 集成与自动列级血缘不同。分布式执行依赖配置的 executor、数据库和执行节点。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件及运维另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0。"
+        },
+        "code": {
+          "value": "yes",
+          "note": "Python DAG。"
+        },
+        "visual": {
+          "value": "no",
+          "note": "Web 查看/运维，不是无代码编排。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "Cron/timetable。"
+        },
+        "events": {
+          "value": "yes",
+          "note": "资产更新、外部事件监听触发有限 DAG。"
+        },
+        "retries": {
+          "value": "yes",
+          "note": "重试、清除/重跑任务；业务幂等自行处理。"
+        },
+        "backfill": {
+          "value": "yes",
+          "note": "日期/分区补跑及并发限制。"
+        },
+        "lineage": {
+          "value": "partial",
+          "note": "资产依赖与 OpenLineage 集成，不承诺自动列级血缘。"
+        },
+        "distributed": {
+          "value": "yes",
+          "note": "Executor/执行节点支持分布式。"
+        }
+      },
+      "sources": [
+        "https://airflow.apache.org/docs/apache-airflow/",
+        "https://airflow.apache.org/docs/apache-airflow/stable/scheduler.html",
+        "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/event-scheduling.html",
+        "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html",
+        "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html",
+        "https://airflow.apache.org/docs/apache-airflow-providers-openlineage/stable/guides/structure.html",
+        "https://github.com/apache/airflow/releases/tag/3.4.1"
+      ],
+      "github_stars": null,
+      "latest_release": "3.4.1",
+      "latest_release_date": "2026-12-14",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "dagster",
+      "name": "Dagster",
+      "official_url": "https://dagster.io/",
+      "github_url": "https://github.com/dagster-io/dagster",
+      "license": "Apache-2.0 (Dagster OSS)",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Docker",
+        "Kubernetes",
+        "Self-hosted",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "以软件定义数据资产为中心的 Python 编排，支持资产依赖、分区、检查、感应器与补跑。",
+      "price_summary": "OSS 免费自建；Dagster+ Solo US$10/月 + US$0.040/credit，Starter US$100/月 + US$0.035/credit。",
+      "free_tier_limits": "核心 1.13.35，集成库 0.29.35；Prefect 于 2026-07-13 宣布收购 Dagster，当前两个项目及商业计划独立，官方表示不要求迁移。OSS 自建包括 Python 资产定义/ops、时间分区、cron/sensors、materialization、血缘和资产检查。Dagster+ 30 天免费试用，没有永久免费云层承诺；Solo 1 用户/1 code location/1 deployment，Starter 最多 3 用户、5 locations、1 deployment。每次资产 materialization 与每次 op 执行分别消耗 1 credit；Serverless US$0.010/分钟，Hybrid 免厂商 compute 费但需自备数据面资源，控制面仍托管。高级列级血缘/成本 Insights/治理与 OSS 资产依赖区分。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件及运维另计。"
+        },
+        {
+          "plan": "Dagster+ Trial",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "30 天试用，不是永久免费。"
+        },
+        {
+          "plan": "Solo",
+          "price": "10",
+          "currency": "USD",
+          "period": "month",
+          "note": "另收 US$0.040/credit，Serverless US$0.010/分钟。"
+        },
+        {
+          "plan": "Starter",
+          "price": "100",
+          "currency": "USD",
+          "period": "month",
+          "note": "另收 US$0.035/credit，Serverless US$0.010/分钟。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业服务与资源按配置报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 OSS。"
+        },
+        "code": {
+          "value": "yes",
+          "note": "Python assets/ops/jobs。"
+        },
+        "visual": {
+          "value": "no",
+          "note": "UI 图形查看与运行配置，工作流由代码定义。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "Cron schedules。"
+        },
+        "events": {
+          "value": "yes",
+          "note": "Sensors、资产感应器/声明式 automation。"
+        },
+        "retries": {
+          "value": "yes",
+          "note": "任务重试、重新执行选择步骤。"
+        },
+        "backfill": {
+          "value": "yes",
+          "note": "分区补跑、单次或多次运行。"
+        },
+        "lineage": {
+          "value": "yes",
+          "note": "OSS 资产级依赖与全局 lineage；高级列级另计。"
+        },
+        "distributed": {
+          "value": "yes",
+          "note": "Multiprocess、Docker/Kubernetes 等 executor/launcher。"
+        }
+      },
+      "sources": [
+        "https://dagster.io/docs/getting-started/concepts",
+        "https://dagster.io/docs/getting-started/installation",
+        "https://dagster.io/docs/deployment",
+        "https://dagster.io/docs/guides/automate",
+        "https://dagster.io/docs/guides/build/partitions-and-backfills/backfilling-data",
+        "https://dagster.io/docs/guides/operate/webserver",
+        "https://dagster.io/pricing",
+        "https://dagster.io/prefect",
+        "https://dagster.io/dagster-customer-faq",
+        "https://github.com/dagster-io/dagster/releases/tag/1.13.35"
+      ],
+      "github_stars": null,
+      "latest_release": "1.13.35",
+      "latest_release_date": "2026-12-18",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "prefect",
+      "name": "Prefect",
+      "official_url": "https://www.prefect.io/",
+      "github_url": "https://github.com/PrefectHQ/prefect",
+      "license": "Apache-2.0 (Prefect OSS)",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Python",
+        "Docker",
+        "Kubernetes",
+        "Self-hosted",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "普通 Python 函数加 flow/task 装饰器形成可运行的动态工作流，支持调度、并发、重试与状态追踪。",
+      "price_summary": "OSS 免费；Cloud Hobby 免费 2 用户、5 deployments、500 分钟/月；Starter US$100/月；Team US$100/人/月。",
+      "free_tier_limits": "3.9.9 正式版；2026 年 7 月 Prefect 收购 Dagster，两个产品仍独立。Core 自建 API、UI、调度；普通 Python 控制流可动态分支、循环、提交子任务。缓存要求结果持久化（默认关闭），默认缓存 key 含运行 ID，跨运行复用需配置；重试不是任意外部副作用恰好一次。Cloud Hobby 2 用户、5 deployments、500 serverless 分钟/月、7 天运行记录，不能创建第六个 deployment；Starter 3 用户、20 deployments、75 小时，Team 4-8 用户、100 deployments、225 小时；SSO/RBAC 高级治理付费。Hybrid 代码在自有执行节点运行，Cloud 收集元数据；托管 serverless 路径不同，不能宣称所有模式数据都在本地。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件及运维另计。"
+        },
+        {
+          "plan": "Hobby",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "2 用户，5 deployments，500 serverless 分钟/月。"
+        },
+        {
+          "plan": "Starter",
+          "price": "100",
+          "currency": "USD",
+          "period": "month",
+          "note": "3 用户，20 deployments，75 serverless 小时/月。"
+        },
+        {
+          "plan": "Team",
+          "price": "100",
+          "currency": "USD",
+          "period": "month",
+          "note": "每用户/月，4–8 用户，100 deployments，225 小时/月。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业服务与资源按配置报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 Prefect OSS 自建。"
+        },
+        "code": {
+          "value": "yes",
+          "note": "Python flow/task。"
+        },
+        "visual": {
+          "value": "no",
+          "note": "Dashboard 运行管理，核心仍是 Python。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "Deployments 和 schedules。"
+        },
+        "events": {
+          "value": "yes",
+          "note": "自定义事件/automations；接收入站 webhook 为 Cloud 能力。"
+        },
+        "retries": {
+          "value": "yes",
+          "note": "重试与缓存，需持久化配置。"
+        },
+        "backfill": {
+          "value": "partial",
+          "note": "可用参数/API 生成历史运行；未核实通用原生区间补跑界面。"
+        },
+        "lineage": {
+          "value": "partial",
+          "note": "@materialize、asset_deps 与事件；不同版本/套餐 UI 边界按官方。"
+        },
+        "distributed": {
+          "value": "yes",
+          "note": "Work pools、workers、task runners。"
+        }
+      },
+      "sources": [
+        "https://www.prefect.io/",
+        "https://www.prefect.io/pricing",
+        "https://www.prefect.io/compare/prefect-oss",
+        "https://www.prefect.io/docs/v3/concepts/deployments",
+        "https://www.prefect.io/docs/v3/concepts/tasks",
+        "https://www.prefect.io/docs/v3/concepts/caching",
+        "https://www.prefect.io/docs/v3/concepts/automations",
+        "https://www.prefect.io/docs/v3/concepts/assets",
+        "https://www.prefect.io/prefect-acquires-dagster",
+        "https://github.com/PrefectHQ/prefect/releases/tag/3.9.9"
+      ],
+      "github_stars": null,
+      "latest_release": "3.9.9",
+      "latest_release_date": "2026-12-22",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "kestra",
+      "name": "Kestra",
+      "official_url": "https://kestra.io/",
+      "github_url": "https://github.com/kestra-io/kestra",
+      "license": "Apache-2.0 (Kestra Core)",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Kubernetes",
+        "Self-hosted",
+        "Web",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "YAML 声明式编排平台，包含代码/表单编辑器、插件、cron/事件触发、重试与补跑。",
+      "price_summary": "Core 免费自建，不限 flows/executions；Cloud 按 task run/计算用量，14 天试用；Enterprise 实例报价。",
+      "free_tier_limits": "2.1.2 正式版。Core Apache-2.0，YAML 和 no-code 表单编辑同步、基础认证、PostgreSQL/MySQL 队列、调度事件。Cloud task run 是单任务单次尝试（重试再次计量），平台自身脚本 runner 另计计算秒数，需申请 14 天试用；Enterprise 按实例/环境/支持报价。Assets 与 lineage 属于 Enterprise/Cloud，Core flow 写 assets 属性会校验失败；RBAC、SSO、审计、专用执行节点组也不能算 Core 免费。调度/补跑、错误处理和 replay 应区分重试行为，replay 创建新 execution。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件及运维另计。"
+        },
+        {
+          "plan": "Cloud Trial",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "申请 14 天试用，无永久免费云层承诺。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业服务与资源按配置报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 Core 无限 flows/executions。"
+        },
+        "code": {
+          "value": "yes",
+          "note": "YAML/SDK。"
+        },
+        "visual": {
+          "value": "yes",
+          "note": "YAML 与无代码表单同步编辑。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "Cron、漏跑恢复策略。"
+        },
+        "events": {
+          "value": "yes",
+          "note": "Webhook、消息、文件等触发插件。"
+        },
+        "retries": {
+          "value": "yes",
+          "note": "任务/流程 retry、错误处理、replay。"
+        },
+        "backfill": {
+          "value": "yes",
+          "note": "按 schedule 区间补跑，并发可控。"
+        },
+        "lineage": {
+          "value": "partial",
+          "note": "Assets/lineage 为 Enterprise/Cloud，Core 不支持。"
+        },
+        "distributed": {
+          "value": "yes",
+          "note": "分布式调度器/执行节点；专用节点组与远端任务执行器有套餐限制。"
+        }
+      },
+      "sources": [
+        "https://kestra.io/pricing",
+        "https://kestra.io/overview",
+        "https://kestra.io/docs/workflow-components/retries",
+        "https://kestra.io/docs/workflow-components/triggers/schedule-trigger",
+        "https://kestra.io/docs/enterprise/governance/assets/declare-assets",
+        "https://kestra.io/blogs/release-2-1",
+        "https://github.com/kestra-io/kestra/releases/tag/v2.1.2"
+      ],
+      "github_stars": null,
+      "latest_release": "v2.1.2",
+      "latest_release_date": "2026-12-22",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "argo-workflows",
+      "name": "Argo Workflows",
+      "official_url": "https://argo-workflows.readthedocs.io/en/latest/",
+      "github_url": "https://github.com/argoproj/argo-workflows",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Kubernetes",
+        "Linux",
+        "Self-hosted",
+        "Web"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Kubernetes 原生容器工作流引擎，用 CRD YAML 描述 DAG/Steps，适合 CI、数据与 ML 大规模作业。",
+      "price_summary": "Apache-2.0 免费自建；Kubernetes、对象存储和其他作业资源另计。",
+      "free_tier_limits": "4.1.8 正式版。Argo Workflows 不是 Argo CD 的持续交付控制器，也不是单独 Argo Events 项目。Workflow/CronWorkflow CRD 每步运行容器或资源操作，DAG 默认 failFast；支持产物输入输出、运行界面、retryStrategy。事件可由 Argo Server WorkflowEventBinding HTTP 接收，官方建议至少 2 个 Server 副本避免事件丢失；复杂事件连接可结合独立 Argo Events。CronWorkflow 漏跑恢复最多单次，区间 CLI backfill 当前文档标为 alpha；不等于自动完整历史补跑。工作流参数/产物与业务数据资产血缘区别。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件及运维另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0。"
+        },
+        "code": {
+          "value": "yes",
+          "note": "CRD YAML DAG/Steps。"
+        },
+        "visual": {
+          "value": "partial",
+          "note": "运行界面和 YAML 编辑；不确认独立无代码流程设计器。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "CronWorkflow。"
+        },
+        "events": {
+          "value": "yes",
+          "note": "WorkflowEventBinding；其他事件源可用 Argo Events。"
+        },
+        "retries": {
+          "value": "yes",
+          "note": "retryStrategy、argo retry。"
+        },
+        "backfill": {
+          "value": "partial",
+          "note": "漏跑恢复单次，CLI cron backfill 为 alpha。"
+        },
+        "lineage": {
+          "value": "partial",
+          "note": "任务 DAG 与产物输入输出，非原生业务资产目录。"
+        },
+        "distributed": {
+          "value": "yes",
+          "note": "Kubernetes 容器并行执行。"
+        }
+      },
+      "sources": [
+        "https://argo-workflows.readthedocs.io/en/latest/",
+        "https://argo-workflows.readthedocs.io/en/latest/walk-through/dag/",
+        "https://argo-workflows.readthedocs.io/en/latest/retries/",
+        "https://argo-workflows.readthedocs.io/en/latest/events/",
+        "https://argo-workflows.readthedocs.io/en/latest/cron-workflows/",
+        "https://argo-workflows.readthedocs.io/en/latest/cli/argo_cron_backfill/",
+        "https://www.cncf.io/announcements/2022/12/06/the-cloud-native-computing-foundation-announces-argo-has-graduated/",
+        "https://github.com/argoproj/argo-workflows/releases/tag/v4.1.8"
+      ],
+      "github_stars": null,
+      "latest_release": "v4.1.8",
+      "latest_release_date": "2026-12-18",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "flyte",
+      "name": "Flyte",
+      "official_url": "https://flyte.org/",
+      "github_url": "https://github.com/flyteorg/flyte",
+      "license": "Apache-2.0 (Flyte OSS)",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Python",
+        "Docker",
+        "Kubernetes",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向数据、ML、AI 的持久化 Python 运行时，可缓存类型化任务输出并恢复失败步骤。",
+      "price_summary": "Flyte OSS 免费自建；商业 Union.ai Team US$950/月最低消费（同额抵用），首月 30 天试用。",
+      "free_tier_limits": "Flyte 2 后端 v2.0.60（SDK 独立版本），2 已 GA 单 Kubernetes 集群生产部署，devbox 可本地 Docker 测试。普通 Python @env.task、TaskEnvironment、动态分支/循环和 typed I/O，缓存与 recover 根据配置恢复步骤，不保证外部副作用恰好一次。OSS 文档支持 cron、fixed-rate、手动触发；Union 的命名 artifacts、事件触发、跨云多集群和治理不要默认算 OSS 能力。Union Team 30 天试用，首 US$950 用量免费，US$950/月最低额抵用且月底清零；自管数据面另付云资源，Union-Managed 每集群 US$500/月，Team 2 活跃集群，Enterprise 年度承诺询价。Self-Hosted Base 商业许可 key 不是 OSS。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件及运维另计。"
+        },
+        {
+          "plan": "Union Team Trial",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "30 天；首 US$950 用量免费，无需信用卡。"
+        },
+        {
+          "plan": "Union Team",
+          "price": "950",
+          "currency": "USD",
+          "period": "month",
+          "note": "最低月消费，同额用量抵扣；多余用量及管理集群另计。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业服务与资源按配置报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 OSS 单集群 GA。"
+        },
+        "code": {
+          "value": "yes",
+          "note": "Python TaskEnvironment/任务组合。"
+        },
+        "visual": {
+          "value": "no",
+          "note": "UI/TUI 观察与运行，非无代码设计器。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "flyte.Trigger、Cron、FixedRate。"
+        },
+        "events": {
+          "value": "partial",
+          "note": "OSS cron/手动和外部 API；Union artifact 事件能力独立。"
+        },
+        "retries": {
+          "value": "yes",
+          "note": "任务 retry、缓存、recover。"
+        },
+        "backfill": {
+          "value": "partial",
+          "note": "可按参数重跑历史任务；未核实 OSS 自动区间补跑。"
+        },
+        "lineage": {
+          "value": "partial",
+          "note": "typed I/O、任务数据依赖；Union named artifacts 独立。"
+        },
+        "distributed": {
+          "value": "yes",
+          "note": "Kubernetes 每任务资源与动态分布式执行。"
+        }
+      },
+      "sources": [
+        "https://flyte.org/",
+        "https://flyte.org/platform",
+        "https://flyte.org/flyte1-vs-flyte2",
+        "https://www.union.ai/blog-post/flyte-2-is-generally-available-the-durable-open-source-ai-runtime",
+        "https://www.union.ai/docs/v2/flyte/user-guide/triggers/",
+        "https://www.union.ai/docs/v2/flyte/user-guide/tasks/task-configuration/",
+        "https://www.union.ai/docs/v2/union/deployment/product-tiers/",
+        "https://github.com/flyteorg/flyte/releases/tag/v2.0.60"
+      ],
+      "github_stars": null,
+      "latest_release": "v2.0.60",
+      "latest_release_date": "2026-12-18",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
