@@ -1,0 +1,542 @@
+{
+  "category_slug": "in-memory-data-stores",
+  "category_name_zh": "内存数据库与缓存",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "对比内存键值、缓存与数据结构服务器，不把缓存视作天然可靠的主数据库。TTL、淘汰、复制、持久化取决于配置；异步复制与已确认写入不等于零数据损失。Redis 协议兼容不代表每条命令、模块、磁盘格式和故障切换都兼容。免费自建不含运维和服务器。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "免费自建"
+    },
+    {
+      "key": "resp",
+      "label": "Redis RESP 协议"
+    },
+    {
+      "key": "structures",
+      "label": "复杂数据结构"
+    },
+    {
+      "key": "ttl",
+      "label": "过期与淘汰"
+    },
+    {
+      "key": "persistence",
+      "label": "数据持久化"
+    },
+    {
+      "key": "replication",
+      "label": "复制与故障切换"
+    },
+    {
+      "key": "sharding",
+      "label": "分片扩展"
+    },
+    {
+      "key": "multithread",
+      "label": "多核执行"
+    }
+  ],
+  "products": [
+    {
+      "id": "redis",
+      "name": "Redis",
+      "official_url": "https://redis.io/",
+      "github_url": "https://github.com/redis/redis",
+      "license": "AGPL-3.0 / RSAL-2.0 / SSPL-1.0 (Redis 8+)",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows (Docker/WSL)",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "内存数据结构服务器，常用于缓存、会话、限流、排行榜和事件流。",
+      "price_summary": "Redis 8+ 开源版可选 AGPL-3.0 免费自建；官方 Cloud 30 MB 免费，Essentials US$5/月起；商业版另计。",
+      "free_tier_limits": "当前 8.12.2 安全补丁，8.0 起可从 AGPL-3.0、RSALv2 或 SSPLv1 中选择；7.2 及以前 BSD-3、7.4–7.6 双源码可见许可，不能跨版本套用。Redis 8 合并更多数据结构；自建 RDB/AOF、Sentinel 非分片故障切换和 Cluster 分片均可用。异步复制可能丢失已确认写入；商业 Active-Active 等不属于普通自建能力。Cloud 免费 30 MB 面向学习和原型，付费及高可用独立计费。",
+      "prices": [
+        {
+          "plan": "免费开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，服务器和运维成本另计。"
+        },
+        {
+          "plan": "Cloud Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "30 MB，学习和原型。"
+        },
+        {
+          "plan": "Cloud Essentials",
+          "price": "5",
+          "currency": "USD",
+          "period": "month",
+          "note": "官网起价，按容量与区域等计费。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业许可或服务另行报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "AGPL 选项，遵循许可证。"
+        },
+        "resp": {
+          "value": "yes",
+          "note": "原生 Redis RESP。"
+        },
+        "structures": {
+          "value": "yes",
+          "note": "字符串、Hash、List、Set、Stream、JSON 等。"
+        },
+        "ttl": {
+          "value": "yes",
+          "note": "TTL、maxmemory 淘汰策略。"
+        },
+        "persistence": {
+          "value": "yes",
+          "note": "RDB/AOF 可配置。"
+        },
+        "replication": {
+          "value": "yes",
+          "note": "Sentinel 或 Cluster；异步非零丢失保证。"
+        },
+        "sharding": {
+          "value": "yes",
+          "note": "Cluster 16384 slots。"
+        },
+        "multithread": {
+          "value": "partial",
+          "note": "I/O 多线程等；并非所有命令核并行。"
+        }
+      },
+      "sources": [
+        "https://redis.io/legal/licenses/",
+        "https://redis.io/open-source/",
+        "https://redis.io/pricing/",
+        "https://redis.io/docs/latest/operate/rc/databases/create-database/create-free-database/",
+        "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/",
+        "https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/",
+        "https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/",
+        "https://github.com/redis/redis/releases/tag/8.12.2"
+      ],
+      "github_stars": null,
+      "latest_release": "8.12.2",
+      "latest_release_date": "2026-12-08 15:23",
+      "latest_release_date_note": "GitHub published_at 2026-12-08T07:23:41Z 转为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "valkey",
+      "name": "Valkey",
+      "official_url": "https://valkey.io/",
+      "github_url": "https://github.com/valkey-io/valkey",
+      "license": "BSD-3-Clause",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Linux Foundation 旗下 Redis 7.2 分支的开源键值服务，社区独立演进。",
+      "price_summary": "BSD-3-Clause 免费，自建资源与第三方托管服务另计。",
+      "free_tier_limits": "官方最新稳定线 9.2.2；9.2 新增 Path Hash、ACL roles 和热 key 检测。9.1 起 Lua 作为模块，部署时可以移除脚本引擎。官方 RDB/AOF、Sentinel 非分片高可用和 Cluster 分片均可用；Sentinel/Cluster 异步复制可能丢失已确认写入。Valkey 与 Redis 独立发展，RESP 客户端兼容不保证 8.x Redis 新数据结构、模块、RDB 全部相互兼容。官方 Helm 1.0 支持 standalone、replication、Sentinel，不支持 Cluster 模式。",
+      "prices": [
+        {
+          "plan": "免费开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，服务器和运维成本另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "BSD-3-Clause。"
+        },
+        "resp": {
+          "value": "yes",
+          "note": "RESP，逐项检查新命令。"
+        },
+        "structures": {
+          "value": "yes",
+          "note": "Hash/List/Set/Stream，9.2 Path Hash。"
+        },
+        "ttl": {
+          "value": "yes",
+          "note": "TTL/eviction 可配置。"
+        },
+        "persistence": {
+          "value": "yes",
+          "note": "RDB/AOF。"
+        },
+        "replication": {
+          "value": "yes",
+          "note": "Sentinel 或 Cluster，异步复制。"
+        },
+        "sharding": {
+          "value": "yes",
+          "note": "Cluster slots；官方 Helm 当前无该模式。"
+        },
+        "multithread": {
+          "value": "partial",
+          "note": "新版 I/O 线程优化；不等于每个命令多核。"
+        }
+      },
+      "sources": [
+        "https://valkey.io/",
+        "https://valkey.io/download/9.2/",
+        "https://valkey.io/download/releases/v9-2-2/",
+        "https://valkey.io/download/9.1/",
+        "https://valkey.io/topics/persistence/",
+        "https://valkey.io/topics/sentinel/",
+        "https://valkey.io/topics/cluster-tutorial/",
+        "https://valkey.io/blog/valkey-helm-1.0.0-ga/",
+        "https://github.com/valkey-io/valkey"
+      ],
+      "github_stars": null,
+      "latest_release": "9.2.2",
+      "latest_release_date": "2026-12-09 10:45",
+      "latest_release_date_note": "GitHub published_at 2026-12-09T02:45:35Z 转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "memcached",
+      "name": "Memcached",
+      "official_url": "https://memcached.org/",
+      "github_url": "https://github.com/memcached/memcached",
+      "license": "BSD-3-Clause",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "BSD",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "通用简单分布式对象缓存，适合数据库查询、API 响应和渲染结果等可再生成数据。",
+      "price_summary": "BSD-3-Clause 免费自建，托管另计。",
+      "free_tier_limits": "官网稳定版 1.6.47。基础/Meta Text 协议存储序列化值，非 Redis RESP，也没有 Redis 的 Hash/List/Stream 数据结构。默认缓存可丢失，warm restart 仅在符合条件的正常重启下保留数据，可能漏掉停机期间写入，且与 extstore 不兼容；不能算持久主数据库。各独立后端不自动复制；客户端分布或编译时启用的内置 proxy 可选路和分布请求，但不是有一致性保证的分片复制数据库。",
+      "prices": [
+        {
+          "plan": "免费开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，服务器和运维成本另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "BSD-3-Clause。"
+        },
+        "resp": {
+          "value": "no",
+          "note": "Memcached Text/Meta；旧 binary 已废弃。"
+        },
+        "structures": {
+          "value": "no",
+          "note": "预序列化字节值和简单数值操作。"
+        },
+        "ttl": {
+          "value": "yes",
+          "note": "TTL 和 LRU 类缓存淘汰。"
+        },
+        "persistence": {
+          "value": "partial",
+          "note": "warm restart 是有限重启恢复，非崩溃持久化。"
+        },
+        "replication": {
+          "value": "no",
+          "note": "普通后端不复制，proxy 路由不等于复制 HA。"
+        },
+        "sharding": {
+          "value": "partial",
+          "note": "客户端分配或可选 proxy，不是服务端统一集群。"
+        },
+        "multithread": {
+          "value": "yes",
+          "note": "多线程事件服务。"
+        }
+      },
+      "sources": [
+        "https://memcached.org/downloads",
+        "https://docs.memcached.org/",
+        "https://docs.memcached.org/userguide/faq/",
+        "https://docs.memcached.org/features/restart/",
+        "https://docs.memcached.org/features/proxy/",
+        "https://docs.memcached.org/protocols/",
+        "https://github.com/memcached/memcached/blob/master/LICENSE",
+        "https://github.com/memcached/memcached/wiki/Hardware"
+      ],
+      "github_stars": null,
+      "latest_release": "1.6.47",
+      "latest_release_date": "2026-12-12",
+      "latest_release_date_note": "官方下载日期。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "dragonflydb",
+      "name": "Dragonfly",
+      "official_url": "https://www.dragonflydb.io/",
+      "github_url": "https://github.com/dragonflydb/dragonfly",
+      "license": "Dragonfly Source-Available License (DSAL)",
+      "open_source": false,
+      "platforms": [
+        "Linux",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "多线程共享无关架构的 Redis/Valkey 兼容内存数据服务，现行 Enterprise 采用源码可见许可。",
+      "price_summary": "现行 DSAL 生产环境合计 100 vCPU 内免费；超出需商业许可；非生产不限额，Cloud 另计。",
+      "free_tier_limits": "2.1 起改为 DSAL，2.2.1 为当前稳定补丁，非 OSI 开源；2.1 之前 BSL 1.1 保留旧条款。100 vCPU 涵盖组织及关联方同时运行的生产实例、replica/standby/failover；开发测试等非生产不限额。禁止将软件作为独立数据库或缓存产品/服务提供；不能移除或禁用用量报告，但正常隔离网络允许。2.2 AOF 为实验性、快照另有恢复边界。集群真分片需外部控制面配置，emulated 模式只是单节点 16384 slots，节点不互相传递拓扑。复制兼容 Redis OSS 至 6.2，不等于所有最新命令兼容。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "生产合计最多 100 vCPU，非生产不限额。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业许可或服务另行报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "partial",
+          "note": "DSAL 生产 100 vCPU 上限及用途限制。"
+        },
+        "resp": {
+          "value": "yes",
+          "note": "RESP 命令兼容需逐项确认。"
+        },
+        "structures": {
+          "value": "yes",
+          "note": "Redis 常用数据类型。"
+        },
+        "ttl": {
+          "value": "yes",
+          "note": "TTL、缓存淘汰。"
+        },
+        "persistence": {
+          "value": "partial",
+          "note": "快照正式；2.2 AOF 实验性。"
+        },
+        "replication": {
+          "value": "partial",
+          "note": "复制，自动切换需 Sentinel/Operator 等。"
+        },
+        "sharding": {
+          "value": "partial",
+          "note": "真分片外部配置；模拟单节点非分片。"
+        },
+        "multithread": {
+          "value": "yes",
+          "note": "thread-per-core 架构。"
+        }
+      },
+      "sources": [
+        "https://www.dragonflydb.io/blog/introducing-dragonfly-enterprise",
+        "https://www.dragonflydb.io/docs/managing-dragonfly/upgrading",
+        "https://www.dragonflydb.io/blog/dragonfly-v2-2-aof-persistence-fuzzy-search",
+        "https://www.dragonflydb.io/docs/managing-dragonfly/backups",
+        "https://www.dragonflydb.io/docs/managing-dragonfly/replication",
+        "https://www.dragonflydb.io/docs/command-reference/cluster-management/cluster",
+        "https://www.dragonflydb.io/docs/managing-dragonfly/operator/installation",
+        "https://github.com/dragonflydb/dragonfly/blob/main/LICENSE.md",
+        "https://github.com/dragonflydb/dragonfly/releases/tag/v2.2.1"
+      ],
+      "github_stars": null,
+      "latest_release": "v2.2.1",
+      "latest_release_date": "2026-12-17 03:48",
+      "latest_release_date_note": "GitHub published_at 2026-12-16T19:48:23Z 转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "microsoft-garnet",
+      "name": "Garnet",
+      "official_url": "https://microsoft.github.io/garnet/",
+      "github_url": "https://github.com/microsoft/garnet",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Microsoft Research 的 .NET 高并发缓存与数据结构服务器，使用 RESP 协议与 Tsavorite 存储层。",
+      "price_summary": "MIT 免费自建；Azure Cosmos DB Garnet Cache 按实例时长与启用的磁盘计费。",
+      "free_tier_limits": "当前 v2.2.15。官方明确不是完全 Redis drop-in replacement；部分命令、读写次序、事务与磁盘格式需验证。支持 checkpoint、AOF 和分层存储；默认 AOF 返回成功未必等到提交，需按耐久性需求配置。集群支持 16384 slots 与复制，但自建集群是 passive control plane：没有内置故障选举或 quorum voting，需外部协调器监测、串行提升并隔离旧 primary。Azure 托管故障切换不等于自建默认。",
+      "prices": [
+        {
+          "plan": "免费开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，服务器和运维成本另计。"
+        },
+        {
+          "plan": "Azure Cache",
+          "price": "按量计费",
+          "currency": null,
+          "period": null,
+          "note": "按实例时长；启用持久化的磁盘另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "MIT。"
+        },
+        "resp": {
+          "value": "yes",
+          "note": "RESP，非完全 Redis drop-in。"
+        },
+        "structures": {
+          "value": "yes",
+          "note": "字符串、List/Hash/Set 等。"
+        },
+        "ttl": {
+          "value": "partial",
+          "note": "TTL；采用存储层内存配置，逐项验证淘汰语义。"
+        },
+        "persistence": {
+          "value": "yes",
+          "note": "checkpoint/AOF，提交时机需配置。"
+        },
+        "replication": {
+          "value": "partial",
+          "note": "复制可用，自动选举需外部控制面。"
+        },
+        "sharding": {
+          "value": "yes",
+          "note": "分片、多键需同 slot。"
+        },
+        "multithread": {
+          "value": "yes",
+          "note": "共享内存多线程扩展。"
+        }
+      },
+      "sources": [
+        "https://microsoft.github.io/garnet/docs/welcome/features",
+        "https://microsoft.github.io/garnet/docs/welcome/compatibility",
+        "https://microsoft.github.io/garnet/docs/cluster/overview",
+        "https://microsoft.github.io/garnet/docs/cluster/replication",
+        "https://microsoft.github.io/garnet/docs/azure/faq",
+        "https://github.com/microsoft/garnet/blob/main/LICENSE",
+        "https://github.com/microsoft/garnet/releases/tag/v2.2.15"
+      ],
+      "github_stars": null,
+      "latest_release": "v2.2.15",
+      "latest_release_date": "2026-12-08 10:43",
+      "latest_release_date_note": "GitHub published_at 2026-12-08T02:43:44Z 转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "keydb",
+      "name": "KeyDB",
+      "official_url": "https://docs.keydb.dev/",
+      "github_url": "https://github.com/Snapchat/KeyDB",
+      "license": "BSD-3-Clause",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Redis 的多线程历史分支，支持 active-replica 和 multi-master，当前稳定发行更新较慢。",
+      "price_summary": "BSD-3-Clause 免费自建；6.3 起合并原企业功能。",
+      "free_tier_limits": "GitHub Latest 仍为 2023-10-31（北京时间）的 v6.3.4，超过三年未见更新的稳定发行；未见可靠新版本与维护承诺，不标为已归档。基础数据类型和协议来自早期 Redis，不能推断 Redis 8/Valkey 9 新功能。active-replica/multi-master 使用 last-operation-wins，不是强一致多主协议，客户端与负载均衡需设计。KeyDB FLASH 仍标实验 beta；不要当成稳定存储替代。新生产环境应核对安全补丁及维护风险。",
+      "prices": [
+        {
+          "plan": "免费开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，服务器和运维成本另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "BSD-3-Clause。"
+        },
+        "resp": {
+          "value": "yes",
+          "note": "历史 Redis RESP；兼容性需测。"
+        },
+        "structures": {
+          "value": "yes",
+          "note": "Hash/List/Set/Stream 等历史命令。"
+        },
+        "ttl": {
+          "value": "yes",
+          "note": "Redis 风格 TTL/eviction。"
+        },
+        "persistence": {
+          "value": "yes",
+          "note": "RDB/AOF；FLASH beta。"
+        },
+        "replication": {
+          "value": "partial",
+          "note": "active-replica/multi-master，last-operation-wins。"
+        },
+        "sharding": {
+          "value": "yes",
+          "note": "Redis 风格 Cluster；部署需验证。"
+        },
+        "multithread": {
+          "value": "yes",
+          "note": "多线程 server。"
+        }
+      },
+      "sources": [
+        "https://docs.keydb.dev/docs/multi-master/",
+        "https://docs.keydb.dev/docs/haproxy/",
+        "https://docs.keydb.dev/docs/migration/",
+        "https://docs.keydb.dev/docs/cluster-man/",
+        "https://docs.keydb.dev/docs/data-types/",
+        "https://github.com/Snapchat/KeyDB",
+        "https://github.com/Snapchat/KeyDB/blob/main/COPYING",
+        "https://github.com/Snapchat/KeyDB/releases/tag/v6.3.4",
+        "https://github.com/Snapchat/KeyDB/issues/895"
+      ],
+      "github_stars": null,
+      "latest_release": "v6.3.4",
+      "latest_release_date": "2023-10-31 04:26",
+      "latest_release_date_note": "GitHub published_at 2023-10-30T20:26:08Z 转北京时间，维护节奏需评估。",
+      "maintenance_status": "低频维护",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}

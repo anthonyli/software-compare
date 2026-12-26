@@ -697,3 +697,5 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 - 2026-12-26: Message brokers (Apache Kafka, RabbitMQ, NATS, Apache Pulsar, Apache RocketMQ, Redpanda Streaming): verified exact small-format logo reuse and required attribution/link treatment not yet satisfied, retain default site mark. Apache product marks require appropriate separation and project homepage linkage under the [ASF third-party branding policy](https://apache.org/foundation/marks/services.html); RabbitMQ and NATS have separate brand guidelines. No generic company mark substituted.
 
 - 2026-12-26: Full-text and application search engines (Elasticsearch, OpenSearch, Apache Solr, Meilisearch, Typesense, Algolia): no exact reusable product mark with verified display terms added in this batch; default site mark remains. No generic vendor mark substituted.
+
+- 2026-12-26: In-memory databases and caches (Redis, Valkey, Memcached, Dragonfly, Garnet, KeyDB): exact reusable product marks and applicable display terms not verified for this batch; retain default site mark. Code licenses do not grant blanket trademark permissions.

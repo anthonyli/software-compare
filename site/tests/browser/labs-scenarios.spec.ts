@@ -4,6 +4,7 @@ import {observeBrowserClose,cleanupBrowserProfile} from '../helpers/native-brows
 import {spawn} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {TEST_EGRESS_PROXY} from '../../scripts/test-egress-proxy.mjs';
 // Keep visual navigation independent of the vote API rate-limit tests.
 test.use({extraHTTPHeaders:{'CF-Connecting-IP':'198.51.100.71'}});
 for(const [width,height] of [[390,844],[768,700],[1440,900],[1280,600]]) test(`liquid stage fits ${width}x${height}`,async({page,request})=>{
@@ -265,6 +266,7 @@ test('returning from another real browser tab resumes visible card animation',as
  const profile=await mkdtemp(join(tmpdir(),'compare-native-tabs-'));
  const child=spawn(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||chromium.executablePath(),[
   '--no-sandbox','--disable-dev-shm-usage','--no-first-run','--no-default-browser-check',
+  `--proxy-server=${TEST_EGRESS_PROXY.server}`,`--proxy-bypass-list=${TEST_EGRESS_PROXY.bypass.replaceAll(',', ';')}`,
   '--remote-debugging-port=0',`--user-data-dir=${profile}`,'--window-size=1440,1000','about:blank',
  ],{stdio:['ignore','ignore','pipe']});
  const stopBrowser=observeBrowserClose(child);
