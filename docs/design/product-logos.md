@@ -699,3 +699,5 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 - 2026-12-26: Full-text and application search engines (Elasticsearch, OpenSearch, Apache Solr, Meilisearch, Typesense, Algolia): no exact reusable product mark with verified display terms added in this batch; default site mark remains. No generic vendor mark substituted.
 
 - 2026-12-26: In-memory databases and caches (Redis, Valkey, Memcached, Dragonfly, Garnet, KeyDB): exact reusable product marks and applicable display terms not verified for this batch; retain default site mark. Code licenses do not grant blanket trademark permissions.
+
+- 2026-12-26: Document databases (MongoDB, Apache CouchDB, Couchbase Server, FerretDB, DocumentDB OSS, RavenDB): no exact reusable product mark with validated display terms in this batch; default site mark remains. Do not substitute Amazon or Azure branding for open-source DocumentDB.
