@@ -1,0 +1,9 @@
+import {test,expect} from '@playwright/test';
+const ids=['langgraph','crewai','microsoft-agent-framework','ag2','llamaindex','mastra','openai-agents-sdk','microsoft-autogen'];
+for(const [width,scope] of [[1280,'#matrix'],[390,'#card-list']] as const)for(const lang of ['zh-CN','en'])test(`Agent development frameworks ${width} ${lang}`,async({page})=>{
+ await page.route('**/api/votes?*',r=>r.fulfill({json:{votes:[]}}));await page.setViewportSize({width,height:900});await page.goto('/c/agent-development-frameworks/');
+ await page.locator(`[data-lang="${lang}"]`).click();await expect(page.locator('[data-agent-development-frameworks-notes]')).toContainText(lang==='zh-CN'?'Microsoft AutoGen 已归档':'Microsoft AutoGen is archived');
+ for(const id of ids){const row=page.locator(`${scope} [data-product-id="${id}"]`);await expect(row).toBeVisible();await expect(row.locator('[data-product-logo="placeholder"]').first()).toBeVisible()}
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ for(const [id,zh,en] of [['langgraph','不含 Agent Server','no Agent Server'],['crewai','上限 50','hard maximum of 50'],['microsoft-agent-framework','Go 目前公开预览','Go currently public preview'],['ag2','保存原始事件','original saved events'],['llamaindex','并非 Agent 执行额度','not agent execution credits'],['mastra','不得用于生产或再分发','no production or redistribution'],['openai-agents-sdk','默认 tracing 开启','Tracing defaults on'],['microsoft-autogen','不再提供 bug 修复、安全修复、新功能或支持','no longer provides bug/security fixes, new features or support']]){await page.goto(`/p/agent-development-frameworks/${id}/`);await expect(page.locator('main')).toContainText(lang==='zh-CN'?zh:en);await expect(page.locator('.detail-hero [data-product-logo="placeholder"]')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)}
+});
