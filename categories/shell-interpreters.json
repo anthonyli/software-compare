@@ -1,0 +1,537 @@
+{
+  "category_slug": "shell-interpreters",
+  "category_name_zh": "命令行 Shell",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "本类比较命令解释器与脚本语言，不是终端模拟器、主题、历史工具或沙箱。传统 Shell 用字节/文本管道，PowerShell、Nushell、Elvish 可在内部传递结构化值，但调用普通外部命令仍有文本或字节边界。POSIX 模式不是 Bash 专有脚本的通用兼容保证；脚本应明确解释器。所有本体可本地免费运行，外部命令、联网插件和服务另计。Shell 和受限模式均不能替代操作系统隔离。",
+  "features": [
+    {
+      "key": "posix_shell",
+      "label": "POSIX sh 兼容"
+    },
+    {
+      "key": "structured_pipeline",
+      "label": "原生结构化管道"
+    },
+    {
+      "key": "completion",
+      "label": "可编程补全"
+    },
+    {
+      "key": "inline_suggestions",
+      "label": "行内历史联想"
+    },
+    {
+      "key": "history_search",
+      "label": "命令历史检索"
+    },
+    {
+      "key": "scripting",
+      "label": "脚本与批处理"
+    },
+    {
+      "key": "modules",
+      "label": "模块或扩展"
+    },
+    {
+      "key": "windows_native",
+      "label": "Windows 原生运行"
+    },
+    {
+      "key": "mcp_server",
+      "label": "内置 MCP 服务"
+    }
+  ],
+  "products": [
+    {
+      "id": "gnu-bash",
+      "name": "GNU Bash",
+      "official_url": "https://www.gnu.org/software/bash/",
+      "github_url": null,
+      "license": "GPL-3.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "BSD",
+        "Windows（WSL/Cygwin）"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "传统 Unix Shell 及自动化脚本解释器，适合 CI、既有 Bash 脚本和可移植工具链。",
+      "price_summary": "GNU 软件免费，系统预装版本与自行安装新版需区分。",
+      "free_tier_limits": "GNU 官方 5.3 源码包于 2025-07-30 发布，5.3 系列补丁目录最后编号 bash53-020（2026-09-14 文件日期），需区分完整源码版本及补丁级别。POSIX 模式有额外限制；Bash 数组、扩展语法不是 POSIX。Windows 通常通过 WSL/Cygwin/MSYS 等环境，macOS 系统预装版本可能明显旧于上游。命令历史可能包含敏感输入；无独立沙箱。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地解释器免费，无账户或用量额度；外部命令和服务另计。"
+        }
+      ],
+      "features": {
+        "posix_shell": {
+          "value": "yes",
+          "note": "可进入 POSIX 模式；专有 Bash 脚本不能保证其他 sh 执行。"
+        },
+        "structured_pipeline": {
+          "value": "no",
+          "note": "传统字节流；局部数组不等于结构化管道。"
+        },
+        "completion": {
+          "value": "yes",
+          "note": "complete/compgen 与 Readline；具体命令补全依赖配置。"
+        },
+        "inline_suggestions": {
+          "value": "partial",
+          "note": "Readline 历史搜索；自动行内预测通常需要额外配置或扩展。"
+        },
+        "history_search": {
+          "value": "yes",
+          "note": "内置历史及 Readline 增量检索。"
+        },
+        "scripting": {
+          "value": "yes",
+          "note": "脚本、函数、变量、重定向和作业控制。"
+        },
+        "modules": {
+          "value": "yes",
+          "note": "函数、source、外部命令，部分平台支持可加载内建命令。"
+        },
+        "windows_native": {
+          "value": "partial",
+          "note": "Windows 通过兼容层或独立移植，不等于 GNU 官方原生 Windows 安装包。"
+        },
+        "mcp_server": {
+          "value": "unknown",
+          "note": "未核实本体有官方内置 MCP 服务。"
+        }
+      },
+      "sources": [
+        "https://www.gnu.org/software/bash/",
+        "https://www.gnu.org/software/bash/manual/bash.pdf",
+        "https://ftp.gnu.org/gnu/bash/",
+        "https://ftp.gnu.org/gnu/bash/bash-5.3-patches/",
+        "https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-020"
+      ],
+      "github_stars": null,
+      "latest_release": "5.3 (patch 20)",
+      "latest_release_date": "2026-09-14",
+      "latest_release_date_note": "GNU FTP 最后补丁文件日期，仅日期；不当作完整版本发行时刻。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "zsh",
+      "name": "Zsh",
+      "official_url": "https://www.zsh.org/",
+      "github_url": null,
+      "license": "BSD 风格 Zsh 许可",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "BSD",
+        "Windows（Cygwin/WSL）"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "面向交互使用并兼顾脚本的 Unix Shell，提供强大的补全、glob 和自定义提示。",
+      "price_summary": "本体免费；Oh My Zsh、插件及主题独立。",
+      "free_tier_limits": "默认语法不是 POSIX；sh/ksh 模拟不保证完整兼容。5.9.2 是维护版，官方公告日期转换为北京时间。适合交互终端，不应直接把 Bash 专有脚本改为 zsh 运行。Windows 使用 Cygwin/WSL 等；旧原生移植不当作当前稳定包。受限模式不是沙箱，历史可能记录密钥。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地解释器免费，无账户或用量额度；外部命令和服务另计。"
+        }
+      ],
+      "features": {
+        "posix_shell": {
+          "value": "partial",
+          "note": "可通过 --emulate 等模拟 sh/ksh；明确不保证 POSIX 全兼容。"
+        },
+        "structured_pipeline": {
+          "value": "no",
+          "note": "外部命令以字节流交互，不提供通用对象管道。"
+        },
+        "completion": {
+          "value": "yes",
+          "note": "可编程补全、菜单选择；需要初始化相应补全系统。"
+        },
+        "inline_suggestions": {
+          "value": "partial",
+          "note": "行内自动联想常由独立插件提供，非全部默认启用。"
+        },
+        "history_search": {
+          "value": "yes",
+          "note": "内置历史、交互编辑和历史展开。"
+        },
+        "scripting": {
+          "value": "yes",
+          "note": "脚本、函数、数组及扩展 glob。"
+        },
+        "modules": {
+          "value": "yes",
+          "note": "模块、自动加载函数；第三方插件管理器独立。"
+        },
+        "windows_native": {
+          "value": "partial",
+          "note": "当前官方 FAQ 说明支持 Cygwin；非当前原生 Windows 发行包。"
+        },
+        "mcp_server": {
+          "value": "unknown",
+          "note": "未核实本体有官方内置 MCP 服务。"
+        }
+      },
+      "sources": [
+        "https://zsh.sourceforge.io/",
+        "https://zsh.sourceforge.io/FAQ/zshfaq01.html",
+        "https://zsh.sourceforge.io/Doc/Release/Introduction.html",
+        "https://zsh.sourceforge.io/Doc/Release/Invocation.html",
+        "https://www.zsh.org/mla/announce/msg00136.html",
+        "https://github.com/zsh-users/zsh-autosuggestions"
+      ],
+      "github_stars": null,
+      "latest_release": "5.9.2",
+      "latest_release_date": "2026-07-13 03:47",
+      "latest_release_date_note": "官方公告 2026-07-12 14:47:37 -0500，已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "fish-shell",
+      "name": "fish",
+      "official_url": "https://fishshell.com/",
+      "github_url": "https://github.com/fish-shell/fish-shell",
+      "license": "GPL-2.0-only",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "BSD",
+        "Windows（WSL/Cygwin/MSYS2）"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "开箱即用的交互 Shell，默认语法高亮、历史联想、补全和友好的脚本语言。",
+      "price_summary": "本体 GPLv2 免费，无账户及功能付费墙。",
+      "free_tier_limits": "fish 使用自己的语言，不直接兼容 POSIX/Bash 脚本；可由 shebang 调用独立 Bash。4.10.0 官网 macOS 包为 10.12+ Intel/Apple silicon；Windows 官网页面列 WSL/Cygwin/MSYS2。历史与用户配置本地保存，执行外部程序不受隔离；源码含不同第三方组件许可。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地解释器免费，无账户或用量额度；外部命令和服务另计。"
+        }
+      ],
+      "features": {
+        "posix_shell": {
+          "value": "no",
+          "note": "明确非 POSIX；独立 fish 语法。"
+        },
+        "structured_pipeline": {
+          "value": "no",
+          "note": "列表变量不等于管道传递结构化对象。"
+        },
+        "completion": {
+          "value": "yes",
+          "note": "内置大量命令专用补全。"
+        },
+        "inline_suggestions": {
+          "value": "yes",
+          "note": "默认依据历史等提供行内联想。"
+        },
+        "history_search": {
+          "value": "yes",
+          "note": "可搜索历史，支持终端编辑和键绑定。"
+        },
+        "scripting": {
+          "value": "yes",
+          "note": "函数及 fish 脚本；非既有 Bash 脚本兼容。"
+        },
+        "modules": {
+          "value": "yes",
+          "note": "自动加载函数、补全和配置；插件工具可选。"
+        },
+        "windows_native": {
+          "value": "partial",
+          "note": "官方 Windows 安装方式为 WSL/Cygwin/MSYS2。"
+        },
+        "mcp_server": {
+          "value": "unknown",
+          "note": "未核实本体有官方内置 MCP 服务。"
+        }
+      },
+      "sources": [
+        "https://fishshell.com/",
+        "https://fishshell.com/docs/current/index.html",
+        "https://fishshell.com/docs/current/language.html",
+        "https://fishshell.com/docs/current/interactive.html",
+        "https://fishshell.com/docs/current/license.html",
+        "https://github.com/fish-shell/fish-shell/releases/tag/4.10.0"
+      ],
+      "github_stars": 34736,
+      "latest_release": "4.10.0",
+      "latest_release_date": "2026-12-22 00:58",
+      "latest_release_date_note": "GitHub Release 2026-12-21T16:58:55Z 转北京时间；官网下载日期为 12-21。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "powershell",
+      "name": "PowerShell 7",
+      "official_url": "https://learn.microsoft.com/en-us/powershell/scripting/overview",
+      "github_url": "https://github.com/PowerShell/PowerShell",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "跨平台 .NET 自动化 Shell 与脚本语言，cmdlet 间传递对象，适合系统管理和结构化数据。",
+      "price_summary": "本体 MIT 免费；付费企业技术支持、云服务和第三方模块另计。",
+      "free_tier_limits": "PowerShell 7 与 Windows PowerShell 5.1 独立；旧 Windows 模块可能需兼容机制或不可跨平台运行。GitHub 最新稳定发行 v7.7.1，7.6 LTS 是另一维护线；微软支持文档版本可能落后于 GitHub。PSReadLine 预测取决于版本、终端、配置。默认收集匿名使用遥测；启动前设置 POWERSHELL_TELEMETRY_OPTOUT=1 可退出，7.6.2 起 Windows 亦遵循系统诊断设置。无需账户进行本地脚本，不能把执行策略当沙箱。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地解释器免费，无账户或用量额度；外部命令和服务另计。"
+        }
+      ],
+      "features": {
+        "posix_shell": {
+          "value": "no",
+          "note": "PowerShell 自有语法，不是 POSIX sh。"
+        },
+        "structured_pipeline": {
+          "value": "yes",
+          "note": "cmdlet 间传递 .NET 对象；外部程序有文本/字节边界。"
+        },
+        "completion": {
+          "value": "yes",
+          "note": "参数、命令及自定义补全器。"
+        },
+        "inline_suggestions": {
+          "value": "yes",
+          "note": "PSReadLine 支持预测；版本及终端影响默认启用。"
+        },
+        "history_search": {
+          "value": "yes",
+          "note": "PSReadLine 支持持久历史与搜索，宿主配置影响行为。"
+        },
+        "scripting": {
+          "value": "yes",
+          "note": "脚本、函数、类、模块和自动化。"
+        },
+        "modules": {
+          "value": "yes",
+          "note": "模块及 cmdlet 生态；远程和 Azure 工具各自有依赖。"
+        },
+        "windows_native": {
+          "value": "yes",
+          "note": "官方 Windows 7.x 原生版本；独立于预装 5.1。"
+        },
+        "mcp_server": {
+          "value": "unknown",
+          "note": "未核实 PowerShell 7 本体有官方内置 MCP 服务。"
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/powershell/scripting/overview",
+        "https://learn.microsoft.com/en-us/powershell/scripting/whats-new/differences-from-windows-powershell",
+        "https://learn.microsoft.com/en-us/powershell/scripting/install/powershell-support-lifecycle",
+        "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_telemetry",
+        "https://learn.microsoft.com/en-us/powershell/scripting/learn/shell/using-predictors",
+        "https://learn.microsoft.com/en-us/powershell/module/psreadline/about/about_psreadline_release_notes",
+        "https://github.com/PowerShell/PowerShell/releases/tag/v7.7.1",
+        "https://github.com/PowerShell/PowerShell/blob/master/LICENSE.txt"
+      ],
+      "github_stars": 56665,
+      "latest_release": "v7.7.1",
+      "latest_release_date": "2026-12-09 03:29",
+      "latest_release_date_note": "GitHub 正式 Release 2026-12-08T19:29:32Z，转换为北京时间；不是 LTS 标签。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "nushell",
+      "name": "Nushell",
+      "official_url": "https://www.nushell.sh/",
+      "github_url": "https://github.com/nushell/nushell",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "面向结构化数据的现代 Shell，表、记录、列表在管道中可直接操作，支持本地脚本与 MCP。",
+      "price_summary": "本体 MIT 免费；外部插件、工具、服务各自可能收费。",
+      "free_tier_limits": "不是 Bash/POSIX 脚本的直接替换；普通外部命令输入输出仍需解析或显式转换。0.x 版本语法可能变化，0.118.0 正式发行。内置 MCP 在默认构建启用，evaluate 具有运行用户所拥有权限，HTTP 传输无认证；不要公开端口，仅连接可信客户端并使用独立低权限隔离，调试日志可能记录命令和输出。插件及配置可运行外部程序。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地解释器免费，无账户或用量额度；外部命令和服务另计。"
+        }
+      ],
+      "features": {
+        "posix_shell": {
+          "value": "no",
+          "note": "Nu 独立语法；传统脚本需显式其他解释器。"
+        },
+        "structured_pipeline": {
+          "value": "yes",
+          "note": "表、记录、列表及类型化值；外部命令边界另处理。"
+        },
+        "completion": {
+          "value": "yes",
+          "note": "Reedline 自定义补全、extern 声明与菜单。"
+        },
+        "inline_suggestions": {
+          "value": "yes",
+          "note": "Reedline 行内历史提示。"
+        },
+        "history_search": {
+          "value": "yes",
+          "note": "支持文本或 SQLite 历史存储和历史检索。"
+        },
+        "scripting": {
+          "value": "yes",
+          "note": "脚本、模块、函数及类型系统。"
+        },
+        "modules": {
+          "value": "yes",
+          "note": "可安装独立插件，模块和标准库；版本兼容需检查。"
+        },
+        "windows_native": {
+          "value": "yes",
+          "note": "官方发布 Linux/macOS/Windows 预构建二进制。"
+        },
+        "mcp_server": {
+          "value": "yes",
+          "note": "内置 MCP；执行用户权限内任意命令，不是只读或沙箱，HTTP 无认证。"
+        }
+      },
+      "sources": [
+        "https://www.nushell.sh/book/",
+        "https://www.nushell.sh/book/installation.html",
+        "https://www.nushell.sh/book/pipelines.html",
+        "https://www.nushell.sh/book/line_editor.html",
+        "https://www.nushell.sh/book/custom_completions.html",
+        "https://www.nushell.sh/book/mcp.html",
+        "https://www.nushell.sh/blog/2026-12-19-nushell_v0_118_0.html",
+        "https://github.com/nushell/nushell/releases/tag/0.118.0",
+        "https://github.com/nushell/nushell/blob/main/LICENSE"
+      ],
+      "github_stars": 41425,
+      "latest_release": "0.118.0",
+      "latest_release_date": "2026-12-20 07:36",
+      "latest_release_date_note": "GitHub Release 2026-12-19T23:36:30Z，已转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "elvish",
+      "name": "Elvish",
+      "official_url": "https://elv.sh/",
+      "github_url": "https://github.com/elves/elvish",
+      "license": "BSD-2-Clause (core)",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "BSD",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "可传递结构化值的函数式 Shell，内置目录历史和交互文件导航，跨平台单一二进制。",
+      "price_summary": "Shell 本体免费；脚本依赖的外部服务另计。",
+      "free_tier_limits": "官方最新稳定版仍为 0.21.0（2024-08 发布）；HEAD 开发构建有更新功能，不能把 HEAD 当稳定版。语法独立于 POSIX；管道兼具字节与值通道，外部进程使用字节流。核心 BSD-2-Clause，部分派生文件另有 BSD-3-Clause / CC BY-SA 等许可。运行命令仍需操作系统权限。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地解释器免费，无账户或用量额度；外部命令和服务另计。"
+        }
+      ],
+      "features": {
+        "posix_shell": {
+          "value": "no",
+          "note": "独立现代 Elvish 语法，非 POSIX sh。"
+        },
+        "structured_pipeline": {
+          "value": "yes",
+          "note": "管道具备字节和结构化值双通道。"
+        },
+        "completion": {
+          "value": "yes",
+          "note": "交互补全菜单及可编程补全。"
+        },
+        "inline_suggestions": {
+          "value": "partial",
+          "note": "可浏览/过滤历史和补全；默认行内预测未核实。"
+        },
+        "history_search": {
+          "value": "yes",
+          "note": "内置命令与目录历史。"
+        },
+        "scripting": {
+          "value": "yes",
+          "note": "函数、异常、数据结构及脚本。"
+        },
+        "modules": {
+          "value": "yes",
+          "note": "模块、编辑器 API 和第三方模块。"
+        },
+        "windows_native": {
+          "value": "yes",
+          "note": "官方 Windows 单一二进制，平台与架构以下载表为准。"
+        },
+        "mcp_server": {
+          "value": "unknown",
+          "note": "未核实本体有官方内置 MCP 服务。"
+        }
+      },
+      "sources": [
+        "https://elv.sh/",
+        "https://elv.sh/get/",
+        "https://elv.sh/learn/unique-semantics.html",
+        "https://elv.sh/ref/language.html",
+        "https://elv.sh/ref/edit.html",
+        "https://github.com/elves/elvish",
+        "https://github.com/elves/elvish/releases/tag/v0.21.0",
+        "https://github.com/elves/elvish/blob/main/LICENSE"
+      ],
+      "github_stars": 6408,
+      "latest_release": "v0.21.0",
+      "latest_release_date": "2024-08-14 22:59",
+      "latest_release_date_note": "GitHub Release 2024-08-14T14:59:37Z，已转北京时间；HEAD 与正式版分开。",
+      "maintenance_status": "稳定版较旧",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    }
+  ]
+}
