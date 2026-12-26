@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import Layout from "../../../layouts/Layout.astro";
 import GuideLink from "../../../components/GuideLink.astro";
+import { productIntros } from "../../../lib/product-intros";
 import { topics, contextualGuide } from "../../../lib/guides";
 import ExtLinks from "../../../components/ExtLinks.astro";
 import T from "../../../components/T.astro";
@@ -41,24 +42,32 @@ import {
 
 export function getStaticPaths() {
   const { categories } = loadCatalog();
-  const names = new Map<string, number>();
+  const byName = new Map<string, Product[]>();
   for (const category of categories) {
-    for (const { name } of category.products) names.set(name, (names.get(name) || 0) + 1);
+    for (const product of category.products) {
+      const group = byName.get(product.name) ?? [];
+      group.push(product);
+      byName.set(product.name, group);
+    }
   }
   return categories.flatMap((category) =>
     category.products.map((product) => ({
       params: { category: category.slug, id: product.id },
-      props: { category, product, sharedName: names.get(product.name)! > 1 },
+      props: { category, product, sameName: byName.get(product.name)! },
     })),
   );
 }
 
-const { category, product, sharedName } = Astro.props as { category: Category; product: Product; sharedName: boolean };
+const { category, product, sameName } = Astro.props as { category: Category; product: Product; sameName: Product[] };
+const sharedName = sameName.length > 1;
+// A shared display name alone (e.g. Goose) can refer to unrelated products.
+const otherUses = sameName.filter(p => p.id === product.id && p.href !== product.href);
 const catNames = catPair(category.slug, category.name);
 const guide = topics.find(t => t.category.slug === category.slug && t.relatedIds.includes(product.id));
 const taskGuide = contextualGuide(category.slug, product.id);
-const summaryZh = cleanPublicText(product.summary);
-const summaryEn = tr(summaryZh);
+const intro = productIntros[product.href];
+const summaryZh = intro?.zh ?? cleanPublicText(product.summary);
+const summaryEn = intro?.en ?? tr(summaryZh);
 const desc =
   summaryZh || uiT("productDesc", "zh", { name: product.name, category: catNames.zh });
 const descEn =
@@ -109,6 +118,14 @@ const hostNoteZh = cleanPublicText(product.source_host_note);
       {summaryZh && (
         <p class="mt-3 max-w-2xl text-[1.02rem] leading-relaxed text-ink-soft">
           <T zh={summaryZh} en={summaryEn || summaryZh} />
+        </p>
+      )}
+      {otherUses.length > 0 && (
+        <p class="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm" data-other-uses>
+          <span class="text-muted"><T zh="其他用途" en="Also in" /></span>
+          {otherUses.map(p => (
+            <a class="prose-link" href={p.href}><T {...catPair(p.category_slug, p.category_name)} /></a>
+          ))}
         </p>
       )}
       <div class="mt-5 flex flex-wrap items-center gap-3">

@@ -165,6 +165,36 @@ test("internal search results are excluded from indexing", () => {
   assert.match(robots?.content ?? "", /\bnoindex\b/i);
 });
 
+test("product pages link to other uses of the same software with distinct bilingual descriptions", () => {
+  const pairs = [
+    ["sumatra-pdf", "pdf-tools", "ebook-readers"],
+    ...["lulu", "opensnitch", "portmaster"].map(id => [id, "antivirus-security", "application-firewalls"]),
+  ];
+  for (const [id, left, right] of pairs) {
+    const descriptions = [left, right].map((category, index) => {
+      const path = `/p/${category}/${id}/`;
+      const target = `/p/${index ? left : right}/${id}/`;
+      const page = html(path);
+      const related = page.match(/<p\b[^>]*data-other-uses[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? "";
+      assert.ok(tags(related, "a").some(a => a.href === target), path + " → " + target);
+      const zh = tags(page, "meta").find(m => m.name === "description")?.content ?? "";
+      const en = tags(page, "html")[0]["data-desc-en"] ?? "";
+      assert.match(zh, /\p{Script=Han}/u, path);
+      assert.match(en, /[A-Za-z]/, path);
+      assert.doesNotMatch(en, /\p{Script=Han}/u, path);
+      const hero = page.match(/<header class="detail-hero[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? "";
+      assert.ok(hero.includes(zh) && hero.includes(en), "Descriptions must match the visible summary on " + path);
+      return { zh, en };
+    });
+    for (const lang of ["zh", "en"]) {
+      assert.notEqual(descriptions[0][lang], descriptions[1][lang], id + " " + lang);
+    }
+  }
+  for (const slug of ["ai-coding/goose", "database-migrations/goose-db-migrations"]) {
+    assert.ok(!html(`/p/${slug}/`).includes("data-other-uses"), slug);
+  }
+});
+
 test("OBS Studio titles distinguish recording contexts in both languages", () => {
   const pages = ["audio-recorders", "screen-recorders"].map((category) => html("/p/" + category + "/obs-studio/"));
   for (const readTitle of [title, (page) => tags(page, "html")[0]["data-title-en"]]) {
