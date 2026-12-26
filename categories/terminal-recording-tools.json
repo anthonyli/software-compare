@@ -1,0 +1,443 @@
+{
+  "category_slug": "terminal-recording-tools",
+  "category_name_zh": "终端录制与 CLI 演示",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "本类比较 CLI 演示素材工具，不是桌面录屏、视频剪辑或音频录制。asciinema、Terminalizer、termtosvg 记录终端事件；VHS 用脚本重新执行动作；t-rec 捕获窗口像素。事件回放与重新执行命令不同。分享前检查原始文件及画面中的密钥、路径和账户；隐藏输出不等于隔离执行，本地录制不自动等于无网络。",
+  "features": [
+    {
+      "key": "session_capture",
+      "label": "终端会话录制"
+    },
+    {
+      "key": "editable_events",
+      "label": "可编辑事件与时序"
+    },
+    {
+      "key": "scripted_replay",
+      "label": "脚本重复执行"
+    },
+    {
+      "key": "gif_export",
+      "label": "GIF 导出"
+    },
+    {
+      "key": "video_export",
+      "label": "MP4 / WebM 导出"
+    },
+    {
+      "key": "svg_export",
+      "label": "SVG 动画导出"
+    },
+    {
+      "key": "web_player",
+      "label": "可嵌入交互播放器"
+    },
+    {
+      "key": "online_sharing",
+      "label": "官方在线分享"
+    },
+    {
+      "key": "local_workflow",
+      "label": "本地离线工作流"
+    }
+  ],
+  "products": [
+    {
+      "id": "asciinema",
+      "name": "asciinema",
+      "official_url": "https://asciinema.org/",
+      "github_url": "https://github.com/asciinema/asciinema",
+      "license": "GPL-3.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "FreeBSD"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "轻量终端事件录制、回放和直播，适合可复制文本的技术文档。",
+      "price_summary": "本地 CLI 免费，官方公共实例免费托管；也可自建服务。",
+      "free_tier_limits": "3.x 默认记录输出，不记录键盘输入，主动启用 --capture-input 会保存未回显的密码；输出中出现的密钥仍会被录到。上传非必需。官方公共实例未认领录制在上传 7 天后删除；认领和可见性管理需账号，秘密链接不是严格访问控制，自建服务器的保留期可配置。GIF 需独立 agg，CLI 不是 MP4 录屏；Windows 原生尚未支持。",
+      "prices": [
+        {
+          "plan": "本地全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地开源工具无需付费或使用额度；存储、渲染依赖及外部服务另计。"
+        }
+      ],
+      "features": {
+        "session_capture": {
+          "value": "yes",
+          "note": "保存 .cast 终端事件，3.x 使用 asciicast v3。"
+        },
+        "editable_events": {
+          "value": "yes",
+          "note": "可编辑 JSON 行内容和时间，不是可视化剪辑器。"
+        },
+        "scripted_replay": {
+          "value": "no",
+          "note": "回放原事件，不重新执行原命令。"
+        },
+        "gif_export": {
+          "value": "partial",
+          "note": "独立开源 agg 将 asciicast 渲染成 GIF。"
+        },
+        "video_export": {
+          "value": "no",
+          "note": "CLI 支持事件文件、纯文本等，不原生生成 MP4/WebM。"
+        },
+        "svg_export": {
+          "value": "no",
+          "note": "官方路线是 asciicast 与播放器，不是独立 SVG 动画。"
+        },
+        "web_player": {
+          "value": "yes",
+          "note": "Apache-2.0 asciinema-player 可自托管，支持暂停及复制文本。"
+        },
+        "online_sharing": {
+          "value": "yes",
+          "note": "官方公共实例可免费上传，未认领 7 天；自建亦可。"
+        },
+        "local_workflow": {
+          "value": "yes",
+          "note": "本地录制、播放不必上传；直播和上传另行选择。"
+        }
+      },
+      "sources": [
+        "https://github.com/asciinema/asciinema",
+        "https://github.com/asciinema/asciinema/releases/tag/v3.2.1",
+        "https://docs.asciinema.org/manual/cli/",
+        "https://docs.asciinema.org/getting-started/",
+        "https://docs.asciinema.org/faq/",
+        "https://docs.asciinema.org/manual/server/self-hosting/configuration/",
+        "https://github.com/asciinema/agg",
+        "https://github.com/asciinema/asciinema-player"
+      ],
+      "github_stars": 18051,
+      "latest_release": "v3.2.1",
+      "latest_release_date": "2026-06-16 22:38",
+      "latest_release_date_note": "GitHub 发布 2026-06-16T14:38:15Z，已转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "charm-vhs",
+      "name": "VHS",
+      "official_url": "https://github.com/charmbracelet/vhs",
+      "github_url": "https://github.com/charmbracelet/vhs",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "以 .tape 脚本控制终端动作和渲染，适合 README 演示及可重复测试。",
+      "price_summary": "本地 MIT 工具免费；官方发布 GIF 服务的额度、费用和保留期未核实。",
+      "free_tier_limits": "VHS 2.0 起直接运行虚拟终端并渲染，不再依赖 ttyd 或 Chrome，仍需 FFmpeg。录制生成的 .tape 是动作脚本，重新执行会真实运行命令，不是历史输出回放，勿执行不可信 tape。Hide 仅隐藏画面，不阻止命令副作用；录制脚本和发布文件都可能含秘密。SSH 服务会在宿主执行动作，授权键路径为空允许公开访问，不应暴露。",
+      "prices": [
+        {
+          "plan": "本地全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地开源工具无需付费或使用额度；存储、渲染依赖及外部服务另计。"
+        }
+      ],
+      "features": {
+        "session_capture": {
+          "value": "partial",
+          "note": "record 捕获操作生成 tape，重演结果取决于环境。"
+        },
+        "editable_events": {
+          "value": "yes",
+          "note": "编辑 tape 的动作、等待、字体和样式等。"
+        },
+        "scripted_replay": {
+          "value": "yes",
+          "note": "支持 Wait、Require 和官方 GitHub Action；外部依赖决定可重复性。"
+        },
+        "gif_export": {
+          "value": "yes",
+          "note": "可直接生成 GIF。"
+        },
+        "video_export": {
+          "value": "yes",
+          "note": "支持 MP4、WebM 和 PNG 帧序列。"
+        },
+        "svg_export": {
+          "value": "no",
+          "note": "v2.0.1 输出格式未包含原生 SVG。"
+        },
+        "web_player": {
+          "value": "no",
+          "note": "GIF 可嵌入但不是可交互、可复制文本的事件播放器。"
+        },
+        "online_sharing": {
+          "value": "partial",
+          "note": "文档提供 publish；服务容量/保留期未独立核实。"
+        },
+        "local_workflow": {
+          "value": "yes",
+          "note": "本地 FFmpeg 渲染，不必发布；需本地命令和字体。"
+        }
+      },
+      "sources": [
+        "https://github.com/charmbracelet/vhs",
+        "https://github.com/charmbracelet/vhs/releases/tag/v2.0.0",
+        "https://github.com/charmbracelet/vhs/releases/tag/v2.0.1",
+        "https://github.com/charmbracelet/vhs/blob/v2.0.1/README.md",
+        "https://github.com/charmbracelet/vhs-action"
+      ],
+      "github_stars": 21670,
+      "latest_release": "v2.0.1",
+      "latest_release_date": "2026-12-16 15:46",
+      "latest_release_date_note": "GitHub 发布 2026-12-16T07:46:48Z，已转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "terminalizer",
+      "name": "Terminalizer",
+      "official_url": "https://github.com/faressoft/terminalizer",
+      "github_url": "https://github.com/faressoft/terminalizer",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "把终端输出保存成可编辑 YAML 帧，回放并渲染动画 GIF。",
+      "price_summary": "本地 MIT 免费，文档有线上分享功能但现行服务可用性与额度未核实。",
+      "free_tier_limits": "npm 0.12.0 发布于 2024 年，仓库稳定版本较旧。文档列 Node 4–16 的旧安装环境，新版本可能需编译原生模块；不建议为了录屏退回不受支持的运行时。generate 命令源码明确尚未实现，不能按文档命令名算可嵌入播放器；share 上传录制 YAML，线上服务未测试。分享前检查 YAML 原始帧和配置中的敏感内容。",
+      "prices": [
+        {
+          "plan": "本地全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地开源工具无需付费或使用额度；存储、渲染依赖及外部服务另计。"
+        }
+      ],
+      "features": {
+        "session_capture": {
+          "value": "yes",
+          "note": "record 保存 YAML 帧及配置。"
+        },
+        "editable_events": {
+          "value": "yes",
+          "note": "手动修改帧、延时、颜色及样式。"
+        },
+        "scripted_replay": {
+          "value": "no",
+          "note": "play 回放已有帧，不是重执行脚本。"
+        },
+        "gif_export": {
+          "value": "yes",
+          "note": "render 生成 GIF。"
+        },
+        "video_export": {
+          "value": "no",
+          "note": "官方 render 为 GIF，MP4/WebM 需外部转换。"
+        },
+        "svg_export": {
+          "value": "no",
+          "note": "官方输出未包含 SVG。"
+        },
+        "web_player": {
+          "value": "no",
+          "note": "generate 源码只打印尚未实现，不能算支持。"
+        },
+        "online_sharing": {
+          "value": "unknown",
+          "note": "share 命令存在，但在线服务现状及隐私条款未核实。"
+        },
+        "local_workflow": {
+          "value": "yes",
+          "note": "录制、回放及 GIF 在本地完成，可跳过分享提示。"
+        }
+      },
+      "sources": [
+        "https://github.com/faressoft/terminalizer",
+        "https://github.com/faressoft/terminalizer/blob/master/README.md",
+        "https://github.com/faressoft/terminalizer/blob/master/commands/generate.js",
+        "https://www.npmjs.com/package/terminalizer/v/0.12.0"
+      ],
+      "github_stars": 16171,
+      "latest_release": "0.12.0",
+      "latest_release_date": "2024-08-29 08:38",
+      "latest_release_date_note": "npm 注册表发布时间 2024-08-29T00:38:50.068Z，已转北京时间；无 GitHub Release。",
+      "maintenance_status": "稳定版较旧",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "t-rec",
+      "name": "t-rec",
+      "official_url": "https://github.com/sassman/t-rec-rs",
+      "github_url": "https://github.com/sassman/t-rec-rs",
+      "license": "GPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux（X11）",
+        "NetBSD",
+        "Windows（仅预览）"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "以 Rust 捕获终端或选定窗口画面，输出 GIF/MP4。",
+      "price_summary": "稳定版 GPLv3 免费，本地输出；外部依赖另计。",
+      "free_tier_limits": "稳定 0.8.2 支持 macOS、Linux X11、NetBSD；Windows 支持来自 0.9.0 预览版本，不算当前稳定支持。Wayland 支持仍有上游开放问题。画面捕获需要相应系统权限；记录像素不是文本事件，屏幕中账户或秘密会被录入。未实测任何系统安装或性能。",
+      "prices": [
+        {
+          "plan": "本地全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地开源工具无需付费或使用额度；存储、渲染依赖及外部服务另计。"
+        }
+      ],
+      "features": {
+        "session_capture": {
+          "value": "yes",
+          "note": "捕获终端窗口的像素，而不是 PTY 字符记录。"
+        },
+        "editable_events": {
+          "value": "no",
+          "note": "图像帧不能像 .cast 那样编辑原始字符/时间事件。"
+        },
+        "scripted_replay": {
+          "value": "no",
+          "note": "不是脚本化重演工具。"
+        },
+        "gif_export": {
+          "value": "yes",
+          "note": "稳定版生成动画 GIF。"
+        },
+        "video_export": {
+          "value": "yes",
+          "note": "支持仅 MP4 或同时生成 GIF；未声明原生 WebM。"
+        },
+        "svg_export": {
+          "value": "no",
+          "note": "不是 SVG 事件动画。"
+        },
+        "web_player": {
+          "value": "no",
+          "note": "本地媒体文件可嵌入，但无交互事件播放器。"
+        },
+        "online_sharing": {
+          "value": "no",
+          "note": "本地输出，不提供此类官方托管分享。"
+        },
+        "local_workflow": {
+          "value": "yes",
+          "note": "本地捕获、编码；Linux 需要 X11 及相应图形依赖。"
+        }
+      },
+      "sources": [
+        "https://github.com/sassman/t-rec-rs",
+        "https://github.com/sassman/t-rec-rs/blob/v0.8.2/README.md",
+        "https://github.com/sassman/t-rec-rs/releases/tag/v0.8.2",
+        "https://github.com/sassman/t-rec-rs/releases",
+        "https://github.com/sassman/t-rec-rs/issues/27"
+      ],
+      "github_stars": 1263,
+      "latest_release": "v0.8.2",
+      "latest_release_date": "2025-12-20 06:34",
+      "latest_release_date_note": "GitHub 稳定版发布 2025-12-19T22:34:43Z，已转北京时间；预览版单独。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "termtosvg",
+      "name": "termtosvg",
+      "official_url": "https://github.com/nbedos/termtosvg",
+      "github_url": "https://github.com/nbedos/termtosvg",
+      "license": "BSD-3-Clause",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "BSD"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Unix 终端录制与独立 SVG 动画导出，历史项目。",
+      "price_summary": "本地 BSD-3-Clause 免费；不提供托管额度。",
+      "free_tier_limits": "2020-06-16 已归档只读，维护者明确不再维护；不应当作当前受支持或持续提供安全修复的工具。支持历史 asciicast 文件和自定义 SVG 模板，不保证兼容 asciicast v3 或新 Python。SVG 文件可能含原始文本，只使用可信模板并检查敏感信息。",
+      "prices": [
+        {
+          "plan": "本地全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地开源工具无需付费或使用额度；存储、渲染依赖及外部服务另计。"
+        }
+      ],
+      "features": {
+        "session_capture": {
+          "value": "yes",
+          "note": "记录 Unix 终端并渲染成 SVG。"
+        },
+        "editable_events": {
+          "value": "partial",
+          "note": "可保存和渲染历史 asciicast；没有现代图形编辑器。"
+        },
+        "scripted_replay": {
+          "value": "no",
+          "note": "记录和渲染而非重新执行动作脚本。"
+        },
+        "gif_export": {
+          "value": "no",
+          "note": "原生输出是 SVG，GIF 需外部转换。"
+        },
+        "video_export": {
+          "value": "no",
+          "note": "原生输出是 SVG，视频需外部转换。"
+        },
+        "svg_export": {
+          "value": "yes",
+          "note": "可独立 SVG 动画及自定义模板。"
+        },
+        "web_player": {
+          "value": "partial",
+          "note": "浏览器可播放 SVG，但非 asciinema 式可复制交互播放器。"
+        },
+        "online_sharing": {
+          "value": "no",
+          "note": "本地 SVG，可自行发布，不提供官方托管。"
+        },
+        "local_workflow": {
+          "value": "yes",
+          "note": "本地录制和 SVG 渲染。"
+        }
+      },
+      "sources": [
+        "https://github.com/nbedos/termtosvg",
+        "https://github.com/nbedos/termtosvg/releases/tag/1.1.0",
+        "https://pypi.org/project/termtosvg/1.1.0/"
+      ],
+      "github_stars": 9752,
+      "latest_release": "1.1.0",
+      "latest_release_date": "2020-01-19 04:13",
+      "latest_release_date_note": "GitHub 发布 2020-01-18T20:13:01Z，已转北京时间。",
+      "maintenance_status": "已归档",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": true
+    }
+  ]
+}
