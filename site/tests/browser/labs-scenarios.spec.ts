@@ -11,7 +11,8 @@ for(const [width,height] of [[390,844],[768,700],[1440,900],[1280,600]]) test(`l
  await page.setViewportSize({width,height});await page.goto('/');
  const root=page.locator('[data-scenario]');await expect(page.locator('h1')).toHaveCount(1);
  await expect(root.locator('[data-position=active]')).toHaveCount(1);
- await expect(root.locator('[data-next],[data-prev],[data-playback]')).toHaveCount(0);
+ await expect(root.locator('[data-next],[data-prev]')).toHaveCount(0);
+ await expect(root.getByRole('button', {name:'暂停轮播'})).toHaveCount(1);
  expect(await root.evaluate(el=>Math.round(el.getBoundingClientRect().height))).toBe(height);
  const controls=await root.locator('.scenario-controls').boundingBox();expect(controls!.y+controls!.height).toBeLessThanOrEqual(height);
  await expect(page.locator('.site-header')).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
@@ -435,4 +436,52 @@ for(const [width,height] of [[390,844],[390,667],[1440,900]]) test(`all six stor
  }
  await page.emulateMedia({reducedMotion:'reduce'});await selectScene(root,1);
  await page.screenshot({path:`../docs/design/previews/labs-home-story-${width}x${height}-reduced.png`});
+});
+
+test('explicit keyboard pause completes the liquid mask and freezes card and story clocks',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ const root=await clockPage(page);await selectScene(root,1);await page.clock.runFor(500);
+ await expect(root).toHaveAttribute('data-transitioning','true');
+ const button=root.locator('[data-pause-carousel]');
+ await expect(button).toHaveAccessibleName('暂停轮播');
+ await button.focus();await button.press('Space');
+ await expect(button).toBeFocused();await expect(button).toHaveAccessibleName('继续轮播');
+ await expect(root).toHaveAttribute('data-autoplay','paused');
+ await expect(root).toHaveAttribute('data-transitioning','false');
+ await expect(root.locator('[data-position=active] .scene-reveal')).toHaveCSS('clip-path','none');
+ expect(await root.locator('[data-position=outgoing]').count()).toBe(0);
+ const progress=await elapsed(root),still=await pose(root);
+ await page.clock.runFor(9000);expect(await elapsed(root)).toBe(progress);expect(await pose(root)).toEqual(still);
+ await page.locator('[data-lang=en]').click();await expect(button).toHaveAccessibleName('Resume carousel');
+ await selectScene(root,3);await expect(root).toHaveAttribute('data-transitioning','false');
+ await expect(root.locator('[data-position=active] .scene-reveal')).toHaveCSS('clip-path','none');
+ const manual=await pose(root),manualTime=await elapsed(root);
+ await page.clock.runFor(9000);expect(await pose(root)).toEqual(manual);expect(await elapsed(root)).toBe(manualTime);
+ await page.emulateMedia({reducedMotion:'reduce'});await expect(button).toBeDisabled();await expect(root).toHaveAttribute('data-user-paused','true');
+ await page.emulateMedia({reducedMotion:'no-preference'});await expect(button).toBeEnabled();await expect(button).toHaveAccessibleName('Resume carousel');
+ await expect(root).toHaveAttribute('data-autoplay','paused');expect(await elapsed(root)).toBe(manualTime);
+ await button.focus();await button.press('Enter');await expect(button).toHaveAccessibleName('Pause carousel');await expect(root).toHaveAttribute('data-autoplay','running');
+ expect(await elapsed(root)).toBeCloseTo(manualTime,2);
+ await page.clock.runFor(500);expect(await elapsed(root)).toBeGreaterThan(manualTime);expect(await pose(root)).not.toEqual(manual);
+});
+test.describe('deliberate touch pause and compact layout',()=>{
+ test.use({hasTouch:true,isMobile:true});
+ test('touch target and controls fit small screens in both languages',async({page})=>{
+  await page.setViewportSize({width:390,height:844});const root=await clockPage(page);
+  await selectScene(root,2);await page.clock.runFor(500);
+  const button=root.locator('[data-pause-carousel]');await button.tap({force:true});
+  await expect(root).toHaveAttribute('data-user-paused','true');await expect(root).toHaveAttribute('data-transitioning','false');
+  for(const width of [390,320]){
+   await page.setViewportSize({width,height:844});await page.clock.runFor(600);
+   for(const lang of ['zh-CN','en']){
+    await page.locator(`[data-lang="${lang}"]`).click({force:true});await page.clock.runFor(400);
+    const rects=await root.locator('.shuffle,.carousel-pause,.scene-dots').evaluateAll(els=>els.map(e=>{const b=e.getBoundingClientRect();return {left:b.left,right:b.right,width:b.width,height:b.height}}));
+    for(const r of rects){expect(r.left).toBeGreaterThanOrEqual(0);expect(r.right).toBeLessThanOrEqual(width+.5);}
+    expect(rects[0].right).toBeLessThanOrEqual(rects[1].left+.5);expect(rects[1].right).toBeLessThanOrEqual(rects[2].left+.5);
+    expect(rects[1].width).toBeGreaterThanOrEqual(44);expect(rects[1].height).toBeGreaterThanOrEqual(44);
+   }
+  }
+  const before=await elapsed(root);await button.tap({force:true});await expect(root).toHaveAttribute('data-user-paused','false');
+  await page.clock.runFor(600);expect(await elapsed(root)).toBeGreaterThan(before);
+ });
 });

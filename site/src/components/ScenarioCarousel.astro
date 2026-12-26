@@ -36,7 +36,7 @@ const scenes = [
   </div>
 </article>)}
 </div>
-<div class="scenario-controls"><button class="shuffle" type="button" data-shuffle><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1" fill="currentColor" stroke="none"/></svg><T zh="给我点灵感" en="Surprise me"/></button><div class="scene-dots">{scenes.map((s,i)=><button data-dot={i} aria-label={s.zh} data-i18n="aria-label" data-zh={s.zh} data-en={s.en} aria-pressed={i===0?'true':'false'}><span><i></i></span></button>)}</div></div><p id="scenario-help" class="scenario-help"><T zh="自动轮播 · 点击进度或左右键切换" en="Autoplay · Select a progress dot or use arrow keys"/></p><p class="scenario-status sr-only" aria-live="polite" aria-atomic="true"></p>
+<div class="scenario-controls"><button class="shuffle" type="button" data-shuffle><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1" fill="currentColor" stroke="none"/></svg><T zh="给我点灵感" en="Surprise me"/></button><button class="carousel-pause" type="button" data-pause-carousel aria-label="暂停轮播" title="暂停轮播" data-i18n="aria-label" data-zh="暂停轮播" data-en="Pause carousel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-pause-symbol d="M9 5v14m6-14v14"/><path data-resume-symbol d="M9 5l11 7-11 7Z"/></svg></button><div class="scene-dots">{scenes.map((s,i)=><button data-dot={i} aria-label={s.zh} data-i18n="aria-label" data-zh={s.zh} data-en={s.en} aria-pressed={i===0?'true':'false'}><span><i></i></span></button>)}</div></div><p id="scenario-help" class="scenario-help"><T zh="自动轮播 · 点击进度或左右键切换" en="Autoplay · Select a progress dot or use arrow keys"/></p><p class="scenario-status sr-only" aria-live="polite" aria-atomic="true"></p>
 </section>
 <script>
 const root = document.querySelector<HTMLElement>('[data-scenario]');
@@ -47,11 +47,12 @@ if (root) {
   const paths = Array.from(root.querySelectorAll<SVGPathElement>('[data-liquid-path]'));
   const rim = root.querySelector<SVGPathElement>('[data-liquid-rim]')!;
   const status = root.querySelector<HTMLElement>('.scenario-status')!;
+  const pauseButton = root.querySelector<HTMLButtonElement>('[data-pause-carousel]')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const delay = 6000, duration = 1250;
   let current = -1, frame = 0, elapsed = 0;
   let lastTime: number | null = null;
-  let inView = true, running = false, reducedMotion = reduced.matches;
+  let inView = true, running = false, reducedMotion = reduced.matches, userPaused = false;
   let cards: HTMLElement[] = [];
   let motionScale = root.clientWidth <= 800 ? .45 : 1;
   const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -176,6 +177,17 @@ if (root) {
     renderScene(); renderReveal();
     frame = requestAnimationFrame(tick);
   }
+  function syncPauseControl() {
+    const zh = reducedMotion ? '已按系统设置停止轮播' : userPaused ? '继续轮播' : '暂停轮播';
+    const en = reducedMotion ? 'Carousel paused by reduced motion' : userPaused ? 'Resume carousel' : 'Pause carousel';
+    pauseButton.dataset.zh = zh;
+    pauseButton.dataset.en = en;
+    const label = document.documentElement.lang === 'en' ? en : zh;
+    pauseButton.setAttribute('aria-label', label);
+    pauseButton.title = label;
+    pauseButton.disabled = reducedMotion;
+    root!.dataset.userPaused = String(userPaused);
+  }
   function syncPlayback() {
     if (current < 0) return;
     const now = performance.now();
@@ -185,12 +197,16 @@ if (root) {
       reducedMotion = reduced.matches;
       // A preference change establishes a fresh shared timeline on resume.
       // The static illustration is a completed, expressive story pose.
-      if (!reducedMotion) elapsed = 0;
+      if (!reducedMotion && !userPaused) elapsed = 0;
       settle();
     }
     root!.dataset.reducedMotion = String(reducedMotion);
+    // An intentional pause completes the liquid reveal without advancing the
+    // shared camera/story clock, so no partly clipped scene is left on screen.
+    if (userPaused) settle();
+    syncPauseControl();
     renderScene(); renderReveal();
-    running = inView && !document.hidden && !reducedMotion;
+    running = inView && !document.hidden && !reducedMotion && !userPaused;
     root!.dataset.autoplay = running ? 'running' : 'paused';
     if (running) { lastTime = now; frame = requestAnimationFrame(tick); }
   }
@@ -203,7 +219,10 @@ if (root) {
     if (next === current) return;
     const previous = current;
     if (previous >= 0 && slides[previous].contains(document.activeElement)) root!.focus({preventScroll: true});
-    stopFrame(); settle(); current = next; elapsed = 0;
+    stopFrame(); settle(); current = next;
+    // Manual navigation while paused uses a readable static pose on the same
+    // clock; resuming continues exactly from that sampled pose and progress.
+    elapsed = userPaused ? delay * .72 : 0;
     cards = ['.art-window', '.art-mini', '.floating-tag', '.art-label'].map(selector => slides[current].querySelector<HTMLElement>(selector)!);
     slides.forEach((slide, i) => {
       slide.dataset.position = i === current ? 'active' : i === previous ? 'outgoing' : 'hidden';
@@ -212,7 +231,7 @@ if (root) {
       dots[i].setAttribute('aria-pressed', String(i === current));
       fills[i].style.transform = 'scaleX(0)';
     });
-    if (!reducedMotion) {
+    if (!reducedMotion && !userPaused) {
       revealOf(slides[current]).style.clipPath = `url(#liquid-clip-${current})`;
       root!.dataset.transitioning = 'true';
       renderReveal();
@@ -220,6 +239,11 @@ if (root) {
     if (shouldAnnounce) announce();
     syncPlayback();
   }
+  pauseButton.addEventListener('click', () => {
+    if (reducedMotion) return;
+    userPaused = !userPaused;
+    syncPlayback();
+  });
   dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
   root.querySelector('[data-shuffle]')?.addEventListener('click', () => show(current + 1 + Math.floor(Math.random() * (slides.length - 1))));
   root.addEventListener('keydown', e => {
@@ -231,7 +255,7 @@ if (root) {
   // changes only refresh the announcement, never the animation deadline.
   document.addEventListener('visibilitychange', syncPlayback);
   reduced.addEventListener('change', syncPlayback);
-  new MutationObserver(() => { if (status.textContent) announce(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+  new MutationObserver(() => { if (status.textContent) announce(); syncPauseControl(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
   new IntersectionObserver(entries => { inView = entries[0].isIntersecting; syncPlayback(); }).observe(root);
   new ResizeObserver(() => {
     motionScale = root!.clientWidth <= 800 ? .45 : 1;
@@ -290,6 +314,15 @@ if (root) {
 .art-orbit{border-color:#15161518}.floating-tag,.art-label{background:#ffffffa0;color:#151615b3;border-color:#fff8}
 .scene-dots button>span{background:#15161588}.scene-dots button[aria-pressed=true]>span{background:#15161525}.scene-dots i{background:#151615}
 .scenario-help{color:#15161588}
+.scenario-controls{gap:8px}
+.carousel-pause{flex:none;display:grid;place-items:center;width:44px;height:44px;color:#151615b3;cursor:pointer;border-radius:50%}
+.carousel-pause:hover:not(:disabled){background:#15161510}
+.carousel-pause:disabled{opacity:.5;cursor:default}
+.carousel-pause [data-resume-symbol]{display:none}
+.scenario[data-user-paused=true] .carousel-pause:not(:disabled) [data-pause-symbol]{display:none}
+.scenario[data-user-paused=true] .carousel-pause:not(:disabled) [data-resume-symbol]{display:block}
+@media(max-width:480px){.scenario-controls{gap:4px}.shuffle{padding-inline:5px}}
+@media(max-width:360px){.scene-dots button{width:16px}.scene-dots button[aria-pressed=true]{width:64px}.scene-dots button[aria-pressed=true]>span{width:58px}.shuffle{gap:4px;padding-inline:3px}}
 .scenario-top a{color:#151615;border-bottom-color:rgba(21,22,21,.72)}
 .scenario :focus-visible{outline-color:#151615}
 

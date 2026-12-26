@@ -62,8 +62,8 @@ function browser({reducedMotion = false, width = 1440, initialScene = 0} = {}) {
     dot.setAttribute('data-zh', `场景 ${i}`); dot.setAttribute('data-en', `Scene ${i}`); return dot;
   });
   const paths = scenes.map((_, i) => new Element(`liquid path ${i}`));
-  const rim = new Element('liquid rim'), status = new Element('announcement'), shuffle = new Element('shuffle');
-  root.children.set('[data-liquid-rim]', rim); root.children.set('.scenario-status', status); root.children.set('[data-shuffle]', shuffle);
+  const rim = new Element('liquid rim'), status = new Element('announcement'), shuffle = new Element('shuffle'), pause = new Element('pause');
+  root.children.set('[data-liquid-rim]', rim); root.children.set('.scenario-status', status); root.children.set('[data-shuffle]', shuffle); root.children.set('[data-pause-carousel]', pause);
   root.querySelectorAll = selector => {
     const matches = {'[data-scene]': scenes, '[data-dot]': dots, '[data-liquid-path]': paths};
     assert.ok(selector in matches, `Unmodeled selector ${selector}`); return matches[selector];
@@ -85,7 +85,7 @@ function browser({reducedMotion = false, width = 1440, initialScene = 0} = {}) {
   }, {filename: 'ScenarioCarousel.astro script'});
   const activeIndex = () => scenes.findIndex(scene => scene.dataset.position === 'active');
   return {
-    root, document, scenes, dots, paths, rim, status, shuffle,
+    root, document, scenes, dots, paths, rim, status, shuffle, pause,
     get activeIndex() { return activeIndex(); },
     get active() { return scenes[activeIndex()]; },
     get progress() { return Number(root.dataset.cameraProgress); },
@@ -280,4 +280,37 @@ test('keyboard and surprise navigation preserve one active scene and one clock',
   page.root.dispatch('keydown', {key: 'ArrowLeft'}); assert.equal(page.activeIndex, 0);
   page.shuffle.dispatch('click'); assert.notEqual(page.activeIndex, 0);
   assert.equal(page.pendingFrames, 1); assertAccessibleSelection(page); page.runFor(2000); assertSharedClock(page);
+});
+
+test('deliberate pause settles a partially revealed slide and freezes the shared clock', () => {
+  const page=browser(); page.click(1); page.runFor(500);
+  assert.equal(page.root.dataset.transitioning,'true');
+  assert.equal(page.pause.getAttribute('aria-label'),'暂停轮播');
+  page.pause.dispatch('click');
+  assert.equal(page.root.dataset.userPaused,'true');
+  assert.equal(page.root.dataset.autoplay,'paused');
+  assert.equal(page.root.dataset.transitioning,'false');
+  assert.equal(page.active.querySelector('.scene-reveal').style.clipPath,'none');
+  assert.equal(page.rim.getAttribute('d'),'');
+  assert.equal(page.pendingFrames,0);
+  assert.equal(page.pause.getAttribute('aria-label'),'继续轮播');
+  const progress=page.progress, pose=cardPose(page), callbacks=page.frameCallbacks;
+  page.runFor(13000); assert.equal(page.activeIndex,1);assert.equal(page.progress,progress);assert.equal(cardPose(page),pose);assert.equal(page.frameCallbacks,callbacks);
+  page.visibility(true);page.visibility(false);page.intersection(false);page.intersection(true);
+  page.language('en');assert.equal(page.pause.getAttribute('aria-label'),'Resume carousel');
+  page.resize(390);assert.equal(page.pendingFrames,0);assert.equal(page.progress,progress);
+  page.click(3); assert.equal(page.activeIndex,3);assert.equal(page.progress,.72);assert.equal(page.root.dataset.transitioning,'false');assert.equal(page.active.querySelector('.scene-reveal').style.clipPath,'none');
+  const manual=cardPose(page);page.runFor(9000);assert.equal(cardPose(page),manual);assert.equal(page.progress,.72);
+  page.click(3);assert.equal(page.progress,.72);assert.equal(page.pendingFrames,0);
+  page.pause.dispatch('click');assert.equal(page.root.dataset.userPaused,'false');assert.equal(page.pause.getAttribute('aria-label'),'Pause carousel');assert.equal(page.progress,.72);assert.equal(page.pendingFrames,1);
+  page.runFor(600);assert.ok(page.progress>.72);assert.notEqual(cardPose(page),manual);assert.equal(page.activeIndex,3);assertSharedClock(page);
+  page.runFor(1200);assert.equal(page.activeIndex,4);assert.equal(page.pendingFrames,1);
+});
+test('explicit pause remains in place across reduced-motion and hidden state changes',()=>{
+ const page=browser();page.runFor(3000);page.pause.dispatch('click');const progress=page.progress;
+ page.reduced(true);assert.equal(page.pause.disabled,true);assert.match(page.pause.getAttribute('aria-label'),/系统/);
+ page.pause.dispatch('click');assert.equal(page.root.dataset.userPaused,'true');
+ page.visibility(true);page.reduced(false);assert.equal(page.pause.disabled,false);
+ page.visibility(false);page.runFor(8000);assert.equal(page.root.dataset.autoplay,'paused');assert.equal(page.progress,progress);
+ page.pause.dispatch('click');assert.equal(page.pendingFrames,1);assert.equal(page.progress,progress);page.runFor(500);assert.ok(page.progress>progress);
 });
