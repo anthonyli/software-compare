@@ -1,0 +1,467 @@
+{
+  "category_slug": "llm-evaluation-tools",
+  "category_name_zh": "LLM 应用评估与回归测试",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "本类比较 AI 应用上线前的可重复评估与回归测试，区别线上追踪。规则断言与模型裁判含义不同；评分模型不等于事实保证，建议保留独立测试集和人工复核。框架免费不代表模型、嵌入、GPU、托管或测试集免费。本地评估不等于无网络；仅在已授权的合成或测试环境调用工具，保护凭据、测试数据及日志。性能统计与并发负载测试分开。",
+  "features": [
+    {
+      "key": "custom_dataset",
+      "label": "自定义测试集"
+    },
+    {
+      "key": "deterministic",
+      "label": "确定性断言与规则评分"
+    },
+    {
+      "key": "model_judge",
+      "label": "模型裁判及自定义评分"
+    },
+    {
+      "key": "rag_metrics",
+      "label": "RAG 检索与回答指标"
+    },
+    {
+      "key": "agent_eval",
+      "label": "Agent 与工具调用评估"
+    },
+    {
+      "key": "regression_ci",
+      "label": "回归测试与 CI"
+    },
+    {
+      "key": "local_report",
+      "label": "本地报告与结果记录"
+    },
+    {
+      "key": "self_host",
+      "label": "本地/自建运行评估"
+    },
+    {
+      "key": "performance_metrics",
+      "label": "延迟、吞吐与性能指标"
+    }
+  ],
+  "products": [
+    {
+      "id": "promptfoo",
+      "name": "Promptfoo",
+      "official_url": "https://www.promptfoo.dev/",
+      "github_url": "https://github.com/promptfoo/promptfoo",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows",
+        "CLI / Node.js"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "本地优先的多模型 Prompt、RAG 与 Agent 回归，声明式配置和浏览器评估报告。",
+      "price_summary": "Community 核心评估免费，官网安全测试额度 10,000 probes/月；Enterprise 与专用 On-Premise 按询价，模型和资源另计。",
+      "free_tier_limits": "安全测试 probe 限额不等于一般质量评估次数，云与企业团队分享、权限及持续监测为独立服务。默认本地结果与直接模型提供商请求；托管生成/评分、分享、同步、账户及其他云功能可外发数据。配置和日志可能包含凭据；关闭遥测也可能每进程发一次退出确认，更新与账户另有请求控制。当前安装文档推荐 Node 24 LTS（22.22.2+、24.15.0+ 或 26+ 的支持条件），不要把当前安装指引当作旧版本验证。仅限授权测试，不执行不可信任务。",
+      "prices": [
+        {
+          "plan": "Community 免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "核心评估免费；安全测试 10,000 probes/月，模型供应商另计。"
+        },
+        {
+          "plan": "企业版定制报价",
+          "price": "定制报价",
+          "currency": null,
+          "period": null,
+          "note": "Enterprise / On-Premise 询价，另配资源。"
+        }
+      ],
+      "features": {
+        "custom_dataset": {
+          "value": "yes",
+          "note": "配置测试用例、模板和多个模型目标。"
+        },
+        "deterministic": {
+          "value": "yes",
+          "note": "规则、文本及自定义断言。"
+        },
+        "model_judge": {
+          "value": "yes",
+          "note": "支持模型评分及自定义评估；模型费用另计。"
+        },
+        "rag_metrics": {
+          "value": "yes",
+          "note": "官方 RAG 评估和事实性、相关性断言。"
+        },
+        "agent_eval": {
+          "value": "yes",
+          "note": "支持 Agent 应用评估，实际工具行为依目标集成而定。"
+        },
+        "regression_ci": {
+          "value": "yes",
+          "note": "命令行与 CI/CD 集成。"
+        },
+        "local_report": {
+          "value": "yes",
+          "note": "本地结果、浏览器查看，可选择分享。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "开源核心可本地运行；配置模型与云功能决定网络请求。"
+        },
+        "performance_metrics": {
+          "value": "partial",
+          "note": "评估可记录延迟和性能，不将其当作专业并发压测。"
+        }
+      },
+      "sources": [
+        "https://www.promptfoo.dev/docs/faq/",
+        "https://www.promptfoo.dev/pricing/",
+        "https://www.promptfoo.dev/docs/installation/",
+        "https://github.com/promptfoo/promptfoo",
+        "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0"
+      ],
+      "github_stars": 28900,
+      "latest_release": "0.128.0",
+      "latest_release_date": "2026-12-13 15:33",
+      "latest_release_date_note": "GitHub 发布 2026-12-13T07:33:50Z，已转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "deepeval",
+      "name": "DeepEval",
+      "official_url": "https://deepeval.com/",
+      "github_url": "https://github.com/confident-ai/deepeval",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "CLI / Python"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Python 测试式 LLM 评估框架，支持数据集、指标、组件与 Agent 轨迹回归。",
+      "price_summary": "本地 Apache-2.0 本体免费。另选 Confident AI 云平台：免费 2 席/1 项目，5 测试运行/周、1GB 观测/月；Starter 200 美元/组织/月，Team 2,000 美元/组织/月，Enterprise 询价。",
+      "free_tier_limits": "本地评估不需要 Confident AI 账号，上传轨迹或结果需相应账号。默认匿名遥测，DEEPEVAL_TELEMETRY_OPT_OUT=1 可关闭；模型裁判或自定义 LLM 可产生外部请求，保护测试集和日志。云免费额度用完后锁定额外运行、丢弃超额轨迹，入门无需信用卡；Starter 5GB 观测及 7,500 评估/月、5 项目，Team 75GB 及 75,000 评估/月、无限项目，两者不限席位。评估超额 1 美元/1,000，观测超额按留存计（每 GB 一个月 1 美元，再每月 0.10 美元）；具体留存以计算器为准。不是本地库额度；未使用云平台。精确 Python 发行包要求 >=3.9,<4.0，其他依赖另查。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地运行框架免费；模型 API、嵌入、计算、存储和测试数据许可另计。"
+        },
+        {
+          "plan": "Confident AI 免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "2 席、1 项目，5 次测试运行/周，1 GB 观测/月。"
+        },
+        {
+          "plan": "Confident AI Starter",
+          "price": "200",
+          "currency": "USD",
+          "period": "month",
+          "note": "每组织/月，7,500 评估及 5GB，超额另计。"
+        },
+        {
+          "plan": "Confident AI Team",
+          "price": "2000",
+          "currency": "USD",
+          "period": "month",
+          "note": "每组织/月，75,000 评估及 75GB，超额另计。"
+        }
+      ],
+      "features": {
+        "custom_dataset": {
+          "value": "yes",
+          "note": "测试用例与可复用 goldens 数据集。"
+        },
+        "deterministic": {
+          "value": "partial",
+          "note": "支持自定义指标与程序断言，内置语义指标可能需模型。"
+        },
+        "model_judge": {
+          "value": "yes",
+          "note": "内置模型裁判与自定义指标，模型选择可配置。"
+        },
+        "rag_metrics": {
+          "value": "yes",
+          "note": "支持 RAG 相关性、忠实度等指标。"
+        },
+        "agent_eval": {
+          "value": "yes",
+          "note": "组件级、工具调用及轨迹评估。"
+        },
+        "regression_ci": {
+          "value": "yes",
+          "note": "本地 evaluate/assert_test，Pytest 与 CLI 测试。"
+        },
+        "local_report": {
+          "value": "yes",
+          "note": "本地输出评估结果；云仪表盘另选。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "开源 Python 框架，账号仅为云上传所需。"
+        },
+        "performance_metrics": {
+          "value": "unknown",
+          "note": "本轮未核实稳定版本的完整延迟/吞吐测量能力。"
+        }
+      },
+      "sources": [
+        "https://deepeval.com/docs/introduction",
+        "https://deepeval.com/docs/faq",
+        "https://deepeval.com/docs/environment-variables",
+        "https://www.confident-ai.com/pricing",
+        "https://github.com/confident-ai/deepeval",
+        "https://github.com/confident-ai/deepeval/releases/tag/python-v4.2.4",
+        "https://github.com/confident-ai/deepeval/blob/python-v4.2.4/pyproject.toml"
+      ],
+      "github_stars": 20497,
+      "latest_release": "python-v4.2.4",
+      "latest_release_date": "2026-09-23 00:36",
+      "latest_release_date_note": "GitHub 发布 2026-09-22T16:36:00Z，已转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "ragas",
+      "name": "Ragas",
+      "official_url": "https://docs.ragas.io/en/stable/",
+      "github_url": "https://github.com/vibrantlabsai/ragas",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "CLI / Python"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "以 RAG、Agent 与生成回答为核心的可扩展评估指标和测试数据生成框架。",
+      "price_summary": "Apache-2.0 本地库免费，模型、嵌入 API 和算力按提供商或自建资源另计；商业服务报价未核实。",
+      "free_tier_limits": "上下文精度/召回、忠实度、语义相似和答案相关性等是不同指标；规则指标与依赖模型的指标不可混用为唯一真值。默认示例有模型 API 密钥，支持配置模型，不能假设离线。官方说明匿名遥测可用 RAGAS_DO_NOT_TRACK=true 退出，保护测试样本和嵌入数据。发行版 Python >=3.9，依赖各自限制；未实际运行模型。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地运行框架免费；模型 API、嵌入、计算、存储和测试数据许可另计。"
+        }
+      ],
+      "features": {
+        "custom_dataset": {
+          "value": "yes",
+          "note": "支持评估样本/数据集以及 RAG、Agent 测试集生成。"
+        },
+        "deterministic": {
+          "value": "yes",
+          "note": "Exact Match、字符串相似度、BLEU、ROUGE 等。"
+        },
+        "model_judge": {
+          "value": "yes",
+          "note": "模型裁判、Aspect Critic、自定义 rubric。"
+        },
+        "rag_metrics": {
+          "value": "yes",
+          "note": "上下文精度、召回、忠实度与回答相关性等。"
+        },
+        "agent_eval": {
+          "value": "yes",
+          "note": "工具调用准确率/F1、Agent 目标准确率。"
+        },
+        "regression_ci": {
+          "value": "partial",
+          "note": "Python 评估需自行接入 CI 并配置结果判定。"
+        },
+        "local_report": {
+          "value": "yes",
+          "note": "评估结果与实验数据；自建仪表盘不是默认云服务。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "可本地运行 Python 库及配置模型/嵌入。"
+        },
+        "performance_metrics": {
+          "value": "unknown",
+          "note": "本轮未核实专门延迟或并发压测功能。"
+        }
+      },
+      "sources": [
+        "https://docs.ragas.io/en/stable/",
+        "https://github.com/vibrantlabsai/ragas",
+        "https://github.com/vibrantlabsai/ragas/releases/tag/v0.4.4",
+        "https://github.com/vibrantlabsai/ragas/blob/v0.4.4/pyproject.toml",
+        "https://docs.ragas.io/en/stable/howtos/customizations/customize_models/"
+      ],
+      "github_stars": 16700,
+      "latest_release": "v0.4.4",
+      "latest_release_date": "2026-11-14 11:06",
+      "latest_release_date_note": "GitHub 发布 2026-11-14T03:06:20Z，已转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "inspect-ai",
+      "name": "Inspect AI",
+      "official_url": "https://inspect.aisi.org.uk/",
+      "github_url": "https://github.com/UKGovernmentBEIS/inspect_ai",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "CLI / Python"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "UK AISI 开源评估框架，任务、数据集、solver 和 scorer 组合，支持 Agent 工具及本地日志查看。",
+      "price_summary": "MIT 框架免费；模型提供商、隔离运行基础设施及测试数据许可独立，无已核实官方收费 SaaS。",
+      "free_tier_limits": "Inspect 可结合不同模型、评分器、Agent 和工具。工具可能执行真实代码或访问文件，隔离环境必须显式绑定与配置，不能视为所有任务自动安全，也不保证外部模型调用隔离。保护完整日志、轨迹、测试样本及密钥；可设置运行限制及局部工具审批，不运行不可信任务。具体 Windows/本地 GPU 支持取决于依赖，未在各硬件实测。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地运行框架免费；模型 API、嵌入、计算、存储和测试数据许可另计。"
+        }
+      ],
+      "features": {
+        "custom_dataset": {
+          "value": "yes",
+          "note": "任务与结构化 Dataset/Sample。"
+        },
+        "deterministic": {
+          "value": "yes",
+          "note": "标准评分器和自定义程序评分。"
+        },
+        "model_judge": {
+          "value": "yes",
+          "note": "模型 grading 和自定义 scorer。"
+        },
+        "rag_metrics": {
+          "value": "partial",
+          "note": "可自定义 RAG 任务和评分，未确认专用检索指标套件。"
+        },
+        "agent_eval": {
+          "value": "yes",
+          "note": "Agent、工具、轨迹和可选隔离环境。"
+        },
+        "regression_ci": {
+          "value": "yes",
+          "note": "CLI、eval sets、可配置评分流程；CI 自行接入。"
+        },
+        "local_report": {
+          "value": "yes",
+          "note": "本地日志和 Log Viewer。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "Python 本地运行，可配置本地或远程模型与隔离后端。"
+        },
+        "performance_metrics": {
+          "value": "partial",
+          "note": "可记录评估日志、用量和运行信息；不作为专门负载测试工具。"
+        }
+      },
+      "sources": [
+        "https://inspect.aisi.org.uk/",
+        "https://inspect.aisi.org.uk/sandboxing.html",
+        "https://inspect.aisi.org.uk/model-grading.html",
+        "https://inspect.aisi.org.uk/log-viewer.html",
+        "https://github.com/UKGovernmentBEIS/inspect_ai",
+        "https://github.com/UKGovernmentBEIS/inspect_ai/releases/tag/0.3.298"
+      ],
+      "github_stars": 3673,
+      "latest_release": "0.3.298",
+      "latest_release_date": "2026-12-16 21:53",
+      "latest_release_date_note": "GitHub 发布 2026-12-16T13:53:21Z，已转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "evalscope",
+      "name": "EvalScope",
+      "official_url": "https://evalscope.readthedocs.io/en/latest/",
+      "github_url": "https://github.com/modelscope/evalscope",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "CLI / Python"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "ModelScope 的模型与 Agent 评估框架，支持基准数据集、API/本地模型及性能负载测量。",
+      "price_summary": "开源 Apache-2.0 框架免费；模型推理、GPU、API、评估数据集与服务环境费用另计。",
+      "free_tier_limits": "规则和裁判模型评估不同；本地权重、远程 API 与负载测试会消耗不同资源。性能测试需仅对自己授权的服务执行，切勿对公共生产 API 压测；日志和样本可能含敏感信息，模型与裁判服务可能接收样本。RAGEval 主要比较嵌入、reranker 等检索模型，不等同 Ragas 的完整回答忠实度评估。当前安装文档要求 Python >=3.11，额外性能依赖/模型后端按平台和硬件核对；未实测 Mac 性能。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地运行框架免费；模型 API、嵌入、计算、存储和测试数据许可另计。"
+        }
+      ],
+      "features": {
+        "custom_dataset": {
+          "value": "yes",
+          "note": "内置基准和自定义数据集。"
+        },
+        "deterministic": {
+          "value": "yes",
+          "note": "规则评分以及标准基准评分。"
+        },
+        "model_judge": {
+          "value": "yes",
+          "note": "裁判模型和候选/基准答案比较。"
+        },
+        "rag_metrics": {
+          "value": "partial",
+          "note": "RAGEval 支持嵌入与重排评估，不保证完整 RAG 回答指标。"
+        },
+        "agent_eval": {
+          "value": "yes",
+          "note": "官方支持 Agent 评估；权限与任务环境另配。"
+        },
+        "regression_ci": {
+          "value": "partial",
+          "note": "CLI/Python 可用于自定义回归；专用 CI 门禁未核实。"
+        },
+        "local_report": {
+          "value": "yes",
+          "note": "评估结果和官方可视化。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "支持 API 或本地权重，兼容性与资源取决于后端。"
+        },
+        "performance_metrics": {
+          "value": "yes",
+          "note": "专门性能测试：请求成功率、TTFT、TPOT、吞吐。"
+        }
+      },
+      "sources": [
+        "https://evalscope.readthedocs.io/en/latest/",
+        "https://evalscope.readthedocs.io/en/latest/get_started/introduction.html",
+        "https://evalscope.readthedocs.io/en/latest/get_started/installation.html",
+        "https://evalscope.readthedocs.io/en/latest/get_started/parameters.html",
+        "https://github.com/modelscope/evalscope",
+        "https://github.com/modelscope/evalscope/releases/tag/v1.16.0"
+      ],
+      "github_stars": 3864,
+      "latest_release": "v1.16.0",
+      "latest_release_date": "2026-12-15 19:47",
+      "latest_release_date_note": "GitHub 发布 2026-12-15T11:47:21Z，已转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    }
+  ]
+}
