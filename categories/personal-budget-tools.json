@@ -1,0 +1,518 @@
+{
+  "category_slug": "personal-budget-tools",
+  "category_name_zh": "个人记账与预算管理",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "本类比较个人记账、家庭预算与流水管理，不是支付、汇款、投资交易或财务建议。信封预算与复式记账不同；文件导入不等于银行直连，银行数据服务可能另付费且受国家、银行和账户类型限制。单一账本原生多币种与仅换货币显示、多个独立预算不同。本地使用不等于全部数据自动加密，跨设备同步不等于可多人同时写入或替代独立备份。",
+  "features": [
+    {
+      "key": "budgeting",
+      "label": "预算与支出跟踪"
+    },
+    {
+      "key": "envelope",
+      "label": "信封式分配预算"
+    },
+    {
+      "key": "double_entry",
+      "label": "复式记账"
+    },
+    {
+      "key": "multi_currency",
+      "label": "同账本多币种"
+    },
+    {
+      "key": "bank_import",
+      "label": "银行流水自动获取"
+    },
+    {
+      "key": "file_import",
+      "label": "账单文件导入"
+    },
+    {
+      "key": "file_export",
+      "label": "数据导出与备份"
+    },
+    {
+      "key": "recurring",
+      "label": "定期记账与提醒"
+    },
+    {
+      "key": "reports",
+      "label": "财务统计与报表"
+    },
+    {
+      "key": "local_first",
+      "label": "本地无账户记账"
+    },
+    {
+      "key": "self_host",
+      "label": "可自建同步或服务"
+    }
+  ],
+  "products": [
+    {
+      "id": "actual-budget",
+      "name": "Actual Budget",
+      "official_url": "https://actualbudget.org/",
+      "github_url": "https://github.com/actualbudget/actual",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web / PWA"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "本地优先的信封式预算和流水记账，可选自建同步服务。",
+      "price_summary": "本体免费；自建资源及可选银行数据提供商独立计费。SimpleFIN Bridge 官网页面 $1.50/月或 $15/年、另税，最多 25 家机构及 25 个应用。",
+      "free_tier_limits": "设备同步与银行同步不同。银行同步需 actual-server、第三方账号/API 凭据，单向导入，默认关闭自动同步且仅打开 Actual 时运行，最短间隔 15 分钟。支持北美 SimpleFIN、欧洲 Enable Banking、GoCardless（不接受新账号）、新西兰 Akahu、巴西 Pluggy；其他费用和机构须分别核实，不承诺中国、日本银行。预算端到端加密可选，银行 token 存于服务端明文且不在加密范围。没有原生同账本多币种，规则模板为实验性替代；26.12.0 修复日元等无小数货币金额比例问题，官方说明旧输入需重核。iOS/Android 原生仍处测试，正式移动方式 PWA。",
+      "prices": [
+        {
+          "plan": "本地全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源本体无需订阅；托管、储存及外部数据服务另计。"
+        }
+      ],
+      "features": {
+        "budgeting": {
+          "value": "yes",
+          "note": "信封式与支出追踪预算。"
+        },
+        "envelope": {
+          "value": "yes",
+          "note": "分配已有资金到类别。"
+        },
+        "double_entry": {
+          "value": "no",
+          "note": "个人预算/流水模式，不是完整复式总账。"
+        },
+        "multi_currency": {
+          "value": "partial",
+          "note": "官方说明不支持原生多币种；实验性规则换算不等于原生。"
+        },
+        "bank_import": {
+          "value": "partial",
+          "note": "可选第三方单向同步，需服务端与自行核实地区/费用。"
+        },
+        "file_import": {
+          "value": "yes",
+          "note": "支持 QIF、OFX、QFX、CAMT.053、CSV。"
+        },
+        "file_export": {
+          "value": "yes",
+          "note": "可导出预算文件并备份，还原前分开保留副本。"
+        },
+        "recurring": {
+          "value": "yes",
+          "note": "支持 schedules。"
+        },
+        "reports": {
+          "value": "yes",
+          "note": "净值、现金流及自定义报告。"
+        },
+        "local_first": {
+          "value": "yes",
+          "note": "使用设备本地预算无需远程服务器；浏览器数据清理有丢失风险。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "actual-server 同步；可选预算端到端加密，不覆盖银行 token。"
+        }
+      },
+      "sources": [
+        "https://actualbudget.org/",
+        "https://actualbudget.org/docs/vision/",
+        "https://actualbudget.org/docs/install/",
+        "https://actualbudget.org/docs/advanced/bank-sync/",
+        "https://actualbudget.org/docs/contributing/leadership/architecture-decision-records/",
+        "https://actualbudget.org/docs/budgeting/multi-currency/",
+        "https://actualbudget.org/docs/getting-started/sync/",
+        "https://actualbudget.org/docs/backup-restore/backup/",
+        "https://actualbudget.org/docs/faq/",
+        "https://actualbudget.org/blog/release-26.12.0/",
+        "https://beta-bridge.simplefin.org/",
+        "https://github.com/actualbudget/actual/releases/tag/v26.12.0"
+      ],
+      "github_stars": 31068,
+      "latest_release": "v26.12.0",
+      "latest_release_date": "2026-12-02 01:24",
+      "latest_release_date_note": "GitHub 发布 2026-12-01T17:24:32Z，已转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "firefly-iii",
+      "name": "Firefly III",
+      "official_url": "https://firefly-iii.org/",
+      "github_url": "https://github.com/firefly-iii/firefly-iii",
+      "license": "AGPL-3.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Web（自建）"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "自建个人财务管理 Web 应用，支持复式流水、预算、规则、报表和 API。",
+      "price_summary": "本体与独立 Data Importer 开源免费；服务器和外部数据提供商可能收费。",
+      "free_tier_limits": "需要 Web 服务器或 Docker 和数据库，不是本地单文件原生 App。Data Importer 独立运行，不直接连接银行；可导入 CSV、CAMT.052/053 或接第三方数据提供商（部分收费），具体地区、机构和额度需要核实。支持外币金额与币种，但跨币种统一预算的自动汇总/规则仍有边界，不承诺自动折算全部预算。自建并不自动提供端到端加密，管理员应保护数据库、API token、备份及访问权限。",
+      "prices": [
+        {
+          "plan": "自建全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源本体免费，需用户自备服务器和维护资源；第三方数据服务另计。"
+        }
+      ],
+      "features": {
+        "budgeting": {
+          "value": "yes",
+          "note": "预算、类别和标签、交易规则。"
+        },
+        "envelope": {
+          "value": "partial",
+          "note": "预算限额和储蓄目标，不等同严格 YNAB 信封分配。"
+        },
+        "double_entry": {
+          "value": "yes",
+          "note": "官方明确复式记账系统。"
+        },
+        "multi_currency": {
+          "value": "partial",
+          "note": "支持外币金额、货币及账户，跨币种预算汇总不作全量保证。"
+        },
+        "bank_import": {
+          "value": "partial",
+          "note": "独立 Data Importer 接第三方，不直接连接银行，费用或地区不同。"
+        },
+        "file_import": {
+          "value": "yes",
+          "note": "Data Importer 支持 CSV、CAMT.052、CAMT.053。"
+        },
+        "file_export": {
+          "value": "yes",
+          "note": "支持 Web/CLI/API 数据导出；官方明确导出不等于备份，完整恢复需独立数据库、配置及相关卷备份。"
+        },
+        "recurring": {
+          "value": "yes",
+          "note": "定期交易。"
+        },
+        "reports": {
+          "value": "yes",
+          "note": "收入和支出报告。"
+        },
+        "local_first": {
+          "value": "partial",
+          "note": "本地机器可自建服务，但需要 Web 服务与登录，不是无账号桌面文件。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "自建 Docker/Web 应用，不依赖官方 SaaS。"
+        }
+      },
+      "sources": [
+        "https://github.com/firefly-iii/firefly-iii",
+        "https://github.com/firefly-iii/firefly-iii/blob/main/composer.json",
+        "https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.24",
+        "https://github.com/firefly-iii/data-importer",
+        "https://github.com/firefly-iii/data-importer/blob/main/readme.md",
+        "https://github.com/firefly-iii/docs/blob/main/docs/docs/references/data-importer/roles.md",
+        "https://github.com/firefly-iii/firefly-iii/issues/11225",
+        "https://github.com/firefly-iii/docs/blob/main/docs/docs/how-to/firefly-iii/advanced/backup.md",
+        "https://github.com/firefly-iii/docs/blob/main/docs/docs/explanation/more-information/security.md"
+      ],
+      "github_stars": 25586,
+      "latest_release": "v6.7.24",
+      "latest_release_date": "2026-12-25 22:06",
+      "latest_release_date_note": "GitHub 发布 2026-12-25T14:06:06Z，已转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "gnucash",
+      "name": "GnuCash",
+      "official_url": "https://www.gnucash.org/",
+      "github_url": "https://github.com/Gnucash/gnucash",
+      "license": "GPL-2.0-or-later（多数源码）",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "BSD",
+        "Solaris"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "桌面个人及小企业复式记账，支持多币种、账户对账及详细财务报表。",
+      "price_summary": "开源本体免费；可选银行服务费用和数据存储另计。",
+      "free_tier_limits": "5.18 是稳定 5.x 发行版；官网许可说明多数源码 GPLv2 或后续版本，其他组件各自许可。默认 XML 压缩而非加密，也可用 SQLite/PostgreSQL/MySQL，数据库后端不代表多人并发编辑。未内置账本密码加密，官方建议外部加密文件系统；AqBanking 设置可能明文保存账号和用户 ID，要保护备份与配置。OFX/HBCI 等地区性银行功能依赖银行、协议和配置；部分协议可发起真实银行指令，不把软件当作只读银行聚合工具。未验证中国、日本银行直连。",
+      "prices": [
+        {
+          "plan": "本地全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源本体无需订阅；托管、储存及外部数据服务另计。"
+        }
+      ],
+      "features": {
+        "budgeting": {
+          "value": "yes",
+          "note": "支持预算、账户和对账。"
+        },
+        "envelope": {
+          "value": "no",
+          "note": "复式账户预算，不是内置信封式流程。"
+        },
+        "double_entry": {
+          "value": "yes",
+          "note": "核心复式记账，资产负债及损益。"
+        },
+        "multi_currency": {
+          "value": "yes",
+          "note": "不同币种账户、跨货币交易，可需汇率。"
+        },
+        "bank_import": {
+          "value": "partial",
+          "note": "OFX、HBCI/AqBanking 地区/银行约束；不是统一实时聚合。"
+        },
+        "file_import": {
+          "value": "yes",
+          "note": "QIF、OFX 及其他受支持格式。"
+        },
+        "file_export": {
+          "value": "yes",
+          "note": "本地账本、备份和可用报表导出；需保护备份、数据与日志。"
+        },
+        "recurring": {
+          "value": "yes",
+          "note": "定期交易自动创建或提醒。"
+        },
+        "reports": {
+          "value": "yes",
+          "note": "资产负债、损益、收支等。"
+        },
+        "local_first": {
+          "value": "yes",
+          "note": "桌面离线本地账本无需订阅。"
+        },
+        "self_host": {
+          "value": "partial",
+          "note": "可选远端 SQL 存储，但不提供真正自建多人同步服务。"
+        }
+      },
+      "sources": [
+        "https://www.gnucash.org/",
+        "https://www.gnucash.org/features.phtml",
+        "https://github.com/Gnucash/gnucash/releases/tag/5.18",
+        "https://wiki.gnucash.org/wiki/License",
+        "https://wiki.gnucash.org/wiki/FAQ",
+        "https://wiki.gnucash.org/wiki/Datafile",
+        "https://wiki.gnucash.org/docs/C/gnucash-guide/basics-files1.html"
+      ],
+      "github_stars": 4468,
+      "latest_release": "5.18",
+      "latest_release_date": "2026-12-21 01:45",
+      "latest_release_date_note": "GitHub 发布 2026-12-20T17:45:56Z，已转北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "money-manager-ex",
+      "name": "Money Manager Ex",
+      "official_url": "https://moneymanagerex.org/",
+      "github_url": "https://github.com/moneymanagerex/moneymanagerex",
+      "license": "GPL-2.0（桌面）",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android（独立客户端）",
+        "iOS（独立客户端）"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "本地 SQLite 个人记账，多币种账户、预算、报表及移动端数据库协作方式。",
+      "price_summary": "桌面开源本体免费；Android 开源伴侣，iOS 官方大陆商店说明免费下载安装，其他地区及具体平台条件以商店为准。",
+      "free_tier_limits": "桌面 1.9.5 要求 macOS 12+，macOS 26 需 26.2+。官方大陆 iOS 商店说明免费下载安装、简中、iOS/iPadOS 17.6+，功能与桌面不同。普通 .mmb 是未加密 SQLite，.emb 为可选 AES 加密，密码丢失不可恢复。BYOC 文件同步不等于并发协作，建议顺序编辑与独立备份；PocketBase 是可选方案且客户端支持范围不同。不承诺所有银行直连或国内云存储可用性。桌面 GPLv2、Android GPLv3 和独立 iOS 客户端区分。",
+      "prices": [
+        {
+          "plan": "本地全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源本体无需订阅；托管、储存及外部数据服务另计。"
+        }
+      ],
+      "features": {
+        "budgeting": {
+          "value": "yes",
+          "note": "类别预算、现金流和记账。"
+        },
+        "envelope": {
+          "value": "no",
+          "note": "分类预算，不是内置信封预算分配工作流。"
+        },
+        "double_entry": {
+          "value": "no",
+          "note": "个人账户流水和转账记录，不是完整复式总账。"
+        },
+        "multi_currency": {
+          "value": "yes",
+          "note": "支持不同账户币种、基准币种与汇率；合计按基准币种。"
+        },
+        "bank_import": {
+          "value": "unknown",
+          "note": "未核实稳定版通用银行直连；文件导入不等于自动直连。"
+        },
+        "file_import": {
+          "value": "yes",
+          "note": "桌面 CSV/QIF 导入。"
+        },
+        "file_export": {
+          "value": "yes",
+          "note": "SQLite 账本、CSV/QIF/HTML 导出；移动端功能不同。"
+        },
+        "recurring": {
+          "value": "yes",
+          "note": "定期账单及存款提醒。"
+        },
+        "reports": {
+          "value": "yes",
+          "note": "消费、现金流、预算和自定义报告。"
+        },
+        "local_first": {
+          "value": "yes",
+          "note": "本地 .mmb 或可选加密 .emb；无需专有云账号。"
+        },
+        "self_host": {
+          "value": "partial",
+          "note": "BYOC 可选；1.9.5 桌面基础 PocketBase，Android 有同步，其他客户端须核实。"
+        }
+      },
+      "sources": [
+        "https://moneymanagerex.org/",
+        "https://github.com/moneymanagerex/moneymanagerex",
+        "https://github.com/moneymanagerex/moneymanagerex/releases/tag/v1.9.5",
+        "https://github.com/moneymanagerex/moneymanagerex/blob/master/docs/en_US/index.html",
+        "https://moneymanagerex.org/docs/features/usecloud/",
+        "https://moneymanagerex.org/blog/money-manager-ex-for-ios-in-mainland-china/",
+        "https://ios.moneymanagerex.org/",
+        "https://github.com/moneymanagerex/android-money-manager-ex"
+      ],
+      "github_stars": 2312,
+      "latest_release": "v1.9.5",
+      "latest_release_date": "2026-12-13 00:41",
+      "latest_release_date_note": "GitHub 桌面发布 2026-12-12T16:41:38Z，已转北京时间；移动版各自更新。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "ynab",
+      "name": "YNAB",
+      "official_url": "https://www.ynab.com/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "pricing_model": "订阅制",
+      "summary": "官方订阅制信封预算/支出规划，提供多端同步、共享订阅与银行导入。",
+      "price_summary": "官网年付 US$109/年；月付 US$14.99/月，未含适用税费；官网 34 天免费试用，无需绑卡。",
+      "free_tier_limits": "无持续免费档。官网直接注册 34 天不绑卡，未订阅不收费，第三方商店试用规则可能不同。符合条件的大学生可凭在读证明申请 365 天试用；订阅共享最多 6 人（本人加 5 人）。直连仅指定美加英欧银行，其他地区手动或文件输入（Web/iOS 支持文件导入，Android 不支持）。单一计划只能用一种货币，多币种需分计划；数据导出仅 Web CSV/TSV。官方直连只读，不能从 YNAB 划款；云端存储与第三方银行聚合不等于本地离线或 E2EE。部分已下载移动计划可离线打开，未下载需联网；应用界面英文。中国、日本银行直连未获官网支持证据。",
+      "prices": [
+        {
+          "plan": "官网年付",
+          "price": "109",
+          "currency": "USD",
+          "period": "year",
+          "note": "USD，按年一次扣费；适用税费另计。"
+        },
+        {
+          "plan": "官网月付",
+          "price": "14.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "USD，按月扣费；适用税费另计。"
+        }
+      ],
+      "features": {
+        "budgeting": {
+          "value": "yes",
+          "note": "按优先级分配现有钱并跟踪支出。"
+        },
+        "envelope": {
+          "value": "yes",
+          "note": "按类别分配资金，与复式会计不同。"
+        },
+        "double_entry": {
+          "value": "no",
+          "note": "家庭支出规划，不是复式总账。"
+        },
+        "multi_currency": {
+          "value": "no",
+          "note": "官方单个计划不能同时使用多种币种。"
+        },
+        "bank_import": {
+          "value": "partial",
+          "note": "订阅中包含指定地区和机构的只读导入，不支持所有地区。"
+        },
+        "file_import": {
+          "value": "partial",
+          "note": "Web/iOS 文件 CSV、QFX、OFX、QIF；Android 不支持文件导入。"
+        },
+        "file_export": {
+          "value": "partial",
+          "note": "Web CSV/TSV 导出；不是完整原样数据库备份。"
+        },
+        "recurring": {
+          "value": "yes",
+          "note": "计划定期交易。"
+        },
+        "reports": {
+          "value": "yes",
+          "note": "支出、净资产等反思报表，平台功能不同。"
+        },
+        "local_first": {
+          "value": "partial",
+          "note": "已下载移动计划可离线打开；账号与服务仍依赖云端。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "官方 SaaS，无自建服务器方案。"
+        }
+      },
+      "sources": [
+        "https://www.ynab.com/pricing",
+        "https://www.ynab.com/security",
+        "https://www.ynab.com/features",
+        "https://support.ynab.com/en_us/file-based-import-a-guide-Bkj4Sszyo",
+        "https://support.ynab.com/en_us/how-to-export-plan-data-Sy_CouWA9",
+        "https://support.ynab.com/en_us/navigating-multiple-plans-r1qeOvbC5",
+        "https://support.ynab.com/en_us/how-to-get-help-SygqcvtC5?mobile-help=true"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    }
+  ]
+}
