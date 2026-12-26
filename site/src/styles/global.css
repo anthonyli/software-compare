@@ -1286,6 +1286,7 @@ html[data-compare-view="cards"] [data-card-list] { display: flex; }
 .site-footer .brand, .site-footer .brand-mark, .site-footer a:hover { color: #fff; }
 .site-footer .brand-zh, .site-footer [data-github-freshness] { color: #bcc3b6; }
 .site-footer a:focus-visible { outline: 2px solid #d2edaa; outline-offset: 3px; }
+.footer-guides { --color-muted: #bcc3b6; --color-ink: #fff; }
 .footer-home { display: inline-flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; }
 .footer-home > span:last-child { color: #d2edaa; }
 .footer-support { display: inline-flex; align-items: center; min-height: 2rem; padding: .25rem .85rem; border: 1px solid #717b69; border-radius: var(--radius-pill); }

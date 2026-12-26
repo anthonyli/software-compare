@@ -3,6 +3,8 @@
 import "../styles/global.css";
 import { siteConfig, categoryGroups } from "../config";
 import SearchBox from "../components/SearchBox.astro";
+import GuideLink from "../components/GuideLink.astro";
+import { hubPath } from "../lib/guide-routes";
 import Logo from "../components/Logo.astro";
 import GitHubFreshness from "../components/GitHubFreshness.astro";
 import CategoryMenu from "../components/CategoryMenu.astro";
@@ -199,6 +201,11 @@ if (ungrouped.length) {
         <div class="flex flex-wrap items-center justify-between gap-4">
           <Logo size="footer" />
           <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {/^\/(?:p|c|workflows)\//.test(canonicalPath) && (
+              <span class="footer-guides">
+                <GuideLink path={hubPath} title={{ zh: "免费替代软件指南", en: "Guide to free alternatives" }} />
+              </span>
+            )}
             <a class="footer-home" href="https://sangmu.me/" rel="author">
               <T zh="Anthony Li 的个人主页" en="Anthony Li’s homepage" />
               <span>sangmu.me ↗</span>
