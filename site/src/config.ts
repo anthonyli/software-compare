@@ -22,7 +22,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "office",
     name: "办公效率",
-    slugs: ["word-processors", "spreadsheets", "business-intelligence", "presentation-tools", "collaborative-whiteboards", "mind-mapping-tools", "note-taking", "time-tracking-tools", "task-management-tools", "calendar-management-tools", "appointment-scheduling-tools", "crm-tools", "email-clients", "screenshot-tools", "quick-translation-ocr", "pdf-tools", "ebook-readers", "self-hosted-book-libraries", "document-archive-management", "launchers", "clipboard-managers", "input-source-switchers", "chinese-input-methods", "rss-readers", "menu-bar-calendars", "form-builders"],
+    slugs: ["word-processors", "spreadsheets", "personal-budget-tools", "business-intelligence", "presentation-tools", "collaborative-whiteboards", "mind-mapping-tools", "note-taking", "time-tracking-tools", "task-management-tools", "calendar-management-tools", "appointment-scheduling-tools", "crm-tools", "email-clients", "screenshot-tools", "quick-translation-ocr", "pdf-tools", "ebook-readers", "self-hosted-book-libraries", "document-archive-management", "launchers", "clipboard-managers", "input-source-switchers", "chinese-input-methods", "rss-readers", "menu-bar-calendars", "form-builders"],
   },
   {
     id: "media",
@@ -79,6 +79,7 @@ export const categoryMonograms: Record<string, string> = {
   "local-container-environments": "容",
   "pixel-art-editors": "像",
   "game-engines": "游",
+  "personal-budget-tools": "账",
   "terminal-recording-tools": "录",
   "shell-interpreters": "令",
   "agent-development-frameworks": "编",
@@ -266,6 +267,7 @@ export const categoryTints: Record<string, string> = {
   "local-container-environments": "#E5EFF5",
   "pixel-art-editors": "#F2EAF7",
   "game-engines": "#E9EEF3",
+  "personal-budget-tools": "#E8EFE8",
   "terminal-recording-tools": "#E7ECF2",
   "shell-interpreters": "#E8EDF1",
   "agent-development-frameworks": "#EAE8F5",
