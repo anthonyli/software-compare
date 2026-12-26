@@ -1,0 +1,590 @@
+{
+  "category_slug": "infrastructure-as-code",
+  "category_name_zh": "基础设施即代码（IaC）",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "本类比较以代码定义并管理基础设施的工具，不是主机安装配置或 Kubernetes 应用包管理。计划/预览可能读取真实云 API，应用、销毁和持续协调可能产生真实资源、费用或数据变更。仅在授权测试环境核验；本地 CLI 不等于离线或权限隔离。用户自管状态文件、云端控制平面状态和持续协调不同；状态、日志、备份与凭据都需保护。免费工具不包含云资源、计算或托管服务费用。",
+  "features": [
+    {
+      "key": "declarative",
+      "label": "声明式期望状态"
+    },
+    {
+      "key": "general_language",
+      "label": "通用编程语言定义"
+    },
+    {
+      "key": "multi_cloud",
+      "label": "多云与本地资源"
+    },
+    {
+      "key": "preview",
+      "label": "变更计划与差异预览"
+    },
+    {
+      "key": "state_backend",
+      "label": "用户管理的状态后端"
+    },
+    {
+      "key": "secret_encryption",
+      "label": "工具内状态/密钥加密"
+    },
+    {
+      "key": "reconcile",
+      "label": "持续自动协调"
+    },
+    {
+      "key": "reuse",
+      "label": "模块与资源组合"
+    },
+    {
+      "key": "policy",
+      "label": "策略检查与部署门禁"
+    },
+    {
+      "key": "local_core",
+      "label": "无需专有 SaaS 的核心工具"
+    }
+  ],
+  "products": [
+    {
+      "id": "terraform",
+      "name": "Terraform",
+      "official_url": "https://developer.hashicorp.com/terraform/",
+      "github_url": "https://github.com/hashicorp/terraform",
+      "license": "BUSL-1.1（源码可用）",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Terraform 声明式资源图、变更计划与状态管理，独立 CLI 和 HCP 团队托管服务。",
+      "price_summary": "现代 CLI BUSL-1.1 在许可范围内可免费使用；HCP Free 500 托管资源，Essentials 按资源小时计费，Standard/Premium 咨询销售。IBM 参考 PAYG 价格分别 0.00013、0.00064、0.00135 美元/资源小时，因地区、税费、合同而异。",
+      "free_tier_limits": "1.17.3 BUSL 非 OSI 开源，允许许可范围内生产使用；将 Terraform 嵌入竞争性服务或托管竞争性产品有限制；各发行版公开四年转 MPL 2.0，旧 MPL 版本不等同新版。HCP 500 托管资源是云免费档，不是 CLI 限额；付费按峰值资源数/小时计算、部分小时进整小时、按月结算，欧洲组织计划另议。资源实际云费另计。状态及计划文件可能含密码/token，本地默认明文；标敏感不等于加密，远端后端可配置加密，HCP 状态自动加密。plan 可能访问真实供应商；apply 可变更。",
+      "prices": [
+        {
+          "plan": "本地 CLI",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "限 BUSL 许可授予用途，非开源。"
+        },
+        {
+          "plan": "HCP Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "最多 500 托管资源，服务与真实云费不同。"
+        },
+        {
+          "plan": "HCP Essentials",
+          "price": "按量计费",
+          "currency": null,
+          "period": null,
+          "note": "IBM 参考 $0.00013/资源小时；各地区和税费另计。"
+        }
+      ],
+      "features": {
+        "declarative": {
+          "value": "yes",
+          "note": "HCL 声明资源及依赖关系。"
+        },
+        "general_language": {
+          "value": "partial",
+          "note": "HCL 是专用语言，通用语言 SDK/生成方案需区分。"
+        },
+        "multi_cloud": {
+          "value": "yes",
+          "note": "供应商插件管理多云和本地资源。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "计划与审核；可能访问真实 API。"
+        },
+        "state_backend": {
+          "value": "yes",
+          "note": "本地或可配置远端状态后端。"
+        },
+        "secret_encryption": {
+          "value": "partial",
+          "note": "本地状态明文，远端后端或 HCP 加密；非本地文件整体加密。"
+        },
+        "reconcile": {
+          "value": "no",
+          "note": "主要 plan/apply 触发，不是持续协调控制平面。"
+        },
+        "reuse": {
+          "value": "yes",
+          "note": "模块和供应商生态。"
+        },
+        "policy": {
+          "value": "partial",
+          "note": "原生校验/测试、HCP 高级策略分套餐。"
+        },
+        "local_core": {
+          "value": "yes",
+          "note": "独立 CLI，使用许可与供应商条件仍适用。"
+        }
+      },
+      "sources": [
+        "https://developer.hashicorp.com/terraform/intro",
+        "https://developer.hashicorp.com/terraform/cloud-docs/overview",
+        "https://developer.hashicorp.com/terraform/language/manage-sensitive-data",
+        "https://www.ibm.com/products/hashicorp/pricing",
+        "https://www.hashicorp.com/en/license-faq",
+        "https://github.com/hashicorp/terraform/blob/v1.17.3/LICENSE",
+        "https://releases.hashicorp.com/terraform/",
+        "https://github.com/hashicorp/terraform/releases/tag/v1.17.3"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.17.3",
+      "latest_release_date": "2026-12-02",
+      "latest_release_date_note": "官方发行页标注 2026-12-02 日期，未核实时分与时区。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "opentofu",
+      "name": "OpenTofu",
+      "official_url": "https://opentofu.org/docs/",
+      "github_url": "https://github.com/opentofu/opentofu",
+      "license": "MPL-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Terraform 衍生的开源声明式 IaC，支持独立 CLI、模块、状态和可选状态/计划加密。",
+      "price_summary": "MPL-2.0 本体免费；远程状态、计算及供应商费用独立，没有 HCP 资源额度约束。",
+      "free_tier_limits": "迁移需匹配 Terraform/OpenTofu 版本、供应商、后端与锁文件；不保证所有功能和状态都双向兼容。支持可选本地或远端状态、计划文件静态加密；失去密钥不可读，保护密钥及独立备份，不防止数据损坏/旧状态回放或当前操作者读取。启用前验证恢复路径。plan 可能访问真实 API，apply/destroy 有真实副作用。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地工具本身免费；云资源、计算、存储及第三方服务独立。"
+        }
+      ],
+      "features": {
+        "declarative": {
+          "value": "yes",
+          "note": "声明式 HCL。"
+        },
+        "general_language": {
+          "value": "partial",
+          "note": "专用 HCL；其他代码生成工作流单独配置。"
+        },
+        "multi_cloud": {
+          "value": "yes",
+          "note": "多种供应商，云、本地或 SaaS 资源。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "计划与审核。"
+        },
+        "state_backend": {
+          "value": "yes",
+          "note": "本地或远端状态后端。"
+        },
+        "secret_encryption": {
+          "value": "yes",
+          "note": "可选状态及计划文件静态加密，需密钥管理。"
+        },
+        "reconcile": {
+          "value": "no",
+          "note": "独立 CLI 按流程应用，不自动持续协调。"
+        },
+        "reuse": {
+          "value": "yes",
+          "note": "可复用模块和供应商。"
+        },
+        "policy": {
+          "value": "partial",
+          "note": "配置验证、测试及外部政策工具可接入。"
+        },
+        "local_core": {
+          "value": "yes",
+          "note": "开源独立 CLI。"
+        }
+      },
+      "sources": [
+        "https://opentofu.org/docs/",
+        "https://opentofu.org/docs/language/state/encryption/",
+        "https://opentofu.org/docs/intro/migration/",
+        "https://github.com/opentofu/opentofu",
+        "https://github.com/opentofu/opentofu/blob/v1.13.13/LICENSE",
+        "https://github.com/opentofu/opentofu/releases/tag/v1.13.13"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.13.13",
+      "latest_release_date": "2026-12-22",
+      "latest_release_date_note": "官方发行页标注 2026-12-22 日期，未核实时分与时区。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "pulumi",
+      "name": "Pulumi",
+      "official_url": "https://www.pulumi.com/",
+      "github_url": "https://github.com/pulumi/pulumi",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "多语言定义云基础设施，提供预览、状态后端、组件和可选 Cloud 团队服务。",
+      "price_summary": "Apache-2.0 CLI/SDK 免费，可自管状态。Cloud Free 一席、500 工作流分钟/月；Essentials 40 美元/月含 40 Credits，Pro 400 美元/月含 400 Credits，超额按用量及合同计。",
+      "free_tier_limits": "Free 无需绑卡，单人，无限项目/栈/环境与更新历史，基本 ESC 与一条 Delivery pipeline；14 天团队试用后选免费或付费。Essentials/Pro 每月预付费分别含 40/400 Credits（1 Credit=1 美元），页面另标 up to 500/2000 托管资源；实际按资源小时、工作流、ESC 等分别计量，不能仅按这个资源数推断整月包费。官方资源小时参考 $0.00025、Pro 起 $0.0005；部分小时整算，组件和栈也计数，未用积分期末失效，超额月末结算；Pro/Enterprise 有年度协议。支持自管状态及密钥加密被标记 secret 的值，不等于整个状态无敏感信息。2026 年新增 HCL 与 Terraform 状态后端等支持，需区分特定 CLI/Cloud 功能。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地工具本身免费；云资源、计算、存储及第三方服务独立。"
+        },
+        {
+          "plan": "Pulumi Cloud Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "1 用户、500 工作流分钟/月、基本 ESC、1 条 Delivery pipeline。"
+        },
+        {
+          "plan": "Pulumi Cloud Essentials",
+          "price": "40",
+          "currency": "USD",
+          "period": "month",
+          "note": "40 Credits/月，资源与其他使用按量，超额另计。"
+        },
+        {
+          "plan": "Pulumi Cloud Pro",
+          "price": "400",
+          "currency": "USD",
+          "period": "month",
+          "note": "400 Credits/月，资源与其他使用按量，超额另计。"
+        }
+      ],
+      "features": {
+        "declarative": {
+          "value": "yes",
+          "note": "定义资源目标状态与依赖。"
+        },
+        "general_language": {
+          "value": "yes",
+          "note": "TypeScript、Python、Go、.NET、Java 等，亦有 YAML/HCL。"
+        },
+        "multi_cloud": {
+          "value": "yes",
+          "note": "多个云供应商、Kubernetes 和本地资源。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "预览与更新分开，但运行程序可包含真实逻辑。"
+        },
+        "state_backend": {
+          "value": "yes",
+          "note": "DIY 后端或 Pulumi Cloud；部分功能仅 Cloud。"
+        },
+        "secret_encryption": {
+          "value": "yes",
+          "note": "标记 secret 值加密，自带或用户密钥，其他状态属性可能明文。"
+        },
+        "reconcile": {
+          "value": "partial",
+          "note": "CLI 更新触发；云持续监测/自动化需相应配置与套餐。"
+        },
+        "reuse": {
+          "value": "yes",
+          "note": "组件、包和可复用模块。"
+        },
+        "policy": {
+          "value": "partial",
+          "note": "本地政策与 Cloud 集中治理功能按范围及套餐区分。"
+        },
+        "local_core": {
+          "value": "yes",
+          "note": "CLI/SDK 可自管后端，无专有 SaaS 强依赖。"
+        }
+      },
+      "sources": [
+        "https://www.pulumi.com/pricing/",
+        "https://www.pulumi.com/docs/install/versions/",
+        "https://www.pulumi.com/docs/iac/concepts/state-and-backends/",
+        "https://www.pulumi.com/docs/iac/concepts/secrets/",
+        "https://www.pulumi.com/releases/terraform-state-backend-modules-hcl/",
+        "https://github.com/pulumi/pulumi/blob/v3.283.0/LICENSE",
+        "https://github.com/pulumi/pulumi/releases/tag/v3.283.0"
+      ],
+      "github_stars": null,
+      "latest_release": "v3.283.0",
+      "latest_release_date": "2026-12-22",
+      "latest_release_date_note": "官方发行页标注 2026-12-22 日期，未核实时分与时区。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "crossplane",
+      "name": "Crossplane",
+      "official_url": "https://docs.crossplane.io/latest/",
+      "github_url": "https://github.com/crossplane/crossplane",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Kubernetes（自建）"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "在 Kubernetes 中构建基础设施控制平面，通过资源组合与 provider 持续协调期望状态。",
+      "price_summary": "Apache-2.0 核心免费，Kubernetes、云供应商和可选商业平台独立计费；商业平台报价未核实。",
+      "free_tier_limits": "Crossplane 持续协调实际外部资源，K8s 对象/控制平面不同于本地 Terraform 状态文件。组合与函数可用 YAML/KCL/Python/Go 等（具体 provider/function 另核）；观察与管理策略、删除策略由 provider 支持情况和资源配置决定。不可将 Observe 理解为所有 provider 的强制只读隔离。API 权限、凭据、K8s Secret、备份及删除行为必须明确配置；未执行集群或云资源更改。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地工具本身免费；云资源、计算、存储及第三方服务独立。"
+        }
+      ],
+      "features": {
+        "declarative": {
+          "value": "yes",
+          "note": "通过 Kubernetes API 定义期望状态。"
+        },
+        "general_language": {
+          "value": "partial",
+          "note": "组合函数可用通用语言，核心资源 API 仍声明式。"
+        },
+        "multi_cloud": {
+          "value": "yes",
+          "note": "多供应商 managed resources 和云原生资源。"
+        },
+        "preview": {
+          "value": "partial",
+          "note": "可测试组合输出，不是全云变更 plan/apply。"
+        },
+        "state_backend": {
+          "value": "partial",
+          "note": "K8s API/控制平面保存对象状态，不使用独立 IaC 状态文件。"
+        },
+        "secret_encryption": {
+          "value": "partial",
+          "note": "K8s Secret 与后端加密配置，非普适默认整体加密。"
+        },
+        "reconcile": {
+          "value": "yes",
+          "note": "持续协调期望状态及外部资源。"
+        },
+        "reuse": {
+          "value": "yes",
+          "note": "Composition、Function 及自定义资源 API。"
+        },
+        "policy": {
+          "value": "partial",
+          "note": "可接 Kubernetes 策略与 provider 管理策略，支持范围各自不同。"
+        },
+        "local_core": {
+          "value": "yes",
+          "note": "自建 Kubernetes 控制平面，不要求专有 SaaS。"
+        }
+      },
+      "sources": [
+        "https://docs.crossplane.io/latest/whats-crossplane/",
+        "https://docs.crossplane.io/latest/guides/import-existing-resources/",
+        "https://docs.crossplane.io/latest/learn/release-cycle/",
+        "https://github.com/crossplane/crossplane",
+        "https://github.com/crossplane/crossplane/blob/v2.5.0/LICENSE",
+        "https://github.com/crossplane/crossplane/releases/tag/v2.5.0"
+      ],
+      "github_stars": null,
+      "latest_release": "v2.5.0",
+      "latest_release_date": "2026-11-24",
+      "latest_release_date_note": "官方发行页标注 2026-11-24 日期，未核实时分与时区。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "aws-cdk",
+      "name": "AWS CDK",
+      "official_url": "https://docs.aws.amazon.com/cdk/v2/guide/home.html",
+      "github_url": "https://github.com/aws/aws-cdk",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "使用通用编程语言定义 AWS 构件与栈，生成并通过 CloudFormation 部署。",
+      "price_summary": "AWS CDK 本体没有额外收费，实际 AWS 资源及相关服务依正常定价和配额计费。",
+      "free_tier_limits": "AWS CDK v2 构件库支持 TypeScript/JavaScript、Python、Java、C#/.NET、Go；CLI/Toolkit 发行独立，所列为构件库版本。生成 CloudFormation 模板不同于真正部署；diff、查找上下文或构建资产可能需要凭据、网络、容器及服务。状态由 AWS CloudFormation 管理而非独立本地状态文件；敏感值不要写进模板、日志和构建产物。不是 CDK for Terraform 或多云抽象层，不承诺本地模拟替代真实服务。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地工具本身免费；云资源、计算、存储及第三方服务独立。"
+        }
+      ],
+      "features": {
+        "declarative": {
+          "value": "yes",
+          "note": "代码生成声明式 CloudFormation 模板。"
+        },
+        "general_language": {
+          "value": "yes",
+          "note": "支持 TypeScript/JS、Python、Java、C#/.NET、Go。"
+        },
+        "multi_cloud": {
+          "value": "no",
+          "note": "AWS CloudFormation 目标为 AWS，不是跨云供应商。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "synth/diff 与部署分开，预览条件取决于环境。"
+        },
+        "state_backend": {
+          "value": "no",
+          "note": "CloudFormation 托管资源状态，不使用自管 IaC 状态后端。"
+        },
+        "secret_encryption": {
+          "value": "partial",
+          "note": "通过 AWS 密钥及参数服务配置敏感值；非本地状态加密。"
+        },
+        "reconcile": {
+          "value": "no",
+          "note": "通过 stack 部署触发，非持续协调控制平面。"
+        },
+        "reuse": {
+          "value": "yes",
+          "note": "Constructs、Stacks 和 Apps。"
+        },
+        "policy": {
+          "value": "partial",
+          "note": "可用 assertions/验证与组织策略另行接入。"
+        },
+        "local_core": {
+          "value": "partial",
+          "note": "本地库/CLI 免费，真实部署依赖 AWS CloudFormation 服务。"
+        }
+      },
+      "sources": [
+        "https://docs.aws.amazon.com/cdk/v2/guide/home.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/best-practices-cdk-typescript-iac/faq.html",
+        "https://github.com/aws/aws-cdk",
+        "https://github.com/aws/aws-cdk/blob/v2.279.0/LICENSE",
+        "https://github.com/aws/aws-cdk/releases/tag/v2.279.0"
+      ],
+      "github_stars": null,
+      "latest_release": "v2.279.0",
+      "latest_release_date": "2026-12-11",
+      "latest_release_date_note": "官方构件库发行页标注 2026-12-11；CLI 独立版本，时区及时分未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "azure-bicep",
+      "name": "Azure Bicep",
+      "official_url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview",
+      "github_url": "https://github.com/Azure/bicep",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Azure 原生声明式资源定义 DSL，编译为 ARM 模板，支持模块及变更预览。",
+      "price_summary": "MIT Bicep 本体免费；Azure 实际资源与服务按各云产品计费，无统一免费资源额度承诺。",
+      "free_tier_limits": "ARM 管理资源状态，Bicep 不要求用户维护独立状态文件。what-if 读取真实 Azure 资源并需要与部署相同的 Azure 权限；成功或空差异不证明部署安全，部分嵌套 templateLink 无法显示。本地 snapshots 可比较规范化 JSON，不查询实时资源；部署与销毁/分离可能有真实影响。CLI、VS Code 插件、Azure CLI 内置版本可不同；敏感参数用 secure/Key Vault 等官方方法，避免通过日志与输出暴露。AWS/GCP 不属 ARM 原生部署目标。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地工具本身免费；云资源、计算、存储及第三方服务独立。"
+        }
+      ],
+      "features": {
+        "declarative": {
+          "value": "yes",
+          "note": "专用声明式 Bicep，编译 ARM JSON。"
+        },
+        "general_language": {
+          "value": "no",
+          "note": "Bicep 是专用 DSL，不是通用编程语言 SDK。"
+        },
+        "multi_cloud": {
+          "value": "no",
+          "note": "Azure ARM 目标，无通用 AWS/GCP 多云供应商模型。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "what-if 预览，需云权限并有盲区；本地快照比较另区分。"
+        },
+        "state_backend": {
+          "value": "no",
+          "note": "ARM 管理资源，不需要用户自管状态文件。"
+        },
+        "secret_encryption": {
+          "value": "partial",
+          "note": "安全参数与 Key Vault，非独立本地状态加密。"
+        },
+        "reconcile": {
+          "value": "no",
+          "note": "ARM 部署/部署栈触发，非通用持续协调控制平面。"
+        },
+        "reuse": {
+          "value": "yes",
+          "note": "可复用模块。"
+        },
+        "policy": {
+          "value": "partial",
+          "note": "linter、what-if 与 Azure 策略/流水线门禁组合。"
+        },
+        "local_core": {
+          "value": "partial",
+          "note": "本地编译/快照免费，真实部署依赖 ARM。"
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview",
+        "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deploy-what-if",
+        "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/install",
+        "https://github.com/Azure/bicep",
+        "https://github.com/Azure/bicep/blob/v0.50.24/LICENSE",
+        "https://github.com/Azure/bicep/releases/tag/v0.50.24"
+      ],
+      "github_stars": null,
+      "latest_release": "v0.50.24",
+      "latest_release_date": "2026-12-15",
+      "latest_release_date_note": "官方发行页标注 2026-12-15 日期，未核实时分与时区。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    }
+  ]
+}
