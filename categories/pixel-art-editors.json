@@ -1,0 +1,481 @@
+{
+  "category_slug": "pixel-art-editors",
+  "category_name_zh": "像素画与精灵图编辑器",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "像素画编辑器用于精灵、逐帧动画及游戏素材。精灵图导出不等于图块地图编辑，平铺预览不等于真正的 Tilemap 图层。免费试用不等于可保存文件；源码可自行编译不等于开源，付费商店与免费源码渠道分开。未实测文件往返、设备性能或全部离线行为。",
+  "features": [
+    {
+      "key": "layers_frames",
+      "label": "图层与逐帧动画"
+    },
+    {
+      "key": "onion_skin",
+      "label": "洋葱皮"
+    },
+    {
+      "key": "palette",
+      "label": "调色板"
+    },
+    {
+      "key": "sprite_sheet",
+      "label": "精灵图导出"
+    },
+    {
+      "key": "gif_export",
+      "label": "GIF 动画导出"
+    },
+    {
+      "key": "tilemap",
+      "label": "图块地图编辑"
+    },
+    {
+      "key": "cli",
+      "label": "命令行批处理"
+    }
+  ],
+  "products": [
+    {
+      "id": "aseprite",
+      "name": "Aseprite",
+      "official_url": "https://aseprite.org/",
+      "github_url": "https://github.com/aseprite/aseprite",
+      "license": "Aseprite EULA (source-available)",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "一次性付费",
+      "summary": "面向游戏精灵、逐帧动画和图块的专业像素画编辑器。",
+      "price_summary": "官方 1.x 完整版最低 US$19.99 一次性购买，含更新至 v1.9；源码可自行编译，但不得向第三方再分发。",
+      "free_tier_limits": "试用版不能保存文件，不算完整免费版。可自行编译并制作商业素材，但不可向第三方分发新 EULA 下的编译版；公司每名开发者需一份商业购买许可。个人可在自己的多台电脑使用购买版。官方包有 Windows、macOS、Ubuntu；1.x 更新至 v1.9。未验证各地区购买渠道税费。",
+      "prices": [
+        {
+          "plan": "官方完整版",
+          "price": "19.99",
+          "currency": "USD",
+          "period": "once",
+          "note": "美元起，官方 1.x 购买价。"
+        },
+        {
+          "plan": "自行编译",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "需自行构建，不允许再分发。"
+        }
+      ],
+      "features": {
+        "layers_frames": {
+          "value": "yes",
+          "note": "帧标签、多图层与时间线。"
+        },
+        "onion_skin": {
+          "value": "yes",
+          "note": "相邻帧辅助。"
+        },
+        "palette": {
+          "value": "yes",
+          "note": "支持色板及索引颜色。"
+        },
+        "sprite_sheet": {
+          "value": "yes",
+          "note": "PNG 及 JSON 元数据。"
+        },
+        "gif_export": {
+          "value": "yes",
+          "note": "GIF 动画。"
+        },
+        "tilemap": {
+          "value": "yes",
+          "note": "1.3 起真正的 Tilemap 图层。"
+        },
+        "cli": {
+          "value": "yes",
+          "note": "CLI 可批处理并导出图块和精灵图。"
+        }
+      },
+      "sources": [
+        "https://aseprite.org/",
+        "https://aseprite.org/faq/",
+        "https://aseprite.org/trial",
+        "https://blog2.aseprite.org/new-source-code-license/",
+        "https://aseprite.org/docs/tilemap/",
+        "https://aseprite.org/docs/cli/",
+        "https://aseprite.org/docs/files",
+        "https://github.com/aseprite/aseprite/releases/tag/v1.3.18.7"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.3.18.7",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub Latest 标签，准确时间由同步补齐。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "libresprite",
+      "name": "LibreSprite",
+      "official_url": "https://libresprite.github.io/",
+      "github_url": "https://github.com/LibreSprite/LibreSprite",
+      "license": "GPL-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "来自 Aseprite 最后 GPLv2 提交的独立免费像素画与动画编辑器。",
+      "price_summary": "免费开源；GPL-2.0 的软件再分发应遵守许可。",
+      "free_tier_limits": "不是最新版 Aseprite 的免费完整复制，两者独立演进。v1.3 支持桌面和 Android 下载；源码、脚本与第三方资源的许可证分别核对。新版 Aseprite .ase 图层组在 LibreSprite v1.3 导入时会扁平化，不能承诺无损往返；保留源文件。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费获取核心编辑器。"
+        }
+      ],
+      "features": {
+        "layers_frames": {
+          "value": "yes",
+          "note": "多层多帧和实时预览。"
+        },
+        "onion_skin": {
+          "value": "yes",
+          "note": "相邻帧辅助。"
+        },
+        "palette": {
+          "value": "yes",
+          "note": "内置及自定义色板。"
+        },
+        "sprite_sheet": {
+          "value": "yes",
+          "note": "CLI 支持精灵图与 JSON 元数据。"
+        },
+        "gif_export": {
+          "value": "yes",
+          "note": "逐帧动画与 GIF 导出。"
+        },
+        "tilemap": {
+          "value": "partial",
+          "note": "有 Tiled Mode 图案重复预览，未核实原生 Tilemap 图层。"
+        },
+        "cli": {
+          "value": "yes",
+          "note": "命令行选项及脚本接口。"
+        }
+      },
+      "sources": [
+        "https://libresprite.github.io/",
+        "https://github.com/LibreSprite/LibreSprite",
+        "https://github.com/LibreSprite/LibreSprite/blob/master/LICENSE.txt",
+        "https://github.com/LibreSprite/LibreSprite/releases/tag/v1.3",
+        "https://github.com/LibreSprite/LibreSprite/blob/master/src/app/app_options.cpp",
+        "https://github.com/LibreSprite/LibreSprite/blob/master/SCRIPTING.md"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.3",
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "piskel",
+      "name": "Piskel",
+      "official_url": "https://www.piskelapp.com/",
+      "github_url": "https://github.com/piskelapp/piskel",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "浏览器里的轻量免费精灵与像素动画编辑器，也有独立离线桌面包。",
+      "price_summary": "网页及离线应用免费；网页含广告，没有付费去广告版。",
+      "free_tier_limits": "官方条款说明浏览器内处理、不要求注册或上传作品。官网建议使用网页获得最新功能；桌面下载仍为 v0.14.0，非 GitHub 最新 v0.15.0，桌面测试有限且无新离线版交付日期。小精灵为主，大动画可能受性能和内存限制；保存项目防止丢失。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费获取核心编辑器。"
+        }
+      ],
+      "features": {
+        "layers_frames": {
+          "value": "yes",
+          "note": "帧、图层及实时预览。"
+        },
+        "onion_skin": {
+          "value": "yes",
+          "note": "前后帧半透明显示。"
+        },
+        "palette": {
+          "value": "yes",
+          "note": "颜色板导入与编辑。"
+        },
+        "sprite_sheet": {
+          "value": "yes",
+          "note": "PNG 精灵图、ZIP 等。"
+        },
+        "gif_export": {
+          "value": "yes",
+          "note": "可导出 GIF。"
+        },
+        "tilemap": {
+          "value": "partial",
+          "note": "有平铺/网格设置，未核实原生 Tilemap 图层。"
+        },
+        "cli": {
+          "value": "unknown",
+          "note": "未核实面向终端用户的独立 CLI。"
+        }
+      },
+      "sources": [
+        "https://www.piskelapp.com/",
+        "https://www.piskelapp.com/download/",
+        "https://www.piskelapp.com/terms/",
+        "https://www.piskelapp.com/faq/",
+        "https://github.com/piskelapp/piskel",
+        "https://github.com/piskelapp/piskel/releases/tag/v0.15.0",
+        "https://github.com/piskelapp/piskel/blob/master/docs/specs/preview.md",
+        "https://github.com/piskelapp/piskel/blob/master/docs/specs/colors-and-palettes.md",
+        "https://github.com/piskelapp/piskel/blob/master/docs/specs/README.md"
+      ],
+      "github_stars": null,
+      "latest_release": "v0.15.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub 最新标签不代表离线下载版本；时间由同步补齐。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "graphicsgale",
+      "name": "GraphicsGale",
+      "official_url": "https://graphicsgale.com/us/",
+      "github_url": null,
+      "license": "Proprietary freeware",
+      "open_source": false,
+      "platforms": [
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "传统 Windows 像素画、图标、帧动画和精灵图编辑器。",
+      "price_summary": "安装版和便携版均免费，官方允许个人及商用。",
+      "free_tier_limits": "2017 年起成为免费软件，不是开源。官方 2.11.03 下载，系统需求列 Windows Vista/7/8/10，未核实 Windows 11 原生兼容。官方 FAQ 明确作品版权一般归创作者，第三方素材另核。便携版把配置保存在安装文件夹，不等同于跨系统版本。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费获取核心编辑器。"
+        }
+      ],
+      "features": {
+        "layers_frames": {
+          "value": "yes",
+          "note": "多图层、帧和实时预览。"
+        },
+        "onion_skin": {
+          "value": "yes",
+          "note": "前后帧参考。"
+        },
+        "palette": {
+          "value": "yes",
+          "note": "色板载入保存及批量统一颜色。"
+        },
+        "sprite_sheet": {
+          "value": "yes",
+          "note": "多帧合成或单图输出。"
+        },
+        "gif_export": {
+          "value": "yes",
+          "note": "GIF 动画及优化。"
+        },
+        "tilemap": {
+          "value": "unknown",
+          "note": "未核实原生 Tilemap 图层。"
+        },
+        "cli": {
+          "value": "unknown",
+          "note": "有图形界面批量转换，独立 CLI 未核实。"
+        }
+      },
+      "sources": [
+        "https://graphicsgale.com/us/",
+        "https://graphicsgale.com/us/download.html",
+        "https://www.graphicsgale.com/us/spec.html",
+        "https://www.graphicsgale.com/us/faq.html"
+      ],
+      "github_stars": null,
+      "latest_release": "2.11.03",
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "unknown",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "pixaki",
+      "name": "Pixaki",
+      "official_url": "https://pixaki.com/",
+      "github_url": null,
+      "license": "Proprietary",
+      "open_source": false,
+      "platforms": [
+        "iPadOS"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "适配 Apple Pencil 的 iPad 像素画与逐帧动画工作室。",
+      "price_summary": "Intro 永久免费、无广告；Pro 美国 App Store 一次性 US$20.00（本地价格另核）。",
+      "free_tier_limits": "Intro 限 3 个绘画图层加 1 个参考图层、8 帧、160×160 像素画布，基础导入导出。Pro 无图层/参考/帧数限制、画布最多 2MP，提供 Aseprite/PSD 高级格式；Aseprite 格式要求 iPadOS 13+。App Store 4.6 需 iPadOS 12+，Apple Pencil 手势依设备支持。美区单独付费应用，不假设其他地区价格或跨 Mac/iPhone 支持。",
+      "prices": [
+        {
+          "plan": "Intro（免费）",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "3+1 图层、8 帧、160×160。"
+        },
+        {
+          "plan": "Pro（美国 App Store）",
+          "price": "20.00",
+          "currency": "USD",
+          "period": "once",
+          "note": "美国 App Store 单次购买。"
+        }
+      ],
+      "features": {
+        "layers_frames": {
+          "value": "partial",
+          "note": "Intro 有 3+1 图层、8 帧；Pro 不限。"
+        },
+        "onion_skin": {
+          "value": "yes",
+          "note": "官网描述洋葱皮；高级选项按版本。"
+        },
+        "palette": {
+          "value": "yes",
+          "note": "项目色板和多种选色方式。"
+        },
+        "sprite_sheet": {
+          "value": "partial",
+          "note": "完整编辑器支持精灵图，Intro 具体导出范围未逐项确认。"
+        },
+        "gif_export": {
+          "value": "partial",
+          "note": "完整编辑器支持 GIF/APNG，Intro 具体格式未逐项确认。"
+        },
+        "tilemap": {
+          "value": "unknown",
+          "note": "未核实原生 Tilemap 图层。"
+        },
+        "cli": {
+          "value": "unknown",
+          "note": "未核实独立命令行接口。"
+        }
+      },
+      "sources": [
+        "https://pixaki.com/",
+        "https://pixaki.com/user-guide/export/",
+        "https://apps.apple.com/us/app/pixaki-4-pro/id1447665380"
+      ],
+      "github_stars": null,
+      "latest_release": "4.6",
+      "latest_release_date": "2025-02-25",
+      "latest_release_date_note": null,
+      "maintenance_status": "unknown",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "pixelorama",
+      "name": "Pixelorama",
+      "official_url": "https://www.pixelorama.org/",
+      "github_url": "https://github.com/Orama-Interactive/Pixelorama",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web",
+        "Android"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Godot 构建的开源精灵、图块和逐帧像素动画编辑器。",
+      "price_summary": "MIT 许可；itch.io 可免费获取、自定支持金额，其他商店另核。",
+      "free_tier_limits": "v1.2.5 基于 Godot 4.8，新增触摸设置和按标签/层的 CLI 导出。Android 仍为实验性，主要面向平板；不把触摸改进视为正式移动版。v1.2.4 起新 PXO 不可被旧版本打开，升级前保留源文件。扩展和商业素材另核；未保证 PSD 无损往返或全部联网行为。",
+      "prices": [
+        {
+          "plan": "自由支持",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "itch.io 可免费获取。"
+        }
+      ],
+      "features": {
+        "layers_frames": {
+          "value": "yes",
+          "note": "多层帧时间线、帧标签。"
+        },
+        "onion_skin": {
+          "value": "yes",
+          "note": "洋葱皮及动画预览。"
+        },
+        "palette": {
+          "value": "yes",
+          "note": "调色板及索引颜色。"
+        },
+        "sprite_sheet": {
+          "value": "yes",
+          "note": "官方列精灵图导出。"
+        },
+        "gif_export": {
+          "value": "yes",
+          "note": "官方列 GIF/APNG。"
+        },
+        "tilemap": {
+          "value": "yes",
+          "note": "1.1 起支持 Tilemap 图层。"
+        },
+        "cli": {
+          "value": "yes",
+          "note": "v1.2.5 加入按标签和图层参数。"
+        }
+      },
+      "sources": [
+        "https://github.com/Orama-Interactive/Pixelorama",
+        "https://github.com/Orama-Interactive/Pixelorama/blob/master/LICENSE",
+        "https://orama-interactive.itch.io/pixelorama",
+        "https://orama-interactive.itch.io/pixelorama/purchase",
+        "https://github.com/Orama-Interactive/Pixelorama/releases/tag/v1.2.4",
+        "https://github.com/Orama-Interactive/Pixelorama/releases/tag/v1.2.5",
+        "https://orama-interactive.itch.io/pixelorama/devlog/913933/pixelorama-v11-is-out",
+        "https://orama-interactive.itch.io/pixelorama/devlog/1128716/pixelorama-v117-is-out-with-an-experimental-android-version"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.2.5",
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
