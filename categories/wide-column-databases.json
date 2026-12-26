@@ -1,0 +1,535 @@
+{
+  "category_slug": "wide-column-databases",
+  "category_name_zh": "宽列数据库",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "宽列数据库按分区键或行键规划查询；不是列式分析仓库。CQL 和 HBase 客户端是不同接口，协议兼容不保证所有命令和一致性一致。原子条件写入不等于跨行 ACID。托管服务的免费量、复制、容量和备份按具体计划计费。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "免费自建"
+    },
+    {
+      "key": "cql",
+      "label": "CQL 兼容"
+    },
+    {
+      "key": "hbase_api",
+      "label": "HBase 客户端 API"
+    },
+    {
+      "key": "conditional_write",
+      "label": "原子条件写入"
+    },
+    {
+      "key": "replication",
+      "label": "跨节点或区域复制"
+    },
+    {
+      "key": "sharding",
+      "label": "水平分区扩展"
+    },
+    {
+      "key": "secondary_index",
+      "label": "二级索引"
+    },
+    {
+      "key": "ttl",
+      "label": "数据自动过期"
+    }
+  ],
+  "products": [
+    {
+      "id": "apache-cassandra",
+      "name": "Apache Cassandra",
+      "official_url": "https://cassandra.apache.org/",
+      "github_url": "https://github.com/apache/cassandra",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "开源分布式宽列数据库，适合按分区键建模、高吞吐写入及多数据中心复制。",
+      "price_summary": "Apache-2.0 免费自建；机器、运维和外部托管另计。",
+      "free_tier_limits": "官方 GA 5.0.9（2026-08-07）；仍提供 4.1.12 与 4.0.21。CQL 使用分区键、聚簇列和可调读写一致性；LWT 支持条件变更，不等同任意跨分区 ACID。5.0 的 SAI 支持二级及向量索引，但不是通用全文搜索引擎。生产集群需容量规划、复制、修复和备份。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件和运维另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 免费。"
+        },
+        "cql": {
+          "value": "yes",
+          "note": "原生 CQL。"
+        },
+        "hbase_api": {
+          "value": "no",
+          "note": "不是 HBase wire API。"
+        },
+        "conditional_write": {
+          "value": "yes",
+          "note": "LWT 条件写入。"
+        },
+        "replication": {
+          "value": "yes",
+          "note": "多个副本和数据中心；一致性需配置。"
+        },
+        "sharding": {
+          "value": "yes",
+          "note": "按 token 分布分区。"
+        },
+        "secondary_index": {
+          "value": "yes",
+          "note": "5.0 SAI；向量索引不是通用全文搜索。"
+        },
+        "ttl": {
+          "value": "yes",
+          "note": "CQL TTL。"
+        }
+      },
+      "sources": [
+        "https://cassandra.apache.org/_/download.html",
+        "https://cassandra.apache.org/doc/stable/cassandra/developing/cql/indexing/sai/sai-concepts.html",
+        "https://cassandra.apache.org/doc/stable/cassandra/developing/cql/indexing/sai/sai-faq.html",
+        "https://cassandra.apache.org/doc/stable/cassandra/vector-search/concepts.html",
+        "https://cassandra.apache.org/doc/stable/cassandra/architecture/dynamo.html",
+        "https://cassandra.apache.org/doc/stable/cassandra/developing/cql/dml.html",
+        "https://github.com/apache/cassandra"
+      ],
+      "github_stars": null,
+      "latest_release": "5.0.9",
+      "latest_release_date": "2026-08-07",
+      "latest_release_date_note": "官方 GA 5.0 下载版本。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26",
+      "release_source": "catalog"
+    },
+    {
+      "id": "scylladb",
+      "name": "ScyllaDB",
+      "official_url": "https://www.scylladb.com/",
+      "github_url": "https://github.com/scylladb/scylladb",
+      "license": "ScyllaDB Source Available License (current)",
+      "open_source": false,
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Self-hosted",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "与 Cassandra CQL 兼容的高吞吐数据库，按 CPU 核心调度，支持 tablets 与多节点复制。",
+      "price_summary": "当前 Enterprise 自建免费额度为组织合计 50 vCPU 且 10 TB 磁盘容量；超出需商业许可。",
+      "free_tier_limits": "2026.4.2 是 2026-12-16 发布的生产补丁，旧 AGPL 6.2.x 是最后一个旧开源系列；从 2025.1 起当前发行是源码可见许可，不标开源。全部服务器/集群组织总计 50 vCPU 和 10 TB 磁盘容量（不是实际数据量）；容器按暴露资源计算，测试、CI 同样受限，临时超出也需许可。免费层含完整 Enterprise 功能，托管 X Cloud 另行计费。LWT、索引、全文与向量能力需按版本和配置核实；不把实验性 strongly consistent tables 当通用跨分区事务。",
+      "prices": [
+        {
+          "plan": "免费层",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "全组织 50 vCPU 和 10 TB 磁盘容量，同时满足。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业许可及托管按具体方案。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "partial",
+          "note": "当前源码可见许可，组织资源上限。"
+        },
+        "cql": {
+          "value": "yes",
+          "note": "兼容 CQL；不承诺所有 Cassandra 语义。"
+        },
+        "hbase_api": {
+          "value": "no",
+          "note": "非 HBase API。"
+        },
+        "conditional_write": {
+          "value": "yes",
+          "note": "LWT。"
+        },
+        "replication": {
+          "value": "yes",
+          "note": "多节点、多数据中心。"
+        },
+        "sharding": {
+          "value": "yes",
+          "note": "tablets/vnodes。"
+        },
+        "secondary_index": {
+          "value": "yes",
+          "note": "二级索引；版本特性另核。"
+        },
+        "ttl": {
+          "value": "yes",
+          "note": "TTL。"
+        }
+      },
+      "sources": [
+        "https://www.scylladb.com/source-available-faq/",
+        "https://www.scylladb.com/product/",
+        "https://www.scylladb.com/2026/09/08/scylladb-2026-3/",
+        "https://forum.scylladb.com/t/release-scylladb-2026-4/12829",
+        "https://forum.scylladb.com/t/release-scylladb-2026-4-2/12858",
+        "https://docs.scylladb.com/stable/versioning/version-support.html",
+        "https://docs.scylladb.com/manual/stable/features/",
+        "https://docs.scylladb.com/stable/getting-started/os-support.html"
+      ],
+      "github_stars": null,
+      "latest_release": "2026.4.2",
+      "latest_release_date": "2026-12-16",
+      "latest_release_date_note": "官方论坛生产补丁。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26",
+      "release_source": "catalog"
+    },
+    {
+      "id": "apache-hbase",
+      "name": "Apache HBase",
+      "official_url": "https://hbase.apache.org/",
+      "github_url": "https://github.com/apache/hbase",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "JVM",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "面向 Hadoop 生态的分布式稀疏宽列表，按有序行键访问；适合大型随机读写数据集。",
+      "price_summary": "Apache-2.0 免费自建；HDFS、ZooKeeper 及运维资源另计。",
+      "free_tier_limits": "官网最高版本 3.0.0（2026-08-05）；2.6.7 与 2.5.16 于 2026-10-01 发布，下载页将 2.5.16 标为 stable release。生产通常依赖 HDFS、ZooKeeper 和 RegionServer；独立运行使用本地文件仅用于开发。行内操作原子，跨行操作不保证原子，扫描不提供快照隔离。自动 region 切分、WAL 异步跨集群复制；基础 API 不内置通用二级索引，Phoenix 等额外层另计。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件和运维另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0。"
+        },
+        "cql": {
+          "value": "no",
+          "note": "Java、REST、Thrift，不是 CQL。"
+        },
+        "hbase_api": {
+          "value": "yes",
+          "note": "原生 HBase Java API。"
+        },
+        "conditional_write": {
+          "value": "yes",
+          "note": "行内 check/mutate；非跨行。"
+        },
+        "replication": {
+          "value": "yes",
+          "note": "HDFS 冗余及 WAL 跨集群复制。"
+        },
+        "sharding": {
+          "value": "yes",
+          "note": "按 row key 自动 region 切分。"
+        },
+        "secondary_index": {
+          "value": "partial",
+          "note": "依赖额外索引层；基础 API 按行键。"
+        },
+        "ttl": {
+          "value": "yes",
+          "note": "column family TTL。"
+        }
+      },
+      "sources": [
+        "https://hbase.apache.org/downloads/",
+        "https://hbase.apache.org/acid-semantics/",
+        "https://hbase.apache.org/docs/architecture/overview/",
+        "https://hbase.apache.org/docs/configuration/hbase-run-models/",
+        "https://hbase.apache.org/docs/operational-management/cluster-replication/",
+        "https://hbase.apache.org/book.html",
+        "https://github.com/apache/hbase"
+      ],
+      "github_stars": null,
+      "latest_release": "3.0.0",
+      "latest_release_date": "2026-08-05",
+      "latest_release_date_note": "最高正式下载版本；稳定维护分支另见说明。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26",
+      "release_source": "catalog"
+    },
+    {
+      "id": "google-cloud-bigtable",
+      "name": "Google Cloud Bigtable",
+      "official_url": "https://cloud.google.com/bigtable",
+      "github_url": null,
+      "license": "Proprietary managed service",
+      "open_source": false,
+      "platforms": [
+        "Cloud",
+        "Web",
+        "SDK"
+      ],
+      "pricing_model": "免费试用",
+      "summary": "Google Cloud 托管宽列数据库，面向海量时序、遥测、特征和低延迟键范围查询。",
+      "price_summary": "免费试用 10 天；启用 Billing 延至 90 天，1 SSD 节点/500 GB；非永久免费。",
+      "free_tier_limits": "Google 账号可直接创建 10 天试用，无需 Billing；扩展 90 天需启用项目计费，新客户需信用卡或其他付款方式验证。每项目只能创建一次试用，即使删除也不能再领。试用单 SSD 节点、最多 500 GB，无扩缩、复制、生产 SLA，不应承载生产。结束后 30 天保留但不服务，未升级即删除；付费计算节点、存储、备份、网络和跨区复制另计。HBase Java 客户端有兼容适配；GoogleSQL 查询不是关系型联接仓库。原子 read-modify-write/check-and-mutate 需配置单集群路由，不同集群冲突写可能丢失更新；二级索引通过异步 continuous materialized view，额外成本。",
+      "prices": [
+        {
+          "plan": "免费试用",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "10 天；Billing 启用后 90 天；500 GB/1 SSD 节点。"
+        },
+        {
+          "plan": "按量计费",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "依区域、配置、容量及实际用量计费。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "no",
+          "note": "仅托管。"
+        },
+        "cql": {
+          "value": "no",
+          "note": "非 CQL。"
+        },
+        "hbase_api": {
+          "value": "partial",
+          "note": "HBase Java 兼容适配，不保证全部命令。"
+        },
+        "conditional_write": {
+          "value": "yes",
+          "note": "单行条件写；需单集群路由。"
+        },
+        "replication": {
+          "value": "paid",
+          "note": "付费多集群复制；试用无。"
+        },
+        "sharding": {
+          "value": "paid",
+          "note": "付费自动分区与节点扩缩；试用单节点。"
+        },
+        "secondary_index": {
+          "value": "partial",
+          "note": "异步 continuous materialized view，额外成本。"
+        },
+        "ttl": {
+          "value": "partial",
+          "note": "列族 GC policy 异步清理；读取需过滤过期数据。"
+        }
+      },
+      "sources": [
+        "https://docs.cloud.google.com/bigtable/docs/free-trial-instance",
+        "https://docs.cloud.google.com/bigtable/docs/create-free-trial-instance",
+        "https://docs.cloud.google.com/bigtable/docs/overview",
+        "https://docs.cloud.google.com/bigtable/docs/tables-and-views",
+        "https://docs.cloud.google.com/bigtable/docs/routing",
+        "https://docs.cloud.google.com/bigtable/docs/replication-overview",
+        "https://docs.cloud.google.com/bigtable/docs/asynchronous-secondary-index",
+        "https://docs.cloud.google.com/bigtable/docs/hbase-differences",
+        "https://docs.cloud.google.com/bigtable/docs/garbage-collection",
+        "https://cloud.google.com/bigtable/pricing"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "amazon-keyspaces",
+      "name": "Amazon Keyspaces",
+      "official_url": "https://aws.amazon.com/keyspaces/",
+      "github_url": null,
+      "license": "Proprietary managed service",
+      "open_source": false,
+      "platforms": [
+        "Cloud",
+        "Web",
+        "SDK"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "AWS 托管 Cassandra 兼容宽列服务，自动处理基础设施和容量，可选按需或预置吞吐。",
+      "price_summary": "首个资源起前 3 个月每月 3000 万按需 RRU、3000 万按需 WRU、1 GB；之后按量。",
+      "free_tier_limits": "免费量每 payer account 一份，起始为首个 Keyspaces 资源创建月份。需 AWS 账户；具体账户付款条件依注册规则。按需读取计量 4 KB（LOCAL_QUORUM；LOCAL_ONE 一半单位），写入 1 KB；预置吞吐、额外存储、备份、跨区、TTL 删除单位和流读取另计。默认同一区域三可用区复制，可加多区域 active-active。支持 CQL 3.11 常用数据面，不透出原生控制面；不支持 CREATE INDEX；LWT 支持条件写，条件失败仍消耗写容量。",
+      "prices": [
+        {
+          "plan": "免费层",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "前 3 个月每月 3000 万 RRU/WRU（分别）和 1 GB。"
+        },
+        {
+          "plan": "按量计费",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "依区域、配置、容量及实际用量计费。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "no",
+          "note": "AWS 托管。"
+        },
+        "cql": {
+          "value": "partial",
+          "note": "CQL 3.11 数据面；命令差异。"
+        },
+        "hbase_api": {
+          "value": "no",
+          "note": "非 HBase API。"
+        },
+        "conditional_write": {
+          "value": "yes",
+          "note": "LWT；条件失败也计费。"
+        },
+        "replication": {
+          "value": "yes",
+          "note": "默认三区复制；可选多区域另计。"
+        },
+        "sharding": {
+          "value": "yes",
+          "note": "服务自动管理容量和分区。"
+        },
+        "secondary_index": {
+          "value": "no",
+          "note": "CREATE INDEX 不支持。"
+        },
+        "ttl": {
+          "value": "yes",
+          "note": "支持 TTL；计量有差异。"
+        }
+      },
+      "sources": [
+        "https://aws.amazon.com/keyspaces/pricing/",
+        "https://docs.aws.amazon.com/keyspaces/latest/devguide/cassandra-apis.html",
+        "https://docs.aws.amazon.com/keyspaces/latest/devguide/functional-differences.html",
+        "https://docs.aws.amazon.com/keyspaces/latest/devguide/lightweight_transactions.html",
+        "https://docs.aws.amazon.com/keyspaces/latest/devguide/multiRegion-replication.html",
+        "https://docs.aws.amazon.com/keyspaces/latest/devguide/TTL.html"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "azure-cosmos-db-cassandra",
+      "name": "Azure Cosmos DB for Apache Cassandra",
+      "official_url": "https://azure.microsoft.com/en-us/products/cosmos-db",
+      "github_url": null,
+      "license": "Proprietary managed service",
+      "open_source": false,
+      "platforms": [
+        "Cloud",
+        "Web",
+        "SDK"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Azure Cosmos DB 的 Cassandra API，使用 Cosmos DB 分区、RU 与全球复制；不是托管原版 Cassandra。",
+      "price_summary": "符合条件的每 Azure 订阅 1 个免费账户：生命周期 1000 RU/s + 25 GB；超出按量。",
+      "free_tier_limits": "创建时启用免费层，每订阅最多一个；适用预置和 autoscale，不支持 serverless。跨区域吞吐和存储计入用量，例如两区域各 500 RU/s 共 1000。Azure 新用户账户额外前 12 个月 400 RU/s + 25 GB 为另一优惠，不是所有账户恒定权益。需 Azure 订阅，付款验证按注册规则。兼容 CQL 3.11 API / Cassandra v4 wire protocol；CQL 功能与一致性映射有差异，LWT 在多写区域不支持，每逻辑分区最多 20 GB。基础二级索引有数据类型限制，不支持任意查询语义。",
+      "prices": [
+        {
+          "plan": "免费层",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "创建时启用；1000 RU/s + 25 GB；非 serverless。"
+        },
+        {
+          "plan": "按量计费",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "依区域、配置、容量及实际用量计费。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "no",
+          "note": "托管服务。"
+        },
+        "cql": {
+          "value": "partial",
+          "note": "Cassandra v4 wire；CQL/一致性差异。"
+        },
+        "hbase_api": {
+          "value": "no",
+          "note": "非 HBase API。"
+        },
+        "conditional_write": {
+          "value": "partial",
+          "note": "LWT 不适用多写区域模式。"
+        },
+        "replication": {
+          "value": "yes",
+          "note": "多区域可配置；额外资源计入。"
+        },
+        "sharding": {
+          "value": "yes",
+          "note": "Cosmos DB 自动分区，逻辑分区有限。"
+        },
+        "secondary_index": {
+          "value": "partial",
+          "note": "二级索引类型及跨分区查询限制。"
+        },
+        "ttl": {
+          "value": "partial",
+          "note": "TTL 支持；普通 USING 选项作用于行，不是每个 cell。"
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier",
+        "https://learn.microsoft.com/en-us/azure/cosmos-db/cassandra/support",
+        "https://learn.microsoft.com/en-us/azure/cosmos-db/cassandra/secondary-indexing",
+        "https://learn.microsoft.com/en-us/azure/cosmos-db/cassandra/lightweight-transactions",
+        "https://learn.microsoft.com/en-us/azure/cosmos-db/cassandra/adoption",
+        "https://learn.microsoft.com/en-us/azure/cosmos-db/cassandra/consistency-mapping",
+        "https://learn.microsoft.com/en-us/azure/cosmos-db/cassandra/faq",
+        "https://azure.microsoft.com/en-us/pricing/details/cosmos-db/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
