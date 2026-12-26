@@ -1,0 +1,497 @@
+{
+  "category_slug": "realtime-voice-agents",
+  "category_name_zh": "实时语音 Agent 框架",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "侧重实时语音交互的开发与部署，非普通录音转写；区分级联管道、直接语音理解模型和托管服务。打断与轮次检测的参数不等于端到端延迟，未独立实测；回声消除取决于媒体传输、端侧和配置。自托管框架不代表所有模型、媒体服务均免费或可离线。",
+  "features": [
+    {
+      "key": "cascade",
+      "label": "独立 STT / LLM / TTS"
+    },
+    {
+      "key": "realtime_models",
+      "label": "实时语音模型"
+    },
+    {
+      "key": "barge_in",
+      "label": "自然打断"
+    },
+    {
+      "key": "turn_detection",
+      "label": "VAD / 轮次检测"
+    },
+    {
+      "key": "echo_cancellation",
+      "label": "回声消除"
+    },
+    {
+      "key": "webrtc",
+      "label": "实时媒体连接（RTC）"
+    },
+    {
+      "key": "websocket",
+      "label": "WebSocket 音频"
+    },
+    {
+      "key": "telephony",
+      "label": "SIP / 电话"
+    },
+    {
+      "key": "chinese_voice",
+      "label": "中文语音"
+    },
+    {
+      "key": "self_host",
+      "label": "服务端自托管"
+    },
+    {
+      "key": "tools",
+      "label": "工具调用"
+    }
+  ],
+  "products": [
+    {
+      "id": "livekit-agents",
+      "name": "LiveKit Agents",
+      "official_url": "https://docs.livekit.io/agents/",
+      "github_url": "https://github.com/livekit/agents",
+      "license": "Apache-2.0 (framework); managed models and services separate",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Web",
+        "API"
+      ],
+      "pricing_model": "免费开源框架 / 可选付费托管",
+      "summary": "以 LiveKit 实时媒体房间为基础的语音与多模态 Agent 框架，支持可替换级联管道、实时模型、会话和工具。",
+      "price_summary": "开源框架免费；Cloud Build 免费，Ship US$50/月，Scale US$500/月；托管会话超额 US$0.01/分钟，模型与其他用量另计。",
+      "free_tier_limits": "Cloud Build 每月 1,000 托管 Agent 会话分钟、5 并发、1 部署、5,000 WebRTC 客户端分钟；推理额度仅 US$2.50（官方估计约 50 分钟，取决于模型），不是 1,000 分钟完整语音费用。Ship/Scale 分别含 5,000/50,000 会话分钟，超额 US$0.01/分钟。自建框架可连自建 LiveKit 服务；云高级轮次与自适应打断模型对托管 Agent 包含，自建超开发额度后 Build 回退本地模型、付费方案按请求收费。电话、传输、录音、推理分别计费。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "框架免费；服务器、媒体传输、模型和运维费用另计。"
+        },
+        {
+          "plan": "Build",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每月 1,000 会话分钟；推理额度 US$2.50。"
+        },
+        {
+          "plan": "Ship",
+          "price": "50",
+          "currency": "USD",
+          "period": "month",
+          "note": "5,000 会话分钟；超额 US$0.01/分钟。"
+        },
+        {
+          "plan": "Scale",
+          "price": "500",
+          "currency": "USD",
+          "period": "month",
+          "note": "50,000 会话分钟；超额 US$0.01/分钟。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "企业用量按协议。"
+        }
+      ],
+      "features": {
+        "cascade": {
+          "value": "yes",
+          "note": "独立语音识别、LLM 与语音合成可配置。"
+        },
+        "realtime_models": {
+          "value": "yes",
+          "note": "可接 OpenAI Realtime 等实时模型；提供商能力各异。"
+        },
+        "barge_in": {
+          "value": "yes",
+          "note": "可配置自适应或 VAD 型打断；高级模型有云额度。"
+        },
+        "turn_detection": {
+          "value": "yes",
+          "note": "支持 VAD、STT、模型与手动轮次控制。"
+        },
+        "echo_cancellation": {
+          "value": "yes",
+          "note": "客户端 WebRTC SDK 提供 AEC；增强降噪/声源隔离单独配置与计费。"
+        },
+        "webrtc": {
+          "value": "yes",
+          "note": "基于 LiveKit WebRTC 房间与客户端 SDK。"
+        },
+        "websocket": {
+          "value": "partial",
+          "note": "实时模型可使用 WebSocket 服务；默认终端媒体走 LiveKit 房间。"
+        },
+        "telephony": {
+          "value": "yes",
+          "note": "SIP 与电话集成；服务和号码费用另计。"
+        },
+        "chinese_voice": {
+          "value": "partial",
+          "note": "由选择的 STT、LLM、TTS 或实时模型决定；不保证任一轮次模型覆盖中文。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "框架与 LiveKit 服务可自建；外部模型和云高级能力不自动离线。"
+        },
+        "tools": {
+          "value": "yes",
+          "note": "会话工具、自定义函数、工作流与交接。"
+        }
+      },
+      "sources": [
+        "https://docs.livekit.io/agents/",
+        "https://docs.livekit.io/agents/logic/turns/",
+        "https://docs.livekit.io/agents/logic/sessions/",
+        "https://docs.livekit.io/transport/media/noise-cancellation/",
+        "https://docs.livekit.io/transport/self-hosting/local/",
+        "https://docs.livekit.io/deploy/custom/deployments/",
+        "https://docs.livekit.io/deploy/admin/quotas-and-limits/",
+        "https://livekit.com/pricing",
+        "https://github.com/livekit/agents/releases/tag/livekit-agents@1.9.7",
+        "https://github.com/livekit/agents"
+      ],
+      "github_stars": 16039,
+      "latest_release": "livekit-agents@1.9.7",
+      "latest_release_date": "2026-12-23 05:06",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "pipecat",
+      "name": "Pipecat",
+      "official_url": "https://www.pipecat.ai/",
+      "github_url": "https://github.com/pipecat-ai/pipecat",
+      "license": "BSD-2-Clause (framework); provider licenses separate",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Web",
+        "API"
+      ],
+      "pricing_model": "免费开源框架 / 可选付费托管",
+      "summary": "Python 帧级流式管道，可自由配置语音识别、LLM、语音合成、实时模型、音频处理和媒体传输。",
+      "price_summary": "开源自建免费；Cloud agent-1x 活跃 US$0.01/分钟、预留 US$0.0005/分钟；模型服务另计。",
+      "free_tier_limits": "BSD-2-Clause 框架可自行部署。Pipecat Cloud agent-1x 为 0.5 vCPU/1GB，活跃 US$0.01/分钟，预留实例按持续启用时间 US$0.0005/分钟；2x/3x 活跃 US$0.02/0.03，预留 US$0.001/0.0015。使用云提供的 Daily key 时一对一语音传输包含在内，不代表免费托管会话；未核实持续免费托管时长。独立 STT/LLM/TTS、电话、录音另计。Enterprise 自托管区域仍使用 Daily 控制面；开源框架可单独自建。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "框架免费；服务器、媒体传输、模型和运维费用另计。"
+        },
+        {
+          "plan": "Cloud agent-1x",
+          "price": "0.01",
+          "currency": "USD",
+          "period": null,
+          "note": "每活跃分钟；预留 US$0.0005/分钟。"
+        },
+        {
+          "plan": "Cloud agent-2x",
+          "price": "0.02",
+          "currency": "USD",
+          "period": null,
+          "note": "每活跃分钟；预留 US$0.001/分钟。"
+        },
+        {
+          "plan": "Cloud agent-3x",
+          "price": "0.03",
+          "currency": "USD",
+          "period": null,
+          "note": "每活跃分钟；预留 US$0.0015/分钟。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "混合部署按合同计费。"
+        }
+      ],
+      "features": {
+        "cascade": {
+          "value": "yes",
+          "note": "Python pipeline 连接可替换的模型与处理器。"
+        },
+        "realtime_models": {
+          "value": "yes",
+          "note": "提供实时 speech-to-speech 服务集成。"
+        },
+        "barge_in": {
+          "value": "yes",
+          "note": "默认打断策略可停止播放、取消当前处理。"
+        },
+        "turn_detection": {
+          "value": "yes",
+          "note": "VAD、STT 与 Smart Turn，可组合调优。"
+        },
+        "echo_cancellation": {
+          "value": "partial",
+          "note": "Daily WebRTC 提供 AEC；SmallWebRTC 与 WebSocket 的音频处理边界不同。"
+        },
+        "webrtc": {
+          "value": "yes",
+          "note": "SmallWebRTC、Daily 或 LiveKit 等传输。"
+        },
+        "websocket": {
+          "value": "yes",
+          "note": "支持 WebSocket 传输；浏览器语音一般优先 WebRTC。"
+        },
+        "telephony": {
+          "value": "yes",
+          "note": "可接 Daily SIP、PSTN、Twilio 等电话服务。"
+        },
+        "chinese_voice": {
+          "value": "partial",
+          "note": "中文取决于选定语音服务与轮次配置；未实测。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "开源框架可独立部署，SmallWebRTC 可本地直连；模型自备。"
+        },
+        "tools": {
+          "value": "yes",
+          "note": "支持 LLM 工具函数与多 Agent 协调。"
+        }
+      },
+      "sources": [
+        "https://docs.pipecat.ai/pipecat/get-started/introduction",
+        "https://docs.pipecat.ai/pipecat/learn/speech-input",
+        "https://docs.pipecat.ai/client/concepts/choosing-a-transport",
+        "https://docs.pipecat.ai/overview/introduction",
+        "https://docs.pipecat.ai/pipecat-cloud/introduction",
+        "https://docs.pipecat.ai/pipecat-cloud/guides/daily-webrtc",
+        "https://www.daily.co/pricing/pipecat-cloud/",
+        "https://github.com/pipecat-ai/pipecat/releases/tag/v1.19.0",
+        "https://github.com/pipecat-ai/pipecat"
+      ],
+      "github_stars": 18195,
+      "latest_release": "v1.19.0",
+      "latest_release_date": "2026-12-18 12:07",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "ten-framework",
+      "name": "TEN Framework",
+      "official_url": "https://theten.ai/",
+      "github_url": "https://github.com/TEN-framework/ten-framework",
+      "license": "LicenseRef-TEN (Apache-2.0 + deployment and competition restrictions)",
+      "open_source": false,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Web",
+        "API"
+      ],
+      "pricing_model": "源码可见；受限许可",
+      "summary": "实时多模态扩展图，将 RTC、ASR、LLM、TTS 或实时语音模型接入可编程 Agent。",
+      "price_summary": "框架在定制许可证允许范围内免费；RTC、模型 API 与运维另计。非标准 Apache-2.0。",
+      "free_tier_limits": "0.11.77 根 LICENSE 基于 Apache-2.0 但附加限制：不得在最终用户设备部署，也不得以与 Agora 产品竞争或使其他人能够竞争的方式部署；仅为自身应用、自身利益及直接终端用户使用。非 OSI 开源许可，扩展、VAD/模型依赖需另核。默认 Docker 示例需 Agora 和模型服务凭证，可部署自有服务端；不等于移动端本地运行或完整离线。未核实独立 TEN 托管的免费额度。",
+      "prices": [
+        {
+          "plan": "源码可用",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "须遵守最终用户设备、竞争和应用部署限制。"
+        },
+        {
+          "plan": "RTC / 模型 API",
+          "price": "未核实",
+          "currency": null,
+          "period": null,
+          "note": "按各提供商独立计费；并非框架免费额度。"
+        }
+      ],
+      "features": {
+        "cascade": {
+          "value": "yes",
+          "note": "Cascade 示例将 ASR、LLM、TTS 扩展连接。"
+        },
+        "realtime_models": {
+          "value": "yes",
+          "note": "实时 V2V 示例将 RTC 音频送入多模态大模型。"
+        },
+        "barge_in": {
+          "value": "yes",
+          "note": "Cascade 示例可 flush LLM、TTS 和 RTC；实时模型有独立事件。"
+        },
+        "turn_detection": {
+          "value": "yes",
+          "note": "TEN VAD、Turn Detection 与模型/ASR 事件可接入；组件许可另核。"
+        },
+        "echo_cancellation": {
+          "value": "partial",
+          "note": "依赖 RTC 端侧音频处理与实现；Agora SDK 可配置 AEC，TEN 所有路径未核实。"
+        },
+        "webrtc": {
+          "value": "yes",
+          "note": "默认 Agora RTC 扩展；自定义传输需实现。"
+        },
+        "websocket": {
+          "value": "yes",
+          "note": "官方多用途语音示例支持 RTC 与 WebSocket。"
+        },
+        "telephony": {
+          "value": "yes",
+          "note": "官方 SIP 示例扩展；运营商服务另计。"
+        },
+        "chinese_voice": {
+          "value": "partial",
+          "note": "中文依赖所选 ASR/TTS/LLM 或实时模型。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "许可允许的自有服务端 Docker 部署，非最终用户设备。"
+        },
+        "tools": {
+          "value": "yes",
+          "note": "主扩展注册并调用模型工具。"
+        }
+      },
+      "sources": [
+        "https://theten.ai/docs/",
+        "https://theten.ai/docs/ten_framework/preparation",
+        "https://theten.ai/docs/ten_agent_examples/getting_started",
+        "https://theten.ai/docs/ten_agent_examples/customize_agent/modify-main",
+        "https://theten.ai/docs/ten_agent_examples/customize_agent/modify-main/main_nodejs_cascade",
+        "https://theten.ai/docs/ten_agent_examples/customize_agent/modify-main/main_python_realtime",
+        "https://docs.agora.io/en/ai/v2/best-practices/audio-setup",
+        "https://github.com/TEN-framework/ten-framework/blob/0.11.77/LICENSE",
+        "https://github.com/TEN-framework/ten-framework/releases/tag/0.11.77",
+        "https://github.com/TEN-framework/ten-framework/blob/main/README.md"
+      ],
+      "github_stars": 11288,
+      "latest_release": "0.11.77",
+      "latest_release_date": "2026-11-24 21:08",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "ultravox-realtime",
+      "name": "Ultravox Realtime",
+      "official_url": "https://www.ultravox.ai/",
+      "github_url": null,
+      "license": "Proprietary hosted service; separate MIT model code and model-weight terms",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "API"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "托管语音 Agent API，模型直接理解语音输入，不使用独立 ASR 阶段；提供语音输出、电话、工具与 RAG。",
+      "price_summary": "首次 30 分钟免费；按量 US$0.05/分钟，Pro US$100/月另计通话费；网页 Agent Builder 试验通话免费。",
+      "free_tier_limits": "官方首次免费 30 分钟，不承诺每月重置；Pay as you go 最多 5 并发，Pro 月费 US$100、无硬性并发上限，均 US$0.05/分钟。SIP 另 US$0.005/0.0048 每分钟。通话按 6 秒向上计费；网页 Agent Builder 免费测试通话不是 API 免费额度。独立公开 Ultravox 模型代码 MIT，模型权重/基座条件另核；公开模型以音频输入、流式文本输出为主，语音输出由服务合成，不能据此认为完整托管平台开源或可自托管。通话数据保留至删除，可用删除 API；企业可配置自动删除。",
+      "prices": [
+        {
+          "plan": "Pay as you go",
+          "price": "0.05",
+          "currency": "USD",
+          "period": null,
+          "note": "每分钟，首次 30 分钟免费，最多 5 并发。"
+        },
+        {
+          "plan": "Pro",
+          "price": "100",
+          "currency": "USD",
+          "period": "month",
+          "note": "另计 US$0.05/分钟；不设硬并发上限。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "定制用量与协议。"
+        }
+      ],
+      "features": {
+        "cascade": {
+          "value": "no",
+          "note": "直接语音理解，不以独立 STT/LLM/TTS 作为可自由替换级联管道。"
+        },
+        "realtime_models": {
+          "value": "yes",
+          "note": "以 speech-native 模型理解音频，托管系统合成输出语音；不把公开模型标成原生音频输出。"
+        },
+        "barge_in": {
+          "value": "yes",
+          "note": "支持 VAD 自动打断及 minimumInterruptionDuration 参数；配置阈值非实测延迟。"
+        },
+        "turn_detection": {
+          "value": "yes",
+          "note": "多层 VAD、神经轮次检测，可配置停顿阈值。"
+        },
+        "echo_cancellation": {
+          "value": "yes",
+          "note": "官方 VAD 说明包含回声消除与噪声过滤模型，未独立测量。"
+        },
+        "webrtc": {
+          "value": "yes",
+          "note": "Web/native SDK 及 webRtc 媒体选项。"
+        },
+        "websocket": {
+          "value": "yes",
+          "note": "服务器 WebSocket 可双向传音频。"
+        },
+        "telephony": {
+          "value": "yes",
+          "note": "自带电话服务商（BYOT），支持 SIP 等。"
+        },
+        "chinese_voice": {
+          "value": "yes",
+          "note": "官方 26 种语音语言含中文；未实测语音质量。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "托管 Realtime API；公开模型另行运行不等于自托管服务。"
+        },
+        "tools": {
+          "value": "yes",
+          "note": "工具、RAG、Call Stages 及函数调用。"
+        }
+      },
+      "sources": [
+        "https://docs.ultravox.ai/overview",
+        "https://docs.ultravox.ai/gettingstarted/how-ultravox-works",
+        "https://docs.ultravox.ai/gettingstarted/faq",
+        "https://docs.ultravox.ai/noise/understanding-vad",
+        "https://www.ultravox.ai/pricing",
+        "https://github.com/fixie-ai/ultravox",
+        "https://github.com/fixie-ai/ultravox/blob/main/LICENSE",
+        "https://huggingface.co/fixie-ai/ultravox-v0_6-llama-3_3-70b",
+        "https://docs.ultravox.ai/api-reference/agents/agents-scheduled-batches-created-calls-list"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
