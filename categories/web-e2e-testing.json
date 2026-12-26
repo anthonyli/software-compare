@@ -1,0 +1,430 @@
+{
+  "category_slug": "web-e2e-testing",
+  "category_name_zh": "Web 端到端自动化测试",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "此类用于开发团队验证 Web 页面和业务流程，不是 Agent 浏览器操作工具，也不是负载测试或原生移动 UI 测试。真实 Safari 与 WebKit 引擎、请求隔离与跨浏览器支持、测试工具开源与云端服务额度分别核对。未进行跨工具性能排名或真实设备实测。",
+  "features": [
+    {
+      "key": "native_runner",
+      "label": "本地测试运行器与断言"
+    },
+    {
+      "key": "native_safari",
+      "label": "真实 Safari 浏览器"
+    },
+    {
+      "key": "parallel",
+      "label": "并行与 CI"
+    },
+    {
+      "key": "network_mock",
+      "label": "网络请求模拟"
+    },
+    {
+      "key": "debug_replay",
+      "label": "可视化调试与报告"
+    },
+    {
+      "key": "visual_regression",
+      "label": "截图视觉回归"
+    },
+    {
+      "key": "component_testing",
+      "label": "真实浏览器组件测试"
+    }
+  ],
+  "products": [
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "official_url": "https://playwright.dev/",
+      "github_url": "https://github.com/microsoft/playwright",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "现代跨浏览器测试框架，提供自动等待、上下文隔离、追踪与测试并行。",
+      "price_summary": "Apache-2.0 开源，可本地或在自有 CI 中免费运行。",
+      "free_tier_limits": "JS/TS 自带 Playwright Test；Python 推荐 pytest 插件，Java 与 .NET 使用对应测试框架。支持 Chromium、Firefox、WebKit 与已安装的 Chrome/Edge 渠道；Playwright WebKit 不是原生 Apple Safari，移动设备配置也不是实机验收。浏览器与系统依赖需另下载或预置。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费开源；自行承担浏览器、计算机或 CI 资源费用。"
+        }
+      ],
+      "features": {
+        "native_runner": {
+          "value": "yes",
+          "note": "JS/TS Playwright Test 包含运行器、断言、自动等待及测试隔离；其他语言集成对应框架。"
+        },
+        "native_safari": {
+          "value": "no",
+          "note": "仅 Playwright WebKit，不驱动品牌版 Safari。"
+        },
+        "parallel": {
+          "value": "yes",
+          "note": "worker、多浏览器项目及分片；CI 可配置重试。"
+        },
+        "network_mock": {
+          "value": "yes",
+          "note": "page.route/context.route 与 HAR 回放；浏览器缓存和 Service Worker 等有独立边界。"
+        },
+        "debug_replay": {
+          "value": "yes",
+          "note": "本地 Trace Viewer、Inspector、UI Mode、HTML 报告。"
+        },
+        "visual_regression": {
+          "value": "yes",
+          "note": "Playwright Test 的截图基线与差异断言。"
+        },
+        "component_testing": {
+          "value": "yes",
+          "note": "自 1.62 起采用组件 story/gallery 模型，内置 mount fixture；用户提供自己的 dev server，旧 experimental-ct-* 已移除。"
+        }
+      },
+      "sources": [
+        "https://playwright.dev/docs/intro",
+        "https://playwright.dev/docs/languages",
+        "https://playwright.dev/docs/browsers",
+        "https://playwright.dev/docs/test-parallel",
+        "https://playwright.dev/docs/trace-viewer",
+        "https://playwright.dev/docs/mock",
+        "https://playwright.dev/docs/test-snapshots",
+        "https://playwright.dev/docs/test-components",
+        "https://playwright.dev/docs/release-notes",
+        "https://github.com/microsoft/playwright",
+        "https://github.com/microsoft/playwright/releases/tag/v1.66.1"
+      ],
+      "github_stars": 103481,
+      "latest_release": "v1.66.1",
+      "latest_release_date": "2026-12-18 08:10",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "cypress",
+      "name": "Cypress",
+      "official_url": "https://www.cypress.io/",
+      "github_url": "https://github.com/cypress-io/cypress",
+      "license": "MIT (Cypress App); proprietary Cypress Cloud",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "在真实浏览器内运行测试，擅长命令日志、交互调试、组件测试与云端回放。",
+      "price_summary": "本地 MIT Cypress App 无普通测试次数限制；Cloud Starter 免费，Team US$799/年起，Business US$3,199/年起，Enterprise 询价。",
+      "free_tier_limits": "本地普通测试无需 Cloud。Cloud Starter 无需信用卡，10 个用户、每月 500 个记录到 Cloud 的 test results、100 次 prompt 执行、保留 30 天；包含并行调度和 Test Replay。合格非商业公开开源项目可申请 OSS 计划，非默认所有用户可用。Team/Business 各 50 用户、12 万 test results/年；超额按方案计费。支持 Chrome 系、Firefox，WebKit 为实验性；同一时间不能驱动两个浏览器，新标签/弹窗需 @cypress/puppeteer，跨源使用 cy.origin。",
+      "prices": [
+        {
+          "plan": "开源本地版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "常规本地测试无限运行，不计入 Cloud test results。"
+        },
+        {
+          "plan": "Cloud Starter（免费）",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "10 用户、500 结果/月、100 prompt/月，30 天保留。"
+        },
+        {
+          "plan": "Cloud Team（年付）",
+          "price": "799",
+          "currency": "USD",
+          "period": "year",
+          "note": "美元年付起价；50 用户、12 万结果/年、9,000 prompt/年。"
+        },
+        {
+          "plan": "Cloud Business（年付）",
+          "price": "3199",
+          "currency": "USD",
+          "period": "year",
+          "note": "美元年付起价；50 用户、12 万结果/年、24,000 prompt/年。"
+        }
+      ],
+      "features": {
+        "native_runner": {
+          "value": "yes",
+          "note": "JS/TS Mocha 风格运行器、断言与重试。"
+        },
+        "native_safari": {
+          "value": "no",
+          "note": "WebKit 实验性，不是品牌版 Safari。"
+        },
+        "parallel": {
+          "value": "yes",
+          "note": "本地 CI 可执行；Cloud Starter 额度内含并行负载均衡，云端记录另计。"
+        },
+        "network_mock": {
+          "value": "yes",
+          "note": "cy.intercept 可观察及模拟 HTTP 请求；不是完整系统流量隔离。"
+        },
+        "debug_replay": {
+          "value": "yes",
+          "note": "本地可视命令日志与截图；Cloud Test Replay 受套餐限制。"
+        },
+        "visual_regression": {
+          "value": "partial",
+          "note": "截图内建，基线视觉比较需插件/外部服务。"
+        },
+        "component_testing": {
+          "value": "yes",
+          "note": "支持 React、Vue、Angular、Svelte 组件测试。"
+        }
+      },
+      "sources": [
+        "https://www.cypress.io/pricing",
+        "https://docs.cypress.io/app/get-started/why-cypress",
+        "https://docs.cypress.io/app/references/launching-browsers",
+        "https://docs.cypress.io/app/references/trade-offs",
+        "https://docs.cypress.io/app/guides/network-requests",
+        "https://docs.cypress.io/app/tooling/visual-testing",
+        "https://docs.cypress.io/cloud/account-management/billing-and-usage",
+        "https://github.com/cypress-io/cypress",
+        "https://github.com/cypress-io/cypress/releases/tag/v16.7.0"
+      ],
+      "github_stars": 51111,
+      "latest_release": "v16.7.0",
+      "latest_release_date": "2026-12-23 08:41",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "selenium",
+      "name": "Selenium",
+      "official_url": "https://www.selenium.dev/",
+      "github_url": "https://github.com/SeleniumHQ/selenium",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "标准 WebDriver 浏览器自动化库、Selenium Grid 与真实跨浏览器执行。",
+      "price_summary": "开源 WebDriver 与 Grid 免费；自建节点或第三方浏览器云另计资源。",
+      "free_tier_limits": "Java、Python、C#、Ruby、JavaScript 等语言绑定；WebDriver 是自动化库，不等于完整测试框架，通常结合 JUnit、pytest 等断言及运行器。可驱动真实 Chrome、Edge、Firefox、macOS Safari；Safari 与 WebDriver BiDi 网络功能的可用性分别核实。Grid 可在自有机器分配会话。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费开源；自行承担浏览器、计算机或 CI 资源费用。"
+        }
+      ],
+      "features": {
+        "native_runner": {
+          "value": "partial",
+          "note": "WebDriver 自身不提供通用测试运行器/断言；配合宿主语言测试框架。"
+        },
+        "native_safari": {
+          "value": "yes",
+          "note": "macOS 上使用 SafariDriver，需要启用远程自动化。"
+        },
+        "parallel": {
+          "value": "yes",
+          "note": "自建 Selenium Grid 跨机器分配浏览器会话；并行调度由测试运行器配合。"
+        },
+        "network_mock": {
+          "value": "partial",
+          "note": "WebDriver BiDi 网络模块可拦截/模拟，取决于驱动和语言绑定。"
+        },
+        "debug_replay": {
+          "value": "partial",
+          "note": "可截图、日志，Grid 支持附加视频；测试报告和交互回放需组合工具。"
+        },
+        "visual_regression": {
+          "value": "partial",
+          "note": "可截图，视觉基线及差异需外部工具。"
+        },
+        "component_testing": {
+          "value": "partial",
+          "note": "可在浏览器驱动组件演示页，但非自带组件挂载框架。"
+        }
+      },
+      "sources": [
+        "https://www.selenium.dev/documentation/overview/",
+        "https://www.selenium.dev/documentation/webdriver/",
+        "https://www.selenium.dev/documentation/grid/",
+        "https://www.selenium.dev/documentation/webdriver/browsers/safari/",
+        "https://www.selenium.dev/documentation/guides/network/",
+        "https://www.selenium.dev/documentation/guides/docker_and_grid/",
+        "https://github.com/SeleniumHQ/selenium",
+        "https://github.com/SeleniumHQ/selenium/releases/tag/selenium-4.55.0"
+      ],
+      "github_stars": 34679,
+      "latest_release": "selenium-4.55.0",
+      "latest_release_date": "2026-12-11 02:50",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "webdriverio",
+      "name": "WebdriverIO",
+      "official_url": "https://webdriver.io/",
+      "github_url": "https://github.com/webdriverio/webdriverio",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Node.js 统一测试运行器，使用 WebDriver/BiDi 驱动 Web、移动和桌面应用。",
+      "price_summary": "MIT 开源，本地及自行管理 CI 运行免费，第三方设备/浏览器云另计。",
+      "free_tier_limits": "JS/TS，可结合 Mocha、Jasmine、Cucumber。真实 Safari 使用 macOS 自带 SafariDriver，不支持文档所列 BiDi 网络 Mock；Chrome/Edge/Firefox 的相应功能依赖 BiDi 会话，云服务需确认支持。移动与桌面接入有 Appium 等额外依赖。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费开源；自行承担浏览器、计算机或 CI 资源费用。"
+        }
+      ],
+      "features": {
+        "native_runner": {
+          "value": "yes",
+          "note": "WDIO Runner、expect 断言，可选 Mocha/Jasmine/Cucumber。"
+        },
+        "native_safari": {
+          "value": "yes",
+          "note": "标准 SafariDriver，本地需 macOS。"
+        },
+        "parallel": {
+          "value": "yes",
+          "note": "worker、多 capability 和远端 Grid。"
+        },
+        "network_mock": {
+          "value": "partial",
+          "note": "browser.mock 需要 BiDi，非所有浏览器均支持。"
+        },
+        "debug_replay": {
+          "value": "yes",
+          "note": "DevTools 可视化实时运行、按测试重跑和截图。"
+        },
+        "visual_regression": {
+          "value": "yes",
+          "note": "官方 @wdio/visual-service 插件做截图比较。"
+        },
+        "component_testing": {
+          "value": "yes",
+          "note": "Browser Runner 支持 React、Vue、Svelte 等组件测试。"
+        }
+      },
+      "sources": [
+        "https://webdriver.io/docs/why-webdriverio",
+        "https://webdriver.io/docs/platforms/web",
+        "https://webdriver.io/docs/runner",
+        "https://webdriver.io/docs/mocksandspies",
+        "https://webdriver.io/docs/component-testing",
+        "https://webdriver.io/docs/devtools/wdio/interactive-test-rerunning",
+        "https://webdriver.io/docs/retry",
+        "https://github.com/webdriverio/webdriverio",
+        "https://github.com/webdriverio/webdriverio/releases/tag/v10.2.0"
+      ],
+      "github_stars": 9910,
+      "latest_release": "v10.2.0",
+      "latest_release_date": "2026-11-06 09:58",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "nightwatch",
+      "name": "Nightwatch.js",
+      "official_url": "https://nightwatchjs.org/",
+      "github_url": "https://github.com/nightwatchjs/nightwatch",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "集成式 Node.js WebDriver 测试框架，内置断言、自动等待、报告与插件。",
+      "price_summary": "MIT 开源本地测试免费；BrowserStack 等第三方云另付费。",
+      "free_tier_limits": "可通过 Selenium Grid 及 W3C WebDriver 驱动多个品牌浏览器；实际 Safari 需要 macOS/远端支持。网络 Mock API 官方注明只支持 Chrome 或 Edge 驱动。视觉回归需要单独安装 @nightwatch/vrt 插件；并非所有功能均为核心默认安装。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费开源；自行承担浏览器、计算机或 CI 资源费用。"
+        }
+      ],
+      "features": {
+        "native_runner": {
+          "value": "yes",
+          "note": "CLI 运行器、BDD 语法、内置断言与自动等待。"
+        },
+        "native_safari": {
+          "value": "yes",
+          "note": "支持 Safari WebDriver，需要实际 macOS 或远端环境。"
+        },
+        "parallel": {
+          "value": "yes",
+          "note": "测试 worker、多浏览器环境并行，以及 Selenium Grid。"
+        },
+        "network_mock": {
+          "value": "partial",
+          "note": "mockNetworkResponse仅 Chrome/Edge 驱动。"
+        },
+        "debug_replay": {
+          "value": "yes",
+          "note": "HTML 报告、DOM History 与日志。"
+        },
+        "visual_regression": {
+          "value": "yes",
+          "note": "官方 @nightwatch/vrt 插件，基线比较及报告。"
+        },
+        "component_testing": {
+          "value": "yes",
+          "note": "浏览器内组件挂载与断言，支持 React、Vue、Storybook 等。"
+        }
+      },
+      "sources": [
+        "https://nightwatchjs.org/guide/overview/what-is-nightwatch.html",
+        "https://nightwatchjs.org/guide/concepts/parallel-testing-in-nightwatch.html",
+        "https://nightwatchjs.org/api/network/mockResponse.html",
+        "https://nightwatchjs.org/guide/writing-tests/visual-regression-testing.html",
+        "https://nightwatchjs.org/guide/component-testing/introduction.html",
+        "https://nightwatchjs.org/guide/overview/whats-new-in-v3.html",
+        "https://github.com/nightwatchjs/nightwatch",
+        "https://github.com/nightwatchjs/nightwatch/releases/tag/v3.16.0"
+      ],
+      "github_stars": 11953,
+      "latest_release": "v3.16.0",
+      "latest_release_date": "2026-05-25 22:52",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间。",
+      "maintenance_status": "unknown",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
