@@ -1,10 +1,14 @@
 {
   "category_slug": "vector-databases",
   "category_name_zh": "向量数据库与相似度搜索",
-  "collected_at": "2026-12-26",
+  "collected_at": "2026-12-27",
   "collected_at_timezone": "Asia/Shanghai",
-  "notes": "按实际使用方式比较 RAG、语义检索和数据管理。向量存储字节、对象、搜索空间、RU/WU/vCU 与模型 Token 是不同计费单位；先核数据维度、查询量、租户权限、持久化与备份，不能直接把产品吞吐宣传当实测。免费托管可能因不活跃删数据。Chroma Cloud 于 2026-12-22 停止读请求，OSS ChromaDB 仍继续；PyMilvus SDK 3.0.6 与 3.1.0rc122 曾有供应链事件，官方建议升级安全版本并按公告检查。以下为官方资料，未安装、调用 MCP 或连接真实数据库。",
+  "notes": "按实际使用方式比较 RAG、语义检索和数据管理。向量存储字节、对象、搜索空间、RU/WU/vCU 与模型 Token 是不同计费单位；先核数据维度、查询量、租户权限、持久化与备份，不能直接把产品吞吐宣传当实测。免费托管可能因不活跃删数据。Chroma Cloud 于 2026-12-22 停止读请求，OSS ChromaDB 仍继续；PyMilvus SDK 3.0.6 与 3.1.0rc122 曾有供应链事件，官方建议升级安全版本并按公告检查。以下为官方资料，未安装、调用 MCP 或连接真实数据库。 部署形态区分独立服务、嵌入式库、数据库扩展与托管服务。sqlite-vec 与 SQLite 同进程，可结合 FTS5；LanceDB Embedded 用 Lance 表目录而非 SQLite 单文件。DuckDB VSS 是已有 DuckDB 的实验性 HNSW 扩展，默认内存索引，实验持久化存在 WAL 恢复风险，不建议生产依赖；不另作独立产品。备份需按各引擎一致性方式，而不是复制正在写入的文件。",
   "features": [
+    {
+      "key": "deployment_form",
+      "label": "部署形态"
+    },
     {
       "key": "self_host",
       "label": "免费自建"
@@ -104,6 +108,10 @@
         }
       ],
       "features": {
+        "deployment_form": {
+          "value": "deployment_service",
+          "note": "独立服务为主；Edge/Python 本地模式另有限制。"
+        },
         "self_host": {
           "value": "yes",
           "note": "Apache-2.0 OSS 服务。"
@@ -223,6 +231,10 @@
         }
       ],
       "features": {
+        "deployment_form": {
+          "value": "deployment_service",
+          "note": "独立服务为主；Embedded 有场景限制。"
+        },
         "self_host": {
           "value": "yes",
           "note": "Community BSD 核心。"
@@ -340,6 +352,10 @@
         }
       ],
       "features": {
+        "deployment_form": {
+          "value": "deployment_service_embedded",
+          "note": "服务器/集群或 Milvus Lite 本地版；功能不完全一致。"
+        },
         "self_host": {
           "value": "yes",
           "note": "Apache-2.0 自建。"
@@ -447,6 +463,10 @@
         }
       ],
       "features": {
+        "deployment_form": {
+          "value": "deployment_service_embedded",
+          "note": "本地嵌入或独立 HTTP 服务；Cloud 已停止读取。"
+        },
         "self_host": {
           "value": "yes",
           "note": "Apache-2.0 OSS 仍在。"
@@ -560,6 +580,10 @@
         }
       ],
       "features": {
+        "deployment_form": {
+          "value": "deployment_managed",
+          "note": "托管 Pinecone Database，不提供数据库自建。"
+        },
         "self_host": {
           "value": "no",
           "note": "托管 Database 非开源自建；pg_pinecone 扩展另计。"
@@ -653,6 +677,10 @@
         }
       ],
       "features": {
+        "deployment_form": {
+          "value": "deployment_extension",
+          "note": "PostgreSQL 扩展，需 PostgreSQL 进程。"
+        },
         "self_host": {
           "value": "yes",
           "note": "免费 Postgres 扩展。"
@@ -717,6 +745,218 @@
       "maintenance_status": "活跃",
       "collected_at": "2026-12-26",
       "verified_at": "2026-12-26"
+    },
+    {
+      "id": "sqlite-vec",
+      "name": "sqlite-vec",
+      "official_url": "https://alexgarcia.xyz/sqlite-vec/",
+      "github_url": "https://github.com/asg017/sqlite-vec",
+      "license": "MIT OR Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Browser (WASM)",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "SQLite 可加载向量扩展；向量与业务表可在同一文件，SQL 查询，可与单独 FTS5 索引组合。",
+      "price_summary": "MIT/Apache-2.0 双许可，扩展完全免费；本地/外部嵌入模型、宿主应用运维另计。",
+      "free_tier_limits": "稳定 v0.1.9，当前文档含 v0.1.10-alpha.4 预发布，不能把开发中 ANN 当作稳定功能。vec0 与普通 SQL 向量距离函数支持 KNN，稳定版以精确/扫描检索为主。FTS5 + vec0 需应用维护两类索引并用 SQL/RRF 融合；扩展本身不生成 embedding。KNN 元数据列最多 16，分区键最多 4；辅助列不能作为 KNN WHERE 条件，分区不是多节点。SQLite 在线备份 API 或 VACUUM INTO 可生成一致性副本，不要只复制正在写入的 WAL 主文件。公开问题 #297 报告 v0.1.9 从 ARM Mac 复制到 x86 Linux（SQLite 版本不同）后首次写入损坏，未独立复现；迁移先测试副本，检查完整性，必要时基于源数据重建。没有独立网络服务，权限由应用和文件系统管理。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "SQLite 扩展许可免费，模型与运维另计。"
+        }
+      ],
+      "features": {
+        "deployment_form": {
+          "value": "deployment_extension",
+          "note": "SQLite 扩展，应用进程内加载，可使用数据库文件。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "MIT 或 Apache-2.0 免费扩展。"
+        },
+        "free_cloud": {
+          "value": "no",
+          "note": "独立持久托管方案不是此扩展。"
+        },
+        "embedded": {
+          "value": "yes",
+          "note": "SQLite 同进程、可选浏览器 WASM。"
+        },
+        "dense": {
+          "value": "yes",
+          "note": "vec0 SQL KNN、L2/余弦距离，稳定版扫描路径。"
+        },
+        "hybrid": {
+          "value": "partial",
+          "note": "另建 FTS5 索引，应用 SQL/RRF 融合；不是原生混合引擎。"
+        },
+        "filters": {
+          "value": "yes",
+          "note": "vec0 metadata/partition key 过滤，操作符和列数有限，辅助列不可用于 KNN WHERE。"
+        },
+        "scale": {
+          "value": "no",
+          "note": "分区键是单库内部组织，不是跨节点集群。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "SQLite Backup API/VACUUM INTO；迁移需在副本验证，公开 #297 跨平台报告待核。"
+        },
+        "auth": {
+          "value": "partial",
+          "note": "宿主应用与文件权限负责，无独立服务鉴权。"
+        },
+        "embedding": {
+          "value": "partial",
+          "note": "自行生成向量，可用独立 sqlite-lembed/rembed 或外部模型。"
+        },
+        "mcp": {
+          "value": "unknown",
+          "note": "未核实官方数据访问 MCP。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "SQL 与 Python/Node/Rust/Go 等绑定。"
+        }
+      },
+      "sources": [
+        "https://alexgarcia.xyz/sqlite-vec/",
+        "https://alexgarcia.xyz/sqlite-vec/features/knn.html",
+        "https://alexgarcia.xyz/sqlite-vec/features/vec0.html",
+        "https://alexgarcia.xyz/blog/2024/sqlite-vec-hybrid-search/index.html",
+        "https://github.com/asg017/sqlite-vec",
+        "https://github.com/asg017/sqlite-vec/releases/tag/v0.1.9",
+        "https://pypi.org/project/sqlite-vec/0.1.9/",
+        "https://github.com/asg017/sqlite-vec/issues/297",
+        "https://www.sqlite.org/backup.html",
+        "https://www.sqlite.org/wal.html"
+      ],
+      "github_stars": null,
+      "latest_release": "v0.1.9",
+      "latest_release_date": "2026-03-31",
+      "latest_release_date_note": "官方正式 Release 与 PyPI 日期核对，精确发布时间及星标未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "lancedb",
+      "name": "LanceDB",
+      "official_url": "https://lancedb.com/",
+      "github_url": "https://github.com/lancedb/lancedb",
+      "license": "Apache-2.0 (Embedded); Enterprise separate",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Self-hosted"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "基于 Lance 列式表格式的进程内多模态检索库；可用本地目录或对象存储，原生向量、全文与混合检索。",
+      "price_summary": "Embedded Apache-2.0 免费；Enterprise BYOC/托管为商业服务，当前官方定价跳转询价，未核实免费托管。",
+      "free_tier_limits": "v0.42.1 Embedded 在应用进程运行，本地目录或对象存储内的 Lance 表含清单、片段与索引等多文件，不是单 SQLite 文件，索引/压缩维护由应用负责。Enterprise 是独立分布式集群与商业 BYOC/托管，同格式可迁移但需配置目录、权限与存储。当前官方价格入口跳转询价，未核实长期免费云。混合检索支持 FTS/向量与 reranking，元数据默认预过滤、后过滤可能少于 limit。保留版本可 checkout/restore，Embedded optimize 默认清理 7 天前未保留版本；历史版本不等于独立备份，需保持目录/对象存储一致性、另做备份，避免复制活跃写入的部分文件。内嵌版无需账户/API key，访问控制由宿主文件与对象存储凭据负责；企业服务 ACL 另计。官方组织 MCP 仓库是参考实现，不代表生产级鉴权。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Embedded 免费；存储、模型及运维另计。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "独立集群 / BYOC / 托管方案，官网询价。"
+        }
+      ],
+      "features": {
+        "deployment_form": {
+          "value": "deployment_embedded",
+          "note": "开源 Embedded 是应用进程内库；商业 Enterprise 是独立分布式集群。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 Embedded。"
+        },
+        "free_cloud": {
+          "value": "unknown",
+          "note": "当前官方定价跳转询价，未核实长期免费托管。"
+        },
+        "embedded": {
+          "value": "yes",
+          "note": "应用进程内，Lance 表目录/对象存储。"
+        },
+        "dense": {
+          "value": "yes",
+          "note": "稠密向量搜索与索引，可配置检索。"
+        },
+        "hybrid": {
+          "value": "yes",
+          "note": "原生 FTS、向量、混合与 reranking。"
+        },
+        "filters": {
+          "value": "yes",
+          "note": "SQL 式过滤与标量索引；默认预过滤。"
+        },
+        "scale": {
+          "value": "paid",
+          "note": "独立商业 Enterprise 分布式；Embedded 单进程。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "版本 checkout/restore，仍需存储备份与保留策略。"
+        },
+        "auth": {
+          "value": "partial",
+          "note": "Embedded 文件/对象存储权限，Enterprise 服务 ACL。"
+        },
+        "embedding": {
+          "value": "yes",
+          "note": "嵌入函数注册、本地/远端提供商，模型成本另计；Enterprise 客户端生成查询向量。"
+        },
+        "mcp": {
+          "value": "partial",
+          "note": "官方组织 MCP 示例是参考实现，非内置生产鉴权服务。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "Python、TypeScript、Rust SDK。"
+        }
+      },
+      "sources": [
+        "https://docs.lancedb.com/oss/v0-42-1/",
+        "https://docs.lancedb.com/oss/v0-42-1/quickstart",
+        "https://docs.lancedb.com/oss/v0-42-1/search/hybrid-search",
+        "https://docs.lancedb.com/oss/v0-42-1/search/filtering",
+        "https://docs.lancedb.com/oss/v0-42-1/management/table",
+        "https://docs.lancedb.com/oss/v0-42-1/basics/guarantees",
+        "https://docs.lancedb.com/oss/v0-42-1/embedding/quickstart",
+        "https://docs.lancedb.com/oss/v0-42-1/ingestion/attach-database",
+        "https://docs.lancedb.com/enterprise/v1-17-0/basics/embedded-vs-enterprise",
+        "https://lancedb.com/pricing/",
+        "https://github.com/lancedb/lancedb/blob/v0.42.1/LICENSE",
+        "https://github.com/lancedb/lancedb/releases/tag/v0.42.1",
+        "https://pypi.org/project/lancedb/0.42.1/",
+        "https://github.com/lancedb/lancedb-mcp-server"
+      ],
+      "github_stars": null,
+      "latest_release": "v0.42.1",
+      "latest_release_date": "2026-11-30",
+      "latest_release_date_note": "官方正式 Release 与 PyPI 日期核对，精确发布时间及星标未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
     }
   ]
 }

@@ -526,6 +526,7 @@ export const featureColumns: Record<string, { zh: string; en: string }> = {
   "llm-serving-runtimes:auth": { zh: "服务访问控制", en: "Server access control" },
   "vector-databases:self_host": { zh: "免费自建", en: "Free self-hosting" },
   "vector-databases:free_cloud": { zh: "长期免费托管", en: "Ongoing free hosting" },
+  "vector-databases:deployment_form": { zh: "部署形态", en: "Deployment form" },
   "vector-databases:embedded": { zh: "本地进程内使用", en: "Embedded local use" },
   "vector-databases:dense": { zh: "稠密向量检索", en: "Dense vector search" },
   "vector-databases:hybrid": { zh: "稀疏/关键词及混合检索", en: "Sparse / keyword and hybrid search" },
@@ -1500,6 +1501,11 @@ export const sourceLabels: Record<string, string> = {
 };
 
 export const featureValueShort: Record<string, { zh: string; en: string }> = {
+  deployment_service: { zh: "独立服务", en: "Server" },
+  deployment_service_embedded: { zh: "服务 / 嵌入", en: "Server / embedded" },
+  deployment_managed: { zh: "托管服务", en: "Managed" },
+  deployment_extension: { zh: "数据库扩展", en: "DB extension" },
+  deployment_embedded: { zh: "嵌入式库", en: "Embedded library" },
   yes: { zh: "✓", en: "✓" },
   no: { zh: "✗", en: "✗" },
   partial: { zh: "部分", en: "Partial" },
@@ -1509,6 +1515,11 @@ export const featureValueShort: Record<string, { zh: string; en: string }> = {
 };
 
 export const featureValueFull: Record<string, { zh: string; en: string }> = {
+  deployment_service: { zh: "独立服务", en: "Server" },
+  deployment_service_embedded: { zh: "服务 / 嵌入", en: "Server / embedded" },
+  deployment_managed: { zh: "托管服务", en: "Managed" },
+  deployment_extension: { zh: "数据库扩展", en: "DB extension" },
+  deployment_embedded: { zh: "嵌入式库", en: "Embedded library" },
   yes: { zh: "支持", en: "Yes" },
   no: { zh: "不支持", en: "No" },
   partial: { zh: "部分支持", en: "Partial" },

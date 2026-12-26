@@ -418,5 +418,6 @@ export function featClass(value: string): string {
   if (v === "partial") return "feat-partial";
   if (v === "paid") return "feat-paid";
   if (v === "na") return "feat-na";
+  if (["deployment_service","deployment_service_embedded","deployment_managed","deployment_extension","deployment_embedded"].includes(v)) return "feat-deployment";
   return "feat-unknown";
 }
