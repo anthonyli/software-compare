@@ -1,0 +1,498 @@
+{
+  "category_slug": "javascript-unit-testing",
+  "category_name_zh": "JavaScript / TypeScript 单元测试",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "本类覆盖 JS/TS 单元和集成测试；不等同于 Web 端到端测试、性能负载测试或静态类型检查。直接执行 TS 不代表类型检查，DOM 模拟也不等于真实浏览器。内置功能与需额外插件/工具、实验性 API 均分开标明。",
+  "features": [
+    {
+      "key": "assertions",
+      "label": "自带断言"
+    },
+    {
+      "key": "typescript",
+      "label": "直接运行 TypeScript"
+    },
+    {
+      "key": "mocking",
+      "label": "模拟函数与模块"
+    },
+    {
+      "key": "snapshots",
+      "label": "快照测试"
+    },
+    {
+      "key": "coverage",
+      "label": "覆盖率报告"
+    },
+    {
+      "key": "parallel",
+      "label": "并行执行"
+    },
+    {
+      "key": "watch",
+      "label": "文件监听重跑"
+    },
+    {
+      "key": "browser_unit",
+      "label": "真实浏览器单元测试"
+    }
+  ],
+  "products": [
+    {
+      "id": "vitest",
+      "name": "Vitest",
+      "official_url": "https://vitest.dev/",
+      "github_url": "https://github.com/vitest-dev/vitest",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "面向 Vite/Vue/React 等现代 JS/TS 工程的单元测试框架，复用构建配置并支持浏览器模式。",
+      "price_summary": "软件免费开源，无产品订阅；自有/第三方 CI 费用另计。",
+      "free_tier_limits": "原生 TS/JSX 转换并非默认类型检查；可以配置类型测试。V8 或 Istanbul 覆盖率需对应 @vitest/coverage-* 包；jsdom/happy-dom 是额外安装的 DOM 模拟，真实 Browser Mode 需要配置浏览器 provider（如 Playwright）。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费开源，运行环境、计算资源和 CI 服务自理。"
+        }
+      ],
+      "features": {
+        "assertions": {
+          "value": "yes",
+          "note": "内置 Chai 和 Jest 风格 expect。"
+        },
+        "typescript": {
+          "value": "yes",
+          "note": "复用 Vite 转换器，直接运行 TS/JSX；类型检查单独处理。"
+        },
+        "mocking": {
+          "value": "yes",
+          "note": "vi.fn、vi.spyOn、vi.mock 等；浏览器模式的模块模拟有环境限制。"
+        },
+        "snapshots": {
+          "value": "yes",
+          "note": "Jest 风格快照。"
+        },
+        "coverage": {
+          "value": "partial",
+          "note": "安装 V8 或 Istanbul 官方覆盖率包后可以使用。"
+        },
+        "parallel": {
+          "value": "yes",
+          "note": "测试文件独立工作进程或线程，并发测试和 CI 分片。"
+        },
+        "watch": {
+          "value": "yes",
+          "note": "基于模块依赖关系重跑受影响测试。"
+        },
+        "browser_unit": {
+          "value": "yes",
+          "note": "Browser Mode 使用真实浏览器 provider；组件测试需相应集成。"
+        }
+      },
+      "sources": [
+        "https://vitest.dev/guide/features",
+        "https://vitest.dev/guide/browser/",
+        "https://vitest.dev/guide/coverage",
+        "https://github.com/vitest-dev/vitest/releases/tag/v5.1.2"
+      ],
+      "github_stars": 17685,
+      "latest_release": "v5.1.2",
+      "latest_release_date": "2026-11-25 19:42",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "jest",
+      "name": "Jest",
+      "official_url": "https://jestjs.io/",
+      "github_url": "https://github.com/jestjs/jest",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "功能齐全的 JS 测试框架，集成断言、模拟、快照及覆盖率。",
+      "price_summary": "软件免费开源，无产品订阅；自有/第三方 CI 费用另计。",
+      "free_tier_limits": "TS/JSX 通常由 Babel 或 ts-jest 转换；Babel 转换不做类型检查。原生 ESM 支持仍为实验性，需 --experimental-vm-modules，ESM Mock 与 CommonJS 不同。jest-environment-jsdom 为模拟 DOM，不是真实浏览器。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费开源，运行环境、计算资源和 CI 服务自理。"
+        }
+      ],
+      "features": {
+        "assertions": {
+          "value": "yes",
+          "note": "内置 expect、matchers。"
+        },
+        "typescript": {
+          "value": "partial",
+          "note": "需要配置 Babel/ts-jest 等转换器或受支持的 Node 类型擦除。"
+        },
+        "mocking": {
+          "value": "yes",
+          "note": "内置 jest.fn、spyOn 和模块模拟；ESM 使用不同 API。"
+        },
+        "snapshots": {
+          "value": "yes",
+          "note": "内置文件和内联快照。"
+        },
+        "coverage": {
+          "value": "yes",
+          "note": "支持 --coverage、Babel 或 V8 provider。"
+        },
+        "parallel": {
+          "value": "yes",
+          "note": "不同测试文件由工作进程并行执行；支持分片。"
+        },
+        "watch": {
+          "value": "yes",
+          "note": "--watch 或 --watchAll。"
+        },
+        "browser_unit": {
+          "value": "no",
+          "note": "常用 jsdom 环境为模拟；真实浏览器需外部方案。"
+        }
+      },
+      "sources": [
+        "https://jestjs.io/",
+        "https://jestjs.io/docs/getting-started/",
+        "https://jestjs.io/docs/ecmascript-modules",
+        "https://jestjs.io/docs/configuration",
+        "https://jestjs.io/docs/snapshot-testing",
+        "https://github.com/jestjs/jest/releases/tag/v30.5.2"
+      ],
+      "github_stars": 45475,
+      "latest_release": "v30.5.2",
+      "latest_release_date": "2026-09-18 21:57",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "mocha",
+      "name": "Mocha",
+      "official_url": "https://mochajs.org/",
+      "github_url": "https://github.com/mochajs/mocha",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "经典可组合的 Node.js 与浏览器测试框架，适合按需选断言、模拟、覆盖率工具。",
+      "price_summary": "软件免费开源，无产品订阅；自有/第三方 CI 费用另计。",
+      "free_tier_limits": "Mocha 不捆绑断言库；可使用 node:assert 或 Chai，模拟和覆盖率需要外部工具。新 Node 可通过类型擦除运行 TS，但需 --extension ts 且未执行类型检查；浏览器发行包含 mocha.js/CSS，浏览器不支持 --parallel，Node 并行也不提供绝对测试隔离。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费开源，运行环境、计算资源和 CI 服务自理。"
+        }
+      ],
+      "features": {
+        "assertions": {
+          "value": "partial",
+          "note": "可选择 Node assert、Chai 等，并非框架自带。"
+        },
+        "typescript": {
+          "value": "partial",
+          "note": "新 Node 类型擦除，或另配 TS loader 与文件扩展名。"
+        },
+        "mocking": {
+          "value": "partial",
+          "note": "配合外部 spy/mock 库使用，不是内置模块模拟。"
+        },
+        "snapshots": {
+          "value": "partial",
+          "note": "需额外快照断言实现。"
+        },
+        "coverage": {
+          "value": "partial",
+          "note": "配合外部覆盖率工具。"
+        },
+        "parallel": {
+          "value": "partial",
+          "note": "Node 支持 --parallel；浏览器不支持，工作进程可复用且不保证隔离。"
+        },
+        "watch": {
+          "value": "partial",
+          "note": "CLI 文件监听不支持原生 ESM 测试文件。"
+        },
+        "browser_unit": {
+          "value": "yes",
+          "note": "官方浏览器脚本可在实际页面运行，非浏览器自动化框架。"
+        }
+      },
+      "sources": [
+        "https://mochajs.org/",
+        "https://mochajs.org/features/assertions/",
+        "https://mochajs.org/features/parallel-mode/",
+        "https://mochajs.org/running/browsers/",
+        "https://mochajs.org/running/cli/",
+        "https://mochajs.org/explainers/typescript/",
+        "https://mochajs.org/explainers/nodejs-native-esm-support/",
+        "https://mochajs.org/explainers/related-tools/",
+        "https://github.com/mochajs/mocha/releases/tag/v12.0.3"
+      ],
+      "github_stars": 22900,
+      "latest_release": "v12.0.3",
+      "latest_release_date": "2026-10-01 10:02",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "ava",
+      "name": "AVA",
+      "official_url": "https://avajs.dev/",
+      "github_url": "https://github.com/avajs/ava",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "强调测试文件隔离、并发与简洁断言的 Node.js 测试运行器。",
+      "price_summary": "软件免费开源，无产品订阅；自有/第三方 CI 费用另计。",
+      "free_tier_limits": "默认使用工作线程、测试文件隔离；文件内测试可并发运行。TS 官方推荐预编译并使用 @ava/typescript，或按 Node 版本使用类型擦除/loader。覆盖率使用外部工具，DOM 可用 jsdom 模拟，不等于真实浏览器。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费开源，运行环境、计算资源和 CI 服务自理。"
+        }
+      ],
+      "features": {
+        "assertions": {
+          "value": "yes",
+          "note": "内置 t.is、t.deepEqual、t.throws 等。"
+        },
+        "typescript": {
+          "value": "partial",
+          "note": "需配置预编译、Node 类型擦除或 loader。"
+        },
+        "mocking": {
+          "value": "unknown",
+          "note": "核心断言文档未核实内置模块模拟；可组合外部模拟库。"
+        },
+        "snapshots": {
+          "value": "yes",
+          "note": "内置 t.snapshot。"
+        },
+        "coverage": {
+          "value": "partial",
+          "note": "通过外部 c8 等覆盖率工具。"
+        },
+        "parallel": {
+          "value": "yes",
+          "note": "工作线程隔离文件；并发测试，CI 自动拆分。"
+        },
+        "watch": {
+          "value": "yes",
+          "note": "--watch 重跑受影响测试；CI 模式拒绝持续监听。"
+        },
+        "browser_unit": {
+          "value": "no",
+          "note": "运行在 Node.js；jsdom 为模拟，真实浏览器需外部驱动。"
+        }
+      },
+      "sources": [
+        "https://github.com/avajs/ava",
+        "https://github.com/avajs/ava/blob/main/docs/03-assertions.md",
+        "https://github.com/avajs/ava/blob/main/docs/06-configuration.md",
+        "https://github.com/avajs/ava/blob/main/docs/recipes/typescript.md",
+        "https://github.com/avajs/ava/blob/main/docs/recipes/code-coverage.md",
+        "https://github.com/avajs/ava/blob/main/docs/recipes/browser-testing.md",
+        "https://github.com/avajs/ava/blob/main/docs/recipes/watch-mode.md",
+        "https://github.com/avajs/ava/releases/tag/v8.6.1"
+      ],
+      "github_stars": 20821,
+      "latest_release": "v8.6.1",
+      "latest_release_date": "2026-12-23 04:41",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "node-test",
+      "name": "Node.js Test Runner (node:test)",
+      "official_url": "https://nodejs.org/api/test.html",
+      "github_url": "https://github.com/nodejs/node",
+      "license": "MIT (Node.js core); bundled third-party licenses",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Node.js 内置测试运行器，无需额外安装测试框架，适用于库、CLI 和服务端代码。",
+      "price_summary": "软件免费开源，无产品订阅；自有/第三方 CI 费用另计。",
+      "free_tier_limits": "随 Node.js 发行，不单独发布。当前生产 LTS 为 v26.15.1；v27 Alpha 不作为稳定版。GitHub Star 属于整个 Node.js 仓库。原生 TS 仅类型擦除，不处理 tsconfig 路径、需生成 JS 的类型语法和 JSX；测试本身不做类型检查。模块 mock 需实验性 flag，覆盖率仍为实验性。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费开源，运行环境、计算资源和 CI 服务自理。"
+        }
+      ],
+      "features": {
+        "assertions": {
+          "value": "yes",
+          "note": "node:assert 及测试上下文断言。"
+        },
+        "typescript": {
+          "value": "partial",
+          "note": "现代 Node 原生擦除类型，有语法及配置限制。"
+        },
+        "mocking": {
+          "value": "partial",
+          "note": "函数、方法、计时器模拟可用；mock.module 需要 --experimental-test-module-mocks。"
+        },
+        "snapshots": {
+          "value": "yes",
+          "note": "t.assert.snapshot；自 v23.4 起不再实验性。"
+        },
+        "coverage": {
+          "value": "partial",
+          "note": "--experimental-test-coverage，支持 lcov 等报告。"
+        },
+        "parallel": {
+          "value": "yes",
+          "note": "测试文件进程隔离及 --test-concurrency。"
+        },
+        "watch": {
+          "value": "yes",
+          "note": "node --test --watch。"
+        },
+        "browser_unit": {
+          "value": "no",
+          "note": "运行于 Node.js，非浏览器；真实浏览器需独立工具。"
+        }
+      },
+      "sources": [
+        "https://nodejs.org/api/test.html",
+        "https://nodejs.org/api/typescript.html",
+        "https://nodejs.org/en/about/previous-releases",
+        "https://nodejs.org/en/download/archive/v26.15.1",
+        "https://nodejs.org/en/blog/release/v26.15.1",
+        "https://github.com/nodejs/node/blob/v26.15.1/LICENSE"
+      ],
+      "github_stars": 122660,
+      "latest_release": "v26.15.1 LTS",
+      "latest_release_date": "2026-12-17",
+      "latest_release_date_note": "Node.js 官方 LTS 公告日期，未核实 GitHub Release 时间；与 27 Alpha 区分。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26",
+      "release_source": "catalog"
+    },
+    {
+      "id": "bun-test",
+      "name": "Bun Test (bun:test)",
+      "official_url": "https://bun.com/docs/test",
+      "github_url": "https://github.com/oven-sh/bun",
+      "license": "MIT (Bun core); JavaScriptCore / WebKit LGPL-2 and other third-party licenses",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Bun 内置 Jest 风格测试运行器，直接运行 JS/TS/JSX 并支持 Mock、快照和覆盖率。",
+      "price_summary": "软件免费开源，无产品订阅；自有/第三方 CI 费用另计。",
+      "free_tier_limits": "随 Bun 运行时发行，GitHub Star 属于整个 Bun 项目；MIT 核心包含另许可的 JavaScriptCore/WebKit 等依赖。与 Jest 并非完全兼容。覆盖率阈值有边界：statements 不执行，非并行模式仅 lcov 报告不强制阈值。默认测试文件共享全局，--parallel 默认启用 --isolate，也可显式选择隔离。DOM 环境需安装 happy-dom/jsdom，不是真实浏览器。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费开源，运行环境、计算资源和 CI 服务自理。"
+        }
+      ],
+      "features": {
+        "assertions": {
+          "value": "yes",
+          "note": "bun:test 内置 expect。"
+        },
+        "typescript": {
+          "value": "yes",
+          "note": "TS/JSX 内置转换；测试运行不替代 tsc。"
+        },
+        "mocking": {
+          "value": "yes",
+          "note": "mock、spyOn、mock.module；Jest API 不完全兼容。"
+        },
+        "snapshots": {
+          "value": "yes",
+          "note": "文件和内联快照。"
+        },
+        "coverage": {
+          "value": "yes",
+          "note": "--coverage、text/lcov 报告；非并行且仅 lcov 不强制阈值。"
+        },
+        "parallel": {
+          "value": "yes",
+          "note": "--parallel、--isolate、--concurrent、--shard；默认单进程。"
+        },
+        "watch": {
+          "value": "yes",
+          "note": "bun test --watch。"
+        },
+        "browser_unit": {
+          "value": "no",
+          "note": "happy-dom/jsdom 模拟，JavaScriptCore 并不是 Safari 浏览器测试。"
+        }
+      },
+      "sources": [
+        "https://bun.com/docs/test",
+        "https://bun.com/docs/test/parallel",
+        "https://bun.com/docs/test/dom",
+        "https://bun.com/docs/test/mocks",
+        "https://bun.com/docs/test/code-coverage",
+        "https://bun.com/docs/project/license",
+        "https://github.com/oven-sh/bun/releases/tag/bun-v1.5.0"
+      ],
+      "github_stars": 97557,
+      "latest_release": "bun-v1.5.0",
+      "latest_release_date": "2026-12-19 06:02",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
