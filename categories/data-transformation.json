@@ -1,0 +1,416 @@
+{
+  "category_slug": "data-transformation",
+  "category_name_zh": "数据转换与建模",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "此类工具以已加载的数据为输入，负责 SQL 模型、转换和依赖关系；不等同于数据抽取、仓库或完整数据治理平台。免费工具仍可能产生数据库查询、存储、日志及基础设施成本，增量策略和适配器能力取决于引擎及版本。开发隔离并非安全隔离；执行身份需要最小权限，避免误写生产数据。",
+  "features": [
+    {
+      "key": "local",
+      "label": "本地执行 / 自建"
+    },
+    {
+      "key": "multi_engine",
+      "label": "多数据引擎"
+    },
+    {
+      "key": "model",
+      "label": "SQL 模型与依赖"
+    },
+    {
+      "key": "incremental",
+      "label": "增量模型"
+    },
+    {
+      "key": "tests",
+      "label": "数据测试与审计"
+    },
+    {
+      "key": "environment",
+      "label": "开发与生产隔离"
+    },
+    {
+      "key": "lineage",
+      "label": "模型文档与血缘"
+    },
+    {
+      "key": "schedule",
+      "label": "调度与自动运行"
+    }
+  ],
+  "products": [
+    {
+      "id": "dbt",
+      "name": "dbt",
+      "official_url": "https://www.getdbt.com/",
+      "github_url": "https://github.com/dbt-labs/dbt",
+      "license": "Apache-2.0 (dbt OSS and Core v1); dbt Product Licensing Agreement (full v2); commercial platform",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "CLI",
+        "Web",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "以 SQL 模型、依赖、测试与文档组织数据仓库转换；v2 包含免费本地完整 dbt 和 Apache-2.0 的 dbt OSS。",
+      "price_summary": "本地完整 dbt 和 dbt OSS 均免费；托管 Developer 1 席、1 项目、每月 3,000 个成功模型；Starter US$100/用户/月，企业询价。",
+      "free_tier_limits": "dbt v2 的完整版本含专有组件，并非全部 Apache-2.0；dbt OSS 及旧 Core v1 保持 Apache-2.0。完整本地版不需登录、无人数限制，独有 SQL 理解与 LSP；作为第三方托管服务分发时，必须保留标准平台登录及功能接入，不可屏蔽。云 Developer 官方免费注册无需信用卡，3,000 成功模型/月的超额处理未核实；Starter 5 席、15,000 模型/月、5,000 查询指标/月，月付需卡；企业定制且 Catalog 列级血缘、SSO 等另分档。State 和 Wizard 是额外计量服务，不算无限免费；实际仓库计算和适配器兼容性另核。GitHub 发行及星标仅对应共享开源仓库，不代表完整专有发行。",
+      "prices": [
+        {
+          "plan": "本地 CLI",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "完整发行按产品许可；不需账户。"
+        },
+        {
+          "plan": "OSS 本地 CLI",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Apache-2.0；无席位费用。"
+        },
+        {
+          "plan": "托管 Developer",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "1 席、1 项目、3,000 成功模型/月。"
+        },
+        {
+          "plan": "Starter（月付）",
+          "price": "100",
+          "currency": "USD",
+          "period": "month",
+          "note": "美元/用户/月，另核实际用量和税费。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "企业及 Enterprise+ 定制。"
+        }
+      ],
+      "features": {
+        "local": {
+          "value": "yes",
+          "note": "完整 dbt 和 OSS 都可本地跑；许可不同。"
+        },
+        "multi_engine": {
+          "value": "yes",
+          "note": "适配多种 SQL 引擎，v2 适配器成熟度不同。"
+        },
+        "model": {
+          "value": "yes",
+          "note": "SQL/YAML 模型、依赖图和物化。"
+        },
+        "incremental": {
+          "value": "yes",
+          "note": "增量物化；引擎策略和 State 另计。"
+        },
+        "tests": {
+          "value": "yes",
+          "note": "数据测试与单元测试，支持程度按适配器。"
+        },
+        "environment": {
+          "value": "yes",
+          "note": "CLI target 与平台环境；企业治理另核。"
+        },
+        "lineage": {
+          "value": "partial",
+          "note": "本地文档/模型依赖；完整 Catalog 及列级血缘分档。"
+        },
+        "schedule": {
+          "value": "partial",
+          "note": "托管 Developer 作业调度，纯本地可接外部编排。"
+        }
+      },
+      "sources": [
+        "https://www.getdbt.com/licenses-faq",
+        "https://docs.getdbt.com/blog/comparing-dbt-and-dbt-oss",
+        "https://www.getdbt.com/pricing",
+        "https://www.getdbt.com/lp/dbt-free-account",
+        "https://docs.getdbt.com/faqs/Accounts/platform-upgrade-instructions",
+        "https://docs.getdbt.com/docs/local/install-dbt",
+        "https://docs.getdbt.com/docs/supported-data-platforms",
+        "https://docs.getdbt.com/docs/build/incremental-models",
+        "https://github.com/dbt-labs/dbt/releases/tag/v2.0.15"
+      ],
+      "github_stars": 14360,
+      "latest_release": "v2.0.15",
+      "latest_release_date": "2026-12-03",
+      "latest_release_date_note": "共享开源仓库最新 GitHub 正式发行（北京时间），并非完整专有二进制的版本承诺。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "sqlmesh",
+      "name": "SQLMesh",
+      "official_url": "https://sqlmesh.readthedocs.io/",
+      "github_url": "https://github.com/SQLMesh/sqlmesh",
+      "license": "Apache-2.0; commercial Tobiko Cloud",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Python",
+        "CLI",
+        "Web",
+        "Self-hosted",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Python 数据转换框架，按变更规划、虚拟环境和已处理区间管理 SQL/Python 模型。",
+      "price_summary": "Apache-2.0 自建免费；Tobiko Cloud 另收平台费和按量费，具体价格询价。",
+      "free_tier_limits": "SQLMesh v0.237.0 支持计划与应用、区间增量、模型单元测试、默认阻断型审计、内置调度及表/列级 SQL 血缘。虚拟环境让多个环境复用物理表，不能把它当作完全独立数据副本或权限沙箱；变更回填、测试或数据仓库计算仍可能收费。Tobiko Cloud 扩展协作、运行监控及安全；可选自托管 runner，但云端仍处理 SQL 元数据。未核实 Cloud 通用免费档、绑卡及超额单价。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "框架免费，数据库与执行资源另计。"
+        },
+        {
+          "plan": "商业 Cloud",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "平台费 + 使用费。"
+        }
+      ],
+      "features": {
+        "local": {
+          "value": "yes",
+          "note": "Python/CLI、本地或自有服务器。"
+        },
+        "multi_engine": {
+          "value": "yes",
+          "note": "DuckDB、Postgres、Snowflake、BigQuery 等。"
+        },
+        "model": {
+          "value": "yes",
+          "note": "SQL/Python 模型及自动依赖。"
+        },
+        "incremental": {
+          "value": "yes",
+          "note": "追踪版本和已处理区间、按计划回填。"
+        },
+        "tests": {
+          "value": "yes",
+          "note": "模型测试、可阻断或非阻断审计。"
+        },
+        "environment": {
+          "value": "yes",
+          "note": "虚拟环境及 plan/apply，不等同权限隔离。"
+        },
+        "lineage": {
+          "value": "yes",
+          "note": "SQL 解析和列级血缘。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "内置调度、外部编排及 Cloud。"
+        }
+      },
+      "sources": [
+        "https://github.com/SQLMesh/sqlmesh/releases/tag/v0.237.0",
+        "https://sqlmesh.readthedocs.io/en/stable/concepts/overview/",
+        "https://sqlmesh.readthedocs.io/en/stable/faq/faq/",
+        "https://sqlmesh.readthedocs.io/en/stable/concepts/audits/",
+        "https://sqlmesh.readthedocs.io/en/stable/installation/",
+        "https://www.tobikodata.com/tobiko-cloud"
+      ],
+      "github_stars": 3401,
+      "latest_release": "v0.237.0",
+      "latest_release_date": "2026-12-12",
+      "latest_release_date_note": "GitHub 最新正式发行日期（北京时间）；星标为采集时快照。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "google-dataform",
+      "name": "Google Cloud Dataform",
+      "official_url": "https://cloud.google.com/dataform",
+      "github_url": "https://github.com/dataform-co/dataform",
+      "license": "Apache-2.0 (Core); proprietary managed service",
+      "open_source": true,
+      "platforms": [
+        "CLI",
+        "Node.js",
+        "Web",
+        "Google Cloud",
+        "BigQuery"
+      ],
+      "pricing_model": "按量付费",
+      "summary": "Google Cloud 面向 BigQuery 的 SQLX 工作流，提供开源 Core 与托管开发、版本和调度。",
+      "price_summary": "Core 免费开源，托管 Dataform 服务免费；BigQuery 查询、存储、必需 Cloud Logging 及其他使用的云服务单独计费。",
+      "free_tier_limits": "Core 可本地编译并运行 SQL 工作流，但转换目标为 BigQuery；不等于离线数据处理。托管服务要求项目启用结算与 BigQuery/Dataform API，查询与日志收费遵循各自产品免费额度及实际地区，不能将 BigQuery Sandbox 无卡等同于托管 Dataform 无需结算。Git 版本、工作区编译覆写、release/workflow configuration 与 assertions 支持按依赖执行；IAM 和运行服务账号需按环境配置授权。",
+      "prices": [
+        {
+          "plan": "Core CLI",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Apache-2.0，外部 BigQuery 资源收费另计。"
+        },
+        {
+          "plan": "托管 Dataform",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "仅服务本身免费，关联服务按实际用量。"
+        }
+      ],
+      "features": {
+        "local": {
+          "value": "partial",
+          "note": "Core 可本地运行，托管服务不可自建；执行依赖 BigQuery。"
+        },
+        "multi_engine": {
+          "value": "no",
+          "note": "目标是 BigQuery，而不是通用多仓库。"
+        },
+        "model": {
+          "value": "yes",
+          "note": "SQLX/JavaScript 模型及引用依赖。"
+        },
+        "incremental": {
+          "value": "yes",
+          "note": "增量表、条件及全量刷新。"
+        },
+        "tests": {
+          "value": "yes",
+          "note": "内置及自定义 assertions。"
+        },
+        "environment": {
+          "value": "yes",
+          "note": "工作区覆写、发布与编译配置。"
+        },
+        "lineage": {
+          "value": "partial",
+          "note": "依赖图、表列描述与云目录集成，覆盖取决于来源。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "托管 workflow configuration 调度；Core 外部安排。"
+        }
+      },
+      "sources": [
+        "https://github.com/dataform-co/dataform/releases/tag/3.3.0",
+        "https://cloud.google.com/dataform/pricing",
+        "https://cloud.google.com/dataform",
+        "https://docs.cloud.google.com/dataform/docs/overview",
+        "https://docs.cloud.google.com/dataform/docs/create-repository",
+        "https://docs.cloud.google.com/dataform/docs/access-control",
+        "https://docs.cloud.google.com/dataform/docs/create-tables",
+        "https://docs.cloud.google.com/dataform/docs/sql-workflows",
+        "https://docs.cloud.google.com/bigquery/docs/sandbox"
+      ],
+      "github_stars": 1001,
+      "latest_release": "3.3.0",
+      "latest_release_date": "2026-12-21",
+      "latest_release_date_note": "GitHub 最新正式发行日期（北京时间）；星标为采集时快照。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "coalesce-transform",
+      "name": "Coalesce Transform",
+      "official_url": "https://coalesce.io/product/transform/",
+      "github_url": null,
+      "license": "Proprietary",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "CLI",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向数据团队的可视化及代码化 SQL 转换，提供节点模板、Git、列级血缘和受治理的部署。",
+      "price_summary": "Developer 免费 1 用户、1 项目、1 环境、每月 2,000 封顶生产动作；Starter 年付 US$1,800/用户/年（折合 $150/月），15,000 动作/月；更高级询价。",
+      "free_tier_limits": "生产动作指成功执行的节点、目录资产刷新或监测刷新；开发环境运行不计 Coalesce 动作，仓库费用仍可能发生。免费档仅含 Transform 与 Quality，无 Catalog，2,000 封顶；付费档超额按动作计费，具体费率、免费档触顶后的精确行为与绑卡要求未核实。Starter 最多 4 Transform 用户、1 项目/1 环境、18 万动作/年；Enterprise 才有不限项目和环境。主要引擎 Snowflake、Databricks SQL、Fabric、BigQuery；Redshift 官方 FAQ 标为私有预览，不等同 GA。14 天试用与长期 Developer 免费档不同。本地 CLI 管理云端工作区，并非完整免费自建。",
+      "prices": [
+        {
+          "plan": "Developer（免费）",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "1 用户、1 项目、1 环境、2,000 封顶生产动作/月。"
+        },
+        {
+          "plan": "Starter（年付）",
+          "price": "1800",
+          "currency": "USD",
+          "period": "year",
+          "note": "美元/用户/年；最多 4 Transform 用户，超额动作另计。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "Enterprise 与 Business Critical 定制。"
+        }
+      ],
+      "features": {
+        "local": {
+          "value": "no",
+          "note": "云平台，CLI 与节点文件不等同完整自建。"
+        },
+        "multi_engine": {
+          "value": "yes",
+          "note": "支持多仓库，Redshift 私有预览。"
+        },
+        "model": {
+          "value": "yes",
+          "note": "可视化或 SQL 节点、依赖和模板。"
+        },
+        "incremental": {
+          "value": "yes",
+          "note": "节点策略生成增量 merge/insert。"
+        },
+        "tests": {
+          "value": "yes",
+          "note": "节点测试及可配置失败处理。"
+        },
+        "environment": {
+          "value": "partial",
+          "note": "环境映射与部署；免费和 Starter 仅 1 环境。"
+        },
+        "lineage": {
+          "value": "yes",
+          "note": "Transform 列级血缘与文档；全栈 Catalog 付费。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "Job 调度与 CLI，生产动作受套餐限制。"
+        }
+      },
+      "sources": [
+        "https://coalesce.io/product/pricing/",
+        "https://coalesce.io/product/faqs/",
+        "https://coalesce.io/product/transform/",
+        "https://docs.coalesce.io/docs/transform",
+        "https://docs.coalesce.io/docs/data-platforms",
+        "https://docs.coalesce.io/docs/build-your-pipeline/data-quality-testing",
+        "https://docs.coalesce.io/docs/get-started/coalesce-fundamentals/nodes",
+        "https://docs.coalesce.io/docs/generated-documentation"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
