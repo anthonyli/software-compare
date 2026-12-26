@@ -1,0 +1,577 @@
+{
+  "category_slug": "rag-document-parsers",
+  "category_name_zh": "RAG 文档解析工具",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "本类面向 RAG 与知识库的文档结构化，并非普通截图 OCR 或完整知识库。自建软件、模型权重许可证、官方托管额度与价格分别核对。支持格式不意味着所有格式都具备相同还原能力；中文支持不等于在本地样本上的准确率，未进行性能或效果实测。",
+  "features": [
+    {
+      "key": "input_formats",
+      "label": "PDF / Office 输入"
+    },
+    {
+      "key": "ocr",
+      "label": "扫描件与图片 OCR"
+    },
+    {
+      "key": "chinese_ocr",
+      "label": "中文 OCR"
+    },
+    {
+      "key": "layout",
+      "label": "版面与阅读顺序"
+    },
+    {
+      "key": "tables",
+      "label": "表格结构还原"
+    },
+    {
+      "key": "formulas",
+      "label": "数学公式提取"
+    },
+    {
+      "key": "structured_output",
+      "label": "Markdown / 结构化 JSON"
+    },
+    {
+      "key": "rag_chunks",
+      "label": "面向检索的分块"
+    },
+    {
+      "key": "local_deployment",
+      "label": "本地 / 自托管解析"
+    },
+    {
+      "key": "hosted_api",
+      "label": "官方托管 API"
+    }
+  ],
+  "products": [
+    {
+      "id": "mineru",
+      "name": "MinerU",
+      "official_url": "https://mineru.net/",
+      "github_url": "https://github.com/opendatalab/MinerU",
+      "license": "LicenseRef-MinerU-Open-Source-License (Apache-2.0 + additional terms)",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "pricing_model": "源码可见；商业授权与官方应用计划另计",
+      "summary": "面向知识库与 Agent 的多格式文档解析，可将 PDF、扫描件、Office 与其他文档转换为 Markdown 或结构化数据。",
+      "price_summary": "自建通常免费，超过许可门槛需商业授权；官方应用与 API 价格另核。",
+      "free_tier_limits": "4.5.4 使用基于 Apache-2.0 的 MinerU 自定义许可，并非标准 OSI Apache-2.0。使用方与关联方合并口径，月活超过 1 亿或月总收入超过 US$20,000,000 任一门槛需单独商业许可；基于 MinerU 对第三方提供在线服务必须显著标注。模型需提前准备，支持本地 CPU、兼容 GPU 和 Apple Silicon；官方 API 文档的提交 300 次/分钟、结果查询 1,000 次/分钟、上传 10,000 文件/日（其中 HTML 最多 100）是限流而非经核实的免费套餐。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "遵守自定义许可、门槛与在线服务标识义务；本地资源自理。"
+        },
+        {
+          "plan": "付费许可",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "达到自定义许可商业门槛时另行取得。"
+        },
+        {
+          "plan": "Hosted API",
+          "price": "未核实",
+          "currency": null,
+          "period": null,
+          "note": "官方限流文档不等同免费额度与收费标准。"
+        }
+      ],
+      "features": {
+        "input_formats": {
+          "value": "yes",
+          "note": "PDF、图片、DOCX/PPTX/XLSX；4.5 亦支持更多 Office、ODF、HTML 等格式。"
+        },
+        "ocr": {
+          "value": "yes",
+          "note": "支持扫描 PDF、图像和文档页面识别。"
+        },
+        "chinese_ocr": {
+          "value": "yes",
+          "note": "官方多语种 OCR 与中文模型；未实测准确率。"
+        },
+        "layout": {
+          "value": "yes",
+          "note": "结构化内容、版面与源页/块定位。"
+        },
+        "tables": {
+          "value": "yes",
+          "note": "表格提取和结构化还原；复杂表格效果视模型。"
+        },
+        "formulas": {
+          "value": "yes",
+          "note": "公式识别与 LaTeX 输出。"
+        },
+        "structured_output": {
+          "value": "yes",
+          "note": "Markdown、结构化 JSON 及其他渲染输出。"
+        },
+        "rag_chunks": {
+          "value": "partial",
+          "note": "Doclib 支持文档检索及分页/块读取，通用向量分块与嵌入需下游管道。"
+        },
+        "local_deployment": {
+          "value": "yes",
+          "note": "本地模式预下载对应引擎模型；CJK、GPU 与 OS 选择需按文档配置。"
+        },
+        "hosted_api": {
+          "value": "yes",
+          "note": "官网提供云 API；限流不是计费额度。"
+        }
+      },
+      "sources": [
+        "https://opendatalab.github.io/MinerU/",
+        "https://opendatalab.github.io/MinerU/usage/model_source/",
+        "https://opendatalab.github.io/MinerU/reference/changelog/",
+        "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.4-released",
+        "https://github.com/opendatalab/MinerU/blob/mineru-4.5.4-released/LICENSE.md",
+        "https://mineru.net/doc/docs/limit_en/"
+      ],
+      "github_stars": 85947,
+      "latest_release": "mineru-4.5.4-released",
+      "latest_release_date": "2026-12-26 13:31",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "docling",
+      "name": "Docling",
+      "official_url": "https://docling-project.github.io/docling/",
+      "github_url": "https://github.com/docling-project/docling",
+      "license": "MIT (code); model licenses separate",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "summary": "LF AI & Data 项目的本地文档转换库，以统一 DoclingDocument 表示版面、表格和图片，供 RAG 管道使用。",
+      "price_summary": "MIT 代码免费，模型按各自许可；IBM watsonx 托管服务 US$4.36/RU 起，订阅 US$4,356/年起。",
+      "free_tier_limits": "v2.159.2 代码 MIT，具体模型权重需核对其单独许可。PDF 和部分 OCR 引擎必须预下载模型，并配置 artifacts_path 后才可隔离网络运行；默认远程服务禁用，如显式开启并选远程模型则可能上传内容。公式增强默认关闭，中文依赖所选 OCR 引擎、语言包与配置。IBM watsonx 商业托管服务使用另有专有模型的方案，1 RU 等于 1,000 页/对象或 5,000 万字符，按量 US$4.36/RU 起，订阅 US$4,356/1,000 RU/年起；官网有免费试用入口，试用额度未核实。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地软件免费，硬件、运维、外部模型与服务另计。"
+        },
+        {
+          "plan": "IBM Pay Per Use",
+          "price": "4.36",
+          "currency": "USD",
+          "period": null,
+          "note": "起/每 RU，1 RU 为 1,000 页/对象或 5,000 万字符。"
+        },
+        {
+          "plan": "IBM Subscription",
+          "price": "4356",
+          "currency": "USD",
+          "period": "year",
+          "note": "起/1,000 RU 每年。"
+        }
+      ],
+      "features": {
+        "input_formats": {
+          "value": "yes",
+          "note": "PDF、DOCX、PPTX、XLSX、图像、HTML、ODF 等。"
+        },
+        "ocr": {
+          "value": "yes",
+          "note": "可选择 OCR 引擎处理扫描件。"
+        },
+        "chinese_ocr": {
+          "value": "yes",
+          "note": "例如 RapidOCR 简体中文或支持 zh-Hans/zh-Hant 的引擎；需配置语言。"
+        },
+        "layout": {
+          "value": "yes",
+          "note": "高级 PDF 解析、阅读顺序和统一文档结构。"
+        },
+        "tables": {
+          "value": "yes",
+          "note": "表格识别，导出 CSV/HTML 等。"
+        },
+        "formulas": {
+          "value": "partial",
+          "note": "可选公式增强模型，默认关闭；非每种格式均支持。"
+        },
+        "structured_output": {
+          "value": "yes",
+          "note": "Markdown 和无损 DoclingDocument JSON。"
+        },
+        "rag_chunks": {
+          "value": "yes",
+          "note": "Docling Core 分块工具，也有下游 GenAI 集成。"
+        },
+        "local_deployment": {
+          "value": "yes",
+          "note": "提前准备 PDF/OCR 模型，使用本地 artifacts_path；远程模型默认禁用。"
+        },
+        "hosted_api": {
+          "value": "yes",
+          "note": "Docling Serve 自托管；官方文档列出 IBM watsonx 托管 REST API，商业定价单独。"
+        }
+      },
+      "sources": [
+        "https://docling-project.github.io/docling/",
+        "https://docling-project.github.io/docling/usage/supported_formats/",
+        "https://docling-project.github.io/docling/faq/",
+        "https://docling-project.github.io/docling/reference/cli/",
+        "https://docling-project.github.io/docling/usage/advanced_options/",
+        "https://docling-project.github.io/docling/concepts/OCR/",
+        "https://docling-project.github.io/docling/concepts/chunking/",
+        "https://docling-project.github.io/docling/usage/api_server/managed/",
+        "https://www.ibm.com/products/docling",
+        "https://github.com/docling-project/docling/releases/tag/v2.159.2",
+        "https://github.com/docling-project/docling/blob/v2.159.2/LICENSE",
+        "https://github.com/docling-project/docling-serve"
+      ],
+      "github_stars": 72457,
+      "latest_release": "v2.159.2",
+      "latest_release_date": "2026-12-24 00:20",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "marker-pdf",
+      "name": "Marker",
+      "official_url": "https://github.com/datalab-to/marker",
+      "github_url": "https://github.com/datalab-to/marker",
+      "license": "Apache-2.0 (code); modified OpenRAIL-M (weights, commercial restrictions)",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "开源代码免费；模型与服务另计",
+      "summary": "混合文档解析管道，通过 CPU 文本层与布局模型按需组合 OCR/VLM，并输出 Markdown、JSON、HTML 与分块。",
+      "price_summary": "代码免费；模型许可按使用场景。Datalab 云 API 为不同托管模型，定价页提供一次性试用 credit 与按用量收费。",
+      "free_tier_limits": "v2.2.1 代码 Apache-2.0，不应沿用旧 GPL 标签；模型权重另为修改版 OpenRAIL-M。官方商业免费条件为上一年度总收入和累计融资均低于 US$5,000,000，任一超过需商业许可；竞争产品用途不在免费许可内。fast 使用 CPU/MPS，no_ocr 不运行 OCR，balanced/vllm 使用本地 Surya；use_llm 可配置外部模型并产生额外费用或传输。Datalab API 当前定价：注册最高 US$10 一次性 credit，绑卡另最高 US$10；README 的工作邮箱月 5,000 页宣传与当前定价页不一致，不承诺月额度。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "代码与权重分别许可；权重商用条件及竞争限制见官方。"
+        },
+        {
+          "plan": "Cloud Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "一次性 credit 最高 US$10（无需卡），绑卡额外最高 US$10；非经核实月额度。"
+        },
+        {
+          "plan": "Launch",
+          "price": "300",
+          "currency": "USD",
+          "period": "year",
+          "note": "也可 US$25/月；年付用量池跨月共享，超额按处理器计费。"
+        },
+        {
+          "plan": "Team",
+          "price": "4800",
+          "currency": "USD",
+          "period": "year",
+          "note": "也可 US$400/月；按处理器计费。"
+        },
+        {
+          "plan": "付费许可",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "适用超过模型商用条件或需托管/专有部署的团队。"
+        }
+      ],
+      "features": {
+        "input_formats": {
+          "value": "yes",
+          "note": "PDF、图像、DOCX、PPTX、XLSX、HTML、EPUB。"
+        },
+        "ocr": {
+          "value": "yes",
+          "note": "fast、balanced、vllm OCR；no_ocr 模式跳过 OCR。"
+        },
+        "chinese_ocr": {
+          "value": "yes",
+          "note": "支持多语言；balanced 对 CJK/非拉丁脚本按需调用 VLM。"
+        },
+        "layout": {
+          "value": "yes",
+          "note": "Indra 布局与阅读顺序，输出可视化块。"
+        },
+        "tables": {
+          "value": "yes",
+          "note": "表格结构识别；复杂表格可选择增强路线。"
+        },
+        "formulas": {
+          "value": "partial",
+          "note": "balanced 或 vllm 可识别数学，use_llm 辅助行内公式；效果依模式。"
+        },
+        "structured_output": {
+          "value": "yes",
+          "note": "Markdown、JSON、HTML 及 chunks。"
+        },
+        "rag_chunks": {
+          "value": "yes",
+          "note": "直接输出 chunks；向量检索仍需下游组件。"
+        },
+        "local_deployment": {
+          "value": "yes",
+          "note": "CPU/MPS 本地模式，或本地 Surya 推理服务；模型许可另计。"
+        },
+        "hosted_api": {
+          "value": "yes",
+          "note": "Datalab 托管 API 使用 Chandra 等模型，不是 Marker 自建运行时。"
+        }
+      },
+      "sources": [
+        "https://github.com/datalab-to/marker/blob/v2.2.1/README.md",
+        "https://github.com/datalab-to/marker/blob/v2.2.1/LICENSE",
+        "https://github.com/datalab-to/marker/releases/tag/v2.2.1",
+        "https://docs.datalab.to/docs/on-prem/overview",
+        "https://www.datalab.to/pricing",
+        "https://huggingface.co/datalab-to/surya-ocr-2.5/blob/25063df4d5a076089a7734d4e91ca240f67bfd94/LICENSE"
+      ],
+      "github_stars": 41358,
+      "latest_release": "v2.2.1",
+      "latest_release_date": "2026-12-08 02:08",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "unstructured",
+      "name": "Unstructured",
+      "official_url": "https://unstructured.io/",
+      "github_url": "https://github.com/Unstructured-IO/unstructured",
+      "license": "Apache-2.0 (OSS library); hosted platform proprietary",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "文档分区、清理、分块和嵌入预处理工具，开源 Python 库与商业 Transform/Pipelines 平台分别提供。",
+      "price_summary": "开源库免费；托管 Personal 一次性 US$150 credit 无需卡，Balanced/Best US$0.010/0.015 每页，Team 无免费 credit。",
+      "free_tier_limits": "0.27.40 开源库 Apache-2.0，与商业模型和 Transform/Pipelines 不同。PDF OCR、表格及部分文档格式要求 Tesseract、系统依赖和模型；开源库默认包含遥测，可在导入前设置 DO_NOT_TRACK 或 SCARF_NO_ANALYTICS 非空关闭。云定价页 Personal 一次性 US$150，充值最低 US$50；Team 需卡、无免费额度。新策略 Balanced US$0.010/页、Best US$0.015/页，旧 Fast/Hi-Res/VLM US$0.002/0.020/0.030；不是统一永久 15,000 免费页；开源版数学公式还原能力未核实。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源 Python 库；系统依赖、模型和运维另计。"
+        },
+        {
+          "plan": "Personal",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "一次性 US$150 credit，无需卡；用完后最低充值 US$50。"
+        },
+        {
+          "plan": "Team Balanced",
+          "price": "0.010",
+          "currency": "USD",
+          "period": null,
+          "note": "按页；无免费额度，最低充值 US$50。"
+        },
+        {
+          "plan": "Best",
+          "price": "0.015",
+          "currency": "USD",
+          "period": null,
+          "note": "按页；新策略，复杂布局。"
+        },
+        {
+          "plan": "Business",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "独立实例或自有 VPC，按协议。"
+        }
+      ],
+      "features": {
+        "input_formats": {
+          "value": "yes",
+          "note": "PDF、图片、DOCX/PPTX/XLSX、HTML 等；各文件类型需不同依赖。"
+        },
+        "ocr": {
+          "value": "yes",
+          "note": "开源 PDF/image 支持 ocr_only/hi_res 策略。"
+        },
+        "chinese_ocr": {
+          "value": "yes",
+          "note": "Tesseract 语言包与 OCR agent 可选，需安装中文模型。"
+        },
+        "layout": {
+          "value": "yes",
+          "note": "类型化元素、metadata、hi_res 坐标；Fast 有版面限制。"
+        },
+        "tables": {
+          "value": "partial",
+          "note": "开源 hi_res 可推断表格结构；Fast 不等于表格还原，商业策略分开。"
+        },
+        "formulas": {
+          "value": "unknown",
+          "note": "开源分区文档未证实通用数学公式还原保障。"
+        },
+        "structured_output": {
+          "value": "yes",
+          "note": "开源结构化 JSON 元素；平台可输出 Markdown。"
+        },
+        "rag_chunks": {
+          "value": "yes",
+          "note": "开源分块、嵌入模块可接下游向量检索。"
+        },
+        "local_deployment": {
+          "value": "yes",
+          "note": "开源库/容器可在本地配置；遥测需显式关闭，外部模型另核。"
+        },
+        "hosted_api": {
+          "value": "yes",
+          "note": "商业 Transform API 与 Pipelines；与开源库区分。"
+        }
+      },
+      "sources": [
+        "https://github.com/Unstructured-IO/unstructured/blob/0.27.40/README.md",
+        "https://github.com/Unstructured-IO/unstructured/blob/0.27.40/LICENSE.md",
+        "https://github.com/Unstructured-IO/unstructured/releases/tag/0.27.40",
+        "https://docs.unstructured.io/open-source/core-functionality/partitioning",
+        "https://docs.unstructured.io/open-source/core-functionality/chunking",
+        "https://docs.unstructured.io/concepts/partitioning",
+        "https://unstructured.io/pricing/",
+        "https://unstructured.io/platform-terms-of-service"
+      ],
+      "github_stars": 16033,
+      "latest_release": "0.27.40",
+      "latest_release_date": "2026-12-21 03:57",
+      "latest_release_date_note": "GitHub 正式 Release 发布时间，已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "llamaparse",
+      "name": "LlamaParse",
+      "official_url": "https://developers.llamaindex.ai/llamaparse/",
+      "github_url": null,
+      "license": "Proprietary hosted Parse service; SDK license separate",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "API"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "托管文档解析 API，以不同解析层级读取扫描件、Office、表格和图表，返回 Markdown、文本或 JSON。",
+      "price_summary": "Pay as you go 每月 10,000 credits 免费，额外 US$1.25/1,000；Pro US$500/月含 500,000 credits，额外 US$1/1,000。",
+      "free_tier_limits": "v2 Parse Fast/Cost-effective/Agentic/Agentic Plus 分别消耗 1/3/10/25 credits/页，月免费额仅解析对应最多 10,000/3,333/1,000/400 页（无额外选项、未计其他服务）；Fast 不运行 AI 模型，不支持图表数据提取。表格、音频、置信分数等有单独计费规则；保留文件按 100 credits/GB/日收费，设置过期时间的临时文件不收存储费。免费额度用完默认暂停新任务，购买或自动充值另计；新客户不再有旧 Starter。5 个并发 Parse，Pro 20 个。LlamaParse 是托管服务，LiteParse 本地工具与 SDK 开源不代表服务可自托管；数学公式的各层级还原能力未核实。",
+      "prices": [
+        {
+          "plan": "Pay as you go",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每月 10,000 credits，不结转；额外 US$1.25/1,000。"
+        },
+        {
+          "plan": "Pro",
+          "price": "500",
+          "currency": "USD",
+          "period": "month",
+          "note": "500,000 credits/月；额外 US$1/1,000。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "自定义额度和契约。"
+        }
+      ],
+      "features": {
+        "input_formats": {
+          "value": "yes",
+          "note": "130+ 格式，PDF、Office、图片及电子表格。"
+        },
+        "ocr": {
+          "value": "yes",
+          "note": "OCR 支持扫描和照片；质量依图像和所选层级。"
+        },
+        "chinese_ocr": {
+          "value": "yes",
+          "note": "官方支持 ch_sim/ch_tra 等语言代码；未实测质量。"
+        },
+        "layout": {
+          "value": "yes",
+          "note": "结构化项目树、页码与框坐标；粒度按配置。"
+        },
+        "tables": {
+          "value": "yes",
+          "note": "表格结构、CSV、HTML、Markdown；选择适合复杂表格的层级。"
+        },
+        "formulas": {
+          "value": "unknown",
+          "note": "官方本轮功能文档未明确各层级通用数学公式还原保证。"
+        },
+        "structured_output": {
+          "value": "yes",
+          "note": "Markdown、文本和 JSON 按页输出。"
+        },
+        "rag_chunks": {
+          "value": "partial",
+          "note": "可供下游切分、索引；Index/Split 单独消耗 credits。"
+        },
+        "local_deployment": {
+          "value": "no",
+          "note": "托管 Parse API，不把本地 LiteParse 当作服务自托管。"
+        },
+        "hosted_api": {
+          "value": "yes",
+          "note": "官方云 API；不同层级和配置消耗 credits。"
+        }
+      },
+      "sources": [
+        "https://developers.llamaindex.ai/llamaparse/parse/",
+        "https://developers.llamaindex.ai/llamaparse/general/supported_document_types/",
+        "https://developers.llamaindex.ai/llamaparse/parse/guides/tiers/",
+        "https://developers.llamaindex.ai/llamaparse/parse/features/ocr-and-languages/",
+        "https://developers.llamaindex.ai/llamaparse/parse/features/tables/",
+        "https://developers.llamaindex.ai/llamaparse/parse/features/layout-and-bounding-boxes/",
+        "https://developers.llamaindex.ai/llamaparse/general/pricing/",
+        "https://developers.llamaindex.ai/llamaparse/general/billing/",
+        "https://developers.llamaindex.ai/llamaparse/quickstart/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
