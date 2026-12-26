@@ -15,7 +15,7 @@ test('API spec quality distinguishes syntax, style, version semantics, and local
 test('API spec quality facts have bilingual notes and developer grouping',()=>{
  for(const x of [c.notes,...c.products.flatMap(p=>[p.summary,p.price_summary,p.free_tier_limits,p.latest_release_date_note,...p.prices.map(x=>x.note),...Object.values(p.features).map(x=>x.note)])]){assert.equal(typeof en[x],'string',x);assert(en[x].length>0);assert.doesNotMatch(en[x],/[\u4e00-\u9fff]/,x)}
  const t=p=>fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8');
- assert.match(t('site/src/config.ts'),/"api-mocking-tools", "api-spec-quality", "performance-test-tools", "mobile-development-ides"/);
+ assert.match(t('site/src/config.ts'),/"api-mocking-tools", "api-spec-quality", "performance-test-tools", "web-e2e-testing", "mobile-development-ides"/);
  assert.match(t('site/src/i18n/labels.ts'),/"api-spec-quality": \{ zh: "API 规范质量与兼容性检查", en: "API specification quality and compatibility checks" \}/);
  assert.match(t('site/public/categories/api-spec-quality.svg'),/viewBox="0 0 480 260"/);
 });
