@@ -48,10 +48,6 @@ test("sitemap index covers every indexable page exactly once at its canonical ad
       assert.equal(new URL(url).pathname.startsWith("/p/"), file.startsWith("sitemap-products-"), url);
     }
   }
-  const robots = read("robots.txt").split(/\r?\n/);
-  for (const map of ["sitemap-index.xml", "sitemap-guides.xml"]) {
-    assert.ok(robots.includes(`Sitemap: ${origin}/${map}`));
-  }
   const expected = [];
   for (const name of readdirSync(dist, { recursive: true })) {
     const file = name.split(sep).join("/");
@@ -63,6 +59,33 @@ test("sitemap index covers every indexable page exactly once at its canonical ad
     expected.push(url);
   }
   assert.deepEqual([...sitemap].sort(), expected.sort());
+});
+
+test("robots advertises every current shard and a single complete text catalog", () => {
+  const robots = read("robots.txt").split(/\r?\n/);
+  assert.ok(robots.includes("User-agent: *") && robots.includes("Allow: /"));
+  const advertised = robots.filter(line => /^sitemap:/i.test(line));
+  const expected = [origin + "/sitemap-index.xml", ...maps, origin + "/sitemap-catalog.txt"];
+  assert.deepEqual(advertised.sort(), expected.map(url => "Sitemap: " + url).sort());
+
+  const guides = new Set(locations(guideMap));
+  const text = read("sitemap-catalog.txt");
+  const entries = text.trimEnd().split("\n");
+  assert.ok(entries.length <= 50000 && Buffer.byteLength(text) <= 50 * 1024 * 1024);
+  assert.deepEqual(entries, sitemap.filter(url => !guides.has(url)).sort());
+});
+
+test("catalog footers link directly to both guide hubs without scripts", () => {
+  for (const url of sitemap) {
+    const { pathname } = new URL(url);
+    if (!/^\/(?:p|c|workflows)\//.test(pathname)) continue;
+    const footer = html(pathname).match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+    assert.ok(footer, pathname);
+    const anchors = tags(footer, "a");
+    for (const [lang, href] of [["zh-CN", hub], ["en", "/en" + hub]]) {
+      assert.ok(anchors.some(a => a.href === href && a.hreflang === lang && a.lang === lang), pathname + " → " + href);
+    }
+  }
 });
 
 test("the homepage, categories and matching products link to both language URLs without scripts", () => {
