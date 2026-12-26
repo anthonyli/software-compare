@@ -709,3 +709,5 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 - 2026-12-26: time-series databases: InfluxData logo requires express written license; VictoriaMetrics brand governance requires review of non-standard usage, compact clear-space and exact product symbol not established; TimescaleDB, QuestDB, TDengine and GreptimeDB explicit permission for exact reusable product marks not confirmed. Use existing site defaults pending source and rights verification.
 
 - 2026-12-26: analytical databases: DuckDB comparison text permitted but logo alongside other products requires approval; ClickHouse trademark policy does not grant general logo rights; Apache projects attribution/use conditions and StarRocks/MotherDuck exact display rights not established. Use default product marks pending permission.
+
+- 2026-12-26: data integration: Debezium license requires prior written permission for its marks; no suitable independent comparison-logo grants confirmed for Airbyte, Meltano, Apache NiFi, Apache SeaTunnel or dlt. Use default product marks.

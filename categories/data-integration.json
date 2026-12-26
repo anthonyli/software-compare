@@ -1,0 +1,595 @@
+{
+  "category_slug": "data-integration",
+  "category_name_zh": "数据集成与 ETL",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "数据集成（ETL/ELT）关注跨系统抽取、转换、加载，区别于工作流自动化、任务编排和数据库本身。按游标增量不等于日志 CDC，定期 CDC 批次不等于持续流式处理；数据端到端一致性取决于源、目标、状态和重试语义。免费自建不含基础设施与运维。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "免费自建"
+    },
+    {
+      "key": "visual",
+      "label": "可视化管道配置"
+    },
+    {
+      "key": "batch",
+      "label": "批量数据同步"
+    },
+    {
+      "key": "incremental",
+      "label": "增量状态同步"
+    },
+    {
+      "key": "cdc",
+      "label": "数据库日志 CDC"
+    },
+    {
+      "key": "stream",
+      "label": "持续流式处理"
+    },
+    {
+      "key": "transform",
+      "label": "内置数据转换"
+    },
+    {
+      "key": "schedule",
+      "label": "内置定时与运行管理"
+    }
+  ],
+  "products": [
+    {
+      "id": "airbyte",
+      "name": "Airbyte",
+      "official_url": "https://airbyte.com/",
+      "github_url": "https://github.com/airbytehq/airbyte",
+      "license": "Elastic-2.0 (Core / public connectors; protocol exceptions)",
+      "open_source": false,
+      "platforms": [
+        "Linux",
+        "Kubernetes",
+        "Docker",
+        "Self-hosted",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "可自建的数据复制平台，提供网站 API、数据库接入、连接器构建器和定时增量同步。",
+      "price_summary": "Core 免费自建（ELv2，非 OSI 开源）；Cloud Standard US$20/月起，Plus US$189/月起。",
+      "free_tier_limits": "官方 Core 2.6（2026-11-25），当前部署需 Helm Chart v2（Kubernetes）；GitHub Latest 仍显示 2.0.0，平台版本按官方发行说明；2.5 在 11 月 25 日安装的镜像可能受影响，官方建议轮换环境变量并升级。ELv2 允许内部商业使用和修改，禁止把 Airbyte 托管服务作为同类 ETL 产品卖给他人，协议仓库例外，连接器具体许可看元数据。Cloud 14 天含 400 credits 试用，无信用卡；Standard 每月 5 credits，约 1 GB，最短 1 小时，Plus 15 分钟、SSO、2 工作区；Pro/Flex 容量询价。CDC 初次快照、后续按日志读取；不等于实时流处理，删除同步取决于目标模式和主键。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件及运维另计。"
+        },
+        {
+          "plan": "Cloud Trial",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "14 天，400 credits；无永久免费云层承诺。"
+        },
+        {
+          "plan": "Standard",
+          "price": "20",
+          "currency": "USD",
+          "period": "month",
+          "note": "起价，含 5 credits，按来源类别计量。"
+        },
+        {
+          "plan": "Plus",
+          "price": "189",
+          "currency": "USD",
+          "period": "month",
+          "note": "起价，按 credit 包。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业服务另行报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "ELv2 Core 免费自建，但许可限制提供托管竞争服务。"
+        },
+        "visual": {
+          "value": "yes",
+          "note": "Core UI 与 Connector Builder。"
+        },
+        "batch": {
+          "value": "yes",
+          "note": "全量及定时同步。"
+        },
+        "incremental": {
+          "value": "yes",
+          "note": "游标增量及状态。"
+        },
+        "cdc": {
+          "value": "yes",
+          "note": "受支持的数据库日志 CDC，需相关权限。"
+        },
+        "stream": {
+          "value": "partial",
+          "note": "重复调度复制任务，不是通用持续流计算。"
+        },
+        "transform": {
+          "value": "partial",
+          "note": "字段映射/选取；复杂仓库转换通常使用 dbt。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "内置同步计划和日志，周期按部署/套餐。"
+        }
+      },
+      "sources": [
+        "https://docs.airbyte.com/community/licenses",
+        "https://docs.airbyte.com/community/licenses/license-faq",
+        "https://airbyte.com/pricing?tab=replication",
+        "https://docs.airbyte.com/release_notes/self-managed/v-2.6",
+        "https://github.com/airbytehq/airbyte/releases/tag/v2.0.0",
+        "https://docs.airbyte.com/platform/understanding-airbyte/cdc",
+        "https://docs.airbyte.com/platform/using-airbyte/core-concepts/sync-modes",
+        "https://docs.airbyte.com/platform",
+        "https://docs.airbyte.com/release_notes/self-managed/v-2.0"
+      ],
+      "github_stars": null,
+      "latest_release": "2.6",
+      "latest_release_date": "2026-11-25",
+      "latest_release_date_note": "官方平台发行说明；GitHub Latest 并非实际平台最新发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26",
+      "release_source": "catalog"
+    },
+    {
+      "id": "meltano",
+      "name": "Meltano",
+      "official_url": "https://meltano.com/",
+      "github_url": "https://github.com/meltano/meltano",
+      "license": "MIT (Meltano Open)",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows (WSL)",
+        "Docker",
+        "Self-hosted",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "以代码和 Singer tap/target 插件组织 ELT，适合 Git 管理、CLI 运行、外部编排。",
+      "price_summary": "Open 免费；Cloud 试用 100 计算小时/30 天，Starter £12,000/年，Growth £30,000/年。",
+      "free_tier_limits": "Open 4.5.0 免费 MIT 引擎，Windows 原生功能未完全支持，建议 WSL；插件许可单独确认，配置 meltano.yml 与状态 ID；增量/日志 CDC 需对应 tap 明确支持，不能所有源统一承诺。Open CLI 为主，定时运行需 Airflow/Dagster/cron 等外部调度，旧 UI 不再作为主要产品。Cloud 试用需工作邮箱，100 小时/30 天；Starter £12,000/年含 200 计算小时/月，超额 £2/小时、5 工作区；Growth £30,000/年含 2,000 小时/月，超出 20% buffer 后 £1.75/小时，50 工作区；商业平台不是 MIT 核心。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件及运维另计。"
+        },
+        {
+          "plan": "Cloud Trial",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "100 小时/30 天，工作邮箱注册。"
+        },
+        {
+          "plan": "Starter",
+          "price": "12000",
+          "currency": "GBP",
+          "period": "year",
+          "note": "英镑年费；200 小时/月，超额 £2/小时。"
+        },
+        {
+          "plan": "Growth",
+          "price": "30000",
+          "currency": "GBP",
+          "period": "year",
+          "note": "英镑年费；2,000 小时/月，超出 20% buffer 后 £1.75/小时。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业服务另行报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "MIT Open。"
+        },
+        "visual": {
+          "value": "partial",
+          "note": "Open CLI/配置为主；Cloud 托管界面。"
+        },
+        "batch": {
+          "value": "yes",
+          "note": "Singer tap/target ELT 批处理。"
+        },
+        "incremental": {
+          "value": "yes",
+          "note": "状态 ID 与支持增量的 tap。"
+        },
+        "cdc": {
+          "value": "partial",
+          "note": "依赖支持日志 CDC 的 tap。"
+        },
+        "stream": {
+          "value": "partial",
+          "note": "通常按任务运行；非通用持续流引擎。"
+        },
+        "transform": {
+          "value": "yes",
+          "note": "内置 stream maps；复杂 dbt 模型作为插件。"
+        },
+        "schedule": {
+          "value": "partial",
+          "note": "配置计划、外部执行；Cloud 内置定时运行。"
+        }
+      },
+      "sources": [
+        "https://docs.meltano.com/getting-started/which-meltano",
+        "https://meltano.com/pricing",
+        "https://meltano.com/meltano-open-vs-cloud",
+        "https://docs.meltano.com/guide/integration",
+        "https://docs.meltano.com/guide/troubleshooting",
+        "https://docs.meltano.com/guide/installation-guide",
+        "https://docs.meltano.com/meltano-open/meltano-at-a-glance",
+        "https://github.com/meltano/meltano/releases/tag/v4.5.0"
+      ],
+      "github_stars": null,
+      "latest_release": "v4.5.0",
+      "latest_release_date": "2026-12-24",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "apache-nifi",
+      "name": "Apache NiFi",
+      "official_url": "https://nifi.apache.org/",
+      "github_url": "https://github.com/apache/nifi",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Docker",
+        "Self-hosted",
+        "Web"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "可视化流式数据处理与路由平台，带队列、背压、数据血缘和记录转换。",
+      "price_summary": "Apache-2.0 免费自建，无软件付费墙。",
+      "free_tier_limits": "NiFi 2.13.0 需 Java 21；处理器连接 FlowFile，支持单节点或集群、背压、持久队列和数据 provenance/replay（受保留期限制）。MySQL CaptureChangeMySQL 可读取日志事件，但不保证所有数据库 CDC，需额外数据库配置；QueryRecord 基于 Calcite 执行记录级 SQL。内置处理器调度，不等同通用 DAG 编排。NiFi Registry 于 2026 年 2 月弃用并计划 3.0 移除，建议迁移 Git-based flow registry。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件及运维另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0。"
+        },
+        "visual": {
+          "value": "yes",
+          "note": "拖拽连接处理器和端口。"
+        },
+        "batch": {
+          "value": "yes",
+          "note": "文件/数据库/HTTP 批等。"
+        },
+        "incremental": {
+          "value": "partial",
+          "note": "取决于处理器状态和查询策略。"
+        },
+        "cdc": {
+          "value": "partial",
+          "note": "CaptureChangeMySQL；并非所有数据库。"
+        },
+        "stream": {
+          "value": "yes",
+          "note": "持续数据流、队列、背压。"
+        },
+        "transform": {
+          "value": "yes",
+          "note": "记录转换、QueryRecord SQL、路由。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "处理器调度、运行管理、provenance。"
+        }
+      },
+      "sources": [
+        "https://nifi.apache.org/nifi-docs/overview.html",
+        "https://nifi.apache.org/nifi-docs/user-guide.html",
+        "https://nifi.apache.org/nifi-docs/administration-guide.html",
+        "https://nifi.apache.org/components/org.apache.nifi.cdc.mysql.processors.CaptureChangeMySQL/",
+        "https://nifi.apache.org/components/org.apache.nifi.processors.standard.QueryRecord/",
+        "https://nifi.apache.org/download/",
+        "https://github.com/apache/nifi/releases/tag/rel/nifi-2.13.0"
+      ],
+      "github_stars": null,
+      "latest_release": "rel/nifi-2.13.0",
+      "latest_release_date": "2026-11-26",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "apache-seatunnel",
+      "name": "Apache SeaTunnel",
+      "official_url": "https://seatunnel.apache.org/",
+      "github_url": "https://github.com/apache/seatunnel",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Kubernetes",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "分布式批流一体数据同步引擎，配置源、转换和目标，支持 Zeta/Flink/Spark。",
+      "price_summary": "Apache-2.0 免费自建，硬件、商业托管和第三方驱动费用另计。",
+      "free_tier_limits": "3.1.0 正式版最低 Java 11，支持至 Java 17。在 Zeta、Flink、Spark 上运行部分能力依引擎与连接器。CDC 源支持 MySQL/PostgreSQL 等；JDBC sink exactly-once 需 XA 事务及对应配置，不能把所有连接器视为一致。3.1 内置 Web UI 仅可视化查看运行指标与 DAG；提交、停止、恢复通过 CLI/REST。独立 SeaTunnel Web 子项目已经停止维护，官方明确不要部署 1.0.2（CVE-2026-128981），不能算当前可视化创建工具。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件及运维另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 自建。"
+        },
+        "visual": {
+          "value": "no",
+          "note": "内置 UI 仅查看；独立 Web 已退役。"
+        },
+        "batch": {
+          "value": "yes",
+          "note": "批量同步及多表加载。"
+        },
+        "incremental": {
+          "value": "yes",
+          "note": "状态、checkpoint 及恢复，依连接器。"
+        },
+        "cdc": {
+          "value": "yes",
+          "note": "数据库 CDC 源。"
+        },
+        "stream": {
+          "value": "yes",
+          "note": "流模式及 Zeta/Flink/Spark。"
+        },
+        "transform": {
+          "value": "yes",
+          "note": "SQL/filter 等 Transform-V2。"
+        },
+        "schedule": {
+          "value": "partial",
+          "note": "CLI/REST 管理运行；周期任务可由外部调度。"
+        }
+      },
+      "sources": [
+        "https://seatunnel.apache.org/",
+        "https://seatunnel.apache.org/download/",
+        "https://seatunnel.apache.org/docs/architecture/overview/",
+        "https://seatunnel.apache.org/docs/connectors/source/PostgreSQL-CDC/",
+        "https://seatunnel.apache.org/docs/3.0.0/connectors/sink/Jdbc/",
+        "https://seatunnel.apache.org/docs/3.1.0/engines/zeta/web-ui/",
+        "https://github.com/apache/seatunnel/releases/tag/3.1.0"
+      ],
+      "github_stars": null,
+      "latest_release": "3.1.0",
+      "latest_release_date": "2026-11-17",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "dlt-python",
+      "name": "dlt",
+      "official_url": "https://dlthub.com/product/dlt",
+      "github_url": "https://github.com/dlt-hub/dlt",
+      "license": "Apache-2.0 (dlt library; dltHub is commercial)",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Python",
+        "Self-hosted",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Python 数据加载库，自动 schema 推断、嵌套规范化、增量与多个目的地。",
+      "price_summary": "dlt 免费 Apache-2.0；独立 dltHub 商业服务 14 天 US$50 试用额度，之后 US$10/运行小时。",
+      "free_tier_limits": "dlt 1.34.0；Python 代码定义源与管道，普通增量游标不是 CDC；已验证源 pg_replication 可读 PostgreSQL 逻辑复制，需 publication/slot 和权限。dlt 核心本地无需独立后台服务，运行调度需自行管理。高级 MS SQL Change Tracking、特定 premium destinations、dltHub AI Harness、托管运行与数据质量属于商业许可；PAYG US$10/真实运行小时、无最低消费、1 生产工作区、无限用户、未含 VAT；不把云端编排视作 OSS 库。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件及运维另计。"
+        },
+        {
+          "plan": "dltHub Trial",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "14 天，US$50 试用 credits，无信用卡。"
+        },
+        {
+          "plan": "dltHub PAYG",
+          "price": "10",
+          "currency": "USD",
+          "period": "hour",
+          "note": "每实际运行小时，无最低消费，未含 VAT。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业服务另行报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 Python 库。"
+        },
+        "visual": {
+          "value": "no",
+          "note": "代码优先，检查界面不是无代码编排器。"
+        },
+        "batch": {
+          "value": "yes",
+          "note": "Python 管道抽取、规范化、加载。"
+        },
+        "incremental": {
+          "value": "yes",
+          "note": "schema、pipeline state 和 incremental。"
+        },
+        "cdc": {
+          "value": "partial",
+          "note": "pg_replication 支持 PostgreSQL 日志；其他源需各自实现。"
+        },
+        "stream": {
+          "value": "partial",
+          "note": "可读 Kafka 等；库按 run 执行，非持续流引擎。"
+        },
+        "transform": {
+          "value": "partial",
+          "note": "规范化与自定义 Python 处理；商业 dltHub 转换管道独立。"
+        },
+        "schedule": {
+          "value": "partial",
+          "note": "CLI 检查；调度自管或商业 dltHub。"
+        }
+      },
+      "sources": [
+        "https://dlthub.com/docs/hub/getting-started/oss-and-dlthub",
+        "https://dlthub.com/pricing",
+        "https://dlthub.com/docs/dlt-ecosystem/verified-sources/pg_replication",
+        "https://dlthub.com/docs/general-usage/pipeline",
+        "https://dlthub.com/docs/reference/installation",
+        "https://dlthub.com/docs/reference/explainers/how-dlt-works",
+        "https://github.com/dlt-hub/dlt/releases/tag/1.34.0"
+      ],
+      "github_stars": null,
+      "latest_release": "1.34.0",
+      "latest_release_date": "2026-12-22",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "debezium",
+      "name": "Debezium",
+      "official_url": "https://debezium.io/",
+      "github_url": "https://github.com/debezium/debezium",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Java",
+        "Docker",
+        "Kubernetes",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "数据库变更数据捕获平台，将提交的行变化转为事件，支持 Kafka Connect、Server、Java Engine。",
+      "price_summary": "Apache-2.0 免费自建；Kafka/Kubernetes 等基础设施另计。",
+      "free_tier_limits": "3.8.0.Final 2026-12-17，官网发行说明；GitHub Releases 没有对应 Latest 标签发行。使用 Kafka Connect 源连接器捕获数据库日志，Kafka sink 或 Debezium Server 将事件送往其他系统；Server 可不依赖 Kafka；Embedded Engine 是 Java 库但容错弱于分布式方案。传统部署通过 Kafka Connect 等运行，Debezium Platform 可在 Kubernetes 配置和管理管道。快照后持续 CDC，不是任意 SaaS/API 批量抽取；单消息转换与目标连接器支持不等于任意复杂 ETL，更不能保证所有目标端到端 exactly-once。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件及运维另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0。"
+        },
+        "visual": {
+          "value": "yes",
+          "note": "Debezium Platform Kubernetes 管道 UI。"
+        },
+        "batch": {
+          "value": "partial",
+          "note": "初次/增量快照，不是通用批 ETL。"
+        },
+        "incremental": {
+          "value": "yes",
+          "note": "从日志偏移与快照状态继续。"
+        },
+        "cdc": {
+          "value": "yes",
+          "note": "专用数据库日志 CDC。"
+        },
+        "stream": {
+          "value": "yes",
+          "note": "持续流事件。"
+        },
+        "transform": {
+          "value": "partial",
+          "note": "SMT 与目标连接器，非通用复杂转换。"
+        },
+        "schedule": {
+          "value": "partial",
+          "note": "Platform 管理 CDC 管道；非批任务定时编排。"
+        }
+      },
+      "sources": [
+        "https://debezium.io/",
+        "https://debezium.io/license/",
+        "https://debezium.io/documentation/reference/stable/architecture.html",
+        "https://debezium.io/documentation/faq/",
+        "https://debezium.io/releases/3.8/",
+        "https://debezium.io/releases/3.8/release-notes.html",
+        "https://debezium.io/blog/2026/12/17/debezium-3-8-final-released/"
+      ],
+      "github_stars": null,
+      "latest_release": "3.8.0.Final",
+      "latest_release_date": "2026-12-17",
+      "latest_release_date_note": "官网 3.8 Final 正式发行说明。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26",
+      "release_source": "catalog"
+    }
+  ]
+}
