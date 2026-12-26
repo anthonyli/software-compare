@@ -67,13 +67,14 @@
       "license": "Apache-2.0（代码）；地图数据另有许可",
       "pricing_model": "完全免费",
       "price_summary": "免费开源，接受捐赠；地图数据再分发遵循单独许可。",
-      "free_tier_limits": "离线使用需先下载地图；定位依赖设备，地图详细程度因地区和 OSM 数据而异。",
+      "free_tier_limits": "离线使用需先下载地图；定位依赖设备，地图详细程度因地区和 OSM 数据而异。iOS 支持通过 iCloud 备份和同步收藏与轨迹；也可独立手动导出。离线导航本身不保证云备份或换机恢复。",
       "summary": "用于徒步和骑行的手机离线地图，支持路线规划、轨迹记录及沿已有轨迹导航；官方声明无广告和跟踪。",
       "sources": [
         "https://organicmaps.app/",
         "https://github.com/organicmaps/organicmaps",
         "https://organicmaps.app/faq/bookmarks/how-to-export/",
-        "https://organicmaps.app/news/2026-12-02/track-navigation-faster-search-avoid-difficult-trails-stairs-unpaved-roads-december-2026/"
+        "https://organicmaps.app/news/2026-12-02/track-navigation-faster-search-avoid-difficult-trails-stairs-unpaved-roads-december-2026/",
+        "https://organicmaps.app/news/2024-06-06/organic-maps-now-with-icloud-backup-and-sync/"
       ],
       "collected_at": "2026-11-13"
     },
@@ -453,7 +454,7 @@
       "pricing_model": "免费，接受自愿捐赠",
       "price_summary": "应用免费，不需要付费解锁地图；数据下载和设备成本另计。",
       "prices": [],
-      "free_tier_limits": "离线前需下载地图；路线质量取决于地图数据与设备定位，不能替代现场判断。GPX 导入不等于沿导入轨迹逐向导航。主动发给支持人员的日志可能包含 GPS 和书签，发送前应检查。未实测野外可靠性或 M4 性能。",
+      "free_tier_limits": "离线前需下载地图；路线质量取决于地图数据与设备定位，不能替代现场判断。GPX 导入不等于沿导入轨迹逐向导航。主动发给支持人员的日志可能包含 GPS 和书签，发送前应检查。未实测野外可靠性或 M4 性能。离线导航不依赖云同步。iOS 支持通过 iCloud 同步收藏与轨迹；Android 可定期将收藏导出至设备指定目录，不等于云备份或定期导出全部轨迹。卸载会删除设备上的收藏与轨迹，建议先手动导出。",
       "summary": "社区维护的离线地图，支持步行/骑行规划、轨迹记录和 GPX/KML 导入。GitHub 是 Codeberg 主仓库的镜像。",
       "features": {
         "offline_maps": {
@@ -484,7 +485,9 @@
         "https://www.comaps.app/support/does-the-app-support-tracking-routes/",
         "https://www.comaps.app/support/how-to-import-a-gpx-kml-track/",
         "https://www.comaps.app/support/what-would-happen-with-my-favorite-places-bookmarks-and-tracks-after-uninstalling-the-app/",
-        "https://github.com/comaps/comaps/blob/c868fa733bd77a99cb3b72659ac90cbaa3214b65/data/faq.html#L1390"
+        "https://github.com/comaps/comaps/blob/c868fa733bd77a99cb3b72659ac90cbaa3214b65/data/faq.html#L1390",
+        "https://www.comaps.app/support/where-are-favorite-places-bookmarks-saved/",
+        "https://apps.apple.com/jp/app/comaps/id6747180809"
       ],
       "collected_at": "2026-11-15"
     },
