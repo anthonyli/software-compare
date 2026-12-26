@@ -1,0 +1,548 @@
+{
+  "category_slug": "game-engines",
+  "category_name_zh": "游戏引擎与实时交互开发",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "游戏引擎是运行时和开发工具，不等同于 3D 建模软件。开发编辑器的宿主系统与作品发布平台分开；主机发布通常需平台方批准、专用 SDK、设备及认证，收费也可能不同。免费编辑器不代表所有收入、云服务、第三方素材、AI、发布或引擎再分发都免费；源码可查看不等于 OSI 开源。未实测硬件帧率或实际发行。",
+  "features": [
+    {
+      "key": "two_d",
+      "label": "2D 游戏"
+    },
+    {
+      "key": "three_d",
+      "label": "3D 实时渲染"
+    },
+    {
+      "key": "visual_editor",
+      "label": "可视化场景编辑器"
+    },
+    {
+      "key": "script",
+      "label": "脚本与代码开发"
+    },
+    {
+      "key": "web_export",
+      "label": "Web 导出"
+    },
+    {
+      "key": "mobile_export",
+      "label": "手机端发布"
+    },
+    {
+      "key": "console_export",
+      "label": "主机平台发布"
+    },
+    {
+      "key": "engine_source",
+      "label": "可查看引擎源码"
+    }
+  ],
+  "products": [
+    {
+      "id": "godot-engine",
+      "name": "Godot Engine",
+      "official_url": "https://godotengine.org/",
+      "github_url": "https://github.com/godotengine/godot",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "Web"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "免费开源的 2D/3D 游戏引擎，集成场景、脚本、动画和调试工具。",
+      "price_summary": "MIT 引擎完全免费，无席位费或收入分成；第三方主机移植、平台与商店成本另计。",
+      "free_tier_limits": "4.8 稳定版。桌面编辑器支持 GDScript 和独立 .NET 发行的 C#；Godot 4 C# 项目不能导出 Web，Android 编辑器不支持 C#，Web 编辑器本身功能受限。可商业发行游戏并自定作品许可，但分发需保留引擎及第三方依赖许可。主机目前仍需平台厂商许可、受限移植工具或自建；2026-12-04 基金会宣布获 W4 Games 捐赠主机技术，计划 2027 年免费向获授权开发者提供 PS5 和 Xbox Series X/S（Switch 正筹备），不是现在就能无条件免费发布。",
+      "prices": [
+        {
+          "plan": "核心引擎",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "引擎本身免费；外部平台、素材与服务另核。"
+        }
+      ],
+      "features": {
+        "two_d": {
+          "value": "yes",
+          "note": "专用 2D 渲染与节点。"
+        },
+        "three_d": {
+          "value": "yes",
+          "note": "3D 场景、材质、光照和动画。"
+        },
+        "visual_editor": {
+          "value": "yes",
+          "note": "原生桌面场景编辑器；Web/Android 编辑器受限。"
+        },
+        "script": {
+          "value": "yes",
+          "note": "GDScript、C#（.NET）、GDExtension 等。"
+        },
+        "web_export": {
+          "value": "partial",
+          "note": "GDScript 等可 Web 导出；Godot 4 C# 不可。"
+        },
+        "mobile_export": {
+          "value": "yes",
+          "note": "Android/iOS 发布，iOS 导出需 macOS。"
+        },
+        "console_export": {
+          "value": "partial",
+          "note": "授权中间件/移植；2027 免费基金会工具尚未推出。"
+        },
+        "engine_source": {
+          "value": "yes",
+          "note": "MIT 引擎。"
+        }
+      },
+      "sources": [
+        "https://godotengine.org/license/",
+        "https://godotengine.org/download/archive/",
+        "https://godotengine.org/features/",
+        "https://docs.godotengine.org/en/4.8/tutorials/scripting/c_sharp/index.html",
+        "https://docs.godotengine.org/en/4.8/tutorials/editor/using_the_web_editor.html",
+        "https://godotengine.org/download/android/",
+        "https://godotengine.org/consoles/",
+        "https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games/",
+        "https://github.com/godotengine/godot/releases/tag/4.8-stable"
+      ],
+      "github_stars": null,
+      "latest_release": "4.8-stable",
+      "latest_release_date": "2026-12-10",
+      "latest_release_date_note": "官方发布档案日期；GitHub 星标由例行同步补齐。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "unity-engine",
+      "name": "Unity",
+      "official_url": "https://unity.com/",
+      "github_url": null,
+      "license": "Proprietary",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "成熟的 2D/3D 实时引擎和编辑器，C#、资产生态、多平台发布及可选云服务。",
+      "price_summary": "符合条件的 Personal 免费；Pro 年付 US$2,310/席/年起，年约月付 US$210/席/月（12 月合计 US$2,520）；Enterprise 询价。",
+      "free_tier_limits": "6.7 LTS 系列（非最新补丁号）。Personal 面向游戏和娱乐，最近 12 个月总收入/融资不超过 US$200,000，服务客户时按客户总额资格判断；无卡注册。Pro 适用于超 US$200,000 至不足 US$25M，达到 Enterprise 门槛需升级；同组织不能混用相异资格档。Unity 已取消游戏 Runtime Fee；Pro 年约月付并非随时取消月租。控制台需 Pro 及平台批准，Enterprise 只读引擎源码并非开源。AI、云存储/构建分钟、素材与非游戏 Industry 另有条件和付费；Personal 的 AI 14 天试用不算无限免费，具体超额费按服务定价。",
+      "prices": [
+        {
+          "plan": "Personal（免费）",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "符合资格，无需信用卡。"
+        },
+        {
+          "plan": "Pro（年付）",
+          "price": "2310",
+          "currency": "USD",
+          "period": "year",
+          "note": "美元/席/年起，一次年付。"
+        },
+        {
+          "plan": "Pro（年约月付）",
+          "price": "210",
+          "currency": "USD",
+          "period": "month",
+          "note": "12 月承诺；共 US$2,520/席。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "Enterprise / Industry 另核。"
+        }
+      ],
+      "features": {
+        "two_d": {
+          "value": "yes",
+          "note": "2D sprites、物理和工具链。"
+        },
+        "three_d": {
+          "value": "yes",
+          "note": "3D 实时渲染与动画；引擎版本和管线依赖。"
+        },
+        "visual_editor": {
+          "value": "yes",
+          "note": "Unity Editor。"
+        },
+        "script": {
+          "value": "yes",
+          "note": "C#，可选视觉脚本等工具。"
+        },
+        "web_export": {
+          "value": "yes",
+          "note": "Web 发布支持；目标浏览器及功能限制按文档。"
+        },
+        "mobile_export": {
+          "value": "yes",
+          "note": "iOS/Android，需对应 SDK/签名。"
+        },
+        "console_export": {
+          "value": "paid",
+          "note": "Pro 及以上，需平台审批和 SDK。"
+        },
+        "engine_source": {
+          "value": "paid",
+          "note": "Enterprise 只读，源码适配另购。"
+        }
+      },
+      "sources": [
+        "https://unity.com/products",
+        "https://unity.com/products/unity-pro",
+        "https://unity.com/pages/license-compliance",
+        "https://unity.com/legal/editor-terms-of-service/software",
+        "https://unity.com/blog/terms-update-runtime-fee-cancellation",
+        "https://discussions.unity.com/t/unity-6-7-lts-is-now-available/1743329/1",
+        "https://unity.com/releases/editor/archive",
+        "https://unity.com/legal/branding-trademarks"
+      ],
+      "github_stars": null,
+      "latest_release": "6.7 LTS",
+      "latest_release_date": "2026-12-04",
+      "latest_release_date_note": "官方 6.7 LTS 首发公告日期，不代表最新补丁。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "unreal-engine",
+      "name": "Unreal Engine",
+      "official_url": "https://www.unrealengine.com/",
+      "github_url": null,
+      "license": "Unreal Engine EULA (source-available)",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "大型 3D 实时引擎，以 C++ 和 Blueprint 视觉脚本、丰富的渲染和编辑工具为核心，可做游戏及交互内容。",
+      "price_summary": "5.9 游戏免费起步：单产品累计总收入超过 US$1M 部分标准版税 5%；符合 Epic 发布条件可 3.5%；非版税商业用途部分要 US$1,850/席/年。",
+      "free_tier_limits": "2026-12-10 起 5.9 新 EULA：游戏/向第三方授权且运行时含引擎的产品按产品收入计版税、不需席位，Epic Games Store 收入豁免（其他豁免及申报按 EULA）。非版税实时商业用途按过去 12 个月公司及集团总收入，低于 US$10M 可豁免席位；纯渲染视频/图片等线性产品制作免席位，不等于实时播出或数字孪生。旧 5.8 EULA 的 US$1M 席位门槛不要混用。5.9 可按新条款分发源码给他人，但仍只能按 EULA 使用，不是 MIT/GPL；Web 导出实验性，需 C++ 项目和源码构建、WebGPU/WASM 移动渲染器。主机需厂商批准与源码构建；Fab 等素材另核。",
+      "prices": [
+        {
+          "plan": "免费开发",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "按用途、收入及 EULA 资格。"
+        },
+        {
+          "plan": "版税档",
+          "price": "5%",
+          "currency": null,
+          "period": null,
+          "note": "每款产品符合计费条件的累计总收入超过 US$1M 的部分；合格 Epic 发布 3.5%。"
+        },
+        {
+          "plan": "席位订阅",
+          "price": "1850",
+          "currency": "USD",
+          "period": "year",
+          "note": "美元/席/年，按是否需席位决定。"
+        }
+      ],
+      "features": {
+        "two_d": {
+          "value": "partial",
+          "note": "Paper 2D 插件支持 sprites、tilemaps 和混合 2D/3D。"
+        },
+        "three_d": {
+          "value": "yes",
+          "note": "高阶实时 3D、光照、动画和场景。"
+        },
+        "visual_editor": {
+          "value": "yes",
+          "note": "Unreal Editor。"
+        },
+        "script": {
+          "value": "yes",
+          "note": "C++、Blueprint、Python（编辑器自动化）。"
+        },
+        "web_export": {
+          "value": "partial",
+          "note": "5.9 WebAssembly/WebGPU 实验性，仅代码项目与源码构建。"
+        },
+        "mobile_export": {
+          "value": "yes",
+          "note": "Android/iOS 等；签名/SDK 按目标要求。"
+        },
+        "console_export": {
+          "value": "partial",
+          "note": "需平台授权及源码构建，不是 Launcher 直接发布。"
+        },
+        "engine_source": {
+          "value": "yes",
+          "note": "EULA 源码可查看和按条件分享，非 OSI。"
+        }
+      },
+      "sources": [
+        "https://www.unrealengine.com/license",
+        "https://www.unrealengine.com/news/whats-changing-in-the-unreal-engine-eula-with-5-9",
+        "https://www.unrealengine.com/eula/unrealengine",
+        "https://www.unrealengine.com/license-5.8",
+        "https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available",
+        "https://dev.epicgames.com/documentation/unreal-engine/2d-in-unreal-engine",
+        "https://dev.epicgames.com/documentation/unreal-engine/packaging-your-project",
+        "https://www2.unrealengine.com/news/unreal-engine-5-9-is-now-available"
+      ],
+      "github_stars": null,
+      "latest_release": "5.9",
+      "latest_release_date": "2026-12-10",
+      "latest_release_date_note": "官方 5.9 发布及新 EULA 生效日期，非补丁号。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "defold",
+      "name": "Defold",
+      "official_url": "https://defold.com/",
+      "github_url": "https://github.com/defold/defold",
+      "license": "Defold License (source-available, derived from Apache-2.0)",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "轻量跨平台游戏工具链，集成 Lua、场景、2D 资源与 3D 渲染、原生扩展。",
+      "price_summary": "编辑器与引擎免费，允许商业游戏；获主机厂商批准的开发者可免费取得相应主机支持。",
+      "free_tier_limits": "Defold License 源自 Apache-2.0，但禁止商业化原引擎/编辑器或其衍生版本，不能标为 OSI 开源；允许销售使用它制作的游戏与插件，分发需保留许可/版权并说明重大修改。核心下载不需注册。1.14.0 起 Xbox 加入 PS4/PS5/Switch 主机系列，须各厂商批准及额外受限插件，平台费用另核。默认原生扩展构建可把源码送至欧洲构建服务器；可配置自建构建，不把全部构建算离线。",
+      "prices": [
+        {
+          "plan": "引擎与编辑器",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "允许商业游戏，限制引擎本身商业化。"
+        }
+      ],
+      "features": {
+        "two_d": {
+          "value": "yes",
+          "note": "主打 sprite、tilemap、GUI 和 2D 制作。"
+        },
+        "three_d": {
+          "value": "yes",
+          "note": "3D 自定义渲染与材质/模型。"
+        },
+        "visual_editor": {
+          "value": "yes",
+          "note": "场景、粒子、GUI 等可视化编辑。"
+        },
+        "script": {
+          "value": "yes",
+          "note": "Lua、原生扩展与脚本调试。"
+        },
+        "web_export": {
+          "value": "yes",
+          "note": "HTML5 发布。"
+        },
+        "mobile_export": {
+          "value": "yes",
+          "note": "iOS/Android 发布。"
+        },
+        "console_export": {
+          "value": "partial",
+          "note": "PS4/PS5、Switch、Xbox；获批开发者可免费接入。"
+        },
+        "engine_source": {
+          "value": "yes",
+          "note": "源码可见，Defold License 限制引擎商业化。"
+        }
+      },
+      "sources": [
+        "https://defold.com/license/",
+        "https://defold.com/product/",
+        "https://defold.com/download/",
+        "https://defold.com/faq/",
+        "https://defold.com/2026/10/12/Defold-adds-support-for-Microsoft-Xbox/",
+        "https://defold.com/2023/10/01/How-Defold-works-with-consoles/",
+        "https://defold.com/manuals/extensions/",
+        "https://defold.com/logo-and-trademark/",
+        "https://github.com/defold/defold/releases/tag/1.14.2"
+      ],
+      "github_stars": null,
+      "latest_release": "1.14.2",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub latest 正式发行标签，页面日期未转换为北京时间；同步补齐。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "bevy-engine",
+      "name": "Bevy",
+      "official_url": "https://bevy.org/",
+      "github_url": "https://github.com/bevyengine/bevy",
+      "license": "MIT OR Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Rust / Cargo"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "基于 Rust 的数据驱动 ECS 引擎，代码优先，2D/3D 渲染、场景、UI、音频与热重载。",
+      "price_summary": "MIT 或 Apache-2.0 引擎完全免费，无合约、授权费或收入分成；社区插件另核。",
+      "free_tier_limits": "0.20.1 稳定发行标签（0.x 仍有版本迁移成本）。官方支持 Windows/macOS/Linux/Web/iOS/Android，依赖对应工具链。Bevy 0.20 提供 BSN 场景体系和用于编辑器开发的组件，但完整第一方可视化场景编辑器仍在开发，不把第三方编辑器或社区物理插件标为内置。主机正式发布路径未核实，不把开源或 Rust 编译能力推定为主机支持；外部平台/插件/素材另核。",
+      "prices": [
+        {
+          "plan": "核心引擎",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "引擎本身免费；外部平台、素材与服务另核。"
+        }
+      ],
+      "features": {
+        "two_d": {
+          "value": "yes",
+          "note": "2D renderer、sprites、材质及自定义 shader。"
+        },
+        "three_d": {
+          "value": "yes",
+          "note": "实时 3D renderer、光照、mesh、glTF。"
+        },
+        "visual_editor": {
+          "value": "partial",
+          "note": "场景和编辑基础已具备，官方完整编辑器仍开发；社区工具另计。"
+        },
+        "script": {
+          "value": "yes",
+          "note": "Rust + Cargo/ECS，代码优先。"
+        },
+        "web_export": {
+          "value": "yes",
+          "note": "Web 目标，浏览器和构建限制按文档。"
+        },
+        "mobile_export": {
+          "value": "yes",
+          "note": "iOS/Android，依赖 SDK/工具链。"
+        },
+        "console_export": {
+          "value": "unknown",
+          "note": "官方目标列表未列出明确主机发布方案。"
+        },
+        "engine_source": {
+          "value": "yes",
+          "note": "MIT 或 Apache-2.0。"
+        }
+      },
+      "sources": [
+        "https://bevy.org/",
+        "https://bevy.org/news/bevy-0-20/",
+        "https://bevy.org/news/bevys-sixth-birthday/",
+        "https://bevy.org/assets/",
+        "https://github.com/bevyengine/bevy/releases/tag/v0.20.1"
+      ],
+      "github_stars": null,
+      "latest_release": "v0.20.1",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub latest 标签已核对；准确时间/星标由例行同步。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "cocos-creator",
+      "name": "Cocos Creator",
+      "official_url": "https://www.cocos.com/en/creator",
+      "github_url": "https://github.com/cocos/cocos-engine",
+      "license": "MIT (engine code); proprietary Creator Editor terms",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向 Web、移动和小游戏的实时交互开发工具，TypeScript 与 C++/TS 双内核，集成可视化编辑。",
+      "price_summary": "官方 Creator 可免费下载；引擎代码 MIT，完整编辑器有独立使用条款，咨询、素材、SDK 和第三方服务另计。",
+      "free_tier_limits": "以官方 3.8 文档及 cocos-engine 仓库为比较口径：GitHub Latest 正式发行 3.8.8，另有 v3.8.9 标签；Creator 编辑器程序非开源，MIT 引擎代码与编辑器使用/再分发条款不能混同。4.x 已有独立 cocos4 仓库与 beta 标签，不能把开发中功能算作 3.8 正式功能；官方更新/下载版本随渠道变化。支持 Web、移动及微信小游戏等，发布需对应 appid、开发工具及平台许可。未核实主机通用发行、第三方 SDK 费用、账户绑卡及全部商业附加服务价格。",
+      "prices": [
+        {
+          "plan": "Creator 编辑器",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费下载，完整编辑器适用独立条款。"
+        },
+        {
+          "plan": "核心引擎",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MIT 引擎仓库。"
+        }
+      ],
+      "features": {
+        "two_d": {
+          "value": "yes",
+          "note": "2D 图形与交互内容。"
+        },
+        "three_d": {
+          "value": "yes",
+          "note": "3D 核心、实时动画与材质。"
+        },
+        "visual_editor": {
+          "value": "yes",
+          "note": "Creator 场景、动画及编辑器扩展；完整编辑器闭源。"
+        },
+        "script": {
+          "value": "yes",
+          "note": "TypeScript、C++/TS 引擎定制。"
+        },
+        "web_export": {
+          "value": "yes",
+          "note": "Web 桌面/移动、微信等小游戏。"
+        },
+        "mobile_export": {
+          "value": "yes",
+          "note": "iOS/Android、HarmonyOS 等按版本。"
+        },
+        "console_export": {
+          "value": "unknown",
+          "note": "3.8 官方通用发布指南未核实全主机支持。"
+        },
+        "engine_source": {
+          "value": "partial",
+          "note": "MIT 引擎源码公开，编辑器程序非开源。"
+        }
+      },
+      "sources": [
+        "https://www.cocos.com/en/creator",
+        "https://docs.cocos.com/creator/3.8/manual/en/",
+        "https://docs.cocos.com/creator/3.8/manual/en/editor/publish/index.html",
+        "https://docs.cocos.com/creator/3.8/manual/en/editor/publish/publish-wechatgame.html",
+        "https://github.com/cocos/cocos-engine/releases/tag/3.8.8",
+        "https://github.com/cocos/cocos-engine/blob/v3.8.9/LICENSE.md",
+        "https://github.com/cocos/cocos-engine/blob/v3.8.9/licenses/EDITOR_license_and_terms_zh.txt",
+        "https://github.com/cocos/cocos4/releases"
+      ],
+      "github_stars": null,
+      "latest_release": "3.8.8",
+      "latest_release_date": null,
+      "latest_release_date_note": "cocos-engine GitHub Latest 正式发行，不代表所有编辑器渠道的最新版本；精确时间由同步补齐。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
