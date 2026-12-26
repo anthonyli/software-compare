@@ -1,0 +1,602 @@
+{
+  "category_slug": "analytical-databases",
+  "category_name_zh": "分析型数据库（OLAP）",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "OLAP 分析型数据库用于扫描、聚合和多维查询，不是传统 OLTP 应用主数据库。嵌入式、本地服务、分布式并行与托管云产品是不同运行模式。外部数据湖查询、持久数据层和备份不可混为一谈；单次批量写入原子性不等于任意多语句事务。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "免费自建"
+    },
+    {
+      "key": "sql",
+      "label": "分析 SQL"
+    },
+    {
+      "key": "embedded",
+      "label": "本地嵌入式运行"
+    },
+    {
+      "key": "mpp",
+      "label": "分布式并行查询"
+    },
+    {
+      "key": "stream",
+      "label": "持续流式导入"
+    },
+    {
+      "key": "rollup",
+      "label": "物化视图或预聚合"
+    },
+    {
+      "key": "lake",
+      "label": "直接查询数据湖"
+    },
+    {
+      "key": "transactions",
+      "label": "多语句事务"
+    }
+  ],
+  "products": [
+    {
+      "id": "clickhouse",
+      "name": "ClickHouse",
+      "official_url": "https://clickhouse.com/",
+      "github_url": "https://github.com/ClickHouse/ClickHouse",
+      "license": "Apache-2.0 (open-source server)",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Docker",
+        "Self-hosted",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "列式 OLAP 数据库，MergeTree、SQL、分布式分析、流式导入及物化视图。",
+      "price_summary": "Apache-2.0 免费自建；ClickHouse Cloud 新组织 US$300/30 天试用，后续按计算、存储和流量。",
+      "free_tier_limits": "当前稳定发行 v26.12.7.8-stable，GitHub Latest 指向 LTS v26.8.76.5-lts，不能混写版本。开源分片与 ReplicatedMergeTree，Cloud SharedMergeTree 是云端不同机制。clickhouse-local 本地查询文件，嵌入式 chDB 是独立集成。单表单分区单 block 的 INSERT 可满足 ACID，跨分区/分片不是整体事务；多语句事务仍实验性，需 Keeper/ZooKeeper、Atomic DB、非复制 MergeTree。Cloud 试用每新组织 US$300、30 天；付费计算、存储、备份、ClickPipes 与传输，Basic/Scale/Enterprise 特性不同。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件及运维另计。"
+        },
+        {
+          "plan": "Cloud Trial",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "新组织 30 天 US$300 credit。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "托管、支持或商业版本按配置报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 自建。"
+        },
+        "sql": {
+          "value": "yes",
+          "note": "分析 SQL 与列式执行。"
+        },
+        "embedded": {
+          "value": "partial",
+          "note": "clickhouse-local 本地工具；chDB 单独嵌入。"
+        },
+        "mpp": {
+          "value": "yes",
+          "note": "Distributed 表及跨节点执行。"
+        },
+        "stream": {
+          "value": "yes",
+          "note": "Kafka 等导入路径；Cloud ClickPipes 另计。"
+        },
+        "rollup": {
+          "value": "yes",
+          "note": "Materialized views / projections。"
+        },
+        "lake": {
+          "value": "yes",
+          "note": "支持 Parquet、Iceberg 等湖上数据。"
+        },
+        "transactions": {
+          "value": "partial",
+          "note": "多语句事务实验性；单 block INSERT 与整批跨分片不是同一保证。"
+        }
+      },
+      "sources": [
+        "https://clickhouse.com/pricing",
+        "https://clickhouse.com/docs/products/cloud/getting-started/intro",
+        "https://clickhouse.com/docs/concepts/features/operations/insert/transactions",
+        "https://clickhouse.com/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates",
+        "https://clickhouse.com/blog/clickhouse-release-26-11",
+        "https://presentations.clickhouse.com/2026-release-26.12/",
+        "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.12.7.8-stable",
+        "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.76.5-lts"
+      ],
+      "github_stars": null,
+      "latest_release": "v26.12.7.8-stable",
+      "latest_release_date": "2026-12-25",
+      "latest_release_date_note": "正式稳定分支发行，GitHub Latest 为 LTS。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26",
+      "release_source": "catalog"
+    },
+    {
+      "id": "duckdb",
+      "name": "DuckDB",
+      "official_url": "https://duckdb.org/",
+      "github_url": "https://github.com/duckdb/duckdb",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Web (Wasm)",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "嵌入式列式分析数据库，本地单文件或内存运行，SQL 直接读取 Parquet/CSV 等。",
+      "price_summary": "全部核心功能 MIT 免费，无企业功能付费墙。MotherDuck 是独立商业托管服务。",
+      "free_tier_limits": "稳定 2.0.1 LTS。原生文件允许单写入进程内多线程读写；2.0 改进 Quack 远程协议，多客户端访问同一服务进程，不是分布式查询。DuckLake 1.1 可经独立 PostgreSQL catalog 协调多实例读写，有外部基础设施；不可直接把本地文件放共享 NAS 就当多写者数据库。新文件默认 2.0 存储格式，旧版不可读；嵌入式 ACID 适合分析事务而非高并发 OLTP。DuckLabs 并入 AWS，但基金会 MIT 授权仍不变；MotherDuck 和未来分布式 DuckDB Scales 不应算当前 OSS 核心。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件及运维另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "MIT 全核心免费。"
+        },
+        "sql": {
+          "value": "yes",
+          "note": "分析 SQL、列式执行。"
+        },
+        "embedded": {
+          "value": "yes",
+          "note": "原生进程内嵌入式、CLI/Wasm。"
+        },
+        "mpp": {
+          "value": "no",
+          "note": "Quack 不支持分布式查询。"
+        },
+        "stream": {
+          "value": "partial",
+          "note": "支持批量导入；持续流数据需独立管道。"
+        },
+        "rollup": {
+          "value": "unknown",
+          "note": "未核实当前原生自动物化视图。"
+        },
+        "lake": {
+          "value": "yes",
+          "note": "直接读 Parquet、CSV 和 S3，DuckLake 独立。"
+        },
+        "transactions": {
+          "value": "yes",
+          "note": "嵌入式 ACID，多线程单写入进程。"
+        }
+      },
+      "sources": [
+        "https://duckdb.org/faq",
+        "https://duckdb.org/why_duckdb",
+        "https://duckdb.org/docs/current/connect/concurrency",
+        "https://duckdb.org/quack/faq",
+        "https://duckdb.org/docs/2.0/whats_new_in_the_docs",
+        "https://duckdb.org/2026/08/26/ducklabs-to-join-aws",
+        "https://duckdb.org/history/",
+        "https://github.com/duckdb/duckdb/releases/tag/v2.0.1"
+      ],
+      "github_stars": null,
+      "latest_release": "v2.0.1",
+      "latest_release_date": "2026-11-20",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "motherduck",
+      "name": "MotherDuck",
+      "official_url": "https://motherduck.com/",
+      "github_url": null,
+      "license": "Proprietary managed service",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "基于 DuckDB 的托管分析服务，云端共享数据与独立按用户计算实例；与 OSS DuckDB 不同。",
+      "price_summary": "Lite US$0 起，10 GB 储存、10 小时 Pulse/月；Business US$250/组织/月加用量。",
+      "free_tier_limits": "Lite 每组织最多 3 个内部活跃用户和 2 服务账号，10 GB 储存、每月 10 小时 Pulse 计算，仅 Pulse 规格，社区支持，免信用卡。超额/其他资源、AI 函数另有收费；Business 每组织 US$250/月加用量，7 天免费试用，最多 10 内部活跃用户、无限服务账号、99.9% SLA、90 天快照；Lite 快照最多 1 天。云端每用户 Duckling 隔离实例、读扩展副本不等于单条 SQL 的多节点 MPP；无本地自建版本。可使用 DuckDB 客户端双执行，独立云服务并非 MIT 许可的 DuckDB。",
+      "prices": [
+        {
+          "plan": "Lite",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "10 GB、10 小时 Pulse/月，超额与其他资源按条款。"
+        },
+        {
+          "plan": "Business",
+          "price": "250",
+          "currency": "USD",
+          "period": "month",
+          "note": "每组织/月加用量；7 天试用。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "托管、支持或商业版本按配置报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "no",
+          "note": "独立云服务，无私有自建。"
+        },
+        "sql": {
+          "value": "yes",
+          "note": "DuckDB SQL 查询。"
+        },
+        "embedded": {
+          "value": "partial",
+          "note": "客户端可以 DuckDB 本地运行，MotherDuck 服务不是嵌入式引擎。"
+        },
+        "mpp": {
+          "value": "no",
+          "note": "独立 Duckling 与读扩展，不是单查询 MPP。"
+        },
+        "stream": {
+          "value": "partial",
+          "note": "Flights 数据管道；流系统的实时语义未核实。"
+        },
+        "rollup": {
+          "value": "unknown",
+          "note": "未核实自动物化视图。"
+        },
+        "lake": {
+          "value": "yes",
+          "note": "Managed DuckLake、Iceberg REST catalog。"
+        },
+        "transactions": {
+          "value": "unknown",
+          "note": "云端具体多语句事务边界未核实。"
+        }
+      },
+      "sources": [
+        "https://motherduck.com/product/pricing/",
+        "https://motherduck.com/learn/how-motherduck-scales-distributed-architecture/",
+        "https://duckdb.org/faq"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "apache-druid",
+      "name": "Apache Druid",
+      "official_url": "https://druid.apache.org/",
+      "github_url": "https://github.com/apache/druid",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "实时分布式 OLAP 引擎，以时间分区 segment、索引和并行聚合服务交互查询。",
+      "price_summary": "Apache-2.0 免费自建；外部对象存储、数据库、运维与商业托管另计。",
+      "free_tier_limits": "39.0.0 正式版。Kafka/Kinesis 流及批量导入，按时间 chunk 分区、可 ingestion-time rollup，它会丢弃未保留的原始维度，不能把聚合视同保留原始记录。deep storage 可用 S3、HDFS 等并可直接查询，较历史节点热缓存慢；独立 metadata DB。Druid SQL 与 native 查询，JOIN 有约束；不提供普通 UPDATE/ALTER TABLE，逐行修改需重新索引/REPLACE，segment publish 原子不等于多语句 OLTP。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件及运维另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0。"
+        },
+        "sql": {
+          "value": "yes",
+          "note": "Druid SQL/native 查询。"
+        },
+        "embedded": {
+          "value": "no",
+          "note": "可本地单服务器运行，但不是嵌入式引擎。"
+        },
+        "mpp": {
+          "value": "yes",
+          "note": "Broker、Historical 等分布式执行。"
+        },
+        "stream": {
+          "value": "yes",
+          "note": "Kafka/Kinesis 流式导入。"
+        },
+        "rollup": {
+          "value": "yes",
+          "note": "导入时 rollup。"
+        },
+        "lake": {
+          "value": "partial",
+          "note": "直接查 deep storage segment；不是任意湖上格式查询。"
+        },
+        "transactions": {
+          "value": "no",
+          "note": "无普通行 UPDATE/ALTER TABLE；segment 替换。"
+        }
+      },
+      "sources": [
+        "https://druid.apache.org/technology/",
+        "https://druid.apache.org/docs/latest/design/architecture/",
+        "https://druid.apache.org/docs/latest/design/deep-storage/",
+        "https://druid.apache.org/docs/latest/data-management/delete/",
+        "https://druid.apache.org/docs/latest/querying/sql/",
+        "https://github.com/apache/druid/releases/tag/druid-39.0.0"
+      ],
+      "github_stars": null,
+      "latest_release": "druid-39.0.0",
+      "latest_release_date": "2026-12-02",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "apache-pinot",
+      "name": "Apache Pinot",
+      "official_url": "https://pinot.apache.org/",
+      "github_url": "https://github.com/apache/pinot",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "为用户侧实时分析设计的分布式列式查询服务，支持流式和批量 segment。",
+      "price_summary": "Apache-2.0 免费自建，集群资源和商业托管另计。",
+      "free_tier_limits": "1.6.1 正式发行。Broker/Controller/Server，Helix/ZooKeeper 管理；SQL 单阶段与多阶段引擎语法不完全一致，多阶段可 JOIN、窗口函数。实时 upsert 需主键且源流按主键分区，数据更新依据比较字段；删除标记不等于一般 SQL 多语句事务。deep store 作为永久 segment 存储和恢复源，Server 拉取 segment 本地索引并查询，不是直接查询任意数据湖文件。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件及运维另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 自建。"
+        },
+        "sql": {
+          "value": "yes",
+          "note": "SQL 多阶段支持 JOIN，语法有边界。"
+        },
+        "embedded": {
+          "value": "no",
+          "note": "分布式服务架构。"
+        },
+        "mpp": {
+          "value": "yes",
+          "note": "Broker 多阶段跨节点查询。"
+        },
+        "stream": {
+          "value": "yes",
+          "note": "Kafka 等实时导入。"
+        },
+        "rollup": {
+          "value": "partial",
+          "note": "多种索引及预聚合优化，不承诺任意物化视图。"
+        },
+        "lake": {
+          "value": "partial",
+          "note": "从深存储导入或恢复 segment；非原地通用湖查询。"
+        },
+        "transactions": {
+          "value": "no",
+          "note": "upsert/删除标记并非多语句事务。"
+        }
+      },
+      "sources": [
+        "https://docs.pinot.apache.org/",
+        "https://docs.pinot.apache.org/architecture-and-concepts/concepts/pinot-storage-model",
+        "https://docs.pinot.apache.org/build-with-pinot/querying-and-sql/multi-stage-query/understanding-stages",
+        "https://docs.pinot.apache.org/build-with-pinot/ingestion/upsert-dedup/upsert",
+        "https://docs.pinot.apache.org/architecture-and-concepts/components/table/segment/deep-store",
+        "https://github.com/apache/pinot/releases/tag/release-1.6.1"
+      ],
+      "github_stars": null,
+      "latest_release": "release-1.6.1",
+      "latest_release_date": "2026-12-11",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "apache-doris",
+      "name": "Apache Doris",
+      "official_url": "https://doris.apache.org/",
+      "github_url": "https://github.com/apache/doris",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "MPP 列式 SQL 数据仓库，实时摄取、物化视图、数据湖查询及存算分离部署。",
+      "price_summary": "Apache-2.0 免费自建，基础资源和商业服务另计。",
+      "free_tier_limits": "4.2.0 正式版。FE 按 MySQL wire 收查询，BE MPP 处理；可本地存算一体或 shared storage 分离，外部湖查询不等同存算分离。支持 Stream Load、同步单表和异步多表物化视图、Iceberg/Hive 等外部 catalog。多条写 SQL 可放显式事务，但事务中不支持查询/DDL，多表写入必须同数据库；不是完整 MySQL OLTP。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件及运维另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0。"
+        },
+        "sql": {
+          "value": "yes",
+          "note": "SQL 与 MySQL wire，语义不同。"
+        },
+        "embedded": {
+          "value": "no",
+          "note": "FE/BE 集群引擎。"
+        },
+        "mpp": {
+          "value": "yes",
+          "note": "MPP 并行查询。"
+        },
+        "stream": {
+          "value": "yes",
+          "note": "Stream Load、Kafka 导入。"
+        },
+        "rollup": {
+          "value": "yes",
+          "note": "同步/异步物化视图。"
+        },
+        "lake": {
+          "value": "yes",
+          "note": "外部 Iceberg/Hive 等 catalog。"
+        },
+        "transactions": {
+          "value": "partial",
+          "note": "限定同数据库写事务，未支持事务内查询和 DDL。"
+        }
+      },
+      "sources": [
+        "https://doris.apache.org/docs/4.x/getting-started/what-is-apache-doris/",
+        "https://doris.apache.org/docs/4.x/key-features/mpp/",
+        "https://doris.apache.org/course/101/06-apache-doris-lakehouse-guide/",
+        "https://doris.apache.org/docs/4.x/data-operate/transaction/",
+        "https://doris.apache.org/docs/dev/key-features/stream-load/",
+        "https://github.com/apache/doris/releases/tag/4.2.0"
+      ],
+      "github_stars": null,
+      "latest_release": "4.2.0",
+      "latest_release_date": "2026-12-14",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "starrocks",
+      "name": "StarRocks",
+      "official_url": "https://www.starrocks.io/",
+      "github_url": "https://github.com/StarRocks/starrocks",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Self-hosted"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "MPP 分析数据库，支持实时数据摄取、物化视图、lakehouse 与 shared-data 部署。",
+      "price_summary": "Apache-2.0 免费自建；商业托管与外部存储不包含在软件免费中。",
+      "free_tier_limits": "正式 4.2.1。shared-nothing 每 BE 本地分片，原生表默认 3 副本；shared-data 主存储为对象存储/HDFS，计算节点仅缓存，不能套用本地副本配置。支持 Kafka Routine Load、异步/同步物化视图、Iceberg/Hudi/Delta 等外部 catalog。SQL 事务支持 SELECT/INSERT/UPDATE/DELETE 受表类型、版本与隔离限制；从 4.2.1 起，非 Primary Key 表 DELETE 在事务中报错以避免单独提交。仅限同数据库操作，READ COMMITTED 有限；非完整通用 OLTP。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件及运维另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0。"
+        },
+        "sql": {
+          "value": "yes",
+          "note": "SQL 与 MySQL wire。"
+        },
+        "embedded": {
+          "value": "no",
+          "note": "FE 与 BE/CN 服务集群。"
+        },
+        "mpp": {
+          "value": "yes",
+          "note": "MPP、存算分离。"
+        },
+        "stream": {
+          "value": "yes",
+          "note": "Kafka Routine Load。"
+        },
+        "rollup": {
+          "value": "yes",
+          "note": "同步、异步物化视图。"
+        },
+        "lake": {
+          "value": "yes",
+          "note": "外部 Iceberg、Delta 等。"
+        },
+        "transactions": {
+          "value": "partial",
+          "note": "多语句事务，有限 READ COMMITTED 及表类型约束。"
+        }
+      },
+      "sources": [
+        "https://docs.starrocks.io/docs/introduction/",
+        "https://docs.starrocks.io/docs/introduction/Architecture/",
+        "https://docs.starrocks.io/docs/introduction/Features/",
+        "https://docs.starrocks.io/docs/administration/management/resource_management/Replica",
+        "https://docs.starrocks.io/docs/loading/kafka/RoutineLoad/",
+        "https://docs.starrocks.io/docs/loading/SQL_transaction",
+        "https://github.com/StarRocks/starrocks/releases/tag/4.2.1"
+      ],
+      "github_stars": null,
+      "latest_release": "4.2.1",
+      "latest_release_date": "2026-12-16",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
