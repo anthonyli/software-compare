@@ -9,7 +9,7 @@ test('system terminals render distinct support boundaries on both layouts', asyn
     const products = page.locator(width === 1280 ? '#matrix' : '#card-list');
     for (const id of ['windows-terminal','macos-terminal','konsole']) {
       await expect(products.locator('[data-product-id="'+id+'"]')).toBeVisible();
-      await expect(products.locator('[data-product-id="'+id+'"] [data-product-logo="placeholder"]')).toBeVisible();
+      await expect(products.locator(`[data-product-id="${id}"] [data-product-logo="${id==="konsole"?"verified":"placeholder"}"]`)).toBeVisible();
     }
     await page.locator('[data-lang="en"]').click();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
