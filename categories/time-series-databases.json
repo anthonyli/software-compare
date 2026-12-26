@@ -1,0 +1,598 @@
+{
+  "category_slug": "time-series-databases",
+  "category_name_zh": "时序数据库",
+  "collected_at": "2026-12-26",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "时序数据库适合指标、IoT、工业数据、交易行情；查询时间跨度、数据保存期限和云端用量是不同概念。Prometheus remote_write/read 接口不等同原生 PromQL 查询引擎；复制与跨节点数据分布需分开比较。对象存储数据层不等同将备份上传至对象存储。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "免费自建"
+    },
+    {
+      "key": "sql",
+      "label": "时序 SQL"
+    },
+    {
+      "key": "promql",
+      "label": "PromQL 查询"
+    },
+    {
+      "key": "retention",
+      "label": "自动数据保留策略"
+    },
+    {
+      "key": "aggregates",
+      "label": "持久化聚合与降采样"
+    },
+    {
+      "key": "cluster",
+      "label": "跨节点数据分布"
+    },
+    {
+      "key": "ha",
+      "label": "复制与高可用"
+    },
+    {
+      "key": "object_storage",
+      "label": "对象存储数据层"
+    }
+  ],
+  "products": [
+    {
+      "id": "influxdb",
+      "name": "InfluxDB 3",
+      "official_url": "https://www.influxdata.com/",
+      "github_url": "https://github.com/influxdata/influxdb",
+      "license": "MIT OR Apache-2.0 (Core)",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Docker",
+        "Self-hosted",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "基于 Arrow、DataFusion 与 Parquet 的时序数据库；Core 单节点，Enterprise 与云版能力和 API 不同。",
+      "price_summary": "Core 免费；Enterprise At-Home 非商用；Cloud Serverless 有限免费层。",
+      "free_tier_limits": "Core 免费开源，SQL、InfluxQL（不是 Flux）；可本地磁盘或对象存储。默认每次查询最多读取约 72 小时的资料（按 Parquet 文件数，非仅最近 72 小时），不是保留期限；数据库保留策略创建后不可更改。Enterprise 增加长跨度压实、复制和多节点；At-Home 单节点 2 CPU、家庭非商用。Cloud Serverless 免费层每 5 分钟写入 5 MB、读出 300 MB，2 个业务 bucket、保留 30 天、单查询 500 分区/1000 Parquet 文件；仅 v1/v2 兼容写入 API，无 Core Processing Engine。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件和运维另计。"
+        },
+        {
+          "plan": "Cloud Serverless Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "2 bucket、30 天，写入 5 MB/5 分钟。"
+        },
+        {
+          "plan": "Enterprise At-Home",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "家庭用途 2 CPU 单节点，非商用。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业版本、托管和支持按配置报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Core MIT 或 Apache-2.0。"
+        },
+        "sql": {
+          "value": "yes",
+          "note": "SQL / InfluxQL；v3 不支持 Flux。"
+        },
+        "promql": {
+          "value": "unknown",
+          "note": "未核实原生 PromQL。"
+        },
+        "retention": {
+          "value": "yes",
+          "note": "Core 数据库新建时设保留期。"
+        },
+        "aggregates": {
+          "value": "partial",
+          "note": "Processing Engine 可处理数据，长期压实属企业；非自动降采样承诺。"
+        },
+        "cluster": {
+          "value": "partial",
+          "note": "Core 单节点；Enterprise 多节点共享存储，不能等同按数据分片。"
+        },
+        "ha": {
+          "value": "paid",
+          "note": "Enterprise 高可用副本。"
+        },
+        "object_storage": {
+          "value": "yes",
+          "note": "可用对象存储存放 Parquet。"
+        }
+      },
+      "sources": [
+        "https://docs.influxdata.com/influxdb3/which-influxdb-3/",
+        "https://docs.influxdata.com/platform/faq/",
+        "https://docs.influxdata.com/influxdb3/core/get-started/query/",
+        "https://docs.influxdata.com/influxdb3/core/reference/config-options/",
+        "https://docs.influxdata.com/influxdb3/core/reference/internals/data-retention/",
+        "https://docs.influxdata.com/influxdb3/core/admin/upgrade-to-enterprise/",
+        "https://docs.influxdata.com/influxdb3/cloud-serverless/admin/billing/limits/",
+        "https://github.com/influxdata/influxdb/releases/tag/v3.12.4",
+        "https://docs.influxdata.com/influxdb3/core/install/",
+        "https://docs.influxdata.com/influxdb3/enterprise/admin/license/"
+      ],
+      "github_stars": null,
+      "latest_release": "v3.12.4",
+      "latest_release_date": "2026-12-17",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "timescaledb",
+      "name": "TimescaleDB",
+      "official_url": "https://www.tigerdata.com/",
+      "github_url": "https://github.com/timescale/timescaledb",
+      "license": "Apache-2.0 (Apache Edition); TSL (Community)",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "Docker",
+        "Self-hosted",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "PostgreSQL 时序扩展，hypertable 按时间分 chunk；可用普通 SQL 和事务。",
+      "price_summary": "Apache 2 和 TSL Community 自建均免费；Tiger Cloud Free 1 GiB，另有 30 天试用。",
+      "free_tier_limits": "Apache 2 Edition 是 OSI 开源，默认完整 Community 受 TSL 限制，允许自建使用但不允许把时序数据库本身作为服务出售；自动保留策略、连续聚合和 Hypercore 列存均只在 Community（Apache Edition 无这些自动化功能）。自建可用 PostgreSQL WAL streaming replication 配置主备，不能将副本当多节点写分片。2.32.3 正式版；2.29 起不再支持 PostgreSQL 15，需核对支持版本及补丁。Tiger Cloud Free 是 us-east-1 共享计算、1 GiB 储存的开发环境，达到容量只读；标准 30 天 Performance 试用 US$1000 credit，非永久额度。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件和运维另计。"
+        },
+        {
+          "plan": "Tiger Cloud Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "共享计算，1 GiB，开发环境，us-east-1。"
+        },
+        {
+          "plan": "Tiger Cloud Performance Trial",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "30 天 US$1000 credit，非持续免费。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业版本、托管和支持按配置报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "两种自建发行免费，许可证不同。"
+        },
+        "sql": {
+          "value": "yes",
+          "note": "PostgreSQL SQL 与时序函数。"
+        },
+        "promql": {
+          "value": "unknown",
+          "note": "未核实原生 PromQL。"
+        },
+        "retention": {
+          "value": "yes",
+          "note": "TSL Community 自动策略，Apache Edition 无。"
+        },
+        "aggregates": {
+          "value": "yes",
+          "note": "TSL Community 连续聚合。"
+        },
+        "cluster": {
+          "value": "unknown",
+          "note": "当前原生分布式写分片未核实；不把 chunk 和复制等同分片。"
+        },
+        "ha": {
+          "value": "yes",
+          "note": "PostgreSQL 流复制，自建需配置。"
+        },
+        "object_storage": {
+          "value": "paid",
+          "note": "Tiger Cloud 分层对象存储。"
+        }
+      },
+      "sources": [
+        "https://www.tigerdata.com/docs/get-started/choose-your-path/timescaledb-editions",
+        "https://www.tigerdata.com/legal/licenses",
+        "https://www.tigerdata.com/docs/get-started/quickstart/create-service",
+        "https://www.tigerdata.com/docs/deploy/tiger-cloud/tiger-cloud-aws/pricing-and-account-management",
+        "https://www.tigerdata.com/docs/deploy/self-hosted/replication-and-ha/about-ha",
+        "https://www.tigerdata.com/docs/get-started/timescaledb-supported-platforms",
+        "https://www.tigerdata.com/docs/learn/continuous-aggregates",
+        "https://github.com/timescale/timescaledb/releases/tag/2.32.3"
+      ],
+      "github_stars": null,
+      "latest_release": "2.32.3",
+      "latest_release_date": "2026-12-10",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "questdb",
+      "name": "QuestDB",
+      "official_url": "https://questdb.com/",
+      "github_url": "https://github.com/questdb/questdb",
+      "license": "Apache-2.0 (Open Source)",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Docker",
+        "Self-hosted",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "低延迟列式时序数据库，SQL、SAMPLE BY、PG wire 和自带 Web Console。",
+      "price_summary": "OSS 免费自建；Enterprise 高可用、存储层不可当作免费。",
+      "free_tier_limits": "10.4.0 OSS Apache-2.0 单实例。支持 SAMPLE BY 物化视图、TTL 删除旧时间分区；10.4 修改物化视图行为，升级应查说明。Enterprise 5.0 将普通表 TTL 改为 Storage Policy（物化视图仍可 TTL），可自动 Parquet 下沉对象存储、读取副本、主节点故障切换、RBAC 与自动备份；复制不是多节点写入分片。PostgreSQL wire 支持不表示完整 PostgreSQL 语义。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件和运维另计。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业版本、托管和支持按配置报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Apache-2.0 OSS。"
+        },
+        "sql": {
+          "value": "yes",
+          "note": "SQL / SAMPLE BY。"
+        },
+        "promql": {
+          "value": "unknown",
+          "note": "原生 PromQL 未核实。"
+        },
+        "retention": {
+          "value": "yes",
+          "note": "OSS TTL；企业普通表 Storage Policy。"
+        },
+        "aggregates": {
+          "value": "yes",
+          "note": "SAMPLE BY 物化视图。"
+        },
+        "cluster": {
+          "value": "unknown",
+          "note": "未核实多节点写数据分片。"
+        },
+        "ha": {
+          "value": "paid",
+          "note": "Enterprise 读取副本、主节点切换。"
+        },
+        "object_storage": {
+          "value": "paid",
+          "note": "自动分层至远端 Parquet 是企业功能。"
+        }
+      },
+      "sources": [
+        "https://questdb.com/docs/",
+        "https://questdb.com/download/",
+        "https://questdb.com/enterprise/",
+        "https://questdb.com/docs/concepts/ttl/",
+        "https://questdb.com/docs/concepts/materialized-views/",
+        "https://questdb.com/docs/concepts/storage-policy/",
+        "https://questdb.com/docs/operations/upgrade",
+        "https://github.com/questdb/questdb/releases/tag/10.4.0"
+      ],
+      "github_stars": null,
+      "latest_release": "10.4.0",
+      "latest_release_date": "2026-12-18",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "victoriametrics",
+      "name": "VictoriaMetrics",
+      "official_url": "https://victoriametrics.com/",
+      "github_url": "https://github.com/VictoriaMetrics/VictoriaMetrics",
+      "license": "Apache-2.0 (Community)",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Docker",
+        "Self-hosted",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "兼容 Prometheus 的指标时序存储与查询引擎，支持单节点、集群与 MetricsQL。",
+      "price_summary": "Community 单节点和集群免费；云端 US$200 / 30 天试用，企业功能另计。",
+      "free_tier_limits": "当前 v1.159.0。Apache-2.0 Community 单节点与集群可商用自建；集群 vminsert / vmselect / vmstorage 各自扩展、按 series 分布，可配置复制，但不是强一致数据库。默认 1 个月保留，可修改，每个 vmstorage 单一保留期；按指标/租户多保留策略、企业自动降采样、自动备份等为 Enterprise。MetricsQL 兼容 PromQL，非 SQL 数据库；对象存储备份不等于直接在对象存储上查时序数据。Cloud 首次部署启动 30 天试用 US$200，结束未添加付款方式则停止部署，7 天后删除。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件和运维另计。"
+        },
+        {
+          "plan": "Cloud Trial",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "首次部署后 30 天，US$200 credit。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业版本、托管和支持按配置报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Community 单节点与集群 Apache-2.0。"
+        },
+        "sql": {
+          "value": "no",
+          "note": "MetricsQL，不是 SQL。"
+        },
+        "promql": {
+          "value": "yes",
+          "note": "MetricsQL 兼容 PromQL。"
+        },
+        "retention": {
+          "value": "yes",
+          "note": "单节点/存储节点单一保留期限。"
+        },
+        "aggregates": {
+          "value": "partial",
+          "note": "recording rules 可生成聚合；内置自动降采样需企业。"
+        },
+        "cluster": {
+          "value": "yes",
+          "note": "集群按 series 分布。"
+        },
+        "ha": {
+          "value": "yes",
+          "note": "Community 集群支持复制；需配置。"
+        },
+        "object_storage": {
+          "value": "no",
+          "note": "对象存储备份不是在线数据层。"
+        }
+      },
+      "sources": [
+        "https://docs.victoriametrics.com/victoriametrics/cluster-victoriametrics/",
+        "https://docs.victoriametrics.com/victoriametrics/enterprise/",
+        "https://docs.victoriametrics.com/victoriametrics/quick-start/",
+        "https://docs.victoriametrics.com/victoriametrics-cloud/account-management/registration-and-trial/",
+        "https://docs.victoriametrics.com/victoriametrics/faq/",
+        "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.159.0"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.159.0",
+      "latest_release_date": "2026-12-21",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "tdengine",
+      "name": "TDengine TSDB",
+      "official_url": "https://tdengine.com/",
+      "github_url": "https://github.com/taosdata/TDengine",
+      "license": "AGPL-3.0 (TSDB OSS)",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Docker",
+        "Self-hosted",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向物联网和工业时序数据，超级表、SQL、内置流处理、数据订阅和开源集群。",
+      "price_summary": "TSDB OSS AGPL 免费；Enterprise 和 Cloud 询价，All-in-One 的 5000 tags 免费许可有独立范围。",
+      "free_tier_limits": "正式版 3.4.4.2；TSDB OSS AGPLv3，包含生产自建集群及复制。KEEP 数据保留默认 3650 天，社区多 KEEP 值实际上取最长；多层数据存储和共享存储为 Enterprise。taosAdapter 支持 Prometheus remote_write/remote_read，但示例 PromQL 在 Prometheus 执行，不等同数据库原生 PromQL。All-in-One 平台免费 5000 tags 范围与 TSDB OSS 不同：其中捆绑 TSDB 供官方组件使用，第三方直接查询需另购 TSDB 商业许可证。企业永久许可支持首年维护，之后可选每年 15%。 OSS 原生服务端有 Linux/macOS 包；Windows 社区版自 3.1.0.0 起仅客户端，Windows 服务端属对应商业版本。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件和运维另计。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业版本、托管和支持按配置报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "TSDB OSS AGPLv3。"
+        },
+        "sql": {
+          "value": "yes",
+          "note": "SQL 与时序扩展。"
+        },
+        "promql": {
+          "value": "partial",
+          "note": "Prometheus remote_read/write；PromQL 由 Prometheus 执行。"
+        },
+        "retention": {
+          "value": "yes",
+          "note": "KEEP 自动保留，社区单层。"
+        },
+        "aggregates": {
+          "value": "yes",
+          "note": "流处理及窗口聚合。"
+        },
+        "cluster": {
+          "value": "yes",
+          "note": "OSS 分布式集群。"
+        },
+        "ha": {
+          "value": "yes",
+          "note": "可配置多副本。"
+        },
+        "object_storage": {
+          "value": "paid",
+          "note": "共享/多层数据存储企业版。"
+        }
+      },
+      "sources": [
+        "https://docs.tdengine.com/product-intro/",
+        "https://tdengine.com/open-source/",
+        "https://tdengine.com/tsdb/pricing/",
+        "https://tdengine.com/free-forever-announcement/",
+        "https://docs.tdengine.com/taos-sql/database/",
+        "https://docs.tdengine.com/ecosystem-integrations/collection/prometheus/",
+        "https://github.com/taosdata/TDengine/releases/tag/ver-3.4.4.2",
+        "https://docs.tdengine.com/operations-and-tooling/operations/install/"
+      ],
+      "github_stars": null,
+      "latest_release": "ver-3.4.4.2",
+      "latest_release_date": "2026-11-28",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "id": "greptimedb",
+      "name": "GreptimeDB",
+      "official_url": "https://greptime.com/product/db",
+      "github_url": "https://github.com/GreptimeTeam/greptimedb",
+      "license": "Apache-2.0 (core); separate Enterprise License",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Docker",
+        "Self-hosted",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "统一存储 metrics、logs、traces 的列式可观测数据库，SQL、PromQL 和对象存储。",
+      "price_summary": "Apache-2.0 核心免费自建；Enterprise / GreptimeCloud 另计。",
+      "free_tier_limits": "GitHub Latest v1.3.3 稳定版；1.4 beta 不作正式版。核心 Apache-2.0；独立 Enterprise License 编译功能默认不启用。OSS 支持独立和集群、对象存储、SQL/PromQL、数据库/表 TTL、Flow；MySQL/PostgreSQL wire 不等同整个对应数据库。开源认证不提供数据库/表级租户隔离，权限区分读/写；企业增加 active-active failover、RBAC、读副本等。2024 Hobby 免费计划旧公告未独立核实当前额度，不能作为当下免费云承诺。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件和运维另计。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业版本、托管和支持按配置报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "核心 Apache-2.0。"
+        },
+        "sql": {
+          "value": "yes",
+          "note": "SQL 与时序函数。"
+        },
+        "promql": {
+          "value": "yes",
+          "note": "原生 PromQL HTTP API。"
+        },
+        "retention": {
+          "value": "yes",
+          "note": "表和数据库 TTL。"
+        },
+        "aggregates": {
+          "value": "yes",
+          "note": "Flow 聚合并写入 sink 表。"
+        },
+        "cluster": {
+          "value": "yes",
+          "note": "核心分布式 Regions。"
+        },
+        "ha": {
+          "value": "partial",
+          "note": "开源集群与企业 active-active、读副本区分。"
+        },
+        "object_storage": {
+          "value": "yes",
+          "note": "支持 S3/GCS/Azure 等共享对象存储。"
+        }
+      },
+      "sources": [
+        "https://docs.greptime.com/user-guide/concepts/why-greptimedb/",
+        "https://docs.greptime.com/user-guide/concepts/architecture/",
+        "https://docs.greptime.com/faq-and-others/faq/",
+        "https://docs.greptime.com/user-guide/concepts/features-that-you-concern/",
+        "https://github.com/GreptimeTeam/greptimedb",
+        "https://github.com/GreptimeTeam/greptimedb/blob/main/LICENSE-ENTERPRISE",
+        "https://github.com/GreptimeTeam/greptimedb/releases/tag/v1.3.3",
+        "https://greptime.com/blogs/2024-04-11-cloud-update1",
+        "https://docs.greptime.com/getting-started/installation/greptimedb-standalone/"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.3.3",
+      "latest_release_date": "2026-12-18",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
