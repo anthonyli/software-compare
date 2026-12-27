@@ -5,7 +5,7 @@ test('Headless CMS matrix and mobile cards preserve comparison layout',async({pa
  for(const [width,scope] of [[1280,'#matrix'],[390,'#card-list']] as const) for(const lang of ['zh-CN','en']){
   await page.setViewportSize({width,height:900});await page.goto('/c/headless-cms/');await page.locator('[data-lang="'+lang+'"]').click();await expect(page.locator('html')).toHaveAttribute('lang',lang);
   await expect(page.locator('[data-headless-cms-notes] '+(lang==='zh-CN'?'.t-zh':'.t-en'))).toBeVisible();
-  for(const [id] of rows){const row=page.locator(scope+' [data-product-id="'+id+'"]');await expect(row).toBeVisible();await expect(row.locator('[data-product-logo="placeholder"]').first()).toBeVisible();}
+  for(const [id] of rows){const row=page.locator(scope+' [data-product-id="'+id+'"]');await expect(row).toBeVisible();const logo=row.locator('[data-product-logo="'+(id==='storyblok'?'verified':'placeholder')+'"]').first();await expect(logo).toBeVisible();if(id==='storyblok'){const img=logo.locator('img');await expect(img).toHaveAttribute('src','/product-logos/storyblok.webp');await expect.poll(()=>img.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true)};}
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
 });
