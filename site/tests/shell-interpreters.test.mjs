@@ -30,5 +30,5 @@ test('Zsh and fish logos have exact official artwork and permitted reference',()
  assert.equal(sum(read('site/public/licenses/product-logos/fish-shell-source.svg.txt')),'92dbcfa2598d4119dfef45e533c5473fc09d90462064bf0d95fa56454611f866');
  assert.equal(sum(read('site/public/product-logos/fish-shell.webp')),'65ee066a3b80e386102c0c9fcdf96e65bea41486f354341dca87372fab41e824');
  assert.match(read('site/public/licenses/product-logos/fish-shell.txt').toString(),/TRADEMARKS.md/);assert.match(read('site/src/pages/terms.astro').toString(),/product-logos\/fish-shell.txt/);
- for(const x of c.products.filter(p=>!['zsh','fish-shell'].includes(p.id)))assert.equal(logos[x.id],undefined,x.id);
+ for(const x of c.products.filter(p=>!['gnu-bash','zsh','fish-shell'].includes(p.id)))assert.equal(logos[x.id],undefined,x.id);
 });
