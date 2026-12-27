@@ -1,0 +1,537 @@
+{
+  "category_slug": "api-sdk-generators",
+  "category_name_zh": "OpenAPI SDK 与客户端代码生成",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "区分生成类型、客户端代码、服务端骨架与运行时依赖。静态类型不等于运行时校验，生成的骨架也不包含业务逻辑。生成前核对规范、模板、远程引用和插件的来源；生成后审阅、编译和测试。公开托管生成服务不是本地生成，不上传未授权的私有 API 规范。",
+  "features": [
+    {
+      "key": "local_generation",
+      "label": "本地代码生成"
+    },
+    {
+      "key": "multi_language",
+      "label": "多语言代码输出"
+    },
+    {
+      "key": "client_sdk",
+      "label": "HTTP 客户端 / SDK"
+    },
+    {
+      "key": "server_stub",
+      "label": "服务端骨架"
+    },
+    {
+      "key": "static_types",
+      "label": "静态类型或模型"
+    },
+    {
+      "key": "runtime_validation",
+      "label": "运行时校验"
+    },
+    {
+      "key": "query_hooks",
+      "label": "前端查询 Hooks"
+    },
+    {
+      "key": "mock_generation",
+      "label": "Mock 生成"
+    },
+    {
+      "key": "customization",
+      "label": "自定义模板或插件"
+    }
+  ],
+  "products": [
+    {
+      "id": "openapi-generator",
+      "name": "OpenAPI Generator",
+      "official_url": "https://openapi-generator.tech/",
+      "github_url": "https://github.com/OpenAPITools/openapi-generator",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "多语言 OpenAPI 客户端、服务端和文档生成器，支持 CLI、构建插件和自建生成服务。",
+      "price_summary": "Apache-2.0 生成器与模板免费；官方说明生成代码不自动受父项目许可约束，第三方依赖及自定义模板许可另核对。",
+      "free_tier_limits": "当前稳定版 7.29.0，Java 11+ CLI 或容器，OpenAPI 2.0/3.0 与更旧版本可用，3.1 仍标为 beta；具体语言生成器成熟度不同。公共在线服务为 beta、无 SLA；本地工具无需上传私有规范。官方警告不可信规范、模板及生成选项可能引入代码注入；生成代码要审核和测试。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地生成器不收费；目标 API、运行环境和第三方服务另计。"
+        }
+      ],
+      "features": {
+        "local_generation": {
+          "value": "yes",
+          "note": "本地 Java CLI、Maven/Gradle；自建容器亦可。"
+        },
+        "multi_language": {
+          "value": "yes",
+          "note": "50 多个客户端生成器，语言和库各自不同。"
+        },
+        "client_sdk": {
+          "value": "yes",
+          "note": "支持多语言 SDK 输出。"
+        },
+        "server_stub": {
+          "value": "yes",
+          "note": "多个服务端框架生成骨架。"
+        },
+        "static_types": {
+          "value": "yes",
+          "note": "按目标语言生成模型。"
+        },
+        "runtime_validation": {
+          "value": "partial",
+          "note": "由目标语言、框架和配置决定，不自动等于全面校验。"
+        },
+        "query_hooks": {
+          "value": "unknown",
+          "note": "未核实专用前端查询 Hook 输出。"
+        },
+        "mock_generation": {
+          "value": "unknown",
+          "note": "未统一核实独立 Mock 生成。"
+        },
+        "customization": {
+          "value": "yes",
+          "note": "Mustache 模板及自定义生成器。"
+        }
+      },
+      "sources": [
+        "https://openapi-generator.tech/",
+        "https://openapi-generator.tech/docs/installation/",
+        "https://openapi-generator.tech/docs/generators/",
+        "https://openapi-generator.tech/docs/usage/",
+        "https://openapi-generator.tech/docs/online/",
+        "https://github.com/OpenAPITools/openapi-generator",
+        "https://github.com/OpenAPITools/openapi-generator/blob/master/LICENSE",
+        "https://github.com/OpenAPITools/openapi-generator/releases/tag/v7.29.0"
+      ],
+      "github_stars": null,
+      "latest_release": "7.29.0",
+      "latest_release_date": "2026-12-24",
+      "latest_release_date_note": "官方发行页标注 2026-12-24，精确时间未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "kiota",
+      "name": "Microsoft Kiota",
+      "official_url": "https://learn.microsoft.com/en-us/openapi/kiota/",
+      "github_url": "https://github.com/microsoft/kiota",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "从 OpenAPI 生成强类型 HTTP 客户端和链式请求构造器，依赖目标语言的 Kiota 核心库。",
+      "price_summary": "MIT 工具免费；生成器、运行时库、认证和实际调用的目标 API 分开。",
+      "free_tier_limits": "官方 v1.40.0。C#、Go、Java、PHP、Python 在官方语言表标为稳定；Dart、Ruby 与 TypeScript/JavaScript 仍为预览。支持选择 API 路径子集。CLI 本地生成，可设 KIOTA_OFFLINE_ENABLED=true 关闭更新检查、KIOTA_CLI_TELEMETRY_OPTOUT=true 关闭遥测；远程规范、依赖及 API 调用仍可能联网。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地生成器不收费；目标 API、运行环境和第三方服务另计。"
+        }
+      ],
+      "features": {
+        "local_generation": {
+          "value": "yes",
+          "note": "本地 CLI 或容器，支持本地 JSON/YAML。"
+        },
+        "multi_language": {
+          "value": "yes",
+          "note": "不同语言成熟度需看官方矩阵。"
+        },
+        "client_sdk": {
+          "value": "yes",
+          "note": "生成请求构造器，运行时库执行 HTTP。"
+        },
+        "server_stub": {
+          "value": "no",
+          "note": "Kiota 的核心定位是 API 客户端，不是服务端骨架。"
+        },
+        "static_types": {
+          "value": "yes",
+          "note": "生成模型及序列化接口。"
+        },
+        "runtime_validation": {
+          "value": "partial",
+          "note": "序列化不是完整 JSON Schema 校验。"
+        },
+        "query_hooks": {
+          "value": "unknown",
+          "note": "未核实专用前端查询 Hook 输出。"
+        },
+        "mock_generation": {
+          "value": "unknown",
+          "note": "未核实独立 Mock 生成。"
+        },
+        "customization": {
+          "value": "partial",
+          "note": "有配置、过滤和语言扩展，不等同任意模板定制。"
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/openapi/kiota/overview",
+        "https://learn.microsoft.com/en-us/openapi/kiota/install",
+        "https://learn.microsoft.com/en-us/openapi/kiota/using",
+        "https://learn.microsoft.com/en-us/openapi/kiota/support",
+        "https://learn.microsoft.com/en-us/openapi/kiota/design",
+        "https://github.com/microsoft/kiota",
+        "https://github.com/microsoft/kiota/blob/main/LICENSE",
+        "https://github.com/microsoft/kiota/blob/v1.40.0/README.md",
+        "https://github.com/microsoft/kiota/releases/tag/v1.40.0"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.40.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub 发行页显示 12 月 17 日，具体年份和时区未确认。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "orval",
+      "name": "Orval",
+      "official_url": "https://orval.dev/",
+      "github_url": "https://github.com/orval-labs/orval",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "OpenAPI 2/3 到 TypeScript 的客户端、查询 Hooks、Mock 和校验模式生成器。",
+      "price_summary": "MIT 本地工具免费；前端运行依赖及目标 API 服务费用独立。",
+      "free_tier_limits": "npm 稳定 8.56.0，v8 需 Node.js 22.19+、ESM；默认 Fetch，可选择 Axios、TanStack Query、SWR、Angular 等。Zod 生成和实际运行时校验配置分开，MSW/Faker 生成 Mock。配置和自定义 mutator 可执行项目代码，审阅第三方配置并固定版本。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地生成器不收费；目标 API、运行环境和第三方服务另计。"
+        }
+      ],
+      "features": {
+        "local_generation": {
+          "value": "yes",
+          "note": "本地 CLI、配置文件和 Docker，可读本地规范。"
+        },
+        "multi_language": {
+          "value": "no",
+          "note": "主要生成 TypeScript，不是多语言 SDK。"
+        },
+        "client_sdk": {
+          "value": "yes",
+          "note": "Fetch、Axios 及其他客户端。"
+        },
+        "server_stub": {
+          "value": "partial",
+          "note": "可选择 Hono 等输出；并非多语言服务端平台。"
+        },
+        "static_types": {
+          "value": "yes",
+          "note": "TypeScript models 和接口。"
+        },
+        "runtime_validation": {
+          "value": "yes",
+          "note": "Zod 等模式以及按配置启用运行时校验。"
+        },
+        "query_hooks": {
+          "value": "yes",
+          "note": "TanStack Query、SWR 等。"
+        },
+        "mock_generation": {
+          "value": "yes",
+          "note": "MSW handlers 与 Faker fixtures。"
+        },
+        "customization": {
+          "value": "yes",
+          "note": "配置、override 与自定义 mutator。"
+        }
+      },
+      "sources": [
+        "https://orval.dev/docs/",
+        "https://orval.dev/docs/installation/",
+        "https://orval.dev/docs/versions/v8/",
+        "https://orval.dev/docs/guides/basics/",
+        "https://orval.dev/docs/guides/client-with-zod/",
+        "https://github.com/orval-labs/orval",
+        "https://github.com/orval-labs/orval/blob/master/LICENSE",
+        "https://github.com/orval-labs/orval/releases/tag/v8.56.0",
+        "https://registry.npmjs.org/orval"
+      ],
+      "github_stars": null,
+      "latest_release": "8.56.0",
+      "latest_release_date": "2026-12-26 22:09",
+      "latest_release_date_note": "npm 包发布时间为北京时间 2026-12-26 22:09。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "hey-api",
+      "name": "Hey API (@hey-api/openapi-ts)",
+      "official_url": "https://heyapi.dev/",
+      "github_url": "https://github.com/hey-api/hey-api",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "可插拔 OpenAPI TypeScript 生成器，按需生成类型、SDK、HTTP 客户端和查询集成。",
+      "price_summary": "MIT 本地生成器免费；可选 Hey API Platform 仍在开发，注册免费，正式使用价格未公布。",
+      "free_tier_limits": "npm latest 0.99.0 需要 Node.js 22.18+；文档提示正在初期开发，固定版本再升级。TypeScript 生成可直接使用本地规范；云平台集成需要账户和 API key，会上传/共享规范，是否适用私有 API 要独立评估。Python 目前早期访问，不计为已稳定多语言生成。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地生成器不收费；目标 API、运行环境和第三方服务另计。"
+        },
+        {
+          "plan": "可选云平台",
+          "price": "价格未公布",
+          "currency": null,
+          "period": null,
+          "note": "平台开发中，不能推定永久免费或相同离线能力。"
+        }
+      ],
+      "features": {
+        "local_generation": {
+          "value": "yes",
+          "note": "本地 npm CLI 或 createClient，输入本地规范。"
+        },
+        "multi_language": {
+          "value": "no",
+          "note": "本条为 TypeScript 包，Python 早期访问另列。"
+        },
+        "client_sdk": {
+          "value": "yes",
+          "note": "SDK 插件与 Fetch/Axios/Angular 等 HTTP 客户端。"
+        },
+        "server_stub": {
+          "value": "unknown",
+          "note": "未核实可生成通用服务端骨架。"
+        },
+        "static_types": {
+          "value": "yes",
+          "note": "TypeScript types 插件。"
+        },
+        "runtime_validation": {
+          "value": "partial",
+          "note": "Zod 等模式插件，运行校验需要相应集成。"
+        },
+        "query_hooks": {
+          "value": "yes",
+          "note": "TanStack Query 插件。"
+        },
+        "mock_generation": {
+          "value": "unknown",
+          "note": "未核实独立 Mock 生成。"
+        },
+        "customization": {
+          "value": "yes",
+          "note": "自定义插件和客户端。"
+        }
+      },
+      "sources": [
+        "https://heyapi.dev/",
+        "https://heyapi.dev/docs/openapi/typescript/get-started",
+        "https://heyapi.dev/docs/openapi/typescript/license",
+        "https://heyapi.dev/docs/openapi/typescript/clients",
+        "https://heyapi.dev/docs/openapi/typescript/integrations",
+        "https://github.com/hey-api/hey-api",
+        "https://github.com/hey-api/hey-api/blob/main/packages/openapi-ts/package.json",
+        "https://registry.npmjs.org/@hey-api%2fopenapi-ts"
+      ],
+      "github_stars": null,
+      "latest_release": "0.99.0",
+      "latest_release_date": "2026-06-22 14:38",
+      "latest_release_date_note": "npm 包发布时间为北京时间 2026-06-22 14:38。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "openapi-typescript",
+      "name": "openapi-typescript",
+      "official_url": "https://openapi-ts.dev/",
+      "github_url": "https://github.com/openapi-ts/openapi-typescript",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "从 OpenAPI 3.0/3.1 生成 TypeScript 静态类型，配合独立的 openapi-fetch 可进行类型安全请求。",
+      "price_summary": "MIT 已发布包免费。类型输出通常无运行时依赖；实际 HTTP 调用需自行选择客户端。",
+      "free_tier_limits": "官方仓库明确进入维护模式且不再接收未来更新，不建议把它当作持续维护的工具。npm latest 7.13.0；文档建议 Node 20+，本地或远程规范。静态类型不验证运行时 HTTP 响应；独立 openapi-fetch 及其他生态包版本和依赖另计。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地生成器不收费；目标 API、运行环境和第三方服务另计。"
+        }
+      ],
+      "features": {
+        "local_generation": {
+          "value": "yes",
+          "note": "本地 CLI 读本地 JSON/YAML。"
+        },
+        "multi_language": {
+          "value": "no",
+          "note": "只生成 TypeScript 类型。"
+        },
+        "client_sdk": {
+          "value": "partial",
+          "note": "类型配合独立 openapi-fetch 或自选客户端，不直接生成完整 SDK。"
+        },
+        "server_stub": {
+          "value": "no",
+          "note": "不生成服务端骨架。"
+        },
+        "static_types": {
+          "value": "yes",
+          "note": "生成 paths/components 等静态类型。"
+        },
+        "runtime_validation": {
+          "value": "no",
+          "note": "类型检查不等于运行时验证。"
+        },
+        "query_hooks": {
+          "value": "partial",
+          "note": "生态 openapi-react-query 独立，不是核心输出。"
+        },
+        "mock_generation": {
+          "value": "no",
+          "note": "核心只生成类型，Mock 需另写。"
+        },
+        "customization": {
+          "value": "partial",
+          "note": "CLI/配置可调整类型生成，非多语言模板系统。"
+        }
+      },
+      "sources": [
+        "https://openapi-ts.dev/introduction",
+        "https://openapi-ts.dev/about",
+        "https://openapi-ts.dev/openapi-fetch/",
+        "https://openapi-ts.dev/openapi-fetch/testing",
+        "https://github.com/openapi-ts/openapi-typescript",
+        "https://github.com/openapi-ts/openapi-typescript/blob/main/LICENSE",
+        "https://registry.npmjs.org/openapi-typescript"
+      ],
+      "github_stars": null,
+      "latest_release": "7.13.0",
+      "latest_release_date": "2026-02-12 00:02",
+      "latest_release_date_note": "npm 包发布时间为北京时间 2026-02-12 00:02。",
+      "maintenance_status": "停止维护",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "oapi-codegen",
+      "name": "oapi-codegen",
+      "official_url": "https://github.com/oapi-codegen/oapi-codegen",
+      "github_url": "https://github.com/oapi-codegen/oapi-codegen",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Go 专用 OpenAPI 客户端、服务端框架骨架和 HTTP 模型生成器。",
+      "price_summary": "Apache-2.0 CLI 和源码免费；外部 Go 运行库与目标 API 服务独立。",
+      "free_tier_limits": "v2.9.0 需 Go 1.26+（生成器与输出），runtime v1.9.1+；包含 2.8.1/2.8.2 安全修复，HTTP(S) 远程引用默认拒绝，按需要允许精确来源。支持 OpenAPI 3.0/3.1，3.2 的 QUERY 与 additionalOperations，不能据此推断完整 3.2 支持；Swagger 2 需要先转换。服务端校验、认证和业务实现依中间件及应用。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地生成器不收费；目标 API、运行环境和第三方服务另计。"
+        }
+      ],
+      "features": {
+        "local_generation": {
+          "value": "yes",
+          "note": "本地 go tool 或独立二进制。"
+        },
+        "multi_language": {
+          "value": "no",
+          "note": "仅 Go 输出。"
+        },
+        "client_sdk": {
+          "value": "yes",
+          "note": "生成 Go HTTP 客户端。"
+        },
+        "server_stub": {
+          "value": "yes",
+          "note": "net/http、Chi、Echo、Gin、Fiber 等。"
+        },
+        "static_types": {
+          "value": "yes",
+          "note": "Go 类型及 HTTP models。"
+        },
+        "runtime_validation": {
+          "value": "partial",
+          "note": "独立 request/response 中间件，认证仍需实现。"
+        },
+        "query_hooks": {
+          "value": "no",
+          "note": "不是前端查询 Hook 生成器。"
+        },
+        "mock_generation": {
+          "value": "unknown",
+          "note": "未核实独立 Mock 生成。"
+        },
+        "customization": {
+          "value": "yes",
+          "note": "Go text/template、命名与生成配置。"
+        }
+      },
+      "sources": [
+        "https://github.com/oapi-codegen/oapi-codegen",
+        "https://github.com/oapi-codegen/oapi-codegen/blob/main/LICENSE",
+        "https://github.com/oapi-codegen/oapi-codegen/releases/tag/v2.9.0",
+        "https://github.com/oapi-codegen/oapi-codegen/blob/v2.9.0/README.md"
+      ],
+      "github_stars": null,
+      "latest_release": "v2.9.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub 发行页显示 11 月 21 日，具体年份和时区未确认。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    }
+  ]
+}
