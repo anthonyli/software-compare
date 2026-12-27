@@ -1,0 +1,559 @@
+{
+  "category_slug": "desktop-package-managers",
+  "category_name_zh": "桌面与系统软件包管理器",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较软件包安装、批量配置与更新机制，不等同于应用商店账号、软件制品托管或语言依赖管理。导出的软件列表不是用户数据备份，也不一定锁定全部依赖；第三方安装脚本、仓库和软件许可证需独立审查。非管理员安装、校验和与签名不意味着沙箱或绝对安全。",
+  "features": [
+    {
+      "key": "install_upgrade",
+      "label": "安装、升级与卸载"
+    },
+    {
+      "key": "gui_apps",
+      "label": "桌面图形应用"
+    },
+    {
+      "key": "batch_setup",
+      "label": "批量环境配置"
+    },
+    {
+      "key": "manifest_export",
+      "label": "环境清单导入导出"
+    },
+    {
+      "key": "version_pin",
+      "label": "指定或锁定版本"
+    },
+    {
+      "key": "rollback",
+      "label": "旧版本切换或回退"
+    },
+    {
+      "key": "user_scope",
+      "label": "非管理员安装软件"
+    },
+    {
+      "key": "custom_sources",
+      "label": "自定义或私有包源"
+    },
+    {
+      "key": "integrity",
+      "label": "包完整性校验"
+    }
+  ],
+  "products": [
+    {
+      "id": "homebrew",
+      "name": "Homebrew",
+      "official_url": "https://brew.sh/",
+      "github_url": "https://github.com/Homebrew/brew",
+      "license": "BSD-2-Clause",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows（WSL2）"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "面向 macOS 与 Linux 的命令行软件包管理器，支持源码 formula、预编译 bottle、macOS cask 和 Brewfile。",
+      "price_summary": "BSD-2-Clause 核心免费开源；安装的商业软件许可证另计。",
+      "free_tier_limits": "当前官方支持基线 Apple Silicon 与 macOS 15 或更新；Intel 为 Tier 3。Linux 可在 WSL2 中使用，不是原生 Windows 包管理器。默认 Apple Silicon 前缀 /opt/homebrew，常规 formula 安装初始化后无需 sudo，部分 cask 和系统服务仍需提权。Brewfile 不提供完整版本锁文件，默认可升级软件；匿名统计可用 brew analytics off 或 HOMEBREW_NO_ANALYTICS=1 关闭。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "包管理器本身免费；安装的软件、托管和带宽条件另计。"
+        }
+      ],
+      "features": {
+        "install_upgrade": {
+          "value": "yes",
+          "note": "formula/cask 安装、升级、卸载。"
+        },
+        "gui_apps": {
+          "value": "yes",
+          "note": "macOS cask；不把 Linux GUI 支持视为相同。"
+        },
+        "batch_setup": {
+          "value": "yes",
+          "note": "brew bundle 根据 Brewfile 安装和检查。"
+        },
+        "manifest_export": {
+          "value": "yes",
+          "note": "brew bundle dump 生成清单；不是应用数据恢复。"
+        },
+        "version_pin": {
+          "value": "partial",
+          "note": "brew pin 阻止 brew 升级；brew extract 或版本 formula，Brewfile 不锁全部版本，自更新 cask 仍可更新。"
+        },
+        "rollback": {
+          "value": "partial",
+          "note": "可重新安装可获得的版本；cleanup 可删除旧版本，非系统快照。"
+        },
+        "user_scope": {
+          "value": "yes",
+          "note": "初始化后常规 formula 无需管理员，部分 cask 例外。"
+        },
+        "custom_sources": {
+          "value": "yes",
+          "note": "自定义 Git tap；只信任可审查的代码。"
+        },
+        "integrity": {
+          "value": "yes",
+          "note": "formula/bottle 校验和；cask 可有无 SHA 的例外。"
+        }
+      },
+      "sources": [
+        "https://brew.sh/",
+        "https://github.com/Homebrew/brew",
+        "https://github.com/Homebrew/brew/releases/tag/7.0.22",
+        "https://github.com/Homebrew/brew/blob/7.0.22/LICENSE.txt",
+        "https://docs.brew.sh/Installation",
+        "https://docs.brew.sh/Linuxbrew",
+        "https://docs.brew.sh/Brew-Bundle-and-Brewfile",
+        "https://docs.brew.sh/Manpage",
+        "https://docs.brew.sh/Analytics"
+      ],
+      "github_stars": null,
+      "latest_release": "7.0.22",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方 GitHub Latest 显示 21 Dec 20:16；页面未确认完整年份与时区，不填精确发布时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "macports",
+      "name": "MacPorts",
+      "official_url": "https://www.macports.org/",
+      "github_url": "https://github.com/macports/macports-base",
+      "license": "BSD-3-Clause",
+      "open_source": true,
+      "platforms": [
+        "macOS"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "macOS Ports 系统，通过 Portfile 管理依赖、源码构建和可用预编译归档，支持构建 variants。",
+      "price_summary": "BSD-3-Clause 基础工具免费；各 port 包的许可证分别核对。",
+      "free_tier_limits": "稳定 v2.12.7，端口目录的 2.13.0-beta1 不是稳定版。按对应 macOS 安装包与 Xcode Command Line Tools 配置；系统大版本升级按迁移文档处理。升级默认保留 inactive 旧版本，清理后不能直接激活；端口变体和旧版本并不保证应用数据兼容。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "包管理器本身免费；安装的软件、托管和带宽条件另计。"
+        }
+      ],
+      "features": {
+        "install_upgrade": {
+          "value": "yes",
+          "note": "port install/upgrade/uninstall 管理依赖。"
+        },
+        "gui_apps": {
+          "value": "yes",
+          "note": "存在应用程序 ports；系统依赖和桌面整合因 port 而异。"
+        },
+        "batch_setup": {
+          "value": "yes",
+          "note": "批量 port 操作及 requested ports；具体构建依赖按系统解析。"
+        },
+        "manifest_export": {
+          "value": "partial",
+          "note": "port installed/requested 清单可辅助迁移；不是通用依赖锁或用户数据备份。"
+        },
+        "version_pin": {
+          "value": "partial",
+          "note": "Portfile、variants 及已安装版本可选；历史版本未必可获取。"
+        },
+        "rollback": {
+          "value": "yes",
+          "note": "已保留的 inactive 版本可重新激活；不回退数据。"
+        },
+        "user_scope": {
+          "value": "partial",
+          "note": "标准安装和管理通常使用 sudo；自定义前缀另需配置。"
+        },
+        "custom_sources": {
+          "value": "yes",
+          "note": "本地 Portfile 仓库和配置的 sources。"
+        },
+        "integrity": {
+          "value": "yes",
+          "note": "Portfile 下载校验和与二进制归档校验。"
+        }
+      },
+      "sources": [
+        "https://www.macports.org/",
+        "https://www.macports.org/install.php",
+        "https://github.com/macports/macports-base",
+        "https://github.com/macports/macports-base/releases/tag/v2.12.7",
+        "https://github.com/macports/macports-base/blob/v2.12.7/LICENSE",
+        "https://guide.macports.org/",
+        "https://trac.macports.org/wiki/Migration",
+        "https://ports.macports.org/port/MacPorts/details/"
+      ],
+      "github_stars": null,
+      "latest_release": "2.12.7",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方 GitHub Latest 显示 13 Oct 09:25；页面未确认完整年份与时区，不填精确发布时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "nix-package-manager",
+      "name": "Nix",
+      "official_url": "https://nixos.org/",
+      "github_url": "https://github.com/NixOS/nix",
+      "license": "LGPL-2.1-or-later",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "FreeBSD",
+        "Windows（WSL2）"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "功能式软件包管理器，将不同依赖及版本放入独立 store 路径，并支持可重复构建和用户 profile。",
+      "price_summary": "LGPL-2.1-or-later Nix 软件免费；第三方缓存、托管和软件许可证独立。",
+      "free_tier_limits": "官网下载当前 2.36.1；GitHub Releases 未列正式版本，使用官网下载与 2.36 文档核对。Linux 可单用户或 daemon 多用户；macOS 14+ 按官网多用户安装；Windows 为 WSL2，FreeBSD 支持见手册。Nix 可原子切换 profile generation，但垃圾回收后旧 generation 的路径可能不可恢复；不等同 NixOS 整机配置回退，也不自动恢复用户数据。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "包管理器本身免费；安装的软件、托管和带宽条件另计。"
+        }
+      ],
+      "features": {
+        "install_upgrade": {
+          "value": "yes",
+          "note": "用户 profile 和 Nix store 管理软件。"
+        },
+        "gui_apps": {
+          "value": "yes",
+          "note": "Nixpkgs 提供 GUI 应用；可用性按平台及包而异。"
+        },
+        "batch_setup": {
+          "value": "yes",
+          "note": "Nix 表达式、shell 和 profile 管理环境。"
+        },
+        "manifest_export": {
+          "value": "partial",
+          "note": "表达式和 profile manifest；迁移需保留输入、缓存或源码及独立数据。"
+        },
+        "version_pin": {
+          "value": "yes",
+          "note": "不同依赖版本独立 store 路径，固定输入；可重复不保证每个包位级相同。"
+        },
+        "rollback": {
+          "value": "yes",
+          "note": "profile generation 原子回退；保留有效路径是前提。"
+        },
+        "user_scope": {
+          "value": "yes",
+          "note": "多用户 daemon 下允许普通用户管理自己的包；初始 daemon 需管理员。"
+        },
+        "custom_sources": {
+          "value": "yes",
+          "note": "自定义 package expressions 和 binary cache。"
+        },
+        "integrity": {
+          "value": "yes",
+          "note": "store 哈希与受信任缓存签名配置；输入构建脚本仍需信任。"
+        }
+      },
+      "sources": [
+        "https://nixos.org/download/",
+        "https://github.com/NixOS/nix",
+        "https://nix.dev/manual/nix/2.36/introduction.html",
+        "https://nix.dev/manual/nix/2.36/package-management/profiles",
+        "https://nix.dev/manual/nix/2.36/command-ref/new-cli/nix3-profile-rollback",
+        "https://nix.dev/manual/nix/2.36/installation/nix-security.html",
+        "https://nix.dev/manual/nix/2.36/command-ref/conf-file.html"
+      ],
+      "github_stars": null,
+      "latest_release": "2.36.1",
+      "latest_release_date": null,
+      "latest_release_date_note": "官网下载页与当前手册版本一致；未核实精确发布时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "winget",
+      "name": "Microsoft WinGet",
+      "official_url": "https://learn.microsoft.com/windows/package-manager/",
+      "github_url": "https://github.com/microsoft/winget-cli",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Windows Package Manager 官方 CLI，通过软件清单调用不同类型安装程序；支持软件列表导入与配置。",
+      "price_summary": "MIT CLI 免费开源；Microsoft Store 或软件厂商条款及费用另计。",
+      "free_tier_limits": "WinGet 通常通过 App Installer 提供；Windows Sandbox 默认不带。支持原生 MSI/EXE、MSIX 和 portable 等类型，安装范围和提权取决于实际安装程序。包源协议不同于应用许可证；默认不要跳过安装校验。telemetry.disable 设置可关闭 WinGet 写入的 ETW 遥测事件，不代表整个 Windows 无遥测。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "包管理器本身免费；安装的软件、托管和带宽条件另计。"
+        }
+      ],
+      "features": {
+        "install_upgrade": {
+          "value": "yes",
+          "note": "官方 install/upgrade/uninstall。"
+        },
+        "gui_apps": {
+          "value": "yes",
+          "note": "原生桌面安装程序与 Microsoft Store 源。"
+        },
+        "batch_setup": {
+          "value": "yes",
+          "note": "批量导入并可用 WinGet Configuration 声明机器配置。"
+        },
+        "manifest_export": {
+          "value": "yes",
+          "note": "export/import JSON，旧版本可因源中不可用失败。"
+        },
+        "version_pin": {
+          "value": "yes",
+          "note": "版本选择与 pin；不阻止软件自身的自动更新。"
+        },
+        "rollback": {
+          "value": "partial",
+          "note": "可重新选择可用旧版本；没有统一安装程序或应用存档回退。"
+        },
+        "user_scope": {
+          "value": "partial",
+          "note": "可以选择 user scope，但部分安装程序要求提升权限。"
+        },
+        "custom_sources": {
+          "value": "yes",
+          "note": "自定义 REST 源和源优先级。"
+        },
+        "integrity": {
+          "value": "yes",
+          "note": "安装程序 SHA256 与 manifest 验证；不要跳过安全校验。"
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/windows/package-manager/",
+        "https://learn.microsoft.com/windows/package-manager/winget/",
+        "https://learn.microsoft.com/windows/package-manager/winget/install",
+        "https://learn.microsoft.com/windows/package-manager/winget/import",
+        "https://learn.microsoft.com/windows/package-manager/winget/export",
+        "https://learn.microsoft.com/windows/package-manager/winget/pin",
+        "https://learn.microsoft.com/windows/package-manager/winget/source",
+        "https://learn.microsoft.com/windows/package-manager/winget/settings",
+        "https://github.com/microsoft/winget-cli",
+        "https://github.com/microsoft/winget-cli/releases/tag/v1.30.320",
+        "https://github.com/microsoft/winget-cli/blob/v1.30.320/LICENSE"
+      ],
+      "github_stars": null,
+      "latest_release": "1.30.320",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方 GitHub Latest 显示 08 Dec 16:47；页面未确认完整年份与时区，不填精确发布时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "scoop",
+      "name": "Scoop",
+      "official_url": "https://scoop.sh/",
+      "github_url": "https://github.com/ScoopInstaller/Scoop",
+      "license": "MIT OR Unlicense",
+      "open_source": true,
+      "platforms": [
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Windows 命令行安装工具，默认将软件放在用户目录，使用 Git buckets、JSON manifest 和命令 shim。",
+      "price_summary": "Scoop 本体可选 MIT 或 Unlicense 免费；软件本身的商业条件独立。",
+      "free_tier_limits": "v0.6.0 版本特定安装可从可选 SQLite 缓存、默认启用的 bucket Git 历史或自动生成 manifest 逐层查找。默认软件可在当前用户目录安装；全局安装或部分软件脚本可能需管理员。历史版本保留时可 reset 切换，cleanup 后不能视作完整回退。不要把 portable 目录当作脚本的隔离沙箱。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "包管理器本身免费；安装的软件、托管和带宽条件另计。"
+        }
+      ],
+      "features": {
+        "install_upgrade": {
+          "value": "yes",
+          "note": "scoop install/update/uninstall。"
+        },
+        "gui_apps": {
+          "value": "yes",
+          "note": "GUI 应用创建开始菜单快捷方式。"
+        },
+        "batch_setup": {
+          "value": "yes",
+          "note": "批量安装和 import 配置。"
+        },
+        "manifest_export": {
+          "value": "yes",
+          "note": "export/import JSON 包及 bucket 清单；不保证注册表或应用数据。"
+        },
+        "version_pin": {
+          "value": "yes",
+          "note": "app@version、hold 与历史 manifest；取决下载可得性。"
+        },
+        "rollback": {
+          "value": "yes",
+          "note": "旧版本仍存在时 reset 切换，不恢复持久化数据。"
+        },
+        "user_scope": {
+          "value": "yes",
+          "note": "默认用户目录；全局或部分应用例外。"
+        },
+        "custom_sources": {
+          "value": "yes",
+          "note": "Git bucket 与本地 manifest。"
+        },
+        "integrity": {
+          "value": "yes",
+          "note": "manifest 下载哈希；自定义脚本和来源仍须审查。"
+        }
+      },
+      "sources": [
+        "https://scoop.sh/",
+        "https://github.com/ScoopInstaller/Scoop",
+        "https://github.com/ScoopInstaller/Scoop/releases/tag/v0.6.0",
+        "https://github.com/ScoopInstaller/Scoop/blob/v0.6.0/LICENSE",
+        "https://github.com/ScoopInstaller/Scoop/wiki/FAQ",
+        "https://github.com/ScoopInstaller/Scoop/wiki/Quick-Start",
+        "https://github.com/ScoopInstaller/Scoop/blob/v0.6.0/CHANGELOG.md"
+      ],
+      "github_stars": null,
+      "latest_release": "0.6.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方 GitHub Latest v0.6.0；精确发布时间未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "chocolatey",
+      "name": "Chocolatey",
+      "official_url": "https://chocolatey.org/",
+      "github_url": "https://github.com/chocolatey/choco",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Windows 软件包管理器，通过 NuGet 格式包与 PowerShell 安装脚本协调软件部署，另有商业治理功能。",
+      "price_summary": "Apache-2.0 开源 CLI 对个人和组织免费、不限机器数；Pro 个人年付 US$96，Business FAQ 标准年包 US$1,800 起（100 节点），高级功能另计。",
+      "free_tier_limits": "开源版支持自建仓库；公共社区包常是下载与安装脚本，并非随包提供厂商二进制，官网不推荐直接用于商业部署。Pro 可用于最多 8 台自有个人设备、不得用于组织；C4B 的中心管理、包内化和自助软件安装为商业功能。年度许可证到期高级功能停止；免费核心仍可用。商业授权包跨部署节点需核对许可，应用数据与软件厂商 EULA 独立。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "包管理器本身免费；安装的软件、托管和带宽条件另计。"
+        },
+        {
+          "plan": "个人 Pro（年付）",
+          "price": "96",
+          "currency": "USD",
+          "period": "year",
+          "note": "全年 US$96，个人实名授权、最多 8 台本人个人设备，不允许组织使用。"
+        },
+        {
+          "plan": "Business C4B（100 节点年付起）",
+          "price": "1800",
+          "currency": "USD",
+          "period": "year",
+          "note": "官网 FAQ 列 100 节点起、每节点每年 US$18，合计 US$1,800；不同规模、税费与支持另核。"
+        },
+        {
+          "plan": "定制企业报价",
+          "price": "定制报价",
+          "currency": null,
+          "period": null,
+          "note": "多年度、批量、教育及永久许可另询价。"
+        }
+      ],
+      "features": {
+        "install_upgrade": {
+          "value": "yes",
+          "note": "choco 安装、升级和卸载软件。"
+        },
+        "gui_apps": {
+          "value": "yes",
+          "note": "支持包装 Windows MSI/EXE 和 portable 应用。"
+        },
+        "batch_setup": {
+          "value": "yes",
+          "note": "批量 packages.config 与 CLI；中心管理为商业版。"
+        },
+        "manifest_export": {
+          "value": "yes",
+          "note": "choco export 可包含版本号；不是系统和应用数据备份。"
+        },
+        "version_pin": {
+          "value": "yes",
+          "note": "choco pin 与版本选择；不保证厂商旧安装包。"
+        },
+        "rollback": {
+          "value": "partial",
+          "note": "依包和安装程序可降级，不是统一系统回滚。"
+        },
+        "user_scope": {
+          "value": "partial",
+          "note": "按包/系统权限安装；无管理员的自助配置属商业功能。"
+        },
+        "custom_sources": {
+          "value": "yes",
+          "note": "开源版可托管自有 NuGet 兼容仓库；包内化自动化为 C4B。"
+        },
+        "integrity": {
+          "value": "yes",
+          "note": "包脚本可校验下载哈希；运行时恶意软件防护为 Pro+。"
+        }
+      },
+      "sources": [
+        "https://chocolatey.org/",
+        "https://github.com/chocolatey/choco",
+        "https://github.com/chocolatey/choco/releases/tag/2.8.0",
+        "https://github.com/chocolatey/choco/blob/2.8.0/LICENSE",
+        "https://chocolatey.org/pricing",
+        "https://chocolatey.org/compare.html",
+        "https://docs.chocolatey.org/en-us/information/security/",
+        "https://docs.chocolatey.org/en-us/choco/commands/export/",
+        "https://docs.chocolatey.org/en-us/choco/commands/pin/",
+        "https://docs.chocolatey.org/en-us/choco/commands/install/",
+        "https://docs.chocolatey.org/en-us/faqs/",
+        "https://docs.chocolatey.org/docs/legal/"
+      ],
+      "github_stars": null,
+      "latest_release": "2.8.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方 GitHub Latest 2.8.0；精确发布时间未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    }
+  ]
+}

@@ -15,7 +15,7 @@ test('task runners distinguish command shortcuts, freshness, artifact caching, t
 test('task runner facts have bilingual notes and developer grouping',()=>{
  for(const x of [c.notes,...c.products.flatMap(p=>[p.summary,p.price_summary,p.free_tier_limits,p.latest_release_date_note,...p.prices.map(x=>x.note),...Object.values(p.features).map(x=>x.note)])]){assert.equal(typeof en[x],'string',x);assert(en[x].length>0);assert.doesNotMatch(en[x],/[\u4e00-\u9fff]/,x)}
  const t=p=>fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8');
- assert.match(t('site/src/config.ts'),/"mobile-app-ui-testing", "cli-task-runners", "cli-frameworks"/);
+ assert.match(t('site/src/config.ts'),/"mobile-app-ui-testing", "cli-task-runners", "desktop-package-managers", "cli-frameworks"/);
  assert.match(t('site/src/i18n/labels.ts'),/"cli-task-runners": \{ zh: "项目命令与任务编排 CLI", en: "Project command and task runner CLIs" \}/);
  assert.match(t('site/public/categories/cli-task-runners.svg'),/viewBox="0 0 480 260"/);
 });
