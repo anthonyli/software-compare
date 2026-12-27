@@ -12,5 +12,5 @@ test('self-hostable project management distinguishes community seats, cloud pric
   for(const s of [x.summary,x.price_summary,x.free_tier_limits,x.latest_release_date_note,...x.prices.map(p=>p.note),...Object.values(x.features).map(f=>f.note)].filter(Boolean)){assert.equal(typeof e[s],'string',s);assert.doesNotMatch(e[s],/[\u4e00-\u9fff]/,s);} }
  for(const id of ['plane','taiga','leantime','kanboard'])assert.equal(logos[id],undefined);
  for(const [id,sha] of [['openproject','284392596823c507c4a276bb78a9c9b03f68566c3271226e0fc0ee4a06d5a75f'],['redmine','61e6a57bd971224e2fd764317d3a95df55c977e3d8f458dab26e2970b8dbca17']]){assert.ok(logos[id]);assert.equal(createHash('sha256').update(fs.readFileSync(new URL('../public/product-logos/'+id+'.webp',import.meta.url))).digest('hex'),sha);assert.match(read('site/src/pages/terms.astro'),new RegExp('product-logos/'+id+'.txt'));}
- assert.match(read('site/public/licenses/product-logos/redmine.txt'),/CC BY-SA 2.5/);assert.match(read('site/src/config.ts'),/"task-management-tools", "self-hosted-project-management", "calendar-management-tools"/);
+ assert.match(read('site/public/licenses/product-logos/redmine.txt'),/CC BY-SA 2.5/);assert.match(read('site/src/config.ts'),/"task-management-tools", "self-hosted-project-management", "cloud-team-project-management", "calendar-management-tools"/);
 });
