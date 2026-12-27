@@ -1,0 +1,702 @@
+{
+  "category_slug": "headless-commerce",
+  "category_name_zh": "Headless 电商平台",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "Headless 电商后端通过 API 管理商品、库存、结算及订单；与只管内容的 CMS、前台组件或独立支付平台不同。开源核心、自建成本、云资源与交易额计费分别比较；支付商、税务、物流、地区资格与合规责任另行核实。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "电商后端自建"
+    },
+    {
+      "key": "api",
+      "label": "前台与管理 API"
+    },
+    {
+      "key": "catalog_stock",
+      "label": "商品目录与库存"
+    },
+    {
+      "key": "checkout",
+      "label": "购物车与结算"
+    },
+    {
+      "key": "payments",
+      "label": "支付、退款与履约"
+    },
+    {
+      "key": "markets",
+      "label": "多渠道与地区"
+    },
+    {
+      "key": "b2b",
+      "label": "B2B 与企业采购"
+    },
+    {
+      "key": "marketplace",
+      "label": "多商家市场"
+    },
+    {
+      "key": "extensibility",
+      "label": "扩展与自动化"
+    },
+    {
+      "key": "export",
+      "label": "数据导出与迁移"
+    },
+    {
+      "key": "privacy",
+      "label": "权限与隐私边界"
+    }
+  ],
+  "products": [
+    {
+      "id": "medusa-commerce",
+      "name": "Medusa",
+      "official_url": "https://medusajs.com/",
+      "github_url": "https://github.com/medusajs/medusa",
+      "license": "MIT 核心；企业模块专有",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "自建"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "TypeScript/Node.js 模块化电商后端、Admin 和前台 starter，可自建或选独立云托管。",
+      "price_summary": "MIT 核心自建免费；Cloud Develop $29/月、Launch $99/月、Scale $299/月起。",
+      "free_tier_limits": "自建 MIT 核心无订单、商品或 GMV 软件费；基础设施及支付服务另付。v2.25.5 的 rbac、auth-oidc、audit 三个路径及编译物是专有 Enterprise Materials，需独立商业许可，不因仓库源码可见而免费；旧版原许可不追溯。Cloud 仅部分地区提供试用，需绑卡，到期自动计费，时长/中国地区资格未核实；印度发行卡不支持。全档 0% GMV 平台费、订单/商品/地区/销售渠道不限、Admin 用户不限；Cloud 开发席位1/1/3，额外$30/人/月。Develop/Launch/Scale 每月计算600小时硬限/1000/2800（后两档超额$0.16/小时）、公网流量10/40/100GB（超$0.125/GB）、服务流量同额度（超$0.04/GB）、对象存储10GB/月（超$0.025/GB月）、库1/5/10GB月（超$0.5/GB月）。邮件1000/月硬限/1万/2.5万（后两档超额$7/1万）；日限100/1500/10000。Launch/Scale 备份7/14天；Scale RBAC/SSO 与审计（$50/月+$0.5/千条），FAQ 仍写 Enterprise，按新价目与商业许可核对。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MIT核心，服务器和第三方服务另计。"
+        },
+        {
+          "plan": "Develop 月付",
+          "price": "29",
+          "currency": "USD",
+          "period": "month",
+          "note": "起价，计算600小时硬限。"
+        },
+        {
+          "plan": "Launch 月付",
+          "price": "99",
+          "currency": "USD",
+          "period": "month",
+          "note": "起价；自动扩缩容和备份。"
+        },
+        {
+          "plan": "Scale 月付",
+          "price": "299",
+          "currency": "USD",
+          "period": "month",
+          "note": "起价；3 个开发席位、工作进程。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "免费 MIT 核心自建；企业模块不在 MIT。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "Store/Admin REST API、自定义路由及 Next.js/SvelteKit 等前台。"
+        },
+        "catalog_stock": {
+          "value": "yes",
+          "note": "商品、变体、库存、仓储和价格模块。"
+        },
+        "checkout": {
+          "value": "yes",
+          "note": "购物车、促销、订单、结算流程。"
+        },
+        "payments": {
+          "value": "yes",
+          "note": "支付及履约 provider 模块；实际支付商、退款方式、地区额度另计。"
+        },
+        "markets": {
+          "value": "yes",
+          "note": "渠道、地区、货币及价格规则。"
+        },
+        "b2b": {
+          "value": "partial",
+          "note": "B2B starter、公司价等需定制业务逻辑；RBAC 另有专有许可。"
+        },
+        "marketplace": {
+          "value": "partial",
+          "note": "可通过模块/marketplace starter 定制；不是开箱全套商家分账系统。"
+        },
+        "extensibility": {
+          "value": "yes",
+          "note": "模块、工作流、事件、插件；Cloud MCP 和文档 MCP 区分运行权限。"
+        },
+        "export": {
+          "value": "yes",
+          "note": "自建数据库及云数据库 dump 可以导出，替换云独有邮件/搜索等模块。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "核心 CLI 采集随机项目/机器 ID、环境及版本，可用 MEDUSA_DISABLE_TELEMETRY=true；Admin 单独记录店铺名、用户邮箱、统计及错误，支持匿名化或 MEDUSA_FF_ANALYTICS=false；企业权限需许可。"
+        }
+      },
+      "sources": [
+        "https://medusajs.com/",
+        "https://docs.medusajs.com/cloud/pricing",
+        "https://medusajs.com/pricing",
+        "https://docs.medusajs.com/cloud/faq",
+        "https://docs.medusajs.com/cloud/sign-up",
+        "https://docs.medusajs.com/cloud/comparison",
+        "https://docs.medusajs.com/learn/resources/usage",
+        "https://github.com/medusajs/medusa/blob/v2.25.5/LICENSE",
+        "https://github.com/medusajs/medusa/blob/v2.25.5/ENTERPRISE-LICENSE.md",
+        "https://medusajs.com/kb/build-vs-buy/medusa-cloud-vs-self-hosting",
+        "https://github.com/medusajs/medusa/releases/tag/v2.25.5"
+      ],
+      "github_stars": 37933,
+      "latest_release": "2.25.5",
+      "latest_release_date": "2026-12-25 20:49",
+      "latest_release_date_note": "GitHub 稳定版本发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "saleor",
+      "name": "Saleor",
+      "official_url": "https://saleor.io/",
+      "github_url": "https://github.com/saleor/saleor",
+      "license": "BSD-3-Clause",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "自建"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "GraphQL 优先的电商核心，配套 Dashboard、Next.js Paper 店铺和 App/Webhook 扩展。",
+      "price_summary": "BSD-3-Clause 核心自建免费；Cloud 开发 sandbox 免费，生产 Select $1599/月起。",
+      "free_tier_limits": "Cloud 免费 sandbox 不绑卡，仅测试，禁止真实销售；120请求/分钟、付费 sandbox 2000/分钟，无生产 SLA。生产 Select $1599/月或$15990/年，GMV $20万/月、超0.8%；Volume $3999/月或$39990/年，GMV $100万/月、超0.4%。年付从上线起算、预付，年度 GMV 分别$240万/$1200万；High Tide 每月可用3倍但不超年度总额，超出单月或已耗完年额另付，不结转，超额部分不扣年度额度。默认每美元购买 GMV 含50 API 调用（Select 1千万/月、Volume 5千万/月）；超额$0.16/$0.08每千次，Engine 也占用，买 GMV 超额增加额度。生产不设常规速率限制但异常流量可节流，仍计费用。Engine/Pulse/Essential Apps（托管支付、邮件、MCP、feed、搜索等）仅 Cloud；自建需自己替代。月付可选 Accelerator/Made-to-Measure，年付包含；支付及其他外部费独立。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "BSD核心自己维护。"
+        },
+        {
+          "plan": "免费开发 Sandbox",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "禁止真实销售；免卡测试。"
+        },
+        {
+          "plan": "Select 月付",
+          "price": "1599",
+          "currency": "USD",
+          "period": "month",
+          "note": "含$20万月GMV，超0.8%。"
+        },
+        {
+          "plan": "Select 年付",
+          "price": "15990",
+          "currency": "USD",
+          "period": "year",
+          "note": "年度总价，含$240万年度GMV。"
+        },
+        {
+          "plan": "Volume 月付",
+          "price": "3999",
+          "currency": "USD",
+          "period": "month",
+          "note": "含$100万月GMV，超0.4%。"
+        },
+        {
+          "plan": "Volume 年付",
+          "price": "39990",
+          "currency": "USD",
+          "period": "year",
+          "note": "年度总价，含$1200万年度GMV。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "开源核心可自建，托管配套服务不可直接复制。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "GraphQL API、Dashboard，Paper 开源前台。"
+        },
+        "catalog_stock": {
+          "value": "yes",
+          "note": "商品类型、变体、仓库、库存及渠道目录。"
+        },
+        "checkout": {
+          "value": "yes",
+          "note": "Checkout/促销/订单及 webhook。"
+        },
+        "payments": {
+          "value": "partial",
+          "note": "支付、税务与履约 App/provider；Cloud Essential Apps 和 PSP 商业条款单独。"
+        },
+        "markets": {
+          "value": "yes",
+          "note": "多渠道价格、区域货币与多语言。"
+        },
+        "b2b": {
+          "value": "partial",
+          "note": "可扩展 B2B 流程；具体审批、报价和账户层级需要实现或服务。"
+        },
+        "marketplace": {
+          "value": "partial",
+          "note": "可建 marketplace，但复杂商家入驻、分账与数据隔离需设计。"
+        },
+        "extensibility": {
+          "value": "yes",
+          "note": "同步/异步 webhook、Apps；Engine 托管运行只在 Cloud。"
+        },
+        "export": {
+          "value": "partial",
+          "note": "业务数据和代码归用户；生产每日快照保存7天，含完整数据库及个人数据但不含外部 App 数据和云配置；迁移需版本适配及替换专属服务。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "权限和 token；自建数据在选定环境，Cloud 托管；沙箱不用于生产；生产快照恢复到不同域时停用 App/Webhook/插件，非生产副本需脱敏。第三方 App 数据传输独立核实。"
+        }
+      },
+      "sources": [
+        "https://saleor.io/open-source",
+        "https://saleor.io/pricing",
+        "https://docs.saleor.io/cloud/plans-and-usage",
+        "https://docs.saleor.io/cloud/saas-self-host",
+        "https://docs.saleor.io/cloud/overview",
+        "https://docs.saleor.io/cloud/environment",
+        "https://docs.saleor.io/api-usage/usage-limits",
+        "https://github.com/saleor/saleor/blob/3.23.56/LICENSE",
+        "https://github.com/saleor/saleor/releases/tag/3.23.56"
+      ],
+      "github_stars": 23689,
+      "latest_release": "3.23.56",
+      "latest_release_date": "2026-12-18 21:48",
+      "latest_release_date_note": "GitHub 稳定版本发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "vendure",
+      "name": "Vendure",
+      "official_url": "https://vendure.io/",
+      "github_url": "https://github.com/vendurehq/vendure",
+      "license": "GPL-3.0（插件例外）",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "自建"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Node.js/TypeScript GraphQL 电商框架，免费核心与商业 B2B 插件按项目分开。",
+      "price_summary": "免费 GPLv3 核心；Starter/Growth/Scale 年度承诺价格分别 €2388/€7188/€29988。",
+      "free_tier_limits": "v3.0 起 GPLv3（v2.3 最后 MIT 分支），独立分发且不含框架源码的插件可自主授权；仅自己联网运营不等于分发，交付框架副本的 GPL 义务另核。付费商业许可为一应用一生产库，订阅有效期间适用，结束则核心回到 GPL、停止并移除商用插件；试用许可仅非生产。Starter €199/月折合€2388/年；Growth €599/月折合€7188/年；Scale €2499/月折合€29988/年；12个月承诺按月收、不含VAT，滚动月付更高，未核实具体价格；Enterprise €60000/年起。Starter/Growth 30天免卡、每账号一次不自动扣款；Scale 30天需卡、未取消自动转付费。自助仅商业主体，部分地区（瑞士等）或受制裁国家不可，具体地区以注册页为准。无 GMV/订单/用户费，实施及自建基础设施另付。Vendure Cloud 尚未开启闭测，计划2027 Q1开放，当前不可视为含可用托管。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "GPLv3 核心，独立插件例外。"
+        },
+        {
+          "plan": "Starter 年度承诺总价",
+          "price": "2388",
+          "currency": "EUR",
+          "period": "year",
+          "note": "12个月承诺，按月€199扣款，税另计。"
+        },
+        {
+          "plan": "Growth 年度承诺总价",
+          "price": "7188",
+          "currency": "EUR",
+          "period": "year",
+          "note": "按月€599扣款。"
+        },
+        {
+          "plan": "Scale 年度承诺总价",
+          "price": "29988",
+          "currency": "EUR",
+          "period": "year",
+          "note": "按月€2499扣款。"
+        },
+        {
+          "plan": "Enterprise 年费起",
+          "price": "60000",
+          "currency": "EUR",
+          "period": "year",
+          "note": "合同价起，税及实施另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "GPLv3 框架自建免费；Cloud 尚未开放。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "GraphQL Shop/Admin API、Dashboard 及前台实现。"
+        },
+        "catalog_stock": {
+          "value": "yes",
+          "note": "商品、变体、库存、属性和自定义字段。"
+        },
+        "checkout": {
+          "value": "yes",
+          "note": "订单状态、购物车、结算与促销工作流。"
+        },
+        "payments": {
+          "value": "yes",
+          "note": "支付方法、物流插件；实际 PSP/合规条款另核。"
+        },
+        "markets": {
+          "value": "yes",
+          "note": "渠道、语言、币种、地区和渠道管理员。"
+        },
+        "b2b": {
+          "value": "partial",
+          "note": "Starter 公司账号、报价/快捷订单，Growth 组织层级，Scale 合同价/审批/B2B前台，Enterprise PunchOut 和进阶报价。"
+        },
+        "marketplace": {
+          "value": "partial",
+          "note": "渠道/商家模型和可扩展聚合订单；具体 marketplace 结算需开发。"
+        },
+        "extensibility": {
+          "value": "yes",
+          "note": "NestJS 插件、定制字段及事件；MCP 插件权限需限定。"
+        },
+        "export": {
+          "value": "yes",
+          "note": "数据在自己选择的 SQL 库，迁移自管；商业插件需保持许可。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "v3.6+ 启动和约24小时遥测，随机安装ID、版本、插件、计数区间、安全配置布尔标志；Console 已链接则归属可识别。VENDURE_DISABLE_TELEMETRY=true 关闭；解绑失败归属可能仍存。"
+        }
+      },
+      "sources": [
+        "https://vendure.io/",
+        "https://vendure.io/pricing",
+        "https://vendure.io/licensing",
+        "https://vendure.io/core",
+        "https://vendure.io/blog/introducing-vendure-plans",
+        "https://docs.vendure.io/current/framework/developer-guide/telemetry",
+        "https://docs.vendure.io/current/framework/developer-guide/cli",
+        "https://docs.vendure.io/current/framework/mcp-server/observability",
+        "https://github.com/vendurehq/vendure/blob/v3.9.0/LICENSE.md",
+        "https://github.com/vendurehq/vendure/releases/tag/v3.9.0"
+      ],
+      "github_stars": 8670,
+      "latest_release": "3.9.0",
+      "latest_release_date": "2026-12-18 19:00",
+      "latest_release_date_note": "GitHub 稳定版本发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "spree-commerce",
+      "name": "Spree Commerce",
+      "official_url": "https://spreecommerce.org/",
+      "github_url": "https://github.com/spree/spree",
+      "license": "BSD-3-Clause",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "自建"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Ruby on Rails 开源 API-first 电商核心，6.x 含多商家、B2B 和多渠道。",
+      "price_summary": "Community 自建免费、无平台抽佣；Enterprise 商业报价。",
+      "free_tier_limits": "核实 v6.1.1 BSD-3-Clause，生态部分 MIT，早期历史许可不得推及当前版。Community 免费含 REST Store/Admin API、Next.js 前台、多渠道、公司账号、价格表、分账规则、商家管理及 Stripe Connect 接入；Enterprise 另付包含多租户白标、审批、Shopify/WooCommerce 商家同步、高级审计、完整数据加密与专属托管/支持，价格按规模。无需向 Spree 按交易抽佣，但支付商、基础设施、合规和集成成本独立。浏览器 demo sandbox 不算常驻生产免费托管，相关限额未核实。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "BSD核心，含市场与B2B；自付服务器。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "多租户和高级功能按合同。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Community 开源自建，Enterprise 私有云可选。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "Store/Admin REST API 与 OpenAPI/TypeScript SDK、Next.js 前台。"
+        },
+        "catalog_stock": {
+          "value": "yes",
+          "note": "产品变体、多库存和目录权限。"
+        },
+        "checkout": {
+          "value": "yes",
+          "note": "多渠道及多商家购物车、订单拆分和结算。"
+        },
+        "payments": {
+          "value": "yes",
+          "note": "支付、退款、履约集成；社区 Stripe Connect，支付商地区资格独立。"
+        },
+        "markets": {
+          "value": "yes",
+          "note": "Sales Channels、地区、货币、语言与独立规则。"
+        },
+        "b2b": {
+          "value": "partial",
+          "note": "社区公司账户、限制店铺、价格表、草稿单；审批流在 Enterprise。"
+        },
+        "marketplace": {
+          "value": "yes",
+          "note": "Community 含商家入驻、卖家面板、订单拆分、佣金、Seller API；外部分账商有额外条款。"
+        },
+        "extensibility": {
+          "value": "yes",
+          "note": "API、webhook、可扩展 Rails 应用、技能及权限分配。"
+        },
+        "export": {
+          "value": "yes",
+          "note": "自建数据库、API 导出，第三方服务迁移另做。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "社区访问/删除及同意记录、角色与 SSO；Enterprise 审计、加密等增项。插件隐私政策不代表整个商店无遥测。"
+        }
+      },
+      "sources": [
+        "https://spreecommerce.org/",
+        "https://spreecommerce.org/enterprise/",
+        "https://spreecommerce.org/spree-commerce-licensing-bsd-3-clause-open-source-with-commercial-and-enterprise-options/",
+        "https://spreecommerce.org/announcing-spree-commerce-6/",
+        "https://spreecommerce.org/open-source-ecommerce-platform/",
+        "https://spreecommerce.org/headless-ecommerce/",
+        "https://spreecommerce.org/ecommerce-admin-api/",
+        "https://spreecommerce.org/agentic-commerce/",
+        "https://spreecommerce.org/spree-commerce-plugin-privacy-policy/",
+        "https://github.com/spree/spree/blob/v6.1.1/LICENSE",
+        "https://github.com/spree/spree/releases/tag/v6.1.1"
+      ],
+      "github_stars": 15909,
+      "latest_release": "6.1.1",
+      "latest_release_date": "2026-12-16 23:55",
+      "latest_release_date_note": "GitHub 稳定版本发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "sylius",
+      "name": "Sylius",
+      "official_url": "https://sylius.com/",
+      "github_url": "https://github.com/Sylius/Sylius",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "自建"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "PHP/Symfony API-first 电商框架，Standard 免费，Plus 商用扩展。",
+      "price_summary": "MIT Standard 免费自建；Plus 按网络 GMV 报价，部分商用模块可单独购买。",
+      "free_tier_limits": "MIT 核心不限软件席位/商品，需自行部署 PHP、数据库、前台与集成；Plus 商业许可，整体价格根据线上 GMV，B2B、Marketplace、多仓库存、审批/权限等按模块，精确报价未公开。官方 PayPal/Adyen/Mollie/Stripe 插件免费，合作伙伴分成不增加 Sylius 单独交易费，支付商费用独立。核心遥测可关闭；官方2026年12月提议为支付插件补充商户账户ID/运行模式/插件版本回传，最终开关及各插件实施状态须看批准 RFC/隐私政策，不当作已全部实施。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MIT Standard 核心。"
+        },
+        {
+          "plan": "Plus",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "按网络 GMV/所需模块报价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "PHP/Symfony 自建，基础设施由商家或团队控制。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "API Platform 提供 REST，前台可自定义、Symfony 标准应用。"
+        },
+        "catalog_stock": {
+          "value": "yes",
+          "note": "商品/变体/类别、基础库存；多来源库存 Plus。"
+        },
+        "checkout": {
+          "value": "yes",
+          "note": "购物车、结算、订单与可配置流程。"
+        },
+        "payments": {
+          "value": "yes",
+          "note": "支付和物流集成，官方 PSP 插件免费，支付服务独立。"
+        },
+        "markets": {
+          "value": "partial",
+          "note": "核心渠道、币种、语言；Advanced Multi-store 为 Plus。"
+        },
+        "b2b": {
+          "value": "partial",
+          "note": "基础定制可自行实现；Plus B2B Suite、RFQ、订阅等为商业扩展。"
+        },
+        "marketplace": {
+          "value": "paid",
+          "note": "官方 Marketplace Suite Plus，卖家与支付拆分依所需插件/PSP。"
+        },
+        "extensibility": {
+          "value": "yes",
+          "note": "Symfony 扩展与插件生态，API Platform；高级模块另计。"
+        },
+        "export": {
+          "value": "yes",
+          "note": "用户自建数据库、应用与 API，自行运营迁移。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "核心 SYLIUS_TELEMETRY_ENABLED=0 可关闭；官方支付插件已有合作归因码，提出新增商户ID/模式/插件版本回传，最终退出政策未定。Plus 企业 RBAC 另计。"
+        }
+      },
+      "sources": [
+        "https://sylius.com/",
+        "https://sylius.com/tour/",
+        "https://sylius.com/download/",
+        "https://sylius.com/plus/",
+        "https://sylius.com/blog/introducing-sylius-plus/",
+        "https://sylius.com/blog/open-source-that-sustains-itself-inside-the-sylius-psp-model/",
+        "https://github.com/Sylius/Sylius/blob/v2.3.6/LICENSE",
+        "https://github.com/Sylius/Sylius/issues/18588",
+        "https://github.com/Sylius/Sylius/releases/tag/v2.3.6"
+      ],
+      "github_stars": 8588,
+      "latest_release": "2.3.6",
+      "latest_release_date": "2026-12-21 23:29",
+      "latest_release_date_note": "GitHub 稳定版本发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "commercetools-commerce",
+      "name": "commercetools Composable Commerce",
+      "official_url": "https://commercetools.com/composable-commerce",
+      "github_url": null,
+      "license": "专有",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "订阅制",
+      "summary": "专有云 Composable Commerce，API-first 多渠道经营，前台和集成可由团队独立建设。",
+      "price_summary": "按订单量及模块合同报价，非固定 GMV 抽佣；60 日免卡试用仅非生产。",
+      "free_tier_limits": "无永久免费生产后端；60 日免卡试用含 B2C/B2B/B2X 核心 API 和 Merchant Center，新建 Project 默认非生产，到期数据仍可在 Merchant Center 查看但不可取 API token、不可 API 调用；正式启用需联系支持。生产按订单报价，官方称目录/渠道/前台数不限但技术对象仍有限制，Advanced B2B、Premium 审计与支持、额外地区和连接器另计；价格/各地区条款未公开。每 Project 默认最多25 API Extensions、50 Subscriptions；Extension 默认2秒，通常最多10秒，可申请提高；异常/超时使原请求失败。生产无普通请求速率限制，但 Change History 等特定 API 限流及技术配额仍适用。独立前台、PSP和第三方集成成本另计。",
+      "prices": [
+        {
+          "plan": "按订单报价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "生产根据合同及模块，60天试用非生产。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "no",
+          "note": "托管专有后端，不可把开源 SDK/前台视为可自建核心。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "REST/GraphQL，Merchant Center 以及独立前台/Checkout。"
+        },
+        "catalog_stock": {
+          "value": "yes",
+          "note": "目录、商品变体、库存、价格和选择规则。"
+        },
+        "checkout": {
+          "value": "yes",
+          "note": "购物车、促销、订单、结算 API。"
+        },
+        "payments": {
+          "value": "partial",
+          "note": "支付、税务及物流接口和连接器；实际 PSP、附加服务及地区资格另核。"
+        },
+        "markets": {
+          "value": "yes",
+          "note": "Stores、Channels、国家、语言、货币与渠道价。"
+        },
+        "b2b": {
+          "value": "paid",
+          "note": "Advanced B2B APIs 另计：企业单位、权限、采购审批、报价。"
+        },
+        "marketplace": {
+          "value": "partial",
+          "note": "通过 marketplace service 和外部集成实现，不是独立开箱多商家分账系统。"
+        },
+        "extensibility": {
+          "value": "partial",
+          "note": "Custom Fields、Extensions、Subscriptions；默认25 Extensions/50 Subscriptions，扩展超时可能导致原请求失败。"
+        },
+        "export": {
+          "value": "partial",
+          "note": "Import/Export API 及对象导出；托管平台与授权配置不能作为可运行自建核心整体迁出。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "托管地区、API scopes、团队权限；高级审计另计；试用到期 API 访问停止，数据仍可后台查看。"
+        }
+      },
+      "sources": [
+        "https://commercetools.com/composable-commerce",
+        "https://commercetools.com/pricing",
+        "https://commercetools.com/free-trial",
+        "https://docs.commercetools.com/offering/commerce-b2c",
+        "https://docs.commercetools.com/api/limits",
+        "https://docs.commercetools.com/api/projects/api-extensions",
+        "https://docs.commercetools.com/api/general-concepts",
+        "https://docs.commercetools.com/guides/marketplace-integration",
+        "https://docs.commercetools.com/api/api-extensibility-overview",
+        "https://docs.commercetools.com/administration-and-configuration/organizations-teams-projects"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "托管后端 API 无可比较的公开稳定发行版，不使用开源前端或 SDK 版本代替。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    }
+  ]
+}
