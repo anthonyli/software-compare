@@ -37,9 +37,21 @@ function normalizeRelease(data) {
   return {tag:data.tag_name, published_at:data.published_at};
 }
 
-export async function syncRepositories({repositories, previous, token, fetchImpl=fetch, now=new Date().toISOString(), delayMs=250, sleep=ms=>new Promise(r=>setTimeout(r,ms))}) {
+export async function syncRepositories({repositories, previous, token, fetchImpl=fetch, now=new Date().toISOString(), delayMs=400, sleep=ms=>new Promise(r=>setTimeout(r,ms)), monotonic=()=>performance.now()}) {
   const next = {schema_version:1, last_attempt_at:now, last_success_at:previous.last_success_at || null, repositories:{}};
-  let succeeded=0, blocked=false;
+  let succeeded=0, blocked=false, lastRequestStart=null;
+  // One request in flight at a time. Pace dispatches rather than adding
+  // an unconditional delay after already-spent network and parse time.
+  async function paceNextRequest() {
+    if (lastRequestStart!==null) {
+      let remaining=delayMs-(monotonic()-lastRequestStart);
+      while (remaining>0) {
+        await sleep(Math.ceil(remaining));
+        remaining=delayMs-(monotonic()-lastRequestStart);
+      }
+    }
+    lastRequestStart=monotonic();
+  }
   async function request(endpoint, etag, cached, normalize, allow404=false) {
     const headers = {Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'software-compare-sync'};
     if (token) headers.Authorization=`Bearer ${token}`;
@@ -47,6 +59,7 @@ export async function syncRepositories({repositories, previous, token, fetchImpl
     let response;
     for (let attempt=0;attempt<3;attempt++) {
       try {
+        await paceNextRequest();
         response = await fetchImpl(`https://api.github.com/repos/${endpoint}`,{headers,signal:AbortSignal.timeout(20000)});
       } catch (error) {
         if(attempt===2) throw new Error('GitHub network request failed');
@@ -72,7 +85,6 @@ export async function syncRepositories({repositories, previous, token, fetchImpl
     try {
       if(blocked) throw new Error('Deferred after GitHub access/rate limit');
       const info=await request(repo,old.repo_etag,old.repository,normalizeRepo);
-      await sleep(delayMs);
       // A 404 is treated as no GitHub Release only after the repository was read successfully.
       const release=await request(`${repo}/releases/latest`,old.release_etag,old.release,normalizeRelease,true);
       next.repositories[repo]={status:'ok',checked_at:now,synced_at:now,source:`https://api.github.com/repos/${repo}`,repository:info.value,release:release.value,repo_etag:info.etag,release_etag:release.etag};
@@ -80,7 +92,6 @@ export async function syncRepositories({repositories, previous, token, fetchImpl
     } catch(error) {
       next.repositories[repo]={...old,status:'pending',checked_at:now,error:error.message,source:`https://api.github.com/repos/${repo}`};
     }
-    if(!blocked) await sleep(delayMs);
   }
   if(succeeded===repositories.length && repositories.length>0) next.last_success_at=now;
   return {snapshot:next,summary:{total:repositories.length,succeeded,pending:repositories.length-succeeded}};

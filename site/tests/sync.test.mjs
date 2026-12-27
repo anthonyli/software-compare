@@ -55,3 +55,90 @@ test('rate limits stop further network calls and preserve old data',async()=>{
  assert.equal(result.snapshot.repositories['a/b'].repository.stars,10);
  assert.equal(result.snapshot.repositories['c/d'].status,'pending');
 });
+
+// The fake clock never calls the network and includes response time and early
+// timer wakeups. No request may be dispatched concurrently.
+function paceFixture({latency=270,early=false,respond=()=>new Response(null,{status:304})}={}) {
+ let clock=0,active=0;
+ const starts=[],waits=[],calls=[];
+ return {
+   starts,waits,calls,time:()=>clock,
+   args:{
+     monotonic:()=>clock,
+     sleep:async ms=>{waits.push(ms);clock+=early&&ms>1?ms-0.1:ms;},
+     fetchImpl:async(url,options)=>{
+       assert.equal(active,0,'network calls remain serial');
+       active++;
+       try {
+         starts.push(clock);
+         calls.push({url,conditional:options.headers['If-None-Match']});
+         await Promise.resolve();
+         clock+=latency;
+         return respond(url,calls.length);
+       } finally { active--; }
+     }
+   }
+ };
+}
+function assertIntervals(starts,min=400) {
+ for(let i=1;i<starts.length;i++) assert.ok(starts[i]-starts[i-1]>=min,`dispatch interval at ${i}`);
+}
+test('full cached pass remains serial, conditional, complete and evenly paced',async()=>{
+ const repositories=Array.from({length:992},(_,i)=>`org/repo-${i}`);
+ const fixture=paceFixture();
+ const cached=previous.repositories['a/b'];
+ const old={last_success_at:previous.last_success_at,repositories:Object.fromEntries(repositories.map(k=>[k,cached]))};
+ const result=await syncRepositories({repositories,previous:old,now,...fixture.args});
+ assert.deepEqual(result.summary,{total:992,succeeded:992,pending:0});
+ assert.equal(fixture.calls.length,1984);
+ assertIntervals(fixture.starts);
+ const expected= repositories.flatMap(k=>[
+   {url:`https://api.github.com/repos/${k}`,conditional:'r1'},
+   {url:`https://api.github.com/repos/${k}/releases/latest`,conditional:'v1'}
+ ]);
+ assert.deepEqual(fixture.calls,expected);
+ for(const k of repositories) {
+   assert.deepEqual(result.snapshot.repositories[k].repository,cached.repository);
+   assert.deepEqual(result.snapshot.repositories[k].release,cached.release);
+   assert.equal(result.snapshot.repositories[k].synced_at,now);
+ }
+ assert.equal(result.snapshot.last_success_at,now);
+ assert.equal(fixture.time(),(1984-1)*400+270);
+});
+test('slow responses count toward dispatch interval without post-response sleeps',async()=>{
+ const fixture=paceFixture({latency:550});
+ const result=await syncRepositories({repositories:['a/b'],previous,now,...fixture.args});
+ assert.equal(result.summary.succeeded,1);
+ assert.deepEqual(fixture.starts,[0,550]);
+ assert.deepEqual(fixture.waits,[]);
+});
+test('fast responses and early timer wakeups never dispatch too soon',async()=>{
+ const fixture=paceFixture({latency:25.4,early:true});
+ const result=await syncRepositories({repositories:['a/b'],previous,now,...fixture.args});
+ assert.equal(result.summary.succeeded,1);
+ assertIntervals(fixture.starts);
+ assert.ok(fixture.waits.length>0);
+});
+test('network and 5xx backoff remain distinct from normal pacing',async()=>{
+ const fixture=paceFixture({respond:(_url,call)=>{
+   if(call===1) throw Error('simulated network error');
+   if(call===2) return new Response(null,{status:503});
+   return new Response(null,{status:304});
+ }});
+ const result=await syncRepositories({repositories:['a/b'],previous,now,...fixture.args});
+ assert.equal(result.summary.succeeded,1);
+ assert.equal(fixture.calls.length,4);
+ assertIntervals(fixture.starts);
+ assert.ok(fixture.waits.includes(1000));
+ assert.ok(fixture.waits.includes(2000));
+});
+for(const responseStatus of [401,403,429]) test(`paced ${responseStatus} stops without later dispatches and preserves facts`,async()=>{
+ const fixture=paceFixture({respond:()=>new Response(null,{status:responseStatus})});
+ const result=await syncRepositories({repositories:['a/b','c/d'],previous,now,...fixture.args});
+ assert.equal(fixture.calls.length,1);
+ assert.deepEqual(fixture.waits,[]);
+ assert.deepEqual(result.summary,{total:2,succeeded:0,pending:2});
+ assert.deepEqual(result.snapshot.repositories['a/b'].repository,previous.repositories['a/b'].repository);
+ assert.equal(result.snapshot.repositories['a/b'].synced_at,previous.repositories['a/b'].synced_at);
+ assert.match(result.snapshot.repositories['c/d'].error,/Deferred/);
+});
