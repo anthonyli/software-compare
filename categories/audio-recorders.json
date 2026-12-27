@@ -168,13 +168,21 @@
       "license": "未核实开源许可；以软件许可为准",
       "pricing_model": "官网直接下载；授权细则待核实",
       "summary": "跨平台音频录制与编辑工具，提供波形、频谱和效果预览，适合录音后的快速处理。",
-      "price_summary": "官网提供直接下载，未展示本次可核实的付费档；不据此承诺所有用途永久免费或开源。",
-      "prices": [],
-      "free_tier_limits": "3.22.2 下载页区分当前与旧版 macOS 构建；设备权限、驱动和音频路由仍需配置。未核实完整隐私政策，不把本地应用等同于所有功能不联网。",
+      "price_summary": "官网可免费下载，支持自愿捐赠；未核实完整许可、商用授权或长期全部功能免费承诺。",
+      "prices": [
+        {
+          "plan": "免费下载",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "官方免费下载、自愿捐赠；完整使用授权及商用范围待核。"
+        }
+      ],
+      "free_tier_limits": "当前官方 3.22.5：macOS 14.4+（另有 macOS 10.14+ 旧系统构建）、Windows 10+、Linux 按发行包要求。音频设备权限、驱动及路由仍需配置。官网免费获取并提供自愿捐赠入口；具体软件许可、商用范围、所有功能及完整隐私政策未核实。3.22.4 发布日志明确修复错误报告及更新检查的安全问题；3.22.5 仍有捐赠提醒，非已证实的付费功能墙。Ocen AI 有模型下载，不把桌面应用等同于全功能离线。",
       "github_stars": null,
-      "latest_release": null,
+      "latest_release": "3.22.5",
       "latest_release_date": null,
-      "maintenance_status": null,
+      "maintenance_status": "活跃",
       "collected_at": "2026-11-14",
       "features": {
         "microphone": {
@@ -197,8 +205,12 @@
       "sources": [
         "https://www.ocenaudio.com/features",
         "https://www.ocenaudio.com/download",
-        "https://www.ocenaudio.com/changelog"
-      ]
+        "https://www.ocenaudio.com/changelog",
+        "https://www.ocenaudio.com/en/",
+        "https://www.ocenaudio.com/en/donate"
+      ],
+      "latest_release_date_note": "官网当前下载和更新日志一致列 3.22.5，具体发布时间未核实。",
+      "verified_at": "2026-12-27"
     },
     {
       "prices": [],

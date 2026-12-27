@@ -1,0 +1,736 @@
+{
+  "category_slug": "database-modeling-tools",
+  "category_name_zh": "数据库建模与 ERD",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "数据库建模工具负责结构、关系和 DDL，录入模型不等于已执行数据库迁移。区分逻辑与物理模型、现库元数据与真实记录、桌面或自建与托管协作；生产变更应经审查及测试，敏感模型不提交到公开图或未授权 AI。",
+  "features": [
+    {
+      "key": "visual_model",
+      "label": "可视化 ERD"
+    },
+    {
+      "key": "database_scope",
+      "label": "多数据库支持"
+    },
+    {
+      "key": "logical_model",
+      "label": "概念与逻辑建模"
+    },
+    {
+      "key": "sql_import",
+      "label": "SQL/DDL 导入"
+    },
+    {
+      "key": "live_reverse",
+      "label": "现库反向工程"
+    },
+    {
+      "key": "ddl_export",
+      "label": "DDL/模型导出"
+    },
+    {
+      "key": "compare_sync",
+      "label": "结构差异与同步"
+    },
+    {
+      "key": "documentation",
+      "label": "数据字典与文档"
+    },
+    {
+      "key": "collaboration",
+      "label": "协作与版本历史"
+    },
+    {
+      "key": "local",
+      "label": "本地或自建"
+    },
+    {
+      "key": "privacy",
+      "label": "权限与数据边界"
+    }
+  ],
+  "products": [
+    {
+      "id": "pgmodeler",
+      "name": "pgModeler",
+      "official_url": "https://pgmodeler.io/",
+      "github_url": "https://github.com/nullptrlabs/pgmodeler",
+      "license": "GPL-3.0 核心，Plus 商业版",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向 PostgreSQL 的本地结构设计与模型工程工具，Community/Plus 功能分开。",
+      "price_summary": "GPLv3 Community 源码免费；Plus 付费二进制，官网计算器单平台单席 6 月 $65.90、12 月约 $123.74（未进入结算）。",
+      "free_tier_limits": "2.0 起 Community 保留可视设计、SQL/XML 生成、模型校验等核心；数据库导入、diff、SQL 工具、数据网格、数据库浏览器与 Git/SSH 插件为 Plus，不再沿用 1.2.3 的功能分配。2.0.1 初步支持 PostgreSQL 19。Plus 3 日试用、每邮箱仅1次、1电脑1平台；订阅或永久许可，平台及席位决定价格，公开前端计算器单平台1席6个月65.90美元/12个月123.74美元，税费和当前结算未核实。商业版需周期许可验证，Plus 按商业协议提供，不在 GPL 范围；付费二进制不得自行转售或分发，社区源码自行构建。",
+      "prices": [
+        {
+          "plan": "Community",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "GPLv3 源码免费，自行构建。"
+        },
+        {
+          "plan": "Plus 6个月",
+          "price": "65.90",
+          "currency": "USD",
+          "period": null,
+          "note": "单平台单席6个月总额，官网计算器，未实际结算。"
+        },
+        {
+          "plan": "Plus 12个月",
+          "price": "123.74",
+          "currency": "USD",
+          "period": "year",
+          "note": "单平台单席年度总额，官网计算器，未实际结算。"
+        }
+      ],
+      "features": {
+        "visual_model": {
+          "value": "yes",
+          "note": "原生 PostgreSQL 可视化对象及关系。"
+        },
+        "database_scope": {
+          "value": "no",
+          "note": "专注 PostgreSQL，非多种数据库引擎。"
+        },
+        "logical_model": {
+          "value": "partial",
+          "note": "数据库对象物理设计；未核实数据库无关概念/逻辑层。"
+        },
+        "sql_import": {
+          "value": "partial",
+          "note": "XML 模型可导入；SQL DDL 直接解析能力未核实。"
+        },
+        "live_reverse": {
+          "value": "paid",
+          "note": "2.0 起现库反向导入为 Plus。"
+        },
+        "ddl_export": {
+          "value": "yes",
+          "note": "SQL/XML、PNG/SVG/PDF（2.0.1）、HTML 数据字典。"
+        },
+        "compare_sync": {
+          "value": "paid",
+          "note": "Plus 模型到现库差异及 ALTER/DROP/CREATE。"
+        },
+        "documentation": {
+          "value": "yes",
+          "note": "HTML 数据字典与图像/PDF。"
+        },
+        "collaboration": {
+          "value": "partial",
+          "note": "本地模型；Plus Git 工作流/拆分模型，非实时多人云。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "桌面本地，商业许可周期验证。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "官方称无遥测，Plus 许可与硬件绑定另需发送验证所需技术信息，账户删除会撤销有效许可；连接密码新版加密，数据库变更须审查。"
+        }
+      },
+      "sources": [
+        "https://pgmodeler.io/",
+        "https://pgmodeler.io/?purchase=true",
+        "https://pgmodeler.io/?source=true",
+        "https://pgmodeler.io/?terms=true",
+        "https://pgmodeler.io/docs/2.0.0/legal-notes/",
+        "https://github.com/nullptrlabs/pgmodeler/blob/v2.0.1/LICENSE",
+        "https://github.com/nullptrlabs/pgmodeler",
+        "https://github.com/nullptrlabs/pgmodeler/releases/tag/v2.0.1"
+      ],
+      "github_stars": 3676,
+      "latest_release": "2.0.1",
+      "latest_release_date": "2026-12-05 05:53",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "dbschema",
+      "name": "DbSchema",
+      "official_url": "https://dbschema.com/",
+      "github_url": null,
+      "license": "专有",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "跨关系型及 NoSQL 的桌面可视化结构设计和数据库浏览器，三档功能分明。",
+      "price_summary": "Community 免费；Business Pro $29.40/月或 $294 永久；Architect $47.04/月或 $470.40 永久（税前）。",
+      "free_tier_limits": "15 天全功能免注册试用，之后 Community 可连接、反向工程、交互 ERD、SQL，文档最多12表，但不能打开或保存设计文件，文件仍留电脑并可在付费后打开。Pro 离线 .dbs、Git、同步迁移、文档与 MCP；Architect 才支持概念/逻辑及 SQL 数据流。永久许可含第一年版本，Pro/Architect 以后更新 $75/$120每年，可继续用已购版本；月付含更新。普通1人可装2机但仅同时1台；Business 可转席，个人/教育价与税另核。AI credits 另 $9/月，Pro/Architect 可自带 key 或本地 Ollama。",
+      "prices": [
+        {
+          "plan": "Community",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "免费连接及反向工程，不能保存或打开模型文件。"
+        },
+        {
+          "plan": "Pro 月付",
+          "price": "29.40",
+          "currency": "USD",
+          "period": "month",
+          "note": "Business 税前。"
+        },
+        {
+          "plan": "Pro 永久",
+          "price": "294",
+          "currency": "USD",
+          "period": null,
+          "note": "首年更新。"
+        },
+        {
+          "plan": "Pro 年更新",
+          "price": "75",
+          "currency": "USD",
+          "period": "year",
+          "note": "首年后可选。"
+        },
+        {
+          "plan": "Architect 月付",
+          "price": "47.04",
+          "currency": "USD",
+          "period": "month",
+          "note": "Business 税前。"
+        },
+        {
+          "plan": "Architect 永久",
+          "price": "470.40",
+          "currency": "USD",
+          "period": null,
+          "note": "首年更新。"
+        },
+        {
+          "plan": "Architect 年更新",
+          "price": "120",
+          "currency": "USD",
+          "period": "year",
+          "note": "首年后可选。"
+        },
+        {
+          "plan": "AI 月付",
+          "price": "9",
+          "currency": "USD",
+          "period": "month",
+          "note": "各档均可购买积分。"
+        }
+      ],
+      "features": {
+        "visual_model": {
+          "value": "yes",
+          "note": "交互图，免费连接编辑。"
+        },
+        "database_scope": {
+          "value": "yes",
+          "note": "支持关系库及 MongoDB 等，具体驱动版本另核。"
+        },
+        "logical_model": {
+          "value": "paid",
+          "note": "Architect 独立概念/逻辑模型。"
+        },
+        "sql_import": {
+          "value": "partial",
+          "note": "可从 SQL/CSV 建模型，读取 SQL 文件不执行；离线保存设计 Pro，具体方言兼容性另核。"
+        },
+        "live_reverse": {
+          "value": "yes",
+          "note": "免费现库反向工程。"
+        },
+        "ddl_export": {
+          "value": "paid",
+          "note": "保存设计、部署脚本和完整导出需 Pro。"
+        },
+        "compare_sync": {
+          "value": "paid",
+          "note": "Pro 差异对比及迁移。"
+        },
+        "documentation": {
+          "value": "partial",
+          "note": "免费文档最多12表，Pro 完整 HTML/PDF/Markdown。"
+        },
+        "collaboration": {
+          "value": "paid",
+          "note": "Pro 模型文件 Git 协作；不等同同屏即时云编辑。"
+        },
+        "local": {
+          "value": "partial",
+          "note": "桌面免费连接；Pro 才能保存及脱机打开模型。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "AI 默认无数据库访问；可按连接授权，读取行默认询问，数据库修改每次询问。AI 读取内容会发给所选提供商；Ollama 可本地，云/自带 key 另核留存。"
+        }
+      },
+      "sources": [
+        "https://dbschema.com/",
+        "https://dbschema.com/purchase.html?currency=USD",
+        "https://dbschema.com/download.html",
+        "https://dbschema.com/documentation/licensing.html",
+        "https://dbschema.com/database-design-tool.html",
+        "https://dbschema.com/documentation/ai-assistant.html",
+        "https://dbschema.com/documentation/ai-permissions.html",
+        "https://dbschema.com/legal/privacypolicy.pdf",
+        "https://dbschema.com/legal/eula.pdf"
+      ],
+      "github_stars": null,
+      "latest_release": "10.7.1",
+      "latest_release_date": null,
+      "latest_release_date_note": "官网当前下载为 10.7.1，具体发布日期未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "dbdiagram",
+      "name": "dbdiagram.io",
+      "official_url": "https://dbdiagram.io/",
+      "github_url": null,
+      "license": "专有",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "VS Code"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "DBML 文本驱动 ERD，配套 dbdocs 与本地编辑扩展；DBML 开源不代表托管服务开源。",
+      "price_summary": "免费 10 个图及文档项目；Personal Pro $96/年；Team $900/年含3编辑席。",
+      "free_tier_limits": "2026-10 起免费新图默认私有、10 个图/文档项目、1编辑者、无限查看者，公开链接只读；不再强制公开。Personal Pro 年付 $96，Team 年付 $900（官网折合 $75/月），额外编辑席按年付价 $60/年；月付当前未核实。Team 7 日试用，绑卡未核实。Pro 可邀请有限编辑者与密码分享，Team 共用工作区；Custom SAML/SCIM，活动日志/IP 白名单仍在计划。AI 免费无额度，Pro 每月100万 token、Team 每人200万，试用每人5万；教育资格可申请12个月 Pro。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "10 项目，默认私有。"
+        },
+        {
+          "plan": "Personal Pro 年付",
+          "price": "96",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付总价，含 dbdocs。"
+        },
+        {
+          "plan": "Team 年付",
+          "price": "900",
+          "currency": "USD",
+          "period": "year",
+          "note": "3席，额外席60美元/年。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "定制。"
+        }
+      ],
+      "features": {
+        "visual_model": {
+          "value": "yes",
+          "note": "DBML 生成可视 ERD、数据血缘。"
+        },
+        "database_scope": {
+          "value": "yes",
+          "note": "PostgreSQL、MySQL、SQL Server、Oracle 等 SQL 方言支持不完全相同。"
+        },
+        "logical_model": {
+          "value": "partial",
+          "note": "DBML 建模及可视化关系；完整独立逻辑/物理转换未核实。"
+        },
+        "sql_import": {
+          "value": "yes",
+          "note": "SQL/DBML 导入，CLI。"
+        },
+        "live_reverse": {
+          "value": "partial",
+          "note": "通过本地 DBML connector/VS Code 读取 schema，不把托管站视为拿实时数据。"
+        },
+        "ddl_export": {
+          "value": "yes",
+          "note": "SQL、PDF、PNG、SVG 与 DBML。"
+        },
+        "compare_sync": {
+          "value": "partial",
+          "note": "版本差异或本地代码维护；不直接执行生产数据库迁移。"
+        },
+        "documentation": {
+          "value": "yes",
+          "note": "dbdocs 纳入统一方案。"
+        },
+        "collaboration": {
+          "value": "partial",
+          "note": "免费单人，Pro 邀请/版本，Team 多人工作区。"
+        },
+        "local": {
+          "value": "partial",
+          "note": "托管 SaaS；VS Code/DBML 本地文件与 Git，不等同完整网页自建。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "免费默认私有；公开链接主动发布。AI 使用时 schema/对话发送服务，官方称不训练；元数据/样例仍可能敏感。"
+        }
+      },
+      "sources": [
+        "https://dbdiagram.io/",
+        "https://dbdiagram.io/pricing",
+        "https://docs.dbdiagram.io/release-notes/2026-10-dbdiagram-pricing/",
+        "https://docs.dbdiagram.io/access-control/",
+        "https://docs.dbdiagram.io/ai-assistant/",
+        "https://docs.dbdiagram.io/security-and-compliance/data-security/",
+        "https://docs.dbdiagram.io/vs-code-extension/",
+        "https://docs.dbdiagram.io/dbdocs/features/generate-dbml-from-db/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "未核实独立稳定发行版本，不以系统、SDK 或商店版本代替。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "drawsql",
+      "name": "DrawSQL",
+      "official_url": "https://drawsql.app/",
+      "github_url": null,
+      "license": "专有",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "由 SQL 建立可编辑 ERD 的在线协作工具，支持 Agent 提案审核。",
+      "price_summary": "免费公开图；Starter $19/月或$171/年，Growth $59/月或$531/年，Large $179/月或$1790/年。",
+      "free_tier_limits": "免费账号公开图不限数量、每图15表、1用户，无付费导出/版本历史/AI/API。匿名本地编辑画布另有20表限制，浏览器本地存储清理即丢；匿名 MCP 不是本地画布，提交结构由服务器存储、知道链接任何人可打开，未打开30天过期、首次及后续打开滚动延至1年。Starter 10私有图/50表/1人；Growth 无限私有图/100表/5人；Large 无限表/25人；前三付费每月500 AI credits，实际消耗按任务。Enterprise 询价 SSO/审计。保存、提案和变更图不执行真实数据库迁移。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "公开图，15表/图。"
+        },
+        {
+          "plan": "Starter 月付",
+          "price": "19",
+          "currency": "USD",
+          "period": "month",
+          "note": "10私有图。"
+        },
+        {
+          "plan": "Starter 年付",
+          "price": "171",
+          "currency": "USD",
+          "period": "year",
+          "note": "年度总价。"
+        },
+        {
+          "plan": "Growth 月付",
+          "price": "59",
+          "currency": "USD",
+          "period": "month",
+          "note": "5用户。"
+        },
+        {
+          "plan": "Growth 年付",
+          "price": "531",
+          "currency": "USD",
+          "period": "year",
+          "note": "年度总价。"
+        },
+        {
+          "plan": "Large 月付",
+          "price": "179",
+          "currency": "USD",
+          "period": "month",
+          "note": "25用户。"
+        },
+        {
+          "plan": "Large 年付",
+          "price": "1790",
+          "currency": "USD",
+          "period": "year",
+          "note": "年度总价。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "SSO/审计。"
+        }
+      ],
+      "features": {
+        "visual_model": {
+          "value": "yes",
+          "note": "可视化编辑。"
+        },
+        "database_scope": {
+          "value": "yes",
+          "note": "MySQL、PostgreSQL、SQL Server、MariaDB。"
+        },
+        "logical_model": {
+          "value": "unknown",
+          "note": "未核实数据库无关逻辑到物理建模。"
+        },
+        "sql_import": {
+          "value": "yes",
+          "note": "SQL DDL 导入，匿名画布20表截断。"
+        },
+        "live_reverse": {
+          "value": "no",
+          "note": "官方明确不连接实际数据库；导入 DDL。"
+        },
+        "ddl_export": {
+          "value": "partial",
+          "note": "账号付费 SQL/JSON/PNG；匿名编辑器可单独导出。"
+        },
+        "compare_sync": {
+          "value": "partial",
+          "note": "版本及 Agent 提案差异是图内变更，不运行迁移。"
+        },
+        "documentation": {
+          "value": "partial",
+          "note": "图与注释、嵌入；完整数据字典未核实。"
+        },
+        "collaboration": {
+          "value": "paid",
+          "note": "版本历史付费；Growth+实时多人。"
+        },
+        "local": {
+          "value": "partial",
+          "note": "匿名浏览器本地暂存；无已核实自建服务器。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "账号免费公开图；匿名 MCP 链接可被持有者访问并滚动保留，付费私有和只读 token；写入提案需确认。"
+        }
+      },
+      "sources": [
+        "https://drawsql.app/",
+        "https://drawsql.app/pricing",
+        "https://drawsql.app/docs/draw-overview",
+        "https://drawsql.app/docs/mcp",
+        "https://drawsql.app/docs/review-proposed-changes",
+        "https://drawsql.app/docs/api"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "未核实独立稳定发行版本，不以系统、SDK 或商店版本代替。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "chartdb",
+      "name": "ChartDB",
+      "official_url": "https://chartdb.io/",
+      "github_url": "https://github.com/chartdb/chartdb",
+      "license": "AGPL-3.0 核心，Cloud 专有服务",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "自建"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "开源浏览器 ERD，导入元数据、编辑关系及导出模型；另有团队托管服务。",
+      "price_summary": "AGPL 自建核心免费；Cloud Pro $25/月、Team Basic $59/月显示价，年度总额未核实。",
+      "free_tier_limits": "v1.21.0 自建不需账号，源码 AGPLv3；按许可证义务，自建运行成本另计。官方 Cloud Free 2私有图/10表每图，1人，数据库数卡片1与比较表0不一致；Pro 显示$25/月、1人/1库，Team Basic 显示$59/月、3人/5库，但表格对 Team 人数/库数量、Pro/Team 表数与卡片冲突，正式结算配额须核实，不写无限免费。Team 实时协作/自动同步/迁移及版本；Snowflake/BigQuery 比较表列 Scale only。自建由浏览器本地存储，清理数据会丢图需导出备份；AI 需配置自己的外部或本地模型服务。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "AGPL 核心，云托管配额不同。"
+        },
+        {
+          "plan": "免费版",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "Cloud 2私有图，每图10表。"
+        },
+        {
+          "plan": "Pro 月付",
+          "price": "25",
+          "currency": "USD",
+          "period": "month",
+          "note": "显示价，表量以结算许可为准。"
+        },
+        {
+          "plan": "Team Basic 月付",
+          "price": "59",
+          "currency": "USD",
+          "period": "month",
+          "note": "显示价；席位及库配额需核。"
+        }
+      ],
+      "features": {
+        "visual_model": {
+          "value": "yes",
+          "note": "可视化表、关系、索引。"
+        },
+        "database_scope": {
+          "value": "yes",
+          "note": "MySQL/MariaDB、PostgreSQL、SQLite、SQL Server、ClickHouse、CockroachDB。"
+        },
+        "logical_model": {
+          "value": "partial",
+          "note": "关系与物理结构可视，独立逻辑/概念层未核实。"
+        },
+        "sql_import": {
+          "value": "yes",
+          "note": "JSON 元数据、SQL/DBML 导入。"
+        },
+        "live_reverse": {
+          "value": "partial",
+          "note": "自建运行 Smart Query 后粘贴元数据；Cloud 自动连接同步另分档。"
+        },
+        "ddl_export": {
+          "value": "yes",
+          "note": "自建 SQL/JSON/图像导出；跨方言 AI 需模型配置。"
+        },
+        "compare_sync": {
+          "value": "partial",
+          "note": "Cloud Team 自动同步及迁移；自建 SQL 导出不等于活库差异执行。"
+        },
+        "documentation": {
+          "value": "partial",
+          "note": "图与可嵌入文档；实际云共享档需核。"
+        },
+        "collaboration": {
+          "value": "paid",
+          "note": "云团队实时协作及版本功能；自建非同等。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "AGPL 自建本地浏览器数据，导出备份。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "自建 Fathom 分析可用 DISABLE_ANALYTICS=true 或 VITE_DISABLE_ANALYTICS=true 关闭；AI 传送 schema 到选定 provider；云自动同步与 Google API 有独立隐私条款。"
+        }
+      },
+      "sources": [
+        "https://chartdb.io/",
+        "https://chartdb.io/pricing",
+        "https://github.com/chartdb/chartdb/blob/v1.21.0/README.md",
+        "https://github.com/chartdb/chartdb/blob/v1.21.0/LICENSE",
+        "https://docs.chartdb.io/docs/welcome",
+        "https://docs.chartdb.io/docs/import/postgresql",
+        "https://docs.chartdb.io/docs/troubleshooting/common-issues",
+        "https://chartdb.io/privacy",
+        "https://github.com/chartdb/chartdb/releases/tag/v1.21.0"
+      ],
+      "github_stars": 23261,
+      "latest_release": "1.21.0",
+      "latest_release_date": "2026-11-01 18:28",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "sqldbm",
+      "name": "SqlDBM",
+      "official_url": "https://sqldbm.com/",
+      "github_url": null,
+      "license": "专有",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "订阅制",
+      "summary": "企业级云数据仓库与数据库结构建模，从概念/逻辑/物理到治理、版本与协作。",
+      "price_summary": "现价按用户询价，AI Copilot 积分另计。",
+      "free_tier_limits": "当前官网按席位报价，建模/治理及 Context Layer 功能包含，AI 按用量另计。公开金额、试用期限、卡要求、地域资格未核实（Snowflake Partner Connect 官方提供试用入口）。SSO 与客户托管/区域存储列可选，不能当免费完全自建；部分 premium support 另付。支持 Snowflake、Databricks、BigQuery、Redshift、Synapse、Fabric、PostgreSQL、SQL Server、Oracle、AlloyDB、MySQL；具体连接和数据类型按引擎区分。",
+      "prices": [
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "席位报价，AI 另计。"
+        }
+      ],
+      "features": {
+        "visual_model": {
+          "value": "yes",
+          "note": "企业 ERD 与数据模型。"
+        },
+        "database_scope": {
+          "value": "yes",
+          "note": "交易和云数仓，多数据库。"
+        },
+        "logical_model": {
+          "value": "yes",
+          "note": "概念、逻辑、物理。"
+        },
+        "sql_import": {
+          "value": "yes",
+          "note": "DDL、Excel 文件导入。"
+        },
+        "live_reverse": {
+          "value": "yes",
+          "note": "对部分云平台直接连接和元数据导入。"
+        },
+        "ddl_export": {
+          "value": "yes",
+          "note": "DDL、ALTER、dbt YAML、HTML 文档。"
+        },
+        "compare_sync": {
+          "value": "yes",
+          "note": "版本管理、差异、schema 监控与迁移脚本。"
+        },
+        "documentation": {
+          "value": "yes",
+          "note": "文档、字段、血缘、模板、治理。"
+        },
+        "collaboration": {
+          "value": "yes",
+          "note": "并行工作、审批、消费者只读、Git 集成。"
+        },
+        "local": {
+          "value": "partial",
+          "note": "SaaS；客户托管存储或地区存储可选，不等同全栈本地自建。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "DDL 上传不需 DB 连接；直连需凭据及 schema USAGE，云端存储元数据，TLS/静态加密；AI/权限/区域需合同核实。"
+        }
+      },
+      "sources": [
+        "https://sqldbm.com/",
+        "https://sqldbm.com/pricing",
+        "https://sqldbm.com/data-modeling/",
+        "https://sqldbm.com/security",
+        "https://support.sqldbm.com/hc/en-us/articles/37028633401741-Snowflake-Partner-Connect"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "未核实独立稳定发行版本，不以系统、SDK 或商店版本代替。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    }
+  ]
+}

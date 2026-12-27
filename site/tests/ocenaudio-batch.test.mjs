@@ -6,5 +6,5 @@ test('ocenaudio documents multi-file processing and batch export',()=>{
  assert.deepEqual(p.features.batch,{value:'yes'});
  assert(p.sources.includes('https://www.ocenaudio.com/changelog'));
  for(const key of ['spectral','multitrack']) assert.equal(p.features[key].value,'unknown');
- assert.equal(p.latest_release,'3.22.2');
+ assert.equal(p.latest_release,'3.22.5');
 });
