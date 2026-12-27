@@ -12,7 +12,7 @@ test('wiki category desktop matrix and mobile cards show verified mark and place
  for(const [width,scope] of [[1280,'#matrix'],[390,'#card-list']] as const)for(const lang of ['zh-CN','en']){
   await page.setViewportSize({width,height:900});await page.goto('/c/self-hosted-wikis/');await page.locator('[data-lang="'+lang+'"]').click();await expect(page.locator('html')).toHaveAttribute('lang',lang);
   await expect(page.locator('[data-self-hosted-wiki-notes] '+(lang==='zh-CN'?'.t-zh':'.t-en'))).toBeVisible();
-  for(const [id] of rows){const row=page.locator(scope+' [data-product-id="'+id+'"]');await expect(row).toBeVisible();await expect(row.locator(id==='bookstack'?'img[src*="/product-logos/bookstack.webp"]':'[data-product-logo="placeholder"]').first()).toBeVisible();}
+  for(const [id] of rows){const row=page.locator(scope+' [data-product-id="'+id+'"]');await expect(row).toBeVisible();await expect(row.locator(['bookstack','dokuwiki'].includes(id)?'img[src*="/product-logos/'+id+'.webp"]':'[data-product-logo="placeholder"]').first()).toBeVisible();}
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
 });

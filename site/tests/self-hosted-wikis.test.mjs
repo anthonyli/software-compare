@@ -26,5 +26,5 @@ test('BookStack exact permitted mark; other products use fallback',()=>{
  assert.equal(logos.bookstack,'https://www.bookstackapp.com/');
  assert.equal(createHash('sha256').update(read('site/public/product-logos/bookstack.webp')).digest('hex'),'aa32fc2b50fba0bda3f61b41d09f9fa98cc5b9570903b738e894d2c6d129c7af');
  assert.match(read('docs/design/product-logos.md').toString(),/https:\/\/www\.bookstackapp\.com\/about\/project-faq\//);
- for(const p of c.products.filter(p=>p.id!=='bookstack'))assert.equal(logos[p.id],undefined,p.id);
+ for(const p of c.products.filter(p=>!['bookstack','dokuwiki'].includes(p.id)))assert.equal(logos[p.id],undefined,p.id);
 });
