@@ -1,0 +1,541 @@
+{
+  "category_slug": "static-site-generators",
+  "category_name_zh": "静态网站生成器",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较生成器本身，不把 GitHub Pages、付费托管、域名或外部 API 的额度计入免费工具。静态输出可单独部署，在线登录、数据库、表单与搜索界面通常需要额外实现。区分内置、官方扩展和独立服务；本地构建仍可能下载依赖、主题或远程数据。只使用可信模板和插件，检查准备发布的文件。",
+  "features": [
+    {
+      "key": "static_html",
+      "label": "静态 HTML 输出"
+    },
+    {
+      "key": "markdown",
+      "label": "Markdown 内容"
+    },
+    {
+      "key": "templates",
+      "label": "模板与主题"
+    },
+    {
+      "key": "i18n",
+      "label": "多语言路由与内容"
+    },
+    {
+      "key": "feeds",
+      "label": "RSS / Atom 订阅"
+    },
+    {
+      "key": "images",
+      "label": "图片优化"
+    },
+    {
+      "key": "data_sources",
+      "label": "结构化数据来源"
+    },
+    {
+      "key": "on_demand",
+      "label": "按请求服务端渲染"
+    },
+    {
+      "key": "local_preview",
+      "label": "本地开发预览"
+    }
+  ],
+  "products": [
+    {
+      "id": "astro",
+      "name": "Astro",
+      "official_url": "https://astro.build/",
+      "github_url": "https://github.com/withastro/astro",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "内容型网站框架，默认静态生成，支持组件岛、内容集合与可选服务端适配器。",
+      "price_summary": "MIT 核心免费，静态部署与按请求服务端的托管账单独立。",
+      "free_tier_limits": "npm 核心 7.5.3 需 Node.js 22.23.4+；GitHub 最新发行可能是其他适配器，不代表核心版本。默认静态输出，按请求路由需要适配器。内容集合支持本地与远程加载，构建可联网；可设置 ASTRO_TELEMETRY_DISABLED=1 关闭 CLI 遥测，更新检查设置独立。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "生成器免费；域名、主机、外部 API 和付费主题服务独立。"
+        }
+      ],
+      "features": {
+        "static_html": {
+          "value": "yes",
+          "note": "默认预渲染为静态 HTML。"
+        },
+        "markdown": {
+          "value": "yes",
+          "note": "Markdown 内置；MDX 需要官方集成。"
+        },
+        "templates": {
+          "value": "yes",
+          "note": "Astro 组件、布局及可选 UI 框架集成。"
+        },
+        "i18n": {
+          "value": "yes",
+          "note": "内置国际化路由；翻译内容需提供。"
+        },
+        "feeds": {
+          "value": "partial",
+          "note": "官方 @astrojs/rss 包加自定义端点。"
+        },
+        "images": {
+          "value": "yes",
+          "note": "内置 Image/Picture 组件和图片服务；外部图源有配置限制。"
+        },
+        "data_sources": {
+          "value": "yes",
+          "note": "内容集合、本地和远程加载器。"
+        },
+        "on_demand": {
+          "value": "yes",
+          "note": "适配器支持按请求渲染，也可混合预渲染。"
+        },
+        "local_preview": {
+          "value": "yes",
+          "note": "astro dev 本地预览。"
+        }
+      },
+      "sources": [
+        "https://astro.build/",
+        "https://github.com/withastro/astro",
+        "https://registry.npmjs.org/astro",
+        "https://docs.astro.build/en/guides/on-demand-rendering/",
+        "https://docs.astro.build/en/guides/content-collections/",
+        "https://docs.astro.build/en/guides/internationalization/",
+        "https://docs.astro.build/en/guides/images/",
+        "https://docs.astro.build/en/recipes/rss/",
+        "https://docs.astro.build/en/reference/cli-reference/"
+      ],
+      "github_stars": null,
+      "latest_release": "7.5.3",
+      "latest_release_date": "2026-12-22 05:27",
+      "latest_release_date_note": "npm 核心包发布时间为北京时间 2026-12-22 05:27。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "hugo",
+      "name": "Hugo",
+      "official_url": "https://gohugo.io/",
+      "github_url": "https://github.com/gohugoio/hugo",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Go 静态生成器，适合大量内容、主题、分类与多语言网站。",
+      "price_summary": "Apache-2.0 生成器免费，域名和托管独立。",
+      "free_tier_limits": "v0.173.1 含安全修复。独立 Go 二进制；Hugo Modules 可能需 Go 与 Git。官方安全模型把主题模板、资源、配置等视为可信输入，外部命令默认受限；不要把不可信主题或插件当作沙箱内数据。本地预览服务器不用于生产。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "生成器免费；域名、主机、外部 API 和付费主题服务独立。"
+        }
+      ],
+      "features": {
+        "static_html": {
+          "value": "yes",
+          "note": "构建时生成可独立托管的静态文件。"
+        },
+        "markdown": {
+          "value": "yes",
+          "note": "内置 Markdown 渲染和短代码。"
+        },
+        "templates": {
+          "value": "yes",
+          "note": "Go 模板、主题和模块。"
+        },
+        "i18n": {
+          "value": "yes",
+          "note": "多语言内容、翻译表、路径及本地化。"
+        },
+        "feeds": {
+          "value": "yes",
+          "note": "内置 RSS 输出格式，可定制模板。"
+        },
+        "images": {
+          "value": "yes",
+          "note": "内置图片缩放、转换等处理，支持格式依版本。"
+        },
+        "data_sources": {
+          "value": "yes",
+          "note": "本地或远程 CSV、JSON、YAML、TOML、XML。"
+        },
+        "on_demand": {
+          "value": "no",
+          "note": "生成静态文件，不是服务端按请求框架。"
+        },
+        "local_preview": {
+          "value": "yes",
+          "note": "hugo server 本地预览。"
+        }
+      },
+      "sources": [
+        "https://gohugo.io/about/features/",
+        "https://gohugo.io/about/license/",
+        "https://gohugo.io/about/security/",
+        "https://gohugo.io/content-management/data-sources/",
+        "https://gohugo.io/content-management/multilingual/",
+        "https://gohugo.io/content-management/image-processing/",
+        "https://gohugo.io/configuration/outputs/",
+        "https://github.com/gohugoio/hugo",
+        "https://github.com/gohugoio/hugo/releases/tag/v0.173.1"
+      ],
+      "github_stars": null,
+      "latest_release": "v0.173.1",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方发行页显示 12 月 24 日，具体年份和时区未确认。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "jekyll",
+      "name": "Jekyll",
+      "official_url": "https://jekyllrb.com/",
+      "github_url": "https://github.com/jekyll/jekyll",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Ruby 静态博客与网站生成器，基于 Markdown、Liquid 和文件集合。",
+      "price_summary": "MIT 生成器免费；GitHub Pages 的托管条件与生成器许可不同。",
+      "free_tier_limits": "稳定 gem 4.4.1 发布于 2025-01-29；Ruby 2.7+、RubyGems 2.7+、GCC/Make 等构建工具。仓库未归档，但稳定版发布时间较早，不以此推定停维。GitHub Pages 传统安全模式只支持白名单插件，独立 Actions 工作流可自行安装其他插件。插件可执行 Ruby 代码，审核来源。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "生成器免费；域名、主机、外部 API 和付费主题服务独立。"
+        }
+      ],
+      "features": {
+        "static_html": {
+          "value": "yes",
+          "note": "构建静态 HTML 到输出目录。"
+        },
+        "markdown": {
+          "value": "yes",
+          "note": "Markdown 与 front matter。"
+        },
+        "templates": {
+          "value": "yes",
+          "note": "Liquid 布局、主题和插件。"
+        },
+        "i18n": {
+          "value": "partial",
+          "note": "多语言需组织内容、模板或独立插件。"
+        },
+        "feeds": {
+          "value": "partial",
+          "note": "官方 Jekyll Feed 插件生成 Atom。"
+        },
+        "images": {
+          "value": "partial",
+          "note": "可用外部图片处理插件，非核心内置。"
+        },
+        "data_sources": {
+          "value": "yes",
+          "note": "内置 data 文件和集合，可由插件扩展。"
+        },
+        "on_demand": {
+          "value": "no",
+          "note": "生成静态站点，无原生按请求 SSR。"
+        },
+        "local_preview": {
+          "value": "yes",
+          "note": "jekyll serve 本地预览。"
+        }
+      },
+      "sources": [
+        "https://jekyllrb.com/docs/",
+        "https://jekyllrb.com/docs/installation/",
+        "https://jekyllrb.com/docs/collections/",
+        "https://jekyllrb.com/docs/datafiles/",
+        "https://jekyllrb.com/docs/plugins/installation/",
+        "https://jekyllrb.com/docs/continuous-integration/github-actions/",
+        "https://github.com/jekyll/jekyll",
+        "https://github.com/jekyll/jekyll-feed",
+        "https://rubygems.org/gems/jekyll/versions/4.4.1"
+      ],
+      "github_stars": null,
+      "latest_release": "4.4.1",
+      "latest_release_date": "2025-01-29",
+      "latest_release_date_note": "RubyGems 发布日期为 2025-01-29，具体时间未核实。",
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "eleventy",
+      "name": "Eleventy (11ty)",
+      "official_url": "https://www.11ty.dev/",
+      "github_url": "https://github.com/11ty/buildawesome",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "JavaScript 静态网站生成器，支持多种模板语言与独立内容数据层。",
+      "price_summary": "稳定 Eleventy 3 的 MIT 生成器免费；更名后的 Build Awesome Pro 服务不是稳定版开源核心的配额。",
+      "free_tier_limits": "npm 稳定 3.2.0 要求 Node.js 18+；v4 以 Build Awesome 名称处于 alpha，不能当作稳定版。仓库已迁移到 11ty/buildawesome，旧地址重定向。可用官方 RSS、Image、Fetch 插件；Fetch 可缓存远程数据，避免提交含敏感数据的缓存。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "生成器免费；域名、主机、外部 API 和付费主题服务独立。"
+        }
+      ],
+      "features": {
+        "static_html": {
+          "value": "yes",
+          "note": "纯静态输出，可无客户端框架。"
+        },
+        "markdown": {
+          "value": "yes",
+          "note": "Markdown 与多种模板语言。"
+        },
+        "templates": {
+          "value": "yes",
+          "note": "Liquid、Nunjucks、JS 等模板及布局。"
+        },
+        "i18n": {
+          "value": "partial",
+          "note": "官方 i18n 插件管理本地化链接，翻译文本自行提供。"
+        },
+        "feeds": {
+          "value": "partial",
+          "note": "官方 RSS 插件生成 RSS、Atom 或 JSON feed。"
+        },
+        "images": {
+          "value": "partial",
+          "note": "官方 Image 独立插件。"
+        },
+        "data_sources": {
+          "value": "yes",
+          "note": "数据级联与 JavaScript 数据文件；Fetch 插件可加载远程数据。"
+        },
+        "on_demand": {
+          "value": "no",
+          "note": "本条对应稳定 v3 静态生成核心，其他服务另计。"
+        },
+        "local_preview": {
+          "value": "yes",
+          "note": "本地开发服务器与文件监听。"
+        }
+      },
+      "sources": [
+        "https://www.11ty.dev/docs/versions/",
+        "https://www.11ty.dev/blog/build-awesome/",
+        "https://www.11ty.dev/docs/languages/",
+        "https://www.11ty.dev/docs/data/",
+        "https://www.11ty.dev/docs/plugins/i18n/",
+        "https://www.11ty.dev/docs/plugins/rss/",
+        "https://www.11ty.dev/docs/plugins/image/",
+        "https://www.11ty.dev/docs/plugins/fetch/",
+        "https://github.com/11ty/buildawesome",
+        "https://registry.npmjs.org/@11ty/eleventy"
+      ],
+      "github_stars": null,
+      "latest_release": "3.2.0",
+      "latest_release_date": "2026-12-23 08:59",
+      "latest_release_date_note": "npm 稳定包发布时间为北京时间 2026-12-23 08:59。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "zola",
+      "name": "Zola",
+      "official_url": "https://www.getzola.org/",
+      "github_url": "https://github.com/getzola/zola",
+      "license": "EUPL-1.2",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Rust 单二进制静态生成器，内置模板、Sass、图片处理与可选搜索索引。",
+      "price_summary": "EUPL-1.2 开源生成器免费，非 MIT；站点内容、主题、托管许可独立。",
+      "free_tier_limits": "v0.23.6 官方变更记录日期 2026-09-12，标签 Cargo.toml 为 EUPL-1.2。使用 Tera 模板与 Markdown；搜索索引默认关闭，启用后仍需自行实现搜索界面。Atom/RSS 订阅默认关闭，sitemap 默认启用。生成静态站点不要求运行 Rust 服务。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "生成器免费；域名、主机、外部 API 和付费主题服务独立。"
+        }
+      ],
+      "features": {
+        "static_html": {
+          "value": "yes",
+          "note": "静态 HTML 输出。"
+        },
+        "markdown": {
+          "value": "yes",
+          "note": "Markdown 内容与短代码。"
+        },
+        "templates": {
+          "value": "yes",
+          "note": "Tera 模板及主题。"
+        },
+        "i18n": {
+          "value": "yes",
+          "note": "内置多语言内容、翻译和路由配置。"
+        },
+        "feeds": {
+          "value": "yes",
+          "note": "内置 Atom/RSS 生成，需启用。"
+        },
+        "images": {
+          "value": "yes",
+          "note": "构建期 resize_image 等图片处理。"
+        },
+        "data_sources": {
+          "value": "yes",
+          "note": "Tera load_data 支持文件和 URL 等结构化来源。"
+        },
+        "on_demand": {
+          "value": "no",
+          "note": "静态输出，无原生按请求 SSR。"
+        },
+        "local_preview": {
+          "value": "yes",
+          "note": "zola serve 本地预览。"
+        }
+      },
+      "sources": [
+        "https://www.getzola.org/documentation/",
+        "https://www.getzola.org/documentation/getting-started/configuration/",
+        "https://www.getzola.org/documentation/content/image-processing/",
+        "https://www.getzola.org/documentation/templates/overview/",
+        "https://github.com/getzola/zola",
+        "https://github.com/getzola/zola/releases/tag/v0.23.6",
+        "https://github.com/getzola/zola/blob/v0.23.6/Cargo.toml",
+        "https://github.com/getzola/zola/blob/v0.23.6/CHANGELOG.md"
+      ],
+      "github_stars": null,
+      "latest_release": "v0.23.6",
+      "latest_release_date": "2026-09-12",
+      "latest_release_date_note": "官方变更记录日期 2026-09-12，具体时间未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "hexo",
+      "name": "Hexo",
+      "official_url": "https://hexo.io/",
+      "github_url": "https://github.com/hexojs/hexo",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Node.js 静态博客框架，Markdown、主题与 npm 扩展生态。",
+      "price_summary": "MIT 生成器免费；部署服务、外部 API 与主题费用独立。",
+      "free_tier_limits": "npm 8.1.2 要求 Node.js 20.19.0+；旧分支不代表仍有更新。生成 public 目录，部署由可选插件和托管方完成。主题可翻译界面，但多语言内容路由需额外组织。RSS 与 sitemap 需要插件；本地预览不等于发布。只安装可信 npm 插件。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "生成器免费；域名、主机、外部 API 和付费主题服务独立。"
+        }
+      ],
+      "features": {
+        "static_html": {
+          "value": "yes",
+          "note": "hexo generate 输出静态文件。"
+        },
+        "markdown": {
+          "value": "yes",
+          "note": "Markdown 渲染生态，默认模板支持。"
+        },
+        "templates": {
+          "value": "yes",
+          "note": "主题、Nunjucks 模板及可选渲染器。"
+        },
+        "i18n": {
+          "value": "partial",
+          "note": "主题语言包可翻译 UI；内容路由需另行配置。"
+        },
+        "feeds": {
+          "value": "partial",
+          "note": "独立 hexo-generator-feed 插件。"
+        },
+        "images": {
+          "value": "partial",
+          "note": "图片处理依插件或主题，不是核心保证。"
+        },
+        "data_sources": {
+          "value": "yes",
+          "note": "支持站点 data 文件与插件。"
+        },
+        "on_demand": {
+          "value": "no",
+          "note": "静态博客核心不提供按请求 SSR。"
+        },
+        "local_preview": {
+          "value": "yes",
+          "note": "hexo-server 插件提供本地开发预览。"
+        }
+      },
+      "sources": [
+        "https://hexo.io/",
+        "https://hexo.io/docs/",
+        "https://hexo.io/docs/setup",
+        "https://hexo.io/docs/themes",
+        "https://hexo.io/docs/plugins.html",
+        "https://hexo.io/docs/data-files",
+        "https://hexo.io/docs/one-command-deployment",
+        "https://github.com/hexojs/hexo",
+        "https://registry.npmjs.org/hexo",
+        "https://github.com/hexojs/hexo-generator-feed",
+        "https://github.com/hexojs/hexo-generator-sitemap"
+      ],
+      "github_stars": null,
+      "latest_release": "8.1.2",
+      "latest_release_date": "2026-05-06 21:19",
+      "latest_release_date_note": "npm 包发布时间为北京时间 2026-05-06 21:19。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    }
+  ]
+}
