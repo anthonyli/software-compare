@@ -1,0 +1,495 @@
+{
+  "category_slug": "self-hosted-dashboards",
+  "category_name_zh": "自建服务导航与仪表板",
+  "collected_at": "2026-12-28",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较的是自建服务的统一入口，不等于完整监控、身份认证平台或应用服务器。部分组件需要服务 API 或外网，入口登录也不代替后端各服务权限。以下仅为官方资料核对，未安装、连接服务或测试实际凭据。",
+  "features": [
+    {
+      "key": "hosting",
+      "label": "自建部署"
+    },
+    {
+      "key": "launch",
+      "label": "应用与书签入口"
+    },
+    {
+      "key": "editor",
+      "label": "图形化配置"
+    },
+    {
+      "key": "widgets",
+      "label": "服务状态与 API 数据"
+    },
+    {
+      "key": "docker",
+      "label": "Docker 自动发现"
+    },
+    {
+      "key": "auth",
+      "label": "登录与访问控制"
+    },
+    {
+      "key": "backup",
+      "label": "配置备份与迁移"
+    },
+    {
+      "key": "privacy",
+      "label": "凭据与网络边界"
+    }
+  ],
+  "products": [
+    {
+      "id": "homepage-dashboard",
+      "name": "Homepage",
+      "official_url": "https://gethomepage.dev/",
+      "github_url": "https://github.com/gethomepage/homepage",
+      "license": "GPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Web"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "通过 YAML 和 Docker 标签搭建服务导航与实时仪表板。",
+      "price_summary": "开源软件免费自建，无软件订阅费。",
+      "free_tier_limits": "免费自建，无需购买 SaaS；AMD64/ARM64 镜像。v2 起可启用密码或 OIDC，但默认不强制登录；不能替代下游服务认证。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "自备服务器与网络；可选外部服务另计。"
+        }
+      ],
+      "features": {
+        "hosting": {
+          "value": "yes",
+          "note": "容器或源码部署。"
+        },
+        "launch": {
+          "value": "yes",
+          "note": "书签、搜索与服务链接。"
+        },
+        "editor": {
+          "value": "partial",
+          "note": "主要通过 YAML 和容器标签配置，未核实完整图形编辑器。"
+        },
+        "widgets": {
+          "value": "yes",
+          "note": "服务 API 与资源状态组件；官方组件以只读为原则。"
+        },
+        "docker": {
+          "value": "yes",
+          "note": "配置 Docker API 后按 homepage 标签发现容器。"
+        },
+        "auth": {
+          "value": "yes",
+          "note": "v2 提供可选独立密码或 OIDC 登录；默认需自行配置。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "备份配置 YAML、图片及环境变量；凭据需单独保护。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "服务代理在服务端处理 API；直挂 Docker socket 权限较大，官方建议受限 socket proxy。"
+        }
+      },
+      "sources": [
+        "https://github.com/gethomepage/homepage",
+        "https://github.com/gethomepage/homepage/releases/tag/v2.11.0",
+        "https://gethomepage.dev/installation/",
+        "https://gethomepage.dev/configs/",
+        "https://gethomepage.dev/configs/docker/",
+        "https://gethomepage.dev/widgets/",
+        "https://gethomepage.dev/widgets/authoring/getting-started/"
+      ],
+      "github_stars": 34273,
+      "latest_release": "v2.11.0",
+      "latest_release_date": "2026-12-22 22:02",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "homarr",
+      "name": "Homarr",
+      "official_url": "https://homarr.dev/",
+      "github_url": "https://github.com/homarr-labs/homarr",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Docker",
+        "Linux",
+        "Web"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "拖放式服务仪表板，提供集成、账号权限与可交互组件。",
+      "price_summary": "开源软件免费自建，无软件订阅费。",
+      "free_tier_limits": "Apache-2.0 免费自建；捐赠可选。容器需自备，外部服务的账号和费用另计；集成凭据应采用最小权限。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "自备服务器与网络；可选外部服务另计。"
+        }
+      ],
+      "features": {
+        "hosting": {
+          "value": "yes",
+          "note": "Docker Compose、Kubernetes 等自建方式。"
+        },
+        "launch": {
+          "value": "yes",
+          "note": "应用链接、看板与内置检索。"
+        },
+        "editor": {
+          "value": "yes",
+          "note": "原生拖放编辑看板与组件，无需编写 YAML。"
+        },
+        "widgets": {
+          "value": "yes",
+          "note": "服务集成提供数据及部分写操作；自定义组件和 MCP 可用。"
+        },
+        "docker": {
+          "value": "yes",
+          "note": "首次设置可按容器标签或镜像发现应用，用户选择后再创建入口。"
+        },
+        "auth": {
+          "value": "yes",
+          "note": "凭据、OIDC 或 LDAP 登录，用户和组权限。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "SQLite 管理员可导出及恢复数据库 ZIP，包含恢复加密集成凭据的材料，必须安全保存；其他数据库另行备份。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "查看看板会同时获得看板中集成的读取权限；公开看板必须慎选凭据。支持关闭外网请求，依赖外网的组件随之受限。"
+        }
+      },
+      "sources": [
+        "https://github.com/homarr-labs/homarr",
+        "https://github.com/homarr-labs/homarr/releases/tag/v2.17.1",
+        "https://homarr.dev/docs/",
+        "https://homarr.dev/docs/community/faq/",
+        "https://homarr.dev/docs/management/integrations/",
+        "https://homarr.dev/docs/management/mcp/",
+        "https://homarr.dev/docs/integrations/docker-labels/",
+        "https://homarr.dev/docs/management/backup/",
+        "https://homarr.dev/docs/advanced/environment-variables/"
+      ],
+      "github_stars": 5622,
+      "latest_release": "v2.17.1",
+      "latest_release_date": "2026-12-20 04:25",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "dashy",
+      "name": "Dashy",
+      "official_url": "https://dashy.to/",
+      "github_url": "https://github.com/lissy93/dashy",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Docker",
+        "Linux",
+        "Web"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "个人可定制主页，支持主题、快捷导航、状态检测和配置编辑。",
+      "price_summary": "开源软件免费自建，无软件订阅费。",
+      "free_tier_limits": "MIT 免费；本地配置不需云账号。可选加密云备份对个人免费，第三方服务与商用托管成本另计；静态部署功能少于容器服务端。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "自备服务器与网络；可选外部服务另计。"
+        }
+      ],
+      "features": {
+        "hosting": {
+          "value": "yes",
+          "note": "Docker、源码或静态站点均可部署。"
+        },
+        "launch": {
+          "value": "yes",
+          "note": "应用链接、快捷搜索与多视图。"
+        },
+        "editor": {
+          "value": "yes",
+          "note": "界面配置编辑与 YAML 文件两种方式。"
+        },
+        "widgets": {
+          "value": "yes",
+          "note": "服务组件、状态检测；静态托管不含全部服务端 API。"
+        },
+        "docker": {
+          "value": "unknown",
+          "note": "Docker 部署明确支持；自动发现容器入口未核实。"
+        },
+        "auth": {
+          "value": "yes",
+          "note": "内置登录、可选服务端认证和 OIDC；仅客户端登录不足以保护公开实例。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "备份 user-data；可选加密云备份，按需启用。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "部分可选组件会请求外部服务；公开实例须采用服务端鉴权，避免暴露配置或 API 密钥。"
+        }
+      },
+      "sources": [
+        "https://github.com/lissy93/dashy",
+        "https://github.com/lissy93/dashy/releases/tag/4.10.0",
+        "https://dashy.to/docs/license/",
+        "https://dashy.to/docs/management/",
+        "https://dashy.to/docs/authentication/built-in/",
+        "https://dashy.to/docs/security/",
+        "https://dashy.to/docs/privacy/"
+      ],
+      "github_stars": 27303,
+      "latest_release": "4.10.0",
+      "latest_release_date": "2026-11-23 06:27",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "heimdall-dashboard",
+      "name": "Heimdall",
+      "official_url": "https://heimdall.site/",
+      "github_url": "https://github.com/linuxserver/Heimdall",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Docker",
+        "Linux",
+        "Web"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "网页应用启动器，常用链接、图标和部分增强型服务状态。",
+      "price_summary": "开源软件免费自建，无软件订阅费。",
+      "free_tier_limits": "MIT 免费自建，需自备服务器；基础入口不要求付费账号。增强应用访问相应 API，不能代替监控平台。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "自备服务器与网络；可选外部服务另计。"
+        }
+      ],
+      "features": {
+        "hosting": {
+          "value": "yes",
+          "note": "官方容器，或 PHP Web 服务部署。"
+        },
+        "launch": {
+          "value": "yes",
+          "note": "普通、Foundation 应用链接、标签与快捷搜索。"
+        },
+        "editor": {
+          "value": "yes",
+          "note": "通过应用管理界面添加或调整入口。"
+        },
+        "widgets": {
+          "value": "yes",
+          "note": "Enhanced apps 可配置 API 并展示实时数据。"
+        },
+        "docker": {
+          "value": "unknown",
+          "note": "未核实原生 Docker 自动发现入口。"
+        },
+        "auth": {
+          "value": "yes",
+          "note": "支持用户密码；容器文档提供额外 HTTP Basic 认证。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "设置页可导出 JSON 或含图标 ZIP；完整实例备份仍应保留配置目录。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "应用目录可改用本地副本；默认阻止私有地址的服务端查找，联网集成须按部署权限配置。"
+        }
+      },
+      "sources": [
+        "https://github.com/linuxserver/Heimdall",
+        "https://github.com/linuxserver/Heimdall/releases/tag/v2.8.9",
+        "https://heimdall.site/",
+        "https://github.com/linuxserver/docker-heimdall",
+        "https://github.com/linuxserver/Heimdall/blob/2.x/readme.md"
+      ],
+      "github_stars": 9451,
+      "latest_release": "v2.8.9",
+      "latest_release_date": "2026-12-27 22:43",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "homer-dashboard",
+      "name": "Homer",
+      "official_url": "https://github.com/homer-dashboard/homer",
+      "github_url": "https://github.com/homer-dashboard/homer",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Docker",
+        "Web"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "轻量静态 HTML/JS 主页，使用 YAML 组织应用与服务卡片。",
+      "price_summary": "开源软件免费自建，无软件订阅费。",
+      "free_tier_limits": "Apache-2.0 免费；可静态托管或容器化。不支持直接打开 file://；静态页面没有安全保存服务器凭据的后端。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "自备服务器与网络；可选外部服务另计。"
+        }
+      ],
+      "features": {
+        "hosting": {
+          "value": "yes",
+          "note": "静态 HTTP 服务器或 Docker 容器。"
+        },
+        "launch": {
+          "value": "yes",
+          "note": "多页面、分类链接和搜索。"
+        },
+        "editor": {
+          "value": "partial",
+          "note": "以 YAML 文件配置为主，完整图形编辑未核实。"
+        },
+        "widgets": {
+          "value": "yes",
+          "note": "自定义服务卡片调用 API，需满足 CORS 或配置代理。"
+        },
+        "docker": {
+          "value": "unknown",
+          "note": "未核实自动发现容器入口。"
+        },
+        "auth": {
+          "value": "partial",
+          "note": "静态应用需外部认证代理或 Web 服务器访问控制。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "备份 assets 配置与图标资源即可迁移页面。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "浏览器直接读取配置，API 密钥可能暴露；可使用服务端代理注入凭据。"
+        }
+      },
+      "sources": [
+        "https://github.com/homer-dashboard/homer",
+        "https://github.com/homer-dashboard/homer/releases/tag/v26.12.3",
+        "https://github.com/homer-dashboard/homer/blob/main/README.md",
+        "https://github.com/homer-dashboard/homer/blob/main/docs/configuration.md",
+        "https://github.com/homer-dashboard/homer/blob/main/docs/customservices.md"
+      ],
+      "github_stars": 11809,
+      "latest_release": "v26.12.3",
+      "latest_release_date": "2026-12-21 19:49",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "glance-dashboard",
+      "name": "Glance",
+      "official_url": "https://github.com/glanceapp/glance",
+      "github_url": "https://github.com/glanceapp/glance",
+      "license": "AGPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Docker",
+        "Web"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "以 YAML 配置的轻量信息聚合仪表板，兼有应用入口、订阅和状态组件。",
+      "price_summary": "开源软件免费自建，无软件订阅费。",
+      "free_tier_limits": "AGPL-3.0 免费自建；提供多平台二进制和容器。RSS、市场数据、天气及其他外部组件受服务连通性和 API 限额约束。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "自备服务器与网络；可选外部服务另计。"
+        }
+      ],
+      "features": {
+        "hosting": {
+          "value": "yes",
+          "note": "容器或 Linux、Windows、macOS 预编译二进制。"
+        },
+        "launch": {
+          "value": "yes",
+          "note": "书签、搜索、站点入口与 RSS 聚合。"
+        },
+        "editor": {
+          "value": "partial",
+          "note": "主要由 YAML 配置布局与组件，完整可视化编辑未核实。"
+        },
+        "widgets": {
+          "value": "yes",
+          "note": "服务器指标、HTTP 可用性、外部 API 和订阅信息组件。"
+        },
+        "docker": {
+          "value": "partial",
+          "note": "Docker 容器状态组件存在；自动生成完整应用入口未核实。"
+        },
+        "auth": {
+          "value": "yes",
+          "note": "可配置用户名密码认证；反向代理信任需正确设置。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "备份 YAML、资源，以及启用的持久化数据。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "组件按配置访问外部 API；API Token 按最小权限使用，缓存并不代表离线数据始终更新。"
+        }
+      },
+      "sources": [
+        "https://github.com/glanceapp/glance",
+        "https://github.com/glanceapp/glance/releases/tag/v0.8.9",
+        "https://github.com/glanceapp/glance/blob/main/README.md",
+        "https://github.com/glanceapp/glance/blob/main/docs/configuration.md"
+      ],
+      "github_stars": 38818,
+      "latest_release": "v0.8.9",
+      "latest_release_date": "2026-12-25 23:17",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    }
+  ]
+}
