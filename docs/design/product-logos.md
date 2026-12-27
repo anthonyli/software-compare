@@ -731,3 +731,5 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 均按 96px 长边等比例转换，保留品牌要求的透明留白；未验证项继续使用站标。完整通知见站点使用条款的图标许可入口。
 
 - SCons [SCons Bricks](https://scons.org/images/SCons-Bricks.png)（Hartmut Goebel，CC BY-SA 3.0）：[官方图标页](https://scons.org/logos.html)明确允许网站使用并要求署名；60 × 58 px 原图 SHA-256 `6ec83ac87549274574a9a0aeb6a4aae04009b7eef84ab8e5c701d2db909af2d2`，无损 WebP SHA-256 `06455ab3062568f785fdb54222eccbcda4650e994ff314af9b61f205fefdeb2a`，原稿、版权、转换说明随站且使用条款可达。CMake、Ninja、Xmake 未核实匹配授权；Meson 和 Bazel 需要额外书面授权，均保留默认站标。
+
+- 2026-12-27: OpenProject official [press kit](https://www.openproject.org/press/) informational mark, original SVG and proportional 96 × 94 WebP. Redmine [official Logo page](https://www.redmine.org/projects/redmine/wiki/Logo), Martin Herr / Stefan Imhoff Fluid Icon CC BY-SA 2.5, original PNG and derivative 96 × 96 WebP. Source, exact original, author and terms in local notices linked from terms. Plane, Taiga, Leantime and Kanboard retain default marks where exact applicable permissions were not verified.
