@@ -1,0 +1,707 @@
+{
+  "category_slug": "overseas-vps",
+  "category_name_zh": "海外 VPS 与轻量云服务器",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "这里比较海外自管虚拟机，不是网站托管 PaaS。示例为公开基础套餐，区域、税、IPv4、系统许可、额外磁盘、快照和流量可能改变账单。关机不是删除；先确认保留数据和独立资源再操作。流量与余额提醒不代表自动停费。测试与代理必须获授权、遵循厂商条款；不把未经许可的扫描、垃圾邮件或攻击视为正常用途。",
+  "features": [
+    {
+      "key": "hourly",
+      "label": "按小时或更细粒度计费"
+    },
+    {
+      "key": "monthly_cap",
+      "label": "实例基础费月封顶"
+    },
+    {
+      "key": "stop_compute",
+      "label": "关机停止计算费"
+    },
+    {
+      "key": "included_ipv4",
+      "label": "套餐含公网 IPv4"
+    },
+    {
+      "key": "transfer",
+      "label": "套餐有月度出站流量额度"
+    },
+    {
+      "key": "inbound_free",
+      "label": "公网入站不扣套餐流量"
+    },
+    {
+      "key": "snapshots",
+      "label": "手动快照"
+    },
+    {
+      "key": "auto_backup",
+      "label": "自动备份"
+    },
+    {
+      "key": "free_trial",
+      "label": "新客试用或额度"
+    },
+    {
+      "key": "smtp",
+      "label": "默认可对公网直发 SMTP 25"
+    },
+    {
+      "key": "regions",
+      "label": "区域与系统选择"
+    },
+    {
+      "key": "policy",
+      "label": "账号限制与申诉资料"
+    }
+  ],
+  "products": [
+    {
+      "id": "amazon-lightsail",
+      "name": "Amazon Lightsail",
+      "official_url": "https://aws.amazon.com/lightsail/",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "按量付费",
+      "summary": "固定资源包的自管云服务器，比 EC2 更易估算小站的基础账单。",
+      "price_summary": "Linux 公网 IPv4 套餐 $5/月起；IPv6-only $3.50/月起。均非含所有额外资源的账单上限。",
+      "free_tier_limits": "符合条件的新 AWS 账户注册获 $100、完成活动最多再获 $100，免费账户最长 6 个月或额度耗尽即结束；多数新客免费计划无须卡，但安全核验可能需要，付费计划须提供付款信息。不等于永久免费 VM。",
+      "prices": [
+        {
+          "plan": "Linux IPv4 基础包",
+          "price": "5",
+          "currency": "USD",
+          "period": "month",
+          "note": "0.5 GB、2 vCPU、20 GB SSD、常规地区 1 TB 流量；关机仍计费。"
+        },
+        {
+          "plan": "Linux IPv4 1 GB",
+          "price": "7",
+          "currency": "USD",
+          "period": "month",
+          "note": "1 GB、2 vCPU、40 GB SSD、常规地区 2 TB 流量。"
+        },
+        {
+          "plan": "Linux IPv6-only 基础包",
+          "price": "3.50",
+          "currency": "USD",
+          "period": "month",
+          "note": "512 MB、2 vCPU、20 GB SSD、常规地区 1 TB；不含公网 IPv4。"
+        },
+        {
+          "plan": "快照存储",
+          "price": "0.05",
+          "currency": "USD",
+          "period": "GB-month",
+          "note": "手动和自动快照均按存储收费。"
+        }
+      ],
+      "features": {
+        "hourly": {
+          "value": "yes",
+          "note": "普通实例按小时，至套餐月价封顶。"
+        },
+        "monthly_cap": {
+          "value": "yes",
+          "note": "仅实例套餐基础费；额外资源和出站超量另计。"
+        },
+        "stop_compute": {
+          "value": "no",
+          "note": "普通 Lightsail 实例即使停止仍计费，须删除才停止实例费。"
+        },
+        "included_ipv4": {
+          "value": "partial",
+          "note": "双栈套餐附公网 IPv4；静态 IP 绑定实例免费，未绑定超过 1 小时收费 $0.005/h。IPv6-only 不含 IPv4。"
+        },
+        "transfer": {
+          "value": "yes",
+          "note": "$5 IPv4 包通常 1 TB；孟买、悉尼、雅加达、马来西亚、香港、圣保罗减半。超额出站美国 $0.09/GB、新加坡 $0.12、东京 $0.14，按区域。"
+        },
+        "inbound_free": {
+          "value": "no",
+          "note": "入站与出站都消耗实例配额，超额仅对出站收费；同区域同套餐重建不重置配额。"
+        },
+        "snapshots": {
+          "value": "yes",
+          "note": "手动快照保留至主动删除，$0.05/GB·月；额外块存储 $0.10/GB·月。"
+        },
+        "auto_backup": {
+          "value": "partial",
+          "note": "Linux/Unix 实例可选每日自动快照，最多保留 7 个，存储付费；Windows 不支持自动实例快照。"
+        },
+        "free_trial": {
+          "value": "yes",
+          "note": "符合条件的新 AWS 账户注册获 $100、完成活动最多再获 $100，免费账户最长 6 个月或额度耗尽即结束；多数新客免费计划无须卡，但安全核验可能需要，付费计划须提供付款信息。不等于永久免费 VM。"
+        },
+        "smtp": {
+          "value": "no",
+          "note": "公网 25 默认受限，正规用途可向官方支持申请；遵循 AWS AUP。"
+        },
+        "regions": {
+          "value": "yes",
+          "note": "美国弗吉尼亚、法兰克福、新加坡、东京等；Linux/Unix 或 Windows 镜像，供应情况依区域。"
+        },
+        "policy": {
+          "value": "yes",
+          "note": "AWS AUP 禁止破坏系统安全与垃圾邮件；疑似违规可能调查或停用资源。按官方通知处理，联系 AWS Support。"
+        }
+      },
+      "sources": [
+        "https://aws.amazon.com/lightsail/pricing/",
+        "https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-frequently-asked-questions-faq-billing-and-account-management.html",
+        "https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-faq-data-transfer-allowance.html",
+        "https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-faq-snapshots.html",
+        "https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-faq-instances.html",
+        "https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-configuring-reverse-dns.html",
+        "https://aws.amazon.com/free/free-tier-faqs/",
+        "https://aws.amazon.com/resources/create-account/",
+        "https://aws.amazon.com/aup/",
+        "https://docs.aws.amazon.com/lightsail/latest/userguide/understanding-regions-and-availability-zones-in-amazon-lightsail.html"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "amazon-ec2",
+      "name": "Amazon EC2",
+      "official_url": "https://aws.amazon.com/ec2/",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "按量付费",
+      "summary": "通用按量虚拟机，可选多种 CPU 架构、实例、系统和网络配置；存储和公网 IP 分开。",
+      "price_summary": "按区域、实例和系统实时计价。AWS 成本示例 t4g.micro $0.0084/h，仅计算，不是当前所有区最低价；公网 IPv4、EBS、流量另计。",
+      "free_tier_limits": "符合条件的新 AWS 账户注册获 $100、完成活动最多再获 $100，免费账户最长 6 个月或额度耗尽即结束；多数新客免费计划无须卡，但安全核验可能需要，付费计划须提供付款信息。不等于永久免费 VM。",
+      "prices": [
+        {
+          "plan": "t4g.micro 官方成本示例",
+          "price": "0.0084",
+          "currency": "USD",
+          "period": "hour",
+          "note": "AWS Data Transfer Hub 示例；2 Arm vCPU、1 GiB；实际报价按选区，超基线 CPU credits 可能收费。"
+        },
+        {
+          "plan": "普通公网 IPv4",
+          "price": "0.005",
+          "currency": "USD",
+          "period": "hour",
+          "note": "使用中或闲置均计费；30 天约 $3.60。"
+        },
+        {
+          "plan": "gp3 EBS 官方示例",
+          "price": "0.08",
+          "currency": "USD",
+          "period": "GB-month",
+          "note": "区域示例；额外 IOPS/吞吐及快照另计。"
+        }
+      ],
+      "features": {
+        "hourly": {
+          "value": "yes",
+          "note": "常见按秒计费至少 60 秒，具体 OS/实例以定价页。"
+        },
+        "monthly_cap": {
+          "value": "no",
+          "note": "On-Demand 按实际计算时长，不是固定月度实例包。"
+        },
+        "stop_compute": {
+          "value": "yes",
+          "note": "普通 EBS-backed 停止后不收计算费；EBS、Elastic IP 等保留资源仍付费，预留实例与 Savings Plans 承诺另计。"
+        },
+        "included_ipv4": {
+          "value": "no",
+          "note": "普通公网 IPv4 每小时 $0.005，无论使用中或闲置；自动分配 IP 通常停止时释放。"
+        },
+        "transfer": {
+          "value": "partial",
+          "note": "符合条件 AWS 服务与地区合计每月 100 GB 免费互联网出站，非每台独享；超额按区域分档。"
+        },
+        "inbound_free": {
+          "value": "yes",
+          "note": "普通互联网入站免费；跨区、跨可用区、NAT 等独立收费。"
+        },
+        "snapshots": {
+          "value": "yes",
+          "note": "EBS 手动快照按存储收费；删除实例不代表快照、保留卷和 EIP 自动消失。"
+        },
+        "auto_backup": {
+          "value": "yes",
+          "note": "EBS Data Lifecycle Manager 编排不另收服务费，快照存储付费；AWS Backup 计价独立。"
+        },
+        "free_trial": {
+          "value": "yes",
+          "note": "符合条件的新 AWS 账户注册获 $100、完成活动最多再获 $100，免费账户最长 6 个月或额度耗尽即结束；多数新客免费计划无须卡，但安全核验可能需要，付费计划须提供付款信息。不等于永久免费 VM。"
+        },
+        "smtp": {
+          "value": "no",
+          "note": "公网 25 默认限制，正规用途可申请；私网规则不同。AWS AUP 约束。"
+        },
+        "regions": {
+          "value": "yes",
+          "note": "AWS 全球商业区与可用区；实例族/CPU 架构、Linux/Windows 和容量依区域；中国区域为独立账户体系。"
+        },
+        "policy": {
+          "value": "yes",
+          "note": "AWS AUP 同适用；授权测试与恶意扫描不同，须符合具体服务规则。按官方通知和 Support 处理。"
+        }
+      },
+      "sources": [
+        "https://aws.amazon.com/ec2/pricing/on-demand/",
+        "https://aws.amazon.com/ec2/instance-types/t4/",
+        "https://aws.amazon.com/vpc/pricing/",
+        "https://aws.amazon.com/ebs/pricing/",
+        "https://docs.aws.amazon.com/solutions/latest/data-transfer-hub/cost.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-free-tier-usage.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-lifecycle.html",
+        "https://aws.amazon.com/free/free-tier-faqs/",
+        "https://aws.amazon.com/resources/create-account/",
+        "https://aws.amazon.com/aup/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "digitalocean-droplets",
+      "name": "DigitalOcean Droplets",
+      "official_url": "https://www.digitalocean.com/products/droplets",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "按量付费",
+      "summary": "Linux 自管 VPS，Basic 固定规格适合小应用，v5 可自定义资源。",
+      "price_summary": "Basic $4/月起（512 MiB、1 vCPU、10 GiB SSD、500 GiB 流量）；1 GiB $6/月。v5 无 672 小时月封顶。",
+      "free_tier_limits": "没有永久免费 Droplet。官网示例新客 $5 赠金有效 90 天，实际领取资格/活动不同；需验证付款方式，超额度或到期后继续使用自动收费。",
+      "prices": [
+        {
+          "plan": "Basic 512 MiB",
+          "price": "4",
+          "currency": "USD",
+          "period": "month",
+          "note": "1 vCPU、10 GiB SSD、500 GiB 出站；$0.00595/h。"
+        },
+        {
+          "plan": "Basic 1 GiB",
+          "price": "6",
+          "currency": "USD",
+          "period": "month",
+          "note": "1 vCPU、25 GiB SSD、1,000 GiB 出站；$0.00893/h。"
+        },
+        {
+          "plan": "额外出站",
+          "price": "0.01",
+          "currency": "USD",
+          "period": "GiB",
+          "note": "团队月度流量池超额。"
+        }
+      ],
+      "features": {
+        "hourly": {
+          "value": "yes",
+          "note": "2026-01-01 起按秒，最低 60 秒或 $0.01 取较高值。"
+        },
+        "monthly_cap": {
+          "value": "partial",
+          "note": "Bundled CPU 672 小时月封顶；v5 实际小时无月封顶。"
+        },
+        "stop_compute": {
+          "value": "no",
+          "note": "关机仍保留资源并收实例费，销毁才停止。"
+        },
+        "included_ipv4": {
+          "value": "partial",
+          "note": "Bundled 公网 IPv4 免费包含；v5 单独列项，目前介绍价 $0，可能变化；额外保留 IPv4 闲置 $5/月或 $0.01/h，已绑定免费。"
+        },
+        "transfer": {
+          "value": "yes",
+          "note": "Basic 起 500 GiB 出站，团队池按使用时段累计，超额 $0.01/GiB。"
+        },
+        "inbound_free": {
+          "value": "yes",
+          "note": "入站免费；公网出站计入池，私有 VPC 通信不同。"
+        },
+        "snapshots": {
+          "value": "yes",
+          "note": "Droplet 快照 $0.06/GB·月；未选择一并删除的快照、卷仍收费。"
+        },
+        "auto_backup": {
+          "value": "yes",
+          "note": "可选周备份 +20%、日备份 +30%；按用量备份 $0.01/GiB·月起，保留窗口独立。"
+        },
+        "free_trial": {
+          "value": "yes",
+          "note": "新客信用赠金为促销，不是永久免费；官网 $5/90 天示例，需付款方式，超额自动扣款。"
+        },
+        "smtp": {
+          "value": "no",
+          "note": "Droplets 默认阻断 25/465/587；建议第三方邮件服务。AUP 限制未获许可的扫描、垃圾邮件等，违规可暂停。"
+        },
+        "regions": {
+          "value": "yes",
+          "note": "Linux Droplets 在纽约、阿姆斯特丹、新加坡、伦敦、法兰克福、悉尼等；规格与实时容量有差异。"
+        },
+        "policy": {
+          "value": "yes",
+          "note": "AUP 禁止未经授权的探测、扫描及滥用；不一概禁止 Tor 出口，但账户承担通信责任。若违规按邮件处理与支持联系。"
+        }
+      },
+      "sources": [
+        "https://www.digitalocean.com/pricing/droplets",
+        "https://www.digitalocean.com/pricing",
+        "https://docs.digitalocean.com/products/droplets/details/pricing/",
+        "https://docs.digitalocean.com/products/droplets/how-to/destroy/",
+        "https://docs.digitalocean.com/products/snapshots/details/pricing/",
+        "https://docs.digitalocean.com/products/networking/reserved-ips/details/pricing/",
+        "https://docs.digitalocean.com/support/why-is-smtp-blocked/",
+        "https://docs.digitalocean.com/products/droplets/details/policies/",
+        "https://www.digitalocean.com/legal/acceptable-use-policy",
+        "https://docs.digitalocean.com/products/droplets/details/availability/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "hetzner-cloud",
+      "name": "Hetzner Cloud",
+      "official_url": "https://www.hetzner.com/cloud/",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "按量付费",
+      "summary": "以欧洲区域大流量资源和共享/独享 vCPU 为特色的自管云服务器。",
+      "price_summary": "官方 CX23 为 2 vCPU、4 GB、40 GB NVMe、欧洲 20 TB，当前公开报价模块返回 0.00 与不可用标记，实时报价及库存均未能确认；不能把 0 当免费，也不能把 FAQ 例价当当前套餐。Primary IPv4 €0.50/月或 $0.60/月。",
+      "free_tier_limits": "未核实永久免费云服务器；无安装费不代表免费。账后付费，注册需付款信息及可能身份核验，卡、SEPA、银行转账、PayPal 按账户国家可用。",
+      "prices": [
+        {
+          "plan": "CX23 / 按区域报价",
+          "price": "以选区报价为准",
+          "currency": null,
+          "period": null,
+          "note": "2 vCPU、4 GB、40 GB NVMe、EU 20 TB；公开报价模块异常，库存与金额未确认，实际以选区界面为准。"
+        },
+        {
+          "plan": "Primary IPv4",
+          "price": "0.50",
+          "currency": "EUR",
+          "period": "month",
+          "note": "亦提供 USD $0.60/月报价；是否绑定不影响收费。"
+        }
+      ],
+      "features": {
+        "hourly": {
+          "value": "yes",
+          "note": "按小时向上取整，短时创建也计 1 小时。"
+        },
+        "monthly_cap": {
+          "value": "yes",
+          "note": "服务器月费上限，不含额外 IP、磁盘、快照、流量。"
+        },
+        "stop_compute": {
+          "value": "no",
+          "note": "从创建完成到删除持续计费，关机不停止。"
+        },
+        "included_ipv4": {
+          "value": "no",
+          "note": "Primary IPv4 单独计费，€0.50/月或 $0.60/月，未分配仍计；IPv6 免费。"
+        },
+        "transfer": {
+          "value": "yes",
+          "note": "欧洲计划至少 20 TB，US/SIN 较少按计划；超额按 100 MB 进位计费，区域单价需查报价；75%/100% 流量提醒不是硬上限。"
+        },
+        "inbound_free": {
+          "value": "yes",
+          "note": "普通入站和指定内部流量免费；跨区域公网出站计费。"
+        },
+        "snapshots": {
+          "value": "yes",
+          "note": "压缩快照按 GB·月，留存独立；附加 Volumes 不在服务器快照内。"
+        },
+        "auto_backup": {
+          "value": "yes",
+          "note": "可选 +20% 服务器价格，7 个备份槽，随服务器删除；附加 Volumes 不含。"
+        },
+        "free_trial": {
+          "value": "unknown",
+          "note": "未核实普遍试用额度；付款信息和可能人工审核，促销依资格。"
+        },
+        "smtp": {
+          "value": "no",
+          "note": "25/465 默认限制，符合条件可申请；587 可用于外部发信服务。违反系统政策可暂停。"
+        },
+        "regions": {
+          "value": "yes",
+          "note": "德国、芬兰、美国 Ashburn/Hillsboro、新加坡；供应、x86/Arm、系统镜像与费用随地区。"
+        },
+        "policy": {
+          "value": "partial",
+          "note": "官方系统政策规定违规可能暂停产品；具体代理和测试场景不要推定支持，按 Cloud Console 工单核对。"
+        }
+      },
+      "sources": [
+        "https://www.hetzner.com/cloud/cost-optimized/",
+        "https://docs.hetzner.com/cloud/billing/faq/",
+        "https://docs.hetzner.com/general/infrastructure-and-availability/ipv4-pricing/",
+        "https://docs.hetzner.com/cloud/general/locations/",
+        "https://docs.hetzner.com/cloud/servers/backups-snapshots/overview/",
+        "https://docs.hetzner.com/cloud/servers/backups-snapshots/faq/",
+        "https://docs.hetzner.com/cloud/general/faq/",
+        "https://docs.hetzner.com/general/billing-and-account-management/billing-at-hetzner/payment-overview/",
+        "https://docs.hetzner.com/general/security-and-identify/fraud-prevention-faq/",
+        "https://docs.hetzner.com/cloud/servers/faq/",
+        "https://www.hetzner.com/legal/system-policies/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "vultr-cloud-compute",
+      "name": "Vultr Cloud Compute",
+      "official_url": "https://www.vultr.com/products/cloud-compute/",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "按量付费",
+      "summary": "共享 CPU 自管虚拟机，另有高频、高性能与独享系列。",
+      "price_summary": "官方产品文档 $0.005/h 起（1 vCPU、0.5 GB、10 GB）；最低档公网 IPv4 与流量具体包及月价未核实。",
+      "free_tier_limits": "符合新客促销可获最多 30 天试用额度，金额与资格依活动。部署前须有效付款方式；信用卡可以 $0 存款验证，其他方式可能需小额存款。无永久免费实例。",
+      "prices": [
+        {
+          "plan": "Cloud Compute 文档起价",
+          "price": "0.005",
+          "currency": "USD",
+          "period": "hour",
+          "note": "1 vCPU、0.5 GB、10 GB，具体套餐区域、IPv4、流量配额需选区核实。"
+        },
+        {
+          "plan": "Reserved IP",
+          "price": "3",
+          "currency": "USD",
+          "period": "month",
+          "note": "$0.004/h；保留地址独立于实例，需单独删除。"
+        },
+        {
+          "plan": "手动快照",
+          "price": "0.05",
+          "currency": "USD",
+          "period": "GB-month",
+          "note": "按压缩快照存储计费。"
+        }
+      ],
+      "features": {
+        "hourly": {
+          "value": "yes",
+          "note": "普通 Cloud Compute 按小时。"
+        },
+        "monthly_cap": {
+          "value": "yes",
+          "note": "普通 Cloud Compute 672 小时月封顶；VX1/GPU 730 小时不同。"
+        },
+        "stop_compute": {
+          "value": "no",
+          "note": "停止实例仍预留 CPU、RAM、SSD、IP，销毁才结束实例费。"
+        },
+        "included_ipv4": {
+          "value": "unknown",
+          "note": "创建流程通常默认公网 IPv4，可选 IPv6-only；最低档是否包含 IPv4 未核实；Reserved IP 单独 $3/月。"
+        },
+        "transfer": {
+          "value": "yes",
+          "note": "各套餐按小时累积出站额度，具体档位未核实；超额 $0.01/GB。"
+        },
+        "inbound_free": {
+          "value": "yes",
+          "note": "仅公网出站计量，入站免费。"
+        },
+        "snapshots": {
+          "value": "yes",
+          "note": "压缩快照按 $0.05/GB·月，存储保留独立计费。"
+        },
+        "auto_backup": {
+          "value": "yes",
+          "note": "自动备份可选加价 20%，不是所有包免费。"
+        },
+        "free_trial": {
+          "value": "yes",
+          "note": "新客促销最长 30 天；需有效付款方式，按实际领取资格。"
+        },
+        "smtp": {
+          "value": "no",
+          "note": "新实例公网 25 默认阻断，可为合规用途向支持申请；外部 SMTP 服务 465/587 可用。"
+        },
+        "regions": {
+          "value": "yes",
+          "note": "可选具体区域和 Linux/Windows 等镜像；具体最便宜档位与地区库存未核实。"
+        },
+        "policy": {
+          "value": "partial",
+          "note": "官方文档核实欠费或支付失败可停用，恢复通常需结清或找支持；AUP 全文未核实，不能推定代理/测试许可。"
+        }
+      },
+      "sources": [
+        "https://docs.vultr.com/product-overviews/cloud-compute",
+        "https://docs.vultr.com/products/compute/instances/cloud-compute/provisioning",
+        "https://docs.vultr.com/support/platform/billing/how-am-i-billed-for-my-servers",
+        "https://docs.vultr.com/support/platform/billing/are-stopped-instances-still-billed-on-vultr",
+        "https://docs.vultr.com/support/platform/billing/how-are-bandwidth-caps-calculated",
+        "https://docs.vultr.com/support/platform/billing/how-is-bandwidth-usage-calculated",
+        "https://docs.vultr.com/support/platform/billing/what-is-the-bandwidth-overage-rate",
+        "https://docs.vultr.com/product-overviews/reserved-ips",
+        "https://docs.vultr.com/product-overviews/snapshots",
+        "https://docs.vultr.com/support/platform/billing/how-much-does-it-cost-to-enable-automatic-backups",
+        "https://docs.vultr.com/platform/create-an-account",
+        "https://docs.vultr.com/support/platform/billing/why-do-i-need-to-enter-a-payment-method",
+        "https://docs.vultr.com/support/products/compute/instances/why-is-smtp-blocked",
+        "https://docs.vultr.com/support/platform/billing/what-if-im-unable-to-pay-my-invoice",
+        "https://docs.vultr.com/support/platform/authentication/how-can-i-get-support-if-im-unable-to-log-into-my-vultr-account"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "akamai-linode",
+      "name": "Akamai Cloud Compute (Linode)",
+      "official_url": "https://www.akamai.com/products/cpu",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "按量付费",
+      "summary": "传统 Linode 自管云服务器；Shared CPU 适合小站与开发，独享和分布式计算独立。",
+      "price_summary": "全球 Shared CPU Nanode $5/月：1 GB、1 CPU、25 GB SSD、1 TB 出站；2 GB $12/月。地域价格和额度有差异。",
+      "free_tier_limits": "没有永久免费 VM 证据，官网举 $100/60 天促销例，并非人人适用。按官网 MSA 要保留有效信用卡；PayPal 可加余额，额度耗尽或过期后在用服务收费。",
+      "prices": [
+        {
+          "plan": "Nanode 1 GB",
+          "price": "5",
+          "currency": "USD",
+          "period": "month",
+          "note": "1 CPU、25 GB SSD、1 TB；$0.0075/h，全球参考。"
+        },
+        {
+          "plan": "Linode 2 GB",
+          "price": "12",
+          "currency": "USD",
+          "period": "month",
+          "note": "1 CPU、50 GB SSD、2 TB；$0.018/h，全球参考。"
+        },
+        {
+          "plan": "1 GB 套餐备份",
+          "price": "2",
+          "currency": "USD",
+          "period": "month",
+          "note": "可选备份附加项；不是每 GB 数据 $2。"
+        }
+      ],
+      "features": {
+        "hourly": {
+          "value": "yes",
+          "note": "一般按小时向上取整。"
+        },
+        "monthly_cap": {
+          "value": "yes",
+          "note": "Shared CPU 有月上限；2026-07-01 起 G8 独享、GPU、额外 IPv4 按实际小时无月上限。"
+        },
+        "stop_compute": {
+          "value": "no",
+          "note": "关机仍预留资源和数据，删除服务才停止该项费用。"
+        },
+        "included_ipv4": {
+          "value": "partial",
+          "note": "每台公网 VM 普通公网 IPv4 首个免费，额外或独立 Reserved IP 单独计费；独立保留地址未绑定仍计。"
+        },
+        "transfer": {
+          "value": "yes",
+          "note": "全球 Nanode 1 TB，核心区域共享池按存续时间折算；全球参考超额 $0.005/GB，地区池及无包流量计划不同。"
+        },
+        "inbound_free": {
+          "value": "yes",
+          "note": "入站免费；同 DC 公网 IPv4 出站也计量，VPC/指定私网或 IPv6 内部流量免费。"
+        },
+        "snapshots": {
+          "value": "partial",
+          "note": "备份服务含手动快照槽（需订阅）且不能直接下载；独立 Images 可用于其他留存。"
+        },
+        "auto_backup": {
+          "value": "yes",
+          "note": "可选备份 1 GB 套餐 $2/月，最多 4 槽（3 自动 + 1 手动），核心区域可用。"
+        },
+        "free_trial": {
+          "value": "yes",
+          "note": "官网促销示例 $100/60 天，非所有账户保证；需保留信用卡。"
+        },
+        "smtp": {
+          "value": "partial",
+          "note": "部分新帐号默认阻断 25/465/587；合规发信可向支持申请，依 AUP 审核。"
+        },
+        "regions": {
+          "value": "yes",
+          "note": "Shared CPU 覆盖核心计算区域，如新加坡、悉尼；分布式计算区不支持该套餐，Linux 镜像。"
+        },
+        "policy": {
+          "value": "yes",
+          "note": "AUP 与官方 SMTP 申诉规则适用；垃圾邮件、未获许可访问等不是正常用途，按支持渠道处理。"
+        }
+      },
+      "sources": [
+        "https://www.akamai.com/cloud/pricing/cpu",
+        "https://www.akamai.com/cloud/pricing/backups",
+        "https://techdocs.akamai.com/cloud-computing/docs/understanding-how-billing-works",
+        "https://techdocs.akamai.com/cloud-computing/docs/shared-cpu-compute-instances",
+        "https://techdocs.akamai.com/cloud-computing/docs/network-transfer-usage-and-costs",
+        "https://techdocs.akamai.com/cloud-computing/docs/backup-service",
+        "https://techdocs.akamai.com/cloud-computing/docs/download-backups-locally",
+        "https://techdocs.akamai.com/cloud-computing/docs/reserved-ips",
+        "https://techdocs.akamai.com/linode-api/reference/post-add-linode-ip",
+        "https://techdocs.akamai.com/cloud-computing/docs/create-a-compute-instance",
+        "https://techdocs.akamai.com/cloud-computing/docs/getting-started",
+        "https://techdocs.akamai.com/cloud-computing/docs/send-email",
+        "https://www.akamai.com/legal/acceptable-use-policy",
+        "https://techdocs.akamai.com/cloud-computing/docs/how-to-choose-a-data-center"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    }
+  ]
+}

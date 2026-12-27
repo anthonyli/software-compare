@@ -35,7 +35,7 @@ test('CDN and edge security has complete bilingual catalog data and cloud regist
     assert.equal(typeof en[s], 'string', s);
     assert.doesNotMatch(en[s], /[\u4e00-\u9fff]/, s);
   }
-  assert.match(read('site/src/config.ts'), /id: "cloud"[^\n]*"web-hosting", "http-web-servers", "cdn-edge-security", "cloud-sql-databases"/);
+  assert.match(read('site/src/config.ts'), /id: "cloud"[^\n]*"web-hosting", "overseas-vps", "http-web-servers", "cdn-edge-security", "cloud-sql-databases"/);
   assert.match(read('site/src/i18n/labels.ts'), /"cdn-edge-security": \{ zh: "CDN 与边缘安全", en: "CDN and edge security" \}/);
   assert.match(read('site/src/pages/c/[slug].astro'), /category.slug === "cdn-edge-security".*data-cdn-edge-notes.*tr\(category.notes\)/);
 });
