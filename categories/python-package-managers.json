@@ -1,0 +1,696 @@
+{
+  "category_slug": "python-package-managers",
+  "category_name_zh": "Python 包与项目环境管理器",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较 Python 包安装、项目环境和可复现依赖；Conda/Pixi 还支持系统库，pipx 专注独立命令行应用。锁文件不是所有平台的运行保证，也不是安全沙箱；构建后端、安装脚本及私有包源需独立审查。Conda 开源 CLI 与 Anaconda 商业资源授权不同。",
+  "features": [
+    {
+      "key": "install_packages",
+      "label": "安装 Python 依赖"
+    },
+    {
+      "key": "project_manifest",
+      "label": "项目依赖声明"
+    },
+    {
+      "key": "lockfile",
+      "label": "依赖锁文件"
+    },
+    {
+      "key": "multi_platform_lock",
+      "label": "跨平台锁定"
+    },
+    {
+      "key": "environment",
+      "label": "环境隔离与同步"
+    },
+    {
+      "key": "python_install",
+      "label": "安装 Python 解释器"
+    },
+    {
+      "key": "non_python",
+      "label": "系统库及多语言包"
+    },
+    {
+      "key": "app_tools",
+      "label": "独立命令行应用"
+    },
+    {
+      "key": "private_sources",
+      "label": "自定义包源"
+    }
+  ],
+  "products": [
+    {
+      "id": "pip",
+      "name": "pip",
+      "official_url": "https://pip.pypa.io/en/stable/",
+      "github_url": "https://github.com/pypa/pip",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Python 标准生态中的包安装器，在现有 Python 环境中解析并安装库和应用。",
+      "price_summary": "工具本体免费开源，无订阅费用；第三方包及服务许可独立。",
+      "free_tier_limits": "26.3.1 以 PyPI 官方发行记录为准，GitHub Releases 未发布对应正式发行条目。pip lock 生成 pylock.toml 仍是实验功能，只保证当前 Python 版本和平台；读取 pylock.toml 也为实验性。pip freeze 记录现有安装而非通用跨平台锁文件。pip 本身不负责创建虚拟环境或安装 Python 解释器；需 venv 等独立工具。启用哈希校验及可信包源，构建依赖仍有独立安全边界。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "工具本体免费，第三方软件、包仓库、计算、托管与商业服务独立。"
+        }
+      ],
+      "features": {
+        "install_packages": {
+          "value": "yes",
+          "note": "pip install、uninstall、check。"
+        },
+        "project_manifest": {
+          "value": "partial",
+          "note": "支持 requirements.txt 与 pyproject.toml 依赖组，不统一维护项目声明。"
+        },
+        "lockfile": {
+          "value": "partial",
+          "note": "pip lock/pylock.toml 仍为实验性。"
+        },
+        "multi_platform_lock": {
+          "value": "no",
+          "note": "官方仅保证当前 Python 版本和平台。"
+        },
+        "environment": {
+          "value": "partial",
+          "note": "安装到已有环境；虚拟环境由 venv 等创建。"
+        },
+        "python_install": {
+          "value": "no",
+          "note": "需要已有 Python。"
+        },
+        "non_python": {
+          "value": "no",
+          "note": "不管理通用系统库、驱动或语言环境。"
+        },
+        "app_tools": {
+          "value": "no",
+          "note": "不默认每应用建独立环境。"
+        },
+        "private_sources": {
+          "value": "yes",
+          "note": "index-url、find-links、require-hashes。"
+        }
+      },
+      "sources": [
+        "https://pip.pypa.io/en/stable/",
+        "https://pip.pypa.io/en/stable/cli/pip_lock/",
+        "https://pip.pypa.io/en/stable/topics/repeatable-installs/",
+        "https://pip.pypa.io/en/stable/topics/secure-installs/",
+        "https://pip.pypa.io/en/stable/topics/workflow/",
+        "https://github.com/pypa/pip",
+        "https://github.com/pypa/pip/blob/26.3.1/LICENSE.txt",
+        "https://pypi.org/project/pip/26.3.1/"
+      ],
+      "github_stars": null,
+      "latest_release": "26.3.1",
+      "latest_release_date": "2026-12-10 14:47",
+      "latest_release_date_note": "官方 PyPI 发行文件时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "uv",
+      "name": "uv",
+      "official_url": "https://docs.astral.sh/uv/",
+      "github_url": "https://github.com/astral-sh/uv",
+      "license": "MIT OR Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Rust 实现的 Python 包、项目、解释器和独立 CLI 工具管理器。",
+      "price_summary": "工具本体免费开源，无订阅费用；第三方包及服务许可独立。",
+      "free_tier_limits": "使用 pyproject.toml 与通用 uv.lock，可针对指定平台解析不同依赖；实际包可用性与系统依赖仍有限制。uv sync 默认精确同步，可能移除不在锁文件中的包；uv run 默认检查锁与环境，锁定部署时显式配置。默认可按需下载 Python，包括预构建 CPython，允许关闭自动下载。0.14.0 启用内容寻址缓存，新缓存可去重；不是所有磁盘历史缓存立即缩小。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "工具本体免费，第三方软件、包仓库、计算、托管与商业服务独立。"
+        }
+      ],
+      "features": {
+        "install_packages": {
+          "value": "yes",
+          "note": "项目管理及 uv pip 接口。"
+        },
+        "project_manifest": {
+          "value": "yes",
+          "note": "uv add/remove 编辑 pyproject.toml。"
+        },
+        "lockfile": {
+          "value": "yes",
+          "note": "uv.lock，支持导出。"
+        },
+        "multi_platform_lock": {
+          "value": "yes",
+          "note": "通用锁文件，具体平台及 Python 条件仍须匹配。"
+        },
+        "environment": {
+          "value": "yes",
+          "note": "自动管理 .venv、uv sync。"
+        },
+        "python_install": {
+          "value": "yes",
+          "note": "uv python install，按需自动下载可关闭。"
+        },
+        "non_python": {
+          "value": "no",
+          "note": "不直接管理系统库或 GPU 驱动。"
+        },
+        "app_tools": {
+          "value": "yes",
+          "note": "uv tool install/run 和 uvx。"
+        },
+        "private_sources": {
+          "value": "yes",
+          "note": "自定义索引、缓存和 Python 下载镜像。"
+        }
+      },
+      "sources": [
+        "https://github.com/astral-sh/uv",
+        "https://github.com/astral-sh/uv/releases/tag/0.14.0",
+        "https://github.com/astral-sh/uv/blob/0.14.0/LICENSE-MIT",
+        "https://github.com/astral-sh/uv/blob/0.14.0/LICENSE-APACHE",
+        "https://docs.astral.sh/uv/",
+        "https://docs.astral.sh/uv/concepts/projects/sync/",
+        "https://docs.astral.sh/uv/guides/install-python/",
+        "https://docs.astral.sh/uv/concepts/indexes/"
+      ],
+      "github_stars": null,
+      "latest_release": "0.14.0",
+      "latest_release_date": "2026-12-18 06:59",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "poetry",
+      "name": "Poetry",
+      "official_url": "https://python-poetry.org/",
+      "github_url": "https://github.com/python-poetry/poetry",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Python 项目依赖管理与打包发布工具，使用 pyproject.toml 和 poetry.lock。",
+      "price_summary": "工具本体免费开源，无订阅费用；第三方包及服务许可独立。",
+      "free_tier_limits": "支持 PEP 621 项目元数据、依赖组、虚拟环境及构建发布。Poetry 2.5.3 修正锁文件重叠 markers 导致同一包不同版本错误安装，以及某些 extra 解析问题。poetry python install 从 Python Standalone Builds 安装解释器，但文档仍标记实验性；poetry export 需插件。跨平台锁解析依赖 marker，并不保证每个平台都有可用 wheel。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "工具本体免费，第三方软件、包仓库、计算、托管与商业服务独立。"
+        }
+      ],
+      "features": {
+        "install_packages": {
+          "value": "yes",
+          "note": "poetry add/install/update。"
+        },
+        "project_manifest": {
+          "value": "yes",
+          "note": "pyproject.toml 标准项目与依赖组。"
+        },
+        "lockfile": {
+          "value": "yes",
+          "note": "poetry.lock；export 通过插件。"
+        },
+        "multi_platform_lock": {
+          "value": "yes",
+          "note": "平台/Python markers，仍受包的可用性约束。"
+        },
+        "environment": {
+          "value": "yes",
+          "note": "poetry env、sync；避免系统环境配置混用。"
+        },
+        "python_install": {
+          "value": "partial",
+          "note": "poetry python install 从 2.1 引入，仍实验性。"
+        },
+        "non_python": {
+          "value": "no",
+          "note": "不负责系统包或驱动。"
+        },
+        "app_tools": {
+          "value": "partial",
+          "note": "运行本项目的命令；第三方全局 CLI 独立安装建议 pipx。"
+        },
+        "private_sources": {
+          "value": "yes",
+          "note": "配置自定义包源及独立发布仓库。"
+        }
+      },
+      "sources": [
+        "https://github.com/python-poetry/poetry",
+        "https://github.com/python-poetry/poetry/releases/tag/2.5.3",
+        "https://github.com/python-poetry/poetry/blob/2.5.3/LICENSE",
+        "https://python-poetry.org/docs/",
+        "https://python-poetry.org/docs/cli/",
+        "https://python-poetry.org/docs/repositories/",
+        "https://python-poetry.org/docs/managing-environments/",
+        "https://python-poetry.org/docs/pyproject/"
+      ],
+      "github_stars": null,
+      "latest_release": "2.5.3",
+      "latest_release_date": "2026-12-09 00:25",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "pdm",
+      "name": "PDM",
+      "official_url": "https://pdm-project.org/",
+      "github_url": "https://github.com/pdm-project/pdm",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "标准 pyproject.toml 项目化依赖管理器，支持锁文件、脚本及构建发布。",
+      "price_summary": "工具本体免费开源，无订阅费用；第三方包及服务许可独立。",
+      "free_tier_limits": "pdm.lock 默认记录包、版本与哈希，可跨平台或指定目标锁定。PEP 751 pylock 格式当前仍标记实验性，不能假设不同管理器的锁文件完全互操作。pdm sync 使用锁文件，--clean 可删除额外依赖；pdm install 会检查并可能更新锁。pdm python install 支持预构建 Python；PEP 582 是可选模式而非 Python 标准的默认工作流。2.30.0 增加严格检查锁文件生成器版本。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "工具本体免费，第三方软件、包仓库、计算、托管与商业服务独立。"
+        }
+      ],
+      "features": {
+        "install_packages": {
+          "value": "yes",
+          "note": "pdm add/install/sync/update。"
+        },
+        "project_manifest": {
+          "value": "yes",
+          "note": "pyproject.toml、PEP 621 与依赖组。"
+        },
+        "lockfile": {
+          "value": "yes",
+          "note": "pdm.lock；pylock 支持实验性。"
+        },
+        "multi_platform_lock": {
+          "value": "yes",
+          "note": "跨平台及专用目标锁定。"
+        },
+        "environment": {
+          "value": "yes",
+          "note": "默认虚拟环境、可选其他方案、pdm sync。"
+        },
+        "python_install": {
+          "value": "yes",
+          "note": "pdm python install 使用 python-build-standalone。"
+        },
+        "non_python": {
+          "value": "no",
+          "note": "不管理通用系统依赖。"
+        },
+        "app_tools": {
+          "value": "partial",
+          "note": "项目内 pdm run；不是全局每应用 CLI 安装器。"
+        },
+        "private_sources": {
+          "value": "yes",
+          "note": "项目和全局索引配置。"
+        }
+      },
+      "sources": [
+        "https://github.com/pdm-project/pdm",
+        "https://github.com/pdm-project/pdm/releases/tag/2.30.0",
+        "https://github.com/pdm-project/pdm/blob/2.30.0/LICENSE",
+        "https://pdm-project.org/en/latest/",
+        "https://pdm-project.org/en/latest/usage/project/",
+        "https://pdm-project.org/en/latest/usage/lockfile/",
+        "https://pdm-project.org/en/latest/usage/venv/",
+        "https://pdm-project.org/en/stable/dev/changelog/"
+      ],
+      "github_stars": null,
+      "latest_release": "2.30.0",
+      "latest_release_date": "2026-12-22 12:42",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "pipenv",
+      "name": "Pipenv",
+      "official_url": "https://pipenv.pypa.io/en/latest/",
+      "github_url": "https://github.com/pypa/pipenv",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "组合 pip 与 virtualenv 的项目依赖和环境管理工具，使用 Pipfile 与 Pipfile.lock。",
+      "price_summary": "工具本体免费开源，无订阅费用；第三方包及服务许可独立。",
+      "free_tier_limits": "自动创建项目虚拟环境并生成带哈希的 Pipfile.lock。pipenv sync 使用已锁依赖；pipenv install 可能重新解析。跨平台环境 markers 与具体 Python/平台仍需核实；需要不同解释器时可调用已安装 pyenv 或 asdf，不等于自带原生解释器下载器。v2026.17.4 官方发行说明修复升级回滚、路径和 vendored pip TLS 安全问题；更新工具后仍需评估包源和依赖。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "工具本体免费，第三方软件、包仓库、计算、托管与商业服务独立。"
+        }
+      ],
+      "features": {
+        "install_packages": {
+          "value": "yes",
+          "note": "pipenv install/uninstall。"
+        },
+        "project_manifest": {
+          "value": "yes",
+          "note": "Pipfile 项目依赖及开发依赖。"
+        },
+        "lockfile": {
+          "value": "yes",
+          "note": "Pipfile.lock 带哈希。"
+        },
+        "multi_platform_lock": {
+          "value": "partial",
+          "note": "支持 markers，不能保证所有平台一个锁均可安装。"
+        },
+        "environment": {
+          "value": "yes",
+          "note": "按项目创建虚拟环境，sync 使用锁。"
+        },
+        "python_install": {
+          "value": "partial",
+          "note": "依靠已安装 pyenv 或 asdf 安装缺少版本。"
+        },
+        "non_python": {
+          "value": "no",
+          "note": "不管理通用系统库。"
+        },
+        "app_tools": {
+          "value": "partial",
+          "note": "pipenv run 运行项目命令，不是每应用全局安装器。"
+        },
+        "private_sources": {
+          "value": "yes",
+          "note": "Pipfile sources 配置索引。"
+        }
+      },
+      "sources": [
+        "https://github.com/pypa/pipenv",
+        "https://github.com/pypa/pipenv/releases/tag/v2026.17.4",
+        "https://github.com/pypa/pipenv/blob/v2026.17.4/LICENSE",
+        "https://pipenv.pypa.io/en/latest/"
+      ],
+      "github_stars": null,
+      "latest_release": "2026.17.4",
+      "latest_release_date": "2026-12-26 19:16",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "conda",
+      "name": "Conda",
+      "official_url": "https://conda.org/",
+      "github_url": "https://github.com/conda/conda",
+      "license": "BSD-3-Clause",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "跨平台、跨语言包和环境管理器，可同时管理 Python、原生库及科学计算工具。",
+      "price_summary": "BSD-3-Clause Conda CLI 免费；Anaconda 商业仓库、发行版和服务条款独立，大型营利组织需核对付费资格。",
+      "free_tier_limits": "Conda 本体 BSD-3-Clause，不等同 Anaconda Distribution 或商业仓库服务。26.5 起原生支持多平台 conda-lock.yaml 与 pixi.lock；普通 explicit 规范通常仅适合同一平台，环境 YAML 未必锁定全部构建。Anaconda 平台条款：营利组织员工和承包商总数（含关联方）不超过 200 或符合个人非商用、特定学术/非营利例外时可免费；超过 200 且无例外需 Business Plan。官方说明 anaconda.org 用户上传渠道（含 conda-forge）不受该付费门槛，但仍受其使用条款及包许可证。使用 Conda 不必选择商业渠道。26.11.1 修复私有渠道离线缓存与 token URL 掩码等问题。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "工具本体免费，第三方软件、包仓库、计算、托管与商业服务独立。"
+        }
+      ],
+      "features": {
+        "install_packages": {
+          "value": "yes",
+          "note": "Conda 包及环境中可调用 pip。"
+        },
+        "project_manifest": {
+          "value": "yes",
+          "note": "environment.yml 与环境导入导出。"
+        },
+        "lockfile": {
+          "value": "yes",
+          "note": "26.5+ 原生 conda-lock.yaml/pixi.lock 与 explicit。"
+        },
+        "multi_platform_lock": {
+          "value": "yes",
+          "note": "26.5+ 多目标锁；普通 explicit 仅同平台。"
+        },
+        "environment": {
+          "value": "yes",
+          "note": "创建、激活、更新、复制和冻结命名环境。"
+        },
+        "python_install": {
+          "value": "yes",
+          "note": "将指定 Python 版本作为 Conda 包安装。"
+        },
+        "non_python": {
+          "value": "yes",
+          "note": "C/C++ 库及其他语言包；驱动仍与宿主环境有关。"
+        },
+        "app_tools": {
+          "value": "partial",
+          "note": "可建单独命名环境安装应用，不自动每 CLI 独立环境。"
+        },
+        "private_sources": {
+          "value": "yes",
+          "note": "自定义 Conda channels；各渠道授权独立。"
+        }
+      },
+      "sources": [
+        "https://github.com/conda/conda",
+        "https://github.com/conda/conda/releases/tag/26.11.1",
+        "https://github.com/conda/conda/blob/26.11.1/LICENSE",
+        "https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html",
+        "https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-channels.html",
+        "https://www.anaconda.com/legal",
+        "https://www.anaconda.com/legal/terms/terms-of-service",
+        "https://conda-forge.org/"
+      ],
+      "github_stars": null,
+      "latest_release": "26.11.1",
+      "latest_release_date": "2026-12-22 23:58",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "pixi",
+      "name": "Pixi",
+      "official_url": "https://pixi.prefix.dev/",
+      "github_url": "https://github.com/prefix-dev/pixi",
+      "license": "BSD-3-Clause",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "基于 Conda 生态的 Rust 多语言工作区管理器，同时管理 PyPI、Conda 包与运行任务。",
+      "price_summary": "工具本体免费开源，无订阅费用；第三方包及服务许可独立。",
+      "free_tier_limits": "pixi.toml 或 pyproject.toml 声明工作区，pixi.lock 可记录多个环境及平台，锁文件版本与 Pixi 工具版本需要兼容。0.87.0 修正 v7 锁文件不兼容问题；锁文件新版本不能保证旧 Pixi 可读。可声明宿主平台与 CUDA 等虚拟包要求，锁通过不代表硬件、驱动必然可用。独立 global 工具基于 Conda 包，第三方频道及 prefix.dev 托管服务另计。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "工具本体免费，第三方软件、包仓库、计算、托管与商业服务独立。"
+        }
+      ],
+      "features": {
+        "install_packages": {
+          "value": "yes",
+          "note": "Conda 及 PyPI 依赖联合管理。"
+        },
+        "project_manifest": {
+          "value": "yes",
+          "note": "pixi.toml 或 pyproject.toml。"
+        },
+        "lockfile": {
+          "value": "yes",
+          "note": "pixi.lock 跨环境、平台；锁格式版本有兼容边界。"
+        },
+        "multi_platform_lock": {
+          "value": "yes",
+          "note": "显式声明目标平台与虚拟包。"
+        },
+        "environment": {
+          "value": "yes",
+          "note": "工作区多个环境与 pixi install/run。"
+        },
+        "python_install": {
+          "value": "yes",
+          "note": "指定 Conda Python 依赖。"
+        },
+        "non_python": {
+          "value": "yes",
+          "note": "Conda 系统库和多语言包。"
+        },
+        "app_tools": {
+          "value": "yes",
+          "note": "pixi global 安装独立命令行工具。"
+        },
+        "private_sources": {
+          "value": "yes",
+          "note": "Conda channels 与 PyPI 索引。"
+        }
+      },
+      "sources": [
+        "https://github.com/prefix-dev/pixi",
+        "https://github.com/prefix-dev/pixi/releases/tag/v0.87.0",
+        "https://github.com/prefix-dev/pixi/blob/v0.87.0/LICENSE",
+        "https://pixi.prefix.dev/latest/",
+        "https://pixi.prefix.dev/latest/workspace/lock_file/",
+        "https://pixi.prefix.dev/latest/global_tools/introduction/"
+      ],
+      "github_stars": null,
+      "latest_release": "0.87.0",
+      "latest_release_date": "2026-12-15 00:28",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "pipx",
+      "name": "pipx",
+      "official_url": "https://pipx.pypa.io/stable/",
+      "github_url": "https://github.com/pypa/pipx",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "独立安装及临时运行 Python 命令行应用的工具，为每个应用创建独立环境。",
+      "price_summary": "工具本体免费开源，无订阅费用；第三方包及服务许可独立。",
+      "free_tier_limits": "pipx 不面向项目库依赖锁定，而是让 Python CLI 隔离安装、在 PATH 暴露命令。当前文档说明新环境可优先使用已安装 uv 0.9.17+，否则 pip+venv；已有环境保留后端，也可显式指定。--fetch-python 默认 never，显式策略可下载稳定预构建解释器。工具 manifest 记录应用配置，不等于完整项目锁。1.22.0 修复 URL fragment token/password 日志脱敏；虚拟环境不限制应用的文件或网络权限。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "工具本体免费，第三方软件、包仓库、计算、托管与商业服务独立。"
+        }
+      ],
+      "features": {
+        "install_packages": {
+          "value": "partial",
+          "note": "主要安装带可执行入口的应用；inject 可加入同环境包。"
+        },
+        "project_manifest": {
+          "value": "no",
+          "note": "工具 manifest 不是项目库依赖声明。"
+        },
+        "lockfile": {
+          "value": "partial",
+          "note": "应用版本 pin 和工具清单，非完整项目 lock。"
+        },
+        "multi_platform_lock": {
+          "value": "no",
+          "note": "不提供通用跨平台项目锁。"
+        },
+        "environment": {
+          "value": "yes",
+          "note": "每应用独立环境、临时运行及升级。"
+        },
+        "python_install": {
+          "value": "yes",
+          "note": "可显式启用 --fetch-python；默认 never。"
+        },
+        "non_python": {
+          "value": "no",
+          "note": "不管理通用系统包。"
+        },
+        "app_tools": {
+          "value": "yes",
+          "note": "pipx install/run、upgrade、uninstall。"
+        },
+        "private_sources": {
+          "value": "yes",
+          "note": "自定义索引及 URL/本地包；后端参数支持有差异。"
+        }
+      },
+      "sources": [
+        "https://github.com/pypa/pipx",
+        "https://github.com/pypa/pipx/releases/tag/1.22.0",
+        "https://github.com/pypa/pipx/blob/1.22.0/LICENSE",
+        "https://pipx.pypa.io/stable/",
+        "https://pipx.pypa.io/stable/how-to/use-uv-backend.html",
+        "https://pipx.pypa.io/stable/how-to/standalone-python.html",
+        "https://pipx.pypa.io/stable/how-to/tool-manifest.html"
+      ],
+      "github_stars": null,
+      "latest_release": "1.22.0",
+      "latest_release_date": "2026-12-19 23:47",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    }
+  ]
+}
