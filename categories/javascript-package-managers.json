@@ -1,0 +1,462 @@
+{
+  "category_slug": "javascript-package-managers",
+  "category_name_zh": "JavaScript 包管理器",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较 JavaScript/TypeScript 本地包管理器，不是 npm 托管套餐或运行时性能排名。锁定安装与缓存不能保证所有平台兼容；依赖审计会查询外部服务，安装脚本权限不等于运行时沙箱。",
+  "features": [
+    {
+      "key": "workspace",
+      "label": "Monorepo 工作区"
+    },
+    {
+      "key": "frozen_lock",
+      "label": "锁定安装与 CI"
+    },
+    {
+      "key": "offline_cache",
+      "label": "离线缓存安装"
+    },
+    {
+      "key": "isolated_layout",
+      "label": "非扁平依赖布局"
+    },
+    {
+      "key": "script_control",
+      "label": "依赖安装脚本控制"
+    },
+    {
+      "key": "security_audit",
+      "label": "依赖漏洞审计"
+    },
+    {
+      "key": "custom_registry",
+      "label": "自定义包仓库"
+    },
+    {
+      "key": "publish",
+      "label": "打包与发布"
+    },
+    {
+      "key": "runtime",
+      "label": "自带 JS/TS 运行时"
+    }
+  ],
+  "products": [
+    {
+      "id": "npm",
+      "name": "npm",
+      "official_url": "https://docs.npmjs.com/",
+      "github_url": "https://github.com/npm/cli",
+      "license": "Artistic-2.0",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Node.js 生态标准包管理 CLI，提供 package.json、依赖安装、工作区和发布。",
+      "price_summary": "开源客户端免费；第三方私有仓库与服务的授权和费用独立。",
+      "free_tier_limits": "npm 12.2.3 官方 npm registry dist-tags.latest，要求 Node ^22.22.2、^24.15.0 或 >=26.0.0；GitHub 最新 Release 可能为其他子包。npm ci 按锁文件安装，失败时不改锁文件，会清理现有 node_modules。12.x 默认阻止未批准的依赖脚本并告警，strict 模式报错；非 registry 的 git/remote 依赖默认不允许，需显式配置。npm audit 向配置的仓库发送依赖描述；公共仓库免费使用，私有包及组织套餐单独计费。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "客户端本体免费，第三方包、私有仓库、托管和服务费用另计。"
+        }
+      ],
+      "features": {
+        "workspace": {
+          "value": "yes",
+          "note": "package.json workspaces。"
+        },
+        "frozen_lock": {
+          "value": "yes",
+          "note": "package-lock.json；npm ci 校验声明与锁。"
+        },
+        "offline_cache": {
+          "value": "yes",
+          "note": "--offline 需要已有缓存；未命中会失败。"
+        },
+        "isolated_layout": {
+          "value": "partial",
+          "note": "默认 hoisted；可选 nested、shallow 与 linked 策略。"
+        },
+        "script_control": {
+          "value": "yes",
+          "note": "npm 12 未批准脚本默认阻止；strict 可报错。"
+        },
+        "security_audit": {
+          "value": "yes",
+          "note": "npm audit 查询外部仓库，非离线检查。"
+        },
+        "custom_registry": {
+          "value": "yes",
+          "note": ".npmrc、scope registry；认证凭据独立。"
+        },
+        "publish": {
+          "value": "yes",
+          "note": "npm pack/publish。"
+        },
+        "runtime": {
+          "value": "no",
+          "note": "依赖 Node.js。"
+        }
+      },
+      "sources": [
+        "https://github.com/npm/cli",
+        "https://github.com/npm/cli/releases/tag/v12.2.3",
+        "https://registry.npmjs.org/npm",
+        "https://docs.npmjs.com/policies/npm-license/",
+        "https://docs.npmjs.com/cli/npm-ci/",
+        "https://docs.npmjs.com/cli/audit.html/",
+        "https://docs.npmjs.com/misc/config/",
+        "https://docs.npmjs.com/cli/commands/npm-install-scripts/",
+        "https://docs.npmjs.com/about-npm/"
+      ],
+      "github_stars": 10324,
+      "latest_release": "12.2.3",
+      "latest_release_date": "2026-11-18 08:32",
+      "latest_release_date_note": "官方 npm registry 发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false,
+      "release_source": "catalog"
+    },
+    {
+      "id": "pnpm",
+      "name": "pnpm",
+      "official_url": "https://pnpm.io/",
+      "github_url": "https://github.com/pnpm/pnpm",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "通过内容寻址存储及链接布局复用依赖的包管理器，面向工作区和 Node.js 项目。",
+      "price_summary": "开源客户端免费；第三方私有仓库与服务的授权和费用独立。",
+      "free_tier_limits": "pnpm 12 原生可执行文件本身无需 Node；npx get-pnpm 安装器要求 Node 22.13+，npm 全局安装 pnpm 包需 Node 18+，无原生二进制的平台可使用 JS 版本 pnpm 11。pnpm-lock.yaml 记录工作区解析，CI 默认冻结锁；离线安装仍需存储中完整资源。12.31.0 新增 pnpm permissions check，CI 可拒绝待审批依赖权限，并从共享锁文件按 filter fetch。MIT 核心与 pnpr/ 的 PolyForm Shield 1.0.0 独立，不能把后者视为 MIT。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "客户端本体免费，第三方包、私有仓库、托管和服务费用另计。"
+        }
+      ],
+      "features": {
+        "workspace": {
+          "value": "yes",
+          "note": "pnpm-workspace.yaml、共享锁文件和 filter。"
+        },
+        "frozen_lock": {
+          "value": "yes",
+          "note": "--frozen-lockfile，CI 默认启用。"
+        },
+        "offline_cache": {
+          "value": "yes",
+          "note": "--offline；需要完整本地 store。"
+        },
+        "isolated_layout": {
+          "value": "yes",
+          "note": "默认依赖隔离布局与内容寻址存储，也可配置 linker。"
+        },
+        "script_control": {
+          "value": "yes",
+          "note": "依赖审批；12.31 permissions check。"
+        },
+        "security_audit": {
+          "value": "yes",
+          "note": "pnpm audit，查询仓库。"
+        },
+        "custom_registry": {
+          "value": "yes",
+          "note": "按 scope 自定义仓库配置。"
+        },
+        "publish": {
+          "value": "yes",
+          "note": "pnpm pack/publish，支持工作区。"
+        },
+        "runtime": {
+          "value": "no",
+          "note": "原生客户端不等于 JS/TS 运行时。"
+        }
+      },
+      "sources": [
+        "https://github.com/pnpm/pnpm",
+        "https://github.com/pnpm/pnpm/releases/tag/v12.31.0",
+        "https://pnpm.io/installation",
+        "https://pnpm.io/cli/install",
+        "https://pnpm.io/settings/dependency-resolution",
+        "https://pnpm.io/blog/releases/12.31.0",
+        "https://pnpm.io/cli/audit",
+        "https://pnpm.io/cli/publish"
+      ],
+      "github_stars": 37380,
+      "latest_release": "12.31.0",
+      "latest_release_date": "2026-12-25 09:17",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "yarn",
+      "name": "Yarn",
+      "official_url": "https://yarnpkg.com/",
+      "github_url": "https://github.com/yarnpkg/berry",
+      "license": "BSD-2-Clause",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "现代 Yarn Berry 包管理器，默认 Plug’n’Play，并可选择传统 node_modules 或 pnpm 风格布局。",
+      "price_summary": "开源客户端免费；第三方私有仓库与服务的授权和费用独立。",
+      "free_tier_limits": "以 Yarn 4.19.0 稳定版为比较对象，官网 Yarn 6 是预览而非当前稳定功能。PnP 默认用 .pnp.cjs，Zero-Installs 要提交项目缓存和加载器，原生插件仍可能需要构建。CI 默认 immutable；check-cache 会重新从外部仓库获取。4.14 起默认关闭依赖 postinstall，按 dependenciesMeta 显式批准；安全审计默认仅当前工作区直接依赖，需 -A/-R 扩大范围。稳定文档说明遥测含命令名（无参数）、计数、插件、IP 等，约七天批量发送，CI 不发送，可用 enableTelemetry 关闭。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "客户端本体免费，第三方包、私有仓库、托管和服务费用另计。"
+        }
+      ],
+      "features": {
+        "workspace": {
+          "value": "yes",
+          "note": "package.json workspaces、constraints。"
+        },
+        "frozen_lock": {
+          "value": "yes",
+          "note": "yarn.lock；yarn install --immutable。"
+        },
+        "offline_cache": {
+          "value": "yes",
+          "note": "项目缓存与 PnP loader；原生依赖或缓存缺失另处理。"
+        },
+        "isolated_layout": {
+          "value": "yes",
+          "note": "PnP 默认，node-modules/pnpm linker 可选。"
+        },
+        "script_control": {
+          "value": "yes",
+          "note": "4.14+ 依赖 postinstall 默认关闭。"
+        },
+        "security_audit": {
+          "value": "yes",
+          "note": "yarn npm audit；-A/-R 扩大范围。"
+        },
+        "custom_registry": {
+          "value": "yes",
+          "note": ".yarnrc.yml 配置 npmRegistryServer、npmScopes。"
+        },
+        "publish": {
+          "value": "yes",
+          "note": "yarn pack、yarn npm publish。"
+        },
+        "runtime": {
+          "value": "no",
+          "note": "Yarn 4 需要 Node；不把 Yarn 6 预览计作稳定。"
+        }
+      },
+      "sources": [
+        "https://github.com/yarnpkg/berry",
+        "https://github.com/yarnpkg/berry/releases/tag/%40yarnpkg/cli/4.19.0",
+        "https://github.com/yarnpkg/berry/blob/62edcb0e2f62c93b7b2ec2ef6a79edeaf2e06b3c/packages/docusaurus/docs/features/install-modes.mdx",
+        "https://github.com/yarnpkg/berry/blob/62edcb0e2f62c93b7b2ec2ef6a79edeaf2e06b3c/packages/docusaurus/docs/features/caching.mdx",
+        "https://github.com/yarnpkg/berry/blob/62edcb0e2f62c93b7b2ec2ef6a79edeaf2e06b3c/packages/plugin-essentials/sources/commands/install.ts",
+        "https://github.com/yarnpkg/berry/blob/62edcb0e2f62c93b7b2ec2ef6a79edeaf2e06b3c/packages/docusaurus/docs/features/security.mdx",
+        "https://github.com/yarnpkg/berry/blob/62edcb0e2f62c93b7b2ec2ef6a79edeaf2e06b3c/packages/docusaurus/docs/advanced/04-technical/telemetry.mdx"
+      ],
+      "github_stars": 8186,
+      "latest_release": "4.19.0",
+      "latest_release_date": "2026-11-22 01:35",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false,
+      "release_source": "catalog"
+    },
+    {
+      "id": "bun",
+      "name": "Bun",
+      "official_url": "https://bun.com/package-manager",
+      "github_url": "https://github.com/oven-sh/bun",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Bun 工具链内的 npm 兼容包管理器，也可单独用于 Node.js 项目。GitHub 星标属于整个 Bun 工具链。",
+      "price_summary": "开源客户端免费；第三方私有仓库与服务的授权和费用独立。",
+      "free_tier_limits": "bun.lock 为文本锁文件；bun ci 以 frozen-lockfile 安装。导入旧锁文件只有允许写入时才保存迁移结果。离线安装要求目标平台相关包缓存已填充，原生及可选依赖仍受条件限制。依赖安装脚本仅在可信默认名单或 trustedDependencies 显式批准后运行，非 registry 包需明确授权，批准不自动传递到间接依赖。1.5.0 增加 fetch/cache pack 和冻结版本范围检查。bun audit 会发送锁文件解析的包列表至 npm advisory endpoint。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "客户端本体免费，第三方包、私有仓库、托管和服务费用另计。"
+        }
+      ],
+      "features": {
+        "workspace": {
+          "value": "yes",
+          "note": "package.json workspaces、filter。"
+        },
+        "frozen_lock": {
+          "value": "yes",
+          "note": "bun.lock；bun ci/--frozen-lockfile。"
+        },
+        "offline_cache": {
+          "value": "yes",
+          "note": "预填充目标平台缓存；不是任意平台通用。"
+        },
+        "isolated_layout": {
+          "value": "yes",
+          "note": "支持 hoisted 和 isolated linker。"
+        },
+        "script_control": {
+          "value": "yes",
+          "note": "trustedDependencies 与默认名单，非 registry 包显式批准。"
+        },
+        "security_audit": {
+          "value": "yes",
+          "note": "bun audit 查询 npm advisory endpoint。"
+        },
+        "custom_registry": {
+          "value": "yes",
+          "note": "bunfig.toml、.npmrc 和 scope。"
+        },
+        "publish": {
+          "value": "yes",
+          "note": "bun pm pack、bun publish。"
+        },
+        "runtime": {
+          "value": "yes",
+          "note": "Bun 运行时；不保证所有 Node API/原生模块兼容。"
+        }
+      },
+      "sources": [
+        "https://github.com/oven-sh/bun",
+        "https://github.com/oven-sh/bun/releases/tag/bun-v1.5.0",
+        "https://bun.com/docs/pm/lockfile",
+        "https://bun.com/docs/pm/global-cache",
+        "https://bun.com/docs/pm/workspaces",
+        "https://bun.com/docs/pm/cli/install",
+        "https://bun.com/docs/pm/lifecycle",
+        "https://bun.com/docs/pm/cli/audit",
+        "https://bun.com/docs/pm/cli/publish",
+        "https://bun.com/blog/release-notes/bun-v1.5.0"
+      ],
+      "github_stars": 97573,
+      "latest_release": "1.5.0",
+      "latest_release_date": "2026-12-19 06:02",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "deno",
+      "name": "Deno",
+      "official_url": "https://docs.deno.com/runtime/packages/",
+      "github_url": "https://github.com/denoland/deno",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Deno 运行时自带 npm 与 JSR 包管理，可使用 deno.json 或兼容 package.json。GitHub 星标属于整个运行时。",
+      "price_summary": "开源客户端免费；第三方私有仓库与服务的授权和费用独立。",
+      "free_tier_limits": "deno.lock 及 deno ci --prod 提供冻结生产依赖安装，会移除原 node_modules；按项目配置使用全局缓存或 node_modules。--cached-only 仅使用本地可用模块，不代表任意缓存均完整。npm 安装脚本默认禁用，必须在 node_modules 模式下按包批准。运行时权限模型与安装脚本是不同边界，不保证全部 Node 框架及原生插件兼容。deno audit 查询漏洞数据库，2.9.10 含缓存及锁键修复；JSR 发布使用 deno publish，npm 可用 deno pack 生成 tarball 后独立上传。Deno Deploy 是单独托管服务。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "客户端本体免费，第三方包、私有仓库、托管和服务费用另计。"
+        }
+      ],
+      "features": {
+        "workspace": {
+          "value": "yes",
+          "note": "deno.json workspace 与 package.json 兼容。"
+        },
+        "frozen_lock": {
+          "value": "yes",
+          "note": "deno.lock、deno ci、frozen。"
+        },
+        "offline_cache": {
+          "value": "yes",
+          "note": "--cached-only、vendor 与全局缓存。"
+        },
+        "isolated_layout": {
+          "value": "yes",
+          "note": "全局缓存或 node_modules 模式。"
+        },
+        "script_control": {
+          "value": "yes",
+          "note": "默认禁用 npm 脚本；node_modules 中按依赖批准。"
+        },
+        "security_audit": {
+          "value": "yes",
+          "note": "deno audit 查询漏洞数据库。"
+        },
+        "custom_registry": {
+          "value": "yes",
+          "note": "npm 自定义 registry 与 JSR。"
+        },
+        "publish": {
+          "value": "yes",
+          "note": "deno publish 发布 JSR；deno pack 生成 npm tarball。"
+        },
+        "runtime": {
+          "value": "yes",
+          "note": "Deno 运行时；运行时权限独立。"
+        }
+      },
+      "sources": [
+        "https://github.com/denoland/deno",
+        "https://github.com/denoland/deno/releases/tag/v2.9.10",
+        "https://docs.deno.com/runtime/packages/",
+        "https://docs.deno.com/runtime/reference/cli/install/",
+        "https://docs.deno.com/runtime/reference/cli/audit/",
+        "https://docs.deno.com/runtime/fundamentals/workspaces/",
+        "https://docs.deno.com/runtime/reference/deno_json/",
+        "https://docs.deno.com/runtime/packages/publishing/",
+        "https://docs.deno.com/examples/npm_lifecycle_scripts_tutorial/"
+      ],
+      "github_stars": 109104,
+      "latest_release": "2.9.10",
+      "latest_release_date": "2026-12-22 23:00",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    }
+  ]
+}
