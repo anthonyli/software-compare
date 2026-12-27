@@ -1,0 +1,711 @@
+{
+  "category_slug": "http-web-servers",
+  "category_name_zh": "HTTP Web 服务器与反向代理",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "区分静态源站、HTTP 反向代理与通用 TCP 代理；HTTP/3、证书管理和健康检查可能依构建、模块、平台及商业版本而异。免费软件不包含服务器、流量、域名和商业支持费用。代理不是自动安全边界：谨慎暴露管理接口、可信转发头、后端 TLS、动态发现权限与缓存中的私有数据；不要把开发示例的公开管理端口直接用于生产。",
+  "features": [
+    {
+      "key": "static_origin",
+      "label": "静态文件源站"
+    },
+    {
+      "key": "http_proxy",
+      "label": "HTTP 反向代理"
+    },
+    {
+      "key": "tcp_proxy",
+      "label": "通用 TCP 代理"
+    },
+    {
+      "key": "http3",
+      "label": "HTTP/3 / QUIC"
+    },
+    {
+      "key": "acme",
+      "label": "自动证书签发与续期"
+    },
+    {
+      "key": "loadbalancing",
+      "label": "负载均衡"
+    },
+    {
+      "key": "active_health",
+      "label": "主动健康检查"
+    },
+    {
+      "key": "response_cache",
+      "label": "HTTP 响应缓存"
+    },
+    {
+      "key": "dynamic_discovery",
+      "label": "动态服务发现"
+    },
+    {
+      "key": "web_admin",
+      "label": "Web 管理或状态界面"
+    }
+  ],
+  "products": [
+    {
+      "id": "nginx-oss",
+      "name": "NGINX Open Source",
+      "official_url": "https://nginx.org/",
+      "github_url": "https://github.com/nginx/nginx",
+      "license": "BSD-2-Clause",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows（Beta）",
+        "FreeBSD"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "通用 HTTP 静态源站、反向代理、缓存与 TCP/UDP 代理。",
+      "price_summary": "BSD-2-Clause 开源 NGINX 免费；NGINX Plus 与 F5 商业支持另计。",
+      "free_tier_limits": "2026-12-09 发布稳定 1.30.9 和 mainline 1.31.11，均含安全修复。HTTP/3 模块仍标为实验且不默认编译；需支持 QUIC 的构建与 UDP。ACME 是独立 Rust 动态模块，可给 OSS 使用。开源版内置被动健康检查，周期性主动检查模块属于商业订阅；不要把 Plus 特性全部算入 OSS。Windows 官方仍标为 beta，多个工作进程仅一个实际工作，按控制台程序而非服务运行。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费；服务器、域名、流量及支持服务独立。"
+        },
+        {
+          "plan": "商业版本",
+          "price": "定制报价",
+          "currency": null,
+          "period": null,
+          "note": "NGINX Plus 与支持服务按商业合同；不同于 OSS。"
+        }
+      ],
+      "features": {
+        "static_origin": {
+          "value": "yes",
+          "note": "内置静态、index 和目录文件服务。"
+        },
+        "http_proxy": {
+          "value": "yes",
+          "note": "HTTP/HTTPS 后端代理及 FastCGI 等。"
+        },
+        "tcp_proxy": {
+          "value": "yes",
+          "note": "stream 模块支持 TCP/UDP。"
+        },
+        "http3": {
+          "value": "partial",
+          "note": "实验 ngx_http_v3_module，非默认编译。"
+        },
+        "acme": {
+          "value": "partial",
+          "note": "独立 nginx-module-acme；证书挑战需配置。"
+        },
+        "loadbalancing": {
+          "value": "yes",
+          "note": "加权轮询、最少连接等。"
+        },
+        "active_health": {
+          "value": "no",
+          "note": "OSS 被动检查；主动周期检查是 Plus。"
+        },
+        "response_cache": {
+          "value": "yes",
+          "note": "proxy_cache 等模块。"
+        },
+        "dynamic_discovery": {
+          "value": "partial",
+          "note": "DNS 解析与可配置 upstream；非默认容器编排发现。"
+        },
+        "web_admin": {
+          "value": "partial",
+          "note": "stub_status 状态数据；完整图形管理非 OSS 核心。"
+        }
+      },
+      "sources": [
+        "https://nginx.org/en/",
+        "https://nginx.org/en/download.html",
+        "https://nginx.org/en/security_advisories.html",
+        "https://nginx.org/en/docs/http/ngx_http_v3_module.html",
+        "https://nginx.org/en/docs/http/ngx_http_acme_module.html",
+        "https://nginx.org/en/docs/http/load_balancing.html",
+        "https://nginx.org/en/docs/http/ngx_http_upstream_hc_module.html",
+        "https://nginx.org/en/docs/windows.html",
+        "https://www.f5.com/go/faq/nginx-faq",
+        "https://github.com/nginx/nginx"
+      ],
+      "github_stars": null,
+      "latest_release": "1.30.9",
+      "latest_release_date": "2026-12-09",
+      "latest_release_date_note": "官方公告日期 2026-12-09（稳定及 mainline），具体时间未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "caddy",
+      "name": "Caddy",
+      "official_url": "https://caddyserver.com/",
+      "github_url": "https://github.com/caddyserver/caddy",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "FreeBSD"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Go Web 服务器，默认自动 HTTPS，支持静态文件、HTTP 代理和可选模块。",
+      "price_summary": "Apache-2.0 核心免费；服务器、CA、第三方插件及商业支持另计。",
+      "free_tier_limits": "v2.11.9 修复 FastCGI 与 TLS 客户端认证配置相关问题。合格站点名称可自动申请和续期证书；公网证书依赖 CA 验证、DNS/端口及限额，本地私有 CA 需要客户端信任。默认支持 HTTP/3，需 UDP。HTTP 代理支持主动健康检查，但不适用于动态 upstream；通用四层代理需非标准模块。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费；服务器、域名、流量及支持服务独立。"
+        }
+      ],
+      "features": {
+        "static_origin": {
+          "value": "yes",
+          "note": "file_server 静态文件。"
+        },
+        "http_proxy": {
+          "value": "yes",
+          "note": "reverse_proxy 内置 HTTP 代理。"
+        },
+        "tcp_proxy": {
+          "value": "partial",
+          "note": "非标准 caddy-l4 模块。"
+        },
+        "http3": {
+          "value": "yes",
+          "note": "默认协议包含 HTTP/3，需支持 UDP。"
+        },
+        "acme": {
+          "value": "yes",
+          "note": "原生自动 HTTPS 与 ACME。"
+        },
+        "loadbalancing": {
+          "value": "yes",
+          "note": "静态与动态 upstream、多种选择策略。"
+        },
+        "active_health": {
+          "value": "yes",
+          "note": "静态 upstream 支持主动和被动检查。"
+        },
+        "response_cache": {
+          "value": "partial",
+          "note": "响应缓存需要独立模块，非标准核心功能。"
+        },
+        "dynamic_discovery": {
+          "value": "partial",
+          "note": "内置 DNS 动态 upstream；编排集成依模块。"
+        },
+        "web_admin": {
+          "value": "partial",
+          "note": "管理 API 与配置文件；非内置管理网页。"
+        }
+      },
+      "sources": [
+        "https://caddyserver.com/features",
+        "https://caddyserver.com/docs/automatic-https",
+        "https://caddyserver.com/docs/caddyfile/directives/reverse_proxy",
+        "https://caddyserver.com/docs/json/apps/http/servers/protocols/",
+        "https://caddyserver.com/docs/modules/layer4.handlers.proxy",
+        "https://caddyserver.com/docs/json/apps/http/servers/routes/handle/cache",
+        "https://github.com/caddyserver/caddy",
+        "https://github.com/caddyserver/caddy/blob/master/LICENSE",
+        "https://github.com/caddyserver/caddy/releases/tag/v2.11.9"
+      ],
+      "github_stars": null,
+      "latest_release": "v2.11.9",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方发行页显示 11 月 5 日，具体年份和时区未确认。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "apache-httpd",
+      "name": "Apache HTTP Server",
+      "official_url": "https://httpd.apache.org/",
+      "github_url": "https://github.com/apache/httpd",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "Unix"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "经典模块化 Web 服务器，支持虚拟主机、静态内容、反向代理及可配置认证。",
+      "price_summary": "Apache-2.0 软件免费；托管、证书商业服务和外部模块另计。",
+      "free_tier_limits": "稳定 2.4.72 发布于 2026-12-09；2.2 已停止安全更新。模块随构建和发行包不同，例如 HTTP/2、mod_ssl、mod_proxy、mod_md。mod_md 可管理 ACME 证书，DNS 验证需配置外部命令，更新证书与重启按模块文档。不要把开发分支 2.5 的文档功能算入 2.4 稳定版。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费；服务器、域名、流量及支持服务独立。"
+        }
+      ],
+      "features": {
+        "static_origin": {
+          "value": "yes",
+          "note": "原生静态文件与虚拟主机。"
+        },
+        "http_proxy": {
+          "value": "yes",
+          "note": "mod_proxy_http 等模块。"
+        },
+        "tcp_proxy": {
+          "value": "unknown",
+          "note": "未核实通用 TCP 转发；HTTP CONNECT 不是等价能力。"
+        },
+        "http3": {
+          "value": "unknown",
+          "note": "2.4 文档确认 HTTP/2，未核实稳定版 HTTP/3。"
+        },
+        "acme": {
+          "value": "partial",
+          "note": "mod_md 模块和挑战配置。"
+        },
+        "loadbalancing": {
+          "value": "yes",
+          "note": "mod_proxy_balancer。"
+        },
+        "active_health": {
+          "value": "yes",
+          "note": "mod_proxy_hcheck 动态健康检查。"
+        },
+        "response_cache": {
+          "value": "yes",
+          "note": "mod_cache 和相应缓存后端。"
+        },
+        "dynamic_discovery": {
+          "value": "unknown",
+          "note": "未核实核心编排服务发现。"
+        },
+        "web_admin": {
+          "value": "partial",
+          "note": "mod_status 与 balancer-manager；并非完整管理平台。"
+        }
+      },
+      "sources": [
+        "https://httpd.apache.org/",
+        "https://httpd.apache.org/docs/2.4/",
+        "https://httpd.apache.org/docs/current/en/new_features_2_4.html",
+        "https://httpd.apache.org/docs/2.4/mod/mod_md.html",
+        "https://httpd.apache.org/docs/2.4/mod/mod_proxy_hcheck.html",
+        "https://httpd.apache.org/docs/2.4/mod/mod_proxy_balancer.html",
+        "https://github.com/apache/httpd",
+        "https://www.apache.org/licenses/LICENSE-2.0"
+      ],
+      "github_stars": null,
+      "latest_release": "2.4.72",
+      "latest_release_date": "2026-12-09",
+      "latest_release_date_note": "官网公告日期 2026-12-09，具体时间未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "haproxy",
+      "name": "HAProxy",
+      "official_url": "https://www.haproxy.org/",
+      "github_url": "https://github.com/haproxy/haproxy",
+      "license": "GPL-2.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "FreeBSD",
+        "Unix"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "高可用 TCP/HTTP 反向代理与负载均衡器，支持健康检查、ACL 和运行统计。",
+      "price_summary": "GPL-2.0-or-later 核心免费，头文件 LGPL 2.1；Enterprise 商业功能和支持独立。",
+      "free_tier_limits": "官网稳定 3.5.2 与 LTS 3.4.11 均于 2026-12-23 更新；分别支持至 2028-Q1 和 2031-Q2。3.6 为开发分支。HTTP/3 依 QUIC 与 TLS 构建；新版可配置原生 ACME，官方教程说明不适合 active-active 双 LB 签发，证书持久化从 3.3 可用 Data Plane API 监听更新。采用受支持的分支。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费；服务器、域名、流量及支持服务独立。"
+        },
+        {
+          "plan": "商业版本",
+          "price": "定制报价",
+          "currency": null,
+          "period": null,
+          "note": "Enterprise 及支持按商业合同，免费核心不含。"
+        }
+      ],
+      "features": {
+        "static_origin": {
+          "value": "no",
+          "note": "为 TCP/HTTP 代理设计，不是通用目录静态源站。"
+        },
+        "http_proxy": {
+          "value": "yes",
+          "note": "HTTP 代理和 TLS 终止。"
+        },
+        "tcp_proxy": {
+          "value": "yes",
+          "note": "TCP 模式。"
+        },
+        "http3": {
+          "value": "yes",
+          "note": "支持 QUIC/HTTP/3，依编译及 TLS 库。"
+        },
+        "acme": {
+          "value": "partial",
+          "note": "新版配置 ACME 与相关持久化；单 LB 限制。"
+        },
+        "loadbalancing": {
+          "value": "yes",
+          "note": "多种 LB 策略与运行控制。"
+        },
+        "active_health": {
+          "value": "yes",
+          "note": "内置主动健康检查。"
+        },
+        "response_cache": {
+          "value": "yes",
+          "note": "内置 HTTP 响应缓存功能，需显式配置。"
+        },
+        "dynamic_discovery": {
+          "value": "partial",
+          "note": "DNS resolvers/server-template；集群编排集成另计。"
+        },
+        "web_admin": {
+          "value": "partial",
+          "note": "内置统计页面，完整企业管理平台独立。"
+        }
+      },
+      "sources": [
+        "https://www.haproxy.org/",
+        "https://docs.haproxy.org/3.5/configuration.html",
+        "https://www.haproxy.com/documentation/haproxy-configuration-tutorials/security/ssl-tls/acme/",
+        "https://github.com/haproxy/haproxy",
+        "https://github.com/haproxy/haproxy/blob/master/LICENSE",
+        "https://github.com/haproxy/haproxy/blob/master/README.md",
+        "https://www.haproxy.com/products/haproxy-enterprise"
+      ],
+      "github_stars": null,
+      "latest_release": "3.5.2",
+      "latest_release_date": "2026-12-23",
+      "latest_release_date_note": "官网版本表日期 2026-12-23，具体时间未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "traefik-proxy",
+      "name": "Traefik Proxy",
+      "official_url": "https://doc.traefik.io/traefik/",
+      "github_url": "https://github.com/traefik/traefik",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Docker / Kubernetes"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向容器和服务编排的动态应用反向代理，支持 HTTP、TCP、UDP 路由与自动发现。",
+      "price_summary": "MIT Traefik Proxy 免费；Traefik Hub、Enterprise 以及商业 API 管理功能独立。",
+      "free_tier_limits": "v3.8.3 修复三项安全公告。Docker、Kubernetes、文件等 Provider 动态加载规则；HTTP/3 与 ACME resolver 需配置。公开 api.insecure 仅为开发示例，Docker socket 具高权限，生产应限制访问，避免未授权跨命名空间路由。Hub 文档不等于 OSS 实现。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费；服务器、域名、流量及支持服务独立。"
+        },
+        {
+          "plan": "商业版本",
+          "price": "定制报价",
+          "currency": null,
+          "period": null,
+          "note": "Hub、Enterprise 为独立商业产品；不计入 Proxy 免费核心。"
+        }
+      ],
+      "features": {
+        "static_origin": {
+          "value": "no",
+          "note": "路由到后端服务，不是目录静态源站。"
+        },
+        "http_proxy": {
+          "value": "yes",
+          "note": "HTTP 路由与中间件。"
+        },
+        "tcp_proxy": {
+          "value": "yes",
+          "note": "TCP 和 UDP routers。"
+        },
+        "http3": {
+          "value": "yes",
+          "note": "entryPoint 配置 HTTP/3，需 UDP。"
+        },
+        "acme": {
+          "value": "yes",
+          "note": "ACME certificate resolver，需配置挑战。"
+        },
+        "loadbalancing": {
+          "value": "yes",
+          "note": "多后端服务与负载均衡策略。"
+        },
+        "active_health": {
+          "value": "yes",
+          "note": "HTTP service healthCheck，Provider 支持范围不同。"
+        },
+        "response_cache": {
+          "value": "unknown",
+          "note": "未确认 OSS 内置响应缓存；不计 Hub 功能。"
+        },
+        "dynamic_discovery": {
+          "value": "yes",
+          "note": "Docker、Kubernetes、文件、服务注册表 Provider。"
+        },
+        "web_admin": {
+          "value": "partial",
+          "note": "内置状态 Dashboard；保护访问，不是完整商业管理平台。"
+        }
+      },
+      "sources": [
+        "https://doc.traefik.io/traefik/",
+        "https://doc.traefik.io/traefik/reference/install-configuration/entrypoints/",
+        "https://doc.traefik.io/traefik/reference/install-configuration/providers/docker/",
+        "https://doc.traefik.io/traefik/setup/docker/",
+        "https://doc.traefik.io/traefik/reference/routing-configuration/http/load-balancing/service/",
+        "https://github.com/traefik/traefik",
+        "https://github.com/traefik/traefik/blob/master/LICENSE.md",
+        "https://github.com/traefik/traefik/releases/tag/v3.8.3",
+        "https://traefik.io/pricing"
+      ],
+      "github_stars": null,
+      "latest_release": "v3.8.3",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方发行页显示 12 月 17 日，具体年份和时区未确认。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "lighttpd",
+      "name": "lighttpd",
+      "official_url": "https://www.lighttpd.net/",
+      "github_url": "https://github.com/lighttpd/lighttpd1.4",
+      "license": "BSD-3-Clause",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "BSD",
+        "Unix"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "轻量事件驱动 Web 服务器，支持静态文件、CGI/FastCGI、TLS 和简单反向代理。",
+      "price_summary": "BSD-3-Clause 软件免费；托管与外部 PHP 等环境另计。",
+      "free_tier_limits": "稳定 1.4.85 官方发布时间 2026-07-08，2.0 实验项目已放弃生产发行。源代码主仓库位于 lighttpd.net，GitHub 是官方协作镜像。1.4.59 起默认 HTTP/2，TLS 依构建；mod_proxy 当前文档明确不支持后端 SSL/TLS，不能把客户端 HTTPS 当端到端加密。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费；服务器、域名、流量及支持服务独立。"
+        }
+      ],
+      "features": {
+        "static_origin": {
+          "value": "yes",
+          "note": "静态文件、目录列表及重写。"
+        },
+        "http_proxy": {
+          "value": "yes",
+          "note": "mod_proxy HTTP 后端，不支持后端 TLS。"
+        },
+        "tcp_proxy": {
+          "value": "unknown",
+          "note": "未核实通用 TCP 代理。"
+        },
+        "http3": {
+          "value": "unknown",
+          "note": "HTTP/2 已确认，HTTP/3 未核实。"
+        },
+        "acme": {
+          "value": "partial",
+          "note": "可配置外部 ACME 客户端与证书，未核实核心自动签发。"
+        },
+        "loadbalancing": {
+          "value": "yes",
+          "note": "mod_proxy 支持多后端被动负载均衡。"
+        },
+        "active_health": {
+          "value": "unknown",
+          "note": "未核实主动周期性检查。"
+        },
+        "response_cache": {
+          "value": "unknown",
+          "note": "未核实通用 HTTP 响应缓存模块。"
+        },
+        "dynamic_discovery": {
+          "value": "unknown",
+          "note": "未核实自动编排服务发现。"
+        },
+        "web_admin": {
+          "value": "partial",
+          "note": "状态模块，非完整 Web 管理。"
+        }
+      },
+      "sources": [
+        "https://www.lighttpd.net/",
+        "https://www.lighttpd.net/2026/07/08/1.4.85/",
+        "https://download.lighttpd.net/lighttpd/",
+        "https://redmine.lighttpd.net/projects/lighttpd/wiki/",
+        "https://redmine.lighttpd.net/projects/lighttpd/wiki/mod_proxy",
+        "https://redmine.lighttpd.net/projects/lighttpd/wiki/FrequentlyAskedQuestions",
+        "https://git.lighttpd.net/lighttpd/lighttpd1.4",
+        "https://github.com/lighttpd/lighttpd1.4",
+        "https://github.com/lighttpd/lighttpd1.4/blob/master/COPYING"
+      ],
+      "github_stars": null,
+      "latest_release": "1.4.85",
+      "latest_release_date": "2026-07-08",
+      "latest_release_date_note": "官方公告日期 2026-07-08，具体时间未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "openlitespeed",
+      "name": "OpenLiteSpeed",
+      "official_url": "https://openlitespeed.org/",
+      "github_url": "https://github.com/litespeedtech/openlitespeed",
+      "license": "GPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Docker"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "事件驱动开源 Web 服务器，带 WebAdmin、PHP LSAPI 和页面缓存。",
+      "price_summary": "GPLv3 OpenLiteSpeed 免费；独立 LiteSpeed Enterprise 有 Free Starter（1 域名、1 个工作进程、内存低于 2 GB），Site Owner 月付 US$10 或全年 US$110；OEM 许可另计。",
+      "free_tier_limits": "v1.9.6 含工作进程权限隔离、文件操作安全强化、ACME 改进与 lsquic 4.12.1；当前发行确有 HTTP/3 相关支持，旧 FAQ 的 QUIC 描述不代表新版。支持 Apache 风格重写规则并非所有 Apache 模块及 .htaccess 行为相同。缓存、PHP 运行时与外部控制面板成本分别评估。1.9.4 起 WebAdmin 默认关闭；如启用必须限制访问。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费；服务器、域名、流量及支持服务独立。"
+        },
+        {
+          "plan": "LiteSpeed Enterprise 免费 Starter",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "独立商业版免费许可：1 域名、1 个工作进程、内存低于 2 GB；非 OLS 上限。"
+        },
+        {
+          "plan": "LiteSpeed Enterprise Site Owner（月付）",
+          "price": "10",
+          "currency": "USD",
+          "period": "month",
+          "note": "5 域名、1 个工作进程、内存低于 8 GB；按月付费。"
+        },
+        {
+          "plan": "LiteSpeed Enterprise Site Owner（年付）",
+          "price": "110",
+          "currency": "USD",
+          "period": "year",
+          "note": "同 Site Owner，全年总价 US$110。"
+        },
+        {
+          "plan": "专有 OEM 许可",
+          "price": "定制报价",
+          "currency": null,
+          "period": null,
+          "note": "专有产品需核对 OEM 授权，不代表 GPLv3 核心商用限制。"
+        }
+      ],
+      "features": {
+        "static_origin": {
+          "value": "yes",
+          "note": "虚拟主机与静态文件。"
+        },
+        "http_proxy": {
+          "value": "yes",
+          "note": "配置外部 HTTP 应用作为反向代理。"
+        },
+        "tcp_proxy": {
+          "value": "unknown",
+          "note": "未核实通用 TCP 代理。"
+        },
+        "http3": {
+          "value": "yes",
+          "note": "当前版本 HTTP/3/QUIC，需 TLS 和 UDP 配置。"
+        },
+        "acme": {
+          "value": "yes",
+          "note": "内置 ACME 自动申请与更新，需配置。"
+        },
+        "loadbalancing": {
+          "value": "yes",
+          "note": "外部应用负载均衡器。"
+        },
+        "active_health": {
+          "value": "unknown",
+          "note": "未核实主动健康检查范围。"
+        },
+        "response_cache": {
+          "value": "yes",
+          "note": "内置全页缓存模块；具体应用需配置。"
+        },
+        "dynamic_discovery": {
+          "value": "unknown",
+          "note": "未核实原生动态编排服务发现。"
+        },
+        "web_admin": {
+          "value": "yes",
+          "note": "内置 WebAdmin 图形界面，1.9.4 起默认关闭。"
+        }
+      },
+      "sources": [
+        "https://openlitespeed.org/",
+        "https://docs.openlitespeed.org/config/reverseproxy/",
+        "https://docs.openlitespeed.org/config/advanced/loadbalance/",
+        "https://docs.openlitespeed.org/security/ssl/",
+        "https://docs.openlitespeed.org/config/",
+        "https://github.com/litespeedtech/openlitespeed",
+        "https://github.com/litespeedtech/openlitespeed/releases/tag/v1.9.6",
+        "https://openlitespeed.org/release-log/version-1-9-x/",
+        "https://litespeedtech.com/products/litespeed-web-server/lsws-pricing",
+        "https://docs.litespeedtech.com/licenses/products/lsws/"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.9.6",
+      "latest_release_date": "2026-12-11",
+      "latest_release_date_note": "官网变更日志日期 2026-12-11，具体时间未核实；GitHub 标签发布时间可能不同。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    }
+  ]
+}
