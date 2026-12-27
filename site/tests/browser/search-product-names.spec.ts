@@ -24,6 +24,7 @@ test('product search finds familiar short names and separator variants', async (
     ] as const) {
       await input.fill(query);
       await expect(results.locator(`a[href="${href}"]`)).toBeVisible();
+      if (query.includes('Tailscale')) await expect(results.locator('a[href="/p/private-overlay-networks/tailscale/"]')).toBeVisible();
     }
     for (const [query, id] of [['WinDirStat 有收录嘛？', 'windirstat'], ['Is ncdu listed?', 'ncdu']]) {
       await input.fill(query);
