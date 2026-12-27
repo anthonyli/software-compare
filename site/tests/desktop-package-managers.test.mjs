@@ -1,0 +1,16 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const read=p=>fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'),json=p=>JSON.parse(read(p)),cat=json('categories/desktop-package-managers.json'),en=json('site/src/i18n/desktop-package-managers-en.json'),logo=json('site/src/lib/product-logo-sources.json');
+test('desktop package managers distinguish application costs, privilege, manifests and rollback limits',()=>{
+ const [b,m,n,w,s,c]=cat.products;
+ assert.deepEqual(cat.products.map(x=>x.id),['homebrew','macports','nix-package-manager','winget','scoop','chocolatey']);
+ assert.equal(b.license,'BSD-2-Clause');assert.match(b.free_tier_limits,/Intel 为 Tier 3/);assert.match(b.free_tier_limits,/Brewfile 不提供完整版本锁文件/);assert.equal(b.features.version_pin.value,'partial');
+ assert.equal(m.latest_release,'2.12.7');assert.equal(m.features.rollback.value,'yes');assert.match(m.free_tier_limits,/inactive/);
+ assert.equal(n.license,'LGPL-2.1-or-later');assert.match(n.free_tier_limits,/不等同 NixOS/);assert.match(n.free_tier_limits,/垃圾回收/);
+ assert.equal(w.features.user_scope.value,'partial');assert.match(w.free_tier_limits,/telemetry\.disable/);
+ assert.equal(s.license,'MIT OR Unlicense');assert.match(s.free_tier_limits,/不是|不要把 portable 目录当作/);
+ assert.equal(c.prices.find(p=>p.plan.includes('个人 Pro')).price,'96');assert.equal(c.prices.find(p=>p.plan.includes('Business')).price,'1800');assert.match(c.free_tier_limits,/不得用于组织/);assert.equal(c.pricing_model,'免费增值');
+ for(const p of cat.products){assert.equal(p.open_source,true);assert.equal(logo[p.id],undefined);assert.deepEqual(Object.keys(p.features),cat.features.map(x=>x.key));for(const k of [p.summary,p.price_summary,p.free_tier_limits,p.latest_release_date_note,...p.prices.map(y=>y.note),...Object.values(p.features).map(y=>y.note)].filter(Boolean)){assert.equal(typeof en[k],'string',k);assert.doesNotMatch(en[k],/[\u4e00-\u9fff]/,k)}}
+ assert.match(read('site/src/config.ts'),/"cli-task-runners", "desktop-package-managers", "cli-frameworks"/);assert.match(read('site/src/pages/c/[slug].astro'),/data-desktop-package-managers-notes/);
+});
