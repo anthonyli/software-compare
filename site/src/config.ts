@@ -22,7 +22,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "office",
     name: "办公效率",
-    slugs: ["word-processors", "spreadsheets", "personal-budget-tools", "business-intelligence", "csv-table-tools", "presentation-tools", "collaborative-whiteboards", "mind-mapping-tools", "note-taking", "time-tracking-tools", "task-management-tools", "self-hosted-project-management", "calendar-management-tools", "appointment-scheduling-tools", "crm-tools", "email-clients", "screenshot-tools", "quick-translation-ocr", "pdf-tools", "ebook-readers", "self-hosted-book-libraries", "document-archive-management", "launchers", "clipboard-managers", "input-source-switchers", "chinese-input-methods", "rss-readers", "menu-bar-calendars", "form-builders"],
+    slugs: ["word-processors", "spreadsheets", "personal-budget-tools", "business-intelligence", "csv-table-tools", "presentation-tools", "collaborative-whiteboards", "mind-mapping-tools", "note-taking", "time-tracking-tools", "task-management-tools", "self-hosted-project-management", "cloud-team-project-management", "calendar-management-tools", "appointment-scheduling-tools", "crm-tools", "email-clients", "screenshot-tools", "quick-translation-ocr", "pdf-tools", "ebook-readers", "self-hosted-book-libraries", "document-archive-management", "launchers", "clipboard-managers", "input-source-switchers", "chinese-input-methods", "rss-readers", "menu-bar-calendars", "form-builders"],
   },
   {
     id: "media",
@@ -82,6 +82,7 @@ export const categoryMonograms: Record<string, string> = {
   "native-build-tools": "构",
   "overseas-vps": "云",
   "self-hosted-project-management": "项",
+  "cloud-team-project-management": "项",
   "javascript-package-managers": "包",
   "python-package-managers": "包",
   "runtime-version-managers": "版",
@@ -285,6 +286,7 @@ export const categoryTints: Record<string, string> = {
   "native-build-tools": "#E8EEED",
   "overseas-vps": "#E7EEF2",
   "self-hosted-project-management": "#EAEFE9",
+  "cloud-team-project-management": "#E8EDF3",
   "javascript-package-managers": "#EEF0E5",
   "python-package-managers": "#EAF0E9",
   "runtime-version-managers": "#E9EEF1",

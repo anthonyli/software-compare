@@ -1,0 +1,784 @@
+{
+  "category_slug": "cloud-team-project-management",
+  "category_name_zh": "云端团队项目管理",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较托管云端团队项目管理，不是个人待办或免费自建开源核心。免费人数、工作区、任务与自动化的额度范围不同；年付按每人每年及最低席位理解，不把 AI 赠金或折扣视为永久不限量。工程迭代、通用任务、时间线和原生工时应分开判断，导出不必然等同可完整恢复。",
+  "features": [
+    {
+      "key": "free",
+      "label": "永久免费基础档"
+    },
+    {
+      "key": "board",
+      "label": "看板与任务视图"
+    },
+    {
+      "key": "scrum",
+      "label": "迭代与 Scrum"
+    },
+    {
+      "key": "gantt",
+      "label": "时间线 / 甘特图与依赖"
+    },
+    {
+      "key": "time",
+      "label": "原生工时记录"
+    },
+    {
+      "key": "docs",
+      "label": "项目文档 / Wiki"
+    },
+    {
+      "key": "automation",
+      "label": "自动化与规则"
+    },
+    {
+      "key": "api",
+      "label": "开放 API / Agent 接入"
+    },
+    {
+      "key": "roles",
+      "label": "细化角色权限"
+    },
+    {
+      "key": "sso",
+      "label": "企业 SSO / SCIM"
+    },
+    {
+      "key": "export",
+      "label": "数据导出"
+    },
+    {
+      "key": "self_host",
+      "label": "官方可自建核心"
+    }
+  ],
+  "products": [
+    {
+      "id": "jira-cloud",
+      "name": "Jira Cloud",
+      "official_url": "https://www.atlassian.com/software/jira",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "以工作事项、Scrum、看板和跨团队计划为核心的云端工程与团队协作。",
+      "price_summary": "Free 10 人；官网默认计算器 Standard $8.48/人/月，Premium $15.56/人/月；实际席位、年付阶梯及用量费用不同。",
+      "free_tier_limits": "Free 最多 10 人，目标、项目、任务、表单不限，2GB；每订阅每月 150 自动化步骤，不是 150 条规则运行次数。Standard 250GB、400 步骤/人/月；Premium 无限存储、750 步骤/人/月；Enterprise 1,000 步骤/人/月。2026-12-03 起按步骤计量，付费超额若启用按量每千步骤 $0.50，未启用按额度停止；AI 用量独立。Data Center 是另一产品：2026-03-30 新客销售结束，现有客户扩容截止 2028-03-30，受影响产品 2029-03-28 到期只读，合资格例外另计。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "0",
+          "currency": "USD",
+          "period": "month",
+          "note": "最多 10 人，2GB，150 步骤/订阅/月。"
+        },
+        {
+          "plan": "Standard 月付 / 人",
+          "price": "8.48",
+          "currency": "USD",
+          "period": "month",
+          "note": "默认报价示例，随团队规模变化；年付阶梯另计。"
+        },
+        {
+          "plan": "Premium 月付 / 人",
+          "price": "15.56",
+          "currency": "USD",
+          "period": "month",
+          "note": "默认报价示例，跨团队规划等进阶功能。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "年度按报价，Guard 等组织功能。"
+        }
+      ],
+      "features": {
+        "free": {
+          "value": "yes",
+          "note": "10 人免费档；2GB。"
+        },
+        "board": {
+          "value": "yes",
+          "note": "工作事项、看板、列表、日历、汇总。"
+        },
+        "scrum": {
+          "value": "yes",
+          "note": "原生 Backlog、Sprint、Scrum 与速度/燃尽报告。"
+        },
+        "gantt": {
+          "value": "partial",
+          "note": "基础 Timeline；跨多个团队的高级 Plans 属于 Premium/Enterprise。"
+        },
+        "time": {
+          "value": "yes",
+          "note": "默认启用工时记录，需 Work On Work Items 权限。"
+        },
+        "docs": {
+          "value": "partial",
+          "note": "项目描述和任务内容；完整协作文档通常为独立 Confluence。"
+        },
+        "automation": {
+          "value": "partial",
+          "note": "Free 150 步骤/订阅/月；Standard 400、Premium 750、Enterprise 1000 步骤/人/月；按量另计。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "REST API、Atlassian Rovo MCP；按账户权限与服务额度。"
+        },
+        "roles": {
+          "value": "paid",
+          "note": "Standard 起细化用户角色与访问权限。"
+        },
+        "sso": {
+          "value": "paid",
+          "note": "Enterprise 含 Guard Standard SAML/SCIM；较低档 Guard 独立选配。"
+        },
+        "export": {
+          "value": "partial",
+          "note": "支持工作事项 CSV；不包含附件原文件，多项目 Plans 导出高级档。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "Jira Cloud 不自建；Data Center 单列且有明确停止销售和到期计划。"
+        }
+      },
+      "sources": [
+        "https://www.atlassian.com/software/jira/pricing",
+        "https://www.atlassian.com/licensing/automation",
+        "https://support.atlassian.com/cloud-automation/docs/how-is-my-usage-calculated/",
+        "https://www.atlassian.com/licensing/data-center-end-of-life",
+        "https://support.atlassian.com/jira-cloud-administration/docs/configure-time-tracking/",
+        "https://support.atlassian.com/jira-software-cloud/docs/log-time-on-an-issue/",
+        "https://support.atlassian.com/jira/kb/how-to-export-issues-from-jira-cloud-in-csv-format",
+        "https://support.atlassian.com/jira-software-cloud/docs/export-advanced-roadmaps-plan-data-as-csv/",
+        "https://support.atlassian.com/jira-software-cloud/docs/use-jira-cloud-on-apple-and-android-devices/",
+        "https://www.atlassian.com/platform/mcp",
+        "https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "linear",
+      "name": "Linear",
+      "official_url": "https://linear.app/",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "macOS",
+        "Windows"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "偏工程研发、产品路线图与问题管理的跨平台云端协作工具。",
+      "price_summary": "Free 不限成员、2 团队、250 issues；Basic $120/人/年，Business $192/人/年，Enterprise 年付询价。",
+      "free_tier_limits": "Free 2 团队、250 issues、单文件 10MB，成员均管理员；Basic 年付 $120/人，5 团队、不限问题/文件、管理员角色；Business $192/人/年，团队不限、私有团队与来宾、API 2×；Enterprise 年付询价，SAML/SCIM、API 5×。Linear Agent、Agent platform、API/MCP 与自动化按权限使用；云端编码 Agent、自动化、BYOK 审查等 AI 使用按量，不把所有模型与操作解释为免费不限。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "0",
+          "currency": "USD",
+          "period": "month",
+          "note": "不限成员，2 团队，250 问题，10MB/文件。"
+        },
+        {
+          "plan": "Basic 年付 / 人",
+          "price": "120",
+          "currency": "USD",
+          "period": "year",
+          "note": "官网 $10/人/月折合，年付；5 团队。"
+        },
+        {
+          "plan": "Business 年付 / 人",
+          "price": "192",
+          "currency": "USD",
+          "period": "year",
+          "note": "官网 $16/人/月折合，年付；不限团队。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": "year",
+          "note": "仅年付，SAML/SCIM。"
+        }
+      ],
+      "features": {
+        "free": {
+          "value": "yes",
+          "note": "不限成员，但 2 团队和 250 issues；不能当不限量。"
+        },
+        "board": {
+          "value": "yes",
+          "note": "问题、项目列表/看板、自定义视图。"
+        },
+        "scrum": {
+          "value": "yes",
+          "note": "Cycles、项目、Initiatives 原生。"
+        },
+        "gantt": {
+          "value": "partial",
+          "note": "Project Timeline 展示项目/里程碑/项目依赖；单个 issue 不在时间线。"
+        },
+        "time": {
+          "value": "partial",
+          "note": "支持估算和第三方工时集成；独立原生工时日志未核实。"
+        },
+        "docs": {
+          "value": "yes",
+          "note": "项目文档、资源和更新。"
+        },
+        "automation": {
+          "value": "partial",
+          "note": "Automations 平台提供；AI 触发等按量。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "API、Webhooks、Linear MCP；Business API 2×，Enterprise 5×。"
+        },
+        "roles": {
+          "value": "paid",
+          "note": "Free 均管理员，Basic 管理员角色，Business 私密团队/来宾。"
+        },
+        "sso": {
+          "value": "paid",
+          "note": "Enterprise SAML 与 SCIM。"
+        },
+        "export": {
+          "value": "yes",
+          "note": "定价页列各档导入/导出；工作区问题 CSV 不包含附件原文件。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "托管 SaaS，无官方自建核心。"
+        }
+      },
+      "sources": [
+        "https://linear.app/pricing",
+        "https://linear.app/docs/billing-and-plans",
+        "https://linear.app/docs/ai-credits",
+        "https://linear.app/docs/timeline",
+        "https://linear.app/docs/project-dependencies",
+        "https://linear.app/docs/get-the-app",
+        "https://linear.app/docs/linear-agent",
+        "https://linear.app/integrations/trackingtime",
+        "https://linear.app/docs/mcp",
+        "https://linear.app/docs/exporting-data"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "trello",
+      "name": "Trello",
+      "official_url": "https://trello.com/",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "macOS",
+        "Windows"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "轻量看板和卡片式团队协作，适合直观组织任务。",
+      "price_summary": "Free 每工作区 10 协作者、10 看板；Standard $60/人/年或 $6/月，Premium $120/人/年或 $12.50/月。",
+      "free_tier_limits": "Free 每工作区 10 协作者/10 看板、不限卡片、10MB/文件、250 command runs/月，成员均管理员。Standard 不限看板、250MB/文件、1,000 command runs/月；Premium 时间线、日历、表格、CSV 导出、无限 command runs；Enterprise 年付示例 $210/人，组织权限与 Guard Standard。第三方 Power-Ups 可能单独收费；command runs 不等于 Jira 的 automation steps。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "0",
+          "currency": "USD",
+          "period": "month",
+          "note": "每工作区 10 协作者/10 看板。"
+        },
+        {
+          "plan": "Standard 年付 / 人",
+          "price": "60",
+          "currency": "USD",
+          "period": "year",
+          "note": "每月折合 $5，月付单独 $6。"
+        },
+        {
+          "plan": "Premium 年付 / 人",
+          "price": "120",
+          "currency": "USD",
+          "period": "year",
+          "note": "每月折合 $10，月付单独 $12.50。"
+        },
+        {
+          "plan": "Enterprise 年付示例 / 人",
+          "price": "210",
+          "currency": "USD",
+          "period": "year",
+          "note": "官网档位示例，团队规模/报价不同。"
+        }
+      ],
+      "features": {
+        "free": {
+          "value": "yes",
+          "note": "10 协作者和 10 看板/工作区，卡片不限。"
+        },
+        "board": {
+          "value": "yes",
+          "note": "卡片、列表、看板核心免费。"
+        },
+        "scrum": {
+          "value": "partial",
+          "note": "用看板、标签、模板和 Power-Ups 模拟；非原生完整 Scrum 管理。"
+        },
+        "gantt": {
+          "value": "paid",
+          "note": "Premium 时间线等视图；完整任务依赖图需核实或扩展。"
+        },
+        "time": {
+          "value": "partial",
+          "note": "可用第三方 Power-Ups 工时工具，不等同原生工时日志。"
+        },
+        "docs": {
+          "value": "partial",
+          "note": "卡片描述、附件、看板文档；独立 Wiki 不确认。"
+        },
+        "automation": {
+          "value": "partial",
+          "note": "Free 250、Standard 1000、Premium 不限 command runs/月；外部服务独立。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "API、Trello MCP，按授权工作区和读/写/搜索权限。"
+        },
+        "roles": {
+          "value": "paid",
+          "note": "Free 成员均管理员；Premium 工作区管理控制，Enterprise 组织限制。"
+        },
+        "sso": {
+          "value": "paid",
+          "note": "Enterprise 含 Guard Standard，低档 Guard 单独计费。"
+        },
+        "export": {
+          "value": "partial",
+          "note": "单看板 JSON；Premium CSV/工作区 JSON/CSV 及可选附件 ZIP。官方说明 JSON/CSV 不可直接还原看板。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "官方托管服务，不自建。"
+        }
+      },
+      "sources": [
+        "https://trello.com/pricing?price=FREE",
+        "https://support.atlassian.com/trello/docs/which-trello-plan-is-best-for-me/",
+        "https://support.atlassian.com/trello/docs/what-are-power-ups/",
+        "https://support.atlassian.com/trello/docs/exporting-data-from-trello/",
+        "https://support.atlassian.com/trello/docs/connect-trello-to-ai-assistants-with-trello-mcp/",
+        "https://support.atlassian.com/trello/docs/trello-desktop-apps/",
+        "https://support.atlassian.com/trello/docs/what-browsers-and-mobile-platforms-does-trello-support/",
+        "https://developer.atlassian.com/cloud/trello/rest/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "asana-work-management",
+      "name": "Asana Agentic Work Management",
+      "official_url": "https://asana.com/product",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "macOS",
+        "Windows"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向跨职能团队的任务、项目编排与目标组合管理。",
+      "price_summary": "Personal 免费 2 人；Starter $131.88/人/年（至少 2 席），Advanced $299.88/人/年；月付 $13.49 / $30.49。",
+      "free_tier_limits": "Personal 2 人、任务和项目不限、单文件 100MB；Starter 年付 $131.88/人（2 席起 $263.76/年），Advanced $299.88/人（2 席起 $599.76/年）。Starter 可用甘特、表单、字段、规则和报告；Advanced 有组合、目标、资源与原生工时。Enterprise SAML/SCIM 与管理员控制，Enterprise+ 高级安全。外部来宾规则依组织/工作区，部分来宾可能计费；AI Requests / AI Studio 分池计量，超额按需用量须管理员启用或可设月限。",
+      "prices": [
+        {
+          "plan": "Personal",
+          "price": "0",
+          "currency": "USD",
+          "period": "month",
+          "note": "最多 2 人。"
+        },
+        {
+          "plan": "Starter 年付 / 人",
+          "price": "131.88",
+          "currency": "USD",
+          "period": "year",
+          "note": "每月折合 $10.99；至少 2 席。"
+        },
+        {
+          "plan": "Starter 月付 / 人",
+          "price": "13.49",
+          "currency": "USD",
+          "period": "month",
+          "note": "至少 2 席。"
+        },
+        {
+          "plan": "Advanced 年付 / 人",
+          "price": "299.88",
+          "currency": "USD",
+          "period": "year",
+          "note": "每月折合 $24.99；至少 2 席。"
+        },
+        {
+          "plan": "Advanced 月付 / 人",
+          "price": "30.49",
+          "currency": "USD",
+          "period": "month",
+          "note": "原生工时和资源管理。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "组织身份与管理员控制。"
+        }
+      ],
+      "features": {
+        "free": {
+          "value": "yes",
+          "note": "免费 2 人，任务/项目不限。"
+        },
+        "board": {
+          "value": "yes",
+          "note": "列表、看板、日历。"
+        },
+        "scrum": {
+          "value": "partial",
+          "note": "按官方 Scrum 指导在项目、模板、字段与规则中配置 sprint，不等同专用研发迭代管理。"
+        },
+        "gantt": {
+          "value": "paid",
+          "note": "Starter 起 Timeline/Gantt，依赖和高级配置按计划。"
+        },
+        "time": {
+          "value": "paid",
+          "note": "Personal 只集成；Advanced 起原生工时记录/计时器及 API 导出工时。"
+        },
+        "docs": {
+          "value": "partial",
+          "note": "项目概览、brief 与关键资源；并非独立完整 Wiki 服务。"
+        },
+        "automation": {
+          "value": "paid",
+          "note": "Starter 不限常规规则自动化；AI Requests/AI Studio 另有计量。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "官方 API、集成和 Agent/MCP 接入需账户授权；使用限制依服务。"
+        },
+        "roles": {
+          "value": "paid",
+          "note": "付费自定义字段与来宾；Enterprise 更细项目管理员和邀请控制。"
+        },
+        "sso": {
+          "value": "paid",
+          "note": "Enterprise SAML/SCIM。"
+        },
+        "export": {
+          "value": "yes",
+          "note": "项目 JSON 或 CSV；完整工时明细可用 API，附件/还原能力有边界。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "云端 Agentic Work Management，不自建；Service/Client/Command 另算。"
+        }
+      },
+      "sources": [
+        "https://asana.com/pricing",
+        "https://asana.com/product",
+        "https://asana.com/download",
+        "https://help.asana.com/s/article/asana-subscriptions-and-pricing",
+        "https://help.asana.com/s/article/time-tracking-in-asana",
+        "https://help.asana.com/s/article/asana-for-agile-and-scrum",
+        "https://help.asana.com/s/article/project-overview-tab",
+        "https://help.asana.com/s/article/project-importing-and-exporting",
+        "https://developers.asana.com/docs",
+        "https://developers.asana.com/docs/using-asanas-mcp-server"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "clickup",
+      "name": "ClickUp",
+      "official_url": "https://clickup.com/",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "集任务、Docs、看板、迭代及协作自动化的一体化云端工作平台。",
+      "price_summary": "Free Forever；当前官网 Core 年付优惠 $108/人，Business $204/人，Max $1,200/人；旧 Unlimited 仅已有方案。",
+      "free_tier_limits": "Free 60MB 存储、5 Spaces、任务和成员不限、Docs/看板/日历/Sprint、工时和甘特试用、1 Form、2FA；无须信用卡。Core 官网优惠年付 $108/人（常规标示 $12/月折合），不限空间、文件、甘特、表单，1,000 自动化/月；Business 优惠 $204/人/年、10,000 自动化/月、资源管理、Timesheets、Google SSO；Enterprise 询价、100 万自动化/月、SAML/SCIM；Max 优惠 $1,200/人/年。Brain² Premium 模型用量为每人每月共享信用额，Core 试用 1K、Business 1.5K、Enterprise 3K、Max 10K；不把标准模型不限量等同所有高级模型不限。",
+      "prices": [
+        {
+          "plan": "Free Forever",
+          "price": "0",
+          "currency": "USD",
+          "period": "month",
+          "note": "不限成员和任务，60MB 存储、5 Spaces。"
+        },
+        {
+          "plan": "Core 年付优惠 / 人",
+          "price": "108",
+          "currency": "USD",
+          "period": "year",
+          "note": "公开优惠 $9/月折合，常规 $12 划线，非永久承诺。"
+        },
+        {
+          "plan": "Business 年付优惠 / 人",
+          "price": "204",
+          "currency": "USD",
+          "period": "year",
+          "note": "公开优惠 $17/月折合，常规 $25 划线。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "高级权限、SAML/SCIM。"
+        },
+        {
+          "plan": "Max 年付优惠 / 人",
+          "price": "1200",
+          "currency": "USD",
+          "period": "year",
+          "note": "公开优惠 $100/月折合，常规 $120 划线。"
+        }
+      ],
+      "features": {
+        "free": {
+          "value": "yes",
+          "note": "60MB、5 Spaces、任务/成员不限。"
+        },
+        "board": {
+          "value": "yes",
+          "note": "看板、列表、日历等基本视图。"
+        },
+        "scrum": {
+          "value": "yes",
+          "note": "免费原生 Sprint Management；高级报表另核。"
+        },
+        "gantt": {
+          "value": "partial",
+          "note": "Free 甘特试用；Core 不限甘特，部分 Timeline 与高级视图需 Business。"
+        },
+        "time": {
+          "value": "partial",
+          "note": "Free 工时试用；Core 原生基本记录，Business Timesheets，权限及审批限制随计划。"
+        },
+        "docs": {
+          "value": "yes",
+          "note": "各档协作 Docs，Business 私有 Docs，Protect Docs 高档。"
+        },
+        "automation": {
+          "value": "partial",
+          "note": "Free 每工作区 100 actions/月、5 条启用规则；Core 1K/月，帮助页写 500 条启用规则而定价页写不限，按保守 500 核对；Business 10K/月、Enterprise/Max 1M/月（旧计划额度不同）。独立于 AI 信用额。"
+        },
+        "api": {
+          "value": "partial",
+          "note": "开放 API、所有计划官方 MCP；无 Everything AI 附加项时 Free/Core/Business/Enterprise 每人滚动 24h 分别 100/300/1000/5000 次，附加项共享 API 限额；MCP 不耗 AI Super Credits。Max 独立 MCP Connections 不等于外部 Agent 服务。"
+        },
+        "roles": {
+          "value": "paid",
+          "note": "Core 来宾权限、Business 私密视图，Enterprise 自定义角色与治理。"
+        },
+        "sso": {
+          "value": "paid",
+          "note": "Business Google SSO，Enterprise 高级 SAML/SCIM。"
+        },
+        "export": {
+          "value": "partial",
+          "note": "任务/Docs 等导出支持；Free/Core 与多种视图导出有限制，不能说所有导出免费不限。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "官方托管，不自建。"
+        }
+      },
+      "sources": [
+        "https://clickup.com/pricing",
+        "https://clickup.com/download",
+        "https://help.clickup.com/hc/en-us/articles/29754533547415-Time-Tracking-feature-availability-and-limits",
+        "https://help.clickup.com/hc/en-us/articles/32274881672599-Views-feature-availability-and-limits",
+        "https://help.clickup.com/hc/en-us/articles/30782347809815-Import-and-export-feature-availability-and-limits",
+        "https://help.clickup.com/hc/en-us/articles/6310786693015-How-do-I-export-my-Workspace-s-data",
+        "https://developer.clickup.com/",
+        "https://help.clickup.com/hc/en-us/articles/23477062949911-Automations-feature-availability-and-limits",
+        "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "monday-work-management",
+      "name": "monday.com AI work platform (work management)",
+      "official_url": "https://monday.com/",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "macOS",
+        "Windows"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "跨职能云端工作管理平台，以可配置看板、workdocs 和自动化为中心。",
+      "price_summary": "Free 2 人；10 席 USD 年付报价 Basic $108/人/年、Standard $144/人/年、Pro $228/人/年。购买按席位组，不是逐席。",
+      "free_tier_limits": "Free 2 席、3 看板和 3 Docs；付费最低 3 席，随后按 5 的倍数组合，6 人应选 10 席。官网 10 席年付报价 Basic $1,080/年、Standard $1,440/年、Pro $2,280/年，AI 特价信用额度折扣可能变化。Standard 自动化与集成各 250 actions/月、API 1000 次/日、3 Workflows，甘特/日历/来宾；Pro 各 25K/月、API 10K/日、20 Workflows、原生工时与高级依赖。Enterprise 询价，各 250K actions/月、250 Workflows。monday dev/CRM/service 分开计费。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "0",
+          "currency": "USD",
+          "period": "month",
+          "note": "2 席、3 看板、3 Docs。"
+        },
+        {
+          "plan": "Basic 年付 / 人（10 席示例）",
+          "price": "108",
+          "currency": "USD",
+          "period": "year",
+          "note": "10 席合计 $1,080/年，按席位组。"
+        },
+        {
+          "plan": "Standard 年付 / 人（10 席示例）",
+          "price": "144",
+          "currency": "USD",
+          "period": "year",
+          "note": "10 席合计 $1,440/年，按席位组。"
+        },
+        {
+          "plan": "Pro 年付 / 人（10 席示例）",
+          "price": "228",
+          "currency": "USD",
+          "period": "year",
+          "note": "10 席合计 $2,280/年，按席位组。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "组织治理及组合管理。"
+        }
+      ],
+      "features": {
+        "free": {
+          "value": "yes",
+          "note": "2 席、3 看板/3 Docs；免费无信用卡。"
+        },
+        "board": {
+          "value": "yes",
+          "note": "核心任务看板，付费增加不限条目及视图。"
+        },
+        "scrum": {
+          "value": "partial",
+          "note": "通过任务模板与自定义字段支持迭代；专用 monday dev 原生 Scrum 不与本产品混算。"
+        },
+        "gantt": {
+          "value": "paid",
+          "note": "Standard 甘特/时间线；依赖、里程碑和关键路径高级能力在 Pro/Enterprise。"
+        },
+        "time": {
+          "value": "paid",
+          "note": "Pro 及以上原生工时追踪。"
+        },
+        "docs": {
+          "value": "yes",
+          "note": "Free 3 workdocs，付费扩展文档协作。"
+        },
+        "automation": {
+          "value": "paid",
+          "note": "Standard 自动化和集成各 250 actions/月，Pro 各 25K，Enterprise 各250K，AI 信用额独立。"
+        },
+        "api": {
+          "value": "partial",
+          "note": "API 与官方 MCP，二者共用日 API 调用额度；Standard 1K/日、Pro 10K、Enterprise 25K，受授权与限额约束。"
+        },
+        "roles": {
+          "value": "paid",
+          "note": "Standard 来宾，Pro 私密板和 Docs，Enterprise 多层权限。"
+        },
+        "sso": {
+          "value": "paid",
+          "note": "Enterprise 高级组织登录与 SCIM。"
+        },
+        "export": {
+          "value": "partial",
+          "note": "表格 Excel 导出最多 100,000 items/板，部分视图和子项动态不含；管理员整账号 ZIP，权限限制。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "托管服务，不自建；monday dev/CRM/service 独立。"
+        }
+      },
+      "sources": [
+        "https://monday.com/pricing",
+        "https://support.monday.com/hc/en-us/articles/4405633151634-Plans-and-pricing-for-monday-com",
+        "https://support.monday.com/hc/en-us/articles/115005320209-Available-plan-types-on-monday-AI-work-platform",
+        "https://support.monday.com/hc/en-us/articles/360015643840-The-Gantt-Chart-View-and-Widget",
+        "https://support.monday.com/hc/en-us/articles/26989749858578-Export-from-monday-to-Excel",
+        "https://support.monday.com/hc/en-us/articles/115005316885-monday-com-s-desktop-app",
+        "https://developer.monday.com/api-reference/docs",
+        "https://developer.monday.com/api-reference/docs/integrate-with-monday-mcp"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    }
+  ]
+}
