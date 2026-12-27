@@ -1,0 +1,568 @@
+{
+  "category_slug": "native-build-tools",
+  "category_name_zh": "原生与多语言软件构建工具",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "这里比较原生或多语言软件的构建工具。CMake、Meson 主要生成后端构建图，Ninja 主要执行图；Bazel、Xmake、SCons 可直接编排构建。交叉编译仍依赖相应工具链，缓存、锁文件和沙箱也非绝对可复现保证；GNU Make 已在项目命令与任务编排 CLI 分类收录。",
+  "features": [
+    {
+      "key": "generate",
+      "label": "生成构建文件或 IDE 工程"
+    },
+    {
+      "key": "execute",
+      "label": "直接执行构建图"
+    },
+    {
+      "key": "incremental",
+      "label": "增量构建与依赖扫描"
+    },
+    {
+      "key": "cross_compile",
+      "label": "交叉编译配置"
+    },
+    {
+      "key": "dependency",
+      "label": "第三方依赖集成"
+    },
+    {
+      "key": "dependency_lock",
+      "label": "依赖版本锁定"
+    },
+    {
+      "key": "artifact_cache",
+      "label": "可复用编译产物缓存"
+    },
+    {
+      "key": "remote",
+      "label": "远程构建执行"
+    },
+    {
+      "key": "test",
+      "label": "内置测试编排"
+    },
+    {
+      "key": "package",
+      "label": "打包与分发"
+    }
+  ],
+  "products": [
+    {
+      "id": "cmake",
+      "name": "CMake",
+      "official_url": "https://cmake.org/",
+      "github_url": "https://github.com/Kitware/CMake",
+      "license": "BSD-3-Clause",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "跨平台构建生成器与测试、打包工具套件；用 CMakeLists.txt 描述工程。",
+      "price_summary": "开源本体免费；外部工具链、依赖及服务独立。",
+      "free_tier_limits": "CMake 生成 Ninja、Makefile、Visual Studio 或 Xcode 工程，cmake --build 调用对应后端，不包含编译器。工具链文件和预设用于配置目标环境；FetchContent 在配置期获取依赖，FULLY_DISCONNECTED 假定源码已准备好，不是首次运行的离线开关。可固定 Git 提交或 URL_HASH，但并非通用包版本解析锁文件。CTest/CPack 分别测试和打包，Kitware 培训或定制支持另计。GitHub 为官方镜像。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本体免费；编译器、SDK、第三方依赖及远程资源的费用或许可另计。"
+        }
+      ],
+      "features": {
+        "generate": {
+          "value": "yes",
+          "note": "按平台选择生成器。"
+        },
+        "execute": {
+          "value": "no",
+          "note": "cmake --build 委托生成的后端。"
+        },
+        "incremental": {
+          "value": "partial",
+          "note": "生成器与后端协作；重建由后端执行。"
+        },
+        "cross_compile": {
+          "value": "yes",
+          "note": "工具链文件、CMakePresets.json。"
+        },
+        "dependency": {
+          "value": "yes",
+          "note": "find_package、FetchContent、ExternalProject；非完整独立包管理器。"
+        },
+        "dependency_lock": {
+          "value": "partial",
+          "note": "固定源码版本/哈希；无通用解析锁文件。"
+        },
+        "artifact_cache": {
+          "value": "partial",
+          "note": "CMAKE_<LANG>_COMPILER_LAUNCHER 可接外部缓存。"
+        },
+        "remote": {
+          "value": "partial",
+          "note": "可由外部编译器启动器或后端提供，非内置远程集群。"
+        },
+        "test": {
+          "value": "yes",
+          "note": "CTest。"
+        },
+        "package": {
+          "value": "yes",
+          "note": "CPack；生成器与目标工具可用性决定格式。"
+        }
+      },
+      "sources": [
+        "https://github.com/Kitware/CMake",
+        "https://github.com/Kitware/CMake/releases/tag/v4.5.2",
+        "https://cmake.org/licensing/",
+        "https://cmake.org/contact-us/",
+        "https://cmake.org/cmake/help/latest/manual/cmake-generators.7.html",
+        "https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html",
+        "https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html",
+        "https://cmake.org/cmake/help/latest/module/FetchContent.html",
+        "https://cmake.org/cmake/help/latest/variable/CMAKE_LANG_COMPILER_LAUNCHER.html",
+        "https://cmake.org/cmake/help/latest/manual/ctest.1.html",
+        "https://cmake.org/cmake/help/latest/manual/cpack.1.html"
+      ],
+      "github_stars": 8203,
+      "latest_release": "4.5.2",
+      "latest_release_date": "2026-12-19 02:21",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "meson",
+      "name": "Meson",
+      "official_url": "https://mesonbuild.com/",
+      "github_url": "https://github.com/mesonbuild/meson",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "用 meson.build 描述工程并生成 Ninja 等后端的跨平台构建系统。",
+      "price_summary": "开源本体免费；外部工具链、依赖及服务独立。",
+      "free_tier_limits": "默认 Ninja 后端，也可生成 Windows Visual Studio 和 macOS Xcode 工程。依赖系统 Python 或官方 Windows 安装器内嵌 Python；编译器独立。cross/native files 描述机器与编译工具。WrapDB 和 subproject 提供依赖回退；nodownload 禁止下载，已有 packagecache 仍可使用。Wrap 可固定版本/哈希，不等于完整依赖解析锁。meson dist 生成源码归档，可选包含子项目，不等同通用安装器。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本体免费；编译器、SDK、第三方依赖及远程资源的费用或许可另计。"
+        }
+      ],
+      "features": {
+        "generate": {
+          "value": "yes",
+          "note": "Ninja、VS、Xcode 后端。"
+        },
+        "execute": {
+          "value": "no",
+          "note": "meson compile 委托后端。"
+        },
+        "incremental": {
+          "value": "partial",
+          "note": "后端执行增量构建。"
+        },
+        "cross_compile": {
+          "value": "yes",
+          "note": "cross file、native file、exe_wrapper。"
+        },
+        "dependency": {
+          "value": "yes",
+          "note": "dependency、WrapDB、subprojects。"
+        },
+        "dependency_lock": {
+          "value": "partial",
+          "note": "Wrap 固定 revision/哈希，无完整通用锁。"
+        },
+        "artifact_cache": {
+          "value": "partial",
+          "note": "ccache、sccache 等外部包装器。"
+        },
+        "remote": {
+          "value": "partial",
+          "note": "通过外部编译器包装器/后端，非内置远程服务。"
+        },
+        "test": {
+          "value": "yes",
+          "note": "meson test。"
+        },
+        "package": {
+          "value": "partial",
+          "note": "meson dist 源码归档、install；非通用二进制打包。"
+        }
+      },
+      "sources": [
+        "https://github.com/mesonbuild/meson",
+        "https://github.com/mesonbuild/meson/releases/tag/1.13.1",
+        "https://mesonbuild.com/Quick-guide.html",
+        "https://mesonbuild.com/Getting-meson",
+        "https://mesonbuild.com/Machine-files.html",
+        "https://mesonbuild.com/Wrap-dependency-system-manual.html",
+        "https://mesonbuild.com/Subprojects.html",
+        "https://mesonbuild.com/Creating-releases.html",
+        "https://mesonbuild.com/Commands.html",
+        "https://mesonbuild.com/legal.html"
+      ],
+      "github_stars": 6703,
+      "latest_release": "1.13.1",
+      "latest_release_date": "2026-12-23 00:41",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "ninja",
+      "name": "Ninja",
+      "official_url": "https://ninja-build.org/",
+      "github_url": "https://github.com/ninja-build/ninja",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "小型快速构建图执行器，常作为 CMake 或 Meson 的生成后端。",
+      "price_summary": "开源本体免费；外部工具链、依赖及服务独立。",
+      "free_tier_limits": "Ninja 读取 build.ninja 执行构建规则，跟踪依赖、命令行变化与构建日志，通过 depfile/dyndep、jobs/pools 管理重建。通常由上层工具生成文件，不负责查找或解析第三方包。跨平台目标依赖生成器给定的编译器和命令；没有内置远程执行或共享产物缓存服务。自行添加 test/package 目标可以运行命令，不是专用测试或打包功能。v1.13.2 修复中断退出码；较早的稳定版日期不等于停止维护。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本体免费；编译器、SDK、第三方依赖及远程资源的费用或许可另计。"
+        }
+      ],
+      "features": {
+        "generate": {
+          "value": "no",
+          "note": "消费 build.ninja；生成器通常独立。"
+        },
+        "execute": {
+          "value": "yes",
+          "note": "直接执行规则与依赖边。"
+        },
+        "incremental": {
+          "value": "yes",
+          "note": "depfile、dyndep、日志、-j 与 pools。"
+        },
+        "cross_compile": {
+          "value": "partial",
+          "note": "使用上层工具给定交叉编译命令。"
+        },
+        "dependency": {
+          "value": "no",
+          "note": "不解析第三方包。"
+        },
+        "dependency_lock": {
+          "value": "no",
+          "note": "无依赖包锁定机制。"
+        },
+        "artifact_cache": {
+          "value": "no",
+          "note": "增量构建日志不是共享产物缓存。"
+        },
+        "remote": {
+          "value": "no",
+          "note": "没有内置远程执行服务。"
+        },
+        "test": {
+          "value": "partial",
+          "note": "自定义测试目标；无专用测试运行器。"
+        },
+        "package": {
+          "value": "partial",
+          "note": "自定义打包命令。"
+        }
+      },
+      "sources": [
+        "https://github.com/ninja-build/ninja",
+        "https://github.com/ninja-build/ninja/releases/tag/v1.13.2",
+        "https://ninja-build.org/manual.html",
+        "https://github.com/ninja-build/ninja/blob/master/COPYING"
+      ],
+      "github_stars": 13448,
+      "latest_release": "1.13.2",
+      "latest_release_date": "2025-11-21 00:51",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "bazel",
+      "name": "Bazel",
+      "official_url": "https://bazel.build/",
+      "github_url": "https://github.com/bazelbuild/bazel",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "面向多语言和大型仓库的构建/测试系统，支持可配置工具链和远程缓存及执行。",
+      "price_summary": "开源本体免费；外部工具链、依赖及服务独立。",
+      "free_tier_limits": "9.4.0 属 9.x LTS 稳定版本，包含 JDK 25.0.5.1 更新、远程构建与日志修复；附带第三方组件许可证独立。MODULE.bazel、Bzlmod 和 MODULE.bazel.lock 管理模块；lockfile error 模式检查已记录信息。Vendor mode 可离线准备所需依赖，但 local/configure 仓库规则不会 vendor，目标/配置改变可能要重新准备。远程缓存或执行使用独立服务，默认本地；沙箱、规则和工具链配置决定可复现性，不能保证任意构建完全隔离。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本体免费；编译器、SDK、第三方依赖及远程资源的费用或许可另计。"
+        }
+      ],
+      "features": {
+        "generate": {
+          "value": "partial",
+          "note": "IDE 集成或规则扩展；主要执行 BUILD 图。"
+        },
+        "execute": {
+          "value": "yes",
+          "note": "Bazel build 基于 action graph。"
+        },
+        "incremental": {
+          "value": "yes",
+          "note": "依赖图和 action 缓存。"
+        },
+        "cross_compile": {
+          "value": "yes",
+          "note": "platforms/toolchains 与语言规则。"
+        },
+        "dependency": {
+          "value": "yes",
+          "note": "Bzlmod、外部仓库与模块注册表。"
+        },
+        "dependency_lock": {
+          "value": "yes",
+          "note": "MODULE.bazel.lock；不覆盖任意外部命令行为。"
+        },
+        "artifact_cache": {
+          "value": "yes",
+          "note": "本地及可配置远程 cache。"
+        },
+        "remote": {
+          "value": "yes",
+          "note": "远程执行协议；需单独服务和工具链。"
+        },
+        "test": {
+          "value": "yes",
+          "note": "bazel test 及测试规则。"
+        },
+        "package": {
+          "value": "partial",
+          "note": "依赖具体语言和第三方打包规则。"
+        }
+      },
+      "sources": [
+        "https://github.com/bazelbuild/bazel",
+        "https://github.com/bazelbuild/bazel/releases/tag/9.4.0",
+        "https://bazel.build/versions/9.4.0/external/lockfile",
+        "https://bazel.build/versions/9.4.0/external/vendor",
+        "https://bazel.build/remote/rbe",
+        "https://bazel.build/remote/caching",
+        "https://bazel.build/basics/hermeticity",
+        "https://bazel.build/extending/platforms",
+        "https://bazel.build/brand"
+      ],
+      "github_stars": 26250,
+      "latest_release": "9.4.0",
+      "latest_release_date": "2026-12-19 02:44",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "xmake",
+      "name": "Xmake",
+      "official_url": "https://xmake.io/",
+      "github_url": "https://github.com/xmake-io/xmake",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "基于 Lua 的跨平台构建器，也集成 C/C++ 包管理与远程编译。",
+      "price_summary": "开源本体免费；外部工具链、依赖及服务独立。",
+      "free_tier_limits": "使用 xmake.lua，既可直接构建也可生成 IDE/其他工程；仍需适用编译器和 SDK。add_requires 集成依赖，显式启用 package.requires_lock 可生成 xmake-requires.lock；第三方包、私有仓库及外部包管理器条款独立。默认内置本地编译缓存，可部署远程缓存与分布式编译服务；远程主机须配所需工具链和安全访问，网络未配置超时可等待很久。v3.1.3 增强 Qt QML 构建并改进包安装任务图。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本体免费；编译器、SDK、第三方依赖及远程资源的费用或许可另计。"
+        }
+      ],
+      "features": {
+        "generate": {
+          "value": "yes",
+          "note": "IDE/工程生成。"
+        },
+        "execute": {
+          "value": "yes",
+          "note": "xmake build 直接执行。"
+        },
+        "incremental": {
+          "value": "yes",
+          "note": "依赖分析、并行构建。"
+        },
+        "cross_compile": {
+          "value": "yes",
+          "note": "支持配置交叉工具链。"
+        },
+        "dependency": {
+          "value": "yes",
+          "note": "add_requires、仓库、xrepo。"
+        },
+        "dependency_lock": {
+          "value": "yes",
+          "note": "显式启用 package.requires_lock。"
+        },
+        "artifact_cache": {
+          "value": "yes",
+          "note": "内置本地缓存及可部署远程缓存。"
+        },
+        "remote": {
+          "value": "yes",
+          "note": "分布式/远程编译需服务端。"
+        },
+        "test": {
+          "value": "yes",
+          "note": "xmake test。"
+        },
+        "package": {
+          "value": "yes",
+          "note": "xmake package 库分发；不代表任意安装程序。"
+        }
+      },
+      "sources": [
+        "https://github.com/xmake-io/xmake",
+        "https://github.com/xmake-io/xmake/releases/tag/v3.1.3",
+        "https://xmake.io/guide/introduction.html",
+        "https://xmake.io/guide/package-management/using-official-packages",
+        "https://xmake.io/guide/extras/build-cache.html",
+        "https://xmake.io/guide/extras/distributed-compilation.html",
+        "https://xmake.io/guide/extras/remote-compilation.html",
+        "https://xmake.io/guide/package-management/distribute-private-libraries.html",
+        "https://xmake.io/guide/basic-commands/build-targets.html"
+      ],
+      "github_stars": 12401,
+      "latest_release": "3.1.3",
+      "latest_release_date": "2026-12-02 22:48",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "scons",
+      "name": "SCons",
+      "official_url": "https://scons.org/",
+      "github_url": "https://github.com/SCons/scons",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "以 Python 脚本描述构建目标、依赖与动作的可扩展软件构建工具。",
+      "price_summary": "开源本体免费；外部工具链、依赖及服务独立。",
+      "free_tier_limits": "SConstruct/SConscript 是可执行的 Python 代码；只能构建可信代码。SCons 支持自动依赖扫描、并行任务、构建签名和 CacheDir 共享派生产物；CacheDir 不是独立远程执行集群。可指定交叉编译器、路径和环境，运行时需 Python 与外部工具。没有独立第三方包解析或通用锁文件；测试和打包可用自定义 Builder/Action，不能当作专用套件。4.11.1 回退了 saved Variables 的不兼容顶层相对路径变更。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本体免费；编译器、SDK、第三方依赖及远程资源的费用或许可另计。"
+        }
+      ],
+      "features": {
+        "generate": {
+          "value": "partial",
+          "note": "支持部分 Visual Studio 工程生成；主要直接执行。"
+        },
+        "execute": {
+          "value": "yes",
+          "note": "SConstruct/SConscript 中的目标动作。"
+        },
+        "incremental": {
+          "value": "yes",
+          "note": "自动扫描、签名、并行构建。"
+        },
+        "cross_compile": {
+          "value": "partial",
+          "note": "配置工具路径和构建环境，依赖外部工具链。"
+        },
+        "dependency": {
+          "value": "partial",
+          "note": "可自定义检测与链接，非包解析器。"
+        },
+        "dependency_lock": {
+          "value": "no",
+          "note": "未提供通用包锁定。"
+        },
+        "artifact_cache": {
+          "value": "yes",
+          "note": "CacheDir 复用匹配签名的构建产物。"
+        },
+        "remote": {
+          "value": "partial",
+          "note": "可配置外部编译器或共享目录，非自身远程执行集群。"
+        },
+        "test": {
+          "value": "partial",
+          "note": "自定义测试目标或动作，非专用运行器。"
+        },
+        "package": {
+          "value": "partial",
+          "note": "自定义打包或安装动作。"
+        }
+      },
+      "sources": [
+        "https://github.com/SCons/scons",
+        "https://github.com/SCons/scons/releases/tag/4.11.1",
+        "https://scons.org/faq.html",
+        "https://scons.org/doc/latest/HTML/scons-user.html",
+        "https://scons.org/doc/latest/HTML/scons-man.html",
+        "https://scons.org/logos.html"
+      ],
+      "github_stars": 2452,
+      "latest_release": "4.11.1",
+      "latest_release_date": "2026-08-27 12:34",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    }
+  ]
+}
