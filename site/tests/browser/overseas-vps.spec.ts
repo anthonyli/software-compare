@@ -13,3 +13,13 @@ test('VPS billing and retention boundaries are visible in each language',async({
   const active=page.locator('main '+(lang==='zh-CN'?'.t-zh':'.t-en')+':visible').filter({hasText:lang==='zh-CN'?zh:en}).first();await expect(active).toBeVisible();
  }
 });
+
+const additional=[['oracle-cloud-compute','持续 7 天可能被回收','may be reclaimed after seven days'],['google-compute-engine','1 小时/月/账户','1 hour/month/account'],['azure-virtual-machines','Stopped (Allocated)','Stopped (Allocated)'],['ovhcloud-vps','默认自动续费','auto-renewal is default'],['alibaba-cloud-simple-application-server','旧套餐','fixed-transfer plans as legacy'],['tencent-cloud-lighthouse','10 或 20','cap 10 or 20']];
+test('new VPS providers use the same responsive catalog and verified fallback logo',async({page})=>{
+ await page.route('**/api/votes?*',r=>r.fulfill({json:{votes:[]}}));
+ for(const [width,scope] of [[1280,'#matrix'],[390,'#card-list']] as const){await page.setViewportSize({width,height:900});await page.goto('/c/overseas-vps/');for(const [id] of additional){const row=page.locator(scope+' [data-product-id="'+id+'"]');await expect(row).toBeVisible();await expect(row.locator('[data-product-logo="placeholder"]').first()).toBeVisible();}expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
+});
+for(const [id,zh,en] of additional)test('VPS billing detail is bilingual for '+id,async({page})=>{
+ await page.route('**/api/votes?*',r=>r.fulfill({json:{votes:[]}}));await page.goto('/p/overseas-vps/'+id+'/');
+ for(const lang of ['zh-CN','en']){await page.locator('[data-lang="'+lang+'"]').click();await expect(page.locator('html')).toHaveAttribute('lang',lang);await expect(page.locator('main '+(lang==='zh-CN'?'.t-zh':'.t-en')+':visible').filter({hasText:lang==='zh-CN'?zh:en}).first()).toBeVisible();}
+});
