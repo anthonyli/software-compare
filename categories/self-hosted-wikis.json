@@ -1,0 +1,585 @@
+{
+  "category_slug": "self-hosted-wikis",
+  "category_name_zh": "自建团队 Wiki 与知识库",
+  "collected_at": "2026-12-28",
+  "collected_at_timezone": "Asia/Shanghai (UTC+8)",
+  "notes": "此处比较团队 Wiki 和可自建知识库，而不是个人笔记或文档代理。同步或页面导出不等于完整备份；认证、文件访问、扩展和外部集成需按实际部署配置核对。仅依据官方资料，未安装软件或接入真实团队数据。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "私有化部署"
+    },
+    {
+      "key": "editing",
+      "label": "编辑器与文档格式"
+    },
+    {
+      "key": "search",
+      "label": "全文搜索"
+    },
+    {
+      "key": "permissions",
+      "label": "细粒度访问权限"
+    },
+    {
+      "key": "identity",
+      "label": "目录与单点登录"
+    },
+    {
+      "key": "history",
+      "label": "历史版本与恢复"
+    },
+    {
+      "key": "realtime",
+      "label": "实时多人同编"
+    },
+    {
+      "key": "integrations",
+      "label": "API 与扩展"
+    },
+    {
+      "key": "backup",
+      "label": "导出与完整备份"
+    },
+    {
+      "key": "privacy",
+      "label": "数据与访问边界"
+    }
+  ],
+  "products": [
+    {
+      "id": "bookstack",
+      "name": "BookStack",
+      "official_url": "https://www.bookstackapp.com/",
+      "github_url": null,
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Web"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "以书架、书籍、章节和页面组织团队文档，支持可视化编辑。",
+      "price_summary": "开源软件免费自建，无软件订阅费。",
+      "free_tier_limits": "MIT 自建版免费，只有一个软件版本，无企业功能付费墙；可选商业支持另付。源码已迁移至 Codeberg，旧 GitHub 星标不代表当前仓库。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "服务器、存储和维护成本自理。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "PHP/Laravel 与 MySQL 或 MariaDB 自建。"
+        },
+        "editing": {
+          "value": "yes",
+          "note": "WYSIWYG 与 Markdown 编辑器。"
+        },
+        "search": {
+          "value": "yes",
+          "note": "页面、书籍及全局搜索。"
+        },
+        "permissions": {
+          "value": "yes",
+          "note": "角色及内容访问权限。"
+        },
+        "identity": {
+          "value": "yes",
+          "note": "支持 OIDC、SAML2、LDAP 与 MFA 等认证方式。"
+        },
+        "history": {
+          "value": "yes",
+          "note": "页面版本历史与恢复。"
+        },
+        "realtime": {
+          "value": "unknown",
+          "note": "未核实实时多人同时编辑同一页面。"
+        },
+        "integrations": {
+          "value": "yes",
+          "note": "提供 API，支持可配置的图表编辑集成。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "支持内容导出；完整备份须包含数据库、上传文件与 .env 中的 APP_KEY。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "可自建；图片直接链接的可见性取决于存储设置，外部 diagrams.net 集成可配置。"
+        }
+      },
+      "sources": [
+        "https://www.bookstackapp.com/",
+        "https://www.bookstackapp.com/about/project-faq/",
+        "https://www.bookstackapp.com/blog/project-migrated-to-codeberg/",
+        "https://www.bookstackapp.com/blog/bookstack-release-v26-12-1/",
+        "https://codeberg.org/bookstack/bookstack",
+        "https://www.bookstackapp.com/docs/admin/backup-restore/",
+        "https://www.bookstackapp.com/docs/admin/upload-config/"
+      ],
+      "github_stars": null,
+      "latest_release": "v26.12.1",
+      "latest_release_date": "2026-12-16",
+      "latest_release_date_note": "官网发布记录日期。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28",
+      "source_repo_url": "https://codeberg.org/bookstack/bookstack",
+      "source_repo_label": "Codeberg"
+    },
+    {
+      "id": "wiki-js",
+      "name": "Wiki.js",
+      "official_url": "https://js.wiki/",
+      "github_url": "https://github.com/requarks/wiki",
+      "license": "AGPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Docker",
+        "Web"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "现代多站点 Wiki，提供多种内容编辑方式、身份集成及存储扩展。",
+      "price_summary": "开源软件免费自建，无软件订阅费。",
+      "free_tier_limits": "AGPL-3.0 自建免费；3.x 为重写版本，依赖 Node.js 与 PostgreSQL。不要直接将 2.x 的配置与插件兼容性视为 3.x 已支持。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "服务器、存储和维护成本自理。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Node.js 与 PostgreSQL 自建。"
+        },
+        "editing": {
+          "value": "yes",
+          "note": "Markdown（Monaco）、WYSIWYG 与 AsciiDoc。"
+        },
+        "search": {
+          "value": "yes",
+          "note": "内置搜索。"
+        },
+        "permissions": {
+          "value": "yes",
+          "note": "页面访问权限。"
+        },
+        "identity": {
+          "value": "yes",
+          "note": "OIDC、LDAP、SAML 等。"
+        },
+        "history": {
+          "value": "yes",
+          "note": "页面历史与审计。"
+        },
+        "realtime": {
+          "value": "yes",
+          "note": "3.x Live Notes 支持多人共同编辑并发布为普通页面；普通页面的各编辑器是否都可实时同编需分别核实。"
+        },
+        "integrations": {
+          "value": "yes",
+          "note": "REST API、Webhooks 和默认关闭的可选 MCP；MCP 可搜索、读取及提出编辑，受连接身份权限约束。"
+        },
+        "backup": {
+          "value": "partial",
+          "note": "Git 双向内容同步及存储导出；不能视为完整数据库和身份配置备份。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "可自建；启用 MCP 或外部存储前须限制账户权限和网络范围。"
+        }
+      },
+      "sources": [
+        "https://js.wiki/",
+        "https://js.wiki/blog/2026-wiki-js-3-release/",
+        "https://docs.js.wiki/admin/auth",
+        "https://docs.js.wiki/setup/installation",
+        "https://docs.js.wiki/guide/editors/markdown",
+        "https://docs.js.wiki/admin/extensions",
+        "https://github.com/requarks/wiki"
+      ],
+      "github_stars": 29544,
+      "latest_release": "3.13.0",
+      "latest_release_date": "2026-12-27 18:11",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "dokuwiki",
+      "name": "DokuWiki",
+      "official_url": "https://www.dokuwiki.org/dokuwiki",
+      "github_url": "https://github.com/dokuwiki/dokuwiki",
+      "license": "GPL-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Web"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "无需数据库、以普通文件保存内容的轻量 Wiki。",
+      "price_summary": "开源软件免费自建，无软件订阅费。",
+      "free_tier_limits": "GPL-2.0 自建免费；原生 DokuWiki 语法并非 Markdown，可通过插件扩展。需要自行配置 ACL、服务器与存储。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "服务器、存储和维护成本自理。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "PHP 文件式存储，不需要数据库。"
+        },
+        "editing": {
+          "value": "yes",
+          "note": "原生 Wiki 语法，可扩展插件。"
+        },
+        "search": {
+          "value": "yes",
+          "note": "内置搜索。"
+        },
+        "permissions": {
+          "value": "yes",
+          "note": "内置 ACL，可按命名空间、页面、用户或组配置。"
+        },
+        "identity": {
+          "value": "partial",
+          "note": "内置认证连接器；具体 SSO 方式取决于插件与配置。"
+        },
+        "history": {
+          "value": "yes",
+          "note": "保存页面与媒体旧版本。"
+        },
+        "realtime": {
+          "value": "unknown",
+          "note": "普通协作及修订历史不等于实时同编。"
+        },
+        "integrations": {
+          "value": "yes",
+          "note": "插件、模板和内置 Remote API（含 JSON-RPC）；默认关闭，需要配置允许的用户或组。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "复制 data/pages、attic、meta、media 等目录及 conf、插件与模板可备份；缓存和锁可排除。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "ACL 可在安装期间启用；默认开放方式需要按用途收紧，并保护存储文件。"
+        }
+      },
+      "sources": [
+        "https://www.dokuwiki.org/dokuwiki",
+        "https://www.dokuwiki.org/acl",
+        "https://www.dokuwiki.org/faq:backup",
+        "https://github.com/dokuwiki/dokuwiki/releases/tag/release-2026-07-14d",
+        "https://github.com/dokuwiki/dokuwiki/blob/release-2026-07-14d/composer.json",
+        "https://github.com/dokuwiki/dokuwiki/blob/release-2026-07-14d/lib/exe/jsonrpc.php",
+        "https://github.com/dokuwiki/dokuwiki/blob/release-2026-07-14d/conf/dokuwiki.php"
+      ],
+      "github_stars": 4778,
+      "latest_release": "release-2026-07-14d",
+      "latest_release_date": "2026-12-08 18:04",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "mediawiki",
+      "name": "MediaWiki",
+      "official_url": "https://www.mediawiki.org/",
+      "github_url": null,
+      "license": "GPL-2.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Web"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "面向开放百科和大型内容社区的可扩展 Wiki 引擎。",
+      "price_summary": "开源软件免费自建，无软件订阅费。",
+      "free_tier_limits": "GPL-2.0-or-later 自建免费，PHP 8.3+，优先 MariaDB/MySQL；SQLite 与 PostgreSQL 测试范围较少。核心以开放编辑为设计目标，不适合直接作为严格逐页隔离的私有知识库。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "服务器、存储和维护成本自理。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "PHP 与数据库自建。"
+        },
+        "editing": {
+          "value": "yes",
+          "note": "原生 Wikitext，可用 VisualEditor 扩展。"
+        },
+        "search": {
+          "value": "yes",
+          "note": "内置搜索，可扩展搜索后端。"
+        },
+        "permissions": {
+          "value": "partial",
+          "note": "全局用户组和权限；原生不适合可靠的私有逐页访问控制。"
+        },
+        "identity": {
+          "value": "partial",
+          "note": "认证可通过扩展整合外部身份。"
+        },
+        "history": {
+          "value": "yes",
+          "note": "版本记录、比较与回退。"
+        },
+        "realtime": {
+          "value": "unknown",
+          "note": "未核实原生实时同编。"
+        },
+        "integrations": {
+          "value": "yes",
+          "note": "Action API 与扩展生态。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "XML 页面及修订导出并非全站备份；需另备数据库、配置、上传文件等。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "限制页面访问与上传文件访问是不同问题；严格私有 Wiki 需额外架构与审查。"
+        }
+      },
+      "sources": [
+        "https://www.mediawiki.org/wiki/Download",
+        "https://www.mediawiki.org/wiki/MediaWiki/Homepage_redesign/Preview/other_releases",
+        "https://www.mediawiki.org/wiki/Manual:Preventing_access",
+        "https://www.mediawiki.org/wiki/Manual:User_rights",
+        "https://www.mediawiki.org/wiki/Manual:Backing_up_a_wiki",
+        "https://gerrit.wikimedia.org/g/mediawiki/core"
+      ],
+      "github_stars": null,
+      "latest_release": "1.47.2",
+      "latest_release_date": "2026-12-23",
+      "latest_release_date_note": "官网发布记录日期。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28",
+      "source_repo_url": "https://gerrit.wikimedia.org/g/mediawiki/core",
+      "source_repo_label": "Gerrit"
+    },
+    {
+      "id": "outline-wiki",
+      "name": "Outline",
+      "official_url": "https://www.getoutline.com/",
+      "github_url": "https://github.com/outline/outline",
+      "license": "BSL-1.1 (source-available)",
+      "open_source": false,
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "围绕团队集合、可视化编辑、搜索与实时协作组织知识。",
+      "price_summary": "Community 自建免费；云端 Standard $30/人/年、Business $40/人/年；自建付费方案 $480/年起。",
+      "free_tier_limits": "Community 自建免费、无限文档及历史版本、实时协作、SSO 集成、REST API 和 Webhooks；无支持，部分权限、SAML2、审计及 AI 功能付费。BSL 允许符合附加条款的使用，不允许面向第三方的特定商业文档服务；不是 OSI 开源。v1.14.1 明列变更日期 2030-12-22，届时适用 Apache-2.0；不同版本日期可不同。云端试用 30 天，之后只读导出，无永久免费托管。",
+      "prices": [
+        {
+          "plan": "Community",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "服务器、存储和维护成本自理。"
+        },
+        {
+          "plan": "Cloud Standard",
+          "price": "30",
+          "currency": "USD",
+          "period": "year",
+          "note": "每位用户，或按月 $3。"
+        },
+        {
+          "plan": "Cloud Business",
+          "price": "40",
+          "currency": "USD",
+          "period": "year",
+          "note": "每位用户，或按月 $4。"
+        },
+        {
+          "plan": "On-prem Business",
+          "price": "480",
+          "currency": "USD",
+          "period": "year",
+          "note": "最低 10 位，每位每年 $48。"
+        },
+        {
+          "plan": "On-prem Enterprise",
+          "price": "6000",
+          "currency": "USD",
+          "period": "year",
+          "note": "最低 100 位，每位每年 $60。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "可自建，需 PostgreSQL、Redis、身份提供方及主机名。"
+        },
+        "editing": {
+          "value": "yes",
+          "note": "可视化文档编辑和 Markdown 导入导出。"
+        },
+        "search": {
+          "value": "yes",
+          "note": "文档搜索。"
+        },
+        "permissions": {
+          "value": "partial",
+          "note": "集合及组权限；访客和附加控制在付费版。"
+        },
+        "identity": {
+          "value": "partial",
+          "note": "Community 含 SSO 集成；SAML2 为付费能力。"
+        },
+        "history": {
+          "value": "yes",
+          "note": "文档历史。"
+        },
+        "realtime": {
+          "value": "yes",
+          "note": "Community 与云端提供实时协作。"
+        },
+        "integrations": {
+          "value": "yes",
+          "note": "Community REST API 与 Webhooks；云端 MCP 包含在方案中，自建 MCP 具体方案权限未核实。"
+        },
+        "backup": {
+          "value": "partial",
+          "note": "Markdown、HTML、JSON 等内容导出不等同于恢复账号、权限、完整数据库与文件。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "Community 可自建；外部身份、AI 或集成的数据流按实际配置审查。"
+        }
+      },
+      "sources": [
+        "https://www.getoutline.com/pricing",
+        "https://github.com/outline/outline",
+        "https://github.com/outline/outline/blob/v1.14.1/LICENSE",
+        "https://docs.getoutline.com/s/hosting/doc/requirements-ULdYnwi4wG",
+        "https://docs.getoutline.com/s/guide/doc/mcp-6j9jtENNKL",
+        "https://docs.getoutline.com/s/guide/doc/export-Da6C7HqL8M"
+      ],
+      "github_stars": 41702,
+      "latest_release": "v1.14.1",
+      "latest_release_date": "2026-12-22 13:28",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "xwiki",
+      "name": "XWiki",
+      "official_url": "https://www.xwiki.org/",
+      "github_url": "https://github.com/xwiki/xwiki-platform",
+      "license": "LGPL-2.1",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Web"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "可扩展企业 Wiki，支持结构化应用、细粒度权限和协作编辑。",
+      "price_summary": "开源软件免费自建，无软件订阅费。",
+      "free_tier_limits": "LGPL-2.1 核心自建免费，默认 Wiki 文档另用 CC BY；厂商托管和技术支持可另购。官网当前稳定版为 18.10.1；建议生产环境同时评估官方 LTS 17.10.16 或中间 LTS 18.4.10。星标仅指 xwiki-platform 源码仓库，非整个发行版。",
+      "prices": [
+        {
+          "plan": "开源自建",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "服务器、存储和维护成本自理。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Java 服务与数据库自建。"
+        },
+        "editing": {
+          "value": "yes",
+          "note": "WYSIWYG 与 Wiki 语法，支持结构化应用。"
+        },
+        "search": {
+          "value": "yes",
+          "note": "全文搜索。"
+        },
+        "permissions": {
+          "value": "yes",
+          "note": "细粒度页面与空间权限。"
+        },
+        "identity": {
+          "value": "partial",
+          "note": "可扩展认证；具体 SSO 方式与许可需按扩展检查。"
+        },
+        "history": {
+          "value": "yes",
+          "note": "页面版本记录和恢复。"
+        },
+        "realtime": {
+          "value": "yes",
+          "note": "实时 WYSIWYG 同编扩展随 XWiki Standard 16.2.0RC1+ 分发，16.9.0+ 默认开启。"
+        },
+        "integrations": {
+          "value": "yes",
+          "note": "平台 API 与扩展。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "XAR 内容导出不等于完整备份；官网要求数据库专用备份工具及配置、永久目录、扩展相关文件等，并通过恢复验证。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "可自建；第三方扩展的网络访问和数据范围需单独核对。"
+        }
+      },
+      "sources": [
+        "https://www.xwiki.org/xwiki/bin/view/Download/",
+        "https://www.xwiki.org/xwiki/bin/view/Main/License",
+        "https://www.xwiki.org/xwiki/bin/view/Documentation/UserGuide/Features/",
+        "https://extensions.xwiki.org/xwiki/bin/view/Extension/Realtime%20WYSIWYG%20Editor/",
+        "https://www.xwiki.org/xwiki/bin/view/documentation/xs/admin/backup",
+        "https://github.com/xwiki/xwiki-platform"
+      ],
+      "github_stars": 1360,
+      "latest_release": "18.10.1",
+      "latest_release_date": "2026-12-15",
+      "latest_release_date_note": "官网发布记录日期。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    }
+  ]
+}
