@@ -1,0 +1,661 @@
+{
+  "category_slug": "home-automation-platforms",
+  "category_name_zh": "智能家居自动化平台",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较的是自建智能家居软件，而非单个硬件网关。Homebridge 主要负责桥接；本地运行不等于所有设备、远程访问或授权能断网使用。无线协议需要兼容的协调器、网关或边界路由器；具体设备、地区和版本需核对。以下为官方文档核对，未连接或控制任何真实家庭设备。",
+  "features": [
+    {
+      "key": "local",
+      "label": "自建与本地运行"
+    },
+    {
+      "key": "offline",
+      "label": "断网时本地自动化"
+    },
+    {
+      "key": "rules",
+      "label": "自动化与规则"
+    },
+    {
+      "key": "dashboard",
+      "label": "仪表板与移动端"
+    },
+    {
+      "key": "matter",
+      "label": "Matter 控制或桥接"
+    },
+    {
+      "key": "zigbee_zwave",
+      "label": "Zigbee / Z-Wave"
+    },
+    {
+      "key": "apple",
+      "label": "Apple Home 对接"
+    },
+    {
+      "key": "remote",
+      "label": "远程访问"
+    },
+    {
+      "key": "energy",
+      "label": "能耗监测"
+    },
+    {
+      "key": "backup",
+      "label": "本地备份与恢复"
+    },
+    {
+      "key": "privacy",
+      "label": "数据与云服务边界"
+    }
+  ],
+  "products": [
+    {
+      "id": "home-assistant",
+      "name": "Home Assistant",
+      "official_url": "https://www.home-assistant.io/",
+      "github_url": "https://github.com/home-assistant/core",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "本地优先的智能家居平台，集成、仪表板、规则和能源管理。",
+      "price_summary": "开源核心免费；可选 Link $6.50/月或 $65/年（美元价），31 天试用。",
+      "free_tier_limits": "免费本地安装、设备和自动化不设订阅数量上限；HA OS 或 Linux 上的 Container，自备常开硬件。Link 即原 Home Assistant Cloud，提供远程访问、语音服务和异地备份；取消后本地核心继续运行。依厂商云的设备仍需互联网。",
+      "prices": [
+        {
+          "plan": "开源核心",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "自备硬件与所需无线适配器。"
+        },
+        {
+          "plan": "Link 月付",
+          "price": "6.50",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Link 年付",
+          "price": "65",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付总额；其他地区价格依官网。"
+        }
+      ],
+      "features": {
+        "local": {
+          "value": "yes",
+          "note": "HA OS 或 Container 自建。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "本地协议仍可工作；厂商云服务除外。"
+        },
+        "rules": {
+          "value": "yes",
+          "note": "图形规则编辑器；触发、条件及动作。"
+        },
+        "dashboard": {
+          "value": "yes",
+          "note": "自定义仪表板与官方移动应用。"
+        },
+        "matter": {
+          "value": "yes",
+          "note": "Matter 控制器集成，Thread 设备需边界路由器；不代表 Matter 桥接。"
+        },
+        "zigbee_zwave": {
+          "value": "yes",
+          "note": "ZHA 需协调器，Z-Wave 需兼容无线适配器。"
+        },
+        "apple": {
+          "value": "yes",
+          "note": "HomeKit Bridge 导出；HomeKit Device 导入。"
+        },
+        "remote": {
+          "value": "yes",
+          "note": "可选 Link 或自建安全远程访问。"
+        },
+        "energy": {
+          "value": "yes",
+          "note": "能源仪表板，需兼容数据源。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "所有安装类型可备份；异地 Link 可选。"
+        },
+        "privacy": {
+          "value": "yes",
+          "note": "默认本地数据；可选云功能和第三方云集成另计。"
+        }
+      },
+      "sources": [
+        "https://www.home-assistant.io/faq/is-it-free/",
+        "https://www.home-assistant.io/installation/how-home-assistant-runs/",
+        "https://www.home-assistant.io/faq/is-my-data-private",
+        "https://www.home-assistant.io/link/",
+        "https://www.home-assistant.io/integrations/matter/",
+        "https://www.home-assistant.io/integrations/zwave_js/",
+        "https://www.home-assistant.io/docs/energy",
+        "https://www.home-assistant.io/integrations/zha/",
+        "https://www.home-assistant.io/integrations/homekit",
+        "https://www.home-assistant.io/blog/2026/12/02/release-202612/",
+        "https://github.com/home-assistant/core/releases/tag/2026.12.3"
+      ],
+      "github_stars": 93343,
+      "latest_release": "2026.12.3",
+      "latest_release_date": "2026-12-20 05:13",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "openhab",
+      "name": "openHAB",
+      "official_url": "https://www.openhab.org/",
+      "github_url": "https://github.com/openhab/openhab-distro",
+      "license": "EPL-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Docker",
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "厂商中立的本地智能家居运行时，可通过绑定扩展设备及自动化。",
+      "price_summary": "软件免费开源；官方社区 myopenHAB 云连接免费，亦可自建。",
+      "free_tier_limits": "本地核心无订阅限制；5.x 需要 Java 21，长期使用建议常开设备。社区托管 myopenHAB 非商业 SLA，自建 Cloud 服务也是选项。5.3 新增 Home Assistant Bridge 并升级 Matter；部分社区插件需要适配 5.3。",
+      "prices": [
+        {
+          "plan": "开源核心",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "自备硬件与所需无线适配器。"
+        },
+        {
+          "plan": "社区云连接",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "受社区服务可用性和功能限制。"
+        }
+      ],
+      "features": {
+        "local": {
+          "value": "yes",
+          "note": "运行时可完全自建。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "本地绑定和规则不要求云；云设备例外。"
+        },
+        "rules": {
+          "value": "yes",
+          "note": "规则 UI、条件、触发器及多种脚本语言。"
+        },
+        "dashboard": {
+          "value": "yes",
+          "note": "Main UI 与 iOS/Android 应用。"
+        },
+        "matter": {
+          "value": "yes",
+          "note": "5.3 Matter 1.6.1 绑定支持控制器及桥接；Thread 配对有限制。"
+        },
+        "zigbee_zwave": {
+          "value": "yes",
+          "note": "独立 Zigbee/Z-Wave 绑定及所需硬件。"
+        },
+        "apple": {
+          "value": "yes",
+          "note": "HomeKit binding 导入，HomeKit add-on 导出。"
+        },
+        "remote": {
+          "value": "yes",
+          "note": "myopenHAB 免费或自建 Cloud/VPN；不建议直接公开运行时。"
+        },
+        "energy": {
+          "value": "partial",
+          "note": "可接入电表并持久化图表，5.3 EEBus；不等同统一能源面板。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "CLI 备份恢复 UI 与文本配置，不含外部服务。"
+        },
+        "privacy": {
+          "value": "yes",
+          "note": "本地控制优先，选用云连接或第三方绑定时存在额外数据流。"
+        }
+      },
+      "sources": [
+        "https://www.openhab.org/",
+        "https://www.openhab.org/docs/installation/",
+        "https://www.openhab.org/addons/integrations/openhabcloud/",
+        "https://www.openhab.org/blog/2026-12-22-openhab-5-3-release",
+        "https://www.openhab.org/addons/bindings/matter/",
+        "https://www.openhab.org/addons/integrations/homekit/",
+        "https://www.openhab.org/docs/tutorial/tips-and-tricks",
+        "https://github.com/openhab/openhab-distro/releases/tag/5.3.0"
+      ],
+      "github_stars": 1385,
+      "latest_release": "5.3.0",
+      "latest_release_date": "2026-12-23 04:33",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "homebridge",
+      "name": "Homebridge",
+      "official_url": "https://homebridge.io/",
+      "github_url": "https://github.com/homebridge/homebridge",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Docker",
+        "Web"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "轻量 Node.js 家庭桥接服务，通过社区插件将设备暴露给 HomeKit 和 Matter 控制器。",
+      "price_summary": "核心及管理 UI 免费开源；插件、厂商服务和家庭中枢另计。",
+      "free_tier_limits": "核心不设订阅，但非独立全功能智能家居控制器；自动化通常由 Apple Home 等控制器执行。2.x 可选 Matter 桥接，支持的设备依插件和设备类型。Homebridge UI 提供管理、配对和浏览器控制。",
+      "prices": [
+        {
+          "plan": "开源核心",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "自备硬件与所需无线适配器。"
+        }
+      ],
+      "features": {
+        "local": {
+          "value": "yes",
+          "note": "自建 Homebridge Node.js 服务。"
+        },
+        "offline": {
+          "value": "partial",
+          "note": "本地插件可本地工作；规则运行依控制器及设备。"
+        },
+        "rules": {
+          "value": "partial",
+          "note": "通常通过 Apple Home 或兼容 Matter 控制器建立自动化。"
+        },
+        "dashboard": {
+          "value": "yes",
+          "note": "官方管理 UI 有附件控制，Apple Home 是主要控制客户端。"
+        },
+        "matter": {
+          "value": "partial",
+          "note": "2.x 插件可选 Matter 桥接；非通用 Matter 设备控制器。"
+        },
+        "zigbee_zwave": {
+          "value": "partial",
+          "note": "依具体插件、兼容网关或其他控制器。"
+        },
+        "apple": {
+          "value": "yes",
+          "note": "主要用途为 HomeKit 桥接。"
+        },
+        "remote": {
+          "value": "partial",
+          "note": "远程 Apple Home 通常需家庭中枢；其他控制器按其要求。"
+        },
+        "energy": {
+          "value": "unknown",
+          "note": "未核实完整统一能耗分析；单个插件传感器不等于能源面板。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "UI 可备份配置、缓存附件和配对；非 npm 插件需另处理。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "核心自建；社区插件可能连厂商云，依插件隐私策略。"
+        }
+      },
+      "sources": [
+        "https://homebridge.io/install/",
+        "https://developers.homebridge.io/homebridge/",
+        "https://github.com/homebridge/homebridge/releases/tag/v2.6.0",
+        "https://github.com/homebridge/homebridge-config-ui-x",
+        "https://github.com/homebridge/homebridge/wiki/Backup-and-Restore/bb7f23694c963df54b93d718f3659fea42e08f4d"
+      ],
+      "github_stars": 25595,
+      "latest_release": "v2.6.0",
+      "latest_release_date": "2026-12-21 03:05",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "iobroker",
+      "name": "ioBroker",
+      "official_url": "https://www.iobroker.com/",
+      "github_url": "https://github.com/ioBroker/ioBroker.js-controller",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Docker",
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "自建 Node.js 智能家居与楼宇自动化平台，通过适配器连接设备和服务。",
+      "price_summary": "核心免费；常规定价远程访问 €6.99/月、€59.99/年；智能助手 €31.99/年，部分适配器付费。",
+      "free_tier_limits": "核心及多数适配器 MIT，免费商用；vis-2 免费许可限私用且启动需联网验证，离线许可证及商用另收费；KNX、JägerDesign 付费。免费云只能有限流量的仅查看可视化界面，不含编辑；准确免费流量阈值未核实。远程许可到期不影响本地自动化。价格为 2026-12-10 起含税常规价，不把限时活动当常规。仓库星标和版本指 js-controller。",
+      "prices": [
+        {
+          "plan": "开源核心",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "自备硬件与所需无线适配器。"
+        },
+        {
+          "plan": "远程访问月付",
+          "price": "6.99",
+          "currency": "EUR",
+          "period": "month"
+        },
+        {
+          "plan": "远程访问年付",
+          "price": "59.99",
+          "currency": "EUR",
+          "period": "year"
+        },
+        {
+          "plan": "智能助手年付",
+          "price": "31.99",
+          "currency": "EUR",
+          "period": "year"
+        },
+        {
+          "plan": "vis-2 离线许可",
+          "price": "44",
+          "currency": "EUR",
+          "period": null
+        }
+      ],
+      "features": {
+        "local": {
+          "value": "yes",
+          "note": "Node.js 运行时自建。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "本地适配器及规则正常工作；vis-2 免费验证和云设备另计。"
+        },
+        "rules": {
+          "value": "yes",
+          "note": "JavaScript/Blockly、情景、调度等适配器。"
+        },
+        "dashboard": {
+          "value": "yes",
+          "note": "Admin、Devices、Lovelace、vis-2 与移动端；部分需许可。"
+        },
+        "matter": {
+          "value": "yes",
+          "note": "Matter 适配器免费；支持范围按设备和适配器。"
+        },
+        "zigbee_zwave": {
+          "value": "yes",
+          "note": "依适配器与物理无线网关。"
+        },
+        "apple": {
+          "value": "yes",
+          "note": "可用 Matter 适配器向 Apple Home 暴露设备。"
+        },
+        "remote": {
+          "value": "yes",
+          "note": "免费有限云、付费远程或 VPN。"
+        },
+        "energy": {
+          "value": "partial",
+          "note": "历史数据与图表/适配器，统一能源分析范围未核实。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "BackItUp 支持核心及可选外部数据备份；数据库和 Zigbee 网络等外部数据需分别配置。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地运行；可选云，部分插件及许可验证联网。"
+        }
+      },
+      "sources": [
+        "https://www.iobroker.com/",
+        "https://www.iobroker.com/docs/faq/_010_general.md",
+        "https://www.iobroker.com/docs/licenses/adapter.md",
+        "https://www.iobroker.com/docs/config/backup.md",
+        "https://www.iobroker.com/productoverview",
+        "https://www.iobroker.com/blog/2026_12_10",
+        "https://github.com/ioBroker/ioBroker.js-controller/releases/tag/v8.0.2",
+        "https://github.com/ioBroker/ioBroker.js-controller/blob/master/CHANGELOG.md"
+      ],
+      "github_stars": 291,
+      "latest_release": "v8.0.2",
+      "latest_release_date": "2026-12-16 18:52",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "domoticz",
+      "name": "Domoticz",
+      "official_url": "https://www.domoticz.com/",
+      "github_url": "https://github.com/domoticz/domoticz",
+      "license": "GPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "Docker",
+        "Web",
+        "Android",
+        "iOS"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "轻量自建家居控制平台，监控传感器、电表、灯光及开关，配置自动化。",
+      "price_summary": "核心完全免费开源；捐赠自愿，额外硬件或第三方服务另计。",
+      "free_tier_limits": "不设核心订阅；自备能够持续运行的主机。Web UI 和移动客户端；支持 MQTT、Zigbee、Z-Wave 等依硬件/插件。App 商店客户端当前定价未核实，因此不把所有客户端当作免费。",
+      "prices": [
+        {
+          "plan": "开源核心",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "自备硬件与所需无线适配器。"
+        }
+      ],
+      "features": {
+        "local": {
+          "value": "yes",
+          "note": "轻量本地运行时。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "本地网络 Web UI 和本地设备；外部数据源除外。"
+        },
+        "rules": {
+          "value": "yes",
+          "note": "事件、脚本及自动化。"
+        },
+        "dashboard": {
+          "value": "yes",
+          "note": "Web UI、动态仪表板及移动客户端。"
+        },
+        "matter": {
+          "value": "unknown",
+          "note": "当前稳定版 Matter 控制器和桥接范围未核实。"
+        },
+        "zigbee_zwave": {
+          "value": "yes",
+          "note": "Zigbee/Z-Wave 设备依连接硬件与插件。"
+        },
+        "apple": {
+          "value": "unknown",
+          "note": "未核实稳定版原生 HomeKit 双向支持。"
+        },
+        "remote": {
+          "value": "partial",
+          "note": "自建访问；未核实官方托管远程服务。"
+        },
+        "energy": {
+          "value": "yes",
+          "note": "支持电表、能耗和能源仪表板。"
+        },
+        "backup": {
+          "value": "partial",
+          "note": "数据库可自动或手动备份恢复；完整插件及外部数据范围未核实。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "自建本地；插件、移动通知与外部数据源按各自边界。"
+        }
+      },
+      "sources": [
+        "https://github.com/domoticz/domoticz",
+        "https://github.com/domoticz/domoticz/releases/tag/2026.4",
+        "https://wiki.domoticz.com/Main_Page",
+        "https://wiki.domoticz.com/Getting_started",
+        "https://wiki.domoticz.com/Application_Settings",
+        "https://wiki.domoticz.com/DynamicDashboard",
+        "https://wiki.domoticz.com/MQTT"
+      ],
+      "github_stars": 3865,
+      "latest_release": "2026.4",
+      "latest_release_date": "2026-10-01 14:27",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "homey-self-hosted",
+      "name": "Homey Self-Hosted Server",
+      "official_url": "https://homey.app/en-us/homey-self-hosted-server/",
+      "github_url": null,
+      "license": "专有",
+      "open_source": false,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Docker",
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "pricing_model": "付费软件",
+      "summary": "Homey 的自建软件版，提供图形 Flow、设备集成和能耗面板，区别于实体 Pro 中枢。",
+      "price_summary": "美国官方价 $4.99/月或 $149 永久；每个安装 30 天全功能试用，无需信用卡。",
+      "free_tier_limits": "试用期后无长期免费服务器，订阅失效服务器下线直至续订或买断。每账号最多 10 个安装，各自许可；买断可迁移。Linux Docker ARM64/AMD64，亦有 macOS/Windows 部署指南。首次激活和云功能需要网络，无法从 Cloud/Pro/Pro mini 直接迁移现有用户数据。中国大陆定价、支付及地区可用性未核实。",
+      "prices": [
+        {
+          "plan": "30 天试用",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "每个安装一次，无需信用卡。"
+        },
+        {
+          "plan": "月订阅",
+          "price": "4.99",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "永久许可",
+          "price": "149",
+          "currency": "USD",
+          "period": null
+        }
+      ],
+      "features": {
+        "local": {
+          "value": "yes",
+          "note": "自备主机；不是开源软件。"
+        },
+        "offline": {
+          "value": "partial",
+          "note": "本地设备与规则可断网，但首次激活、云功能及许可条件例外。"
+        },
+        "rules": {
+          "value": "yes",
+          "note": "Flow 和 Advanced Flow 均包含。"
+        },
+        "dashboard": {
+          "value": "yes",
+          "note": "可自定义 Dashboards、Web 和移动 App。"
+        },
+        "matter": {
+          "value": "yes",
+          "note": "局域网 Matter；Matter-over-Thread 需边界路由器。"
+        },
+        "zigbee_zwave": {
+          "value": "partial",
+          "note": "Zigbee/Z-Wave 必须添加 Homey Bridge，不支持 USB 无线棒。"
+        },
+        "apple": {
+          "value": "partial",
+          "note": "官方确认 Siri Shortcuts；完整 Apple Home 桥接范围未核实。"
+        },
+        "remote": {
+          "value": "yes",
+          "note": "全部试用/付费安装包含远程访问服务。"
+        },
+        "energy": {
+          "value": "yes",
+          "note": "Homey Energy 和 Insights，需对应设备。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "可复制用户数据目录备份；不同 Homey 产品不能直接迁移。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "核心本地处理，激活、账号、部分通知和云集成需要网络。"
+        }
+      },
+      "sources": [
+        "https://homey.app/en-us/homey-self-hosted-server/",
+        "https://homey.app/en-us/news/introducing-homey-self-hosted-server/",
+        "https://support.homey.app/hc/en-us/articles/25419107673756-What-does-the-Homey-Self-Hosted-Server-lifetime-license-include",
+        "https://support.homey.app/hc/en-us/articles/24010537261980-Install-Homey-Self-Hosted-Server-with-Docker-Compose-on-Linux",
+        "https://homey.app/en-us/wiki/homey-shs-changelog/"
+      ],
+      "github_stars": null,
+      "latest_release": "v13.6.1",
+      "latest_release_date": null,
+      "latest_release_date_note": "官网更新日志当前版本含安全修复，具体发布日期未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    }
+  ]
+}
