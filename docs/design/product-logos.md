@@ -749,3 +749,7 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 - [mullvad](https://mullvad.net/press/MullvadVPN_logo_Round_RGB_Color_positive.png)：[原始许可与品牌条件](https://mullvad.net/en/press)。Mullvad VPN official round color mark, editorial use describing Mullvad work. Neutral independent catalog, no paid review, affiliate or promotion: https://mullvad.net/en/help/policy-reviews-advertising-and-affiliates . Full artwork from public press image, received PNG (public image retrieval may re-encode) proportionally resized to 96×96 lossless WebP; no crop or recolor. Not Mullvad Browser.
 
 详细署名和原始素材记录见 `site/public/licenses/product-logos/official-icons-2026-12-27b.txt`；Tablecruncher 独立原始 PNG、对应 SVG 和完整许可随静态资源分发。其余未核实产品维持站标。
+
+## 2026-12-28 — 自建团队 Wiki 与知识库
+
+- [BookStack 官方首页](https://www.bookstackapp.com/) 内嵌 SVG（aria-label="BookStack Logo"），[项目 FAQ](https://www.bookstackapp.com/about/project-faq/) 明确允许准确引用软件名称及标识，不暗示合作或官方关联；不是通用素材授权。完整图形等比放入透明 96 × 96 WebP，不重绘、裁切或改色。源 SVG SHA-256 `7c938602597047bbfab0533d5ff12d79eafea3b640a2c5617524fbcab18565ce`，WebP `aa32fc2b50fba0bda3f61b41d09f9fa98cc5b9570903b738e894d2c6d129c7af`。其余五款未核实符合当前展示条件的产品图标，先用站标。

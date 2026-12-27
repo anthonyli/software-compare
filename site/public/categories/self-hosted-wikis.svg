@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="An open knowledge book, connected shared pages and team collaboration">
+  <defs>
+    <pattern id="dots-self-hosted-wikis" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#96aca2" opacity=".42"/></pattern>
+    <radialGradient id="wash-self-hosted-wikis"><stop stop-color="#fff" stop-opacity=".96"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></radialGradient>
+    <filter id="soft-self-hosted-wikis"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect width="480" height="260" fill="#E7F1EB"/>
+  <rect width="480" height="260" fill="url(#dots-self-hosted-wikis)"/>
+  <ellipse cx="240" cy="130" rx="184" ry="113" fill="url(#wash-self-hosted-wikis)"/>
+  <ellipse cx="241" cy="218" rx="153" ry="12" fill="#8ea99b" opacity=".22" filter="url(#soft-self-hosted-wikis)"/>
+  <g stroke="#151a19" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="114" y="62" width="251" height="138" rx="14" fill="#fff"/>
+    <path d="M114 88h251" fill="none"/>
+    <g fill="#c3d7c9"><circle cx="134" cy="75" r="3"/><circle cx="146" cy="75" r="3"/><circle cx="158" cy="75" r="3"/></g>
+    <rect x="127" y="99" width="48" height="88" rx="6" fill="#eef6f0"/>
+    <path d="M137 113h27m-27 13h22m-22 13h27m-27 13h20m-20 13h26" fill="none" stroke="#86a392"/>
+    <path d="M192 118c21-6 44-5 51 6v58c-13-12-34-13-51-8z" fill="#fff"/>
+    <path d="M243 124c13-11 34-12 53-6v56c-21-5-39-4-53 8z" fill="#f6fbf7"/>
+    <path d="M243 124v58M201 131c12-3 23-2 33 4m-33 9c12-3 23-2 33 4m-33 9c12-3 23-2 33 4m18-26c11-6 24-7 35-4m-35 17c11-6 24-7 35-4m-35 17c11-6 24-7 35-4" stroke="#8fa998" fill="none"/>
+    <path d="M313 134h16c7 0 10 7 10 12v8m-26 14h15" fill="none" stroke="#88a492" stroke-dasharray="5 5"/>
+    <rect x="316" y="108" width="39" height="30" rx="6" fill="#d6e6dc"/>
+    <rect x="324" y="160" width="30" height="26" rx="6" fill="#f2e5c5"/>
+    <path d="M324 119h21m-21 7h17m7 44h-13m0 7h10" stroke="#829d88" fill="none"/>
+    <g transform="translate(320 42)">
+      <rect x="0" y="1" width="84" height="44" rx="12" fill="#fff"/>
+      <path d="M25 45l-6 9 15-9" fill="#fff"/>
+      <g fill="#c2d8ca"><circle cx="20" cy="23" r="11"/><circle cx="42" cy="23" r="11"/><circle cx="64" cy="23" r="11" fill="#ebdcbc"/></g>
+      <path d="M16 23h8m14 0h8m14 0h8" stroke="#789885"/>
+    </g>
+    <g transform="translate(72 158)">
+      <rect x="7" y="8" width="82" height="54" rx="7" fill="#c8dbcf"/>
+      <rect x="0" y="0" width="82" height="54" rx="7" fill="#fff"/>
+      <path d="M12 13h56m-56 11h45m-45 11h54m-54 10h31" fill="none" stroke="#8ca896"/>
+    </g>
+  </g>
+</svg>

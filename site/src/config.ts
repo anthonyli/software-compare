@@ -22,7 +22,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "office",
     name: "办公效率",
-    slugs: ["word-processors", "spreadsheets", "personal-budget-tools", "business-intelligence", "csv-table-tools", "presentation-tools", "collaborative-whiteboards", "mind-mapping-tools", "note-taking", "time-tracking-tools", "task-management-tools", "self-hosted-project-management", "cloud-team-project-management", "calendar-management-tools", "appointment-scheduling-tools", "crm-tools", "email-clients", "screenshot-tools", "quick-translation-ocr", "pdf-tools", "ebook-readers", "self-hosted-book-libraries", "document-archive-management", "launchers", "clipboard-managers", "input-source-switchers", "chinese-input-methods", "rss-readers", "menu-bar-calendars", "form-builders"],
+    slugs: ["word-processors", "spreadsheets", "personal-budget-tools", "business-intelligence", "csv-table-tools", "presentation-tools", "self-hosted-wikis", "collaborative-whiteboards", "mind-mapping-tools", "note-taking", "time-tracking-tools", "task-management-tools", "self-hosted-project-management", "cloud-team-project-management", "calendar-management-tools", "appointment-scheduling-tools", "crm-tools", "email-clients", "screenshot-tools", "quick-translation-ocr", "pdf-tools", "ebook-readers", "self-hosted-book-libraries", "document-archive-management", "launchers", "clipboard-managers", "input-source-switchers", "chinese-input-methods", "rss-readers", "menu-bar-calendars", "form-builders"],
   },
   {
     id: "media",
@@ -92,6 +92,7 @@ export const categoryMonograms: Record<string, string> = {
   "home-automation-platforms": "家",
   "nas-operating-systems": "储",
   "self-hosted-dashboards": "仪",
+  "self-hosted-wikis": "识",
   "mobile-screen-mirroring": "屏",
   "database-modeling-tools": "模",
   "mac-battery-tools": "电",
@@ -309,6 +310,7 @@ export const categoryTints: Record<string, string> = {
   "home-automation-platforms": "#E8EFF3",
   "nas-operating-systems": "#E9EDF5",
   "self-hosted-dashboards": "#E6F0F5",
+  "self-hosted-wikis": "#E7F1EB",
   "mobile-screen-mirroring": "#E7F1F2",
   "database-modeling-tools": "#E9EDF5",
   "mac-battery-tools": "#E6F1E5",
