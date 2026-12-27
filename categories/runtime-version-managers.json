@@ -1,0 +1,656 @@
+{
+  "category_slug": "runtime-version-managers",
+  "category_name_zh": "运行时与 SDK 版本管理器",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较语言运行时和 SDK 的安装、版本选择及切换；不是系统包管理、项目依赖锁定或安全沙箱。mise 已在 CLI 任务运行器分类收录，本分类不重复计数。下载的 SDK、第三方插件及镜像有独立许可证和安全要求；停止维护的工具仅供历史对比。",
+  "features": [
+    {
+      "key": "multi_runtime",
+      "label": "多种运行时或 SDK"
+    },
+    {
+      "key": "project_version",
+      "label": "项目版本文件"
+    },
+    {
+      "key": "auto_switch",
+      "label": "按目录自动切换"
+    },
+    {
+      "key": "manual_switch",
+      "label": "手动版本切换"
+    },
+    {
+      "key": "install_versions",
+      "label": "安装多个版本"
+    },
+    {
+      "key": "native_windows",
+      "label": "原生 Windows"
+    },
+    {
+      "key": "custom_sources",
+      "label": "自定义来源或本地版本"
+    },
+    {
+      "key": "scope",
+      "label": "用户级工具环境"
+    }
+  ],
+  "products": [
+    {
+      "id": "asdf",
+      "name": "asdf",
+      "official_url": "https://asdf-vm.com/",
+      "github_url": "https://github.com/asdf-vm/asdf",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows（WSL2）"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "通过插件统一管理多种语言运行时的 CLI，使用 shims 和 .tool-versions。",
+      "price_summary": "免费开源，工具本体无订阅费用。",
+      "free_tier_limits": "0.16 起核心由 Go 重写，不再是旧版 shell 实现。官方原生支持 Linux/macOS；Windows 使用 WSL2，不支持原生 Windows。插件负责下载安装，可能需要编译器和系统依赖，asdf 不管理运行时的上游系统依赖。项目文件与 mise 有部分兼容，但插件行为并非完全一致。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "工具本身免费，下载的运行时、SDK、软件包和第三方服务另计。"
+        }
+      ],
+      "features": {
+        "multi_runtime": {
+          "value": "yes",
+          "note": "插件可分别管理 Node.js、Ruby 等语言。"
+        },
+        "project_version": {
+          "value": "yes",
+          "note": ".tool-versions 可记录多工具版本。"
+        },
+        "auto_switch": {
+          "value": "yes",
+          "note": "shims 根据当前目录查找版本文件。"
+        },
+        "manual_switch": {
+          "value": "yes",
+          "note": "asdf set 及 ASDF_<TOOL>_VERSION 覆盖。"
+        },
+        "install_versions": {
+          "value": "yes",
+          "note": "asdf install，具体安装依插件。"
+        },
+        "native_windows": {
+          "value": "no",
+          "note": "官网明确原生 Windows 不支持；WSL2 可用。"
+        },
+        "custom_sources": {
+          "value": "yes",
+          "note": "支持指定插件 Git URL；插件来源需信任。"
+        },
+        "scope": {
+          "value": "yes",
+          "note": "用户目录及 PATH shims；系统依赖可能需提权。"
+        }
+      },
+      "sources": [
+        "https://github.com/asdf-vm/asdf",
+        "https://github.com/asdf-vm/asdf/releases/tag/v0.20.3",
+        "https://github.com/asdf-vm/asdf/blob/v0.20.3/LICENSE",
+        "https://asdf-vm.com/guide/getting-started.html",
+        "https://asdf-vm.com/guide/upgrading-to-v0-16.html",
+        "https://asdf-vm.com/guide/introduction.html",
+        "https://asdf-vm.com/guide/versions.html",
+        "https://asdf-vm.com/guide/plugins.html"
+      ],
+      "github_stars": null,
+      "latest_release": "0.20.3",
+      "latest_release_date": "2026-12-24 23:02",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "nvm",
+      "name": "nvm",
+      "official_url": "https://github.com/nvm-sh/nvm",
+      "github_url": "https://github.com/nvm-sh/nvm",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows（WSL）"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "POSIX shell 中每用户、每会话管理 Node.js 版本的工具。",
+      "price_summary": "免费开源，工具本体无订阅费用。",
+      "free_tier_limits": "通过 shell 函数切换 Node.js 和对应 npm；.nvmrc 可供 nvm use/install 读取，自动随目录切换需要额外 shell hook。Windows WSL 可以使用，但不是 NVM for Windows；原生 fish 不受支持。可使用镜像，旧版没有适配二进制时可能需源码编译。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "工具本身免费，下载的运行时、SDK、软件包和第三方服务另计。"
+        }
+      ],
+      "features": {
+        "multi_runtime": {
+          "value": "no",
+          "note": "面向 Node.js，不是通用运行时管理器。"
+        },
+        "project_version": {
+          "value": "yes",
+          "note": ".nvmrc 可供 nvm use/install。"
+        },
+        "auto_switch": {
+          "value": "partial",
+          "note": "文档提供 shell hook；默认手动。"
+        },
+        "manual_switch": {
+          "value": "yes",
+          "note": "nvm use、alias default。"
+        },
+        "install_versions": {
+          "value": "yes",
+          "note": "nvm install，多版本共存。"
+        },
+        "native_windows": {
+          "value": "no",
+          "note": "Windows 使用 WSL；不是原生产品。"
+        },
+        "custom_sources": {
+          "value": "yes",
+          "note": "NVM_NODEJS_ORG_MIRROR 可选镜像。"
+        },
+        "scope": {
+          "value": "yes",
+          "note": "每用户、每 shell；全局 npm 包分版本。"
+        }
+      },
+      "sources": [
+        "https://github.com/nvm-sh/nvm",
+        "https://github.com/nvm-sh/nvm/releases/tag/v0.42.0",
+        "https://github.com/nvm-sh/nvm/blob/v0.42.0/README.md",
+        "https://github.com/nvm-sh/nvm/blob/v0.42.0/LICENSE.md"
+      ],
+      "github_stars": null,
+      "latest_release": "0.42.0",
+      "latest_release_date": "2026-12-12 15:03",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "nvm-for-windows",
+      "name": "NVM for Windows",
+      "official_url": "https://nvm-windows.com/",
+      "github_url": "https://github.com/nvm-windows/nvm",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "原生 Windows Node.js 版本管理器，v2 支持 shim 与 link 模式。",
+      "price_summary": "MIT 社区版免费开源；Certified Builds 和附加包另售，公开价格未核实。",
+      "free_tier_limits": "v2 是独立重写项目，与 POSIX nvm 不同。shim 模式可按目录探测 .nvmrc、.node-version 或 package.json，link 模式切换全局激活链接；不要把两种行为混为一谈。社区版自 v2.0.0-hotfix.2 起安装器签名，无强制管理员权限，但安装位置与链接权限有要求。商用 Certified Builds 的 MSI/Intune、策略、审计及信任制品属于另售版本或附加包。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MIT 社区版本体免费，社区安装包现已签名。"
+        },
+        {
+          "plan": "商业 Certified Builds",
+          "price": "价格未核实",
+          "currency": null,
+          "period": null,
+          "note": "另售受控 IT 部署版本及附加包，公开价格未核实。"
+        }
+      ],
+      "features": {
+        "multi_runtime": {
+          "value": "no",
+          "note": "只管理 Node.js 系列。"
+        },
+        "project_version": {
+          "value": "yes",
+          "note": "shim 模式检测项目版本文件。"
+        },
+        "auto_switch": {
+          "value": "yes",
+          "note": "shim 模式按目录解析；link 模式不等价。"
+        },
+        "manual_switch": {
+          "value": "yes",
+          "note": "nvm use 及别名，作用域取决模式。"
+        },
+        "install_versions": {
+          "value": "yes",
+          "note": "多版本安装及缓存。"
+        },
+        "native_windows": {
+          "value": "yes",
+          "note": "Windows 原生安装与集成。"
+        },
+        "custom_sources": {
+          "value": "yes",
+          "note": "支持本地离线下载配置；受控私有镜像为商业策略功能。"
+        },
+        "scope": {
+          "value": "yes",
+          "note": "社区版可无管理员安装；系统目录仍受 Windows 权限保护。"
+        }
+      },
+      "sources": [
+        "https://github.com/nvm-windows/nvm",
+        "https://github.com/nvm-windows/nvm/releases/tag/v2.1.0",
+        "https://github.com/nvm-windows/nvm/blob/v2.1.0/LICENSE",
+        "https://github.com/nvm-windows/nvm/blob/v2.1.0/README.md",
+        "https://github.com/nvm-windows/shim/blob/main/node/README.md",
+        "https://github.com/nvm-windows/docs/blob/main/docs/features/modes.md",
+        "https://nvm-windows.com/certified"
+      ],
+      "github_stars": null,
+      "latest_release": "2.1.0",
+      "latest_release_date": "2026-12-19 01:40",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "fnm",
+      "name": "fnm",
+      "official_url": "https://github.com/Schniz/fnm",
+      "github_url": "https://github.com/Schniz/fnm",
+      "license": "GPL-3.0-only",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Rust 实现的跨平台 Node.js 版本管理器，支持项目版本文件及 shell 集成。",
+      "price_summary": "免费开源，工具本体无订阅费用。",
+      "free_tier_limits": "支持 .node-version 和 .nvmrc；按 shell 配置 fnm env --use-on-cd 后可随目录切换。原生 Windows 与 Unix shell 均有安装说明。可配置 Node.js 下载镜像，镜像信任及运行时更新需单独评估。稳定版 1.39.0 发布于 3 月，不能据此推断停止维护。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "工具本身免费，下载的运行时、SDK、软件包和第三方服务另计。"
+        }
+      ],
+      "features": {
+        "multi_runtime": {
+          "value": "no",
+          "note": "面向 Node.js。"
+        },
+        "project_version": {
+          "value": "yes",
+          "note": ".node-version、.nvmrc。"
+        },
+        "auto_switch": {
+          "value": "yes",
+          "note": "配置 use-on-cd shell 集成后生效。"
+        },
+        "manual_switch": {
+          "value": "yes",
+          "note": "fnm use、default。"
+        },
+        "install_versions": {
+          "value": "yes",
+          "note": "安装多种 Node.js 版本。"
+        },
+        "native_windows": {
+          "value": "yes",
+          "note": "原生 Windows。"
+        },
+        "custom_sources": {
+          "value": "yes",
+          "note": "FNM_NODE_DIST_MIRROR 配置镜像。"
+        },
+        "scope": {
+          "value": "yes",
+          "note": "用户环境由 shell 注入。"
+        }
+      },
+      "sources": [
+        "https://github.com/Schniz/fnm",
+        "https://github.com/Schniz/fnm/releases/tag/v1.39.0",
+        "https://github.com/Schniz/fnm/blob/v1.39.0/Cargo.toml",
+        "https://github.com/Schniz/fnm/blob/v1.39.0/LICENSE",
+        "https://github.com/Schniz/fnm/blob/v1.39.0/README.md"
+      ],
+      "github_stars": null,
+      "latest_release": "1.39.0",
+      "latest_release_date": "2026-03-06 23:23",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "稳定版较旧",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "pyenv",
+      "name": "pyenv",
+      "official_url": "https://github.com/pyenv/pyenv",
+      "github_url": "https://github.com/pyenv/pyenv",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows（WSL）"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Python 解释器版本管理器，通过 shims 和 .python-version 选择解释器。",
+      "price_summary": "免费开源，工具本体无订阅费用。",
+      "free_tier_limits": "pyenv install 主要通过 python-build 构建 Python，通常需要编译器及系统库。原生 Windows 应使用独立 pyenv-win，而不是把 WSL 等同原生支持。pyenv 自身不会自动创建虚拟环境；pyenv-virtualenv 等是独立插件，pip/依赖锁文件独立。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "工具本身免费，下载的运行时、SDK、软件包和第三方服务另计。"
+        }
+      ],
+      "features": {
+        "multi_runtime": {
+          "value": "no",
+          "note": "管理 Python 及其实现。"
+        },
+        "project_version": {
+          "value": "yes",
+          "note": ".python-version。"
+        },
+        "auto_switch": {
+          "value": "yes",
+          "note": "shim 根据目录与版本优先级解析。"
+        },
+        "manual_switch": {
+          "value": "yes",
+          "note": "pyenv local/global/shell。"
+        },
+        "install_versions": {
+          "value": "yes",
+          "note": "python-build 安装多个解释器。"
+        },
+        "native_windows": {
+          "value": "no",
+          "note": "原生 Windows 由单独 pyenv-win 项目支持。"
+        },
+        "custom_sources": {
+          "value": "yes",
+          "note": "python-build 自定义定义和镜像。"
+        },
+        "scope": {
+          "value": "yes",
+          "note": "用户目录及 shims；编译依赖可能需管理员。"
+        }
+      },
+      "sources": [
+        "https://github.com/pyenv/pyenv",
+        "https://github.com/pyenv/pyenv/releases/tag/v2.9.1",
+        "https://github.com/pyenv/pyenv/blob/v2.9.1/LICENSE",
+        "https://github.com/pyenv/pyenv/blob/v2.9.1/README.md",
+        "https://github.com/pyenv/pyenv/blob/v2.9.1/plugins/python-build/README.md",
+        "https://github.com/pyenv-win/pyenv-win"
+      ],
+      "github_stars": null,
+      "latest_release": "2.9.1",
+      "latest_release_date": "2026-12-16 17:23",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "sdkman",
+      "name": "SDKMAN!",
+      "official_url": "https://sdkman.io/",
+      "github_url": "https://github.com/sdkman/sdkman-cli",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows（WSL）"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "面向 JDK 及 JVM 生态 SDK 的多版本管理器，既有 shell 命令也有迁移中的 Rust 组件。",
+      "price_summary": "免费开源，工具本体无订阅费用。",
+      "free_tier_limits": "官方当前脚本版本 5.24.1，独立 native 组件 v0.8.1；文档例子版本不等于最新。配置 .sdkmanrc 与 sdkman_auto_env 可按项目切换。可链接已有本地 SDK，移除链接不会删除其原始安装；Windows 通过 WSL 或有局限的 Git Bash/MinGW，不是原生 Windows。各 JDK 厂商授权及费用独立。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "工具本身免费，下载的运行时、SDK、软件包和第三方服务另计。"
+        }
+      ],
+      "features": {
+        "multi_runtime": {
+          "value": "yes",
+          "note": "JDK、Scala、Groovy、Gradle 等支持的候选 SDK。"
+        },
+        "project_version": {
+          "value": "yes",
+          "note": ".sdkmanrc 多项版本配置。"
+        },
+        "auto_switch": {
+          "value": "yes",
+          "note": "启用 sdkman_auto_env 后自动切换与恢复。"
+        },
+        "manual_switch": {
+          "value": "yes",
+          "note": "sdk use/default/env。"
+        },
+        "install_versions": {
+          "value": "yes",
+          "note": "多个 SDK 版本并存。"
+        },
+        "native_windows": {
+          "value": "no",
+          "note": "官方安装说明明确不支持原生 Windows。"
+        },
+        "custom_sources": {
+          "value": "yes",
+          "note": "可指定现存 SDK 的本地路径。"
+        },
+        "scope": {
+          "value": "yes",
+          "note": "用户 SDK 目录与当前 shell。"
+        }
+      },
+      "sources": [
+        "https://github.com/sdkman/sdkman-cli",
+        "https://github.com/sdkman/sdkman-cli/releases/tag/5.24.1",
+        "https://github.com/sdkman/sdkman-cli/blob/5.24.1/LICENSE",
+        "https://github.com/sdkman/sdkman-cli-native/releases/tag/v0.8.1",
+        "https://sdkman.io/install/",
+        "https://sdkman.io/usage/",
+        "https://sdkman.io/vendors/"
+      ],
+      "github_stars": null,
+      "latest_release": "5.24.1",
+      "latest_release_date": "2026-12-17 03:27",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "rbenv",
+      "name": "rbenv",
+      "official_url": "https://github.com/rbenv/rbenv",
+      "github_url": "https://github.com/rbenv/rbenv",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Ruby 版本切换器，通过 shims 和 .ruby-version 为项目选择 Ruby。",
+      "price_summary": "免费开源，工具本体无订阅费用。",
+      "free_tier_limits": "rbenv 核心负责选择版本；rbenv install 来自另外的 ruby-build 插件，需要编译工具及库，版本定义需更新。Gem、Bundler 与应用依赖锁文件独立。稳定 1.3.2 发布较早，不等于已停止维护；原生 Windows 未见官方支持。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "工具本身免费，下载的运行时、SDK、软件包和第三方服务另计。"
+        }
+      ],
+      "features": {
+        "multi_runtime": {
+          "value": "no",
+          "note": "面向 Ruby。"
+        },
+        "project_version": {
+          "value": "yes",
+          "note": ".ruby-version。"
+        },
+        "auto_switch": {
+          "value": "yes",
+          "note": "shims 按目录自动解析。"
+        },
+        "manual_switch": {
+          "value": "yes",
+          "note": "rbenv local/global/shell。"
+        },
+        "install_versions": {
+          "value": "partial",
+          "note": "需安装 ruby-build 插件或独立安装版本。"
+        },
+        "native_windows": {
+          "value": "unknown",
+          "note": "官方文档面向类 Unix，原生 Windows 未核实。"
+        },
+        "custom_sources": {
+          "value": "yes",
+          "note": "ruby-build 插件支持镜像及自定义构建定义。"
+        },
+        "scope": {
+          "value": "yes",
+          "note": "用户目录 shims；编译依赖可能需管理员。"
+        }
+      },
+      "sources": [
+        "https://github.com/rbenv/rbenv",
+        "https://github.com/rbenv/rbenv/releases/tag/v1.3.2",
+        "https://github.com/rbenv/rbenv/blob/v1.3.2/LICENSE",
+        "https://github.com/rbenv/rbenv/blob/v1.3.2/README.md",
+        "https://github.com/rbenv/ruby-build"
+      ],
+      "github_stars": null,
+      "latest_release": "1.3.2",
+      "latest_release_date": "2025-01-08 22:05",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "稳定版较旧",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "volta",
+      "name": "Volta",
+      "official_url": "https://volta.sh/",
+      "github_url": "https://github.com/volta-cli/volta",
+      "license": "BSD-2-Clause",
+      "open_source": true,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "曾用于自动固定 Node.js 与 JavaScript 工具链的跨平台管理器，现已停止维护。",
+      "price_summary": "免费开源，工具本体无订阅费用。",
+      "free_tier_limits": "官方 README 明确停止维护，不能承诺修复未来系统和生态兼容问题，推荐迁移 mise。已有可用的部署无需立即迁移，但建议规划替换；新项目优先选择仍维护的工具。volta pin 在 package.json 固定运行时和工具链版本，不是应用依赖锁文件。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "工具本身免费，下载的运行时、SDK、软件包和第三方服务另计。"
+        }
+      ],
+      "features": {
+        "multi_runtime": {
+          "value": "partial",
+          "note": "Node.js 与 JavaScript 包管理器/CLI，不是通用多语言。"
+        },
+        "project_version": {
+          "value": "yes",
+          "note": "package.json 的 volta 字段。"
+        },
+        "auto_switch": {
+          "value": "yes",
+          "note": "shim 自动匹配项目工具链。"
+        },
+        "manual_switch": {
+          "value": "yes",
+          "note": "volta pin/install/run。"
+        },
+        "install_versions": {
+          "value": "yes",
+          "note": "安装并选择多个工具版本。"
+        },
+        "native_windows": {
+          "value": "yes",
+          "note": "旧版本具备原生 Windows 安装器；后续兼容无保证。"
+        },
+        "custom_sources": {
+          "value": "yes",
+          "note": "官方 hooks 支持自定义下载来源。"
+        },
+        "scope": {
+          "value": "yes",
+          "note": "用户工具环境；Windows 安装和 PATH 权限另计。"
+        }
+      },
+      "sources": [
+        "https://github.com/volta-cli/volta",
+        "https://github.com/volta-cli/volta/releases/tag/v2.0.2",
+        "https://github.com/volta-cli/volta/blob/v2.0.2/LICENSE",
+        "https://docs.volta.sh/reference/pin",
+        "https://docs.volta.sh/guide/understanding",
+        "https://docs.volta.sh/advanced/hooks",
+        "https://github.com/volta-cli/volta/issues/2080"
+      ],
+      "github_stars": null,
+      "latest_release": "2.0.2",
+      "latest_release_date": "2024-12-05 14:48",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "停止维护",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    }
+  ]
+}
