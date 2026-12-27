@@ -13,5 +13,5 @@ test('HTTP web servers separate core proxy, optional modules, commercial tiers a
  assert.match(l.free_tier_limits,/不支持后端 SSL\/TLS/);assert.equal(l.github_url,'https://github.com/lighttpd/lighttpd1.4');
  assert.equal(o.features.web_admin.value,'yes');assert.match(o.price_summary,/1 域名/);assert.equal(o.prices.find(x=>x.period==='year').price,'110');
  for(const p of cat.products){assert.equal(p.open_source,true);assert.equal(logo[p.id],undefined);assert.deepEqual(Object.keys(p.features),cat.features.map(x=>x.key));for(const k of [p.summary,p.price_summary,p.free_tier_limits,p.latest_release_date_note,...p.prices.map(y=>y.note),...Object.values(p.features).map(y=>y.note)].filter(Boolean)){assert.equal(typeof en[k],'string',k);assert.doesNotMatch(en[k],/[\u4e00-\u9fff]/,k)}}
- assert.match(read('site/src/config.ts'),/"web-hosting", "http-web-servers", "cdn-edge-security"/);assert.match(read('site/src/pages/c/[slug].astro'),/data-http-web-servers-notes/);
+ assert.match(read('site/src/config.ts'),/"web-hosting", "overseas-vps", "http-web-servers", "cdn-edge-security"/);assert.match(read('site/src/pages/c/[slug].astro'),/data-http-web-servers-notes/);
 });
