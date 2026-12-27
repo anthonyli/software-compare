@@ -42,7 +42,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "security",
     name: "安全隐私",
-    slugs: ["antivirus-security", "application-firewalls", "identity-platforms", "password-managers", "authenticators", "vpn-clients"],
+    slugs: ["antivirus-security", "application-firewalls", "identity-platforms", "password-managers", "authenticators", "vpn-clients", "private-overlay-networks"],
   },
   {
     id: "dev",
@@ -83,6 +83,7 @@ export const categoryMonograms: Record<string, string> = {
   "overseas-vps": "云",
   "self-hosted-project-management": "项",
   "cloud-team-project-management": "项",
+  "private-overlay-networks": "网",
   "javascript-package-managers": "包",
   "python-package-managers": "包",
   "runtime-version-managers": "版",
@@ -287,6 +288,7 @@ export const categoryTints: Record<string, string> = {
   "overseas-vps": "#E7EEF2",
   "self-hosted-project-management": "#EAEFE9",
   "cloud-team-project-management": "#E8EDF3",
+  "private-overlay-networks": "#E4F0EF",
   "javascript-package-managers": "#EEF0E5",
   "python-package-managers": "#EAF0E9",
   "runtime-version-managers": "#E9EEF1",
