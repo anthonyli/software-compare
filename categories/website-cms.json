@@ -1,0 +1,654 @@
+{
+  "category_slug": "website-cms",
+  "category_name_zh": "网站内容管理（CMS）",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "开源 CMS 核心免费不等于网站运行免费；服务器、域名、邮件、支付和付费扩展均可能产生费用。内容编辑器、网站版式、可自定义数据模型和多阶段审核不是同一能力。托管服务和自建版分开比较；API 不等于所有内容可匿名读取。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "自建部署"
+    },
+    {
+      "key": "editor",
+      "label": "可视化内容编辑"
+    },
+    {
+      "key": "content_model",
+      "label": "结构化内容模型"
+    },
+    {
+      "key": "extensions",
+      "label": "主题与扩展"
+    },
+    {
+      "key": "multilingual",
+      "label": "多语言内容"
+    },
+    {
+      "key": "roles",
+      "label": "角色与权限"
+    },
+    {
+      "key": "workflow",
+      "label": "审核与历史版本"
+    },
+    {
+      "key": "api",
+      "label": "API / Headless"
+    },
+    {
+      "key": "seo",
+      "label": "SEO 与站点结构"
+    },
+    {
+      "key": "membership",
+      "label": "会员与邮件订阅"
+    },
+    {
+      "key": "data_export",
+      "label": "数据导出与备份"
+    }
+  ],
+  "products": [
+    {
+      "id": "wordpress",
+      "name": "WordPress.org",
+      "official_url": "https://wordpress.org/",
+      "github_url": "https://github.com/WordPress/WordPress",
+      "license": "GPL-2.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "自建"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "成熟的 PHP 网站管理和博客平台，区块编辑与主题插件生态丰富。",
+      "price_summary": "自建核心免费；托管、域名、商用扩展与第三方服务独立计费。",
+      "free_tier_limits": "自建核心无厂商账户、席位或文章计量；需 PHP 和 MySQL/MariaDB，生产应更新仍获安全支持的依赖。WordPress.com 托管不是 WordPress.org 的免费额度。备份包含数据库及 wp-content / 配置，普通内容导出不能替代完整备份。核心默认不收集网站访问分析，但更新会连接 WordPress.org；托管、主题插件可能有各自数据处理。",
+      "prices": [
+        {
+          "plan": "核心软件（自建）",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件无许可费；服务器、域名及可选扩展另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "PHP、MySQL/MariaDB，自己负责升级维护。"
+        },
+        "editor": {
+          "value": "yes",
+          "note": "区块编辑；站点整体可视化编辑需要区块主题。"
+        },
+        "content_model": {
+          "value": "yes",
+          "note": "可注册自定义文章类型和分类；复杂 UI/字段可能需插件。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "主题、插件与区块扩展。"
+        },
+        "multilingual": {
+          "value": "partial",
+          "note": "翻译内容通过插件或 Multisite 方案；不是核心逐文章翻译管理。"
+        },
+        "roles": {
+          "value": "yes",
+          "note": "六种预设角色与自定义 capabilities。"
+        },
+        "workflow": {
+          "value": "partial",
+          "note": "草稿、投稿待审和恢复版本；复杂多阶段审批要扩展。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "REST API；自定义类型需明确暴露，权限仍有效。"
+        },
+        "seo": {
+          "value": "partial",
+          "note": "固定链接、基础站点结构；高级 SEO 插件按需。"
+        },
+        "membership": {
+          "value": "partial",
+          "note": "用户注册与评论；付费会员/群发邮件通常需要插件或服务。"
+        },
+        "data_export": {
+          "value": "yes",
+          "note": "自建文件与数据库完整备份；导出内容不含完整运行环境。"
+        }
+      },
+      "sources": [
+        "https://wordpress.org/about/license/",
+        "https://wordpress.org/about/requirements/",
+        "https://wordpress.org/documentation/article/site-editor/",
+        "https://wordpress.org/documentation/article/roles-and-capabilities/",
+        "https://wordpress.org/documentation/article/revisions/",
+        "https://developer.wordpress.org/advanced-administration/wordpress/multilingual/",
+        "https://developer.wordpress.org/reference/functions/register_post_type/",
+        "https://developer.wordpress.org/rest-api/extending-the-rest-api/adding-rest-api-support-for-custom-content-types/",
+        "https://developer.wordpress.org/advanced-administration/security/backup/files/",
+        "https://developer.wordpress.org/reference/classes/WP_Privacy_Policy_Content/",
+        "https://developer.wordpress.org/reference/classes/wp_site_health/get_test_dotorg_communication/",
+        "https://wordpress.org/news/2026/12/vince/"
+      ],
+      "github_stars": 21609,
+      "latest_release": "7.2",
+      "latest_release_date": "2026-12-08",
+      "latest_release_date_note": "官方发行日期（未公布确切时间）；GitHub 为镜像，非 GitHub Release。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "drupal",
+      "name": "Drupal core",
+      "official_url": "https://www.drupal.org/",
+      "github_url": "https://github.com/drupal/drupal",
+      "license": "GPL-2.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "自建"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "面向结构化内容、复杂权限、多个语言和多渠道发布的可扩展 CMS 核心。",
+      "price_summary": "自建核心免费，托管、开发实施及可选服务另计。",
+      "free_tier_limits": "核心没有软件席位费用或内容额度；Drupal 12 使用 PHP 8.5+、Symfony 8，需要支持的数据库和自管运维。Drupal CMS 是预配置发行方案，不等于 Drupal core 默认包括 Canvas。星标来自公开镜像；数据保存在自行选择的部署环境，外部模块另行核查。",
+      "prices": [
+        {
+          "plan": "核心软件（自建）",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件无许可费；服务器、域名及可选扩展另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Composer 部署和自建 Web、PHP、数据库。"
+        },
+        "editor": {
+          "value": "yes",
+          "note": "核心内容及媒体编辑、页面布局；Canvas 属于独立方案。"
+        },
+        "content_model": {
+          "value": "yes",
+          "note": "内容类型、字段、分类、Views 与实体。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "主题、模块、发行方案与 recipes。"
+        },
+        "multilingual": {
+          "value": "yes",
+          "note": "核心语言/内容翻译和翻译工作流。"
+        },
+        "roles": {
+          "value": "yes",
+          "note": "基于角色的访问权限。"
+        },
+        "workflow": {
+          "value": "yes",
+          "note": "启用 Workflows 和 Content Moderation 后管理发布版本与独立审核草稿。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "核心 JSON:API，按实体权限；翻译和版本 API 并非全部 CRUD。"
+        },
+        "seo": {
+          "value": "partial",
+          "note": "站点路由和内容管理；高阶元数据、SEO 和站点地图依模块。"
+        },
+        "membership": {
+          "value": "partial",
+          "note": "核心用户账户与权限；付费会员和邮件营销依扩展。"
+        },
+        "data_export": {
+          "value": "partial",
+          "note": "自建文件和数据库可备份；配置导出不等于内容完整备份。"
+        }
+      },
+      "sources": [
+        "https://classic.drupal.org/project/drupal",
+        "https://classic.drupal.org/about/licensing",
+        "https://www.drupal.org/about/overview/technical",
+        "https://www.drupal.org/about/12",
+        "https://classic.drupal.org/what-is-drupal",
+        "https://classic.drupal.org/docs/getting-started/understanding-drupal/overview-of-drupal",
+        "https://api.drupal.org/api/drupal/core%21modules%21content_moderation%21content_moderation.module/10",
+        "https://www.drupal.org/docs/core-modules-and-themes/core-modules/jsonapi-module/revisions",
+        "https://classic.drupal.org/docs/core-modules-and-themes/core-modules/jsonapi-module/translations",
+        "https://classic.drupal.org/docs/updating-drupal/how-to-back-up-your-drupal-site",
+        "https://classic.drupal.org/docs/administering-a-drupal-site/configuration-management/managing-your-sites-configuration",
+        "https://classic.drupal.org/project/drupal/releases/12.0.1"
+      ],
+      "github_stars": 4306,
+      "latest_release": "12.0.1",
+      "latest_release_date": "2026-12-17 01:53",
+      "latest_release_date_note": "官方发行页创建时间（北京时间），非最后修改时间或 GitHub Release。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "joomla",
+      "name": "Joomla!",
+      "official_url": "https://www.joomla.org/",
+      "github_url": "https://github.com/joomla/joomla-cms",
+      "license": "GPL-2.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "自建"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "兼顾网站内容管理、菜单、细粒度 ACL 与多语言的 PHP CMS。",
+      "price_summary": "核心自建免费；独立第三方 Launch 免费 500MB，付费托管从 $5/月起。",
+      "free_tier_limits": "核心没有席位、文章限额；PHP/数据库和扩展另计。Launch.joomla.org 为 CloudAccess.net 独立提供：500MB、子域名、可安装扩展并含 FTP/phpMyAdmin，稳定站需每30天登录续期，测试版可能每日续期；需手机短信验证，免费绑卡及到期数据留存未核实。升级从 $5/月，具体容量与地区按供应商。",
+      "prices": [
+        {
+          "plan": "核心软件（自建）",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件无许可费；服务器、域名及可选扩展另计。"
+        },
+        {
+          "plan": "免费托管（第三方）",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "500MB、子域名，每30天续期。"
+        },
+        {
+          "plan": "托管起价（第三方）",
+          "price": "5",
+          "currency": "USD",
+          "period": "month",
+          "note": "起价，独立供应商。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "PHP 与数据库，可部署自有服务器。"
+        },
+        "editor": {
+          "value": "yes",
+          "note": "默认 TinyMCE 编辑文章，模板控制布局。"
+        },
+        "content_model": {
+          "value": "yes",
+          "note": "分类、文章、自定义字段与组件。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "模板、组件、模块、插件。"
+        },
+        "multilingual": {
+          "value": "yes",
+          "note": "核心多语言内容与语言关联。"
+        },
+        "roles": {
+          "value": "yes",
+          "note": "ACL 管理用户组和操作权限。"
+        },
+        "workflow": {
+          "value": "yes",
+          "note": "发布计划与内容版本，支持文章工作流配置。"
+        },
+        "api": {
+          "value": "partial",
+          "note": "核心 REST API 给授权集成访问后台数据；非完整匿名前端渲染 API。"
+        },
+        "seo": {
+          "value": "yes",
+          "note": "搜索引擎友好 URL、元信息及模板管理。"
+        },
+        "membership": {
+          "value": "partial",
+          "note": "用户与注册内置，付费会员和邮件营销依扩展。"
+        },
+        "data_export": {
+          "value": "partial",
+          "note": "自建文件与数据库备份；独立托管服务的备份额度另核。"
+        }
+      },
+      "sources": [
+        "https://www.joomla.org/about-joomla.html",
+        "https://www.joomla.org/about-joomla/core-features.html",
+        "https://guide.joomla.org/user-guide/fields",
+        "https://guide.joomla.org/user-guide/workflows/workflows-workflow",
+        "https://github.com/joomla/joomla-cms/blob/6.2.2/package.json",
+        "https://guide.joomla.org/user-guide/getting-started/getting-started-introduction-to-joomla",
+        "https://manual.joomla.org/docs/next/web-services-api/",
+        "https://launch.joomla.org/",
+        "https://downloads.joomla.org/",
+        "https://github.com/joomla/joomla-cms/blob/6.2.2/LICENSE.txt",
+        "https://github.com/joomla/joomla-cms/releases/tag/6.2.2"
+      ],
+      "github_stars": 5182,
+      "latest_release": "6.2.2",
+      "latest_release_date": "2026-12-02 00:00",
+      "latest_release_date_note": "GitHub 稳定版发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "ghost",
+      "name": "Ghost",
+      "official_url": "https://ghost.org/",
+      "github_url": "https://github.com/TryGhost/Ghost",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "自建"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "以独立出版、博客、Newsletter 和付费会员为中心的可自建平台。",
+      "price_summary": "核心自建免费；Ghost(Pro) 年付起 $216/年、Publisher $348/年、Business $2388/年（展示起价）。",
+      "free_tier_limits": "自建核心无厂商席位收费，需服务器、数据库、邮件及可选分析/CDN；本地 SQLite 是开发用途。Ghost(Pro) 无持续免费套餐，14天试用到期不自动扣款（是否需卡未核实），内容保留45天；选择付费即开始计费，卡支付。年付起价 $216/$348/$2388，员工1/3/15，单文件上限5/100/250MB，Newsletter 1/3/10且页面称每月发送不限；Starter/Publisher 1000会员，Business 页头1000与表格10000不同，实际人数报价以选择器确认。Publisher+ 支持付费会员、自定义主题；Ghost 交易平台费0%，Stripe 手续费及地区可用性另计。首年 .link 域名促销到期标准续费。托管 Web 分析默认可用，分析、邮件打开/点击与来源跟踪可关闭，自建第三方 Tinybird/邮件与支付服务按配置处理数据。",
+      "prices": [
+        {
+          "plan": "核心软件（自建）",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件无许可费；服务器、域名及可选扩展另计。"
+        },
+        {
+          "plan": "托管试用",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "14天，不自动扣款；数据保留45天。"
+        },
+        {
+          "plan": "托管 Starter 年付",
+          "price": "216",
+          "currency": "USD",
+          "period": "year",
+          "note": "年度总价，1000会员，1员工。"
+        },
+        {
+          "plan": "托管 Publisher 年付",
+          "price": "348",
+          "currency": "USD",
+          "period": "year",
+          "note": "年度起价，3员工，支持付费订阅。"
+        },
+        {
+          "plan": "托管 Business 年付",
+          "price": "2388",
+          "currency": "USD",
+          "period": "year",
+          "note": "年度起价，按会员数量重新核价。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "建议 Ubuntu 服务器与受支持数据库；自建运维、邮件另计。"
+        },
+        "editor": {
+          "value": "yes",
+          "note": "文章、页面编辑器与媒体卡片。"
+        },
+        "content_model": {
+          "value": "partial",
+          "note": "文章、页面、标签、会员字段；不是通用任意内容类型模型。"
+        },
+        "extensions": {
+          "value": "partial",
+          "note": "自建主题和集成；Ghost(Pro) Starter 不支持自定义安装主题。"
+        },
+        "multilingual": {
+          "value": "partial",
+          "note": "发布站点可选语言，未见核心多语言内容关联。"
+        },
+        "roles": {
+          "value": "yes",
+          "note": "Owner/Admin/Editor/Author/Contributor 等；托管员工上限依计划。"
+        },
+        "workflow": {
+          "value": "partial",
+          "note": "文章历史可恢复，角色和排期；未核实通用多阶段审核。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "Content API 访问公开内容；Admin API 有密钥和权限。"
+        },
+        "seo": {
+          "value": "yes",
+          "note": "元标签、结构化数据、XML sitemap、canonical 与 RSS。"
+        },
+        "membership": {
+          "value": "yes",
+          "note": "原生会员、Newsletter、Stripe；自建邮件服务与支付费另计，托管付费会员 Publisher+。"
+        },
+        "data_export": {
+          "value": "yes",
+          "note": "JSON/CSV 导出，媒体需备份；Ghost CLI 可生成完整站点备份。"
+        }
+      },
+      "sources": [
+        "https://ghost.org/pricing/",
+        "https://docs.ghost.org/hosting",
+        "https://docs.ghost.org/install",
+        "https://docs.ghost.org/install/local",
+        "https://docs.ghost.org/config",
+        "https://docs.ghost.org/content-api",
+        "https://ghost.org/integrations/stripe/",
+        "https://ghost.org/changelog/internationalization/",
+        "https://ghost.org/changelog/post-history/",
+        "https://ghost.org/help/exports/",
+        "https://ghost.org/help/what-happens-when-my-ghost-pro-trial-ends/",
+        "https://ghost.org/help/which-payment-methods-does-ghost-pro-accept/",
+        "https://ghost.org/help/disabling-analytics/",
+        "https://ghost.org/integrations/tinybird",
+        "https://github.com/TryGhost/Ghost/releases/tag/v6.85.1"
+      ],
+      "github_stars": 56105,
+      "latest_release": "6.85.1",
+      "latest_release_date": "2026-12-22 23:14",
+      "latest_release_date_note": "GitHub 稳定版发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "typo3",
+      "name": "TYPO3",
+      "official_url": "https://typo3.org/",
+      "github_url": "https://github.com/TYPO3/typo3",
+      "license": "GPL-2.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "自建"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "面向企业级、多站点和多语言发布的 PHP CMS，强调编辑权限、工作区及扩展。",
+      "price_summary": "核心免费；独立托管、实施和旧版额外延长支持另计。",
+      "free_tier_limits": "自建核心无厂商席位/内容计费；需 PHP 与受支持数据库、运维。14 LTS 官方列出免费维护修复至2027年12月、安全更新至2029年6月；额外延长旧分支支持区别于核心许可。公开 GitHub 镜像星标和官网发布日分别记录。",
+      "prices": [
+        {
+          "plan": "核心软件（自建）",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件无许可费；服务器、域名及可选扩展另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "PHP、数据库与自己维护的站点。"
+        },
+        "editor": {
+          "value": "yes",
+          "note": "页面树、内容元素及后端编辑界面。"
+        },
+        "content_model": {
+          "value": "yes",
+          "note": "可扩展记录类型、内容元素与字段。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "Fluid 模板、系统与社区扩展。"
+        },
+        "multilingual": {
+          "value": "yes",
+          "note": "核心多语言，平行结构或独立翻译页面均可。"
+        },
+        "roles": {
+          "value": "yes",
+          "note": "后端用户、组、权限及数据库挂载。"
+        },
+        "workflow": {
+          "value": "yes",
+          "note": "Workspaces 系统扩展版本及审核发布；相关扩展需适配。"
+        },
+        "api": {
+          "value": "partial",
+          "note": "核心没有开箱即用页面 JSON API；可自行构建或使用 headless 扩展。"
+        },
+        "seo": {
+          "value": "yes",
+          "note": "SEO 系统扩展含元信息、canonical 与 XML sitemap；需启用配置。"
+        },
+        "membership": {
+          "value": "partial",
+          "note": "内置前端用户能力；付费会员/Newsletter 需要扩展或服务。"
+        },
+        "data_export": {
+          "value": "partial",
+          "note": "自建文件和数据库备份；未核实核心通用一键完整导出。"
+        }
+      },
+      "sources": [
+        "https://docs.typo3.org/",
+        "https://docs.typo3.org/m/typo3/reference-coreapi/14.3/en-us/CodingGuidelines/CglPhp/FileStructure.html",
+        "https://get.typo3.org/",
+        "https://docs.typo3.org/c/typo3/cms-workspaces/main/en-us/Administration/Workspaces/Index.html",
+        "https://docs.typo3.org/m/typo3/tutorial-editors/main/en-us/Languages/",
+        "https://docs.typo3.org/m/typo3/reference-coreapi/14.3/en-us/ExtensionArchitecture/Extbase/BeyondHtml/Headless/Index.html",
+        "https://docs.typo3.org/c/typo3/cms-seo/14.3/en-us/Features/Index.html",
+        "https://get.typo3.org/release-notes/14.3.14"
+      ],
+      "github_stars": 1227,
+      "latest_release": "14.3.14",
+      "latest_release_date": "2026-12-15",
+      "latest_release_date_note": "官方发行日期（未公布确切时间）；GitHub 为镜像，非 GitHub Release。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "grav",
+      "name": "Grav",
+      "official_url": "https://getgrav.org/",
+      "github_url": "https://github.com/getgrav/grav",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "自建"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "扁平文件 CMS，以 Markdown、YAML 与 Twig 为基础；Grav 2 增加第一方 API、MCP 和新版管理界面。",
+      "price_summary": "核心免费；付费插件、主题、托管和服务单独计费。",
+      "free_tier_limits": "核心无厂商席位和文章额度；PHP 服务器、自管文件，无需数据库。完整版本审查和一键回滚是 Revisions Pro 付费插件，而文件可自行用 Git 版本管理。Grav 2 API/MCP 使用对应账户权限，外部 AI 的数据处理和费用另计。",
+      "prices": [
+        {
+          "plan": "核心软件（自建）",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件无许可费；服务器、域名及可选扩展另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "PHP、自有文件系统，不需要数据库。"
+        },
+        "editor": {
+          "value": "yes",
+          "note": "新版 Admin 提供内容编辑；Markdown/HTML，非任意拖拽网站设计器。"
+        },
+        "content_model": {
+          "value": "yes",
+          "note": "YAML frontmatter、blueprints 自定义字段。"
+        },
+        "extensions": {
+          "value": "yes",
+          "note": "Twig 主题、插件、GPM；核对 Grav 2 兼容性。"
+        },
+        "multilingual": {
+          "value": "yes",
+          "note": "原生多语言、自动路由映射。"
+        },
+        "roles": {
+          "value": "yes",
+          "note": "账户、角色、ACL 延伸至 API。"
+        },
+        "workflow": {
+          "value": "partial",
+          "note": "Git 文件版本可自管；Revisions Pro 付费提供历史/比较/回滚，非内置多阶段审批。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "Grav 2 第一方 REST 与 MCP，Agent 继承用户权限。"
+        },
+        "seo": {
+          "value": "yes",
+          "note": "可读路由、页面元信息、sitemap 与 SEO hooks。"
+        },
+        "membership": {
+          "value": "unknown",
+          "note": "原生付费会员与群发 Newsletter 未核实，可另查插件。"
+        },
+        "data_export": {
+          "value": "yes",
+          "note": "内容文件可复制/版本管理，CLI/Admin 提供 ZIP 备份。"
+        }
+      },
+      "sources": [
+        "https://getgrav.org/about",
+        "https://getgrav.org/",
+        "https://site.getgrav.org/features",
+        "https://learn.getgrav.org/2/grav-premium/revisions-pro",
+        "https://www.getgrav.org/premium/revisions-pro",
+        "https://github.com/getgrav/grav/blob/2.2.48/LICENSE.txt",
+        "https://github.com/getgrav/grav/releases/tag/2.2.48"
+      ],
+      "github_stars": 15754,
+      "latest_release": "2.2.48",
+      "latest_release_date": "2026-12-22 05:09",
+      "latest_release_date_note": "GitHub 稳定版发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    }
+  ]
+}
