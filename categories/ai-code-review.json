@@ -1,0 +1,789 @@
+{
+  "category_slug": "ai-code-review",
+  "category_name_zh": "AI 代码审查",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "AI 审查是人工评审与测试的补充；评论、审批、合并检查、静态扫描及真实运行测试不是同一能力。按席位、按文件块、按积分和自备模型的计费不能直接等价；本地 CLI 也不代表模型推理或源码处理完全离线。",
+  "features": [
+    {
+      "key": "hosted_pr",
+      "label": "PR/MR 行级审查"
+    },
+    {
+      "key": "pre_pr",
+      "label": "提交前本地审查"
+    },
+    {
+      "key": "context",
+      "label": "仓库上下文"
+    },
+    {
+      "key": "cross_repo",
+      "label": "跨仓库上下文"
+    },
+    {
+      "key": "rules",
+      "label": "自定义审查规则"
+    },
+    {
+      "key": "fix",
+      "label": "修复建议"
+    },
+    {
+      "key": "gates",
+      "label": "合并检查与审批"
+    },
+    {
+      "key": "security",
+      "label": "安全扫描或集成"
+    },
+    {
+      "key": "self_host",
+      "label": "审查引擎自建"
+    },
+    {
+      "key": "byok",
+      "label": "自选模型 / BYOK"
+    },
+    {
+      "key": "privacy",
+      "label": "源码处理与训练边界"
+    }
+  ],
+  "products": [
+    {
+      "id": "coderabbit",
+      "name": "CodeRabbit",
+      "official_url": "https://www.coderabbit.ai",
+      "github_url": null,
+      "license": "专有",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "GitHub",
+        "GitLab",
+        "Bitbucket",
+        "Azure DevOps",
+        "CLI",
+        "IDE"
+      ],
+      "pricing_model": "按量付费",
+      "summary": "AI 审查服务，提供行级评论、仓库上下文、规则和代码修改建议。",
+      "price_summary": "新按量：Essentials 每25文件 $1，Advanced 每50文件 $3；每次基础审查封顶 $5/$10，额外能力另计。",
+      "free_tier_limits": "免费不限公开/私有仓库，私有 PR 仅摘要、IDE/CLI 各3次/人/滚动小时；公开 OSS 审查免费，PR 1–10 次/人/小时及仓库范围，少于10星可能须手动触发。无卡 Advanced 试用14天。1 Carrot=$1；Essentials 1/25文件，Advanced 3/50，Enterprise 4/100（标准基础封顶5/10/10）；至多500选中文件。新提交的复审另计，默认5次推送后暂停自动审查；额外每5关联仓库或检查1 Carrot；每次含关联仓库5/10/20、检查3/5/10。现有按席位订阅维持原价，不能当作新客户价格；Carrots 到期不结转。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "私有 PR 摘要，IDE 和 CLI 限额；公开 OSS 另有免费审查。"
+        },
+        {
+          "plan": "Essentials 每25文件块",
+          "price": "1",
+          "currency": "USD",
+          "period": null,
+          "note": "每次基础审查上限 $5，额外检查另计。"
+        },
+        {
+          "plan": "Advanced 每50文件块",
+          "price": "3",
+          "currency": "USD",
+          "period": null,
+          "note": "每次基础审查上限 $10。"
+        },
+        {
+          "plan": "Enterprise 每100文件块",
+          "price": "4",
+          "currency": "USD",
+          "period": null,
+          "note": "标准价基础封顶 $10；合同价优先。"
+        }
+      ],
+      "features": {
+        "hosted_pr": {
+          "value": "partial",
+          "note": "公开 OSS 完整审查；免费私有 PR 摘要，付费行级。"
+        },
+        "pre_pr": {
+          "value": "yes",
+          "note": "CLI/IDE 预审，按量套餐同价。"
+        },
+        "context": {
+          "value": "yes",
+          "note": "整仓上下文、调用关系、历史经验。"
+        },
+        "cross_repo": {
+          "value": "partial",
+          "note": "关联仓库计量；5/10/20 个每次。"
+        },
+        "rules": {
+          "value": "yes",
+          "note": "团队规则和可编辑 learnings。"
+        },
+        "fix": {
+          "value": "yes",
+          "note": "一键修复建议、复杂 Agent 操作另计。"
+        },
+        "gates": {
+          "value": "partial",
+          "note": "Pre-merge 检查；高级安全阻断与可选自动化依计划策略。"
+        },
+        "security": {
+          "value": "partial",
+          "note": "核心集成 lint/SAST；独立 Secure 为 Advanced/Enterprise，Deep Scan 另计。"
+        },
+        "self_host": {
+          "value": "partial",
+          "note": "仅 Enterprise ≥500 用户席位可自建；反向隧道不是自建。"
+        },
+        "byok": {
+          "value": "unknown",
+          "note": "自建模型供应方式按合同，本轮未核实一般 BYOK。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "厂商称不用于训练；代码缓存/知识库可配置，私有支持日志可按设置记录模型输出。"
+        }
+      },
+      "sources": [
+        "https://www.coderabbit.ai/pricing",
+        "https://www.coderabbit.ai/oss",
+        "https://docs.coderabbit.ai/management/plans",
+        "https://docs.coderabbit.ai/faq",
+        "https://docs.coderabbit.ai/guides/code-review-overview",
+        "https://docs.coderabbit.ai/cli",
+        "https://docs.coderabbit.ai/knowledge-base/index",
+        "https://docs.coderabbit.ai/self-hosted/overview"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "未发现对应公开服务版本，不采用客户端仓库版本。",
+      "maintenance_status": null,
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "greptile",
+      "name": "Greptile",
+      "official_url": "https://www.greptile.com/",
+      "github_url": null,
+      "license": "专有",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "GitHub",
+        "GitLab",
+        "Bitbucket",
+        "IDE",
+        "MCP"
+      ],
+      "pricing_model": "按量付费",
+      "summary": "代码库图谱与团队规则驱动的自动审查，按审查深度计积分。",
+      "price_summary": "Pro $1/credit；Core $100/月仅1人无限 Lite，其余仍按积分；企业自建询价。",
+      "free_tier_limits": "Pro/Core 新客100积分有效2周，非永久免费，绑卡未核实。Lite 0.25（Pro 仅 Auto 模式），Base 1、Plus 3、Apex 10、Auto 约1.5；TREX/Guard 每次3。Core 无限 Lite 只限一名开发者。Pro/Core 可用 ChatGPT 登录享符合条件积分费用减免80%（即支付20%），资格与具体产品以官方费率为准，不是无条件免费。符合条件非商用 OSI 开源项目可申请免费；Pre-Series A ≤20员工/过去12月营收<$2M 可申请6个月每月500积分。",
+      "prices": [
+        {
+          "plan": "Pro 每积分",
+          "price": "1",
+          "currency": "USD",
+          "period": null,
+          "note": "按需购买，无月订阅；Base 一积分。"
+        },
+        {
+          "plan": "Core",
+          "price": "100",
+          "currency": "USD",
+          "period": "month",
+          "note": "1 名开发者无限 Lite，其余积分另计。"
+        },
+        {
+          "plan": "首期试用积分",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "100 积分，2 周有效。"
+        }
+      ],
+      "features": {
+        "hosted_pr": {
+          "value": "yes",
+          "note": "自动 PR 行级审查，支持多 Git 平台；具体版本依计划。"
+        },
+        "pre_pr": {
+          "value": "partial",
+          "note": "编码 Agent/MCP 与 IDE 修复交接；独立离线引擎未核实。"
+        },
+        "context": {
+          "value": "yes",
+          "note": "代码库图谱。"
+        },
+        "cross_repo": {
+          "value": "yes",
+          "note": "Pro/Core 跨仓库上下文及 KB MCP。"
+        },
+        "rules": {
+          "value": "yes",
+          "note": "反馈学习与团队定制上下文。"
+        },
+        "fix": {
+          "value": "yes",
+          "note": "建议交回 IDE/编码 Agent。"
+        },
+        "gates": {
+          "value": "partial",
+          "note": "可选自动审批，须遵守仓库规则。"
+        },
+        "security": {
+          "value": "partial",
+          "note": "Guard 及 TREX 等独立积分能力；不代表每次基础审查均运行。"
+        },
+        "self_host": {
+          "value": "partial",
+          "note": "Enterprise Docker/Helm、自建隔离环境，非免费。"
+        },
+        "byok": {
+          "value": "partial",
+          "note": "Enterprise 自备 LLM endpoint/key；普通云非通用 BYOK。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "当前云端加密缓存源码至撤销访问；匿名化数据可能训练，可管理员退出；自建默认不收集训练数据。"
+        }
+      },
+      "sources": [
+        "https://www.greptile.com/pricing",
+        "https://www.greptile.com/security",
+        "https://www.greptile.com/docs/introduction",
+        "https://www.greptile.com/blog/greptile-v6"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "未发现对应公开服务版本，不采用客户端仓库版本。",
+      "maintenance_status": null,
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "qodo",
+      "name": "Qodo",
+      "official_url": "https://www.qodo.ai/",
+      "github_url": null,
+      "license": "专有",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "GitHub",
+        "GitLab",
+        "Bitbucket",
+        "Azure DevOps",
+        "CLI",
+        "IDE"
+      ],
+      "pricing_model": "订阅",
+      "summary": "面向跨仓库的托管 AI 审查平台，原 Qodo Merge 演进，非社区 PR-Agent。",
+      "price_summary": "Pro Team $30/月 2000 共享积分，$0.015/积分，约19次 PR 审查非保证；企业询价。",
+      "free_tier_limits": "14天无卡试用，价格页称不限审查，但文档明确100次/工作空间/日（00:00 UTC重置）；到期不选付费则暂停，通用永久免费没有，合格 OSS 可申请。$30/月 2000积分、不限用户/仓库，均价约 $1.55/次，PR复杂度影响费用；超量同价到管理员设定月上限，余额按月失效不结转。企业单租户、自建隔离、BYOK/审计另询价。旧 Qodo Merge 不是免费开源 PR-Agent。",
+      "prices": [
+        {
+          "plan": "14天试用",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "100 次/工作空间/日，00:00 UTC重置，无卡。"
+        },
+        {
+          "plan": "Pro Team 2000积分",
+          "price": "30",
+          "currency": "USD",
+          "period": "month",
+          "note": "共享，超量同价并受上限。"
+        }
+      ],
+      "features": {
+        "hosted_pr": {
+          "value": "yes",
+          "note": "GitHub/GitLab/Bitbucket/Azure DevOps，企业 Gerrit。"
+        },
+        "pre_pr": {
+          "value": "yes",
+          "note": "CLI 和编码 Agent 中预审及规则。"
+        },
+        "context": {
+          "value": "yes",
+          "note": "多 Agent 审查与完整仓库上下文。"
+        },
+        "cross_repo": {
+          "value": "yes",
+          "note": "跨关联仓、跨 Git 平台关系分析。"
+        },
+        "rules": {
+          "value": "yes",
+          "note": "Rule Miner、团队规则和技能。"
+        },
+        "fix": {
+          "value": "yes",
+          "note": "简单修改一键应用，复杂交回 Agent。"
+        },
+        "gates": {
+          "value": "partial",
+          "note": "审查规则与治理；自动审批的精确适用范围未核实。"
+        },
+        "security": {
+          "value": "partial",
+          "note": "风险和缺陷审查；不等于独立完整 SAST/运行扫描。"
+        },
+        "self_host": {
+          "value": "partial",
+          "note": "企业合约支持私有化/隔离，普通付费非自建。"
+        },
+        "byok": {
+          "value": "partial",
+          "note": "企业 BYOK。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "价格页明确不以用户代码训练；不同部署留存期限未完全核实。"
+        }
+      },
+      "sources": [
+        "https://www.qodo.ai/pricing/",
+        "https://docs.qodo.ai/pricing-and-usage",
+        "https://www.qodo.ai/formerly-qodo-merge/",
+        "https://docs.qodo.ai/deployment-models",
+        "https://docs.qodo.ai/code-review",
+        "https://docs.qodo.ai/code-review/overview"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "未发现对应公开服务版本，不采用客户端仓库版本。",
+      "maintenance_status": null,
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "pr-agent",
+      "name": "PR-Agent",
+      "official_url": "https://docs.pr-agent.ai/",
+      "github_url": "https://github.com/The-PR-Agent/pr-agent",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "CLI",
+        "Docker",
+        "GitHub",
+        "GitLab",
+        "Bitbucket",
+        "Azure DevOps",
+        "Gitea"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "独立社区维护的开源 PR 审查 Agent；从 Qodo 捐赠而来。",
+      "price_summary": "MIT 软件免费；自建资源和所选模型的实际用量另计。",
+      "free_tier_limits": "没有软件订阅、席位或仓库数量付费墙。自备模型服务/API及 Git 授权，模型费用按供应商；本地 Git provider 输出本地文件，不会向托管 PR 发评论，但仍可能调用远程模型。GitHub Actions、Docker/Webhook 可自建。托管 Qodo 与本项目功能和价格独立。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MIT 代码；模型及资源自理。"
+        }
+      ],
+      "features": {
+        "hosted_pr": {
+          "value": "yes",
+          "note": "主流 Git provider 的 Review/Describe/Improve；功能随平台。"
+        },
+        "pre_pr": {
+          "value": "yes",
+          "note": "CLI 本地 Git provider，结果写本地。"
+        },
+        "context": {
+          "value": "partial",
+          "note": "补充 PR 元数据、diff 与上下文文件；范围依 provider。"
+        },
+        "cross_repo": {
+          "value": "unknown",
+          "note": "完整跨仓库依赖图未核实。"
+        },
+        "rules": {
+          "value": "yes",
+          "note": "TOML 审查配置和可信主机规则。"
+        },
+        "fix": {
+          "value": "yes",
+          "note": "Improve 与行级建议，平台能力不同。"
+        },
+        "gates": {
+          "value": "partial",
+          "note": "可选状态检查；自动审批默认关，仅符合确定性检查和模型条件的 GitHub/GitLab。"
+        },
+        "security": {
+          "value": "partial",
+          "note": "AI 安全问题提示，不等于完整独立扫描器。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "MIT 自建审查进程、CI、Docker。"
+        },
+        "byok": {
+          "value": "yes",
+          "note": "自备 LLM API/兼容模型配置。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "自建数据路径由操作者和模型端决定；本地运行不保证完全离线。"
+        }
+      },
+      "sources": [
+        "https://github.com/The-PR-Agent/pr-agent",
+        "https://github.com/The-PR-Agent/pr-agent/blob/v0.51.0/LICENSE",
+        "https://docs.pr-agent.ai/",
+        "https://docs.pr-agent.ai/overview/supported_platforms/",
+        "https://docs.pr-agent.ai/usage-guide/local_git_provider/",
+        "https://docs.pr-agent.ai/usage-guide/configuration_options/",
+        "https://docs.pr-agent.ai/commands/review/",
+        "https://github.com/The-PR-Agent/pr-agent/releases/tag/v0.51.0"
+      ],
+      "github_stars": 17302,
+      "latest_release": "0.51.0",
+      "latest_release_date": "2026-11-30 19:22",
+      "latest_release_date_note": "GitHub 稳定版发布时间（北京时间），对应公开仓库。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "alibaba-open-code-review",
+      "name": "Alibaba Open Code Review",
+      "official_url": "https://open-codereview.ai/",
+      "github_url": "https://github.com/alibaba/open-code-review",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "CLI",
+        "Windows",
+        "macOS",
+        "Linux",
+        "GitHub",
+        "GitLab",
+        "Gerrit"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "确定性任务切分与工具调用 LLM Agent 混合的开源审查引擎。",
+      "price_summary": "Apache-2.0 软件免费；直连模型 API 或使用已有编码 Agent 委派，模型额度单独计。",
+      "free_tier_limits": "Go CLI，Git ≥2.41。直接模式需配置兼容 API/模型端点；委派模式复用编码 Agent 的模型，不需另备 OCR API Key，但仍消耗该 Agent 额度。支持 CI 及本地 Git diff、文件规则、结构化行级评论和 session viewer。完全私有化取决于模型端点、工具及日志设置；本地 JSONL 会保存模型请求及响应供检查，不能宣称零记录。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Apache-2.0 引擎免费，模型及运行资源按实际。"
+        }
+      ],
+      "features": {
+        "hosted_pr": {
+          "value": "yes",
+          "note": "GitHub Actions、GitLab CI、GitFlic CI、Gerrit。"
+        },
+        "pre_pr": {
+          "value": "yes",
+          "note": "本地 CLI、编码 Agent 集成及委派。"
+        },
+        "context": {
+          "value": "yes",
+          "note": "Agent 可读文件、搜索代码库及上下文。"
+        },
+        "cross_repo": {
+          "value": "unknown",
+          "note": "完整跨仓依赖审查未核实。"
+        },
+        "rules": {
+          "value": "yes",
+          "note": "按规则路由、文件过滤、内置多语言规则。"
+        },
+        "fix": {
+          "value": "partial",
+          "note": "结构化发现与修复建议，由使用者审核应用。"
+        },
+        "gates": {
+          "value": "partial",
+          "note": "可接 CI；不等于内置自动合并审批。"
+        },
+        "security": {
+          "value": "partial",
+          "note": "规则及 LLM 检查风险，不等于完备扫描或实际运行测试。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "本地引擎，自建兼容模型端点可选。"
+        },
+        "byok": {
+          "value": "yes",
+          "note": "OpenAI/Anthropic 兼容端点及委派模型。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "可本地保有源码，但远程模型仍接收上下文；会话 JSONL 保存记录，遥测按配置。"
+        }
+      },
+      "sources": [
+        "https://open-codereview.ai/",
+        "https://github.com/alibaba/open-code-review",
+        "https://github.com/alibaba/open-code-review/blob/v1.15.3/LICENSE",
+        "https://github.com/alibaba/open-code-review/blob/main/README.md",
+        "https://github.com/alibaba/open-code-review/blob/main/skills/open-code-review-delegate/SKILL.md",
+        "https://github.com/alibaba/open-code-review/blob/main/pages/src/content/docs/en/telemetry.md",
+        "https://github.com/alibaba/open-code-review/blob/main/pages/src/content/docs/en/viewer.md",
+        "https://github.com/alibaba/open-code-review/releases/tag/v1.15.3"
+      ],
+      "github_stars": 62078,
+      "latest_release": "1.15.3",
+      "latest_release_date": "2026-12-27 13:03",
+      "latest_release_date_note": "GitHub 稳定版发布时间（北京时间），对应公开仓库。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "codeant-ai",
+      "name": "CodeAnt AI",
+      "official_url": "https://codeant.ai/",
+      "github_url": null,
+      "license": "专有",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "GitHub",
+        "GitLab",
+        "Bitbucket",
+        "Azure DevOps",
+        "CLI",
+        "IDE"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "团队代码审查与独立安全、质量模块，提供私有仓库免费额度。",
+      "price_summary": "Free 10贡献者/10私仓/250K行，公司每月50次审查；付费审查 $30/人/月或 $288/人/年。",
+      "free_tier_limits": "Free 无卡永久，10名90天内私仓有提交的贡献者，10私仓/250K行，加全部自有公开仓库；公司每月50 AI PR审查（其他内置检查也可能占用），用完 AI 评论停到下月1日，扫描与 PR gates 继续。另每月10 CVE fix PR、1云账号、30天历史；额外 fix $5/次，审查不使用积分。付费14天无卡试用独立；年度审查 $288/人，月付$30/人，无按次费用；安全/质量模块另计，企业自建询价。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "公司50次/月，不限为单人；超限停止 AI 评论。"
+        },
+        {
+          "plan": "审查年付 / 人",
+          "price": "288",
+          "currency": "USD",
+          "period": "year",
+          "note": "年度总价，安全模块另计。"
+        },
+        {
+          "plan": "审查月付 / 人",
+          "price": "30",
+          "currency": "USD",
+          "period": "month",
+          "note": "无按次审查费。"
+        }
+      ],
+      "features": {
+        "hosted_pr": {
+          "value": "yes",
+          "note": "GitHub、GitLab、Bitbucket、Azure DevOps 行级审查。"
+        },
+        "pre_pr": {
+          "value": "yes",
+          "note": "CLI/IDE 接入；远程模型账户仍需要。"
+        },
+        "context": {
+          "value": "yes",
+          "note": "代码库上下文与团队学习。"
+        },
+        "cross_repo": {
+          "value": "partial",
+          "note": "组织上下文/共享规则；跨仓依赖图细节未核实。"
+        },
+        "rules": {
+          "value": "yes",
+          "note": "自定义 prompts、custom agents、反馈学习。"
+        },
+        "fix": {
+          "value": "yes",
+          "note": "行级修复与 IDE 交接。"
+        },
+        "gates": {
+          "value": "partial",
+          "note": "可配置政策审批、质量 gates；安全和质量模块范围独立。"
+        },
+        "security": {
+          "value": "partial",
+          "note": "Free 基础扫描与付费 SAST/SCA 等；非每次 AI 审查执行全部扫描。"
+        },
+        "self_host": {
+          "value": "partial",
+          "note": "隐私政策明确企业可自建；价格与隔离边界按合同。"
+        },
+        "byok": {
+          "value": "unknown",
+          "note": "自选模型和普通 BYOK 的范围未核实。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "条款称原始源码/AST任务结束删除且不训练，保留含上下文 findings/评论/报告，合同终止后客户数据90天内返还或删除。"
+        }
+      },
+      "sources": [
+        "https://codeant.ai/pricing",
+        "https://codeant.ai/lp/free",
+        "https://codeant.ai/ai-code-review",
+        "https://codeant.ai/terms-and-conditions",
+        "https://codeant.ai/privacy-policy",
+        "https://docs.codeant.ai/pull_request/features/code_review",
+        "https://docs.codeant.ai/cli/setup"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "未发现对应公开服务版本，不采用客户端仓库版本。",
+      "maintenance_status": null,
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "github-copilot",
+      "name": "GitHub Copilot",
+      "official_url": "https://github.com/features/copilot/",
+      "github_url": null,
+      "license": "专有应用/服务条款（非开源）；模型权重许可另计",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux",
+        "GitHub",
+        "IDE"
+      ],
+      "pricing_model": "免费增值 / 用量额度",
+      "summary": "GitHub Copilot 的 PR 与 IDE 审查功能，沿用原编码助手产品 ID。",
+      "price_summary": "Pro $10/月、Pro+ $39/月、Max $100/月；审查按 AI credits 和 Actions 分开计，非固定次数。",
+      "free_tier_limits": "Free 只含 VS Code Review selection，GitHub PR 审查不含；组织可开启为无许可/Free用户支付额外积分。个人 Pro每月1000基础+500 flex、Pro+3900+3100、Max10000+10000；flex 适用模型/功能另核。Business $19/席位1900、Enterprise $39/席位3900 池化积分/月；Copilot access 合格 GHE Cloud 授权用户座席$0增量或 Standalone$10/月，无积分、从首次用量计费。1 AI credit=$0.01；官方平均 Lite $0.25、Balanced $1.50、Max $10 仅估算，Actions分钟另算，旧年度请求制才是13 premium requests/次。",
+      "prices": [
+        {
+          "plan": "Free VS Code 选区审查",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "不包含 GitHub PR 审查。"
+        },
+        {
+          "plan": "Pro",
+          "price": "10",
+          "currency": "USD",
+          "period": "month",
+          "note": "1000基础+500 flex。"
+        },
+        {
+          "plan": "Pro+",
+          "price": "39",
+          "currency": "USD",
+          "period": "month",
+          "note": "3900基础+3100 flex。"
+        },
+        {
+          "plan": "Max",
+          "price": "100",
+          "currency": "USD",
+          "period": "month",
+          "note": "10000基础+10000 flex。"
+        },
+        {
+          "plan": "Business 每席位",
+          "price": "19",
+          "currency": "USD",
+          "period": "month",
+          "note": "1900池化积分。"
+        },
+        {
+          "plan": "Enterprise 每席位",
+          "price": "39",
+          "currency": "USD",
+          "period": "month",
+          "note": "3900池化积分。"
+        }
+      ],
+      "features": {
+        "hosted_pr": {
+          "value": "partial",
+          "note": "GitHub PR 审查需付费许可或组织承担计量费用；Free 选区不同。"
+        },
+        "pre_pr": {
+          "value": "yes",
+          "note": "IDE 选区及本地 Agentic review；模型推理仍计量。"
+        },
+        "context": {
+          "value": "yes",
+          "note": "Agentic 上下文，工具可读代码。"
+        },
+        "cross_repo": {
+          "value": "partial",
+          "note": "GitHub.com 可搜索关联公开仓默认分支，不能推成任意私仓跨仓。"
+        },
+        "rules": {
+          "value": "yes",
+          "note": "自定义 instructions 和 skills。"
+        },
+        "fix": {
+          "value": "yes",
+          "note": "评论与可应用修复建议。"
+        },
+        "gates": {
+          "value": "partial",
+          "note": "默认不满足 required approvals，显式开启 Copilot approvals 后可计入，push 新提交会撤销。"
+        },
+        "security": {
+          "value": "partial",
+          "note": "可选依赖漏洞/许可及 Secret Protection，额外费用或策略；不等同完整安全扫描。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "Copilot 服务不可自建，不支持 GitHub Enterprise Server。"
+        },
+        "byok": {
+          "value": "no",
+          "note": "审查自动选模型且不公开，不支持用户自主选择该审查模型。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "个人 Free/Pro/Pro+/Max 交互可能用于训练，可个人设置退出；云端模型与 GitHub 处理规则依计划。"
+        }
+      },
+      "sources": [
+        "https://github.com/features/copilot/plans",
+        "https://docs.github.com/en/copilot/get-started/plans",
+        "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review",
+        "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
+        "https://docs.github.com/en/copilot/get-started/whats-changing-with-github-enterprise-and-copilot",
+        "https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/copilot-requests",
+        "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "未发现对应公开服务版本，不采用客户端仓库版本。",
+      "maintenance_status": null,
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    }
+  ]
+}
