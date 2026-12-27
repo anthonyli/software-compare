@@ -1,0 +1,14 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+const read=p=>fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'),json=p=>JSON.parse(read(p)),c=json('categories/headless-cms.json'),e=json('site/src/i18n/headless-cms-en.json'),logos=json('site/src/lib/product-logo-sources.json');
+test('Headless CMS separates core, cloud, licensing, data and pricing boundaries',()=>{
+ const [s,d,p,sa,co,b]=c.products;
+ assert.deepEqual(c.products.map(x=>x.id),['strapi','directus','payload','sanity','contentful','storyblok']);
+ assert.equal(s.open_source,true);assert.match(s.free_tier_limits,/Cloud 免费层已于 2026-09-01 停止/);assert.match(s.free_tier_limits,/托管费用不解锁付费 CMS/);assert.match(s.features.workflow.note,/审核流\/审计 Enterprise/);
+ assert.equal(d.open_source,false);assert.match(d.license,/MSCL-1.0-GPL/);assert.match(d.free_tier_limits,/3 Studio 席位硬限/);assert.match(d.free_tier_limits,/已激活后断联超7天降 Core/);assert.match(d.free_tier_limits,/超过 Core 上限则锁定/);assert.match(d.features.privacy.note,/遥测必需/);
+ assert.equal(p.open_source,true);assert.match(p.free_tier_limits,/overrideAccess=true/);assert.match(p.features.roles.note,/Local 用户上下文需显式设置/);assert.match(p.features.privacy.note,/telemetry:false/);
+ assert.equal(sa.open_source,false);assert.equal(sa.features.self_host.value,'no');assert.match(sa.free_tier_limits,/Studio MIT 可独立托管，Content Lake 不能私有部署/);assert.match(sa.features.privacy.note,/媒体 URL 并非自动私有/);assert.equal(sa.github_url,'https://github.com/sanity-io/sanity');
+ assert.equal(co.open_source,false);assert.equal(co.github_url,null);assert.match(co.free_tier_limits,/25内容类型、2环境、10k记录/);assert.match(co.free_tier_limits,/Lite Space 加购 \$850/);assert.match(co.features.export.note,/无法整体导出/);
+ assert.equal(b.open_source,false);assert.equal(b.features.graphql.value,'partial');assert.match(b.features.graphql.note,/Premium\/Elite/);assert.match(b.free_tier_limits,/45天 Growth Plus 试用/);assert.deepEqual(b.prices.filter(x=>x.period==='year').map(x=>x.price),['1089','3839']);
+ for(const x of c.products){assert.deepEqual(Object.keys(x.features),c.features.map(y=>y.key));assert.ok(x.sources.length>=5&&x.sources.every(u=>u.startsWith('https://')));if(x.github_url){assert.ok(x.github_stars>0);assert.match(x.latest_release_date,/^2026-\d\d-\d\d \d\d:\d\d$/)}else{assert.equal(x.latest_release_date,null);assert.equal(x.github_stars,null)}assert.equal(logos[x.id],undefined);for(const v of [x.summary,x.price_summary,x.free_tier_limits,...x.prices.flatMap(i=>[i.plan,i.note]),...Object.values(x.features).map(i=>i.note)]){assert.equal(typeof e[v],'string',v);assert.doesNotMatch(e[v],/[\u4e00-\u9fff]/,v)}}
+ assert.match(read('site/src/config.ts'),/"code-editors", "headless-cms", "code-formatters-linters"/);assert.match(read('site/src/pages/c/[slug].astro'),/data-headless-cms-notes/);
+});
