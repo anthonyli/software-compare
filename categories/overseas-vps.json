@@ -702,6 +702,642 @@
       "maintenance_status": "未知",
       "collected_at": "2026-12-27",
       "verified_at": "2026-12-27"
+    },
+    {
+      "id": "oracle-cloud-compute",
+      "name": "Oracle Cloud Compute",
+      "official_url": "https://www.oracle.com/cloud/compute/",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "按量付费",
+      "summary": "通用云虚机，提供 Arm A1 和 AMD 免费资源；免费容量、区域与闲置回收是关键限制。",
+      "price_summary": "Always Free A1 每月 1,500 OCPU 小时与 9,000 GB 小时（约 2 OCPU / 12 GB）；符合条件的付费资源按规格与用量定价，不将旧 4/24 额度视为现行承诺。",
+      "free_tier_limits": "符合条件用户免费试用 $300/30 天，通常需信用卡或借记卡验证。Always Free 可在主区域使用 A1 以及最多 2 台 AMD E2.1.Micro（各 1 GB），另有 200 GB 块存储含启动盘、5 个卷备份；A1 容量不保证，符合低使用率条件持续 7 天可能被回收。官方价目表另有 3,000/18,000 的付费账户容器共享注释，与现行 Always Free 文档 1,500/9,000 不同，按账户与合同核对。",
+      "prices": [
+        {
+          "plan": "A1 Always Free",
+          "price": "免费",
+          "currency": null,
+          "period": "month",
+          "note": "每月 1,500 OCPU 小时及 9,000 GB 小时；资源容量、主区域与闲置回收限制。"
+        },
+        {
+          "plan": "AMD E2.1.Micro 免费",
+          "price": "免费",
+          "currency": null,
+          "period": "month",
+          "note": "最多两台，每台 1/8 OCPU、1 GB。"
+        },
+        {
+          "plan": "付费规格",
+          "price": "以选区报价为准",
+          "currency": null,
+          "period": null,
+          "note": "计算、卷、备份和额外网络资源按实际使用，查看官方估价器。"
+        }
+      ],
+      "features": {
+        "hourly": {
+          "value": "yes",
+          "note": "普通计算规格按用量计费，免费时长与内存分别计量。"
+        },
+        "monthly_cap": {
+          "value": "no",
+          "note": "免费额度不等同付费实例月封顶；超额及独立资源可能另计。"
+        },
+        "stop_compute": {
+          "value": "partial",
+          "note": "通过控制台/API 停止一般标准规格可暂停计算费；仅 OS 关机不等价，Dense I/O、HPC 与部分 GPU 仍计费，保留存储另计。"
+        },
+        "included_ipv4": {
+          "value": "partial",
+          "note": "免费 AMD Micro 含一公网 IP；A1、保留/未绑定地址的当前付费费率未核实。"
+        },
+        "transfer": {
+          "value": "yes",
+          "note": "每月前 10 TB 公网出站免费，超额按来源地区费率。"
+        },
+        "inbound_free": {
+          "value": "yes",
+          "note": "公网入站不计出站免费额度，其他网络服务另按规则。"
+        },
+        "snapshots": {
+          "value": "yes",
+          "note": "支持卷备份，Always Free 最多 5 个；不等同整台服务器任意恢复点。"
+        },
+        "auto_backup": {
+          "value": "yes",
+          "note": "可配置块卷备份计划，保留量／跨区可能产生额外成本。"
+        },
+        "free_trial": {
+          "value": "yes",
+          "note": "符合条件新客 $300/30 天；通常需绑卡验证，不升级不应自动进入按量付费。"
+        },
+        "smtp": {
+          "value": "no",
+          "note": "默认限制公网 TCP 25；合规邮件服务另行配置。"
+        },
+        "regions": {
+          "value": "yes",
+          "note": "全球区域；Always Free 限主区域且可能容量不足，Arm 与 x86 镜像兼容性不同。"
+        },
+        "policy": {
+          "value": "yes",
+          "note": "AUP 与真实账户/付款信息要求适用；违规可能暂停，按通知及支持流程处理，未核实保证恢复期限。"
+        }
+      },
+      "sources": [
+        "https://www.oracle.com/cloud/free/",
+        "https://www.oracle.com/cloud/free/faq/",
+        "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
+        "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm",
+        "https://www.oracle.com/cloud/price-list/",
+        "https://www.oracle.com/cloud/networking/virtual-cloud-network/pricing/",
+        "https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/resource-billing-stopped-instances.htm",
+        "https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingpublicIPs.htm",
+        "https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumebackups.htm",
+        "https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/schedulingvolumebackups.htm",
+        "https://www.oracle.com/contracts/docs/cloud_csa_online_v062223_id_eng.pdf",
+        "https://www.oracle.com/a/ocom/docs/cloud-hosting-delivery-policies-061518.pdf"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "google-compute-engine",
+      "name": "Google Compute Engine",
+      "official_url": "https://cloud.google.com/compute",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "按量付费",
+      "summary": "GCP 自管虚机，e2-micro 有固定地区免费计算时长，公网 IPv4 不随计算免费。",
+      "price_summary": "Iowa e2-micro Linux 示例 $0.008376428/小时，计算费与磁盘、公网 IPv4、出站分别计；符合条件的 Free Tier 可抵扣部分资源。",
+      "free_tier_limits": "符合条件新客 $300/90 天，需付款验证。Free Tier 每月合计 1 台非抢占 e2-micro（Oregon、Iowa、South Carolina），30 GB·月标准持久磁盘，北美符合条件出站 1 GB（中国、澳大利亚除外）；普通公网 IPv4 免费仅 1 小时/月/账户，远少于 VM 时长。标准网络层另有 200 GiB/月/账户规则，按网络层与适用范围核对，不叠加保证。",
+      "prices": [
+        {
+          "plan": "e2-micro 免费额度",
+          "price": "免费",
+          "currency": null,
+          "period": "month",
+          "note": "指定三个美国区合计一个 VM 月时长；磁盘、IP 和出站各有独立限额。"
+        },
+        {
+          "plan": "e2-micro Iowa 计算示例",
+          "price": "0.008376428",
+          "currency": "USD",
+          "period": "hour",
+          "note": "2 个共享 vCPU、1 GiB；持续计算能力受共享规格限制。"
+        },
+        {
+          "plan": "普通在用 IPv4",
+          "price": "0.005",
+          "currency": "USD",
+          "period": "hour",
+          "note": "每账户每月只免费 1 小时；保留未使用静态 IP 可能 $0.01/h。"
+        },
+        {
+          "plan": "Iowa 标准快照示例",
+          "price": "0.05",
+          "currency": "USD",
+          "period": "GB-month",
+          "note": "按压缩已用数据存储；地区和回收站存储规则不同。"
+        }
+      ],
+      "features": {
+        "hourly": {
+          "value": "yes",
+          "note": "计算按秒、至少 1 分钟；其他资源按各自单位。"
+        },
+        "monthly_cap": {
+          "value": "no",
+          "note": "非承诺按量实例无基础月价硬封顶，另有承诺折扣及计费资源。"
+        },
+        "stop_compute": {
+          "value": "yes",
+          "note": "停止 VM 停计算费；磁盘和保留静态 IP 仍收费；挂起还可能有内存状态费用。"
+        },
+        "included_ipv4": {
+          "value": "no",
+          "note": "普通 VM 公网 IPv4 单独计 $0.005/h，仅 1 小时/月/账户免费；静态地址留存仍收费，官方停止状态费率解释有差异，查具体状态。"
+        },
+        "transfer": {
+          "value": "partial",
+          "note": "Free Tier 1 GB 北美符合条件出站；Standard Tier 的 200 GiB/月按账户另算，不能视为每台 VM 配额。"
+        },
+        "inbound_free": {
+          "value": "yes",
+          "note": "通常公网入站免费；其他网络服务和出口目的地另计。"
+        },
+        "snapshots": {
+          "value": "yes",
+          "note": "标准、即时、归档快照独立计费；Iowa 标准快照示例 $0.05/GB·月。"
+        },
+        "auto_backup": {
+          "value": "yes",
+          "note": "支持计划快照；控制台默认计划选项每日 UTC 18:00，最多保留 14 天，按存储计费且需符合配置。"
+        },
+        "free_trial": {
+          "value": "yes",
+          "note": "符合条件 $300/90 天试用，需要付款验证，主动升级后超额按量计。"
+        },
+        "smtp": {
+          "value": "partial",
+          "note": "公网 TCP 25 默认限制，部分项目例外；外部 465/587 不限制。"
+        },
+        "regions": {
+          "value": "yes",
+          "note": "全球区域及多种 Linux/Windows 规格；免费 e2-micro 仅指定三个美国区。"
+        },
+        "policy": {
+          "value": "yes",
+          "note": "AUP 与服务条款适用；收到违规通知后修复，可由项目所有者按官方流程申诉。"
+        }
+      },
+      "sources": [
+        "https://docs.cloud.google.com/free/docs/free-cloud-features",
+        "https://cloud.google.com/products/compute/pricing/general-purpose",
+        "https://cloud.google.com/poc/compute/vm-instance-pricing",
+        "https://cloud.google.com/vpc/network-pricing",
+        "https://docs.cloud.google.com/compute/docs/instances/suspend-stop-reset-instances-overview",
+        "https://cloud.google.com/compute/disks-image-pricing",
+        "https://docs.cloud.google.com/compute/docs/disks/default-backup",
+        "https://docs.cloud.google.com/compute/docs/tutorials/sending-mail",
+        "https://cloud.google.com/terms/aup",
+        "https://docs.cloud.google.com/resource-manager/docs/project-suspension-guidelines",
+        "https://docs.cloud.google.com/docs/security/respond-to-abuse-misuse"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "azure-virtual-machines",
+      "name": "Azure Virtual Machines",
+      "official_url": "https://azure.microsoft.com/en-us/products/virtual-machines/",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "按量付费",
+      "summary": "Azure 自管云虚机，支持 Linux/Windows；区分关机与解除分配、保留磁盘和网络的费用。",
+      "price_summary": "符合条件新客 12 个月内指定 B 系列各 750 小时/月；普通付费规格、系统、地区、磁盘及公网 IP 单独计，当前动态价目表具体费率未核实。",
+      "free_tier_limits": "新客 $200/30 天，需信用卡/借记卡验证，可能有 $1 验证预授权。免费账户页列 B1s、B2pts v2、B2ats v2 各 750h/月 12 个月；Windows 定价页列型号有差异，请核对操作系统与账户资格。不属于永久免费 VM；升级后超限按量，第 12 个月后继续运行按量收费。",
+      "prices": [
+        {
+          "plan": "指定 B 系列 12 个月",
+          "price": "免费",
+          "currency": null,
+          "period": "month",
+          "note": "各符合条件规格每月 750 小时；非所有资源免费。"
+        },
+        {
+          "plan": "普通 Linux 虚机",
+          "price": "以选区报价为准",
+          "currency": null,
+          "period": null,
+          "note": "具体地区、规格及承诺不同，另计持久磁盘、IP 和系统许可。"
+        }
+      ],
+      "features": {
+        "hourly": {
+          "value": "yes",
+          "note": "可按量计算，按选定规格、运行时间及计费规则。"
+        },
+        "monthly_cap": {
+          "value": "no",
+          "note": "普通按量 VM 不保证月封顶；预留实例或 Savings Plan 属独立承诺。"
+        },
+        "stop_compute": {
+          "value": "partial",
+          "note": "Stopped (Allocated) 继续计算费，Stopped (Deallocated) 不计计算费；磁盘、网络仍可能收费。"
+        },
+        "included_ipv4": {
+          "value": "no",
+          "note": "普通 Standard 公网 IP 按 SKU/地区独立计价；旧动态 IP 免费规则不能当作当前普通 VM 免费。"
+        },
+        "transfer": {
+          "value": "yes",
+          "note": "一般月前 100 GB Internet 出站免费；优质全球网 NA/EU 下一档示例 $0.087/GB，地区不同。"
+        },
+        "inbound_free": {
+          "value": "yes",
+          "note": "一般公网入站免费，特殊网络产品规则另计。"
+        },
+        "snapshots": {
+          "value": "yes",
+          "note": "Managed Disk 快照与存储独立计价，确切费率依地区与类型。"
+        },
+        "auto_backup": {
+          "value": "yes",
+          "note": "Azure Backup 可配置计划，受保护实例费加存储费；停止保护但保留数据继续收费，归档提前删除可能产生费用。"
+        },
+        "free_trial": {
+          "value": "yes",
+          "note": "符合条件 $200/30 天及 12 个月指定免费 VM；卡验证，付费升级需主动。"
+        },
+        "smtp": {
+          "value": "partial",
+          "note": "标准 EA/MCA-E 企业订阅允许 TCP25；多数其他订阅阻断，豁免依类型，官方建议认证 SMTP relay。"
+        },
+        "regions": {
+          "value": "yes",
+          "note": "全球可选区域和 Linux/Windows，具体实例和免费资格按地区及操作系统。"
+        },
+        "policy": {
+          "value": "partial",
+          "note": "适用 Microsoft Online Services AUP，违规可能暂停；非紧急情形通常给通知。特定 SMTP 豁免走官方诊断，账户申诉期限未核实。"
+        }
+      },
+      "sources": [
+        "https://azure.microsoft.com/en-us/free/",
+        "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account",
+        "https://azure.microsoft.com/en-us/pricing/details/virtual-machines/linux/",
+        "https://azure.microsoft.com/en-us/pricing/details/virtual-machines/windows/",
+        "https://learn.microsoft.com/en-us/azure/virtual-machines/states-billing",
+        "https://azure.microsoft.com/en-us/pricing/details/bandwidth/",
+        "https://azure.microsoft.com/en-us/pricing/details/ip-addresses/",
+        "https://azure.microsoft.com/en-us/pricing/details/managed-disks/",
+        "https://azure.microsoft.com/en-us/pricing/details/backup/",
+        "https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-network/troubleshoot-outbound-smtp-connectivity",
+        "https://www.microsoft.com/licensing/terms/en-US/product/ForOnlineServices"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "ovhcloud-vps",
+      "name": "OVHcloud VPS",
+      "official_url": "https://www.ovhcloud.com/en/vps/",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "按量付费",
+      "summary": "固定月租 VPS，适合需要较大基础资源及普通周备份的小型站点；不同销售区域的流量套餐不可混用。",
+      "price_summary": "Worldwide VPS-1 公开起价 $4.54/月：2 vCore、4 GB、40 GB NVMe、500 Mbps。APAC 流量有配额，税、承诺、区域订单价和续费须核实。",
+      "free_tier_limits": "未发现永久免费 VPS 或普遍新客赠金；普通周备份包含于合格 VPS（不含附加磁盘和 Local Zones），附加资源另收费。购买时确认地区、付款及续费。",
+      "prices": [
+        {
+          "plan": "Worldwide VPS-1 起价",
+          "price": "4.54",
+          "currency": "USD",
+          "period": "month",
+          "note": "2 vCore、4 GB、40 GB NVMe、500 Mbps；APAC 500 GB 后限速 10 Mbps。"
+        },
+        {
+          "plan": "Worldwide VPS-2 起价",
+          "price": "8.50",
+          "currency": "USD",
+          "period": "month",
+          "note": "4 vCore、8 GB、75 GB；APAC 对应 1 TB。"
+        },
+        {
+          "plan": "手动快照起价",
+          "price": "0.40",
+          "currency": "USD",
+          "period": "month",
+          "note": "可选手动快照附加项，价格随配置及区域。"
+        }
+      ],
+      "features": {
+        "hourly": {
+          "value": "no",
+          "note": "普通 VPS 按月租用，不是按秒释放计算的公有云实例。"
+        },
+        "monthly_cap": {
+          "value": "yes",
+          "note": "固定基础月租；附加 IP、快照、存储、系统与税可能额外。"
+        },
+        "stop_compute": {
+          "value": "no",
+          "note": "关机不终止月租；默认自动续费，需按合同取消，先迁移和备份数据。"
+        },
+        "included_ipv4": {
+          "value": "yes",
+          "note": "普通 VPS 含独立 IPv4；附加 IP 另购，地区价格不同。"
+        },
+        "transfer": {
+          "value": "partial",
+          "note": "Worldwide 非 APAC 通常不限流量；Mumbai、Singapore、Sydney VPS-1 500 GB，VPS-2/3 1 TB，VPS-4 3 TB，之后限速 10 Mbps；美国站套餐不同。"
+        },
+        "inbound_free": {
+          "value": "unknown",
+          "note": "非 APAC 套餐不限流量；APAC 限额精确入站口径未核实。"
+        },
+        "snapshots": {
+          "value": "yes",
+          "note": "可选手动快照从 $0.40/月起，价格依区域配置。"
+        },
+        "auto_backup": {
+          "value": "yes",
+          "note": "普通周备份包含、不含附加磁盘及 Local Zones；高级每日备份 7 天为付费选项。"
+        },
+        "free_trial": {
+          "value": "unknown",
+          "note": "未核实普遍适用的新客赠金或免费 VPS；订单促销以地区与资格为准。"
+        },
+        "smtp": {
+          "value": "partial",
+          "note": "普通 VPS TCP25 默认未阻断；Local Zones 所有 SMTP 端口不可用且不可解封，官方建议普通实例用 587。"
+        },
+        "regions": {
+          "value": "yes",
+          "note": "多个区域及 Linux/Windows/BSD 镜像；Local Zones、APAC、美国站的规格/网络/备份不同。"
+        },
+        "policy": {
+          "value": "yes",
+          "note": "违反使用条款或滥用可能暂停；核对收到的 Abuse 工单并经支持渠道提交整改，非保证恢复。"
+        }
+      },
+      "sources": [
+        "https://www.ovhcloud.com/en/vps/",
+        "https://www.ovhcloud.com/en/vps/options/",
+        "https://us.ovhcloud.com/vps/",
+        "https://docs.ovhcloud.com/en/guides/bare-metal-cloud/virtual-private-servers/vps-faq",
+        "https://docs.ovhcloud.com/en/guides/account-and-service-management/account-information/faq-support",
+        "https://docs.ovhcloud.com/en/guides/account-and-service-management/managing-billing-payments-and-services/faq-billing",
+        "https://docs.ovhcloud.com/en/guides/account-and-service-management/managing-billing-payments-and-services/how-to-cancel-services",
+        "https://us.ovhcloud.com/legal/terms-of-service/",
+        "https://us.ovhcloud.com/legal/service-specific-terms/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "alibaba-cloud-simple-application-server",
+      "name": "Alibaba Cloud Simple Application Server (International)",
+      "official_url": "https://www.alibabacloud.com/en/product/swas",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "按量付费",
+      "summary": "国际站预付轻量应用服务器，分区域资源包；并非中国站同一账户、账单或价格。",
+      "price_summary": "旧公开价表 Linux $3.50/月示例 1 CPU、0.5 GB、20 GB、4 Mbps、1 TB；官方现行文档将固定流量包列为旧套餐，实际可买套餐及续费以国际站订单为准。",
+      "free_tier_limits": "未核实普遍永久免费实例或当前可领试用；国际站与中国站账户及结算独立。国际站注册需要邮箱和非中国大陆手机（含港澳台），付款依账户实体/地区、卡或符合条件的 PayPal 等。不要将促销或旧价当作续费价。",
+      "prices": [
+        {
+          "plan": "旧公开 Linux 价格示例",
+          "price": "3.50",
+          "currency": "USD",
+          "period": "month",
+          "note": "1 CPU、0.5 GB、20 GB、4 Mbps、1 TB；不是当前可购买承诺。"
+        },
+        {
+          "plan": "当前资源包",
+          "price": "以选区报价为准",
+          "currency": null,
+          "period": null,
+          "note": "新旧套餐流量规则不同，按国际站购买页面核实实际价格、配置及续费。"
+        }
+      ],
+      "features": {
+        "hourly": {
+          "value": "no",
+          "note": "服务器资源包按月/年预付，旧流量包超额另按使用量。"
+        },
+        "monthly_cap": {
+          "value": "yes",
+          "note": "基础资源包固定预付；旧套餐超量、磁盘等额外资源可能另收费。"
+        },
+        "stop_compute": {
+          "value": "no",
+          "note": "停止实例不停止预付套餐，创建流程默认自动续费，按账户设置核对。"
+        },
+        "included_ipv4": {
+          "value": "yes",
+          "note": "每台默认一个公网 IP，普通 SWAS 不支持 IPv6；额外地址不能按 ECS 功能推定。"
+        },
+        "transfer": {
+          "value": "partial",
+          "note": "新无限流量包无超量费；旧配额包仅出站超量，Frankfurt/London $0.07/GB、Tokyo $0.087、HK $0.153 等，按区域及实际套餐。"
+        },
+        "inbound_free": {
+          "value": "yes",
+          "note": "旧流量包公网入站不收费，包流量仅计出站。"
+        },
+        "snapshots": {
+          "value": "yes",
+          "note": "免费快照和自定义镜像分别至多实例数×3、各不超过 15；实例永久释放后相关快照/镜像可能删除。"
+        },
+        "auto_backup": {
+          "value": "unknown",
+          "note": "手动快照已明确支持；未核实默认自动备份或独立长期保留保证。"
+        },
+        "free_trial": {
+          "value": "unknown",
+          "note": "当前是否有适用国际站新客试用与绑定付款条件需核对实际账户优惠；未将旧价或促销称永久免费。"
+        },
+        "smtp": {
+          "value": "no",
+          "note": "公网出站 TCP25 阻断；官方建议使用 465 发送邮件。"
+        },
+        "regions": {
+          "value": "yes",
+          "note": "国际站多地区，含香港和境外资源；中国站账户体系及价格不同，不保证跨境网络质量。"
+        },
+        "policy": {
+          "value": "yes",
+          "note": "国际站服务条款允许对违规内容或账户暂停/限制；特殊产品通知条款并非所有产品统一，按通知和支持处理。"
+        }
+      },
+      "sources": [
+        "https://www.alibabacloud.com/en/product/swas/pricing?_p_lc=1",
+        "https://www.alibabacloud.com/help/en/simple-application-server/product-overview/billable-items",
+        "https://www.alibabacloud.com/help/en/simple-application-server/product-overview/billing-faq",
+        "https://www.alibabacloud.com/help/en/simple-application-server/product-overview/limits",
+        "https://www.alibabacloud.com/help/en/simple-application-server/product-overview/instance-families/",
+        "https://www.alibabacloud.com/help/en/simple-application-server/product-overview/regions-and-network-connectivity",
+        "https://www.alibabacloud.com/help/en/simple-application-server/product-overview/upgrade-and-renew-a-simple-application-server",
+        "https://www.alibabacloud.com/help/en/simple-application-server/user-guide/create-a-server",
+        "https://www.alibabacloud.com/help/en/simple-application-server/user-guide/manage-lightweight-application-servers-through-alibaba-cloud-clients",
+        "https://www.alibabacloud.com/help/en/account/aliyun-vs-alibaba-cloud",
+        "https://www.alibabacloud.com/help/en/user-center/instruction-of-payment-management",
+        "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-terms-of-use",
+        "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "tencent-cloud-lighthouse",
+      "name": "Tencent Cloud Lighthouse (International)",
+      "official_url": "https://indonesia.tencentcloud.com/en/products/lighthouse",
+      "github_url": null,
+      "license": "商业服务条款",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "按量付费",
+      "summary": "腾讯云国际站轻量应用服务器，固定资源包及部分 Razor 无限流量包；中国站与国际站套餐、价格分开。",
+      "price_summary": "境外 Linux Starter $4.20/月示例 2 vCPU、2 GB、40 GB SSD、20 Mbps、512 GB 出站；Razor 2/1 GB/40 GB/200 Mbps 无限流量 $5/月，地区有限制。香港与中国大陆套餐不同。",
+      "free_tier_limits": "未核实永久免费 VM 或通用新客免费试用；官网展示 Linux Starter 优惠 $10.08/年，相对普通 $50.40/年，资格及续费未验证。2026-09-24 后注册的新用户绑定默认付款方式后系统默认开启自动还款；按账户确认自动扣款及超量余额。",
+      "prices": [
+        {
+          "plan": "境外 Linux Starter",
+          "price": "4.20",
+          "currency": "USD",
+          "period": "month",
+          "note": "2 vCPU、2 GB、40 GB SSD、20 Mbps、512 GB；普通参考。"
+        },
+        {
+          "plan": "Razor Speed Linux",
+          "price": "5",
+          "currency": "USD",
+          "period": "month",
+          "note": "2 vCPU、1 GB、40 GB、200 Mbps 峰值、无限流量；不含 Johor Bahru 该档。"
+        },
+        {
+          "plan": "香港 Linux Starter",
+          "price": "6",
+          "currency": "USD",
+          "period": "month",
+          "note": "2 vCPU、2 GB、40 GB、20 Mbps、512 GB，地区独立价格。"
+        }
+      ],
+      "features": {
+        "hourly": {
+          "value": "no",
+          "note": "基础计算资源包按月/年预付；流量超额、自定义镜像等独立按量。"
+        },
+        "monthly_cap": {
+          "value": "yes",
+          "note": "固定套餐基础租金；其他额外资源与超额流量可能产生额外账单。"
+        },
+        "stop_compute": {
+          "value": "no",
+          "note": "停止虚机不会结束预付订阅；按到期/取消规则处理。"
+        },
+        "included_ipv4": {
+          "value": "yes",
+          "note": "实例默认专用公网 IP，额外网络服务不等同包含。"
+        },
+        "transfer": {
+          "value": "yes",
+          "note": "Starter 示例出站 512 GB/月，Tokyo 超量 $0.13/GB、Singapore $0.081 等。Razor 指定套餐不限流量，峰值带宽不保证；不能把所有地区套餐当不限。"
+        },
+        "inbound_free": {
+          "value": "yes",
+          "note": "包流量按公网出站计，未用余额不跨月结转。"
+        },
+        "snapshots": {
+          "value": "partial",
+          "note": "免费快照为符合条件实例数×2/区；官方不同语言/更新时间文档上限 10 或 20，控制台实际额度为准；存储型例外，终止实例删除其快照。"
+        },
+        "auto_backup": {
+          "value": "unknown",
+          "note": "已核实手动快照及自定义镜像额度（每区前 5 个自定义镜像免费），未核实默认自动备份；单独保留数据需核对。"
+        },
+        "free_trial": {
+          "value": "unknown",
+          "note": "优惠页有 $10.08/年广告价，但资格/续费未知，不是免费试用；绑定付款后核对自动还款。"
+        },
+        "smtp": {
+          "value": "no",
+          "note": "Lighthouse TCP25 默认阻断且不支持解封。"
+        },
+        "regions": {
+          "value": "yes",
+          "note": "境外多个区域可选 Linux/Windows，香港另计，Razor 的区域及网络条件不同。"
+        },
+        "policy": {
+          "value": "yes",
+          "note": "国际站 AUP 规定违规可能无预先通知暂停/终止；按官方账户通知及支持处理，未核实保证申诉期限。"
+        }
+      },
+      "sources": [
+        "https://indonesia.tencentcloud.com/en/products/lighthouse",
+        "https://indonesia.tencentcloud.com/document/product/1103/47794",
+        "https://indonesia.tencentcloud.com/document/product/1103/43335",
+        "https://www-sg.tencentcloud.com/ind/document/product/1103/41403",
+        "https://proxy-hk.tencentcloud.com/ind/document/product/1103/41394",
+        "https://www-sg.tencentcloud.com/ko/document/product/1103/41394",
+        "https://www-sg.tencentcloud.com/pt/document/product/1103/41265",
+        "https://www-sg.tencentcloud.com/ind/document/product/1103/41257",
+        "https://www-sg.tencentcloud.com/document/product/378/17985",
+        "https://www-sg.tencentcloud.com/ind/document/product/555/31994",
+        "https://indonesia.tencentcloud.com/document/product/301/9245"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
     }
   ]
 }
