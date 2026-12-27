@@ -14,5 +14,5 @@ test('Python package managers distinguish project locks, application isolation a
  assert.match(x.free_tier_limits,/0\.87\.0 修正 v7/);assert.equal(x.features.non_python.value,'yes');
  assert.equal(i.features.project_manifest.value,'no');assert.equal(i.features.app_tools.value,'yes');assert.match(i.free_tier_limits,/默认 never/);
  for(const q of cat.products){assert.equal(q.open_source,true);assert.equal(logo[q.id],undefined);assert.deepEqual(Object.keys(q.features),cat.features.map(x=>x.key));for(const k of [q.summary,q.price_summary,q.free_tier_limits,q.latest_release_date_note,...q.prices.map(y=>y.note),...Object.values(q.features).map(y=>y.note)].filter(Boolean)){assert.equal(typeof en[k],'string',k);assert.doesNotMatch(en[k],/[\u4e00-\u9fff]/,k)}}
- assert.match(read('site/src/config.ts'),/"runtime-version-managers", "python-package-managers", "cli-frameworks"/);assert.match(read('site/src/pages/c/[slug].astro'),/data-python-package-managers-notes/);
+ assert.match(read('site/src/config.ts'),/"runtime-version-managers", "python-package-managers", "javascript-package-managers", "cli-frameworks"/);assert.match(read('site/src/pages/c/[slug].astro'),/data-python-package-managers-notes/);
 });
