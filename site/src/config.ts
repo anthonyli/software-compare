@@ -32,7 +32,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "files",
     name: "文件工具",
-    slugs: ["archivers", "downloaders", "file-sync", "webpage-archiving", "finder-file-moves", "image-uploaders", "file-backup", "terminal-file-managers", "nas-operating-systems"],
+    slugs: ["archivers", "downloaders", "file-sync", "webpage-archiving", "nearby-file-transfer", "finder-file-moves", "image-uploaders", "file-backup", "terminal-file-managers", "nas-operating-systems"],
   },
   {
     id: "system",
@@ -271,6 +271,7 @@ export const categoryMonograms: Record<string, string> = {
   "converters": "转",
   "archivers": "压",
   "downloaders": "下",
+  "nearby-file-transfer": "传",
   "file-sync": "同",
   "file-backup": "备",
   "disk-space-analyzers": "盘",
@@ -488,6 +489,7 @@ export const categoryTints: Record<string, string> = {
   "converters": "#FFF0D6",
   "archivers": "#F0E7FF",
   "downloaders": "#E5F4FF",
+  "nearby-file-transfer": "#E6F0F4",
   "file-sync": "#E7F8EE",
   "file-backup": "#E8F2F7",
   "disk-space-analyzers": "#E6EDF6",

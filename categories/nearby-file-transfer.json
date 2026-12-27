@@ -1,0 +1,542 @@
+{
+  "category_slug": "nearby-file-transfer",
+  "category_name_zh": "近距离文件传输",
+  "collected_at": "2026-12-28",
+  "collected_at_timezone": "Asia/Shanghai (UTC+8)",
+  "notes": "本类关注近距离临时传输而非持续同步或云盘。兼容设备、系统版本、网络、账号和中继机制决定实际可用性；部分 Android 设备支持与 Apple AirDrop 直接互传，其余苹果 QR 云下载不能视为离线。未安装或实测。",
+  "features": [
+    {
+      "key": "nearby",
+      "label": "近距离设备发现"
+    },
+    {
+      "key": "offline",
+      "label": "断互联网传输"
+    },
+    {
+      "key": "cross_network",
+      "label": "跨网络传输"
+    },
+    {
+      "key": "browser",
+      "label": "浏览器直接使用"
+    },
+    {
+      "key": "file_types",
+      "label": "文件与目录"
+    },
+    {
+      "key": "text",
+      "label": "文本与链接"
+    },
+    {
+      "key": "confirmation",
+      "label": "接收确认与配对"
+    },
+    {
+      "key": "encryption",
+      "label": "传输加密与信任边界"
+    },
+    {
+      "key": "account",
+      "label": "免账号使用"
+    },
+    {
+      "key": "self_host",
+      "label": "不依赖公共服务或可自建"
+    }
+  ],
+  "products": [
+    {
+      "id": "localsend",
+      "name": "LocalSend",
+      "official_url": "https://localsend.org/",
+      "github_url": "https://github.com/localsend/localsend",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iOS"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "跨平台原生局域网文件和文本互传工具，不需要互联网。",
+      "price_summary": "完全免费，无软件订阅。",
+      "free_tier_limits": "官方原生应用免费；需要设备网络可互通，防火墙或 AP 隔离可能阻断发现和传输。",
+      "prices": [
+        {
+          "plan": "原生应用",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "所有官方原生平台免费。"
+        }
+      ],
+      "features": {
+        "nearby": {
+          "value": "yes",
+          "note": "通过本地网络发现附近设备。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "局域网 HTTPS 直传，不要求互联网或第三方服务器。"
+        },
+        "cross_network": {
+          "value": "no",
+          "note": "官方核心方案是本地互通网络；不是公网中继传输服务。"
+        },
+        "browser": {
+          "value": "partial",
+          "note": "官网有 Web App 入口，原生端与网页端的完整互操作范围未核实。"
+        },
+        "file_types": {
+          "value": "yes",
+          "note": "可发送文件；不同平台目录选择能力可能不同。"
+        },
+        "text": {
+          "value": "yes",
+          "note": "支持发送文件与文本消息。"
+        },
+        "confirmation": {
+          "value": "yes",
+          "note": "接收方确认，可选 PIN 验证。"
+        },
+        "encryption": {
+          "value": "yes",
+          "note": "HTTPS；每设备生成 TLS 证书，可选 PIN 增强验证。"
+        },
+        "account": {
+          "value": "yes",
+          "note": "原生局域网互传无需注册。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "无需中心文件服务；在设备间直传。"
+        }
+      },
+      "sources": [
+        "https://localsend.org/",
+        "https://localsend.org/download",
+        "https://github.com/localsend/localsend",
+        "https://github.com/localsend/localsend/blob/main/LICENSE",
+        "https://github.com/localsend/localsend/releases/tag/v1.19.1"
+      ],
+      "github_stars": 106709,
+      "latest_release": "1.19.1",
+      "latest_release_date": "2026-12-12 21:22",
+      "latest_release_date_note": "GitHub 发行发布时间，已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "pairdrop",
+      "name": "PairDrop",
+      "official_url": "https://pairdrop.net/",
+      "github_url": "https://github.com/schlagmichdoch/PairDrop",
+      "license": "GPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "PWA"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "无需安装的浏览器互传，支持附近设备发现、配对和临时房间。",
+      "price_summary": "开源自建和公共网站免费使用。",
+      "free_tier_limits": "公共站不要求注册；自建服务器、域名、STUN/TURN 与带宽成本自理，网页端需信任提供代码的服务器。",
+      "prices": [
+        {
+          "plan": "免费软件与公共站",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "自建基础设施成本另计。"
+        }
+      ],
+      "features": {
+        "nearby": {
+          "value": "yes",
+          "note": "相同局域网内设备发现，也可配对或加入临时房间。"
+        },
+        "offline": {
+          "value": "partial",
+          "note": "本地部署并配置局域网信令等依赖才可离线；公共站不能当作离线应用。"
+        },
+        "cross_network": {
+          "value": "yes",
+          "note": "跨网络配对/房间；NAT 场景可能经 TURN 中继，自建可配置 WebSocket 回退。"
+        },
+        "browser": {
+          "value": "yes",
+          "note": "网页直接使用；自建安装 PWA 通常要求 HTTPS。"
+        },
+        "file_types": {
+          "value": "yes",
+          "note": "发送图片、文档等文件；目录能力未核实。"
+        },
+        "text": {
+          "value": "yes",
+          "note": "支持文本消息。"
+        },
+        "confirmation": {
+          "value": "yes",
+          "note": "接收文件请求可接受或拒绝；支持持久配对。"
+        },
+        "encryption": {
+          "value": "partial",
+          "note": "WebRTC 加密传输；仍需信任网页代码与信令服务器，不能声称完全零信任。"
+        },
+        "account": {
+          "value": "yes",
+          "note": "无需注册，设备配对不等同账号。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "Docker 或 Node.js 自建；按环境配置 STUN/TURN 和回退。"
+        }
+      },
+      "sources": [
+        "https://github.com/schlagmichdoch/PairDrop",
+        "https://github.com/schlagmichdoch/PairDrop/blob/master/docs/faq.md",
+        "https://github.com/schlagmichdoch/PairDrop/blob/master/docs/host-your-own.md",
+        "https://github.com/schlagmichdoch/PairDrop/releases/tag/v1.11.5"
+      ],
+      "github_stars": 12124,
+      "latest_release": "1.11.5",
+      "latest_release_date": "2026-12-22 02:59",
+      "latest_release_date_note": "GitHub 发行发布时间，已转换为北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "kde-connect",
+      "name": "KDE Connect",
+      "official_url": "https://kdeconnect.kde.org/",
+      "github_url": null,
+      "license": "GPL-2.0-or-later（桌面端）",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "Android",
+        "iOS"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "配对设备后互传文件、链接，另有剪贴板和设备协同功能。",
+      "price_summary": "官方项目免费，可用于任何目的。",
+      "free_tier_limits": "各平台插件能力不同，尤其 iOS 受系统限制；无需订阅，不能把桌面功能当作手机端完整支持。",
+      "prices": [
+        {
+          "plan": "官方客户端",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "官网明确免费用于任何目的。"
+        }
+      ],
+      "features": {
+        "nearby": {
+          "value": "yes",
+          "note": "同网络发现及设备配对。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "本地可互通网络内配对与文件分享。"
+        },
+        "cross_network": {
+          "value": "partial",
+          "note": "官方列出 VPN 场景；非公共文件中继服务。"
+        },
+        "browser": {
+          "value": "no",
+          "note": "需要客户端；浏览器集成为传链接，不是独立网页收发客户端。"
+        },
+        "file_types": {
+          "value": "yes",
+          "note": "文件分享及远程浏览；具体插件与平台有差异。"
+        },
+        "text": {
+          "value": "yes",
+          "note": "文件、链接和剪贴板等插件；平台差异明显。"
+        },
+        "confirmation": {
+          "value": "yes",
+          "note": "设备先进行配对授权。"
+        },
+        "encryption": {
+          "value": "unknown",
+          "note": "本轮未核实各平台最新协议加密及身份验证细节。"
+        },
+        "account": {
+          "value": "yes",
+          "note": "本地设备配对，不需要中心服务账号。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "本地客户端直接协作，VPN 由用户配置。"
+        }
+      },
+      "sources": [
+        "https://kdeconnect.kde.org/",
+        "https://kdeconnect.kde.org/download.html",
+        "https://apps.kde.org/kdeconnect/",
+        "https://userbase.kde.org/KDEConnect",
+        "https://invent.kde.org/network/kdeconnect-kde"
+      ],
+      "github_stars": null,
+      "latest_release": "26.12.0",
+      "latest_release_date": "2026-12-10",
+      "latest_release_date_note": "KDE 官网桌面发行日期，移动端独立发版。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28",
+      "source_repo_url": "https://invent.kde.org/network/kdeconnect-kde",
+      "source_repo_label": "KDE Invent"
+    },
+    {
+      "id": "warpinator",
+      "name": "Warpinator",
+      "official_url": "https://github.com/linuxmint/warpinator",
+      "github_url": "https://github.com/linuxmint/warpinator",
+      "license": "GPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Linux"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "Linux Mint 开发的局域网互传工具，其他平台有独立第三方移植。",
+      "price_summary": "免费开源，无软件订阅。",
+      "free_tier_limits": "官方仓库为 Linux；Windows、Android、iOS 的兼容实现由第三方维护，不能算作官方原生支持。",
+      "prices": [
+        {
+          "plan": "Linux 客户端",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "第三方客户端各自核实费用与能力。"
+        }
+      ],
+      "features": {
+        "nearby": {
+          "value": "yes",
+          "note": "局域网内设备发现；组代码划分可见设备。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "同一局域网内收发，不依赖公网云服务。"
+        },
+        "cross_network": {
+          "value": "no",
+          "note": "设计目标为可互通的本地网络，不是公网文件中继。"
+        },
+        "browser": {
+          "value": "no",
+          "note": "官方为 Linux 原生应用。"
+        },
+        "file_types": {
+          "value": "yes",
+          "note": "局域网文件及目录传输。"
+        },
+        "text": {
+          "value": "unknown",
+          "note": "独立文本消息或剪贴板互传未核实。"
+        },
+        "confirmation": {
+          "value": "yes",
+          "note": "可信组代码须修改默认值开启安全模式；未开启时所有接收必须确认，60 分钟后退出。"
+        },
+        "encryption": {
+          "value": "unknown",
+          "note": "组代码用于可见性和认证；未核实当前版本完整加密范围。"
+        },
+        "account": {
+          "value": "yes",
+          "note": "以本地组代码互传，不需要云账号。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "无需中心服务器；需适当的本地网络和防火墙配置。"
+        }
+      },
+      "sources": [
+        "https://github.com/linuxmint/warpinator",
+        "https://github.com/linuxmint/warpinator/blob/master/README.md",
+        "https://github.com/linuxmint/warpinator/releases/tag/master.mint27",
+        "https://github.com/linuxmint/warpinator/blob/master/debian/control"
+      ],
+      "github_stars": 1610,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "最新 GitHub 发布是 master.mint27 发行版分支标签，不作为独立稳定版本号。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "apple-airdrop",
+      "name": "Apple AirDrop",
+      "official_url": "https://support.apple.com/en-euro/guide/mac-help/mh35868/27/mac/27",
+      "github_url": null,
+      "license": "Proprietary",
+      "open_source": false,
+      "platforms": [
+        "macOS",
+        "iOS",
+        "iPadOS"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "苹果内置近距离分享；兼容的部分 Android 设备可通过 Quick Share 与之互传。",
+      "price_summary": "随兼容 Apple 设备系统提供，无独立软件订阅费。",
+      "free_tier_limits": "需要兼容设备；Wi-Fi 与蓝牙可用，非联系人在对应新版系统上须使用 AirDrop 代码；离开近距离后可能经过互联网并产生流量费用。",
+      "prices": [
+        {
+          "plan": "系统内置",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "硬件与网络费用另计。"
+        }
+      ],
+      "features": {
+        "nearby": {
+          "value": "yes",
+          "note": "BLE 发现与点对点 Wi-Fi；可选可见性。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "近距离直传无需互联网或无线接入点；离开范围后的继续传输另算。"
+        },
+        "cross_network": {
+          "value": "partial",
+          "note": "近距离发起后离开蓝牙或 Wi-Fi 范围时可通过互联网继续。"
+        },
+        "browser": {
+          "value": "no",
+          "note": "系统级分享功能，不是独立网页客户端。"
+        },
+        "file_types": {
+          "value": "yes",
+          "note": "照片、视频、文档与其他文件。"
+        },
+        "text": {
+          "value": "yes",
+          "note": "可以分享来自支持的系统或应用的内容与链接。"
+        },
+        "confirmation": {
+          "value": "yes",
+          "note": "接收方接受；同账号设备自动接受，新版非联系人使用 AirDrop 代码。"
+        },
+        "encryption": {
+          "value": "yes",
+          "note": "官方安全指南说明直接传输 TLS 加密；身份确认遵循系统机制。"
+        },
+        "account": {
+          "value": "partial",
+          "note": "联系人及同账户自动接收依赖 Apple Account；普通接收按系统可见性和版本验证。"
+        },
+        "self_host": {
+          "value": "partial",
+          "note": "近距离不依赖公网服务，不可自建苹果远距离续传服务。"
+        }
+      },
+      "sources": [
+        "https://support.apple.com/en-euro/guide/mac-help/mh35868/27/mac/27",
+        "https://support.apple.com/en-euro/guide/iphone/iphcd8b9f0af/ios",
+        "https://support.apple.com/en-ie/guide/security-pdf/sec2261183f4/web",
+        "https://support.google.com/android/answer/9286773?hl=en"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "系统内置，随系统更新",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "google-quick-share",
+      "name": "Google Quick Share",
+      "official_url": "https://www.android.com/better-together/quick-share-app/",
+      "github_url": null,
+      "license": "Proprietary",
+      "open_source": false,
+      "platforms": [
+        "Android",
+        "ChromeOS",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Android 与 Chromebook 附近互传，Windows 客户端；Pixel 8a 或更新及部分三星、OPPO、一加、vivo、小米、荣耀、传音、摩托罗拉设备支持直接发往 Apple AirDrop。",
+      "price_summary": "兼容系统内置或下载使用，无独立软件订阅费。",
+      "free_tier_limits": "不支持直接 AirDrop 互操作的 Android 设备使用苹果端 QR 云下载：双方需互联网，文件在 Google 服务器保留 24 小时，10GB/24 小时、每次 1000 文件、最多 20 个接收方，可能有流量费用。",
+      "prices": [
+        {
+          "plan": "系统内置及 Windows 客户端",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "云 QR 限额不代表本地直接传输限额。"
+        }
+      ],
+      "features": {
+        "nearby": {
+          "value": "yes",
+          "note": "附近设备发现；Wi-Fi 与蓝牙，设备及配置有差异。"
+        },
+        "offline": {
+          "value": "partial",
+          "note": "近距离直传与苹果 QR 云下载不同；后者明确必须双方联网。"
+        },
+        "cross_network": {
+          "value": "partial",
+          "note": "不兼容直接 AirDrop 的苹果互传可走 QR 云下载，不是任意公网直传；从苹果接收的 Android 机型条件另按官网。"
+        },
+        "browser": {
+          "value": "partial",
+          "note": "苹果端不兼容直传时以浏览器打开 QR 下载链接；不是任意平台完整网页客户端。"
+        },
+        "file_types": {
+          "value": "yes",
+          "note": "分享文件，Windows 支持选择文件或文件夹；苹果 QR 模式另有限额。"
+        },
+        "text": {
+          "value": "partial",
+          "note": "某些 Android 13+ 设备支持剪贴板内容分享。"
+        },
+        "confirmation": {
+          "value": "yes",
+          "note": "通常需接收确认；同 Google 账号可自动接受，Windows 可能需核对 PIN。"
+        },
+        "encryption": {
+          "value": "yes",
+          "note": "官方文档称苹果 QR 云传输端到端加密；不同路径不能混为一谈。"
+        },
+        "account": {
+          "value": "partial",
+          "note": "Windows 使用 Google 账号可解锁全部选项，附近普通分享与同账号自动接受不同。"
+        },
+        "self_host": {
+          "value": "partial",
+          "note": "直接附近互传不等于自建；苹果 QR 云下载依赖 Google 服务。"
+        }
+      },
+      "sources": [
+        "https://support.google.com/android/answer/9286773?hl=en",
+        "https://support.google.com/android/answer/13801258?hl=en",
+        "https://www.android.com/better-together/quick-share-app/",
+        "https://support.google.com/android/answer/15728591?hl=en"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "系统内置，随系统更新",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    }
+  ]
+}
