@@ -14,7 +14,7 @@ export const siteConfig = {
 
 /** 首页分组：slug 必须与数据里的品类 id 一致。 */
 export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
-  { id: "cloud", name: "云服务与开发基础设施", slugs: ["transactional-email", "domain-registration", "authoritative-dns-hosting", "international-payments", "cross-border-transfers", "web-hosting", "cdn-edge-security", "cloud-sql-databases", "object-storage", "object-storage-clients", "backend-as-a-service", "uptime-monitoring", "log-management", "error-tracking", "database-migrations", "public-service-tunnels", "message-brokers", "search-engines", "in-memory-data-stores", "document-databases", "wide-column-databases", "graph-databases", "time-series-databases", "analytical-databases", "data-integration", "pipeline-orchestration", "data-quality", "data-catalogs", "data-transformation", "data-version-control", "web-analytics"] },
+  { id: "cloud", name: "云服务与开发基础设施", slugs: ["transactional-email", "domain-registration", "authoritative-dns-hosting", "international-payments", "cross-border-transfers", "web-hosting", "http-web-servers", "cdn-edge-security", "cloud-sql-databases", "object-storage", "object-storage-clients", "backend-as-a-service", "uptime-monitoring", "log-management", "error-tracking", "database-migrations", "public-service-tunnels", "message-brokers", "search-engines", "in-memory-data-stores", "document-databases", "wide-column-databases", "graph-databases", "time-series-databases", "analytical-databases", "data-integration", "pipeline-orchestration", "data-quality", "data-catalogs", "data-transformation", "data-version-control", "web-analytics"] },
   { id: "network", name: "网络工具", slugs: ["proxy-clients", "browsers", "network-packet-analyzers", "public-dns-resolvers", "self-hosted-dns", "http-debugging", "telegram-desktop-clients"] },
   { id: "lifestyle", name: "运动与户外", slugs: ["fitness-training", "habit-tracking-tools", "cycling-tools", "outdoor-navigation"] },
   { id: "ai", name: "AI 工具", slugs: ["ai-assistants", "ai-coding", "ai-agent-workbenches", "ai-image-workflows", "ai-memory", "personal-ai-assistants", "rag-document-parsers", "realtime-voice-agents", "agent-development-frameworks", "llm-evaluation-tools", "ai-agent-observability", "ai-api-gateways"] },
@@ -79,6 +79,7 @@ export const categoryMonograms: Record<string, string> = {
   "local-container-environments": "容",
   "pixel-art-editors": "像",
   "game-engines": "游",
+  "http-web-servers": "服",
   "static-site-generators": "站",
   "data-version-control": "版",
   "api-sdk-generators": "码",
@@ -274,6 +275,7 @@ export const categoryTints: Record<string, string> = {
   "local-container-environments": "#E5EFF5",
   "pixel-art-editors": "#F2EAF7",
   "game-engines": "#E9EEF3",
+  "http-web-servers": "#E5EDF3",
   "static-site-generators": "#E7EDF2",
   "data-version-control": "#E7EDF3",
   "api-sdk-generators": "#E5EFF4",
