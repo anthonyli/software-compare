@@ -10,7 +10,7 @@ const rows=[
  ['istat-menus','不买天气也可用系统监控','monitoring works without weather'],
  ['system-stats-cloud','到期自动回免费','reverting to Free automatically'],
 ] as const;
-const real=new Set(['mac-stats','istat-menus']);
+const real=new Set(['mac-stats','istat-menus','btop']);
 test('hardware monitoring matrix and mobile cards retain source boundaries and existing logos',async({page})=>{
  await page.route('**/api/votes?*',r=>r.fulfill({json:{votes:[]}}));
  for(const [width,scope] of [[1280,'#matrix'],[390,'#card-list']] as const)for(const lang of ['zh-CN','en']){

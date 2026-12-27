@@ -12,7 +12,7 @@ test('JavaScript package managers distinguish stable releases, local CLI, instal
  assert.equal(b.features.runtime.value,'yes');assert.match(b.free_tier_limits,/批准不自动传递/);
  assert.equal(d.features.runtime.value,'yes');assert.match(d.free_tier_limits,/运行时权限模型与安装脚本是不同边界/);
  for(const q of cat.products){assert.equal(q.open_source,true);assert.deepEqual(Object.keys(q.features),cat.features.map(x=>x.key));for(const k of [q.summary,q.price_summary,q.free_tier_limits,q.latest_release_date_note,...q.prices.map(y=>y.note),...Object.values(q.features).map(y=>y.note)].filter(Boolean)){assert.equal(typeof en[k],'string',k);assert.doesNotMatch(en[k],/[\u4e00-\u9fff]/,k)}}
- for(const id of ['npm','pnpm','deno'])assert.equal(logo[id],undefined);
+ for(const id of ['npm','deno'])assert.equal(logo[id],undefined);
  assert.match(logo.yarn,/yarnpkg\/assets\/blob\/76d30ca2aebed5b73ea8131d972218fb860bd32d\/yarn-kitten\.svg/);
  const image=fs.readFileSync(new URL('../public/product-logos/yarn.webp',import.meta.url));
  assert.equal(createHash('sha256').update(image).digest('hex'),'b5541ffe7f279df21b0cb912dc4c130580861616a84f105eaa1f96266f8465dc');

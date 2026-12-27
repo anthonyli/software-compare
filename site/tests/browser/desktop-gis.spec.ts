@@ -4,7 +4,7 @@ test('desktop GIS matrix and mobile cards retain six rows, category note and sou
  await page.route('**/api/votes?*',r=>r.fulfill({json:{votes:[]}}));
  for(const [width,scope] of [[1280,'#matrix'],[390,'#card-list']] as const)for(const lang of ['zh-CN','en']){
   await page.setViewportSize({width,height:900});await page.goto('/c/desktop-gis/');await page.locator('[data-lang="'+lang+'"]').click();await expect(page.locator('html')).toHaveAttribute('lang',lang);await expect(page.locator('[data-desktop-gis-notes] '+(lang==='zh-CN'?'.t-zh':'.t-en'))).toBeVisible();
-  for(const [id] of rows){const row=page.locator(scope+' [data-product-id="'+id+'"]');await expect(row).toBeVisible();const logo=row.locator('[data-product-logo="'+(['grass-gis','qgis'].includes(id)?'verified':'placeholder')+'"]').first();await expect(logo).toBeVisible();if(id==='grass-gis'){const img=logo.locator('img');await expect(img).toHaveAttribute('src','/product-logos/grass-gis.png');await expect.poll(()=>img.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth===808)).toBe(true)}}
+  for(const [id] of rows){const row=page.locator(scope+' [data-product-id="'+id+'"]');await expect(row).toBeVisible();const logo=row.locator('[data-product-logo="'+(['grass-gis','qgis','saga-gis'].includes(id)?'verified':'placeholder')+'"]').first();await expect(logo).toBeVisible();if(id==='grass-gis'){const img=logo.locator('img');await expect(img).toHaveAttribute('src','/product-logos/grass-gis.png');await expect.poll(()=>img.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth===808)).toBe(true)}}
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
 });

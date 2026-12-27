@@ -5,12 +5,12 @@ test('team project management distinguishes self-host core and commercial tiers'
  for(const [width,scope] of [[1280,'#matrix'],[390,'#card-list']] as const)for(const lang of ['zh-CN','en']){
   await page.setViewportSize({width,height:900});await page.goto('/c/self-hosted-project-management/');await page.locator('[data-lang="'+lang+'"]').click();await expect(page.locator('html')).toHaveAttribute('lang',lang);
   const note=page.locator('[data-self-hosted-project-management-notes] '+(lang==='zh-CN'?'.t-zh':'.t-en'));await expect(note).toBeVisible();await expect(note).toContainText(lang==='zh-CN'?'而非个人待办清单':'rather than personal to-do lists',{useInnerText:true});
-  for(const [id] of rows){const row=page.locator(scope+' [data-product-id="'+id+'"]');await expect(row).toBeVisible();await expect(row.locator('[data-product-logo="'+(['openproject','redmine'].includes(id)?'verified':'placeholder')+'"]').first()).toBeVisible();}
+  for(const [id] of rows){const row=page.locator(scope+' [data-product-id="'+id+'"]');await expect(row).toBeVisible();await expect(row.locator('[data-product-logo="'+(['openproject','redmine','kanboard'].includes(id)?'verified':'placeholder')+'"]').first()).toBeVisible();}
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
  for(const [id,zh,en] of rows)for(const lang of ['zh-CN','en']){
   await page.goto('/p/self-hosted-project-management/'+id+'/');await page.locator('[data-lang="'+lang+'"]').click();await expect(page.locator('html')).toHaveAttribute('lang',lang);
   const visible=page.locator('main '+(lang==='zh-CN'?'.t-zh':'.t-en')+':visible').filter({hasText:lang==='zh-CN'?zh:en});await expect(visible.first()).toBeVisible();
-  if(['openproject','redmine'].includes(id)){const img=page.locator('.detail-hero [data-product-logo="verified"] img');await expect(img).toHaveAttribute('src','/product-logos/'+id+'.webp');await expect.poll(()=>img.evaluate((e:HTMLImageElement)=>e.complete&&e.naturalWidth>0)).toBe(true);}
+  if(['openproject','redmine','kanboard'].includes(id)){const img=page.locator('.detail-hero [data-product-logo="verified"] img');await expect(img).toHaveAttribute('src','/product-logos/'+id+'.webp');await expect.poll(()=>img.evaluate((e:HTMLImageElement)=>e.complete&&e.naturalWidth>0)).toBe(true);}
  }
 });
