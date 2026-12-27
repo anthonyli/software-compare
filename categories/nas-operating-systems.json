@@ -1,0 +1,718 @@
+{
+  "category_slug": "nas-operating-systems",
+  "category_name_zh": "NAS 操作系统",
+  "collected_at": "2026-12-28",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较可自行安装的 NAS 操作系统，而非网盘或某品牌专用硬件系统。NAS、RAID、同池快照都不能替代独立备份；实际冗余、容量、硬件兼容、加密、协议和更新渠道需按版本核对。以下为官方文档资料，未对真实硬盘或设备执行安装、格式化、更新或存储操作。",
+  "features": [
+    {
+      "key": "install",
+      "label": "自行安装与硬件"
+    },
+    {
+      "key": "files",
+      "label": "SMB / NFS 文件共享"
+    },
+    {
+      "key": "redundancy",
+      "label": "磁盘阵列与冗余"
+    },
+    {
+      "key": "zfs",
+      "label": "ZFS 存储池"
+    },
+    {
+      "key": "snapshots",
+      "label": "快照与版本恢复"
+    },
+    {
+      "key": "backup",
+      "label": "独立备份与复制"
+    },
+    {
+      "key": "apps",
+      "label": "容器与应用"
+    },
+    {
+      "key": "vms",
+      "label": "虚拟机"
+    },
+    {
+      "key": "health",
+      "label": "磁盘健康监测"
+    },
+    {
+      "key": "remote",
+      "label": "远程访问"
+    },
+    {
+      "key": "access",
+      "label": "权限与加密"
+    }
+  ],
+  "products": [
+    {
+      "id": "truenas-ce",
+      "name": "TrueNAS Community Edition",
+      "official_url": "https://www.truenas.com/truenas-community-edition/",
+      "github_url": "https://github.com/truenas/middleware",
+      "license": "开源核心：LGPL-3.0 / GPL-3.0 / CDDL；企业模块专有",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "以 OpenZFS 为核心的自建存储系统，含文件共享、快照、复制、应用和虚拟化。",
+      "price_summary": "Community 免费；可选 TrueNAS Connect 与 Enterprise 功能/支持收费，具体高级价格依官方方案。",
+      "free_tier_limits": "新 Linux 系列 27.0.1 为最新维护版，但官网仍为普通用户推荐 25.10.10；旧 CORE/FreeNAS 不是当前 Linux 版。Community 核心免费自建，星标仅 middleware，界面 GPL、存储 OpenZFS CDDL；HA 等企业模块单独许可。27 的原生 S3 和 MCP 属 Early Access，不能当成熟免费服务。Connect 可选，不是普通本地 NAS 的必需订阅。",
+      "prices": [
+        {
+          "plan": "本地系统",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "自备兼容硬件、硬盘及独立备份。"
+        }
+      ],
+      "features": {
+        "install": {
+          "value": "yes",
+          "note": "支持自备兼容 x86-64 硬件及虚拟部署。"
+        },
+        "files": {
+          "value": "yes",
+          "note": "SMB、NFS；另外支持 iSCSI。"
+        },
+        "redundancy": {
+          "value": "yes",
+          "note": "OpenZFS mirror/RAIDZ 等布局；冗余不等于备份。"
+        },
+        "zfs": {
+          "value": "yes",
+          "note": "原生 OpenZFS；升级池特性前核对回退边界。"
+        },
+        "snapshots": {
+          "value": "yes",
+          "note": "ZFS 快照及恢复，按数据集。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "ZFS 复制、Rsync、Cloud Sync 等；目的地另配。"
+        },
+        "apps": {
+          "value": "yes",
+          "note": "Docker/Compose Apps，27 的 LXC 正式支持。"
+        },
+        "vms": {
+          "value": "yes",
+          "note": "KVM 虚拟机，按硬件资源。"
+        },
+        "health": {
+          "value": "yes",
+          "note": "S.M.A.R.T. 与池状态、告警。"
+        },
+        "remote": {
+          "value": "partial",
+          "note": "可选 Connect/WebShare 或自建安全网络；Connect 功能按档。"
+        },
+        "access": {
+          "value": "yes",
+          "note": "本地 ACL、用户与 ZFS 数据集加密；企业特性另许可。"
+        }
+      },
+      "sources": [
+        "https://www.truenas.com/truenas-community-edition/",
+        "https://www.truenas.com/truenas-community-edition-features/",
+        "https://www.truenas.com/docs/software-status/",
+        "https://www.truenas.com/blog/advantages-of-the-truenas-open-core-business-model/",
+        "https://www.truenas.com/blog/truenas-27-make-your-storage-do-more/",
+        "https://www.truenas.com/blog/building-a-bridge-between-community-enterprise/",
+        "https://cdn.truenas.com/docs/scale/27/printview/",
+        "https://github.com/truenas/middleware"
+      ],
+      "github_stars": 2636,
+      "latest_release": "27.0.1",
+      "latest_release_date": "2026-12-15",
+      "latest_release_date_note": "官方版本日程；普通用户推荐 25.10.10（2026-12-22）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "unraid",
+      "name": "Unraid OS",
+      "official_url": "https://unraid.net/",
+      "github_url": null,
+      "license": "专有（含开源组件）",
+      "open_source": false,
+      "platforms": [
+        "Linux",
+        "Web"
+      ],
+      "pricing_model": "付费软件",
+      "summary": "面向家庭服务器的 NAS，混合容量磁盘阵列、Docker 和虚拟机。",
+      "price_summary": "Starter $49 买断（6 个存储设备）；Unleashed $109、Lifetime $249 买断，许可不限设备；前两档含一年更新。",
+      "free_tier_limits": "30 天全功能试用不需信用卡，启动校验需互联网，最多延长两次各15天，到期阵列停止。Starter/Unleashed 到期不是软件停用，继续运行已许可版本；可选 $36/年延长更新，仍可获支持的小版本补丁。许可不限不代表阵列无限：硬件和 OS 限制仍在。7.4.1 最新稳定，7.4.2-rc.1 为测试。",
+      "prices": [
+        {
+          "plan": "30 天试用",
+          "price": "0",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Starter 买断",
+          "price": "49",
+          "currency": "USD",
+          "period": null
+        },
+        {
+          "plan": "Unleashed 买断",
+          "price": "109",
+          "currency": "USD",
+          "period": null
+        },
+        {
+          "plan": "Lifetime 买断",
+          "price": "249",
+          "currency": "USD",
+          "period": null
+        },
+        {
+          "plan": "可选更新延期",
+          "price": "36",
+          "currency": "USD",
+          "period": "year"
+        }
+      ],
+      "features": {
+        "install": {
+          "value": "yes",
+          "note": "自备硬件；USB 或兼容内部启动（7.3+）。"
+        },
+        "files": {
+          "value": "yes",
+          "note": "SMB/NFS 共享。"
+        },
+        "redundancy": {
+          "value": "yes",
+          "note": "独立数据盘加奇偶校验；也支持存储池。"
+        },
+        "zfs": {
+          "value": "yes",
+          "note": "7.x 支持 ZFS 池，另有 Btrfs/XFS。"
+        },
+        "snapshots": {
+          "value": "partial",
+          "note": "ZFS/Btrfs 支持快照，依池文件系统和操作方式。"
+        },
+        "backup": {
+          "value": "partial",
+          "note": "系统启动盘备份；数据独立备份需另行配置，不将 parity 当备份。"
+        },
+        "apps": {
+          "value": "yes",
+          "note": "Docker、Community Applications。"
+        },
+        "vms": {
+          "value": "yes",
+          "note": "内置虚拟机管理。"
+        },
+        "health": {
+          "value": "yes",
+          "note": "WebGUI 磁盘状态及告警；SMART 文档注明 SAS 不可用。"
+        },
+        "remote": {
+          "value": "yes",
+          "note": "VPN/Tailscale 与可选 Connect。"
+        },
+        "access": {
+          "value": "yes",
+          "note": "共享访问控制及加密盘，密钥需妥善保存。"
+        }
+      },
+      "sources": [
+        "https://account.unraid.net/buy",
+        "https://docs.unraid.net/unraid-os/troubleshooting/licensing-faq/",
+        "https://docs.unraid.net/unraid-os/faq/licensing-faq/",
+        "https://docs.unraid.net/unraid-os/release-notes/7.4.1/",
+        "https://docs.unraid.net/unraid-os/release-notes/7.4.2/",
+        "https://unraid.net/policies/",
+        "https://unraid.net/download",
+        "https://docs.unraid.net/unraid-os/system-administration/monitor-performance/smart-reports-and-disk-health/",
+        "https://docs.unraid.net/unraid-os/using-unraid-to/manage-storage/shares/",
+        "https://docs.unraid.net/go/data-encryption/"
+      ],
+      "github_stars": null,
+      "latest_release": "7.4.1",
+      "latest_release_date": "2026-11-20",
+      "latest_release_date_note": "官方稳定版发布日；7.4.2-rc.1 不计。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "openmediavault",
+      "name": "openmediavault",
+      "official_url": "https://www.openmediavault.org/",
+      "github_url": "https://github.com/openmediavault/openmediavault",
+      "license": "GPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Web"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "基于 Debian 的轻量自建 NAS，标准文件服务与插件生态。",
+      "price_summary": "免费开源；插件或外部服务另计。",
+      "free_tier_limits": "8.x 基于 Debian 13；7.x 已于 2026-06-10 停止安全更新。核心不限制硬盘和用户数量；8.9.7-1 为官方源代码稳定包变更日志，实际安装源何时分发未核实。不是所有插件都内置，ZFS/容器按插件和版本核实。",
+      "prices": [
+        {
+          "plan": "本地系统",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "自备兼容硬件、硬盘及独立备份。"
+        }
+      ],
+      "features": {
+        "install": {
+          "value": "yes",
+          "note": "Debian 安装/ISO，自备兼容硬件。"
+        },
+        "files": {
+          "value": "yes",
+          "note": "SMB/CIFS、NFS 与其他文件服务。"
+        },
+        "redundancy": {
+          "value": "yes",
+          "note": "Linux mdadm 软件 RAID；Web UI 不支持所有布局。"
+        },
+        "zfs": {
+          "value": "partial",
+          "note": "官方核心文档未列原生 ZFS 管理，插件可扩展，需核对。"
+        },
+        "snapshots": {
+          "value": "yes",
+          "note": "Btrfs 共享文件夹快照。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "Rsync、USB Backup 等插件/服务；独立目标。"
+        },
+        "apps": {
+          "value": "yes",
+          "note": "Kubernetes/Compose 插件可部署容器。"
+        },
+        "vms": {
+          "value": "unknown",
+          "note": "核心未核实完整虚拟机管理。"
+        },
+        "health": {
+          "value": "yes",
+          "note": "SMART、系统状态和通知。"
+        },
+        "remote": {
+          "value": "partial",
+          "note": "自建网络访问；不把独立插件当内置托管服务。"
+        },
+        "access": {
+          "value": "partial",
+          "note": "共享权限与用户；整池/文件加密取决于配置和插件。"
+        }
+      },
+      "sources": [
+        "https://www.openmediavault.org/about.html",
+        "https://openmediavault.org/features.html",
+        "https://www.openmediavault.org/download",
+        "https://docs.openmediavault.org/en/stable/releases.html",
+        "https://docs.openmediavault.org/en/latest/administration/storage/raid.html",
+        "https://github.com/openmediavault/openmediavault/blob/master/deb/openmediavault/debian/changelog"
+      ],
+      "github_stars": 7172,
+      "latest_release": "8.9.7-1",
+      "latest_release_date": "2026-12-27",
+      "latest_release_date_note": "官方 Debian 源代码 changelog 日期转北京时间，非已确认安装包发布时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "xigmanas",
+      "name": "XigmaNAS",
+      "official_url": "https://xigmanas.com/xnaswp/",
+      "github_url": null,
+      "license": "BSD（组件许可各异）",
+      "open_source": true,
+      "platforms": [
+        "FreeBSD",
+        "Web"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "基于 FreeBSD 的自建 NAS，提供 OpenZFS、多种共享协议与 Web 管理。",
+      "price_summary": "免费开源；自备 x64 硬件。",
+      "free_tier_limits": "SourceForge 项目声明 BSD 许可，OpenZFS 等组件另有许可。最新正式下载 14.5.0.5.10747，旧 Wiki 13.3 硬件/功能说明不代表当前版本。无核实付费墙；建议独立备份，并核对旧版本已停止支持的边界。",
+      "prices": [
+        {
+          "plan": "本地系统",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "自备兼容硬件、硬盘及独立备份。"
+        }
+      ],
+      "features": {
+        "install": {
+          "value": "yes",
+          "note": "x64 FreeBSD 系统，自备兼容硬件。"
+        },
+        "files": {
+          "value": "yes",
+          "note": "SMB、NFS、FTP、iSCSI 等。"
+        },
+        "redundancy": {
+          "value": "yes",
+          "note": "ZFS RAIDZ、软件 RAID 等；具体布局按版本。"
+        },
+        "zfs": {
+          "value": "yes",
+          "note": "OpenZFS 池和数据集。"
+        },
+        "snapshots": {
+          "value": "yes",
+          "note": "ZFS 快照及克隆。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "Rsync/Unison 等服务，独立存储另设。"
+        },
+        "apps": {
+          "value": "partial",
+          "note": "插件生态，未确认原生 Linux Docker 同等体验。"
+        },
+        "vms": {
+          "value": "partial",
+          "note": "项目列 VirtualBox 支持；具体 14.5 兼容范围需核实。"
+        },
+        "health": {
+          "value": "yes",
+          "note": "SMART 监测及邮件报告。"
+        },
+        "remote": {
+          "value": "partial",
+          "note": "自建远程访问；无核实官方托管同等服务。"
+        },
+        "access": {
+          "value": "yes",
+          "note": "用户、共享及块设备加密；备份密钥。"
+        }
+      },
+      "sources": [
+        "https://xigmanas.com/xnaswp/about/",
+        "https://xigmanas.com/wiki/",
+        "https://xigmanas.com/wiki/doku.php?id=documentation%3Asetup_and_user_guide%3Azfs",
+        "https://sourceforge.net/projects/xigmanas/",
+        "https://sourceforge.net/projects/xigmanas/files/XigmaNAS-14.5.0.5/"
+      ],
+      "github_stars": null,
+      "latest_release": "14.5.0.5.10747",
+      "latest_release_date": "2026-12-24 06:40",
+      "latest_release_date_note": "SourceForge 正式下载目录更新时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "rockstor",
+      "name": "Rockstor",
+      "official_url": "https://rockstor.com/",
+      "github_url": "https://github.com/rockstor/rockstor-core",
+      "license": "GPL-3.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "Web"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "基于 openSUSE 与 Btrfs 的自建存储系统，支持快照、复制与 Rock-ons。",
+      "price_summary": "开源免费；2026-04-22 起 Stable 源开放，历史订阅保留为自愿支持。",
+      "free_tier_limits": "官方较旧 FAQ 仍写稳定更新收费；维护者 5.5.1 公告更正为自愿，不要求订阅。GitHub 最新发布 5.5.6-0（实际为测试通道 RC6，而非稳定版）；旧稳定版基础 OS 生命周期和新稳定包尚需核对，不将测试构建推荐为稳定生产系统。核心 GPL-3.0-or-later，合并组件多许可证。",
+      "prices": [
+        {
+          "plan": "本地系统",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "自备兼容硬件、硬盘及独立备份。"
+        }
+      ],
+      "features": {
+        "install": {
+          "value": "yes",
+          "note": "兼容 openSUSE 硬件，支持范围按发行通道。"
+        },
+        "files": {
+          "value": "yes",
+          "note": "Samba/NFS 共享。"
+        },
+        "redundancy": {
+          "value": "yes",
+          "note": "Btrfs 多盘池及冗余，具体 RAID profile 需核对。"
+        },
+        "zfs": {
+          "value": "no",
+          "note": "核心存储基于 Btrfs，不是 ZFS NAS 管理。"
+        },
+        "snapshots": {
+          "value": "yes",
+          "note": "Btrfs 快照；应用数据独立管理。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "快照复制及配置备份，独立目标另配。"
+        },
+        "apps": {
+          "value": "yes",
+          "note": "Rock-ons 使用 Docker 插件。"
+        },
+        "vms": {
+          "value": "unknown",
+          "note": "完整内置虚拟机管理未核实。"
+        },
+        "health": {
+          "value": "yes",
+          "note": "池、磁盘 SMART、系统状态。"
+        },
+        "remote": {
+          "value": "partial",
+          "note": "自行安全访问；未核实官方托管远程服务。"
+        },
+        "access": {
+          "value": "partial",
+          "note": "共享权限有官方说明，完整存储加密边界未核实。"
+        }
+      },
+      "sources": [
+        "https://github.com/rockstor/rockstor-core",
+        "https://github.com/rockstor/rockstor-doc/blob/master/faq.rst",
+        "https://forum.rockstor.com/t/v5-5-testing-channel-changelog/10895",
+        "https://forum.rockstor.com/t/v5-5-testing-channel-changelog/10895/12",
+        "https://github.com/rockstor/rockstor-core/releases/tag/5.5.6-0"
+      ],
+      "github_stars": 610,
+      "latest_release": "5.5.6-0",
+      "latest_release_date": "2026-12-05 20:42",
+      "latest_release_date_note": "GitHub 发行时间（北京时间），官方测试通道 RC6。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "zimaos",
+      "name": "ZimaOS",
+      "official_url": "https://www.zimaspace.com/zimaos",
+      "github_url": "https://github.com/IceWhaleTech/ZimaOS",
+      "license": "整体开源许可证未核实（发布镜像仓库）",
+      "open_source": false,
+      "platforms": [
+        "Linux",
+        "Web",
+        "Windows",
+        "macOS",
+        "iOS",
+        "Android"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向 x86-64 UEFI 的简化 NAS、应用及虚拟机系统，配套多端客户端。",
+      "price_summary": "Free 4 块硬盘 / 3 名成员；Plus $29 设备永久许可，官方 Zima 硬件含 Plus。",
+      "free_tier_limits": "核心免费，Plus 解锁不限盘/成员（仍受硬件限制），许可设备绑定，激活满一年可转移，重装同设备自动恢复。GitHub 仅发布镜像，仓库无整体许可，不能按 CasaOS 组件许可证推断整套开源。区域价格/支付未核实。厂商旧用户免费升级窗口已在 2026-06-30 结束。",
+      "prices": [
+        {
+          "plan": "Free 免费版",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "4 块硬盘 / 3 名成员。"
+        },
+        {
+          "plan": "Plus 永久许可",
+          "price": "29",
+          "currency": "USD",
+          "period": null
+        }
+      ],
+      "features": {
+        "install": {
+          "value": "yes",
+          "note": "x86-64 UEFI 支持的设备，系统安装需专用磁盘。"
+        },
+        "files": {
+          "value": "partial",
+          "note": "SMB 路径已确认，NFS 服务边界未核实。"
+        },
+        "redundancy": {
+          "value": "yes",
+          "note": "RAID 0/1/5/6 等；Free 4 盘数量上限。"
+        },
+        "zfs": {
+          "value": "unknown",
+          "note": "官方未核实当前原生 ZFS 管理。"
+        },
+        "snapshots": {
+          "value": "unknown",
+          "note": "完整存储池快照功能未核实。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "本地/LAN/云端备份，官方列 3-2-1 Backup。"
+        },
+        "apps": {
+          "value": "yes",
+          "note": "Docker 与应用商店、可导入自定义应用。"
+        },
+        "vms": {
+          "value": "yes",
+          "note": "ZVM 管理虚拟机；需要硬件虚拟化。"
+        },
+        "health": {
+          "value": "partial",
+          "note": "资源及磁盘状态监测；完整 SMART 告警范围未核实。"
+        },
+        "remote": {
+          "value": "yes",
+          "note": "Zima Client 远程访问；网络实际路径和能力因环境。"
+        },
+        "access": {
+          "value": "partial",
+          "note": "成员权限，有账号管理；静态存储加密未核实。"
+        }
+      },
+      "sources": [
+        "https://www.zimaspace.com/zimaos",
+        "https://www.zimaspace.com/zimaos/pricing",
+        "https://github.com/IceWhaleTech/ZimaOS",
+        "https://github.com/IceWhaleTech/ZimaOS/releases/tag/1.8.1",
+        "https://shop.zimaspace.com/blogs/zima-campaign-hub/zimaos-1-5-plus-commitment-questions-answered"
+      ],
+      "github_stars": 3295,
+      "latest_release": "1.8.1",
+      "latest_release_date": "2026-12-02 14:49",
+      "latest_release_date_note": "GitHub 正式镜像发行时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "fnos",
+      "name": "飞牛 fnOS",
+      "official_url": "https://fnnas.com/",
+      "github_url": null,
+      "license": "专有（含开源组件）",
+      "open_source": false,
+      "platforms": [
+        "Linux",
+        "Web",
+        "Windows",
+        "macOS",
+        "iOS",
+        "Android"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向国内用户的自建 NAS，文件、影视、相册、Docker、虚拟机和多端同步。",
+      "price_summary": "中文版核心个人免费，商用需购买授权；FN Connect 基础当前 ¥0/年，高级原价 ¥398/年，专业原价 ¥698/年。",
+      "free_tier_limits": "官网说明国内个人免费，不能理解为无限制商用或海外国际版免费。FN Connect 基础 2 Mbps 中继；高级 12 Mbps / 500GB，专业 40 Mbps / 1000GB 高速中继流量每31天重置，耗尽后降至基础带宽，直连/P2P 不计中继流量。页面高级 ¥99/年、专业首单 ¥249/年为优惠，基础 ¥0/年标原价 ¥164，长期权益以实际条款为准。ARM 为指定机型公测，x86 稳定安装版具体当前号未核实。",
+      "prices": [
+        {
+          "plan": "个人本地系统",
+          "price": "0",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "FN Connect 基础现价",
+          "price": "0",
+          "currency": "CNY",
+          "period": "year"
+        },
+        {
+          "plan": "FN Connect 高级原价",
+          "price": "398",
+          "currency": "CNY",
+          "period": "year"
+        },
+        {
+          "plan": "FN Connect 专业原价",
+          "price": "698",
+          "currency": "CNY",
+          "period": "year"
+        }
+      ],
+      "features": {
+        "install": {
+          "value": "yes",
+          "note": "x86 自建；ARM 指定设备公测，不视为全部稳定支持。"
+        },
+        "files": {
+          "value": "yes",
+          "note": "SMB、NFS、WebDAV、FTP。"
+        },
+        "redundancy": {
+          "value": "yes",
+          "note": "内外置盘组存储空间及 RAID，按硬盘类型与配置。"
+        },
+        "zfs": {
+          "value": "yes",
+          "note": "官网列 ext4、Btrfs、ZFS。"
+        },
+        "snapshots": {
+          "value": "yes",
+          "note": "快照与文件版本管理；历史仍在本机，关闭版本可能删除历史。"
+        },
+        "backup": {
+          "value": "yes",
+          "note": "文件备份及同步；系统配置备份不覆盖网络、账号和 FN Connect 等。"
+        },
+        "apps": {
+          "value": "yes",
+          "note": "Docker 和应用中心。"
+        },
+        "vms": {
+          "value": "yes",
+          "note": "官网列虚拟机功能。"
+        },
+        "health": {
+          "value": "partial",
+          "note": "存储空间与硬盘状态管理；完整 SMART 告警范围未核实。"
+        },
+        "remote": {
+          "value": "yes",
+          "note": "本地账号/云账号分开；可选 FN Connect、P2P 或中继。"
+        },
+        "access": {
+          "value": "partial",
+          "note": "用户角色及 Windows ACL；应用直连端口权限独立，静态存储加密范围未核实。"
+        }
+      },
+      "sources": [
+        "https://fnnas.com/",
+        "https://help.fnnas.com/articles/v1/contact/profit-statement",
+        "https://fnnas.com/fn-connect",
+        "https://fnnas.com/download-arm",
+        "https://help.fnnas.com/articles/v1/volume/create",
+        "https://help.fnnas.com/articles/v1/contact/user-role",
+        "https://help.fnnas.com/articles/v1/file-versoning/faq",
+        "https://help.fnnas.com/articles/v1/settings/sysrestore",
+        "https://help.fnnas.com/articles/v1/contact/account-diff",
+        "https://fnnas.com/download?key=fnos"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "官网动态下载页未确认当前 x86 稳定版本号及日期。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    }
+  ]
+}

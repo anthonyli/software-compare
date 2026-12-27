@@ -15,7 +15,7 @@ export const siteConfig = {
 /** 首页分组：slug 必须与数据里的品类 id 一致。 */
 export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   { id: "cloud", name: "云服务与开发基础设施", slugs: ["transactional-email", "domain-registration", "authoritative-dns-hosting", "international-payments", "cross-border-transfers", "web-hosting", "overseas-vps", "http-web-servers", "cdn-edge-security", "cloud-sql-databases", "object-storage", "object-storage-clients", "backend-as-a-service", "uptime-monitoring", "log-management", "error-tracking", "database-migrations", "public-service-tunnels", "message-brokers", "search-engines", "in-memory-data-stores", "document-databases", "wide-column-databases", "graph-databases", "time-series-databases", "analytical-databases", "data-integration", "pipeline-orchestration", "data-quality", "data-catalogs", "data-transformation", "data-version-control", "web-analytics"] },
-  { id: "network", name: "网络工具", slugs: ["proxy-clients", "browsers", "network-packet-analyzers", "public-dns-resolvers", "self-hosted-dns", "http-debugging", "telegram-desktop-clients"] },
+  { id: "network", name: "网络工具", slugs: ["proxy-clients", "browsers", "network-packet-analyzers", "public-dns-resolvers", "self-hosted-dns", "http-debugging", "telegram-desktop-clients", "home-automation-platforms"] },
   { id: "lifestyle", name: "运动与户外", slugs: ["fitness-training", "habit-tracking-tools", "cycling-tools", "outdoor-navigation"] },
   { id: "ai", name: "AI 工具", slugs: ["ai-assistants", "ai-coding", "ai-agent-workbenches", "ai-image-workflows", "ai-memory", "personal-ai-assistants", "rag-document-parsers", "realtime-voice-agents", "agent-development-frameworks", "llm-evaluation-tools", "ai-agent-observability", "ai-api-gateways"] },
   { id: "creative", name: "设计与摄影", slugs: ["image-editors", "pixel-art-editors", "vector-graphics", "cad", "desktop-gis", "texture-materials", "photo-management", "desktop-publishing", "animation-3d", "3d-print-slicers", "animation-2d", "compositing", "gltf-asset-tools"] },
@@ -32,7 +32,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "files",
     name: "文件工具",
-    slugs: ["archivers", "downloaders", "file-sync", "webpage-archiving", "finder-file-moves", "image-uploaders", "file-backup", "terminal-file-managers"],
+    slugs: ["archivers", "downloaders", "file-sync", "webpage-archiving", "finder-file-moves", "image-uploaders", "file-backup", "terminal-file-managers", "nas-operating-systems"],
   },
   {
     id: "system",
@@ -89,6 +89,8 @@ export const categoryMonograms: Record<string, string> = {
   "headless-cms": "内",
   "desktop-gis": "地",
   "headless-commerce": "商",
+  "home-automation-platforms": "家",
+  "nas-operating-systems": "储",
   "mobile-screen-mirroring": "屏",
   "database-modeling-tools": "模",
   "mac-battery-tools": "电",
@@ -302,6 +304,8 @@ export const categoryTints: Record<string, string> = {
   "headless-cms": "#E8EDF4",
   "desktop-gis": "#E5F0E8",
   "headless-commerce": "#E9EDF5",
+  "home-automation-platforms": "#E8EFF3",
+  "nas-operating-systems": "#E9EDF5",
   "mobile-screen-mirroring": "#E7F1F2",
   "database-modeling-tools": "#E9EDF5",
   "mac-battery-tools": "#E6F1E5",
