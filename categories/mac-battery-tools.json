@@ -1,0 +1,616 @@
+{
+  "category_slug": "mac-battery-tools",
+  "category_name_zh": "Mac 电池管理与监测",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "macOS 26.4 起 Apple Silicon Mac 可免费设置 80–100% 原生上限；优化电池充电不是固定上限。系统可能定期充满以校准估算。区分监测与控制、付费功能和固件边界；不要同时启用多个充电控制器。以下为官方资料，不代表实机验证或电池寿命保证。",
+  "features": [
+    {
+      "key": "charge_limit",
+      "label": "自定义充电上限"
+    },
+    {
+      "key": "below_80",
+      "label": "低于 80% 上限"
+    },
+    {
+      "key": "resume_level",
+      "label": "自定义恢复充电下限"
+    },
+    {
+      "key": "charge_full",
+      "label": "临时充满"
+    },
+    {
+      "key": "automation",
+      "label": "自动规则与日程"
+    },
+    {
+      "key": "heat",
+      "label": "高温暂停充电"
+    },
+    {
+      "key": "sleep",
+      "label": "睡眠与合盖控制"
+    },
+    {
+      "key": "diagnostics",
+      "label": "健康与电量监测"
+    },
+    {
+      "key": "history",
+      "label": "电池历史趋势"
+    },
+    {
+      "key": "other_devices",
+      "label": "iPhone/iPad 电池诊断"
+    },
+    {
+      "key": "privacy",
+      "label": "本地处理与隐私"
+    }
+  ],
+  "products": [
+    {
+      "id": "macos-charge-limit",
+      "name": "macOS Charge Limit",
+      "official_url": "https://support.apple.com/en-us/102338",
+      "github_url": null,
+      "license": "专有（macOS 内置）",
+      "open_source": false,
+      "platforms": [
+        "macOS"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Apple 自带优化电池充电及充电上限，无需额外软件。",
+      "price_summary": "macOS 系统内置免费，无额外订阅。",
+      "free_tier_limits": "固定上限要求 Apple Silicon 与 macOS 26.4 或更新版本，设置范围 80–100%；优化电池充电 macOS 11 起可用，设备端学习习惯，延迟充满而非固定上限。电量比上限低超过 5% 会恢复充电，系统偶尔充至 100% 校准电量估算。",
+      "prices": [
+        {
+          "plan": "系统内置",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "内置功能，按机型与系统版本。"
+        }
+      ],
+      "features": {
+        "charge_limit": {
+          "value": "yes",
+          "note": "Apple Silicon、26.4+ 的 80–100% 系统上限。"
+        },
+        "below_80": {
+          "value": "no",
+          "note": "官方设置最低 80%。"
+        },
+        "resume_level": {
+          "value": "partial",
+          "note": "系统低于上限超过 5% 恢复，不可自行设下限。"
+        },
+        "charge_full": {
+          "value": "yes",
+          "note": "可从电池菜单临时充满。"
+        },
+        "automation": {
+          "value": "partial",
+          "note": "设备端习惯预测，不是自定义时间/地点规则。"
+        },
+        "heat": {
+          "value": "unknown",
+          "note": "不把硬件自身温控当作可配置的高温暂停功能。"
+        },
+        "sleep": {
+          "value": "partial",
+          "note": "OS 管理电量及校准，未明确承诺所有睡眠/关机情形。"
+        },
+        "diagnostics": {
+          "value": "yes",
+          "note": "电池设置健康状态、系统信息循环次数。"
+        },
+        "history": {
+          "value": "partial",
+          "note": "系统用电历史与活动监视器，不是长期健康曲线档案。"
+        },
+        "other_devices": {
+          "value": "no",
+          "note": "该 Mac 充电设置不诊断其他设备。"
+        },
+        "privacy": {
+          "value": "yes",
+          "note": "优化充电模型在设备端学习；不等于整个 macOS 无遥测。"
+        }
+      },
+      "sources": [
+        "https://support.apple.com/en-us/102338",
+        "https://support.apple.com/en-us/102888",
+        "https://support.apple.com/guide/mac-help/check-the-condition-of-your-computers-battery-mh20865/mac"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "系统功能，无独立发行版本。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "aldente",
+      "name": "AlDente",
+      "official_url": "https://apphousekitchen.com/aldente-overview/",
+      "github_url": "https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring",
+      "license": "专有",
+      "open_source": false,
+      "platforms": [
+        "macOS"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "菜单栏充电限制与监测，Free 支持基本限充/放电，Pro 提供调度和更多控制。",
+      "price_summary": "免费版；Pro €11.49/年或 €23.99 永久，一份许可最多 3 个 macOS 用户账户。",
+      "free_tier_limits": "现行 1.40.3 为专有软件，GitHub 仅保留旧源码并发布当前二进制，星标为该仓库。macOS 12–27，Apple Silicon 与所列 Intel 机型，OCLP 不支持。Free 基础上限/手动放电；Pro 自动放电、Sailing、热保护、Top Up、校准、计划、睡眠及快捷指令。1.39 起使用 26.4+ 原生上限，低于 80% 需额外选项；新固件会限制部分功能。Pro 每 30 天联网验证，否则回退 Free；不能承诺所有睡眠或合盖情况。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "基本上限与手动放电，硬件限制另计。"
+        },
+        {
+          "plan": "Pro 年付",
+          "price": "11.49",
+          "currency": "EUR",
+          "period": "year",
+          "note": "年付总额，自动续订。"
+        },
+        {
+          "plan": "Pro 永久",
+          "price": "23.99",
+          "currency": "EUR",
+          "period": null,
+          "note": "一次性许可，最多3个 macOS 用户账户。"
+        }
+      ],
+      "features": {
+        "charge_limit": {
+          "value": "yes",
+          "note": "Free 基础上限。"
+        },
+        "below_80": {
+          "value": "partial",
+          "note": "26.4+ 原生上限模式低于 80% 需专用设置，依硬件/固件。"
+        },
+        "resume_level": {
+          "value": "paid",
+          "note": "Sailing Mode 为 Pro，依设备控制方式。"
+        },
+        "charge_full": {
+          "value": "paid",
+          "note": "Top Up 为 Pro。"
+        },
+        "automation": {
+          "value": "paid",
+          "note": "Pro 计划、快捷指令及错过任务处理。"
+        },
+        "heat": {
+          "value": "paid",
+          "note": "Pro 热保护，实际能力依固件。"
+        },
+        "sleep": {
+          "value": "partial",
+          "note": "Pro 睡眠控制及停止充电，开发商提示合盖/睡眠行为可能不可预测。"
+        },
+        "diagnostics": {
+          "value": "partial",
+          "note": "电池状态、功率、容量及 Pro 定制菜单/用电应用。"
+        },
+        "history": {
+          "value": "partial",
+          "note": "仪表板图表和任务历史，长期健康数据导出范围未核实。"
+        },
+        "other_devices": {
+          "value": "unknown",
+          "note": "官网未确认 iOS 设备电池诊断。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "自选分析功能会发送技术信息；Pro 需30天一验许可。"
+        }
+      },
+      "sources": [
+        "https://apphousekitchen.com/aldente-overview/pricing/",
+        "https://apphousekitchen.com/aldente-overview/features/",
+        "https://apphousekitchen.com/faq/",
+        "https://apphousekitchen.com/privacy-policy/",
+        "https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring",
+        "https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring/blob/master/LICENSE",
+        "https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring/releases/tag/1.40.3"
+      ],
+      "github_stars": 9271,
+      "latest_release": "1.40.3",
+      "latest_release_date": "2026-11-25 18:17",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "batfi",
+      "name": "BatFi",
+      "official_url": "https://micropixels.software/batfi/",
+      "github_url": null,
+      "license": "专有",
+      "open_source": false,
+      "platforms": [
+        "macOS"
+      ],
+      "pricing_model": "付费软件",
+      "summary": "Apple Silicon 的充电管理应用，时间/地点规则、低电量模式与电量诊断。",
+      "price_summary": "$15 买断，7 天全功能试用，无需卡或账户；无永久免费的完整充电控制。",
+      "free_tier_limits": "macOS 14.8+ Apple Silicon，macOS 27 用 4.0+。4.2 起可自定义恢复阈值；官网 50–100%。7 天试用每台 Mac 一次，结束回退系统控制，仅菜单电池与许可选项；一份许可覆盖本人 Macs。GitHub 源码只到 2.3，非当前 4.x。热保护官网称仅未装过 27 的 Mac，但 4.1 更新日志称原生控制修复高温暂停，按版本、固件核实，不保证全部。",
+      "prices": [
+        {
+          "plan": "7 天全功能试用",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "每台 Mac 一次，到期回退系统控制。"
+        },
+        {
+          "plan": "永久许可",
+          "price": "15",
+          "currency": "USD",
+          "period": null,
+          "note": "官网常规价，一次性，个人所有 Mac。"
+        }
+      ],
+      "features": {
+        "charge_limit": {
+          "value": "paid",
+          "note": "全功能试用或付费控制。"
+        },
+        "below_80": {
+          "value": "paid",
+          "note": "官网 50–100%，27 需 4.0+。"
+        },
+        "resume_level": {
+          "value": "paid",
+          "note": "4.2 新增恢复阈值，规则也可设。"
+        },
+        "charge_full": {
+          "value": "paid",
+          "note": "可临时充满、暂停与放电管理。"
+        },
+        "automation": {
+          "value": "paid",
+          "note": "时间与地理围栏、低电量模式、限制选定应用。"
+        },
+        "heat": {
+          "value": "partial",
+          "note": "首页与4.1更新日志的27热保护描述不一致，支持按固件判定。"
+        },
+        "sleep": {
+          "value": "partial",
+          "note": "27 原生可在合盖保持上限，26及以前主动放电需保持清醒，自动校准例外。"
+        },
+        "diagnostics": {
+          "value": "partial",
+          "note": "循环、温度、健康、功率、耗能应用；无许可菜单仅基本电池。"
+        },
+        "history": {
+          "value": "partial",
+          "note": "显示上次放电/充满及校准提示，长期历史导出未核实。"
+        },
+        "other_devices": {
+          "value": "no",
+          "note": "面向 Apple Silicon Mac 本机，不提供 iOS 电池诊断。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "设置在本机；4.1 起稳定版崩溃报告默认关闭；试用发送设备哈希，许可发送序列号并约每10天检查。"
+        }
+      },
+      "sources": [
+        "https://micropixels.software/batfi/",
+        "https://micropixels.software/batfi/charge-limit-below-80/",
+        "https://micropixels.software/batfi/privacy/",
+        "https://files.micropixels.software/batfi/BatFi-latest.html",
+        "https://micropixels.software/support/",
+        "https://github.com/rurza/BatFi"
+      ],
+      "github_stars": null,
+      "latest_release": "4.2.1",
+      "latest_release_date": null,
+      "latest_release_date_note": "官网当前稳定版，具体发布日期未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "energiza",
+      "name": "Energiza Pro",
+      "official_url": "https://appgineers.de/energiza/",
+      "github_url": null,
+      "license": "专有",
+      "open_source": false,
+      "platforms": [
+        "macOS"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "MacBook 健康监测与 Pro 自动充电控制，可设上下限。",
+      "price_summary": "电池监测免费；Pro $1.49/月、$9.99/年或 $19.99 买断。",
+      "free_tier_limits": "官网列 2010 年后 MacBook、macOS 10.13+；M4 Air 自 1.3.3 支持，macOS 27 自 1.3.6 使用原生充电限制。付费 30 天试用；月付2台、年付3台、永久5台。主动放电旧版仅 Apple Silicon；新固件/睡眠控制受系统限制，1.3.8 修正系统校准充满及恢复上限。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "健康、温度、周期、瓦数等监测。"
+        },
+        {
+          "plan": "Pro 月付",
+          "price": "1.49",
+          "currency": "USD",
+          "period": "month",
+          "note": "2 台 macOS 设备，30天试用。"
+        },
+        {
+          "plan": "Pro 年付",
+          "price": "9.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付总额，3 台，30天试用。"
+        },
+        {
+          "plan": "Pro 永久",
+          "price": "19.99",
+          "currency": "USD",
+          "period": null,
+          "note": "一次性，5 台，30天试用。"
+        }
+      ],
+      "features": {
+        "charge_limit": {
+          "value": "paid",
+          "note": "Pro 充电上下限。"
+        },
+        "below_80": {
+          "value": "unknown",
+          "note": "旧版可选择上下限，27 原生模式低于80%未明确。"
+        },
+        "resume_level": {
+          "value": "paid",
+          "note": "Pro 自定义恢复下限；原生模式实际行为待核。"
+        },
+        "charge_full": {
+          "value": "paid",
+          "note": "Pro 充满按钮；1.3.8 同步系统操作。"
+        },
+        "automation": {
+          "value": "partial",
+          "note": "自动上下限，不是已核实的时间地点调度。"
+        },
+        "heat": {
+          "value": "partial",
+          "note": "旧/新版本有热保护，1.3.6 修复 27；功能分档未明确。"
+        },
+        "sleep": {
+          "value": "partial",
+          "note": "旧版可停止或阻止睡眠以保持控制；27 使用原生上限，系统校准时暂停控件。"
+        },
+        "diagnostics": {
+          "value": "yes",
+          "note": "免费健康、循环、温度、估算时间、功率。"
+        },
+        "history": {
+          "value": "unknown",
+          "note": "未确认长期电池历史导出。"
+        },
+        "other_devices": {
+          "value": "unknown",
+          "note": "未确认 iPhone/iPad 诊断。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地需 Helper App；官网隐私链接跳其他产品，Energiza 遥测及离线许可边界未核实。"
+        }
+      },
+      "sources": [
+        "https://appgineers.de/energiza/",
+        "https://appgineers.de/energiza/files/Energiza.html",
+        "https://appgineers.de/energiza/eula.html",
+        "https://appgineers.de/mountain/privacy.html"
+      ],
+      "github_stars": null,
+      "latest_release": "1.3.8",
+      "latest_release_date": "2026-12-27",
+      "latest_release_date_note": "官方更新日志仅公布日期，未公布时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "batt",
+      "name": "batt",
+      "official_url": "https://charlie0129.github.io/batt/",
+      "github_url": "https://github.com/charlie0129/batt",
+      "license": "GPL-2.0",
+      "open_source": true,
+      "platforms": [
+        "macOS"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Apple Silicon 开源电池限充，CLI 和菜单栏客户端通过本地后台服务实现控制。",
+      "price_summary": "GPL-2.0 免费开源，无付费层。",
+      "free_tier_limits": "仅 Apple Silicon；不同系统、固件与后台模式的功能不同。官网文档称 27 Beta 4+ 原生模式可设 10–99% 上限，非 Apple UI 正式范围；适配器模式支持 10–100% 与下限，但仅设备清醒时工作，自动校准与强制放电受限。旧固件功能另有差异；当前稳定版 v0.10.0。不建议绕过系统安全检查；签名、公证与特定系统组合未独立核实。",
+      "prices": [
+        {
+          "plan": "免费开源",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "GPL-2.0；GUI/CLI 与后台 daemon。"
+        }
+      ],
+      "features": {
+        "charge_limit": {
+          "value": "yes",
+          "note": "支持上限，具体范围取决于后端。"
+        },
+        "below_80": {
+          "value": "partial",
+          "note": "27 Beta 4+ 文档声称低于80%，不同固件/稳定版可能有差异。"
+        },
+        "resume_level": {
+          "value": "partial",
+          "note": "固件与适配器后端可有下限，27 原生无自定义下限。"
+        },
+        "charge_full": {
+          "value": "partial",
+          "note": "可临时改变目标；实际能力因后端而异。"
+        },
+        "automation": {
+          "value": "partial",
+          "note": "自动校准及后台服务，未核实原生时间地点规则。"
+        },
+        "heat": {
+          "value": "unknown",
+          "note": "不将系统温控等同于自定义暂停。"
+        },
+        "sleep": {
+          "value": "partial",
+          "note": "固件管理范围可在睡眠有效；适配器模式仅清醒工作。"
+        },
+        "diagnostics": {
+          "value": "partial",
+          "note": "CLI/GUI 电池、电源流指标，非全面寿命诊断工具。"
+        },
+        "history": {
+          "value": "unknown",
+          "note": "未确认长期历史记录。"
+        },
+        "other_devices": {
+          "value": "no",
+          "note": "Mac 本机 Apple Silicon 控制，不诊断 iOS 设备。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地 Unix socket 后台服务，需特权；当前遥测策略未专项审计。"
+        }
+      },
+      "sources": [
+        "https://github.com/charlie0129/batt",
+        "https://github.com/charlie0129/batt/blob/v0.10.0/README.md",
+        "https://github.com/charlie0129/batt/blob/v0.10.0/LICENSE",
+        "https://charlie0129.github.io/batt/",
+        "https://github.com/charlie0129/batt/releases",
+        "https://github.com/charlie0129/batt/releases/tag/v0.10.0"
+      ],
+      "github_stars": 1879,
+      "latest_release": "0.10.0",
+      "latest_release_date": "2026-11-07 23:22",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "coconutbattery",
+      "name": "coconutBattery",
+      "official_url": "https://coconut-flavour.com/coconutbattery/",
+      "github_url": null,
+      "license": "专有",
+      "open_source": false,
+      "platforms": [
+        "macOS"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Mac 本地电池健康诊断及 iPhone/iPad 电池历史，非充电控制器。",
+      "price_summary": "基本诊断与历史免费；Plus 10 次启动试用、买断，当前结算金额未核实。",
+      "free_tier_limits": "4.5 要求 macOS 12+。免费 Mac/iPhone/iPad 电池诊断、健康历史、Mac 菜单栏。Plus Standard 仅 4.x 更新，Lifetime 含未来大版本，均为买断、无限设备；官网结算不可用，金额未核实。Plus Wi-Fi 需先配置系统同步；电量阈值通知不是充电限制。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "0",
+          "currency": null,
+          "period": null,
+          "note": "Mac、iPhone/iPad 诊断及健康历史。"
+        },
+        {
+          "plan": "Plus Standard 买断",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "10 次启动试用，4.x 更新。"
+        },
+        {
+          "plan": "Plus Lifetime 买断",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "10 次启动试用，未来大版本。"
+        }
+      ],
+      "features": {
+        "charge_limit": {
+          "value": "no",
+          "note": "诊断工具，不执行充电限制。"
+        },
+        "below_80": {
+          "value": "no",
+          "note": "不设充电上限。"
+        },
+        "resume_level": {
+          "value": "no",
+          "note": "不设恢复充电下限。"
+        },
+        "charge_full": {
+          "value": "no",
+          "note": "不执行充满控制。"
+        },
+        "automation": {
+          "value": "no",
+          "note": "不自动调节充电。"
+        },
+        "heat": {
+          "value": "no",
+          "note": "温度读数和提醒非自动高温暂停。"
+        },
+        "sleep": {
+          "value": "no",
+          "note": "不控制充电行为。"
+        },
+        "diagnostics": {
+          "value": "yes",
+          "note": "免费健康、循环、容量、温度。"
+        },
+        "history": {
+          "value": "yes",
+          "note": "免费保存历史，Plus 寿命分析与自定义报告。"
+        },
+        "other_devices": {
+          "value": "yes",
+          "note": "免费连接设备诊断；Plus 无线和菜单栏。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地读数与历史功能；App 遥测和在线许可规则未专项核实。"
+        }
+      },
+      "sources": [
+        "https://coconut-flavour.com/coconutbattery/",
+        "https://www.coconut-flavour.com/coconutbattery/index.html",
+        "https://coconut-flavour.com/"
+      ],
+      "github_stars": null,
+      "latest_release": "4.5",
+      "latest_release_date": null,
+      "latest_release_date_note": "官网当前稳定版，具体发布日期未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    }
+  ]
+}

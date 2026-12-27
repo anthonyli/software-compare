@@ -4,7 +4,11 @@ import fs from 'node:fs';
 const read = slug => JSON.parse(fs.readFileSync(new URL(`../../categories/${slug}.json`, import.meta.url), 'utf8'));
 const expected = { 'audio-recorders': ['audacity', 'ocenaudio'], 'transcription-tools': ['vibe', 'subtitle-edit', 'macwhisper'] };
 test('audio expansion adds five sourced rows with complete comparisons and translations', () => {
- const en = JSON.parse(fs.readFileSync(new URL('../src/i18n/content-en.json', import.meta.url), 'utf8'));
+ const global = JSON.parse(fs.readFileSync(new URL('../src/i18n/content-en.json', import.meta.url), 'utf8'));
+ const recorder = JSON.parse(fs.readFileSync(new URL('../src/i18n/audio-recorders-en.json', import.meta.url), 'utf8'));
+ const index = fs.readFileSync(new URL('../src/i18n/index.ts', import.meta.url), 'utf8');
+ assert.match(index, /import audioRecordersEn from/); assert.match(index, /\.\.\.audioRecordersEn/);
+ const en = { ...global, ...recorder };
  for (const [slug, ids] of Object.entries(expected)) {
   const c = read(slug);
   for (const id of ids) {
