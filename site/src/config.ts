@@ -37,7 +37,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "system",
     name: "系统工具",
-    slugs: ["cleaners", "disk-space-analyzers", "mac-utilities", "app-store-account-tools", "mac-display-controls", "mac-window-layouts", "mac-keep-awake", "mac-battery-tools"],
+    slugs: ["cleaners", "disk-space-analyzers", "mac-utilities", "app-store-account-tools", "mac-display-controls", "mac-window-layouts", "mac-keep-awake", "mac-battery-tools", "hardware-system-monitors"],
   },
   {
     id: "security",
@@ -95,6 +95,7 @@ export const categoryMonograms: Record<string, string> = {
   "mobile-screen-mirroring": "屏",
   "database-modeling-tools": "模",
   "mac-battery-tools": "电",
+  "hardware-system-monitors": "监",
   "javascript-package-managers": "包",
   "python-package-managers": "包",
   "runtime-version-managers": "版",
@@ -311,6 +312,7 @@ export const categoryTints: Record<string, string> = {
   "mobile-screen-mirroring": "#E7F1F2",
   "database-modeling-tools": "#E9EDF5",
   "mac-battery-tools": "#E6F1E5",
+  "hardware-system-monitors": "#E5F0F3",
   "javascript-package-managers": "#EEF0E5",
   "python-package-managers": "#EAF0E9",
   "runtime-version-managers": "#E9EEF1",

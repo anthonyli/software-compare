@@ -156,14 +156,21 @@
       "open_source": true,
       "license": "MIT",
       "pricing_model": "免费开源",
-      "price_summary": "官方直接下载免费。",
-      "free_tier_limits": "macOS 12+，仅支持稳定版系统。传感器因机型而异；读取 Wi-Fi 名称需要定位权限，macOS 26 起可能需要在系统中允许显示菜单栏项目。",
-      "prices": [],
-      "github_stars": 43853,
-      "latest_release": "v3.1.2",
-      "latest_release_date": "2026-11-29",
-      "collected_at": "2026-12-06",
-      "summary": "把 CPU、GPU、内存、网络和电池等实时信息放进 Mac 菜单栏。",
+      "price_summary": "本地 Stats 免费开源；远程 System Stats 是独立免费增值 SaaS。",
+      "free_tier_limits": "macOS 12+ 稳定版，Apple Silicon 和 Intel；机型会影响传感器，Wi-Fi 名称需定位权限，macOS 26 起需允许菜单栏项目。可选 Remote 模块需 System Stats 账号并上传指标；本地监控无需该账号，远程硬件传感器为 SaaS 付费档。远程代理需活跃登录会话。",
+      "prices": [
+        {
+          "plan": "开源软件",
+          "price": "0",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "github_stars": 44275,
+      "latest_release": "v3.1.6",
+      "latest_release_date": "2026-12-27 19:10",
+      "collected_at": "2026-12-28",
+      "summary": "原生 Mac 菜单栏系统监控，远程功能可选择连接独立 System Stats 服务。",
       "features": {
         "window_switch": {
           "value": "na"
@@ -180,10 +187,14 @@
         }
       },
       "sources": [
+        "https://github.com/exelban/stats",
+        "https://github.com/exelban/stats/releases/tag/v3.1.6",
         "https://mac-stats.com/",
-        "https://github.com/exelban/stats/releases/tag/v3.1.2",
-        "https://github.com/exelban/stats"
-      ]
+        "https://system-stats.com/pricing/",
+        "https://system-stats.com/security/"
+      ],
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "verified_at": "2026-12-28"
     },
     {
       "id": "thaw",
