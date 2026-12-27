@@ -1,0 +1,831 @@
+{
+  "category_slug": "hardware-system-monitors",
+  "category_name_zh": "硬件与系统资源监控",
+  "collected_at": "2026-12-28",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较本机硬件传感器、系统资源与远程主机监测，三者指标并不等价。传感器依赖硬件、操作系统、驱动与权限；温度或风扇读数缺失不代表硬件故障。远程采集与云订阅另有数据及网络边界。以下为官方文档核对，未安装软件、启动监控、控制风扇或读取任何真实设备。",
+  "features": [
+    {
+      "key": "cpu_ram",
+      "label": "CPU 与内存监测"
+    },
+    {
+      "key": "gpu",
+      "label": "GPU 使用率与显存"
+    },
+    {
+      "key": "sensors",
+      "label": "温度、风扇与功耗"
+    },
+    {
+      "key": "disk_network",
+      "label": "磁盘与网络"
+    },
+    {
+      "key": "processes",
+      "label": "进程与资源排行"
+    },
+    {
+      "key": "display",
+      "label": "菜单栏 / 托盘 / 终端"
+    },
+    {
+      "key": "history",
+      "label": "历史、记录与导出"
+    },
+    {
+      "key": "alerts",
+      "label": "告警与通知"
+    },
+    {
+      "key": "remote",
+      "label": "远程查看与 API"
+    },
+    {
+      "key": "privacy",
+      "label": "权限与数据边界"
+    }
+  ],
+  "products": [
+    {
+      "id": "hwinfo",
+      "name": "HWiNFO",
+      "official_url": "https://www.hwinfo.com/",
+      "github_url": null,
+      "license": "专有",
+      "open_source": false,
+      "platforms": [
+        "Windows"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "详细的 Windows 硬件清单与传感器监控，支持数据记录与本地 API。",
+      "price_summary": "64/ARM64 个人非商用免费；Pro 首年 $29 起，续费 $14.50 起，永久更新 $199 起。",
+      "free_tier_limits": "64/ARM64 非商用免费，商用仅允许 14 天评估；Personal Pro 也不允许商用，需 Engineer 或 Corporate 许可。免费共享内存、远程监控及 REST API 均有 12 小时限制；免费远程最多 5 台，OSD 最多 5 项。Pro 维护到期前发布的版本可永久运行，后续更新另购。",
+      "prices": [
+        {
+          "plan": "个人非商用免费版",
+          "price": "0",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Pro 首年起价",
+          "price": "29",
+          "currency": "USD",
+          "period": "year"
+        },
+        {
+          "plan": "Pro 续费起价",
+          "price": "14.50",
+          "currency": "USD",
+          "period": "year"
+        },
+        {
+          "plan": "Pro 永久更新起价",
+          "price": "199",
+          "currency": "USD",
+          "period": "one-time"
+        }
+      ],
+      "features": {
+        "cpu_ram": {
+          "value": "yes",
+          "note": "硬件清单及 CPU、内存相关传感器。"
+        },
+        "gpu": {
+          "value": "yes",
+          "note": "兼容 GPU 运行数据、温度、占用等。"
+        },
+        "sensors": {
+          "value": "yes",
+          "note": "读取支持的温度、风扇、供电等传感器。"
+        },
+        "disk_network": {
+          "value": "partial",
+          "note": "磁盘 SMART 和部分网卡指标；并非完整网络流量分析。"
+        },
+        "processes": {
+          "value": "unknown",
+          "note": "未核实完整进程资源排行。"
+        },
+        "display": {
+          "value": "yes",
+          "note": "Windows 传感器面板、托盘及 OSD；免费 OSD 5 项。"
+        },
+        "history": {
+          "value": "yes",
+          "note": "报告与记录；自动命令行报告和日志为 Pro。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "可配置传感器阈值提醒。"
+        },
+        "remote": {
+          "value": "partial",
+          "note": "8.70 已加入本地 REST API；无许可时 12 小时，远程读取也受免费版限制。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "官网表示软件不采集个人信息；主动开启远程服务器会暴露选定传感器，应只向可信网络开放。"
+        }
+      },
+      "sources": [
+        "https://www.hwinfo.com/",
+        "https://www.hwinfo.com/about-software/",
+        "https://www.hwinfo.com/licenses/",
+        "https://www.hwinfo.com/download/",
+        "https://www.hwinfo.com/version-history/",
+        "https://hwinfo.com/forum/threads/hwinfo-rest-api-local-web-server.11402/"
+      ],
+      "github_stars": null,
+      "latest_release": "8.70",
+      "latest_release_date": "2026-12-22",
+      "latest_release_date_note": "官网版本历史发布日期。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "hwmonitor",
+      "name": "HWMonitor",
+      "official_url": "https://www.cpuid.com/softwares/hwmonitor.html",
+      "github_url": null,
+      "license": "专有",
+      "open_source": false,
+      "platforms": [
+        "Windows"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Windows 硬件健康传感器查看器；Pro 扩展远程监控、日志图和托盘。",
+      "price_summary": "基础版免费；Pro 标准 €19.95 / 扩展 €34.95 买断。",
+      "free_tier_limits": "免费版读取本机传感器；免费商用条款未核实。Pro 官方试用约 30 天（可能变化），买断许可版本可长期使用，更新期分别为 1 / 2 年。Windows x86/x64 1.68 与 ARM64 1.06 为独立版本；Pro x86/x64 当前 1.59。",
+      "prices": [
+        {
+          "plan": "免费版",
+          "price": "0",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Pro 标准",
+          "price": "19.95",
+          "currency": "EUR",
+          "period": "one-time",
+          "note": "10 个远程连接，含一年更新。"
+        },
+        {
+          "plan": "Pro 扩展",
+          "price": "34.95",
+          "currency": "EUR",
+          "period": "one-time",
+          "note": "20 个远程连接，含两年更新。"
+        }
+      ],
+      "features": {
+        "cpu_ram": {
+          "value": "partial",
+          "note": "CPU 利用率、时钟及内存温度，完整 RAM 资源排行未核实。"
+        },
+        "gpu": {
+          "value": "yes",
+          "note": "兼容 GPU 利用率、时钟和温度。"
+        },
+        "sensors": {
+          "value": "yes",
+          "note": "温度、电压、电流、功耗和转速。"
+        },
+        "disk_network": {
+          "value": "partial",
+          "note": "硬盘 SMART 和性能指标；完整网络流量未核实。"
+        },
+        "processes": {
+          "value": "unknown",
+          "note": "未核实进程级资源排行。"
+        },
+        "display": {
+          "value": "paid",
+          "note": "Pro 支持系统托盘传感器；免费为桌面窗口。"
+        },
+        "history": {
+          "value": "partial",
+          "note": "基础查看传感器读数，Pro 提供高级记录与日志图。"
+        },
+        "alerts": {
+          "value": "unknown",
+          "note": "阈值告警能力未核实。"
+        },
+        "remote": {
+          "value": "paid",
+          "note": "Pro 支持 TCP/IP 远程监控；标准 10 连接、扩展 20 连接。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地采集，远程连接范围自行管理；软件遥测行为未核实。"
+        }
+      },
+      "sources": [
+        "https://www.cpuid.com/softwares/hwmonitor.html",
+        "https://www.cpuid.com/softwares/hwmonitor-arm64.html",
+        "https://www.cpuid.com/softwares/hwmonitor-pro.html",
+        "https://www.cpuid.com/softwares/hwmonitor-pro/registration.html",
+        "https://www.cpuid.com/search.html?query=GPU"
+      ],
+      "github_stars": null,
+      "latest_release": "1.68",
+      "latest_release_date": "2026-09-14",
+      "latest_release_date_note": "官网版本历史发布日期。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "libre-hardware-monitor",
+      "name": "Libre Hardware Monitor",
+      "official_url": "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor",
+      "github_url": "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor",
+      "license": "MPL-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "开源 Windows 硬件传感器读取与日志，提供 .NET 库。",
+      "price_summary": "免费开源，无软件订阅费。",
+      "free_tier_limits": "MPL-2.0 免费；当前稳定桌面版 v0.9.6 为 Windows Forms，部分低层传感器需管理员权限。不能将开发分支的 Linux 库支持当成稳定桌面版 Linux 支持。",
+      "prices": [
+        {
+          "plan": "开源软件",
+          "price": "0",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "cpu_ram": {
+          "value": "partial",
+          "note": "CPU 负载、频率及硬件传感器；非完整进程工具。"
+        },
+        "gpu": {
+          "value": "yes",
+          "note": "读取兼容 GPU 数据。"
+        },
+        "sensors": {
+          "value": "yes",
+          "note": "温度、风扇、供电和负载等，依硬件。"
+        },
+        "disk_network": {
+          "value": "partial",
+          "note": "硬盘、网卡硬件指标；并非通用流量分析。"
+        },
+        "processes": {
+          "value": "unknown",
+          "note": "未核实完整进程排行。"
+        },
+        "display": {
+          "value": "yes",
+          "note": "Windows 桌面、系统托盘和组件。"
+        },
+        "history": {
+          "value": "yes",
+          "note": "稳定版源代码含传感器日志与 CSV 记录。"
+        },
+        "alerts": {
+          "value": "unknown",
+          "note": "本地阈值告警未核实。"
+        },
+        "remote": {
+          "value": "yes",
+          "note": "稳定版含可选 Remote Web Server 与 .NET 读取库。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "部分传感器需要较高权限；可选服务器可暴露硬件数据，外部网络行为未核实。"
+        }
+      },
+      "sources": [
+        "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor",
+        "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/tag/v0.9.6",
+        "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/blob/v0.9.6/LibreHardwareMonitor/UI/MainForm.cs",
+        "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/blob/v0.9.6/LibreHardwareMonitor/Utilities/Logger.cs",
+        "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/blob/v0.9.6/LibreHardwareMonitor/Utilities/HttpServer.cs"
+      ],
+      "github_stars": 9751,
+      "latest_release": "v0.9.6",
+      "latest_release_date": "2026-02-14 19:44",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "btop",
+      "name": "btop++",
+      "official_url": "https://github.com/aristocratos/btop",
+      "github_url": "https://github.com/aristocratos/btop",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "FreeBSD"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "终端资源监控，交互式显示 CPU、内存、磁盘、网络与进程。",
+      "price_summary": "免费开源，无软件订阅费。",
+      "free_tier_limits": "Apache-2.0 免费；稳定发布预编译 Linux 二进制不含 GPU 支持，GPU 需兼容的构建、驱动和库。macOS 可用包管理器或源码；Windows 为独立 btop4win 项目，不属于本条。",
+      "prices": [
+        {
+          "plan": "开源软件",
+          "price": "0",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "cpu_ram": {
+          "value": "yes",
+          "note": "CPU 及内存实时图。"
+        },
+        "gpu": {
+          "value": "partial",
+          "note": "Linux 与 Apple Silicon macOS 支持符合条件的 GPU；官方预编译 Linux 包不含 GPU。"
+        },
+        "sensors": {
+          "value": "partial",
+          "note": "CPU 温度、功耗等取决于系统及权限。"
+        },
+        "disk_network": {
+          "value": "yes",
+          "note": "磁盘使用、I/O 和网络流量。"
+        },
+        "processes": {
+          "value": "yes",
+          "note": "进程排行、筛选和信号操作。"
+        },
+        "display": {
+          "value": "yes",
+          "note": "终端 TUI，主题和鼠标交互。"
+        },
+        "history": {
+          "value": "partial",
+          "note": "实时历史图；未核实完整持久化指标导出。"
+        },
+        "alerts": {
+          "value": "unknown",
+          "note": "阈值通知未核实。"
+        },
+        "remote": {
+          "value": "partial",
+          "note": "可在 SSH 远端终端运行；未核实内置 Web/API 服务器。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地读取，进程信号等受系统权限约束。"
+        }
+      },
+      "sources": [
+        "https://github.com/aristocratos/btop",
+        "https://github.com/aristocratos/btop/releases/tag/v1.4.8",
+        "https://github.com/aristocratos/btop/blob/main/README.md",
+        "https://github.com/aristocratos/btop/blob/main/CMakeLists.txt"
+      ],
+      "github_stars": 35873,
+      "latest_release": "v1.4.8",
+      "latest_release_date": "2026-10-25 16:02",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "glances-monitor",
+      "name": "Glances",
+      "official_url": "https://nicolargo.github.io/glances/",
+      "github_url": "https://github.com/nicolargo/glances",
+      "license": "LGPL-3.0-only",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "FreeBSD",
+        "Docker",
+        "Web"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "跨平台 Python 系统监控，支持终端、Web/API 与指标导出。",
+      "price_summary": "免费开源，无软件订阅费。",
+      "free_tier_limits": "LGPL-3.0 免费；Glances 5 需 Python 3.11+，最小安装不含 Web、GPU、传感器等可选依赖。Web/API 5 与 v4 不同，默认仅监听本机，开放远程需自行鉴权。",
+      "prices": [
+        {
+          "plan": "开源软件",
+          "price": "0",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "cpu_ram": {
+          "value": "yes",
+          "note": "CPU、负载、内存和交换空间。"
+        },
+        "gpu": {
+          "value": "partial",
+          "note": "GPU/NPU 插件依赖兼容平台、驱动和额外安装。"
+        },
+        "sensors": {
+          "value": "partial",
+          "note": "温度、电压、风扇、电池插件依硬件。"
+        },
+        "disk_network": {
+          "value": "yes",
+          "note": "文件系统、磁盘 I/O、网络流量。"
+        },
+        "processes": {
+          "value": "yes",
+          "note": "进程、容器和可选虚拟机数据。"
+        },
+        "display": {
+          "value": "yes",
+          "note": "TUI 与安装 Web extra 后的 Web UI。"
+        },
+        "history": {
+          "value": "yes",
+          "note": "可导出 CSV、标准输出和外部数据存储。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "阈值和告警，可选触发动作。"
+        },
+        "remote": {
+          "value": "yes",
+          "note": "v5 FastAPI REST /api/5 与 Web UI；旧版 XML-RPC 已移除。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "默认终端模式不监听端口；自建服务器与可选外部导出由用户决定。"
+        }
+      },
+      "sources": [
+        "https://github.com/nicolargo/glances",
+        "https://github.com/nicolargo/glances/releases/tag/v5.0.1",
+        "https://glances.readthedocs.io/en/latest/",
+        "https://glances.readthedocs.io/en/latest/install.html",
+        "https://glances.readthedocs.io/en/latest/glances.html",
+        "https://github.com/nicolargo/glances/blob/develop/LICENSES/LGPL-3.0-only.txt"
+      ],
+      "github_stars": 34145,
+      "latest_release": "v5.0.1",
+      "latest_release_date": "2026-12-25 02:04",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "mission-center",
+      "name": "Mission Center",
+      "official_url": "https://missioncenter.io/",
+      "github_url": null,
+      "license": "GPL-3.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Linux"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "Linux 图形化资源监控，覆盖进程、应用、硬件和服务。",
+      "price_summary": "免费开源，无软件订阅费。",
+      "free_tier_limits": "GPL-3.0-or-later 免费；官方提供 Flatpak、Snap 和 AppImage。硬件数据、服务控制及进程信号受系统与沙盒权限限制。",
+      "prices": [
+        {
+          "plan": "开源软件",
+          "price": "0",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "cpu_ram": {
+          "value": "yes",
+          "note": "每线程利用率、RAM、swap 及压缩内存。"
+        },
+        "gpu": {
+          "value": "yes",
+          "note": "GPU 负载、视频引擎、显存及功耗。"
+        },
+        "sensors": {
+          "value": "yes",
+          "note": "兼容 CPU 温度和功耗、风扇速度和 PWM。"
+        },
+        "disk_network": {
+          "value": "yes",
+          "note": "磁盘传输、分区、网络和 Wi-Fi 数据。"
+        },
+        "processes": {
+          "value": "yes",
+          "note": "应用与进程资源、系统服务查看及控制。"
+        },
+        "display": {
+          "value": "partial",
+          "note": "图形桌面窗口；菜单栏或常驻托盘未核实。"
+        },
+        "history": {
+          "value": "partial",
+          "note": "图形显示历史指标；持久化导出未核实。"
+        },
+        "alerts": {
+          "value": "unknown",
+          "note": "阈值告警未核实。"
+        },
+        "remote": {
+          "value": "unknown",
+          "note": "未核实内置远程 API。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本机监控；进程及服务控制取决于当前用户权限。"
+        }
+      },
+      "sources": [
+        "https://missioncenter.io/",
+        "https://gitlab.com/mission-center-devs/mission-center",
+        "https://gitlab.com/mission-center-devs/mission-center/-/tags",
+        "https://gitlab.com/mission-center-devs/mission-center/-/releases/v1.2.0"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.2.0",
+      "latest_release_date": "2026-07-24",
+      "latest_release_date_note": "GitLab 稳定发布标签对应提交日期；未核实独立发布时刻。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28",
+      "source_repo_url": "https://gitlab.com/mission-center-devs/mission-center",
+      "source_repo_label": "GitLab"
+    },
+    {
+      "id": "mac-stats",
+      "name": "Stats",
+      "official_url": "https://mac-stats.com/",
+      "github_url": "https://github.com/exelban/stats",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "macOS"
+      ],
+      "pricing_model": "免费开源",
+      "summary": "原生 Mac 菜单栏系统监控，远程功能可选择连接独立 System Stats 服务。",
+      "price_summary": "本地 Stats 免费开源；远程 System Stats 是独立免费增值 SaaS。",
+      "free_tier_limits": "macOS 12+ 稳定版，Apple Silicon 和 Intel；机型会影响传感器，Wi-Fi 名称需定位权限，macOS 26 起需允许菜单栏项目。可选 Remote 模块需 System Stats 账号并上传指标；本地监控无需该账号，远程硬件传感器为 SaaS 付费档。远程代理需活跃登录会话。",
+      "prices": [
+        {
+          "plan": "开源软件",
+          "price": "0",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "cpu_ram": {
+          "value": "yes",
+          "note": "CPU、RAM、交换空间和高占用应用。"
+        },
+        "gpu": {
+          "value": "yes",
+          "note": "兼容 Intel、AMD 和 Apple Silicon GPU 数据。"
+        },
+        "sensors": {
+          "value": "yes",
+          "note": "温度、电压、功率与转速，依芯片和机型；风扇控制为不再维护的旧功能，不等于监测。"
+        },
+        "disk_network": {
+          "value": "yes",
+          "note": "磁盘活动、SMART 和网络速度。"
+        },
+        "processes": {
+          "value": "yes",
+          "note": "CPU 与内存高占用进程。"
+        },
+        "display": {
+          "value": "yes",
+          "note": "原生菜单栏，13 种组件显示形式。"
+        },
+        "history": {
+          "value": "partial",
+          "note": "本地统计图；云端历史为独立服务，不等于本地导出。"
+        },
+        "alerts": {
+          "value": "unknown",
+          "note": "独立本地阈值通知未核实。"
+        },
+        "remote": {
+          "value": "partial",
+          "note": "可选连接独立 System Stats 云服务；本地无需远程账号。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地应用无广告追踪（官方说明），更新与公网 IP 查询仍联网；启用 Remote 后将指标传至 System Stats。"
+        }
+      },
+      "sources": [
+        "https://github.com/exelban/stats",
+        "https://github.com/exelban/stats/releases/tag/v3.1.6",
+        "https://mac-stats.com/",
+        "https://system-stats.com/pricing/",
+        "https://system-stats.com/security/"
+      ],
+      "github_stars": 44275,
+      "latest_release": "v3.1.6",
+      "latest_release_date": "2026-12-27 19:10",
+      "latest_release_date_note": "GitHub 稳定发行发布时间（北京时间）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "istat-menus",
+      "name": "iStat Menus 7",
+      "official_url": "https://bjango.com/mac/istatmenus/",
+      "github_url": null,
+      "license": "专有",
+      "open_source": false,
+      "platforms": [
+        "macOS"
+      ],
+      "pricing_model": "买断",
+      "summary": "Mac 菜单栏深度系统监控，支持历史曲线与通知规则。",
+      "price_summary": "Mac App Store 中国大陆 ¥88、美国 US$11.99 一次性购买。中国大陆天气另选 ¥8/月或 ¥38/年；不买天气也可用系统监控。",
+      "free_tier_limits": "官网直装 7.5 版支持 macOS 13.5+，提供 14 天试用；商店版标注 macOS 14+，不要把官网试用或版本号套到商店版。官网直接购买的现价未核实。",
+      "prices": [
+        {
+          "plan": "中国大陆 Mac App Store",
+          "price": "88",
+          "currency": "CNY",
+          "period": "一次性"
+        },
+        {
+          "plan": "美国 Mac App Store",
+          "price": "11.99",
+          "currency": "USD",
+          "period": "一次性"
+        },
+        {
+          "plan": "天气（中国大陆，可选）",
+          "price": "38",
+          "currency": "CNY",
+          "period": "年",
+          "note": "也可按月付 ¥8。"
+        }
+      ],
+      "features": {
+        "cpu_ram": {
+          "value": "yes",
+          "note": "CPU、内存压力和交换空间。"
+        },
+        "gpu": {
+          "value": "yes",
+          "note": "兼容 Mac 的 GPU 处理器、显存、温度和频率。"
+        },
+        "sensors": {
+          "value": "yes",
+          "note": "兼容 Mac 的温度、风扇转速和电力传感器。"
+        },
+        "disk_network": {
+          "value": "yes",
+          "note": "磁盘活动、SMART、网络、各应用占用。"
+        },
+        "processes": {
+          "value": "yes",
+          "note": "CPU、内存、磁盘和网络占用较高的应用。"
+        },
+        "display": {
+          "value": "yes",
+          "note": "菜单栏部件与组合显示。"
+        },
+        "history": {
+          "value": "partial",
+          "note": "内置历史曲线；完整指标文件导出未核实。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "本地通知规则；需允许 iStat Menus Helper 的通知。"
+        },
+        "remote": {
+          "value": "unknown",
+          "note": "未核实官方远程主机查看 API。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "本地系统指标与可选天气、公开 IP 查询等联网功能区分；商店隐私标签由开发者提供。"
+        }
+      },
+      "sources": [
+        "https://bjango.com/mac/istatmenus/",
+        "https://register.bjango.com/mac/istatmenus/versionhistory/",
+        "https://apps.apple.com/cn/app/istat-menus-7/id6499559693",
+        "https://apps.apple.com/us/app/istat-menus-7/id6499559693",
+        "https://bjango.com/help/istatmenus7/rules/"
+      ],
+      "github_stars": null,
+      "latest_release": "7.5",
+      "latest_release_date": "2026-09-14",
+      "latest_release_date_note": "官网版本历史发布日期。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "system-stats-cloud",
+      "name": "System Stats",
+      "official_url": "https://system-stats.com/",
+      "github_url": null,
+      "license": "开源许可未核实",
+      "open_source": false,
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Windows",
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "独立远程主机监控 SaaS，支持主机、容器、站点和定时任务。",
+      "price_summary": "Free €0；Pro €7/月或 €60/年；Organization 按主机分级计价。",
+      "free_tier_limits": "Free 无时间限制、无需绑卡：3 台主机、10 容器、3 可用性检查、3 定时任务，7 天历史（1 分钟粒度）。7 天 Pro 试用仍限 3 台主机、3 检查，到期自动回免费。Pro 25 主机、50 容器、25 检查、50 任务，6 个月秒级历史。降档后已有主机继续上报，免费可见主机限 3 台且新增受限。",
+      "prices": [
+        {
+          "plan": "免费档",
+          "price": "0",
+          "currency": "EUR",
+          "period": "month"
+        },
+        {
+          "plan": "Pro 月付",
+          "price": "7",
+          "currency": "EUR",
+          "period": "month"
+        },
+        {
+          "plan": "Pro 年付",
+          "price": "60",
+          "currency": "EUR",
+          "period": "year"
+        }
+      ],
+      "features": {
+        "cpu_ram": {
+          "value": "yes",
+          "note": "通过 agent 采集主机 CPU、内存等。"
+        },
+        "gpu": {
+          "value": "partial",
+          "note": "指标依平台、agent 及硬件；免费远程硬件传感器不包含。"
+        },
+        "sensors": {
+          "value": "paid",
+          "note": "Pro/Organization 支持 macOS Stats 或 Linux statsd 的硬件传感器。"
+        },
+        "disk_network": {
+          "value": "yes",
+          "note": "主机磁盘、内存、网络与容器数据。"
+        },
+        "processes": {
+          "value": "partial",
+          "note": "支持容器与主机资源；完整本机进程排行未核实。"
+        },
+        "display": {
+          "value": "partial",
+          "note": "Web 仪表板；Mac 端可结合独立 Stats 菜单栏。"
+        },
+        "history": {
+          "value": "yes",
+          "note": "Free 7 天分钟级历史；Pro 6 个月秒级历史。"
+        },
+        "alerts": {
+          "value": "partial",
+          "note": "Free 一项定时任务邮件告警；自定义主机、站点、容器告警需付费。"
+        },
+        "remote": {
+          "value": "yes",
+          "note": "云仪表板远程监控；远程操作依 agent 设置与权限。"
+        },
+        "privacy": {
+          "value": "partial",
+          "note": "指标传至供应商 EU 服务器；不等于本地 Stats。监控数据加密存储（官方说明），可按权限开启远程操作。"
+        }
+      },
+      "sources": [
+        "https://system-stats.com/",
+        "https://system-stats.com/pricing/",
+        "https://system-stats.com/pro/",
+        "https://system-stats.com/security/",
+        "https://system-stats.com/terms/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "SaaS 服务无统一客户端版本，后端开源许可未核实。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
+    }
+  ]
+}
