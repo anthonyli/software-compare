@@ -1,0 +1,473 @@
+{
+  "category_slug": "data-version-control",
+  "category_name_zh": "大文件与数据版本管理",
+  "collected_at": "2026-12-27",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "区分 Git 文件引用、独立内容缓存、数据集元数据与对象存储版本层。版本记录不等于独立备份；恢复依赖内容仍可访问、权限与保留策略。数据删除、历史重写、强制清理及远程配置都可能造成不可恢复的丢失，不建议把同一份仓库当唯一备份。免费工具不包含实际存储、下载流量和计算成本。",
+  "features": [
+    {
+      "key": "git_metadata",
+      "label": "使用 Git 跟踪数据引用"
+    },
+    {
+      "key": "on_demand",
+      "label": "按需拉取数据内容"
+    },
+    {
+      "key": "local_storage",
+      "label": "本地或独立存储"
+    },
+    {
+      "key": "object_storage",
+      "label": "对象存储后端"
+    },
+    {
+      "key": "version_restore",
+      "label": "还原指定数据版本"
+    },
+    {
+      "key": "run_provenance",
+      "label": "运行来源与可复现记录"
+    },
+    {
+      "key": "branch_isolation",
+      "label": "数据分支隔离"
+    },
+    {
+      "key": "web_ui",
+      "label": "Web 或桌面管理界面"
+    },
+    {
+      "key": "dedup",
+      "label": "相同内容去重"
+    }
+  ],
+  "products": [
+    {
+      "id": "git-lfs",
+      "name": "Git LFS",
+      "official_url": "https://git-lfs.com/",
+      "github_url": "https://github.com/git-lfs/git-lfs",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Git 大文件扩展，用文本指针跟踪视频、模型和设计素材，实际内容保存在独立 LFS 存储。",
+      "price_summary": "MIT 客户端免费。GitHub 等托管方的存储、流量费用独立；GitHub 已改为用量计费，不再使用预付数据包。",
+      "free_tier_limits": "3.8.1 是官方建议升级的安全发行。GitHub Free/Pro/组织 Free 每月含 10 GiB 存储和 10 GiB 下载流量，Team/Enterprise Cloud 各 250 GiB；单文件上限分别为 2 GB、2 GB、4 GB、5 GB（组织 Free 同 Free）。超额下载按 GiB、存储按小时累计；每个修改后的大文件完整新版本计入仓库所有者存储，下载也归仓库所有者。没有支付方式或预算为零时会限制使用；不把 GitHub 托管额度视为客户端上限。现有历史不会因 track 自动迁移；迁移可能重写历史，GitHub Pages/模板仓库不支持 LFS。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "工具免费，存储和计算由使用者承担。"
+        },
+        {
+          "plan": "GitHub 托管",
+          "price": "按量计费",
+          "currency": null,
+          "period": null,
+          "note": "免费额度与托管计划绑定，超量以官方计算器及预算为准。"
+        }
+      ],
+      "features": {
+        "git_metadata": {
+          "value": "yes",
+          "note": "Git 提交 SHA-256 对象指针。"
+        },
+        "on_demand": {
+          "value": "yes",
+          "note": "可选择下载内容，本地需正确配置 Git LFS。"
+        },
+        "local_storage": {
+          "value": "partial",
+          "note": "本地缓存，远端需要兼容 LFS 服务。"
+        },
+        "object_storage": {
+          "value": "partial",
+          "note": "使用兼容服务端的后端，CLI 不直接管理任意 S3。"
+        },
+        "version_restore": {
+          "value": "yes",
+          "note": "切换版本需对应 LFS 内容仍可获取。"
+        },
+        "run_provenance": {
+          "value": "no",
+          "note": "不是实验或计算运行记录工具。"
+        },
+        "branch_isolation": {
+          "value": "partial",
+          "note": "Git 分支与指针，非对象存储原子分支。"
+        },
+        "web_ui": {
+          "value": "partial",
+          "note": "兼容 Git GUI 或托管平台，CLI 本身无 GUI。"
+        },
+        "dedup": {
+          "value": "yes",
+          "note": "相同对象哈希，修改后的整个新版本独立存放。"
+        }
+      },
+      "sources": [
+        "https://git-lfs.com/",
+        "https://github.com/git-lfs/git-lfs",
+        "https://github.com/git-lfs/git-lfs/blob/main/LICENSE.md",
+        "https://github.com/git-lfs/git-lfs/releases/tag/v3.8.1",
+        "https://docs.github.com/en/billing/concepts/product-billing/git-lfs",
+        "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage"
+      ],
+      "github_stars": null,
+      "latest_release": "v3.8.1",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub 发行页显示 10 月 22 日，具体年份和时区未确认。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "dvc",
+      "name": "DVC (Data Version Control)",
+      "official_url": "https://doc.dvc.org/",
+      "github_url": "https://github.com/treeverse/dvc",
+      "license": "Apache-2.0",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "面向数据科学与机器学习的 Git 扩展，将数据和模型版本、参数、指标和可复现管道关联。",
+      "price_summary": "Apache-2.0 本地 DVC CLI 免费，不要求托管数据库或服务；外部存储、计算和可选 Studio 独立。",
+      "free_tier_limits": "3.68.0 更新 dvc-data 依赖以拒绝危险目录项和对象 ID；Python 包需 >=3.9。现官方仓库 treeverse/dvc（旧 iterative 路径重定向）。文件内容哈希缓存，元数据与 Git 版本关联，远端可选本地路径、SSH、S3 等。可设置 DVC_NO_ANALYTICS=true 禁用遥测，DVC_STUDIO_OFFLINE=true 禁用实时实验共享；远端传输与计算仍需授权。清理缓存前应确保对应版本有独立可用副本。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "工具免费，存储和计算由使用者承担。"
+        }
+      ],
+      "features": {
+        "git_metadata": {
+          "value": "yes",
+          "note": "Git 中存放 .dvc、dvc.yaml/lock 等元数据。"
+        },
+        "on_demand": {
+          "value": "yes",
+          "note": "按需 dvc pull/get。"
+        },
+        "local_storage": {
+          "value": "yes",
+          "note": "本地缓存、本地路径或自选远端。"
+        },
+        "object_storage": {
+          "value": "yes",
+          "note": "支持 S3、GCS、Azure 等，依插件/凭证。"
+        },
+        "version_restore": {
+          "value": "yes",
+          "note": "对应 Git 提交与 DVC 内容均可访问时恢复。"
+        },
+        "run_provenance": {
+          "value": "yes",
+          "note": "DVC pipelines、参数、指标与实验记录。"
+        },
+        "branch_isolation": {
+          "value": "partial",
+          "note": "Git 分支/工作区关联版本，非对象存储原生原子分支。"
+        },
+        "web_ui": {
+          "value": "partial",
+          "note": "CLI 本体无 GUI，可选 Studio。"
+        },
+        "dedup": {
+          "value": "yes",
+          "note": "内容哈希缓存复用。"
+        }
+      },
+      "sources": [
+        "https://doc.dvc.org/user-guide",
+        "https://doc.dvc.org/user-guide/data-management/remote-storage",
+        "https://doc.dvc.org/user-guide/analytics",
+        "https://doc.dvc.org/user-guide/env",
+        "https://github.com/treeverse/dvc",
+        "https://github.com/treeverse/dvc/blob/main/LICENSE",
+        "https://github.com/treeverse/dvc/releases/tag/3.68.0",
+        "https://pypi.org/project/dvc/3.68.0/"
+      ],
+      "github_stars": null,
+      "latest_release": "3.68.0",
+      "latest_release_date": "2026-12-25 19:39",
+      "latest_release_date_note": "PyPI 包发布时间为北京时间 2026-12-25 19:39。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "git-annex",
+      "name": "git-annex",
+      "official_url": "https://git-annex.branchable.com/",
+      "github_url": null,
+      "license": "AGPL-3.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "在 Git 中管理文件目录与引用，把内容存入分布式对象存储，跟踪各副本位置。",
+      "price_summary": "AGPL-3.0-or-later 项目免费，部分依赖许可独立；无需购买厂商云存储。",
+      "free_tier_limits": "10.20261221 修复 p2phttp 安全问题及 32 位超时。Linux/macOS/Windows CLI，平台与文件系统能力有差异。Git 只保存大文件关联信息；内容由各仓库或 special remotes 保存，按需取回。Assistant 可自动同步；启用或修改第三方远端前核实配置，不能只依赖位置日志作为备份证明。drop 默认检查足够副本，强制操作仍可能丢数据。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "工具免费，存储和计算由使用者承担。"
+        }
+      ],
+      "features": {
+        "git_metadata": {
+          "value": "yes",
+          "note": "Git 追踪文件名、引用与位置元数据。"
+        },
+        "on_demand": {
+          "value": "yes",
+          "note": "git annex get 按需取内容。"
+        },
+        "local_storage": {
+          "value": "yes",
+          "note": "多个本地磁盘/独立仓库可持有副本。"
+        },
+        "object_storage": {
+          "value": "yes",
+          "note": "special remotes 支持 S3 等，依配置。"
+        },
+        "version_restore": {
+          "value": "yes",
+          "note": "Git 历史加有效内容副本。"
+        },
+        "run_provenance": {
+          "value": "no",
+          "note": "核心是分布式文件内容管理，不是运行溯源。"
+        },
+        "branch_isolation": {
+          "value": "partial",
+          "note": "Git 分支以及独立副本。"
+        },
+        "web_ui": {
+          "value": "yes",
+          "note": "可选 Assistant Web 管理界面，平台能力不同。"
+        },
+        "dedup": {
+          "value": "yes",
+          "note": "键值对象存储，相同内容可复用。"
+        }
+      },
+      "sources": [
+        "https://git-annex.branchable.com/",
+        "https://git-annex.branchable.com/license/",
+        "https://git-annex.branchable.com/install/",
+        "https://git-annex.branchable.com/how_it_works/",
+        "https://git-annex.branchable.com/location_tracking/",
+        "https://git-annex.branchable.com/assistant/",
+        "https://git-annex.branchable.com/walkthrough/",
+        "https://git-annex.branchable.com/news/",
+        "https://git-annex.branchable.com/download/",
+        "https://git-annex.branchable.com/logo/",
+        "https://hackage.haskell.org/package/git-annex-10.20261221"
+      ],
+      "github_stars": null,
+      "latest_release": "10.20261221",
+      "latest_release_date": "2026-12-21",
+      "latest_release_date_note": "官方公告日期 2026-12-21，时区未确认。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "datalad",
+      "name": "DataLad",
+      "official_url": "https://www.datalad.org/",
+      "github_url": "https://github.com/datalad/datalad",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "在 Git 和 git-annex 上构建的分布式研究数据管理，支持嵌套数据集、检索、版本和运行来源。",
+      "price_summary": "MIT DataLad 免费，独立存储与 Git、git-annex 等依赖许可各自适用；自选云服务费用另计。",
+      "free_tier_limits": "PyPI 稳定包 1.8.1、Python >=3.10；GitHub 最新发行页可能仍列 1.8.0。CLI 基于 Git 与 git-annex，可只获取所需内容、嵌套 datasets、记录 datalad run 的输入/输出与命令来支持重现；运行外部命令不是安全沙箱。数据集共享取决于独立内容存储及权限，不能假定 GitHub 自动保存 annex 大文件。Linux/macOS/Windows 可装，文件系统权限与路径兼容需核对。",
+      "prices": [
+        {
+          "plan": "开源本体",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "工具免费，存储和计算由使用者承担。"
+        }
+      ],
+      "features": {
+        "git_metadata": {
+          "value": "yes",
+          "note": "Git/git-annex 存储数据集引用。"
+        },
+        "on_demand": {
+          "value": "yes",
+          "note": "datalad get 可按需获取，包括子数据集。"
+        },
+        "local_storage": {
+          "value": "yes",
+          "note": "可用本地或自选 sibling 存储。"
+        },
+        "object_storage": {
+          "value": "yes",
+          "note": "通过 annex remote 和扩展接入 S3 等。"
+        },
+        "version_restore": {
+          "value": "yes",
+          "note": "Git 提交、子数据集版本和可访问内容共同支撑恢复。"
+        },
+        "run_provenance": {
+          "value": "yes",
+          "note": "datalad run/rerun 记录和重现命令，环境依赖另计。"
+        },
+        "branch_isolation": {
+          "value": "partial",
+          "note": "Git 分支/嵌套版本，非数据湖原生分支。"
+        },
+        "web_ui": {
+          "value": "partial",
+          "note": "CLI 本体，DataLad Gooey 等独立扩展。"
+        },
+        "dedup": {
+          "value": "yes",
+          "note": "通过 git-annex 内容寻址复用。"
+        }
+      },
+      "sources": [
+        "https://www.datalad.org/",
+        "https://handbook.datalad.org/en/latest/intro/installation.html",
+        "https://handbook.datalad.org/en/latest/basics/101-180-FAQ.html",
+        "https://handbook.datalad.org/en/latest/code_from_chapters/usecase_ml_code.html",
+        "https://github.com/datalad/datalad",
+        "https://github.com/datalad/datalad/blob/1.8.0/COPYING",
+        "https://github.com/datalad/datalad/releases/tag/1.8.0",
+        "https://pypi.org/project/datalad/1.8.1/",
+        "https://www.datalad.org/copyright.html"
+      ],
+      "github_stars": null,
+      "latest_release": "1.8.1",
+      "latest_release_date": "2026-12-26 12:01",
+      "latest_release_date_note": "PyPI 包发布时间为北京时间 2026-12-26 12:01。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "lakefs",
+      "name": "lakeFS Community",
+      "official_url": "https://lakefs.io/",
+      "github_url": "https://github.com/treeverse/lakeFS",
+      "license": "BUSL-1.1（源码可用）",
+      "open_source": false,
+      "platforms": [
+        "Linux（服务端）",
+        "macOS（客户端）",
+        "Windows（客户端）"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "对象存储数据版本层，提供 Git 类分支、提交、合并与回滚；不是 Git 文件扩展。",
+      "price_summary": "Community 自建免费、单用户。Enterprise 按用户数量、数据量、API 性能和部署模式定制报价；官网当前可申请免费 15 天试用。",
+      "free_tier_limits": "当前 v1.89.1 标签 LICENSE 的 Licensed Work 字段仍写 1.87.0、采用 BUSL-1.1，非开源许可。额外许可仅允许未修改版本的内部生产用途，不能向第三方提供功能（内部员工/承包商例外），公开文档规定的配置/接口集成不等于修改。逐版公开后四年转换 Apache-2.0；旧 Apache 版本不代表现版。Community 单用户自建，需要对象存储及 KV 元数据后端，团队协作、访问控制、Mount 等 Enterprise。分支只复制元数据，不代表独立备份或所有写入都零成本。默认遥测、更新及安全检查联网；stats.enabled=false 可关统计，隔离部署按官方文档。",
+      "prices": [
+        {
+          "plan": "Community 自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "单用户自建，必须遵守 BUSL-1.1。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "定制报价",
+          "currency": null,
+          "period": null,
+          "note": "15 天试用，生产服务按合同。"
+        }
+      ],
+      "features": {
+        "git_metadata": {
+          "value": "no",
+          "note": "独立版本控制服务，不依附 Git 文件指针。"
+        },
+        "on_demand": {
+          "value": "yes",
+          "note": "S3 gateway、SDK/CLI 访问指定对象或版本。"
+        },
+        "local_storage": {
+          "value": "yes",
+          "note": "自建服务、本地或独立对象存储，按安装指南。"
+        },
+        "object_storage": {
+          "value": "yes",
+          "note": "支持 S3、Azure、GCS 等。"
+        },
+        "version_restore": {
+          "value": "yes",
+          "note": "提交与标签、回滚，受底层保留策略限制。"
+        },
+        "run_provenance": {
+          "value": "partial",
+          "note": "记录数据版本和 hook，可与 ML pipeline 工具集成。"
+        },
+        "branch_isolation": {
+          "value": "yes",
+          "note": "元数据零复制分支，后续变更可能增加对象。"
+        },
+        "web_ui": {
+          "value": "yes",
+          "note": "管理 Web UI，Community 单用户。"
+        },
+        "dedup": {
+          "value": "yes",
+          "note": "未变化的数据跨版本共享底层对象。"
+        }
+      },
+      "sources": [
+        "https://lakefs.io/pricing/",
+        "https://docs.lakefs.io/editions/",
+        "https://docs.lakefs.io/admin/install/",
+        "https://docs.lakefs.io/concepts/internals/",
+        "https://docs.lakefs.io/admin/outbound-connections/",
+        "https://github.com/treeverse/lakeFS",
+        "https://github.com/treeverse/lakeFS/blob/v1.89.1/LICENSE",
+        "https://github.com/treeverse/lakeFS/releases/tag/v1.89.1"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.89.1",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub 发行页显示 12 月 23 日，具体年份和时区未确认。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    }
+  ]
+}
