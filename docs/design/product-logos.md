@@ -729,3 +729,5 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 - [trivy](https://github.com/aquasecurity/trivy/blob/b2f6600b80d2763e67901dc84b5a028efc8f6d65/brand/Trivy-OSS-Logo-Color-Stacked-RGB.png)：Aqua Security / Trivy project; CC BY 4.0；[适用条款](https://creativecommons.org/licenses/by/4.0/)，保留原稿、署名与转换说明。
 
 均按 96px 长边等比例转换，保留品牌要求的透明留白；未验证项继续使用站标。完整通知见站点使用条款的图标许可入口。
+
+- SCons [SCons Bricks](https://scons.org/images/SCons-Bricks.png)（Hartmut Goebel，CC BY-SA 3.0）：[官方图标页](https://scons.org/logos.html)明确允许网站使用并要求署名；60 × 58 px 原图 SHA-256 `6ec83ac87549274574a9a0aeb6a4aae04009b7eef84ab8e5c701d2db909af2d2`，无损 WebP SHA-256 `06455ab3062568f785fdb54222eccbcda4650e994ff314af9b61f205fefdeb2a`，原稿、版权、转换说明随站且使用条款可达。CMake、Ninja、Xmake 未核实匹配授权；Meson 和 Bazel 需要额外书面授权，均保留默认站标。

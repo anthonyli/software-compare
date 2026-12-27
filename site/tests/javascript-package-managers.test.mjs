@@ -18,5 +18,5 @@ test('JavaScript package managers distinguish stable releases, local CLI, instal
  assert.equal(createHash('sha256').update(image).digest('hex'),'b5541ffe7f279df21b0cb912dc4c130580861616a84f105eaa1f96266f8465dc');
  const notice=read('site/public/licenses/product-logos/yarn.txt');assert.ok(notice.includes(logo.yarn));assert.match(notice,/https:\/\/creativecommons.org\/licenses\/by\/4.0\//);
  assert.match(read('site/src/pages/terms.astro'),/product-logos\/yarn.txt/);
- assert.match(read('site/src/config.ts'),/"python-package-managers", "javascript-package-managers", "cli-frameworks"/);assert.match(read('site/src/pages/c/[slug].astro'),/data-javascript-package-managers-notes/);
+ assert.match(read('site/src/config.ts'),/"python-package-managers", "javascript-package-managers", "native-build-tools", "cli-frameworks"/);assert.match(read('site/src/pages/c/[slug].astro'),/data-javascript-package-managers-notes/);
 });

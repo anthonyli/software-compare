@@ -14,5 +14,5 @@ test('runtime version managers distinguish ecosystem, switching, platform and ma
  assert.equal(r.features.install_versions.value,'partial');assert.equal(v.license,'BSD-2-Clause');assert.equal(v.maintenance_status,'停止维护');
  assert.match(v.free_tier_limits,/推荐迁移 mise/);
  for(const q of cat.products){assert.equal(q.open_source,true);assert.equal(logo[q.id],undefined);assert.deepEqual(Object.keys(q.features),cat.features.map(x=>x.key));for(const k of [q.summary,q.price_summary,q.free_tier_limits,q.latest_release_date_note,...q.prices.map(y=>y.note),...Object.values(q.features).map(y=>y.note)].filter(Boolean)){assert.equal(typeof en[k],'string',k);assert.doesNotMatch(en[k],/[\u4e00-\u9fff]/,k)}}
- assert.match(read('site/src/config.ts'),/"desktop-package-managers", "runtime-version-managers", "python-package-managers", "javascript-package-managers", "cli-frameworks"/);assert.match(read('site/src/pages/c/[slug].astro'),/data-runtime-version-managers-notes/);
+ assert.match(read('site/src/config.ts'),/"desktop-package-managers", "runtime-version-managers", "python-package-managers", "javascript-package-managers", "native-build-tools", "cli-frameworks"/);assert.match(read('site/src/pages/c/[slug].astro'),/data-runtime-version-managers-notes/);
 });
