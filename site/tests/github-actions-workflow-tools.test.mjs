@@ -15,7 +15,7 @@ test('GitHub Actions tools distinguish execution, syntax, security, lockfiles an
 test('workflow check tool facts have bilingual notes and developer grouping',()=>{
  for(const x of [c.notes,...c.products.flatMap(p=>[p.summary,p.price_summary,p.free_tier_limits,p.latest_release_date_note,...p.prices.map(x=>x.note),...Object.values(p.features).map(x=>x.note)])]){assert.equal(typeof en[x],'string',x);assert(en[x].length>0);assert.doesNotMatch(en[x],/[\u4e00-\u9fff]/,x)}
  const t=p=>fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8');
- assert.match(t('site/src/config.ts'),/"ci-cd-platforms", "github-actions-workflow-tools", "feature-flag-platforms"/);
+ assert.match(t('site/src/config.ts'),/"ci-cd-platforms", "release-management-tools", "github-actions-workflow-tools", "feature-flag-platforms"/);
  assert.match(t('site/src/i18n/labels.ts'),/"github-actions-workflow-tools": \{ zh: "GitHub Actions 开发与检查", en: "GitHub Actions workflow development and checks" \}/);
  assert.match(t('site/public/categories/github-actions-workflow-tools.svg'),/viewBox="0 0 480 260"/);
 });
