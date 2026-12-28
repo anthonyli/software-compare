@@ -184,3 +184,70 @@ test('2026-12-28 fourth batch retains twelve exact official product assets and n
   }
   for (const id of ['victoriametrics','ranger']) assert.ok(!Object.hasOwn(sources,id), id);
 });
+
+test('2026-12-28 fifth batch verifies official local assets and notices', () => {
+  const rows = [
+  [
+    "grav",
+    "https://getgrav.org/user/pages/media/grav-symbol.svg",
+    "ffcfba3f959dd2fd4c8307e9f59e6a13c1e950f21841ac938894ad39fbbca492",
+    "webp"
+  ],
+  [
+    "unleash",
+    "https://cdn.getunleash.io/uploads/2025/01/Logo_DarkBlue_Transparent_Horizontal-3.png",
+    "d96b857f8236c7ae58e6a41e2564b207e454dedc3d5140e5cf990c0e50812640",
+    "webp"
+  ],
+  [
+    "starship",
+    "https://raw.githubusercontent.com/starship/starship/d6323a67914561ed816e5bc23b688edbd3903739/media/icon.svg",
+    "ca0cd5cc26b5fd3ddf8dec994ea2b9a7a39f1e4b4838b9eb2935fda625f6a0d9",
+    "webp"
+  ],
+  [
+    "vendure",
+    "https://assets.vendure.io/brand/logo-icon-vendure-blue-3x.png",
+    "051801f15b51375fa50c22beb7cbbb16a059c239744cb7a85dc8d2844739858e",
+    "webp"
+  ],
+  [
+    "nnn",
+    "https://raw.githubusercontent.com/jarun/nnn/2ff4cd880d8533352f1f8db048e7d629c5ce353a/misc/logo/logo-128x128.png",
+    "8d7673cd6fa29e884b96fdb9e41462a5335a7f7365e5f9c95dedd2ea7aa8d953",
+    "webp"
+  ],
+  [
+    "zoxide",
+    "https://raw.githubusercontent.com/ajeetdsouza/zoxide/155acd3c836306a662b02983e4b77bcfe3a5e9dd/contrib/logo-light.svg",
+    "923dca9d0577600b16142d31ffdc961f89d71802dd537b0f8f3f4ddb234a4f51",
+    "webp"
+  ],
+  [
+    "fd",
+    "https://raw.githubusercontent.com/sharkdp/fd/d5e53849ce96ee1dd8a9a8daa50942bc820d7811/doc/logo.svg",
+    "3515b2faa0a79b230e7b763e6ab10e34c92f8dc4dba79ca9c472f28234f8eae4",
+    "webp"
+  ],
+  [
+    "habitkit",
+    "https://habitkit.app/press-assets/2026-10-02/brand/app-icon.png",
+    "ca56d05b9c5b67cb607bc1745c4fbcaea23ed0c4cda65b0c16e14c20562e11aa",
+    "webp"
+  ],
+  [
+    "paste-app",
+    "https://drive.google.com/file/d/1IYjaX3nGVjwD22kxjxrBmSuD-etWJLMI/view",
+    "e811eef24754e89c4ac8aec4572e01edffa5362f4b8021abc377c859c1acc72e",
+    "webp"
+  ]
+];
+  for (const [id, source, digest, ext] of rows) {
+    assert.equal(sources[id], source, id);
+    assert.equal(extensionOf(id), ext, id);
+    const data = readFileSync(new URL(id + '.' + ext, assetDir));
+    assert.equal(createHash('sha256').update(data).digest('hex'), digest, id);
+    const notice = readFileSync(new URL('site/public/licenses/product-logos/' + id + '.txt', root), 'utf8');
+    assert.ok(notice.includes(source) && notice.includes(digest), id);
+  }
+});
