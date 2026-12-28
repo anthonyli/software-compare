@@ -65,6 +65,7 @@ export const categoryNames: Record<string, { zh: string; en: string }> = {
   "python-unit-testing": { zh: "Python 单元与集成测试", en: "Python unit & integration testing" },
   "javascript-unit-testing": { zh: "JavaScript / TypeScript 单元测试", en: "JavaScript / TypeScript unit testing" },
   "web-e2e-testing": { zh: "Web 端到端自动化测试", en: "Web end-to-end testing" },
+  "web-accessibility-testing": { zh: "网页无障碍测试工具", en: "Web accessibility testing" },
   "game-level-editors": { zh: "2D 游戏关卡与图块地图编辑器", en: "2D game level & tilemap editors" },
   "data-transformation": { zh: "数据转换与建模", en: "Data transformation & modeling" },
   "data-catalogs": { zh: "数据目录与血缘", en: "Data catalogs & lineage" },
@@ -250,6 +251,14 @@ export const groupNames: Record<string, { zh: string; en: string }> = {
 
 /** Feature column labels keyed by "slug:key". */
 export const featureColumns: Record<string, { zh: string; en: string }> = {
+  "web-accessibility-testing:automated": { zh: "自动规则检测", en: "Automated rules" },
+  "web-accessibility-testing:manual_assist": { zh: "辅助人工检查", en: "Assisted manual checks" },
+  "web-accessibility-testing:browser_ui": { zh: "浏览器内可视化", en: "In-browser visualization" },
+  "web-accessibility-testing:cli_api": { zh: "CLI / 编程接口", en: "CLI / programmatic API" },
+  "web-accessibility-testing:ci_gate": { zh: "CI 自动检测与门禁", en: "CI checks and gates" },
+  "web-accessibility-testing:dynamic_state": { zh: "动态及登录后页面", en: "Dynamic and authenticated pages" },
+  "web-accessibility-testing:local_scan": { zh: "本地页面检测", en: "Local page scanning" },
+  "web-accessibility-testing:reports": { zh: "检测报告", en: "Audit reports" },
   "mac-keep-awake:timed_awake": { zh: "定时防休眠", en: "Timed keep-awake" },
   "mac-keep-awake:display_sleep": { zh: "允许屏幕单独休眠", en: "Allow display sleep" },
   "mac-keep-awake:app_trigger": { zh: "按应用或进程触发", en: "App or process trigger" },

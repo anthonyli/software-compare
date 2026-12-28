@@ -47,7 +47,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "dev",
     name: "开发工具",
-    slugs: ["code-editors", "headless-cms", "code-formatters-linters", "website-cms", "documentation-site-generators", "static-site-generators", "git-clients", "git-code-hosting", "git-hook-managers", "remote-desktop", "ssh-clients", "database-clients", "api-clients", "agent-browser-tools", "agent-execution-sandboxes", "managed-code-sandboxes", "agent-code-intelligence", "multi-repo-code-search", "mcp-testing-tools", "ai-code-review", "api-mocking-tools", "api-spec-quality", "api-sdk-generators", "performance-test-tools", "web-e2e-testing", "javascript-unit-testing", "python-unit-testing", "mobile-development-ides", "mobile-frameworks", "game-engines", "game-level-editors", "localization-management", "mobile-app-ui-testing", "cli-task-runners", "desktop-package-managers", "runtime-version-managers", "python-package-managers", "javascript-package-managers", "native-build-tools", "cli-frameworks", "tui-frameworks", "terminal-emulators", "shell-interpreters", "shell-prompt-tools", "terminal-multiplexers", "terminal-recording-tools", "shell-history-tools", "cli-file-search", "cli-directory-jump", "cli-file-viewers", "cli-structured-data", "cli-diff-tools", "desktop-virtual-machines", "website-to-desktop", "local-container-environments", "container-management", "kubernetes-clients", "infrastructure-as-code", "host-configuration-management", "ci-cd-platforms", "github-actions-workflow-tools", "feature-flag-platforms", "kubernetes-gitops", "oci-image-builders", "oci-container-registries", "package-artifact-repositories", "dependency-update-automation", "software-vulnerability-scanners", "application-secrets-management", "diagrams-as-code", "workflow-automation", "vector-databases", "llm-serving-runtimes", "api-gateways", "api-documentation-tools", "headless-commerce", "mobile-screen-mirroring", "database-modeling-tools"],
+    slugs: ["code-editors", "headless-cms", "code-formatters-linters", "website-cms", "documentation-site-generators", "static-site-generators", "git-clients", "git-code-hosting", "git-hook-managers", "remote-desktop", "ssh-clients", "database-clients", "api-clients", "agent-browser-tools", "agent-execution-sandboxes", "managed-code-sandboxes", "agent-code-intelligence", "multi-repo-code-search", "mcp-testing-tools", "ai-code-review", "api-mocking-tools", "api-spec-quality", "api-sdk-generators", "performance-test-tools", "web-e2e-testing", "web-accessibility-testing", "javascript-unit-testing", "python-unit-testing", "mobile-development-ides", "mobile-frameworks", "game-engines", "game-level-editors", "localization-management", "mobile-app-ui-testing", "cli-task-runners", "desktop-package-managers", "runtime-version-managers", "python-package-managers", "javascript-package-managers", "native-build-tools", "cli-frameworks", "tui-frameworks", "terminal-emulators", "shell-interpreters", "shell-prompt-tools", "terminal-multiplexers", "terminal-recording-tools", "shell-history-tools", "cli-file-search", "cli-directory-jump", "cli-file-viewers", "cli-structured-data", "cli-diff-tools", "desktop-virtual-machines", "website-to-desktop", "local-container-environments", "container-management", "kubernetes-clients", "infrastructure-as-code", "host-configuration-management", "ci-cd-platforms", "github-actions-workflow-tools", "feature-flag-platforms", "kubernetes-gitops", "oci-image-builders", "oci-container-registries", "package-artifact-repositories", "dependency-update-automation", "software-vulnerability-scanners", "application-secrets-management", "diagrams-as-code", "workflow-automation", "vector-databases", "llm-serving-runtimes", "api-gateways", "api-documentation-tools", "headless-commerce", "mobile-screen-mirroring", "database-modeling-tools"],
   },
 ];
 
@@ -118,6 +118,7 @@ export const categoryMonograms: Record<string, string> = {
   "python-unit-testing": "测",
   "javascript-unit-testing": "测",
   "web-e2e-testing": "测",
+  "web-accessibility-testing": "审",
   "game-level-editors": "关",
   "data-transformation": "模",
   "data-catalogs": "谱",
@@ -340,6 +341,7 @@ export const categoryTints: Record<string, string> = {
   "python-unit-testing": "#E8EFF3",
   "javascript-unit-testing": "#E4EAF6",
   "web-e2e-testing": "#E5F0EA",
+  "web-accessibility-testing": "#E5F0EA",
   "game-level-editors": "#E6F0E8",
   "data-transformation": "#EDF0E5",
   "data-catalogs": "#E7EEF5",
