@@ -22,7 +22,7 @@ test('gateway licenses, quotas and logs are separate from actual upstream model 
  assert.equal(agent.features.virtual_keys.value,'partial');assert.equal(agent.features.response_cache.value,'partial');assert.match(agent.free_tier_limits,/与普通 Envoy Gateway 重复/);
  assert.equal(cf.open_source,false);assert.equal(cf.features.self_host.value,'no');assert.equal(cf.github_url,undefined);
  assert.match(cf.free_tier_limits,/0.5 GB\/天、保留 7 天/);assert.match(cf.free_tier_limits,/Legacy Logs 免费账户合计 100,000 条/);assert.match(cf.free_tier_limits,/5% 费用/);
- assert.match(cf.free_tier_limits,/BYOK 不适用该限额/);assert.match(cf.free_tier_limits,/缓存关闭/);
+ assert.match(cf.free_tier_limits,/BYOK 不适用该限额/);assert.match(cf.free_tier_limits,/缓存关闭/);assert.match(cf.free_tier_limits,/x402 支付的请求即使关闭日志采集仍记录元数据与账单明细.*不保存请求与响应正文/);assert.match(cf.free_tier_limits,/Logpush 导出规则独立/);assert.match(en[cf.free_tier_limits],/retain metadata and billing details when log collection is disabled/);
 });
 test('gateway bilingual notes and free/paid plan boundaries remain visible',async()=>{
  const result=await build({entryPoints:[new URL('../src/lib/display.ts',import.meta.url).pathname],bundle:true,platform:'node',format:'esm',write:false});
