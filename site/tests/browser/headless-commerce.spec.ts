@@ -4,7 +4,7 @@ test('headless commerce matrix and mobile cards retain six products and boundary
  await page.route('**/api/votes?*',r=>r.fulfill({json:{votes:[]}}));
  for(const [width,scope] of [[1280,'#matrix'],[390,'#card-list']] as const)for(const lang of ['zh-CN','en']){
   await page.setViewportSize({width,height:900});await page.goto('/c/headless-commerce/');await page.locator('[data-lang="'+lang+'"]').click();await expect(page.locator('html')).toHaveAttribute('lang',lang);await expect(page.locator('[data-headless-commerce-notes] '+(lang==='zh-CN'?'.t-zh':'.t-en'))).toBeVisible();
-  for(const [id] of rows){const row=page.locator(scope+' [data-product-id="'+id+'"]');await expect(row).toBeVisible();await expect(row.locator('[data-product-logo="placeholder"]').first()).toBeVisible();}
+  for(const [id] of rows){const row=page.locator(scope+' [data-product-id="'+id+'"]');await expect(row).toBeVisible();await expect(row.locator('[data-product-logo="'+(id==='vendure'?'verified':'placeholder')+'"]').first()).toBeVisible();}
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
 });
