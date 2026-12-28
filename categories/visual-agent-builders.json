@@ -1,0 +1,519 @@
+{
+  "category_slug": "visual-agent-builders",
+  "category_name_zh": "可视化 AI Agent 编排平台",
+  "collected_at": "2026-12-28",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "本类比较可视化 AI Agent、应用和流程平台，与代码 SDK、通用自动化、模型网关不同。可免费自建不等于免费模型、存储或外部工具；源码可见也不等于标准开源许可。MCP 客户端与对外发布分列，启用前核对联接凭据及数据权限。Flowise 官方仓库 2026-08-13 归档、08-31 结束官方维护；不列为活跃选择。",
+  "features": [
+    {
+      "key": "canvas",
+      "label": "可视化流程编排"
+    },
+    {
+      "key": "rag",
+      "label": "知识库与 RAG"
+    },
+    {
+      "key": "agent_tools",
+      "label": "Agent 与工具调用"
+    },
+    {
+      "key": "mcp_client",
+      "label": "接入 MCP 工具"
+    },
+    {
+      "key": "mcp_server",
+      "label": "对外发布 MCP"
+    },
+    {
+      "key": "api_embed",
+      "label": "API 与嵌入"
+    },
+    {
+      "key": "self_host",
+      "label": "私有化部署"
+    },
+    {
+      "key": "governance",
+      "label": "协作与权限治理"
+    }
+  ],
+  "products": [
+    {
+      "id": "dify",
+      "name": "Dify",
+      "official_url": "https://dify.ai/",
+      "github_url": "https://github.com/langgenius/dify",
+      "platforms": [
+        "Web",
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "open_source": false,
+      "license": "Dify License（修改版 Apache-2.0，源码可见、商业使用有限制）",
+      "pricing_model": "免费增值",
+      "summary": "可视化 Agent、工作流、对话流程与知识库，支持多种模型、工具及应用发布。",
+      "price_summary": "社区版免费自建但许可证受限；Cloud 有免费 Sandbox，Professional 月付 US$59 或 US$590/年，Team 月付 US$159 或 US$1590/年。",
+      "free_tier_limits": "社区版是附加条款的 Apache 衍生许可，不是无额外限制的 Apache-2.0。允许商业后端应用；多租户对应多个隔离工作区，未经书面许可不得运营；使用 Dify 原前端不得移除标志和版权，纯 API 自建前端不适用该前端限制。Cloud Sandbox 每工作区每月 500 次应用执行、200 一次性基础模型 AI credits、1 成员、5 应用、50 文档及 50 MB 向量存储（不是文件大小）、30 天日志、1,000 次累计触发不按月重置；自带模型 Key 按供应商计费。Professional 3 成员、50 应用、5,000 credits/月、20,000 触发/月、5 GB 向量；Team 50 成员、200 应用、10,000 credits/月、触发不限、20 GB 向量。自托管仍需模型、嵌入和基础设施，企业自建报价独立。MCP 发布链接含凭据，应像 API Key 一样保管。",
+      "prices": [
+        {
+          "plan": "Community",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "依 Dify 许可证自建，模型与资源另计。"
+        },
+        {
+          "plan": "Cloud Sandbox",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "500 次应用运行/月，200 一次性 AI credits。"
+        },
+        {
+          "plan": "Professional",
+          "price": "59",
+          "currency": "USD",
+          "period": "month",
+          "note": "每工作区月付；年付 US$590。"
+        },
+        {
+          "plan": "Team",
+          "price": "159",
+          "currency": "USD",
+          "period": "month",
+          "note": "每工作区月付；年付 US$1590。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "私有部署与企业治理，联系官方报价。"
+        }
+      ],
+      "features": {
+        "canvas": {
+          "value": "yes",
+          "note": "Workflow 与 Chatflow 共用节点画布；定时/事件触发只适用于 Workflow。"
+        },
+        "rag": {
+          "value": "yes",
+          "note": "知识库检索及文档处理流程。"
+        },
+        "agent_tools": {
+          "value": "yes",
+          "note": "Agent、工具插件、HTTP 和工作流调用，具体权限依配置。"
+        },
+        "mcp_client": {
+          "value": "yes",
+          "note": "官方工具支持 HTTP 传输 MCP，不等于直接运行 stdio 服务。"
+        },
+        "mcp_server": {
+          "value": "yes",
+          "note": "可发布应用；定时或事件触发流程不是用户输入发布入口。"
+        },
+        "api_embed": {
+          "value": "yes",
+          "note": "Web 应用、服务 API、聊天嵌入。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "社区 Docker Compose 自建；需核对许可与模型配置。"
+        },
+        "governance": {
+          "value": "partial",
+          "note": "社区工作区限制；云专业版协同与版本控制，企业权限另计。"
+        }
+      },
+      "sources": [
+        "https://github.com/langgenius/dify",
+        "https://github.com/langgenius/dify/releases/tag/1.21.1",
+        "https://github.com/langgenius/dify/blob/1.21.1/LICENSE",
+        "https://dify.ai/pricing/dify-cloud",
+        "https://docs.dify.ai/en/self-host/use-dify/build/workflow-chatflow",
+        "https://docs.dify.ai/en/self-host/deploy/quick-start/docker-compose",
+        "https://docs.dify.ai/en/self-host/use-dify/workspace/tools",
+        "https://docs.dify.ai/en/self-host/use-dify/publish/publish-mcp",
+        "https://docs.dify.ai/en/self-host/use-dify/publish/README",
+        "https://docs.dify.ai/en/cloud/use-dify/nodes/start"
+      ],
+      "github_stars": 163870,
+      "latest_release": "1.21.1",
+      "latest_release_date": "2026-12-25 12:20",
+      "latest_release_date_note": "GitHub published_at 2026-12-25T04:20:58Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28",
+      "archived": false
+    },
+    {
+      "id": "langflow",
+      "name": "Langflow",
+      "official_url": "https://www.langflow.org/",
+      "github_url": "https://github.com/langflow-ai/langflow",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "Python 可视化流程、Agent、连接器和向量数据库编排，支持独立运行时与桌面版。",
+      "price_summary": "MIT 软件可免费自建，模型、第三方工具及运行资源另计；旧 DataStax Astra 托管版已移除。",
+      "free_tier_limits": "Astra 官方 2026-04-09 移除 DataStax Langflow，建议使用 Langflow OSS，不把历史免费云当现行套餐。v1.14 支持工作流 API 同步、流式或后台执行及数据集评估；Python 3.11–3.14，3.15 仅 LFX/部分组件试验性支持。macOS 桌面版要求 13+，Windows 提供 MSI；桌面版缺少可分享 Playground 和 Voice Mode。服务端登录及 API Key 不代表完整 RBAC：1.14 文档说明授权插件才真正执行角色策略，OSS 路由和表存在但单独开启授权开关不会强制限制。默认审计队列可能丢失记录，持久模式需明确启用。模型、搜索、外部工具可能传输数据并产生费用。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MIT 代码、Docker/Python 或本地桌面；第三方服务和资源另计。"
+        }
+      ],
+      "features": {
+        "canvas": {
+          "value": "yes",
+          "note": "拖拽节点、运行与调试流程。"
+        },
+        "rag": {
+          "value": "yes",
+          "note": "组件连接向量数据库及文档检索；需配置存储和模型。"
+        },
+        "agent_tools": {
+          "value": "yes",
+          "note": "Agent 选择工具及其他流程。"
+        },
+        "mcp_client": {
+          "value": "yes",
+          "note": "MCP 客户端组件接外部工具。"
+        },
+        "mcp_server": {
+          "value": "yes",
+          "note": "项目 MCP 服务把流程发布为工具；注意认证。"
+        },
+        "api_embed": {
+          "value": "yes",
+          "note": "流程 API、嵌入聊天，v2 同步、流式及后台执行。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "Docker、Python、独立 LFX 运行时；开发 IDE 与生产运行时可分离。"
+        },
+        "governance": {
+          "value": "partial",
+          "note": "登录、API Key 与审计可配置；细粒度 RBAC 强制执行需插件，不能只开配置。"
+        }
+      },
+      "sources": [
+        "https://github.com/langflow-ai/langflow",
+        "https://github.com/langflow-ai/langflow/releases/tag/v1.14.1",
+        "https://github.com/langflow-ai/langflow/blob/v1.14.1/LICENSE",
+        "https://docs.langflow.org/",
+        "https://docs.langflow.org/get-started-installation",
+        "https://docs.langflow.org/concepts-api/",
+        "https://docs.langflow.org/deployment-architecture",
+        "https://docs.langflow.org/lfx-overview",
+        "https://docs.langflow.org/authorization",
+        "https://www.langflow.org/blog/langflow-1-14/",
+        "https://docs.datastax.com/en/astra-db-serverless/release-notes.html"
+      ],
+      "github_stars": 157566,
+      "latest_release": "v1.14.1",
+      "latest_release_date": "2026-12-16 07:06",
+      "latest_release_date_note": "GitHub published_at 2026-12-15T23:06:13Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28",
+      "archived": false
+    },
+    {
+      "id": "fastgpt",
+      "name": "FastGPT",
+      "official_url": "https://fastgpt.io/",
+      "github_url": "https://github.com/labring/FastGPT",
+      "platforms": [
+        "Web",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "FastGPT License（附加商业条件的 Apache-2.0，源码可见）",
+      "pricing_model": "免费增值",
+      "summary": "以知识库问答、Chat Agent、可视化工作流及工具为核心的应用平台。",
+      "price_summary": "社区版可免费自建但许可受限；中国云版免费，基础版 ¥99/月、高级版 ¥599/月；商业私有部署另报价。",
+      "free_tier_limits": "社区版许可允许商业后端使用，但类似 FastGPT 的多租户 SaaS 需要书面许可，不得修改控制台标志和版权；不是无附加条件的 Apache-2.0。社区版单团队、Agent/工作流、语义/全文/混合检索与 Rerank、MCP 工具和发布、模型调用日志；第三方知识库同步、应用运行分析、自动评测、AI 辅助生成、细粒度 RBAC、SSO 与多团队治理需商业版或相应云套餐。中国云免费档 100 AI 积分（重置周期未确认）、600 组索引（不是文档数）、1 成员、10 Agent、3 知识库、30 天对话和 30 QPM；基础版 4,000 积分、6,000 索引、5 成员、50 Agent、30 知识库、180 天、300 QPM；高级版 25,000 积分、36,000 索引、50 成员、200 Agent、100 知识库、360 天、1,500 QPM。官网年付按 10 个月价宣传，若适用为 ¥990/年与 ¥5990/年。国际云账号/数据与中国站隔离，结算与适用套餐单独核对。商业托管从 ¥10,000/月（至少三个月）或 ¥120,000/年起，自建商用报价独立。",
+      "prices": [
+        {
+          "plan": "Community",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "单团队基础功能；自备模型、数据库和运行资源。"
+        },
+        {
+          "plan": "China Cloud Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "100 AI 积分、600 组索引，积分重置未确认。"
+        },
+        {
+          "plan": "China Basic",
+          "price": "99",
+          "currency": "CNY",
+          "period": "month",
+          "note": "若年付十个月优惠适用，¥990/年。"
+        },
+        {
+          "plan": "China Advanced",
+          "price": "599",
+          "currency": "CNY",
+          "period": "month",
+          "note": "若年付十个月优惠适用，¥5990/年。"
+        },
+        {
+          "plan": "Commercial self-hosted",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "单独商业许可证与报价。"
+        }
+      ],
+      "features": {
+        "canvas": {
+          "value": "yes",
+          "note": "社区版支持视觉工作流，AI 辅助生成非社区版。"
+        },
+        "rag": {
+          "value": "yes",
+          "note": "本地文件、单网址、CSV、混合检索；高级同步和标签权限为商业功能。"
+        },
+        "agent_tools": {
+          "value": "yes",
+          "note": "系统工具、HTTP、Agent Skills 和工作流工具。"
+        },
+        "mcp_client": {
+          "value": "yes",
+          "note": "社区版可接入外部 HTTP/SSE MCP 工具。"
+        },
+        "mcp_server": {
+          "value": "yes",
+          "note": "社区版可发布 MCP；分享链接安全配额或认证回调需额外版本。"
+        },
+        "api_embed": {
+          "value": "yes",
+          "note": "分享窗口、OpenAPI；各区域账号隔离。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "社区版自建，企业版额外容器与 License Key。"
+        },
+        "governance": {
+          "value": "partial",
+          "note": "单团队和模型调用日志免费；多团队、权限、SSO、应用运行分析商业化。"
+        }
+      },
+      "sources": [
+        "https://github.com/labring/FastGPT",
+        "https://github.com/labring/FastGPT/releases/tag/v4.18.4",
+        "https://github.com/labring/FastGPT/blob/v4.18.4/LICENSE",
+        "https://doc.fastgpt.io/guide/version/opensource/intro",
+        "https://doc.fastgpt.io/guide/version/commercial",
+        "https://doc.fastgpt.io/guide/version/cloud/intro",
+        "https://fastgpt.cn/price",
+        "https://doc.fastgpt.io/guide/workspace/usage-and-billing",
+        "https://doc.fastgpt.io/guide/build/tools/overview"
+      ],
+      "github_stars": 30243,
+      "latest_release": "v4.18.4",
+      "latest_release_date": "2026-12-23 23:25",
+      "latest_release_date_note": "GitHub published_at 2026-12-23T15:25:43Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28",
+      "archived": false
+    },
+    {
+      "id": "coze-studio",
+      "name": "Coze Studio",
+      "official_url": "https://github.com/coze-dev/coze-studio",
+      "github_url": "https://github.com/coze-dev/coze-studio",
+      "platforms": [
+        "Web",
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0（Coze Studio 仓库）",
+      "pricing_model": "完全免费",
+      "summary": "扣子开发平台衍生的开源 Agent、应用与工作流设计平台，区别于托管扣子商业产品。",
+      "price_summary": "Apache-2.0 自建软件免费，模型、插件及服务器资源另计；不包括商业扣子平台套餐。",
+      "free_tier_limits": "官方 v0.5.1 发行于 2026-02-05，公开仓库最后推送 2026-07-29，截至核实日未归档但低频维护。官方 README 要求至少 2 核 4 GB、Docker/Compose，支持 macOS/Linux 与 Windows 部署路径。模型及第三方插件需配置授权；不假定与商用扣子所有功能一致。官方明确提示公网部署的注册、工作流代码执行、监听地址、服务端请求安全及 API 权限风险，应先做安全评估和隔离。公开版 MCP 双向、细粒度企业治理未核实，不能按商业平台能力推断。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "仅 Coze Studio 自建版本，模型与基础设施另计。"
+        }
+      ],
+      "features": {
+        "canvas": {
+          "value": "yes",
+          "note": "视觉画布创建、发布和调试工作流及应用。"
+        },
+        "rag": {
+          "value": "yes",
+          "note": "知识库、文档检索等资源；具体版本配置请核对。"
+        },
+        "agent_tools": {
+          "value": "yes",
+          "note": "可给 Agent 配模型、工作流及插件。"
+        },
+        "mcp_client": {
+          "value": "unknown",
+          "note": "v0.5.1 公开版外部 MCP 客户端能力未单独核实。"
+        },
+        "mcp_server": {
+          "value": "unknown",
+          "note": "v0.5.1 公开版 MCP 服务发布未单独核实。"
+        },
+        "api_embed": {
+          "value": "yes",
+          "note": "PAT 认证对话、流程 OpenAPI 与 Chat SDK。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "Docker/Compose 自托管，公开网络部署需额外安全评估。"
+        },
+        "governance": {
+          "value": "unknown",
+          "note": "企业级权限治理和隔离未核实，不把商业版能力套用。"
+        }
+      },
+      "sources": [
+        "https://github.com/coze-dev/coze-studio",
+        "https://github.com/coze-dev/coze-studio/releases/tag/v0.5.1",
+        "https://github.com/coze-dev/coze-studio/blob/v0.5.1/LICENSE-APACHE",
+        "https://github.com/coze-dev/coze-studio/blob/v0.5.1/README.md",
+        "https://github.com/coze-dev/coze-studio/wiki/2.-Quickstart",
+        "https://github.com/coze-dev/coze-studio/wiki/3.-Model-configuration",
+        "https://github.com/coze-dev/coze-studio/wiki/6.-API-Reference"
+      ],
+      "github_stars": 21873,
+      "latest_release": "v0.5.1",
+      "latest_release_date": "2026-02-05 14:04",
+      "latest_release_date_note": "GitHub published_at 2026-02-05T06:04:16Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "低频维护",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28",
+      "archived": false
+    },
+    {
+      "id": "ragflow",
+      "name": "RAGFlow",
+      "official_url": "https://ragflow.io/",
+      "github_url": "https://github.com/infiniflow/ragflow",
+      "platforms": [
+        "Web",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0（公开 RAGFlow 仓库）",
+      "pricing_model": "免费增值",
+      "summary": "文档理解与混合检索为核心的上下文平台，同时支持可视化 Agent 和数据摄取流程。",
+      "price_summary": "Apache-2.0 免费自建；Cloud Free 每月 500 credits，5 应用、0.1 GB 数据集，不提供 API Key；付费与企业另计。",
+      "free_tier_limits": "自建软件免费但需要运行环境、聊天和嵌入模型，官方推荐起步 4 核、16 GB RAM、50 GB 空闲磁盘；并非所有模型免费或本地。Cloud Free 1 成员、5 应用、0.1 GB 数据集、500 credits/月，不提供 API Key；Starter 5 成员、50 应用、5 GB、5,000 credits/月；Pro 20 成员、应用不限、50 GB、20,000 credits/月，后两者提供 API Key。官网 Starter 同时显示 US$29 与 US$59/月、Pro US$129 与 US$259/月，优惠及计费条件未确认，避免假定年付或固定低价。自建 MCP 默认 Go API 路由按调用者 API Key 认证；可选独立监听器默认关闭，self-host 模式共享配置的用户身份，仅应提供可信客户端访问。共享工作流不自动共享引用的私有数据集及记忆。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自建，聊天/嵌入模型及基础设施另计。"
+        },
+        {
+          "plan": "Cloud Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "500 credits/月，0.1 GB 数据集，无 API Key。"
+        },
+        {
+          "plan": "Starter / Pro",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "官网并列显示折扣价和另一月价，具体计费条件未确认。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "BYOC、私有部署和 SLA 联系报价。"
+        }
+      ],
+      "features": {
+        "canvas": {
+          "value": "yes",
+          "note": "可视化工作流与摄取流程，分支、循环和组件。"
+        },
+        "rag": {
+          "value": "yes",
+          "note": "多格式文档解析、数据摄取、向量与全文检索、重排序和引用。"
+        },
+        "agent_tools": {
+          "value": "yes",
+          "note": "Agent 组件可使用检索、工具、HTTP、代码或子 Agent。"
+        },
+        "mcp_client": {
+          "value": "yes",
+          "note": "MCP 客户端接 HTTP(S) 服务，非 stdio。"
+        },
+        "mcp_server": {
+          "value": "yes",
+          "note": "自建 Go MCP API 使用调用者 Key；可选共享身份模式需限制访问。"
+        },
+        "api_embed": {
+          "value": "yes",
+          "note": "REST API 和嵌入聊天；免费云无 API Key。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "Docker 自建需数据库、文档引擎和模型等依赖。"
+        },
+        "governance": {
+          "value": "partial",
+          "note": "团队资源共享；工作流不自动分享私有数据集及记忆，企业 SLA 另计。"
+        }
+      },
+      "sources": [
+        "https://github.com/infiniflow/ragflow",
+        "https://github.com/infiniflow/ragflow/releases/tag/v1.1.0",
+        "https://github.com/infiniflow/ragflow/blob/v1.1.0/LICENSE",
+        "https://ragflow.io/",
+        "https://ragflow.io/docs",
+        "https://ragflow.io/docs/v1.1.0/agent_overview",
+        "https://ragflow.io/docs/v1.1.0/basic_component",
+        "https://ragflow.io/docs/v1.1.0/use_ragflow_as_mcp_server",
+        "https://ragflow.io/docs/connect_external_mcp_server",
+        "https://ragflow.io/docs/v1.1.0/guides/team/resource_sharing/use_agent_with_your_team",
+        "https://ragflow.io/docs/v1.1.0/faq"
+      ],
+      "github_stars": 96174,
+      "latest_release": "v1.1.0",
+      "latest_release_date": "2026-12-07 19:54",
+      "latest_release_date_note": "GitHub published_at 2026-12-07T11:54:31Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28",
+      "archived": false
+    }
+  ]
+}
