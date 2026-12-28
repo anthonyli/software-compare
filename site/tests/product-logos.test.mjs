@@ -284,3 +284,23 @@ test('2026-12-28 seventh batch verifies official local assets and notices', () =
     assert.ok(notice.includes(source) && notice.includes(digest), id);
   }
 });
+
+test('2026-12-28 eighth batch verifies official local icons and notices', () => {
+  const greptileSource = 'https://www.greptile.com/greptile-brand-mark.png';
+  const greptileDigest = 'd848be0212c9f2f8cd3aba03302f2f7ad69bd2696eb0da872ced784325b81eee';
+  assert.equal(sources.greptile, greptileSource);
+  assert.equal(extensionOf('greptile'), 'webp');
+  assert.equal(createHash('sha256').update(readFileSync(new URL('greptile.webp', assetDir))).digest('hex'), greptileDigest);
+  const greptileNotice = readFileSync(new URL('site/public/licenses/product-logos/greptile.txt', root), 'utf8');
+  assert.ok(greptileNotice.includes(greptileSource) && greptileNotice.includes(greptileDigest));
+  const id = 'salt';
+  const source = 'https://raw.githubusercontent.com/saltstack/salt-branding-guide/809395c025c7e961484e89692530c818904ac325/logos/SaltProject_Logomark_teal.png';
+  const digest = '00d1cc88725618eadaa0100ca935b950cba95ebaf2e0ff20592d5504b387bdf9';
+  assert.equal(sources[id], source);
+  assert.equal(extensionOf(id), 'webp');
+  assert.equal(createHash('sha256').update(readFileSync(new URL(id + '.webp', assetDir))).digest('hex'), digest);
+  const notice = readFileSync(new URL('site/public/licenses/product-logos/' + id + '.txt', root), 'utf8');
+  assert.ok(notice.includes(source) && notice.includes(digest));
+  const original = readFileSync(new URL('site/public/licenses/product-logos/salt-source.png', root));
+  assert.equal(createHash('sha256').update(original).digest('hex'), '4d354dbc5eb2f18278e48ed59f91d8319a63dbe6a5731fcd9e8994aa834ef13d');
+});
