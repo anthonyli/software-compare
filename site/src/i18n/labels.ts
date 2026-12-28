@@ -209,6 +209,7 @@ export const categoryNames: Record<string, { zh: string; en: string }> = {
   "vector-graphics": { zh: "矢量与界面设计", en: "Vector & interface design" },
   "photo-management": { zh: "摄影与 RAW 处理", en: "Photography & RAW processing" },
   "desktop-publishing": { zh: "桌面排版", en: "Desktop publishing" },
+  "duplicate-file-finders": { zh: "重复文件查找与整理", en: "Duplicate file finders" },
   "font-management-tools": { zh: "字体管理、预览与按需激活", en: "Font management, preview & activation" },
   "note-taking": { zh: "笔记软件", en: "Note-taking" },
   "screenshot-tools": { zh: "截图工具", en: "Screenshot tools" },
@@ -256,6 +257,15 @@ export const groupNames: Record<string, { zh: string; en: string }> = {
 
 /** Feature column labels keyed by "slug:key". */
 export const featureColumns: Record<string, { zh: string; en: string }> = {
+  "duplicate-file-finders:content": { zh: "内容重复匹配", en: "Content matching" },
+  "duplicate-file-finders:similar_image": { zh: "相似图片", en: "Similar images" },
+  "duplicate-file-finders:similar_audio": { zh: "相似音频", en: "Similar audio" },
+  "duplicate-file-finders:review": { zh: "扫描结果复核", en: "Review results" },
+  "duplicate-file-finders:exclude": { zh: "范围与排除", en: "Scope and exclusions" },
+  "duplicate-file-finders:recoverable": { zh: "可恢复移动或回收站", en: "Recoverable move or trash" },
+  "duplicate-file-finders:hardlink": { zh: "替换为硬链接", en: "Replace with hard links" },
+  "duplicate-file-finders:export": { zh: "结果导出", en: "Export results" },
+  "duplicate-file-finders:cli": { zh: "CLI 或命令行", en: "CLI or command line" },
   "font-management-tools:preview": { zh: "字体预览与对比", en: "Font preview and comparison" },
   "font-management-tools:glyphs": { zh: "字形与文字覆盖", en: "Glyphs and character coverage" },
   "font-management-tools:variable": { zh: "变量字体与 OpenType", en: "Variable fonts and OpenType" },
