@@ -15,7 +15,7 @@ export const siteConfig = {
 /** 首页分组：slug 必须与数据里的品类 id 一致。 */
 export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   { id: "cloud", name: "云服务与开发基础设施", slugs: ["transactional-email", "domain-registration", "authoritative-dns-hosting", "international-payments", "cross-border-transfers", "web-hosting", "overseas-vps", "http-web-servers", "cdn-edge-security", "cloud-sql-databases", "object-storage", "object-storage-clients", "backend-as-a-service", "uptime-monitoring", "website-change-monitoring", "log-management", "error-tracking", "database-migrations", "public-service-tunnels", "message-brokers", "search-engines", "in-memory-data-stores", "document-databases", "wide-column-databases", "graph-databases", "time-series-databases", "analytical-databases", "data-integration", "pipeline-orchestration", "data-quality", "data-catalogs", "data-transformation", "data-version-control", "web-analytics", "self-hosted-dashboards"] },
-  { id: "network", name: "网络工具", slugs: ["proxy-clients", "browsers", "network-packet-analyzers", "public-dns-resolvers", "self-hosted-dns", "http-debugging", "telegram-desktop-clients", "home-automation-platforms"] },
+  { id: "network", name: "网络工具", slugs: ["proxy-clients", "browsers", "network-packet-analyzers", "network-speed-testing", "public-dns-resolvers", "self-hosted-dns", "http-debugging", "telegram-desktop-clients", "home-automation-platforms"] },
   { id: "lifestyle", name: "运动与户外", slugs: ["fitness-training", "habit-tracking-tools", "cycling-tools", "outdoor-navigation"] },
   { id: "ai", name: "AI 工具", slugs: ["ai-assistants", "ai-coding", "ai-agent-workbenches", "ai-image-workflows", "ai-memory", "personal-ai-assistants", "rag-document-parsers", "realtime-voice-agents", "agent-development-frameworks", "llm-evaluation-tools", "ai-agent-observability", "ai-api-gateways", "visual-agent-builders"] },
   { id: "creative", name: "设计与摄影", slugs: ["image-editors", "pixel-art-editors", "vector-graphics", "cad", "desktop-gis", "texture-materials", "photo-management", "desktop-publishing", "font-management-tools", "animation-3d", "3d-print-slicers", "animation-2d", "programmatic-video", "compositing", "gltf-asset-tools"] },
@@ -217,6 +217,7 @@ export const categoryMonograms: Record<string, string> = {
   "mobile-development-ides": "移",
   "http-debugging": "调",
   "network-packet-analyzers": "包",
+  "network-speed-testing": "速",
   "agent-browser-tools": "控",
   "mcp-testing-tools": "协",
   "api-mocking-tools": "模",
@@ -445,6 +446,7 @@ export const categoryTints: Record<string, string> = {
   "mobile-development-ides": "#E7EDF9",
   "http-debugging": "#F7EBDD",
   "network-packet-analyzers": "#E3F1ED",
+  "network-speed-testing": "#E5EEFA",
   "agent-browser-tools": "#E7EEFF",
   "mcp-testing-tools": "#E5EDF8",
   "api-mocking-tools": "#E7F0E8",
