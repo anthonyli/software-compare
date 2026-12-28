@@ -251,3 +251,21 @@ test('2026-12-28 fifth batch verifies official local assets and notices', () => 
     assert.ok(notice.includes(source) && notice.includes(digest), id);
   }
 });
+
+test('2026-12-28 sixth batch verifies official local assets and notices', () => {
+  const rows = [
+    ["infuse", "https://firecore.com/presskit", "7f0f6f3b93b8e557764aa642b447841ef412beb91f9f9109984d07078a834eb6", "webp"],
+    ["ava", "https://raw.githubusercontent.com/avajs/ava/7ca1ded24e6bc67c9ad6d83977e3c2385443c917/media/logo.svg", "fe4673f20ccebe2d521da1cd239ae1776cf28a1d8d38283d6b2a6888f3314618", "webp"],
+    ["byobu", "https://raw.githubusercontent.com/dustinkirkland/byobu/2b699bac2c577fc8840587a498765fb2282c3cb3/usr/share/byobu/pixmaps/byobu.svg", "4b7d37d785d6279c246ba3788716afe97205ca11c721c6a33b6dbb62f4f42301", "webp"],
+    ["pipx", "https://raw.githubusercontent.com/pypa/pipx/0804e40807c333b5fac3a3432747054ae26eed91/logo.svg", "19c81402eb079bbfacf4a32d8fe075d4e07ebddab7512635ef139183e463ef6f", "webp"],
+    ["pandera", "https://raw.githubusercontent.com/unionai-oss/pandera/4f955173ef206b29de13b11301498a98ab7ee781/docs/source/_static/pandera-logo.png", "3fa3977bdf90249b620d17739b528d6696885f4176f37a3c2e423ef1f131d744", "webp"]
+  ];
+  for (const [id, source, digest, ext] of rows) {
+    assert.equal(sources[id], source, id);
+    assert.equal(extensionOf(id), ext, id);
+    const data = readFileSync(new URL(id + '.' + ext, assetDir));
+    assert.equal(createHash('sha256').update(data).digest('hex'), digest, id);
+    const notice = readFileSync(new URL('site/public/licenses/product-logos/' + id + '.txt', root), 'utf8');
+    assert.ok(notice.includes(source) && notice.includes(digest), id);
+  }
+});
