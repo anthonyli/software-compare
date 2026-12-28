@@ -1,0 +1,532 @@
+{
+  "category_slug": "web-accessibility-testing",
+  "category_name_zh": "网页无障碍测试工具",
+  "collected_at": "2026-12-29",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "本类比较自动规则检测、辅助人工检查与报告，不是合规认证。自动无发现或满分不代表符合 WCAG；键盘、读屏、替代文本含义和交互状态仍需人工验证。私有或登录页面不要提交给公共扫描服务。",
+  "features": [
+    {
+      "key": "automated",
+      "label": "自动规则检测"
+    },
+    {
+      "key": "manual_assist",
+      "label": "辅助人工检查"
+    },
+    {
+      "key": "browser_ui",
+      "label": "浏览器内可视化"
+    },
+    {
+      "key": "cli_api",
+      "label": "CLI / 编程接口"
+    },
+    {
+      "key": "ci_gate",
+      "label": "CI 自动检测与门禁"
+    },
+    {
+      "key": "dynamic_state",
+      "label": "动态及登录后页面"
+    },
+    {
+      "key": "local_scan",
+      "label": "本地页面检测"
+    },
+    {
+      "key": "reports",
+      "label": "检测报告"
+    }
+  ],
+  "products": [
+    {
+      "id": "axe-core",
+      "name": "axe-core",
+      "official_url": "https://github.com/dequelabs/axe-core",
+      "github_url": "https://github.com/dequelabs/axe-core",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MPL-2.0",
+      "pricing_model": "完全免费",
+      "summary": "可嵌入网页测试的 JavaScript 无障碍规则引擎。",
+      "price_summary": "MPL-2.0 引擎免费，Deque 独立商业工具另计。",
+      "free_tier_limits": "免费使用开源引擎；覆盖 WCAG 2.0/2.1/2.2 的部分规则与最佳实践。incomplete 需人工确认；隐藏 UI 需显式展示后检测，跨域 iframe 权限与注入受限。不能把商业扩展或指导式审计算作引擎功能。",
+      "prices": [
+        {
+          "plan": "Open source",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "automated": {
+          "value": "yes",
+          "note": "自动检查 DOM 规则。"
+        },
+        "manual_assist": {
+          "value": "partial",
+          "note": "incomplete 标记需人工确认，不提供完整人工审计流程。"
+        },
+        "browser_ui": {
+          "value": "partial",
+          "note": "可注入浏览器；独立可视化扩展不属于本引擎。"
+        },
+        "cli_api": {
+          "value": "yes",
+          "note": "axe.run JavaScript API。"
+        },
+        "ci_gate": {
+          "value": "yes",
+          "note": "集成单元、集成及浏览器测试。"
+        },
+        "dynamic_state": {
+          "value": "yes",
+          "note": "在已加载且有权限的 DOM 状态调用。"
+        },
+        "local_scan": {
+          "value": "yes",
+          "note": "本地注入规则库即可检测；页面资源可能访问网络。"
+        },
+        "reports": {
+          "value": "yes",
+          "note": "返回 violations、passes、incomplete 等结构化结果。"
+        }
+      },
+      "sources": [
+        "https://github.com/dequelabs/axe-core",
+        "https://github.com/dequelabs/axe-core/blob/v4.14.1/LICENSE",
+        "https://github.com/dequelabs/axe-core/blob/v4.14.1/README.md",
+        "https://github.com/dequelabs/axe-core/blob/v4.14.1/doc/API.md",
+        "https://github.com/dequelabs/axe-core/releases/tag/v4.14.1"
+      ],
+      "github_stars": 8093,
+      "latest_release": "v4.14.1",
+      "latest_release_date": "2026-11-16 19:52",
+      "latest_release_date_note": "GitHub 发行时间转换为北京时间。",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "pa11y",
+      "name": "Pa11y",
+      "official_url": "https://pa11y.org/",
+      "github_url": "https://github.com/pa11y/pa11y",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "LGPL-3.0",
+      "pricing_model": "完全免费",
+      "summary": "面向自动化的命令行和 Node.js 网页无障碍测试器。",
+      "price_summary": "LGPL-3.0 免费本地运行，无需付费账户。",
+      "free_tier_limits": "10.0.0 要求偶数稳定 Node.js 22.13.0 或以上；默认 HTML_CodeSniffer，也可选 axe，规则和结果并非完全相同。Pa11y CI 可批量运行。页面及依赖可能联网，自动结果不是人工审计。",
+      "prices": [
+        {
+          "plan": "Open source",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "automated": {
+          "value": "yes",
+          "note": "默认 htmlcs，可换 axe 或组合。"
+        },
+        "manual_assist": {
+          "value": "partial",
+          "note": "可报告告警与待人工复核项，不含完整人工审计。"
+        },
+        "browser_ui": {
+          "value": "no",
+          "note": "核心为 CLI/Node，非浏览器图形扩展。"
+        },
+        "cli_api": {
+          "value": "yes",
+          "note": "pa11y CLI 及 Node API。"
+        },
+        "ci_gate": {
+          "value": "yes",
+          "note": "阈值与退出码，Pa11y CI 多页面运行。"
+        },
+        "dynamic_state": {
+          "value": "yes",
+          "note": "actions 可点击、填写、等待，测试状态需配置。"
+        },
+        "local_scan": {
+          "value": "yes",
+          "note": "本机 Puppeteer 可测可达页面；不要求托管扫描。"
+        },
+        "reports": {
+          "value": "yes",
+          "note": "CLI 和自定义 reporter 等。"
+        }
+      },
+      "sources": [
+        "https://pa11y.org/",
+        "https://github.com/pa11y/pa11y/blob/10.0.0/LICENSE",
+        "https://github.com/pa11y/pa11y/blob/10.0.0/README.md",
+        "https://github.com/pa11y/pa11y/releases/tag/10.0.0",
+        "https://github.com/pa11y/pa11y-ci"
+      ],
+      "github_stars": 4619,
+      "latest_release": "10.0.0",
+      "latest_release_date": "2026-08-28 22:08",
+      "latest_release_date_note": "GitHub 发行时间转换为北京时间。",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "accessibility-insights-web",
+      "name": "Accessibility Insights for Web",
+      "official_url": "https://accessibilityinsights.io/docs/web/overview/",
+      "github_url": "https://github.com/microsoft/accessibility-insights-web",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "Microsoft 的 Chrome/Edge 视觉检测与辅助人工检查扩展。",
+      "price_summary": "MIT 开源扩展免费，未发现付费功能门槛。",
+      "free_tier_limits": "FastPass 自动检测加人工 Tab 顺序辅助；当前 Assessment 文档描述 24 项 WCAG 2.2 AA 测试，较早概览为 WCAG 2.1 AA；不将文档新版特性无条件归于历史版本。选中页面权限限制跨域 iframe；经同意的匿名遥测不包含扫描网址、标题或结果片段，可关闭。",
+      "prices": [
+        {
+          "plan": "Open source",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "automated": {
+          "value": "yes",
+          "note": "FastPass 自动规则。"
+        },
+        "manual_assist": {
+          "value": "yes",
+          "note": "Tab stops、Quick Assess 与 Assessment。"
+        },
+        "browser_ui": {
+          "value": "yes",
+          "note": "Chrome/Edge 标注问题与键盘焦点。"
+        },
+        "cli_api": {
+          "value": "partial",
+          "note": "相关 axe pipeline 样例，不等同完整 Assessment API。"
+        },
+        "ci_gate": {
+          "value": "partial",
+          "note": "可复用 axe 自动检查样例，人工步骤仍需人。"
+        },
+        "dynamic_state": {
+          "value": "yes",
+          "note": "打开目标页面并在当前状态检查，跨域 iframe 受权限限制。"
+        },
+        "local_scan": {
+          "value": "yes",
+          "note": "扩展在当前浏览器页面检查；匿名遥测可关闭。"
+        },
+        "reports": {
+          "value": "yes",
+          "note": "Assessment 支持导出 HTML 报告。"
+        }
+      },
+      "sources": [
+        "https://accessibilityinsights.io/docs/web/overview/",
+        "https://accessibilityinsights.io/docs/web/getstarted/assessment/",
+        "https://accessibilityinsights.io/docs/web/getstarted/fastpass/",
+        "https://accessibilityinsights.io/docs/web/reference/faq/",
+        "https://github.com/microsoft/accessibility-insights-web/blob/web%402.49.0/LICENSE",
+        "https://github.com/microsoft/accessibility-insights-web/releases/tag/web%402.49.0"
+      ],
+      "github_stars": 964,
+      "latest_release": "web@2.49.0",
+      "latest_release_date": "2026-09-08 13:07",
+      "latest_release_date_note": "GitHub 发行时间转换为北京时间。",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "google-lighthouse",
+      "name": "Google Lighthouse",
+      "official_url": "https://developer.chrome.com/docs/lighthouse/overview/",
+      "github_url": "https://github.com/GoogleChrome/lighthouse",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "Chrome 的网页质量审计工具，含无障碍评分。",
+      "price_summary": "Apache-2.0 免费本地运行；远程服务与 CI 托管成本另计。",
+      "free_tier_limits": "无障碍分数由自动审计加权计算，各审计通过或失败；人工项目不纳入分数，100 分不是认证。DevTools 可测本地和登录页面；PageSpeed Insights 是不同的远程入口。",
+      "prices": [
+        {
+          "plan": "Open source",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "automated": {
+          "value": "yes",
+          "note": "无障碍自动规则评分。"
+        },
+        "manual_assist": {
+          "value": "partial",
+          "note": "报告含人工核查清单，但不自动验证。"
+        },
+        "browser_ui": {
+          "value": "yes",
+          "note": "Chrome DevTools 界面。"
+        },
+        "cli_api": {
+          "value": "yes",
+          "note": "CLI 和 Node API。"
+        },
+        "ci_gate": {
+          "value": "yes",
+          "note": "独立 Lighthouse CI 支持断言。"
+        },
+        "dynamic_state": {
+          "value": "yes",
+          "note": "DevTools 可对登录页面及当前条件审计；不同模式行为不同。"
+        },
+        "local_scan": {
+          "value": "yes",
+          "note": "本地 DevTools/CLI；远程 PSI 不等同。"
+        },
+        "reports": {
+          "value": "yes",
+          "note": "HTML/JSON 等报告，人工项目不计分。"
+        }
+      },
+      "sources": [
+        "https://developer.chrome.com/docs/lighthouse/overview/",
+        "https://developer.chrome.com/docs/lighthouse/accessibility/scoring/",
+        "https://developer.chrome.com/blog/lighthouse-11-0",
+        "https://github.com/GoogleChrome/lighthouse/blob/v13.9.1/LICENSE",
+        "https://github.com/GoogleChrome/lighthouse/blob/v13.9.1/README.md",
+        "https://github.com/GoogleChrome/lighthouse/releases/tag/v13.9.1",
+        "https://github.com/GoogleChrome/lighthouse-ci"
+      ],
+      "github_stars": 31451,
+      "latest_release": "v13.9.1",
+      "latest_release_date": "2026-12-19 08:21",
+      "latest_release_date_note": "GitHub 发行时间转换为北京时间。",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "ibm-equal-access",
+      "name": "IBM Equal Access Accessibility Checker",
+      "official_url": "https://github.com/IBMa/equal-access",
+      "github_url": "https://github.com/IBMa/equal-access",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "IBM 的浏览器 DevTools 扩展与 Node 自动化检查套件。",
+      "price_summary": "Apache-2.0 免费工具；自建规则服务基础设施另计。",
+      "free_tier_limits": "规则覆盖 WCAG 2.2 A/AA 等配置及 ACT 规则；本地处理网页数据，但 Node 包文档说明有去标识遥测。默认规则/引擎可能从 CDN 下载，可配置规则服务；不能假定离线。基线和故障级别可作门禁，未覆盖项目仍需人工检查。",
+      "prices": [
+        {
+          "plan": "Open source",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "automated": {
+          "value": "yes",
+          "note": "DOM 自动规则引擎。"
+        },
+        "manual_assist": {
+          "value": "yes",
+          "note": "键盘检查可视化与 Needs review 提示。"
+        },
+        "browser_ui": {
+          "value": "yes",
+          "note": "浏览器 DevTools 扩展。"
+        },
+        "cli_api": {
+          "value": "yes",
+          "note": "Node checker 与 engine API。"
+        },
+        "ci_gate": {
+          "value": "yes",
+          "note": "基线比较与 failLevels。"
+        },
+        "dynamic_state": {
+          "value": "yes",
+          "note": "支持 Puppeteer、Playwright、Selenium 等已建立状态。"
+        },
+        "local_scan": {
+          "value": "yes",
+          "note": "网页内容本地处理；规则下载及遥测另行核对。"
+        },
+        "reports": {
+          "value": "yes",
+          "note": "JSON/HTML/CSV，XLSX 需可选依赖。"
+        }
+      },
+      "sources": [
+        "https://github.com/IBMa/equal-access",
+        "https://github.com/IBMa/equal-access/wiki",
+        "https://github.com/IBMa/equal-access/blob/4.0.36/LICENSE",
+        "https://github.com/IBMa/equal-access/blob/main-4.x/accessibility-checker/README.md",
+        "https://github.com/IBMa/equal-access/blob/main-4.x/accessibility-checker/src/README.md",
+        "https://github.com/IBMa/equal-access/blob/main-4.x/rule-server/README.md",
+        "https://github.com/IBMa/equal-access/releases/tag/4.0.36"
+      ],
+      "github_stars": 790,
+      "latest_release": "4.0.36",
+      "latest_release_date": "2026-12-12 05:05",
+      "latest_release_date_note": "GitHub 发行时间转换为北京时间。",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "wave-webaim",
+      "name": "WAVE",
+      "official_url": "https://wave.webaim.org/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "summary": "WebAIM 的可视化无障碍检查工具，含免费扩展和付费 API。",
+      "price_summary": "网页和浏览器扩展免费；托管 API 新账户 100 credits，最低购买 250 credits / $10；自建 Basic $4,000/年。",
+      "free_tier_limits": "托管 API 普通请求 1 credit，高级请求 2–3；官网未确认免费额度周期性补充、有效期或绑卡要求。扩展官方称不发送检测结果或内容，适合本地和登录页面；托管版由服务端处理 URL，不应用于私有页面。非 API 自动调用或自动保存报告须获许可；转售或再分发报告/结果须事先获许可，法律行动用途需书面许可。自建服务需付费许可且分发受限；可选 Browserless 外部浏览器渲染并非纯本地。",
+      "prices": [
+        {
+          "plan": "Web / extension",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Hosted API starter",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "新账户 100 credits；周期性补充未确认。"
+        },
+        {
+          "plan": "Hosted API 250 credits",
+          "price": "10",
+          "currency": "USD",
+          "period": null,
+          "note": "250–999 每 credit $0.04；1000–9999 $0.03；≥10000 $0.025。"
+        },
+        {
+          "plan": "Standalone Basic",
+          "price": "4000",
+          "currency": "USD",
+          "period": "year",
+          "note": "100,000 API 请求、3 域名、1 安装。"
+        },
+        {
+          "plan": "Standalone Expanded",
+          "price": "8000",
+          "currency": "USD",
+          "period": "year",
+          "note": "300,000 API 请求、10 域名、3 安装。"
+        },
+        {
+          "plan": "Standalone Unlimited",
+          "price": "12000",
+          "currency": "USD",
+          "period": "year",
+          "note": "按官网许可条款，分发限制另核。"
+        }
+      ],
+      "features": {
+        "automated": {
+          "value": "yes",
+          "note": "自动发现可识别的规则问题。"
+        },
+        "manual_assist": {
+          "value": "yes",
+          "note": "页面图标与结构辅助人工判断，非完整合规认证。"
+        },
+        "browser_ui": {
+          "value": "yes",
+          "note": "Chrome、Firefox、Edge 扩展。"
+        },
+        "cli_api": {
+          "value": "yes",
+          "note": "托管 API 与许可自建 API/引擎。"
+        },
+        "ci_gate": {
+          "value": "partial",
+          "note": "使用授权 API 或自建引擎；免费网页不允许任意自动化。"
+        },
+        "dynamic_state": {
+          "value": "yes",
+          "note": "扩展可评估当前登录或动态页面；公共 URL API 不等同。"
+        },
+        "local_scan": {
+          "value": "yes",
+          "note": "免费扩展本地评估；服务器自建版付费。"
+        },
+        "reports": {
+          "value": "yes",
+          "note": "可视化报告，API JSON/XML。"
+        }
+      },
+      "sources": [
+        "https://wave.webaim.org/",
+        "https://wave.webaim.org/extension/",
+        "https://wave.webaim.org/terms",
+        "https://wave.webaim.org/api/",
+        "https://wave.webaim.org/api/details",
+        "https://wave.webaim.org/standalone"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "latest_release_date_note": "未找到公开 GitHub 发行仓库。",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    }
+  ]
+}
