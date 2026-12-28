@@ -269,3 +269,18 @@ test('2026-12-28 sixth batch verifies official local assets and notices', () => 
     assert.ok(notice.includes(source) && notice.includes(digest), id);
   }
 });
+
+test('2026-12-28 seventh batch verifies official local assets and notices', () => {
+  const rows = [
+    ["twenty-crm", "https://raw.githubusercontent.com/twentyhq/twenty/f754ccffb80aca159b27019f0b614e8c02abcccb/packages/twenty-website/public/images/core/logo.svg", "b06fe17f094c1c6ee652ed9f85462bc7cbfe5aba3e264262153a7b5426d8b131", "webp"],
+    ["serena", "https://raw.githubusercontent.com/oraios/serena/fe31475aa5f6c5dc8318417f9073a5dae9080262/src/serena/resources/dashboard/serena-icon-1024-mac.png", "77b841ddd4d32e3037cab0088381c5e6dd784e076ff81ed77bd58d304a1854e6", "webp"]
+  ];
+  for (const [id, source, digest, ext] of rows) {
+    assert.equal(sources[id], source, id);
+    assert.equal(extensionOf(id), ext, id);
+    const data = readFileSync(new URL(id + '.' + ext, assetDir));
+    assert.equal(createHash('sha256').update(data).digest('hex'), digest, id);
+    const notice = readFileSync(new URL('site/public/licenses/product-logos/' + id + '.txt', root), 'utf8');
+    assert.ok(notice.includes(source) && notice.includes(digest), id);
+  }
+});
