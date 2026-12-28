@@ -97,3 +97,90 @@ test('FitNotes 2 has a distinct local iOS product logo and media source', () => 
   const notice = readFileSync(new URL('site/public/licenses/product-logos/kimai.txt', root), 'utf8');
   for (const value of [sources.kimai, 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://www.kimai.org/en/trademark-policy.html', 'no crop, recolor', 'same CC BY-SA 4.0 license']) assert.ok(notice.includes(value), value);
 });
+
+
+test('2026-12-28 fourth batch retains twelve exact official product assets and notices', () => {
+  const rows = [
+  [
+    "sanity",
+    "https://github.com/sanity-io/logos/blob/ef3f2bd6fab22ae243b20623716add4e422fd56a/packages/logos/src/sanityMonogram.tsx",
+    "8f387cdbbe4340491109d95fb9f9ceb8bc3170f3ec4dcb985d731b71bfa3965e",
+    "webp"
+  ],
+  [
+    "deno",
+    "https://deno.com/logos/deno_assets.zip",
+    "7fb93c72a55d4c60aa671ba77b20604d8011d4a5a6cb0663eba1e567271b95df",
+    "webp"
+  ],
+  [
+    "traefik-proxy",
+    "https://raw.githubusercontent.com/traefik/traefik/b66bd2d9997f3e101644213552880acd6442bf78/docs/content/assets/img/traefik.logo.png",
+    "a536a392d365fe0fb32d3b3548432826082ff124b7ba4cb2bf9d9ed52857e6bf",
+    "webp"
+  ],
+  [
+    "woodpecker-ci",
+    "https://raw.githubusercontent.com/woodpecker-ci/woodpecker/6630a881ef901a954bc9f0349dd85f3df69e1f43/docs/static/img/logo.svg",
+    "85c973b9e0368b5ceb3b2f2331cbe695274ff5e6944bc9d37b0cbd4764d6fde5",
+    "webp"
+  ],
+  [
+    "strapi",
+    "https://files.super.so/e7c0f16c-8bd3-4c76-8075-4c86f986e1b2/files/bda71463-8d27-4ebb-8b88-7a214176bdf5.zip",
+    "b41470fd19ce965c740b8a995996950145abe1a8ba94115a3e6b8f622ee4fc2b",
+    "webp"
+  ],
+  [
+    "electerm",
+    "https://raw.githubusercontent.com/electerm/electerm-resource/669f52612b11163af3d954c967ceaaeb19c58e78/build-res/appx/Square150x150Logo.png",
+    "9248f8c4bbc0bcb65d7183125e43ea3a6cc1842cd3cc6ef11ddb8ae4b278cfd9",
+    "webp"
+  ],
+  [
+    "pulp",
+    "https://raw.githubusercontent.com/pulp/governance/cfa4db25d2f847e1b6a8675ee4e02f5b255e19c3/branding/logo/pulp_logo_icon.svg",
+    "4526a7e92cf19c17524e1babceb1922d402d73bccbf0e9a89a09efeae07f543b",
+    "webp"
+  ],
+  [
+    "metabase",
+    "https://www.metabase.com/images/brand/metabase-logo.svg",
+    "6063278395ace104c98cec5d5223835a4885d8c22dc366c975b50325dcdc2578",
+    "webp"
+  ],
+  [
+    "kestra",
+    "https://kestra.io/kestra-logo-kit.zip",
+    "b087cf51eb2f11157da5d7c3ada1b7157ca7bef5c42c99fba7d45f0f8239b6a7",
+    "webp"
+  ],
+  [
+    "pdm",
+    "https://raw.githubusercontent.com/pdm-project/pdm/222ed8a3f8cc1a4d67b97ad76309c8da5f131c13/docs/assets/logo.svg",
+    "e9c666a83e7d2e490f4bf9ec56d037e8ab57ec418f9bbeeba749c6b1ea6baa06",
+    "webp"
+  ],
+  [
+    "locust",
+    "https://raw.githubusercontent.com/locustio/locust/0d645ffb18b0dc98dff9a520b70d417f3bc5fe9e/locust/webui/public/assets/favicon-light.png",
+    "55d1b6199c9e4c238c2fbc5f89ebeea413f8121987a14aa5542c3eb57aa4bf15",
+    "png"
+  ],
+  [
+    "cmake",
+    "https://raw.githubusercontent.com/Kitware/CMake/d03d3633f1e79661c875880f30629a3b62742057/Utilities/Release/CMakeLogo.ico",
+    "7bdd5c6a021dc443731e35362da6e2eb4aaf054f918d8eeac4d8cf0552928d55",
+    "webp"
+  ]
+];
+  for (const [id, source, digest, ext] of rows) {
+    assert.equal(sources[id], source, id);
+    assert.equal(extensionOf(id), ext, id);
+    const data = readFileSync(new URL(id + '.' + ext, assetDir));
+    assert.equal(createHash('sha256').update(data).digest('hex'), digest, id);
+    const notice = readFileSync(new URL('site/public/licenses/product-logos/' + id + '.txt', root), 'utf8');
+    assert.ok(notice.includes(source) && notice.includes(digest), id);
+  }
+  for (const id of ['victoriametrics','ranger']) assert.ok(!Object.hasOwn(sources,id), id);
+});
