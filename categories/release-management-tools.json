@@ -1,0 +1,527 @@
+{
+  "category_slug": "release-management-tools",
+  "category_name_zh": "版本发布与变更日志工具",
+  "collected_at": "2026-12-29",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "本类比较版本计算、变更日志与软件发布自动化，不是 CI 托管平台。生成变更日志不等于发布软件；自动发布可能修改远程 Git、创建标签、上传制品并触发流水线。应先审核变更、通过测试并限制凭据权限。预览不保证真正发布成功，注册表、签名证书、计算资源费用另计。",
+  "features": [
+    {
+      "key": "semver",
+      "label": "版本计算与升级"
+    },
+    {
+      "key": "changelog",
+      "label": "变更日志"
+    },
+    {
+      "key": "release_pr",
+      "label": "审核式发布 PR"
+    },
+    {
+      "key": "monorepo",
+      "label": "多包仓库版本管理"
+    },
+    {
+      "key": "git_release",
+      "label": "Git 标签及发行版"
+    },
+    {
+      "key": "registry",
+      "label": "注册表发布"
+    },
+    {
+      "key": "build_assets",
+      "label": "构建与打包制品"
+    },
+    {
+      "key": "preview",
+      "label": "预览与试运行"
+    }
+  ],
+  "products": [
+    {
+      "id": "release-please",
+      "name": "Release Please",
+      "official_url": "https://github.com/googleapis/release-please",
+      "github_url": "https://github.com/googleapis/release-please",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "Google 的 Conventional Commits 发布 PR 自动化工具。",
+      "price_summary": "开源 CLI 免费；CI、注册表和基础设施费用另计。",
+      "free_tier_limits": "Apache-2.0 免费。维护版本和变更日志 PR，合并后才创建 GitHub 发行版；发布 npm 等制品需另配置工作流。Manifest 支持多组件，GitHub API 写权限必需；默认工作流令牌创建的某些事件不会触发后续工作流，不能当作自动重新运行保证。",
+      "prices": [
+        {
+          "plan": "Open source",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "semver": {
+          "value": "yes",
+          "note": "根据 conventional commits 计算版本并更新版本文件。"
+        },
+        "changelog": {
+          "value": "yes",
+          "note": "维护 CHANGELOG 与发行说明。"
+        },
+        "release_pr": {
+          "value": "yes",
+          "note": "先生成发布 PR，再由维护者审核合并。"
+        },
+        "monorepo": {
+          "value": "yes",
+          "note": "Manifest 支持多个可发布组件。"
+        },
+        "git_release": {
+          "value": "yes",
+          "note": "合并发布 PR 后创建 GitHub 标签和发行版。"
+        },
+        "registry": {
+          "value": "partial",
+          "note": "配合其他 CI 步骤发布 npm，不是核心发布器。"
+        },
+        "build_assets": {
+          "value": "partial",
+          "note": "需要额外构建流程。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "发布 PR 可审查版本和变更内容，不等于实际发布。"
+        }
+      },
+      "sources": [
+        "https://github.com/googleapis/release-please/blob/v17.13.1/README.md",
+        "https://github.com/googleapis/release-please/blob/v17.13.1/LICENSE",
+        "https://github.com/googleapis/release-please/blob/main/docs/design.md",
+        "https://github.com/googleapis/release-please/blob/main/docs/manifest-releaser.md",
+        "https://github.com/googleapis/release-please-action",
+        "https://github.com/googleapis/release-please/releases/tag/v17.13.1"
+      ],
+      "github_stars": 7921,
+      "latest_release": "v17.13.1",
+      "latest_release_date": "2026-12-18 23:30",
+      "latest_release_date_note": "GitHub 发行时间转换为北京时间。",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "semantic-release",
+      "name": "semantic-release",
+      "official_url": "https://semantic-release.org/",
+      "github_url": "https://github.com/semantic-release/semantic-release",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "自动分析提交、计算版本并在指定分支发布软件。",
+      "price_summary": "开源 CLI 免费；CI、注册表和基础设施费用另计。",
+      "free_tier_limits": "MIT 免费。默认插件分析提交、生成发行说明、发布 npm 和 GitHub 发行版；应在全部测试通过后运行。dry-run 仍验证 Git 推送权限但跳过 prepare、publish 等步骤。多包仓库需额外配置或集成；GitLab、其他注册表与制品流程依插件，不能推断全部原生支持。",
+      "prices": [
+        {
+          "plan": "Open source",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "semver": {
+          "value": "yes",
+          "note": "自动按提交约定推导 SemVer。"
+        },
+        "changelog": {
+          "value": "yes",
+          "note": "默认生成发行说明；持久 CHANGELOG 需相关插件。"
+        },
+        "release_pr": {
+          "value": "partial",
+          "note": "分支和 CI 规则控制发布，默认不是独立发布 PR。"
+        },
+        "monorepo": {
+          "value": "partial",
+          "note": "多包需额外集成和配置。"
+        },
+        "git_release": {
+          "value": "yes",
+          "note": "Git 标签及 GitHub 默认插件；其他平台插件。"
+        },
+        "registry": {
+          "value": "yes",
+          "note": "默认 npm 插件，授权或受信发布按平台配置。"
+        },
+        "build_assets": {
+          "value": "partial",
+          "note": "通过插件生命周期及外部构建流程接入。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "dry-run 输出版本/说明，仍核查推送权限。"
+        }
+      },
+      "sources": [
+        "https://semantic-release.org/usage/configuration/",
+        "https://semantic-release.org/usage/ci-configuration/",
+        "https://semantic-release.org/",
+        "https://github.com/semantic-release/semantic-release/blob/v26.0.3/LICENSE",
+        "https://github.com/semantic-release/semantic-release/blob/v26.0.3/README.md",
+        "https://github.com/semantic-release/semantic-release/releases/tag/v26.0.3"
+      ],
+      "github_stars": 24250,
+      "latest_release": "v26.0.3",
+      "latest_release_date": "2026-12-19 06:47",
+      "latest_release_date_note": "GitHub 发行时间转换为北京时间。",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "changesets",
+      "name": "Changesets",
+      "official_url": "https://changesets.dev/",
+      "github_url": "https://github.com/changesets/changesets",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "为 npm 多包仓库管理版本、包间依赖与变更日志。",
+      "price_summary": "开源 CLI 免费；CI、注册表和基础设施费用另计。",
+      "free_tier_limits": "MIT 免费。贡献者用 changeset 文件声明版本升级类型与说明，version 汇总修改依赖、版本及日志，publish 检查未发布版本并调用包发布。官方 Action 可维护版本 PR，真正发布需要正确配置和凭据。不是默认按 Git 提交自动推导版本。GitHub 发行版能力与 CLI、Action 的行为分开；GitHub 最新发行标签针对 @changesets/cli，不代表全部组件版本。",
+      "prices": [
+        {
+          "plan": "Open source",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "semver": {
+          "value": "yes",
+          "note": "依据贡献者声明的 major/minor/patch 升级。"
+        },
+        "changelog": {
+          "value": "yes",
+          "note": "生成各包变更日志。"
+        },
+        "release_pr": {
+          "value": "yes",
+          "note": "官方 Action 维护版本 PR。"
+        },
+        "monorepo": {
+          "value": "yes",
+          "note": "处理包间依赖版本、fixed/linked 组。"
+        },
+        "git_release": {
+          "value": "yes",
+          "note": "发布 CLI 生成 Git 标签；Action 能创建 GitHub 发行版。"
+        },
+        "registry": {
+          "value": "yes",
+          "note": "发布未发布 npm 包版本，需凭据与注册表配置。"
+        },
+        "build_assets": {
+          "value": "partial",
+          "note": "构建由项目脚本或 CI 执行。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "status 查看计划，version PR 可供审核。"
+        }
+      },
+      "sources": [
+        "https://changesets.dev/guide/versioning-and-publishing",
+        "https://github.com/changesets/changesets/blob/main/docs/guide/cli.md",
+        "https://github.com/changesets/changesets/blob/main/docs/intro-to-using-changesets.md",
+        "https://github.com/changesets/action",
+        "https://github.com/changesets/changesets/blob/%40changesets%2Fcli%403.2.0/LICENSE",
+        "https://github.com/changesets/changesets/releases/tag/%40changesets/cli%403.2.0"
+      ],
+      "github_stars": 12643,
+      "latest_release": "@changesets/cli@3.2.0",
+      "latest_release_date": "2026-12-12 07:18",
+      "latest_release_date_note": "GitHub 发行时间转换为北京时间。",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "goreleaser",
+      "name": "GoReleaser",
+      "official_url": "https://goreleaser.com/",
+      "github_url": "https://github.com/goreleaser/goreleaser",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费增值",
+      "summary": "面向 CI 的跨平台二进制构建、打包、签名和发行自动化。",
+      "price_summary": "OSS 免费；Pro 年付 Personal $165、Startup $247、Business $948、Enterprise $3,300；月付分别 $15/$22/$86/$300。",
+      "free_tier_limits": "MIT OSS 免费；Pro 是独立闭源程序。原生 macOS .app/.dmg/.pkg、Windows MSI/EXE 安装包及原生 Apple 签名公证、多包仓库、nightly 和分阶段发布属于 Pro 功能；外部签名程序和证书另计。Business/Enterprise 可在线导出离线许可证，离线验证不联网，最长 90 天；不保证构建依赖全部离线。Personal 仅个人项目。 Enterprise 可选 OpenTelemetry 对接自有收集器，追踪可能含仓库 URL；外部 AI 发行说明需另核数据传输。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Personal",
+          "price": "165",
+          "currency": "USD",
+          "period": "year",
+          "note": "个人项目，月付 $15。"
+        },
+        {
+          "plan": "Startup",
+          "price": "247",
+          "currency": "USD",
+          "period": "year",
+          "note": "最多 20 人和 5 仓库，月付 $22。"
+        },
+        {
+          "plan": "Business",
+          "price": "948",
+          "currency": "USD",
+          "period": "year",
+          "note": "最多 100 人和 20 仓库，支持离线许可；月付 $86。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "3300",
+          "currency": "USD",
+          "period": "year",
+          "note": "不限人员与仓库，支持离线许可；月付 $300。"
+        }
+      ],
+      "features": {
+        "semver": {
+          "value": "partial",
+          "note": "通常以 Git 标签驱动版本，Pro 有增强 SemVer 标签排序。"
+        },
+        "changelog": {
+          "value": "yes",
+          "note": "从提交生成发行日志，Pro 有更多分组与预览。"
+        },
+        "release_pr": {
+          "value": "partial",
+          "note": "通过外部 PR/CI 规则控制；不是核心发布 PR 工具。"
+        },
+        "monorepo": {
+          "value": "paid",
+          "note": "原生 monorepo 支持为 Pro。"
+        },
+        "git_release": {
+          "value": "yes",
+          "note": "GitHub、GitLab、Gitea 发行版。"
+        },
+        "registry": {
+          "value": "yes",
+          "note": "发布多种软件包/容器；npm 为 Pro。"
+        },
+        "build_assets": {
+          "value": "yes",
+          "note": "OSS 构建、归档、校验和等；原生安装包等需 Pro。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "snapshot 本地测试构建不发布，依赖仍可能联网。"
+        }
+      },
+      "sources": [
+        "https://goreleaser.com/pro/",
+        "https://goreleaser.com/getting-started/intro/",
+        "https://goreleaser.com/getting-started/install/",
+        "https://goreleaser.com/resources/eula/",
+        "https://github.com/goreleaser/goreleaser/blob/v2.20.7/LICENSE.md",
+        "https://github.com/goreleaser/goreleaser/releases/tag/v2.20.7",
+        "https://goreleaser.com/customization/publish/snapshots/",
+        "https://goreleaser.com/customization/telemetry/"
+      ],
+      "github_stars": 16224,
+      "latest_release": "v2.20.7",
+      "latest_release_date": "2026-12-23 01:22",
+      "latest_release_date_note": "GitHub 发行时间转换为北京时间。",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "release-it",
+      "name": "release-it",
+      "official_url": "https://github.com/release-it/release-it",
+      "github_url": "https://github.com/release-it/release-it",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "交互式或 CI 发布 CLI，支持版本、Git 及包发布和可配置 hooks。",
+      "price_summary": "开源 CLI 免费；CI、注册表和基础设施费用另计。",
+      "free_tier_limits": "MIT 免费。默认不依赖提交消息约定；Conventional Changelog 等额外插件可加入。dry-run 仍执行标为只读的命令，未审查的自定义 hooks 或插件不能假定无副作用；npm 交互式登录可能要求设备批准，CI 与 dry-run 不自动登录。实际发布依赖配置及最小权限。",
+      "prices": [
+        {
+          "plan": "Open source",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "semver": {
+          "value": "yes",
+          "note": "交互选择版本或配置自动版本规则。"
+        },
+        "changelog": {
+          "value": "yes",
+          "note": "Git 日志，支持额外变更日志插件。"
+        },
+        "release_pr": {
+          "value": "partial",
+          "note": "交互确认与 CI 规则，不是默认独立发布 PR。"
+        },
+        "monorepo": {
+          "value": "partial",
+          "note": "多包使用额外插件/配置，非完整默认行为。"
+        },
+        "git_release": {
+          "value": "yes",
+          "note": "Git commit、tag、push 与 GitHub/GitLab 发行版。"
+        },
+        "registry": {
+          "value": "yes",
+          "note": "npm 发布；可用 hooks 接入其他目标。"
+        },
+        "build_assets": {
+          "value": "partial",
+          "note": "可执行构建 hooks，非专用跨平台构建器。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "dry-run 显示操作，仍运行只读命令。"
+        }
+      },
+      "sources": [
+        "https://github.com/release-it/release-it/blob/21.3.0/README.md",
+        "https://github.com/release-it/release-it/blob/21.3.0/LICENSE",
+        "https://github.com/release-it/release-it/blob/main/docs/dry-runs.md",
+        "https://github.com/release-it/release-it/blob/main/docs/plugins.md",
+        "https://github.com/release-it/release-it/blob/main/docs/npm.md",
+        "https://github.com/release-it/release-it/blob/main/docs/github-releases.md",
+        "https://github.com/release-it/release-it/releases/tag/21.3.0",
+        "https://github.com/release-it/release-it/blob/main/docs/recipes/monorepo.md"
+      ],
+      "github_stars": 9091,
+      "latest_release": "21.3.0",
+      "latest_release_date": "2026-12-16 17:58",
+      "latest_release_date_note": "GitHub 发行时间转换为北京时间。",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "git-cliff",
+      "name": "git-cliff",
+      "official_url": "https://git-cliff.org/",
+      "github_url": "https://github.com/orhun/git-cliff",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT OR Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "Rust 变更日志生成器，支持 Git 历史、模板与版本计算。",
+      "price_summary": "开源 CLI 免费；CI、注册表和基础设施费用另计。",
+      "free_tier_limits": "MIT 或 Apache-2.0 双许可任选，CLI 免费。可根据提交计算下一版本、输出日志和 JSON 上下文；不是完整发布器，不会自动执行包发布或推送标签。多仓库和目录范围用于日志生成，不等于更新包间依赖。可选远程 GitHub 等元数据查询可能访问网络，需要按配置限制令牌权限。",
+      "prices": [
+        {
+          "plan": "Open source",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "semver": {
+          "value": "yes",
+          "note": "计算下一 SemVer 并输出更新版本。"
+        },
+        "changelog": {
+          "value": "yes",
+          "note": "自定义 Tera 模板、提交解析与 JSON 上下文。"
+        },
+        "release_pr": {
+          "value": "no",
+          "note": "不自动创建发布 PR。"
+        },
+        "monorepo": {
+          "value": "partial",
+          "note": "按目录筛选日志，非包间依赖版本管理。"
+        },
+        "git_release": {
+          "value": "partial",
+          "note": "读取已有标签、可模拟待发布版本，不执行推送。"
+        },
+        "registry": {
+          "value": "no",
+          "note": "不直接发布任何注册表。"
+        },
+        "build_assets": {
+          "value": "no",
+          "note": "不负责构建或打包应用。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "输出待发布日志或 bumped-version，无需实际发布。"
+        }
+      },
+      "sources": [
+        "https://git-cliff.org/docs/",
+        "https://git-cliff.org/docs/usage/bump-version/",
+        "https://git-cliff.org/docs/integration/github/",
+        "https://git-cliff.org/docs/configuration/changelog/",
+        "https://github.com/orhun/git-cliff/blob/v2.14.2/README.md",
+        "https://github.com/orhun/git-cliff/blob/v2.14.2/LICENSE-MIT",
+        "https://github.com/orhun/git-cliff/blob/v2.14.2/LICENSE-APACHE",
+        "https://github.com/orhun/git-cliff/releases/tag/v2.14.2"
+      ],
+      "github_stars": 12526,
+      "latest_release": "v2.14.2",
+      "latest_release_date": "2026-09-19 05:22",
+      "latest_release_date_note": "GitHub 发行时间转换为北京时间。",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    }
+  ]
+}

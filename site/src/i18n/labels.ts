@@ -106,6 +106,7 @@ export const categoryNames: Record<string, { zh: string; en: string }> = {
   "time-tracking-tools": { zh: "时间追踪与工时统计", en: "Time tracking and timesheets" },
   "mind-mapping-tools": { zh: "思维导图", en: "Mind mapping tools" },
   "github-actions-workflow-tools": { zh: "GitHub Actions 开发与检查", en: "GitHub Actions workflow development and checks" },
+  "release-management-tools": { zh: "版本发布与变更日志工具", en: "Release management and changelog tools" },
   "dependency-update-automation": { zh: "依赖版本更新自动化", en: "Dependency update automation" },
   "git-hook-managers": { zh: "Git 钩子与提交检查", en: "Git hook managers and commit checks" },
   "cli-task-runners": { zh: "项目命令与任务编排 CLI", en: "Project command and task runner CLIs" },
@@ -251,6 +252,14 @@ export const groupNames: Record<string, { zh: string; en: string }> = {
 
 /** Feature column labels keyed by "slug:key". */
 export const featureColumns: Record<string, { zh: string; en: string }> = {
+  "release-management-tools:semver": { zh: "版本计算与升级", en: "Version calculation and bumping" },
+  "release-management-tools:changelog": { zh: "变更日志", en: "Changelog" },
+  "release-management-tools:release_pr": { zh: "审核式发布 PR", en: "Reviewable release PR" },
+  "release-management-tools:monorepo": { zh: "多包仓库版本管理", en: "Monorepo version management" },
+  "release-management-tools:git_release": { zh: "Git 标签及发行版", en: "Git tags and releases" },
+  "release-management-tools:registry": { zh: "注册表发布", en: "Registry publishing" },
+  "release-management-tools:build_assets": { zh: "构建与打包制品", en: "Build and package assets" },
+  "release-management-tools:preview": { zh: "预览与试运行", en: "Preview and dry run" },
   "web-accessibility-testing:automated": { zh: "自动规则检测", en: "Automated rules" },
   "web-accessibility-testing:manual_assist": { zh: "辅助人工检查", en: "Assisted manual checks" },
   "web-accessibility-testing:browser_ui": { zh: "浏览器内可视化", en: "In-browser visualization" },
