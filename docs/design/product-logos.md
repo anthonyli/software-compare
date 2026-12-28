@@ -894,3 +894,8 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 ## 2026-12-29 Kit 电子报官方产品标志（#1884）
 
 - [kit-newsletter](https://media.kit.com/images/logos/kit-logo-soft-black.svg)：Kit [官方品牌资产](https://kit.com/brand) 明确提供供评价文章及谈论品牌的现行 Soft black Logo，并提供 SVG、PNG、JPG 版本。保留完整原始矢量画布比例、原始颜色，无裁切、无重绘，透明留边以 192×192 无损 WebP 本地呈现，白底仅用于事实性独立产品辨识，不暗示关联或认可，不主张商标或通用再许可。原稿 SHA-256 `5af1b83a71fbcb67bbd0b25cb16e809429f12476afb6e04bb3a8e491884df0ac`，展示 SHA-256 `9c0f08fab16cd8d049a0a300f7812bc0f3ecda37bc5c398fe9bd16020975ef10`。Buttondown 官方案例提供原始 SVG，但修改需先询问；现有资产系统只支持 PNG/WebP，且无单独允许转码的证据，暂保留默认。Substack 品牌指南明确不授予商标许可，MailerLite 要求在使用处声明非关联且有额外使用条款，beehiiv 与 listmonk 的精确产品标志许可未核实，暂用默认站标。
+
+
+## 2026-12-29 MainType 官方应用标志（#1886）
+
+- [maintype](https://www.high-logic.com/images/global/presskit/maintype-icon-windows-512.png)：High-Logic [官方 Press Kit](https://www.high-logic.com/company/press-kit)（2026-12-18 更新）明确允许编辑报道、评论、教程和产品列表使用资源。MainType Windows 独立产品图标，非公司 Logo 或宣传图，512 × 512 PNG 38100 字节，直接原图，不裁切、不变色、不转换；白底等比展示，图形与公司 Logo 的尺寸规则区分，不暗示关系或背书。原稿及展示 SHA-256 `640d90e9689759356b3152249409b7629a736ff5305be54004733cca5b62e691`。Typeface Press Kit 有评论使用图标但 Dropbox 无法核实精确文件；其余产品精确资产许可未核实，保留默认站标。
