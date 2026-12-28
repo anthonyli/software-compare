@@ -134,6 +134,7 @@ export const categoryNames: Record<string, { zh: string; en: string }> = {
   "error-tracking": { zh: "应用错误监控与崩溃追踪", en: "Application error tracking and crash monitoring" },
   "log-management": { zh: "集中式日志管理与检索", en: "Centralized log management and search" },
   "uptime-monitoring": { zh: "站点可用性监控与状态页", en: "Uptime monitoring and status pages" },
+  "website-change-monitoring": { zh: "网页内容变更监测工具", en: "Website change monitoring" },
   "feature-flag-platforms": { zh: "功能开关与灰度发布", en: "Feature flags and progressive delivery" },
   "package-artifact-repositories": { zh: "软件包与二进制制品仓库", en: "Package and binary artifact repositories" },
   "documentation-site-generators": { zh: "开发文档与静态文档站点", en: "Developer documentation site generators" },
@@ -252,6 +253,15 @@ export const groupNames: Record<string, { zh: string; en: string }> = {
 
 /** Feature column labels keyed by "slug:key". */
 export const featureColumns: Record<string, { zh: string; en: string }> = {
+  "website-change-monitoring:text_diff": { zh: "文本与元素差异", en: "Text and element differences" },
+  "website-change-monitoring:visual_diff": { zh: "截图视觉差异", en: "Visual screenshot differences" },
+  "website-change-monitoring:javascript": { zh: "JavaScript 页面", en: "JavaScript pages" },
+  "website-change-monitoring:local_checks": { zh: "本机检查", en: "Local checks" },
+  "website-change-monitoring:self_host": { zh: "自托管服务", en: "Self-hosted service" },
+  "website-change-monitoring:cloud_checks": { zh: "托管云监控", en: "Hosted cloud checks" },
+  "website-change-monitoring:alerts": { zh: "通知与条件", en: "Conditional alerts" },
+  "website-change-monitoring:history": { zh: "变更历史", en: "Change history" },
+  "website-change-monitoring:api": { zh: "API / 自动化接口", en: "API / automation" },
   "release-management-tools:semver": { zh: "版本计算与升级", en: "Version calculation and bumping" },
   "release-management-tools:changelog": { zh: "变更日志", en: "Changelog" },
   "release-management-tools:release_pr": { zh: "审核式发布 PR", en: "Reviewable release PR" },
