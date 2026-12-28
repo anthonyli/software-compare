@@ -884,3 +884,8 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 ## 2026-12-28 第十批：官方品牌标识（#1864）
 
 - [xdm](https://raw.githubusercontent.com/subhra74/xdm/15253218db74c99d2b7f13b8b73be8065ad39380/xdm-app/src/main/resources/images/xdm-logo-128.png)：官方桌面客户端 128×128 PNG，与[官网页头 Logo](https://xtremedownloadmanager.com/assets/img/logo/xdm-logo-128.png)逐字节相同，不是 favicon。官方项目[商标政策](https://github.com/subhra74/xdm/blob/15253218db74c99d2b7f13b8b73be8065ad39380/xdm-android/TRADEMARK.md)允许明确非官方的社区材料使用名称及标志；本开源社区软件目录仅用于事实性辨识官方 XDM，不用作本站品牌或广告，不暗示关联、赞助、背书，不改变原稿、不主张商标或艺术品重新许可。直接使用原 PNG（未裁切、未改色、未转换），原稿及展示 SHA-256 `d220db01ef3673c8d75576da50555b277a9d509f954007eee828f897889f4131`。
+
+
+## 2026-12-28 第十一批：官方品牌标识（#1866）
+
+- [mozilla-vpn](https://raw.githubusercontent.com/mozilla-mobile/mozilla-vpn-client/ce3e26b198556631a36bc97f063185d4df138ce8/macos/app/Images.xcassets/AppIcon.appiconset/128.png)：官方 macOS 应用 128×128 PNG，[稳定版 v2.41.0](https://raw.githubusercontent.com/mozilla-mobile/mozilla-vpn-client/v2.41.0/macos/app/Images.xcassets/AppIcon.appiconset/128.png)逐字节一致。按[官方商标政策](https://www.mozilla.org/en-US/foundation/trademarks/policy/)仅作准确的官方产品识别；原始 PNG 保留透明区，不改色、不裁切、不转码。最小图形约 20px，四周约 5px 隔离区。源文件按照[上游许可](https://github.com/mozilla-mobile/mozilla-vpn-client/blob/ce3e26b198556631a36bc97f063185d4df138ce8/LICENSE.md)提供原稿与 MPL 2.0 许可记录，商标权另行适用，不暗示关联/背书。原图及展示 SHA-256 `4c22b23eb4f247776f753c6ca72127ec6d4810e2dc42b82946fc949ba3edf19a`。

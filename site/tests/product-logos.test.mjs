@@ -326,3 +326,14 @@ test('2026-12-28 tenth batch verifies original official XDM icon and notice', ()
   const notice = readFileSync(new URL('site/public/licenses/product-logos/' + id + '.txt', root), 'utf8');
   assert.ok(notice.includes(source) && notice.includes(digest) && notice.includes('community material'));
 });
+
+test('2026-12-28 eleventh batch verifies original official Mozilla VPN icon and notice', () => {
+  const id = 'mozilla-vpn';
+  const source = 'https://raw.githubusercontent.com/mozilla-mobile/mozilla-vpn-client/ce3e26b198556631a36bc97f063185d4df138ce8/macos/app/Images.xcassets/AppIcon.appiconset/128.png';
+  const digest = '4c22b23eb4f247776f753c6ca72127ec6d4810e2dc42b82946fc949ba3edf19a';
+  assert.equal(sources[id], source);
+  assert.equal(extensionOf(id), 'png');
+  assert.equal(createHash('sha256').update(readFileSync(new URL(id + '.png', assetDir))).digest('hex'), digest);
+  const notice = readFileSync(new URL('site/public/licenses/product-logos/' + id + '.txt', root), 'utf8');
+  assert.ok(notice.includes(source) && notice.includes(digest) && notice.includes('MPL 2.0'));
+});
