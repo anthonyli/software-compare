@@ -1,0 +1,524 @@
+{
+  "category_slug": "duplicate-file-finders",
+  "category_name_zh": "重复文件查找与整理",
+  "collected_at": "2026-12-29",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "本类比较重复文件查找和人工复核，不是系统垃圾清理或备份软件。文件名、大小、完整哈希、逐字节一致与相似照片或音频是不同判定；相似不等于重复，可读不等于可安全删除。建议先只扫描指定目录、保留备份、逐组确认，优先可恢复移动。硬链接共享同一数据，删除或修改一处可能影响其他路径；网盘删除可能同步到云端，照片库应使用受支持的管理方式。",
+  "features": [
+    {
+      "key": "content",
+      "label": "内容重复匹配"
+    },
+    {
+      "key": "similar_image",
+      "label": "相似图片"
+    },
+    {
+      "key": "similar_audio",
+      "label": "相似音频"
+    },
+    {
+      "key": "review",
+      "label": "扫描结果复核"
+    },
+    {
+      "key": "exclude",
+      "label": "范围与排除"
+    },
+    {
+      "key": "recoverable",
+      "label": "可恢复移动或回收站"
+    },
+    {
+      "key": "hardlink",
+      "label": "替换为硬链接"
+    },
+    {
+      "key": "export",
+      "label": "结果导出"
+    },
+    {
+      "key": "cli",
+      "label": "CLI 或命令行"
+    }
+  ],
+  "products": [
+    {
+      "id": "czkawka",
+      "name": "Czkawka",
+      "official_url": "https://github.com/qarmin/czkawka",
+      "github_url": "https://github.com/qarmin/czkawka",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "核心、CLI 与旧 GTK GUI 的包声明为 MIT；稳定版 Krokiet 为 GPL-3.0-only",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "跨平台重复文件查找，含相似媒体与空文件夹分析；新版 Krokiet 是同一项目的图形前端。",
+      "price_summary": "完全免费开源；稳定版各前端许可有区别。",
+      "free_tier_limits": "正式版 12.0.2 的 Krokiet 包声明 GPL-3.0-only，当前 master 包声明 MIT，未发布开发分支不能代替正式二进制许可。核心、CLI 与旧 GTK GUI 为 MIT；素材另有 CC-BY 4.0。旧 GTK 的最后发布系列为 12.0，新版采用 Krokiet；Mac 预构建 Krokiet 仅 Apple Silicon，Intel 可核对 Homebrew 或自编译。相似视频需要 FFmpeg。完整哈希匹配不是逐字节复核，相似结果需人工判断；未实测后台联网行为。",
+      "prices": [
+        {
+          "plan": "All features",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "content": {
+          "value": "yes",
+          "note": "可按文件名、大小、完整哈希；哈希非逐字节比对。"
+        },
+        "similar_image": {
+          "value": "yes",
+          "note": "可按视觉相似度匹配。"
+        },
+        "similar_audio": {
+          "value": "yes",
+          "note": "音乐相似和标签匹配依模式。"
+        },
+        "review": {
+          "value": "yes",
+          "note": "GUI 展示分组和选择项。"
+        },
+        "exclude": {
+          "value": "yes",
+          "note": "包含、排除与参考文件夹。"
+        },
+        "recoverable": {
+          "value": "yes",
+          "note": "可移至选定目录；回收站能力依前端和设置。"
+        },
+        "hardlink": {
+          "value": "unknown",
+          "note": "各版本及前端的硬链接替换能力需核对。"
+        },
+        "export": {
+          "value": "yes",
+          "note": "支持文本及 JSON 结果。"
+        },
+        "cli": {
+          "value": "yes",
+          "note": "独立 CLI。"
+        }
+      },
+      "sources": [
+        "https://github.com/qarmin/czkawka",
+        "https://github.com/qarmin/czkawka/releases/tag/12.0.2",
+        "https://github.com/qarmin/czkawka/blob/12.0.2/krokiet/Cargo.toml",
+        "https://github.com/qarmin/czkawka/blob/master/krokiet/Cargo.toml",
+        "https://github.com/qarmin/czkawka/blob/12.0.2/czkawka_core/Cargo.toml",
+        "https://github.com/qarmin/czkawka/blob/master/instructions/INSTRUCTION_KROKIET.md",
+        "https://github.com/qarmin/czkawka/blob/master/instructions/FAQ.md",
+        "https://github.com/qarmin/czkawka/blob/master/krokiet/README.md"
+      ],
+      "github_stars": 36781,
+      "latest_release": "12.0.2",
+      "latest_release_date": "2026-09-10 03:48",
+      "latest_release_date_note": "GitHub 正式 Release，北京时间。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "dupeguru",
+      "name": "dupeGuru",
+      "official_url": "https://dupeguru.voltaicideas.net",
+      "github_url": "https://github.com/arsenetar/dupeguru",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "GPL-3.0",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "三种扫描模式：普通文件、音乐和图片；参考目录帮助保护原始文件。",
+      "price_summary": "无官方付费墙。",
+      "free_tier_limits": "免费开源。正式版 4.3.1 于 2022 年发布，修复内容扫描错误；仍有代码提交，但新提交不等同新稳定版。参考目录限制删除，分组保留成员并不能保证选中的文件适合删除；图片和音乐相似匹配需人工确认。",
+      "prices": [
+        {
+          "plan": "All features",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "content": {
+          "value": "yes",
+          "note": "普通内容扫描匹配相同内容。"
+        },
+        "similar_image": {
+          "value": "yes",
+          "note": "Picture 模式支持相似图片。"
+        },
+        "similar_audio": {
+          "value": "partial",
+          "note": "Music 可用标签、文件名和内容扫描，非通用音频指纹保证。"
+        },
+        "review": {
+          "value": "yes",
+          "note": "结果分组、参考项与过滤。"
+        },
+        "exclude": {
+          "value": "yes",
+          "note": "参考目录与排除项。"
+        },
+        "recoverable": {
+          "value": "yes",
+          "note": "支持回收站和移动，权限与平台可能限制。"
+        },
+        "hardlink": {
+          "value": "yes",
+          "note": "支持链接替换，需核对平台限制。"
+        },
+        "export": {
+          "value": "yes",
+          "note": "结果保存和导出。"
+        },
+        "cli": {
+          "value": "unknown",
+          "note": "核心为桌面 GUI，独立受支持 CLI 未核实。"
+        }
+      },
+      "sources": [
+        "https://github.com/arsenetar/dupeguru",
+        "https://github.com/arsenetar/dupeguru/releases/tag/4.3.1",
+        "https://github.com/arsenetar/dupeguru/blob/master/help/en/results.rst",
+        "https://github.com/arsenetar/dupeguru/blob/master/help/en/scan.rst",
+        "https://github.com/arsenetar/dupeguru/blob/master/help/en/faq.rst",
+        "https://github.com/arsenetar/dupeguru/blob/master/help/en/preferences.rst",
+        "https://github.com/arsenetar/dupeguru/blob/master/LICENSE"
+      ],
+      "github_stars": 8045,
+      "latest_release": "4.3.1",
+      "latest_release_date": "2022-07-09 08:31",
+      "latest_release_date_note": "正式 Release 较旧，仓库仍有提交。",
+      "maintenance_status": "停滞"
+    },
+    {
+      "id": "fdupes",
+      "name": "fdupes",
+      "official_url": "https://github.com/adrianlopezroche/fdupes",
+      "github_url": "https://github.com/adrianlopezroche/fdupes",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "license": "MIT",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "面向终端的重复文件查找，默认列出匹配组而不是自动删除。",
+      "price_summary": "完全免费开源。",
+      "free_tier_limits": "默认匹配包含逐字节确认，快速汇总可跳过该确认。支持递归、排除规则及缓存；默认不把同一 inode 的硬链接当重复。删除模式可永久删除文件，官方特别警告重复传入同一目录或跟随符号链接会导致数据丢失。先只查看结果，不使用自动删除；没有核实原生 Windows 官方二进制。",
+      "prices": [
+        {
+          "plan": "All features",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "content": {
+          "value": "yes",
+          "note": "正常匹配逐字节确认，快速汇总除外。"
+        },
+        "similar_image": {
+          "value": "no",
+          "note": "面向相同内容，不是图片相似工具。"
+        },
+        "similar_audio": {
+          "value": "no",
+          "note": "不是音频相似工具。"
+        },
+        "review": {
+          "value": "yes",
+          "note": "终端输出分组，删除有交互模式。"
+        },
+        "exclude": {
+          "value": "yes",
+          "note": "指定目录及排除规则。"
+        },
+        "recoverable": {
+          "value": "no",
+          "note": "官方删除模式非系统回收站。"
+        },
+        "hardlink": {
+          "value": "no",
+          "note": "硬链接参数控制匹配，并非替换链接。"
+        },
+        "export": {
+          "value": "partial",
+          "note": "终端文本和删除选择日志。"
+        },
+        "cli": {
+          "value": "yes",
+          "note": "原生命令行。"
+        }
+      },
+      "sources": [
+        "https://github.com/adrianlopezroche/fdupes",
+        "https://github.com/adrianlopezroche/fdupes/releases/tag/v2.5.2",
+        "https://github.com/adrianlopezroche/fdupes/blob/v2.5.2/README.md",
+        "https://github.com/adrianlopezroche/fdupes/blob/master/LICENSE",
+        "https://formulae.brew.sh/formula/fdupes"
+      ],
+      "github_stars": 3052,
+      "latest_release": "v2.5.2",
+      "latest_release_date": "2026-12-12 06:30",
+      "latest_release_date_note": "GitHub 正式 Release，北京时间。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "alldup",
+      "name": "AllDup",
+      "official_url": "https://alldup.de/en/alldup/description.php",
+      "github_url": null,
+      "platforms": [
+        "Windows"
+      ],
+      "license": "Proprietary freeware",
+      "open_source": false,
+      "pricing_model": "完全免费",
+      "summary": "Windows 文件内容、属性、相似图片和音乐查找，含预览和报告。",
+      "price_summary": "个人与企业均可免费使用。",
+      "free_tier_limits": "官网明确个人及企业可免费使用，安装包与绿色便携版均可用。内容扫描可选逐字节或校验和，也支持相似度匹配及映射网络路径。可移动到备份目录或回收站、永久删除或替换硬链接；仅在文件系统和权限支持的条件下使用链接，不将备份目录当无用副本。官网称安装文件无广告软件；未做独立安全或联网审计。",
+      "prices": [
+        {
+          "plan": "All features",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "content": {
+          "value": "yes",
+          "note": "逐字节或校验和可选。"
+        },
+        "similar_image": {
+          "value": "yes",
+          "note": "相似图片模式。"
+        },
+        "similar_audio": {
+          "value": "yes",
+          "note": "相似音乐模式。"
+        },
+        "review": {
+          "value": "yes",
+          "note": "内置查看及结果列表。"
+        },
+        "exclude": {
+          "value": "yes",
+          "note": "多个目录、筛选与目录保护。"
+        },
+        "recoverable": {
+          "value": "yes",
+          "note": "回收站或备份目录。"
+        },
+        "hardlink": {
+          "value": "yes",
+          "note": "文件系统支持时可替换硬链接。"
+        },
+        "export": {
+          "value": "yes",
+          "note": "文本、CSV 等报告。"
+        },
+        "cli": {
+          "value": "yes",
+          "note": "支持命令行参数。"
+        }
+      },
+      "sources": [
+        "https://alldup.de/en/alldup/description.php",
+        "https://alldup.de/en/alldup/download.php",
+        "https://alldup.de/en/alldup/version-history.php",
+        "https://alldup.de/en/alldup/documentation/search-methods/file-content.php",
+        "https://alldup.de/en/alldup/documentation/search-result/file-manager.php",
+        "https://alldup.de/en/alldup/documentation/command-line.php"
+      ],
+      "github_stars": null,
+      "latest_release": "4.5.72",
+      "latest_release_date": "2025-12-17",
+      "latest_release_date_note": "官方下载页日期，未给出时刻。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "gemini-2",
+      "name": "Gemini 2 (MacPaw)",
+      "official_url": "https://macpaw.com/gemini",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "license": "Proprietary",
+      "open_source": false,
+      "pricing_model": "免费增值",
+      "summary": "Mac 重复及相似文件查找，包含照片、音乐库与选择规则，不是 Google Gemini。",
+      "price_summary": "官网试用最多清理 500 MB；美国 Mac App Store 年付 $19.99。",
+      "free_tier_limits": "官网试用不限扫描数量与次数，但清理上限 500 MB，不是每月额度。Mac App Store 免费版仅能在 Finder 手动删除，Smart Cleanup 等需付费；美国区 Yearly Access $19.99/年。官网另有月付、年付与买断，不同币种及设备数，价格以当地报价为准。Mac App Store 要求 macOS 10.13+。可在偏好设置启用硬链接替换；硬链接不是独立备份。同步盘、照片库应确认实际访问和删除传播；商店列明数据收集类别，未做独立隐私审计。",
+      "prices": [
+        {
+          "plan": "Direct trial",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "最多清理 500 MB。"
+        },
+        {
+          "plan": "US Mac App Store Yearly Access",
+          "price": "19.99",
+          "currency": "USD",
+          "period": "year"
+        }
+      ],
+      "features": {
+        "content": {
+          "value": "yes",
+          "note": "检测相同文件与相同目录。"
+        },
+        "similar_image": {
+          "value": "yes",
+          "note": "支持相似照片。"
+        },
+        "similar_audio": {
+          "value": "yes",
+          "note": "相似音乐可跨编码与比特率。"
+        },
+        "review": {
+          "value": "yes",
+          "note": "扫描结果及差异预览。"
+        },
+        "exclude": {
+          "value": "yes",
+          "note": "可选目录和排除项。"
+        },
+        "recoverable": {
+          "value": "paid",
+          "note": "软件内移动与 Smart Cleanup 需按渠道付费。"
+        },
+        "hardlink": {
+          "value": "paid",
+          "note": "可启用硬链接替换，需付费清理权限。"
+        },
+        "export": {
+          "value": "unknown",
+          "note": "通用报告导出未核实。"
+        },
+        "cli": {
+          "value": "no",
+          "note": "定位桌面图形应用。"
+        }
+      },
+      "sources": [
+        "https://macpaw.com/gemini",
+        "https://macpaw.com/support/gemini/faq",
+        "https://macpaw.com/support/gemini/knowledgebase/start-scanning-for-duplicates",
+        "https://macpaw.com/store/gemini",
+        "https://apps.apple.com/us/app/gemini-2-the-duplicate-finder/id1090488118?mt=12"
+      ],
+      "github_stars": null,
+      "latest_release": "2.10.2",
+      "latest_release_date": "2026-09-07",
+      "latest_release_date_note": "美国 Mac App Store 版本记录。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "nektony-duplicate-file-finder",
+      "name": "Duplicate File Finder (Nektony)",
+      "official_url": "https://nektony.com/duplicate-finder-free",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "license": "Proprietary",
+      "open_source": false,
+      "pricing_model": "免费增值",
+      "summary": "Mac 重复文件查找，免费 App Store 版可人工删除，Pro 增加文件夹合并与批量选取。",
+      "price_summary": "App Store 基础免费；美国区 Pro $7.99/月、$14.99/年、一次性促销 $25.99。",
+      "free_tier_limits": "美国 Mac App Store 免费版可查找、预览、人工删除重复及相似文件，不限时；Pro 增加 Smart Select、删除整组重复文件夹、相似目录清理、合并、历史恢复及批量移动。美国区 $7.99/月、$14.99/年，活动期间一次性 $25.99（截至 1 月 4 日活动），非固定原价。官网版本提供 2 天全功能试用，不能混同商店长期基础免费。macOS 12+；官方文档说明官网版本可选择匿名 Analytics，权限按需开启。云盘仅对可读数据扫描，不能假定在线占位等于本地文件。",
+      "prices": [
+        {
+          "plan": "Mac App Store Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "US Pro monthly",
+          "price": "7.99",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "US Pro annual",
+          "price": "14.99",
+          "currency": "USD",
+          "period": "year"
+        },
+        {
+          "plan": "US Pro one-time promotion",
+          "price": "25.99",
+          "currency": "USD",
+          "period": "once",
+          "note": "活动到 2027-01-04，实际结算以商店为准。"
+        }
+      ],
+      "features": {
+        "content": {
+          "value": "yes",
+          "note": "官网说明实际内容比较。"
+        },
+        "similar_image": {
+          "value": "yes",
+          "note": "相似照片预览及筛选。"
+        },
+        "similar_audio": {
+          "value": "yes",
+          "note": "相似音频查找。"
+        },
+        "review": {
+          "value": "yes",
+          "note": "分组、Quick Look 及详情。"
+        },
+        "exclude": {
+          "value": "yes",
+          "note": "指定目录、跳过清单及最小文件大小。"
+        },
+        "recoverable": {
+          "value": "yes",
+          "note": "回收站、删除确认；指定目录移动和恢复历史为 Pro。"
+        },
+        "hardlink": {
+          "value": "unknown",
+          "note": "未确认硬链接替换。"
+        },
+        "export": {
+          "value": "yes",
+          "note": "8.5 起支持 CSV 报告，渠道权限需核实。"
+        },
+        "cli": {
+          "value": "no",
+          "note": "定位桌面图形应用。"
+        }
+      },
+      "sources": [
+        "https://nektony.com/duplicate-finder-free",
+        "https://nektony.com/duplicate-finder-free/benefits-of-pro-mode",
+        "https://nektony.com/duplicate-finder-free/buy",
+        "https://nektony.com/duplicate-finder-free/download",
+        "https://nektony.com/help/duplicate-file-finder/faq",
+        "https://nektony.com/help/duplicate-file-finder/duplicate-file-finder-user-guide.pdf",
+        "https://apps.apple.com/us/app/duplicate-file-finder-remover/id1032755628?mt=12"
+      ],
+      "github_stars": null,
+      "latest_release": "9.2.6",
+      "latest_release_date": "2026-12-18",
+      "latest_release_date_note": "美国 Mac App Store 版本记录；官网为 12 月发布。",
+      "maintenance_status": "活跃"
+    }
+  ]
+}
