@@ -1,0 +1,651 @@
+{
+  "category_slug": "system-voice-dictation",
+  "category_name_zh": "系统级 AI 语音输入与听写",
+  "collected_at": "2026-12-29",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较在其他应用输入框中说话并插入文字的工具，不是录音文件转录、会议总结或实时语音 Agent。本地识别不等于本地润色；选择云端识别、AI 后处理和应用上下文可能传输语音、文字、剪贴板或屏幕内容。初次下载模型、授权、跨设备同步另行核对；不同平台的免费额度和权限不一定相同。",
+  "features": [
+    {
+      "key": "system_input",
+      "label": "跨应用语音输入"
+    },
+    {
+      "key": "chinese",
+      "label": "中文听写"
+    },
+    {
+      "key": "offline",
+      "label": "本地离线识别"
+    },
+    {
+      "key": "ai_format",
+      "label": "AI 润色或编辑"
+    },
+    {
+      "key": "dictionary",
+      "label": "自定义词典/替换"
+    },
+    {
+      "key": "context",
+      "label": "应用上下文"
+    },
+    {
+      "key": "hotkey",
+      "label": "快捷键或浮窗"
+    },
+    {
+      "key": "realtime",
+      "label": "边说边显示"
+    },
+    {
+      "key": "history",
+      "label": "听写历史"
+    }
+  ],
+  "products": [
+    {
+      "id": "wispr-flow",
+      "name": "Wispr Flow",
+      "official_url": "https://wisprflow.ai/",
+      "github_url": null,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "iOS",
+        "iPadOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "summary": "跨应用云端语音输入，自动清理口语与格式。",
+      "price_summary": "免费周额度；Pro $15/月或 $144/年；Growth 年付每席 $216 或 $312。",
+      "free_tier_limits": "Mac/Windows 共享每周默认软上限 2,000 词、硬上限 5,000 词；iOS/Android 共享移动使用量，iOS 550/750、Android 1,000/1,500（软/硬），可能按账户变化，未核实 Linux 同款额度。软上限提醒或降速，硬上限阻止新听写；未用额度不结转。正式听写云端执行；离线备份仅保存待重试音频，不是本地识别。训练开关、云存储、应用上下文、本地历史和会议记录分别控制；反馈可能另传内容。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Pro",
+          "price": "15",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Pro annual",
+          "price": "144",
+          "currency": "USD",
+          "period": "year"
+        },
+        {
+          "plan": "Growth limited annual",
+          "price": "216",
+          "currency": "USD",
+          "period": "year",
+          "note": "每席起，年付。"
+        },
+        {
+          "plan": "Growth full annual",
+          "price": "312",
+          "currency": "USD",
+          "period": "year",
+          "note": "每席起，年付。"
+        }
+      ],
+      "features": {
+        "system_input": {
+          "value": "yes",
+          "note": "在兼容应用插入文字。"
+        },
+        "chinese": {
+          "value": "yes",
+          "note": "普通话、粤语；官方文档列出简体中文及繁体文字输出设置。"
+        },
+        "offline": {
+          "value": "no",
+          "note": "识别使用云端，离线备份不等于本地识别。"
+        },
+        "ai_format": {
+          "value": "yes",
+          "note": "自动标点、清理和格式化。"
+        },
+        "dictionary": {
+          "value": "yes",
+          "note": "个人词典与快捷片段。"
+        },
+        "context": {
+          "value": "yes",
+          "note": "应用上下文可在隐私设置关闭。"
+        },
+        "hotkey": {
+          "value": "yes",
+          "note": "快捷键或移动键盘，需相应系统权限。"
+        },
+        "realtime": {
+          "value": "unknown",
+          "note": "逐字实时预览的平台覆盖未核。"
+        },
+        "history": {
+          "value": "yes",
+          "note": "本地和云历史分别控制。"
+        }
+      },
+      "sources": [
+        "https://wisprflow.ai/",
+        "https://wisprflow.ai/pricing",
+        "https://wisprflow.ai/privacy",
+        "https://wisprflow.ai/enterprise-privacy",
+        "https://wisprflow.ai/dictation-blogs/dictation-blogs-linux-speech-to-text",
+        "https://docs.wisprflow.ai/articles/4760791189-free-tier-weekly-word-cap-and-bonus-words-remove-desktop-trial-experiment",
+        "https://docs.wisprflow.ai/articles/7453988911-set-up-the-flow-keyboard-on-iphone",
+        "https://docs.wisprflow.ai/articles/3191899797"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "未核实统一发行版本及日期。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false
+    },
+    {
+      "id": "superwhisper",
+      "name": "Superwhisper",
+      "official_url": "https://superwhisper.com/",
+      "github_url": null,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "iOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "summary": "可选择本地与云端识别、词典和 AI 模式的跨应用听写工具。",
+      "price_summary": "本地 Whisper 免费不限字数；Pro $8.49/月、$84.99/年或 $249.99 买断。",
+      "free_tier_limits": "免费版不限量本地 Whisper、词典与替换，最多两个不使用 AI 处理的模式；Pro 试用一次性 3,000 词，非每月补充。Pro 含其他本地与云模型、AI 模式、上下文、实时转录等。Linux 另有官方版本，云额度及功能以 Linux 客户端为准。根据服务条款，自家云模型处理内容不长期留存或训练；本地历史、第三方自带密钥和服务使用元数据另计。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Pro monthly",
+          "price": "8.49",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Pro annual",
+          "price": "84.99",
+          "currency": "USD",
+          "period": "year"
+        },
+        {
+          "plan": "Pro lifetime",
+          "price": "249.99",
+          "currency": "USD",
+          "period": "one-time"
+        }
+      ],
+      "features": {
+        "system_input": {
+          "value": "yes",
+          "note": "将听写结果插入当前应用。"
+        },
+        "chinese": {
+          "value": "yes",
+          "note": "本地多语言 Whisper 可识别中文。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "下载本地模型后可离线识别。"
+        },
+        "ai_format": {
+          "value": "paid",
+          "note": "Pro 的 AI 模式；可选本地模型与云模型。"
+        },
+        "dictionary": {
+          "value": "yes",
+          "note": "免费自定义词典、文本替换。"
+        },
+        "context": {
+          "value": "paid",
+          "note": "Pro 使用选中文本、剪贴板等上下文。"
+        },
+        "hotkey": {
+          "value": "yes",
+          "note": "系统快捷键及移动端按控件触发。"
+        },
+        "realtime": {
+          "value": "paid",
+          "note": "Pro 实时转录。"
+        },
+        "history": {
+          "value": "yes",
+          "note": "设备保留历史；同步单独配置。"
+        }
+      },
+      "sources": [
+        "https://superwhisper.com/",
+        "https://superwhisper.com/docs/billing/plans",
+        "https://superwhisper.com/docs/get-started/introduction",
+        "https://superwhisper.com/download",
+        "https://superwhisper.com/linux",
+        "https://superwhisper.com/blog/linux",
+        "https://superwhisper.com/privacy",
+        "https://superwhisper.com/terms",
+        "https://superwhisper.com/models"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "未核实统一发行版本及日期。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false
+    },
+    {
+      "id": "aqua-voice",
+      "name": "Aqua Voice",
+      "official_url": "https://aquavoice.com/",
+      "github_url": null,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "iOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "summary": "云端 Avalon 语音识别和文字编辑，支持跨应用输入及实时显示。",
+      "price_summary": "免费一次性 2,000 词；Pro $120/年；Max $228/年；Business $228/席/年。",
+      "free_tier_limits": "免费入门含首 2,000 词和首次 3 场会议，无需信用卡，不是每月续发。Pro 月付 $12/年付 $120，含每月 3 场会议；Max $24/月或 $228/年；Business 每席 $24/月或 $228/年，至少两席。Avalon 在云端运行，无离线识别。Privacy Mode 开启后不在服务端存储听写音频及文本（用户主动附加反馈除外）；会议转录/摘要、使用元数据和 Deep Context 屏幕权限分别处理。 个人词典和自定义指令需 Pro 及以上；实时模式需 Max 或 Business。兼容 iPadOS 26+ 设备可使用 iPhone 应用，仍须核实商店可用性及第三方键盘权限。",
+      "prices": [
+        {
+          "plan": "Free starter",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Pro monthly",
+          "price": "12",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Pro annual",
+          "price": "120",
+          "currency": "USD",
+          "period": "year"
+        },
+        {
+          "plan": "Max annual",
+          "price": "228",
+          "currency": "USD",
+          "period": "year"
+        },
+        {
+          "plan": "Business annual",
+          "price": "228",
+          "currency": "USD",
+          "period": "year",
+          "note": "每席，至少两席。"
+        }
+      ],
+      "features": {
+        "system_input": {
+          "value": "yes",
+          "note": "桌面在光标位置插入，移动端独立控件。"
+        },
+        "chinese": {
+          "value": "yes",
+          "note": "官方语言列表明确包含普通话和粤语。"
+        },
+        "offline": {
+          "value": "no",
+          "note": "官方明确无离线模式。"
+        },
+        "ai_format": {
+          "value": "yes",
+          "note": "清理、格式化与选择文本编辑；自定义指令受套餐限制。"
+        },
+        "dictionary": {
+          "value": "paid",
+          "note": "个人词典为 Pro 及以上；替换在桌面设置提供，免费权限未核实。"
+        },
+        "context": {
+          "value": "yes",
+          "note": "Deep Context 可选择使用屏幕内容。"
+        },
+        "hotkey": {
+          "value": "yes",
+          "note": "桌面激活键、iOS 键盘、Android 浮窗；iPad 兼容 iPhone 应用，非原生 iPad 版。"
+        },
+        "realtime": {
+          "value": "paid",
+          "note": "Realtime Mode 属 Max/Business；受语言及账户权限影响。"
+        },
+        "history": {
+          "value": "yes",
+          "note": "听写历史与会议记录是独立功能。"
+        }
+      },
+      "sources": [
+        "https://aquavoice.com/",
+        "https://aquavoice.com/pricing",
+        "https://aquavoice.com/download",
+        "https://aquavoice.com/mac",
+        "https://aquavoice.com/windows",
+        "https://aquavoice.com/info/faq",
+        "https://aquavoice.com/notetaker",
+        "https://aquavoice.com/guide/languages",
+        "https://aquavoice.com/guide/dictionary",
+        "https://aquavoice.com/guide/replacements",
+        "https://aquavoice.com/guide/getting-started-ipad"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "未核实统一发行版本及日期。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false
+    },
+    {
+      "id": "voiceink",
+      "name": "VoiceInk",
+      "official_url": "https://tryvoiceink.com/",
+      "github_url": "https://github.com/Beingpax/VoiceInk",
+      "platforms": [
+        "macOS",
+        "iOS",
+        "iPadOS"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "免费增值",
+      "summary": "原生 macOS 听写，支持本地模型、词典、应用模式和可选 AI 后处理。",
+      "price_summary": "Mac 源码可免费自建；签名版 $25 起一次性购买，含终身更新。",
+      "free_tier_limits": "Mac 本体 GPLv3，自行编译免费；官方签名版 7 天试用，Solo $25/1 台、Personal $39/2 台、Extended $49/3 台、Startup $169/10 台。iOS/iPadOS 是单独商店应用，不含在 Mac 许可证内，移动源码与价格未核实。本地模型留在设备；选择云语音或云 AI 后处理会向相应供应商传输，完全离线需关闭云处理或配置本地后处理。",
+      "prices": [
+        {
+          "plan": "Build from source",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Solo",
+          "price": "25",
+          "currency": "USD",
+          "period": "one-time"
+        },
+        {
+          "plan": "Personal",
+          "price": "39",
+          "currency": "USD",
+          "period": "one-time"
+        },
+        {
+          "plan": "Extended",
+          "price": "49",
+          "currency": "USD",
+          "period": "one-time"
+        },
+        {
+          "plan": "Startup",
+          "price": "169",
+          "currency": "USD",
+          "period": "one-time"
+        }
+      ],
+      "features": {
+        "system_input": {
+          "value": "yes",
+          "note": "Mac 在光标处插入文本。"
+        },
+        "chinese": {
+          "value": "yes",
+          "note": "选择多语言 Whisper 模型。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "本地模型，需先下载。"
+        },
+        "ai_format": {
+          "value": "yes",
+          "note": "可配置云端或本地 AI 增强。"
+        },
+        "dictionary": {
+          "value": "yes",
+          "note": "词典、替换、模式。"
+        },
+        "context": {
+          "value": "yes",
+          "note": "按应用设置模式与提示。"
+        },
+        "hotkey": {
+          "value": "yes",
+          "note": "按键触发。"
+        },
+        "realtime": {
+          "value": "unknown",
+          "note": "各平台逐字预览未核实。"
+        },
+        "history": {
+          "value": "yes",
+          "note": "本地听写历史。"
+        }
+      },
+      "sources": [
+        "https://tryvoiceink.com/",
+        "https://tryvoiceink.com/pricing",
+        "https://tryvoiceink.com/faq",
+        "https://github.com/Beingpax/VoiceInk",
+        "https://github.com/Beingpax/VoiceInk/releases/tag/v2.31",
+        "https://github.com/Beingpax/VoiceInk/blob/v2.31/LICENSE"
+      ],
+      "github_stars": 7468,
+      "latest_release": "2.31",
+      "latest_release_date": "2026-12-24 02:57",
+      "latest_release_date_note": "GitHub 正式版 UTC 发布时间转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false
+    },
+    {
+      "id": "handy",
+      "name": "Handy",
+      "official_url": "https://handy.computer/",
+      "github_url": "https://github.com/cjpais/Handy",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "轻量开源本地语音输入，按快捷键说话后粘贴。",
+      "price_summary": "MIT 本体免费；可选外部 AI 后处理费用另计。",
+      "free_tier_limits": "无账号、语音识别本地；需下载合适模型。默认可联网检查更新。可选 AI 后处理将识别结果和提示词发给配置供应商；关闭云后处理或采用本地兼容端点才是本地完整链路。模型许可证独立，在线服务费与密钥另计。",
+      "prices": [
+        {
+          "plan": "Open-source core",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "system_input": {
+          "value": "yes",
+          "note": "快捷键触发并粘贴到文本框。"
+        },
+        "chinese": {
+          "value": "yes",
+          "note": "选择支持中文的多语言 Whisper。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "本地模型识别。"
+        },
+        "ai_format": {
+          "value": "yes",
+          "note": "可配置本地或云端兼容 API 后处理。"
+        },
+        "dictionary": {
+          "value": "partial",
+          "note": "支持后处理提示词，完整跨平台词典能力未核。"
+        },
+        "context": {
+          "value": "unknown",
+          "note": "未核实选区或屏幕上下文提取。"
+        },
+        "hotkey": {
+          "value": "yes",
+          "note": "全局快捷键、按住说话。"
+        },
+        "realtime": {
+          "value": "unknown",
+          "note": "已核实松键后识别，流式展示未核。"
+        },
+        "history": {
+          "value": "yes",
+          "note": "本地录音与转录历史。"
+        }
+      },
+      "sources": [
+        "https://handy.computer/",
+        "https://handy.computer/privacy",
+        "https://handy.computer/docs/post-processing",
+        "https://github.com/cjpais/Handy",
+        "https://github.com/cjpais/Handy/releases/tag/v0.10.3",
+        "https://github.com/cjpais/Handy/blob/v0.10.3/LICENSE"
+      ],
+      "github_stars": 44174,
+      "latest_release": "0.10.3",
+      "latest_release_date": "2026-12-07 23:52",
+      "latest_release_date_note": "GitHub 正式版 UTC 发布时间转换北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false
+    },
+    {
+      "id": "typewhisper",
+      "name": "TypeWhisper",
+      "official_url": "https://www.typewhisper.com/",
+      "github_url": "https://github.com/TypeWhisper/typewhisper-mac",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "iOS",
+        "iPadOS",
+        "Android"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0-or-later",
+      "pricing_model": "免费增值",
+      "summary": "本地优先听写，支持不同语音引擎、工作流、词典、历史与可选云服务。",
+      "price_summary": "核心免费；Commercial Individual €5/月起，Team €19/月起，Enterprise €199/月起。",
+      "free_tier_limits": "Mac 和 Windows 公开源码 GPLv3 或更高版本，Mobile 商店版源码公开范围需分别确认。未修改 GPL 程序可免费用于内部商业工作；非 GPL 再分发、采购支持及 Premium 跨设备词典同步、学习修正、Ask History 等需要商业许可。Individual/Team/Enterprise 分别从 3/10/50 台设备起；前两档也有买断但金额未核实。模型、本地历史、可选云引擎、应用上下文和 Premium 云同步是不同的数据流。Linux 尚在开发，不作为成熟平台。",
+      "prices": [
+        {
+          "plan": "GPL core",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Commercial Individual from",
+          "price": "5",
+          "currency": "EUR",
+          "period": "month"
+        },
+        {
+          "plan": "Commercial Team from",
+          "price": "19",
+          "currency": "EUR",
+          "period": "month"
+        },
+        {
+          "plan": "Commercial Enterprise from",
+          "price": "199",
+          "currency": "EUR",
+          "period": "month"
+        }
+      ],
+      "features": {
+        "system_input": {
+          "value": "yes",
+          "note": "系统级听写及移动键盘。"
+        },
+        "chinese": {
+          "value": "yes",
+          "note": "多语言本地模型包括中文。"
+        },
+        "offline": {
+          "value": "yes",
+          "note": "下载模型后本地处理；可选在线后备。"
+        },
+        "ai_format": {
+          "value": "yes",
+          "note": "工作流、可选本地或云端模型。"
+        },
+        "dictionary": {
+          "value": "yes",
+          "note": "免费词典和片段；跨设备同步、学习修正需 Premium。"
+        },
+        "context": {
+          "value": "yes",
+          "note": "可选应用/文本框上下文，隐私页说明访问内容。"
+        },
+        "hotkey": {
+          "value": "yes",
+          "note": "全局快捷键、平台控件。"
+        },
+        "realtime": {
+          "value": "partial",
+          "note": "支持流式的引擎可显示边说边出的文字。"
+        },
+        "history": {
+          "value": "yes",
+          "note": "本地历史免费；Ask History 属 Premium。"
+        }
+      },
+      "sources": [
+        "https://www.typewhisper.com/",
+        "https://www.typewhisper.com/en/pricing/",
+        "https://www.typewhisper.com/en/privacy/",
+        "https://github.com/TypeWhisper/typewhisper-mac",
+        "https://github.com/TypeWhisper/typewhisper-win",
+        "https://github.com/TypeWhisper/typewhisper-mac/blob/main/LICENSE-COMMERCIAL.md",
+        "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/v1.9.0"
+      ],
+      "github_stars": 2010,
+      "latest_release": "1.9.0",
+      "latest_release_date": "2026-12-22 12:07",
+      "latest_release_date_note": "Mac 仓库正式版日期，非全平台统一日期。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false
+    }
+  ]
+}
