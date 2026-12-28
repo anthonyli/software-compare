@@ -304,3 +304,14 @@ test('2026-12-28 eighth batch verifies official local icons and notices', () => 
   const original = readFileSync(new URL('site/public/licenses/product-logos/salt-source.png', root));
   assert.equal(createHash('sha256').update(original).digest('hex'), '4d354dbc5eb2f18278e48ed59f91d8319a63dbe6a5731fcd9e8994aa834ef13d');
 });
+
+test('2026-12-28 ninth batch verifies official local YAMAP icon and notice', () => {
+  const id = 'yamap';
+  const source = 'https://image.yamap.co.jp/help/yamap_logodata.zip';
+  const digest = '0be3e4b1e296208b9bb9415e3822c7fdbb93ff43121cf7504593dcbfaf2cede9';
+  assert.equal(sources[id], source);
+  assert.equal(extensionOf(id), 'webp');
+  assert.equal(createHash('sha256').update(readFileSync(new URL(id + '.webp', assetDir))).digest('hex'), digest);
+  const notice = readFileSync(new URL('site/public/licenses/product-logos/' + id + '.txt', root), 'utf8');
+  assert.ok(notice.includes(source) && notice.includes(digest) && notice.includes('16px'));
+});

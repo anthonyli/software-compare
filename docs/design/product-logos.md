@@ -874,3 +874,8 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 - [salt](https://raw.githubusercontent.com/saltstack/salt-branding-guide/809395c025c7e961484e89692530c818904ac325/logos/SaltProject_Logomark_teal.png)：Salt Project 官方品牌指南明确允许引用项目时自由使用其 Logo，仅按原比例缩放；当前 Salt 3008.7 包仍引用同一品牌指南的横版 Logo。使用官方 Teal logomark 原始完整画布比例缩放，不重绘、不改色、不暗示背书。[品牌指南](https://github.com/saltstack/salt-branding-guide/blob/809395c025c7e961484e89692530c818904ac325/README.md)；[迁移记录](https://gitlab.com/saltstack/open/salt-branding-guide/-/blob/master/README.md)；原稿 SHA-256 `4d354dbc5eb2f18278e48ed59f91d8319a63dbe6a5731fcd9e8994aa834ef13d`，展示 SHA-256 `00d1cc88725618eadaa0100ca935b950cba95ebaf2e0ff20592d5504b387bdf9`。
 
 - [greptile](https://www.greptile.com/greptile-brand-mark.png)：官方品牌指南以媒体、合作伙伴和协作者为用途提供 2026 年现行产品图形及 Avatar PNG；官方品牌更新文章确认当前标志。使用完整绿色背景、黑色图形原图缩放，不重绘、不改色，仅用于独立事实性产品对比，不暗示背书。[品牌指南](https://www.greptile.com/design)；[品牌更新](https://www.greptile.com/blog/brand-refresh)；原稿 SHA-256 `cc27c930b12a7fee190a0697c95a2d602690d011a9b164b199d1679c899027ee`，展示 SHA-256 `d848be0212c9f2f8cd3aba03302f2f7ad69bd2696eb0da872ced784325b81eee`。
+
+
+## 2026-12-28 第九批：官方品牌标识（#1862）
+
+- [yamap](https://image.yamap.co.jp/help/yamap_logodata.zip)：官方帮助中心提供数字媒体使用的 Logo 包与品牌指南 v2.2（2026-03-18），第 3、7–8 页规定响应式 Level 4 小尺寸红色图形，建议最小 16px。原包成员 `yamap_logodata/RGB/triangle/png/yamap_logo_color_triangle.png`（470×470），保持完整透明画布、隔离区、颜色及比例，等比缩放为 192×192 无损 WebP；当前最小图形约 19px，不暗示背书，不分发完整品牌包或指南。[官方说明](https://help.yamap.com/hc/ja/articles/900000917966)；原稿 SHA-256 `aaaf6303ec2105e2e092206bfb8c6326399606c813673354c702e8c5e4bc43a1`，展示 SHA-256 `0be3e4b1e296208b9bb9415e3822c7fdbb93ff43121cf7504593dcbfaf2cede9`。
