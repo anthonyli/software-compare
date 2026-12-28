@@ -209,6 +209,7 @@ export const categoryNames: Record<string, { zh: string; en: string }> = {
   "vector-graphics": { zh: "矢量与界面设计", en: "Vector & interface design" },
   "photo-management": { zh: "摄影与 RAW 处理", en: "Photography & RAW processing" },
   "desktop-publishing": { zh: "桌面排版", en: "Desktop publishing" },
+  "font-management-tools": { zh: "字体管理、预览与按需激活", en: "Font management, preview & activation" },
   "note-taking": { zh: "笔记软件", en: "Note-taking" },
   "screenshot-tools": { zh: "截图工具", en: "Screenshot tools" },
   "pdf-tools": { zh: "PDF 工具（阅读/编辑）", en: "PDF tools (read/edit)" },
@@ -255,6 +256,16 @@ export const groupNames: Record<string, { zh: string; en: string }> = {
 
 /** Feature column labels keyed by "slug:key". */
 export const featureColumns: Record<string, { zh: string; en: string }> = {
+  "font-management-tools:preview": { zh: "字体预览与对比", en: "Font preview and comparison" },
+  "font-management-tools:glyphs": { zh: "字形与文字覆盖", en: "Glyphs and character coverage" },
+  "font-management-tools:variable": { zh: "变量字体与 OpenType", en: "Variable fonts and OpenType" },
+  "font-management-tools:collections": { zh: "集合与标签", en: "Collections and tags" },
+  "font-management-tools:activation": { zh: "安装与按需激活", en: "Installation and on-demand activation" },
+  "font-management-tools:auto_activation": { zh: "设计应用自动激活", en: "Design app auto-activation" },
+  "font-management-tools:duplicates": { zh: "重复与版本检查", en: "Duplicate and version checks" },
+  "font-management-tools:shared_library": { zh: "团队与共享字体库", en: "Team and shared font libraries" },
+  "font-management-tools:license_metadata": { zh: "字体授权元数据", en: "Font license metadata" },
+  "font-management-tools:offline": { zh: "离线本地管理", en: "Offline local management" },
   "newsletter-platforms:broadcast": { zh: "订阅邮件发送", en: "Newsletter broadcasts" },
   "newsletter-platforms:web_archive": { zh: "网页归档", en: "Web archives" },
   "newsletter-platforms:signup": { zh: "订阅表单", en: "Signup forms" },
