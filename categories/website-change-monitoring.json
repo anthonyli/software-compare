@@ -1,0 +1,510 @@
+{
+  "category_slug": "website-change-monitoring",
+  "category_name_zh": "网页内容变更监测工具",
+  "collected_at": "2026-12-29",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "本类监测网页内容变化，不是单纯在线状态检测或 RSS 阅读器。监控页面数不等于每月检查次数；最短间隔不保证全部页面都能达到该频率。本地检查需要设备运行，自托管也需要计算资源。仅监测有权访问的内容，遵守目标站点限制；私有页面、通知渠道和 AI 数据传输须另行评估。",
+  "features": [
+    {
+      "key": "text_diff",
+      "label": "文本与元素差异"
+    },
+    {
+      "key": "visual_diff",
+      "label": "截图视觉差异"
+    },
+    {
+      "key": "javascript",
+      "label": "JavaScript 页面"
+    },
+    {
+      "key": "local_checks",
+      "label": "本机检查"
+    },
+    {
+      "key": "self_host",
+      "label": "自托管服务"
+    },
+    {
+      "key": "cloud_checks",
+      "label": "托管云监控"
+    },
+    {
+      "key": "alerts",
+      "label": "通知与条件"
+    },
+    {
+      "key": "history",
+      "label": "变更历史"
+    },
+    {
+      "key": "api",
+      "label": "API / 自动化接口"
+    }
+  ],
+  "products": [
+    {
+      "id": "changedetection-io",
+      "name": "changedetection.io",
+      "official_url": "https://changedetection.io/",
+      "github_url": "https://github.com/dgtlmoon/changedetection.io",
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费增值",
+      "summary": "开源网页变化监测和托管订阅，支持选择元素与差异通知。",
+      "price_summary": "自托管免费；官方托管 $8.99/月，最多 5,000 URL。",
+      "free_tier_limits": "Apache-2.0 自建免费，容量随主机和配置；托管最多 5,000 URL，而非每月 5,000 次检查。每个 runner 重查约从 5 分钟起，含一个真实 Chrome，额外浏览器另计，不能保证所有 URL 在最短间隔内执行。AI 使用自带密钥及供应商费用；官方托管隐私声明定位公开网页监测，自建私有内容及外部通知/AI 须分别审查。",
+      "prices": [
+        {
+          "plan": "Self-hosted OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Hosted",
+          "price": "8.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "最多 5000 URL；包含 1 个真实 Chrome，额外 runner 另计。"
+        }
+      ],
+      "features": {
+        "text_diff": {
+          "value": "yes",
+          "note": "CSS/XPath、关键词和文本变化。"
+        },
+        "visual_diff": {
+          "value": "yes",
+          "note": "版本 0.71.5 的视觉比较处理器支持截图区域与像素变化检测。"
+        },
+        "javascript": {
+          "value": "yes",
+          "note": "配置真实浏览器与浏览器步骤。"
+        },
+        "local_checks": {
+          "value": "yes",
+          "note": "可在本机自建运行。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "免费开源实例，资源另计。"
+        },
+        "cloud_checks": {
+          "value": "paid",
+          "note": "官方付费托管。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "关键词条件、Apprise 多通知渠道。"
+        },
+        "history": {
+          "value": "yes",
+          "note": "保存变化记录和差异。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "官方 API。"
+        }
+      },
+      "sources": [
+        "https://changedetection.io/",
+        "https://changedetection.io/privacy-statement.html",
+        "https://github.com/dgtlmoon/changedetection.io/blob/0.71.5/LICENSE",
+        "https://github.com/dgtlmoon/changedetection.io/blob/0.71.5/README.md",
+        "https://github.com/dgtlmoon/changedetection.io/releases/tag/0.71.5",
+        "https://github.com/dgtlmoon/changedetection.io/blob/0.71.5/changedetectionio/processors/image_ssim_diff/README.md"
+      ],
+      "github_stars": 36719,
+      "latest_release": "0.71.5",
+      "latest_release_date": "2026-12-23 00:03",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "latest_release_date_note": "GitHub 发行时间转换为北京时间。",
+      "archived": false
+    },
+    {
+      "id": "distill-web-monitor",
+      "name": "Distill",
+      "official_url": "https://distill.io/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iOS"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "summary": "浏览器扩展、本机桌面或云端监控网页元素与变化。",
+      "price_summary": "免费 25 个监控（含 5 个云端）、1000 次云检查/月；Starter $15/月、Professional $35/月、Flexi $80+/月。",
+      "free_tier_limits": "免费云端最短 6 小时，1000 次/月、2 设备、邮件 30/月、手机推送 100/月；浏览器本机检查次数不限，设备/扩展必须运行。未登录的扩展/桌面支持 25 个本机监控和本机通知，不发送到账户，但会发送随机设备 ID 用于分析/错误跟踪；登录后监控及历史同步。云检查按 10 秒处理单位计量，不结转；免费档无 webhook、宏和 AI 摘要。Flexi 超额收费；免费云账号绑卡要求未核实。 REST API 仅 Enterprise，MCP 即使读取报告也会请求工作区读写权限；需审查页面内容和通知设置可见范围。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Starter",
+          "price": "15",
+          "currency": "USD",
+          "period": "month",
+          "note": "50 监控，30,000 云检查/月，最快 10 分钟；年付优惠 20%。"
+        },
+        {
+          "plan": "Professional",
+          "price": "35",
+          "currency": "USD",
+          "period": "month",
+          "note": "150 监控，100,000 云检查/月，最快 5 分钟；年付优惠 20%。"
+        },
+        {
+          "plan": "Flexi",
+          "price": "80",
+          "currency": "USD",
+          "period": "month",
+          "note": "起价；500+ 监控、200,000+ 次/月、最快 2 分钟；额外 4000 次/$1，20 监控/$1。"
+        }
+      ],
+      "features": {
+        "text_diff": {
+          "value": "yes",
+          "note": "图形选择器和文本变化。"
+        },
+        "visual_diff": {
+          "value": "unknown",
+          "note": "像素级差异未独立核实。"
+        },
+        "javascript": {
+          "value": "yes",
+          "note": "浏览器/本机与云端可处理动态页面。"
+        },
+        "local_checks": {
+          "value": "yes",
+          "note": "浏览器扩展或桌面应用，设备在线。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "本机扩展不等同自建云服务。"
+        },
+        "cloud_checks": {
+          "value": "yes",
+          "note": "免费有限，付费更高频和容量。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "条件、弹窗、邮件和推送；webhook 等视计划。"
+        },
+        "history": {
+          "value": "partial",
+          "note": "本机保存历史，云版本历史按计划。"
+        },
+        "api": {
+          "value": "partial",
+          "note": "官方 REST API 为 Enterprise；MCP 需账户与工作区权限，具体订阅额度未确认。"
+        }
+      },
+      "sources": [
+        "https://distill.io/pricing/",
+        "https://distill.io/docs/web-monitor/apps/",
+        "https://distill.io/docs/web-monitor/cloud-local-monitors/",
+        "https://distill.io/docs/web-monitor/billing/",
+        "https://distill.io/docs/web-monitor/what-is-distill/",
+        "https://distill.io/docs/web-monitor/how-to-get-api-access/",
+        "https://distill.io/docs/web-monitor/connect-ai-assistants-mcp/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "visualping",
+      "name": "Visualping",
+      "official_url": "https://visualping.io/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "summary": "网页视觉和文本变化监测，支持云告警、API 与浏览器本机检查。",
+      "price_summary": "免费 5 云页面、150 次/月、60 分钟最短；Personal 1K $14/月或 $120/年，Business 20K $140/月或 $1200/年。",
+      "free_tier_limits": "免费云账号无需信用卡，5 页/150 次每月，达到检查额度后暂停，月额度不结转（单独购买额外检查另计）；60 分钟是最短间隔，不等于可以每页每小时连续检查。API/MCP 使用同一额度，免费含 AI 摘要、邮件、Webhook；Slack/Teams/Discord/Sheets 属 Business。Chrome 本机监控无需账号、浏览器开启时最短约 1 分钟，与云端额度不同，不保证浏览器关闭仍运行；云端监测或 AI 可能处理所监测内容。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Personal 1K",
+          "price": "120",
+          "currency": "USD",
+          "period": "year",
+          "note": "月付 $14，10 页、1000 次/月，最短 15 分钟。"
+        },
+        {
+          "plan": "Personal 5K",
+          "price": "300",
+          "currency": "USD",
+          "period": "year",
+          "note": "月付 $35，20 页、5000 次/月，最短 5 分钟。"
+        },
+        {
+          "plan": "Personal 10K",
+          "price": "600",
+          "currency": "USD",
+          "period": "year",
+          "note": "月付 $70，40 页、10000 次/月，最短 2 分钟。"
+        },
+        {
+          "plan": "Business 20K",
+          "price": "1200",
+          "currency": "USD",
+          "period": "year",
+          "note": "月付 $140，200 页、20,000 次/月、5 用户。"
+        }
+      ],
+      "features": {
+        "text_diff": {
+          "value": "yes",
+          "note": "文本与选定区域。"
+        },
+        "visual_diff": {
+          "value": "yes",
+          "note": "视觉变化检测。"
+        },
+        "javascript": {
+          "value": "yes",
+          "note": "页面操作及 Chrome 当前状态。"
+        },
+        "local_checks": {
+          "value": "yes",
+          "note": "Chrome 扩展本机检查，关浏览器停止。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "未提供自托管服务。"
+        },
+        "cloud_checks": {
+          "value": "yes",
+          "note": "托管免费额度和付费计划。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "邮件、Webhook、AI 条件，团队渠道依档。"
+        },
+        "history": {
+          "value": "yes",
+          "note": "历史记录，Business 延长保留。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "REST API 与 MCP 所有计划共享检查额度。"
+        }
+      },
+      "sources": [
+        "https://visualping.io/pricing",
+        "https://help.visualping.io/en/articles/14476033",
+        "https://visualping.io/chrome-extension",
+        "https://visualping.io/blog/chrome-extension-update",
+        "https://help.visualping.io/en/articles/4438913"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未知",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "urlwatch",
+      "name": "urlwatch",
+      "official_url": "https://thp.io/2008/urlwatch/",
+      "github_url": "https://github.com/thp/urlwatch",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "BSD-3-Clause",
+      "pricing_model": "完全免费",
+      "summary": "Python 命令行工具，定时获取 URL 并输出过滤后的文本差异。",
+      "price_summary": "完全免费开源；需自己的运行主机。",
+      "free_tier_limits": "BSD-3-Clause 源码，GitHub 最新 Release 未找到；Git 标签 2.30 的提交日期为 2026-12-16 18:34 北京时间（非发行发布时间）。可用 cron 或系统计划任务定期执行，浏览器 JavaScript 检查需要 Playwright 等依赖；本机缓存变化，配置外部通知可能发送网页内容。",
+      "prices": [
+        {
+          "plan": "Open source",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "text_diff": {
+          "value": "yes",
+          "note": "CSS/XPath 与文本过滤、统一 diff。"
+        },
+        "visual_diff": {
+          "value": "unknown",
+          "note": "像素级截图差异未核实。"
+        },
+        "javascript": {
+          "value": "yes",
+          "note": "navigate 浏览器任务可加载 JS；依赖额外浏览器。"
+        },
+        "local_checks": {
+          "value": "yes",
+          "note": "本机 CLI 运行，需调度。"
+        },
+        "self_host": {
+          "value": "partial",
+          "note": "可运行自有服务器，不是托管管理仪表盘。"
+        },
+        "cloud_checks": {
+          "value": "no",
+          "note": "未提供官方云计划。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "邮件、Webhook 与其他 reporter。"
+        },
+        "history": {
+          "value": "yes",
+          "note": "本机历史缓存及 diff。"
+        },
+        "api": {
+          "value": "partial",
+          "note": "CLI/YAML 与可扩展过滤器，非官方托管 API。"
+        }
+      },
+      "sources": [
+        "https://thp.io/2008/urlwatch/",
+        "https://github.com/thp/urlwatch/blob/2.30/COPYING",
+        "https://github.com/thp/urlwatch/tree/2.30",
+        "https://urlwatch.readthedocs.io/en/stable/introduction.html",
+        "https://urlwatch.readthedocs.io/en/stable/jobs.html",
+        "https://urlwatch.readthedocs.io/en/stable/filters.html"
+      ],
+      "github_stars": 3154,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "latest_release_date_note": "Git 标签 2.30 有提交时间，但未找到 GitHub 正式发行版。",
+      "archived": false
+    },
+    {
+      "id": "website-watcher",
+      "name": "WebSite-Watcher",
+      "official_url": "https://www.aignes.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "summary": "Windows 本地网页和文档变化检测，支持过滤、关键词、自动检查。",
+      "price_summary": "Free 免费；Personal €49/用户，Business €299/用户（均未含 VAT，一次购买含 1 年更新）。",
+      "free_tier_limits": "Free 官网明确可个人及商用，10 书签、1 数据库、最短 1 小时，无需账号；付费 Personal 仅非商用，企业和教育组织购买付费版须用 Business。付费书签数量取决于资源，含 1 年免费更新，已获许可的版本可继续用，非终身免费升级。Free 无导入导出、报告、CloudSync；本机运行需设备开启，付费可选云同步/外部通知须审查。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Personal",
+          "price": "49",
+          "currency": "EUR",
+          "period": null,
+          "note": "未含 VAT；仅私人非商用，含 1 年更新。"
+        },
+        {
+          "plan": "Business",
+          "price": "299",
+          "currency": "EUR",
+          "period": null,
+          "note": "未含 VAT；商业和专业用途，含 1 年更新。"
+        }
+      ],
+      "features": {
+        "text_diff": {
+          "value": "yes",
+          "note": "页面、关键词与文档变化高亮。"
+        },
+        "visual_diff": {
+          "value": "yes",
+          "note": "截图检查技术。"
+        },
+        "javascript": {
+          "value": "yes",
+          "note": "浏览器检测与已授权 Check-Macros。"
+        },
+        "local_checks": {
+          "value": "yes",
+          "note": "Windows 本机，Free 无需账号。"
+        },
+        "self_host": {
+          "value": "partial",
+          "note": "支持 Windows Server 本机应用，不等同托管平台。"
+        },
+        "cloud_checks": {
+          "value": "no",
+          "note": "桌面检查非官方云端常驻监控；CloudSync 是同步。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "关键词条件、书签操作邮件等。"
+        },
+        "history": {
+          "value": "yes",
+          "note": "对比历史版本，完整归档可用独立 LWA。"
+        },
+        "api": {
+          "value": "partial",
+          "note": "付费脚本/插件与 Business 数据提取，未核实公共 REST API。"
+        }
+      },
+      "sources": [
+        "https://www.aignes.com/wswfree.htm",
+        "https://www.aignes.com/editions.htm",
+        "https://www.aignes.com/shop.htm",
+        "https://www.aignes.com/upgrade_policy.htm",
+        "https://www.aignes.com/wsw_history.htm",
+        "https://www.aignes.com/help/wsw_manual/"
+      ],
+      "github_stars": null,
+      "latest_release": "2026 (26.6)",
+      "latest_release_date": "2026-11-30",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "latest_release_date_note": "官方版本历史仅列日期，未提供发布时间及时区。"
+    }
+  ]
+}
