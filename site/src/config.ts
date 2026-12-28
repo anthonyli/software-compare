@@ -47,7 +47,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "dev",
     name: "开发工具",
-    slugs: ["code-editors", "headless-cms", "code-formatters-linters", "website-cms", "documentation-site-generators", "static-site-generators", "git-clients", "git-code-hosting", "git-hook-managers", "remote-desktop", "ssh-clients", "database-clients", "api-clients", "agent-browser-tools", "agent-execution-sandboxes", "managed-code-sandboxes", "agent-code-intelligence", "multi-repo-code-search", "mcp-testing-tools", "ai-code-review", "api-mocking-tools", "api-spec-quality", "api-sdk-generators", "performance-test-tools", "web-e2e-testing", "javascript-unit-testing", "python-unit-testing", "mobile-development-ides", "mobile-frameworks", "game-engines", "game-level-editors", "localization-management", "mobile-app-ui-testing", "cli-task-runners", "desktop-package-managers", "runtime-version-managers", "python-package-managers", "javascript-package-managers", "native-build-tools", "cli-frameworks", "tui-frameworks", "terminal-emulators", "shell-interpreters", "shell-prompt-tools", "terminal-multiplexers", "terminal-recording-tools", "shell-history-tools", "cli-file-search", "cli-directory-jump", "cli-file-viewers", "cli-structured-data", "cli-diff-tools", "desktop-virtual-machines", "website-to-desktop", "local-container-environments", "container-management", "kubernetes-clients", "infrastructure-as-code", "host-configuration-management", "ci-cd-platforms", "github-actions-workflow-tools", "feature-flag-platforms", "kubernetes-gitops", "oci-container-registries", "package-artifact-repositories", "dependency-update-automation", "software-vulnerability-scanners", "application-secrets-management", "diagrams-as-code", "workflow-automation", "vector-databases", "llm-serving-runtimes", "api-gateways", "api-documentation-tools", "headless-commerce", "mobile-screen-mirroring", "database-modeling-tools"],
+    slugs: ["code-editors", "headless-cms", "code-formatters-linters", "website-cms", "documentation-site-generators", "static-site-generators", "git-clients", "git-code-hosting", "git-hook-managers", "remote-desktop", "ssh-clients", "database-clients", "api-clients", "agent-browser-tools", "agent-execution-sandboxes", "managed-code-sandboxes", "agent-code-intelligence", "multi-repo-code-search", "mcp-testing-tools", "ai-code-review", "api-mocking-tools", "api-spec-quality", "api-sdk-generators", "performance-test-tools", "web-e2e-testing", "javascript-unit-testing", "python-unit-testing", "mobile-development-ides", "mobile-frameworks", "game-engines", "game-level-editors", "localization-management", "mobile-app-ui-testing", "cli-task-runners", "desktop-package-managers", "runtime-version-managers", "python-package-managers", "javascript-package-managers", "native-build-tools", "cli-frameworks", "tui-frameworks", "terminal-emulators", "shell-interpreters", "shell-prompt-tools", "terminal-multiplexers", "terminal-recording-tools", "shell-history-tools", "cli-file-search", "cli-directory-jump", "cli-file-viewers", "cli-structured-data", "cli-diff-tools", "desktop-virtual-machines", "website-to-desktop", "local-container-environments", "container-management", "kubernetes-clients", "infrastructure-as-code", "host-configuration-management", "ci-cd-platforms", "github-actions-workflow-tools", "feature-flag-platforms", "kubernetes-gitops", "oci-image-builders", "oci-container-registries", "package-artifact-repositories", "dependency-update-automation", "software-vulnerability-scanners", "application-secrets-management", "diagrams-as-code", "workflow-automation", "vector-databases", "llm-serving-runtimes", "api-gateways", "api-documentation-tools", "headless-commerce", "mobile-screen-mirroring", "database-modeling-tools"],
   },
 ];
 
@@ -194,6 +194,7 @@ export const categoryMonograms: Record<string, string> = {
   "diagrams-as-code": "图",
   "application-secrets-management": "钥",
   "software-vulnerability-scanners": "检",
+  "oci-image-builders": "构",
   "oci-container-registries": "仓",
   "kubernetes-gitops": "G",
   "ci-cd-platforms": "CI",
@@ -414,6 +415,7 @@ export const categoryTints: Record<string, string> = {
   "diagrams-as-code": "#E9F0ED",
   "application-secrets-management": "#EEE9F3",
   "software-vulnerability-scanners": "#E8F0E8",
+  "oci-image-builders": "#E6EEF3",
   "oci-container-registries": "#E7EDF6",
   "kubernetes-gitops": "#E8EFE8",
   "ci-cd-platforms": "#E8EEF2",

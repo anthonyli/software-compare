@@ -1,0 +1,617 @@
+{
+  "category_slug": "oci-image-builders",
+  "category_name_zh": "OCI 容器镜像构建工具",
+  "collected_at": "2026-12-29",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "镜像构建器与容器运行时、镜像仓库和部署平台不同。免费软件不等于免费 CI、镜像仓库、存储或基础镜像。无 Docker 守护进程不等于无构建进程、非 root 或安全沙盒；跨架构运行命令仍可能需要仿真或对应架构节点。SBOM、构建来源证明（provenance）和签名不等价。Google 原 Kaniko 仓库 2025-06-03 已归档；这里明确区分社区维护分支，不能把原仓库星标计给分支。",
+  "features": [
+    {
+      "key": "dockerfile",
+      "label": "Dockerfile 通用构建"
+    },
+    {
+      "key": "source_build",
+      "label": "源码或软件包构建"
+    },
+    {
+      "key": "daemonless",
+      "label": "无需常驻构建守护进程"
+    },
+    {
+      "key": "cache",
+      "label": "增量与层缓存"
+    },
+    {
+      "key": "multi_platform",
+      "label": "多平台镜像"
+    },
+    {
+      "key": "reproducible",
+      "label": "可复现构建"
+    },
+    {
+      "key": "sbom",
+      "label": "镜像 SBOM"
+    },
+    {
+      "key": "registry_export",
+      "label": "镜像仓库与本地输出"
+    },
+    {
+      "key": "secret_mount",
+      "label": "构建秘密隔离"
+    }
+  ],
+  "products": [
+    {
+      "id": "buildkit",
+      "name": "BuildKit",
+      "official_url": "https://github.com/moby/buildkit",
+      "github_url": "https://github.com/moby/buildkit",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "通用并发构建引擎，Dockerfile 前端生成 LLB，支持多种缓存和输出。",
+      "price_summary": "Apache-2.0 开源软件免费；构建节点、镜像仓库与依赖服务成本另计。",
+      "free_tier_limits": "buildctl 客户端支持 Linux、macOS、Windows；buildkitd 原生 Linux，Windows 容器支持仍属实验性，macOS 需要 Linux VM 或远程节点。无需 Docker Engine，但构建由自己的 buildkitd 进程执行；临时 daemonless 包装也启动该进程。Linux rootless 依赖内核、用户命名空间与存储条件，不是任意不可信任务的安全沙盒。依赖镜像、构建机、远程缓存和仓库另计。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件本身无付费限制；资源和第三方服务另计。"
+        }
+      ],
+      "features": {
+        "dockerfile": {
+          "value": "yes",
+          "note": "Dockerfile 前端与 LLB；Buildx 是集成而非另一引擎。"
+        },
+        "source_build": {
+          "value": "partial",
+          "note": "可通过不同前端及构建图接入源码；不是语言专用自动检测。"
+        },
+        "daemonless": {
+          "value": "partial",
+          "note": "独立 buildkitd；临时模式仍有守护进程。"
+        },
+        "cache": {
+          "value": "yes",
+          "note": "本地、inline、独立 registry cache 等；后端支持有差异。"
+        },
+        "multi_platform": {
+          "value": "yes",
+          "note": "依赖相应 worker、仿真或交叉编译；Windows 实验性。"
+        },
+        "reproducible": {
+          "value": "partial",
+          "note": "固定依赖和时间戳可改善稳定性，任意 RUN 并不保证可复现。"
+        },
+        "sbom": {
+          "value": "yes",
+          "note": "可选 SBOM 和 provenance attestations；默认范围不代表全部阶段或签名。"
+        },
+        "registry_export": {
+          "value": "yes",
+          "note": "registry、OCI、tar、local 等 exporter，依输出类型。"
+        },
+        "secret_mount": {
+          "value": "yes",
+          "note": "secret/SSH mount；不要把密钥放进 ARG 或构建日志。"
+        }
+      },
+      "sources": [
+        "https://github.com/moby/buildkit",
+        "https://github.com/moby/buildkit/releases/tag/v0.35.2",
+        "https://github.com/moby/buildkit/blob/v0.35.2/LICENSE",
+        "https://github.com/moby/buildkit/blob/v0.35.2/README.md",
+        "https://github.com/moby/buildkit/blob/v0.35.2/docs/windows.md",
+        "https://github.com/moby/buildkit/blob/v0.35.2/docs/rootless.md",
+        "https://docs.docker.com/build/metadata/attestations/",
+        "https://docs.docker.com/build/building/secrets/"
+      ],
+      "github_stars": 10505,
+      "latest_release": "v0.35.2",
+      "latest_release_date": "2026-12-11 00:03",
+      "latest_release_date_note": "GitHub published_at 2026-12-10T16:03:38Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false
+    },
+    {
+      "id": "buildah",
+      "name": "Buildah",
+      "official_url": "https://buildah.io/",
+      "github_url": "https://github.com/podman-container-tools/buildah",
+      "platforms": [
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "Linux 原生无常驻守护进程的 OCI 构建 CLI，可用 Containerfile 或脚本。",
+      "price_summary": "Apache-2.0 开源软件免费；构建节点、镜像仓库与依赖服务成本另计。",
+      "free_tier_limits": "仓库从 containers/buildah 迁至 podman-container-tools/buildah；Podman build 使用 Buildah，但两者不是同一 CLI。Linux rootless 受用户命名空间、映射和存储制约；Mac/Windows 依赖 Linux VM，不作为原生支持。跨架构 RUN 需要仿真或原生节点。缓存镜像可能写入 registry；构建、存储、扫描器及镜像依赖另计。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件本身无付费限制；资源和第三方服务另计。"
+        }
+      ],
+      "features": {
+        "dockerfile": {
+          "value": "yes",
+          "note": "支持 Containerfile/Dockerfile。"
+        },
+        "source_build": {
+          "value": "yes",
+          "note": "低层 from/run/commit 脚本自定义文件与层。"
+        },
+        "daemonless": {
+          "value": "yes",
+          "note": "Linux 上直接进程构建；rootless 受环境约束。"
+        },
+        "cache": {
+          "value": "yes",
+          "note": "远程 cache-to/from 需启用 layers；以中间镜像方式存储。"
+        },
+        "multi_platform": {
+          "value": "yes",
+          "note": "构建多架构并创建 manifest；非原生 RUN 需仿真。"
+        },
+        "reproducible": {
+          "value": "partial",
+          "note": "可指定 timestamp/source-date-epoch，输入与命令仍须可控。"
+        },
+        "sbom": {
+          "value": "yes",
+          "note": "可选 SBOM 扫描器预设，覆盖范围依扫描配置。"
+        },
+        "registry_export": {
+          "value": "yes",
+          "note": "可输出 OCI 本地存储、归档及 registry。"
+        },
+        "secret_mount": {
+          "value": "yes",
+          "note": "构建 secret mount，仍需防止命令主动复制或输出秘密。"
+        }
+      },
+      "sources": [
+        "https://github.com/podman-container-tools/buildah",
+        "https://github.com/podman-container-tools/buildah/releases/tag/v1.46.1",
+        "https://github.com/podman-container-tools/buildah/blob/v1.46.1/LICENSE",
+        "https://github.com/podman-container-tools/buildah/blob/v1.46.1/docs/buildah-build.1.md",
+        "https://github.com/podman-container-tools/buildah/blob/v1.46.1/README.md"
+      ],
+      "github_stars": 9238,
+      "latest_release": "v1.46.1",
+      "latest_release_date": "2026-11-12 00:23",
+      "latest_release_date_note": "GitHub published_at 2026-11-11T16:23:39Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false
+    },
+    {
+      "id": "jib",
+      "name": "Jib",
+      "official_url": "https://github.com/GoogleContainerTools/jib",
+      "github_url": "https://github.com/GoogleContainerTools/jib",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "Java Maven/Gradle 分层镜像构建，Jib CLI/Core 也支持通用文件内容。",
+      "price_summary": "Apache-2.0 开源软件免费；构建节点、镜像仓库与依赖服务成本另计。",
+      "free_tier_limits": "不是 Google 官方支持产品；Maven v3.5.4、Gradle v3.5.6、Core v0.28.4、CLI v0.14.0，版本独立。直接构建 registry/tar 无需 Docker，使用本地 Docker 输出或本地 Docker 基础镜像则需要 Docker。默认基础镜像标签可变，应固定摘要；一致输入、文件/层顺序和时间戳实现稳定摘要。CLI 发布包的 provenance 不代表每个应用镜像都有 SBOM 或签名。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件本身无付费限制；资源和第三方服务另计。"
+        }
+      ],
+      "features": {
+        "dockerfile": {
+          "value": "no",
+          "note": "不解析通用 Dockerfile 或任意 RUN。"
+        },
+        "source_build": {
+          "value": "yes",
+          "note": "Java 插件按依赖/资源/类分层；CLI 支持文件和 JAR。"
+        },
+        "daemonless": {
+          "value": "yes",
+          "note": "直接 registry/tar 无 Docker daemon；Docker 本地输出例外。"
+        },
+        "cache": {
+          "value": "yes",
+          "note": "基础镜像与应用层缓存；默认可变标签仍可能联网检查。"
+        },
+        "multi_platform": {
+          "value": "yes",
+          "note": "配置基础镜像索引中的多平台；不替代原生依赖的跨架构准备。"
+        },
+        "reproducible": {
+          "value": "yes",
+          "note": "默认固定构建时间与文件时间；需固定全部输入。"
+        },
+        "sbom": {
+          "value": "unknown",
+          "note": "未核实通用应用镜像的内置 SBOM。"
+        },
+        "registry_export": {
+          "value": "yes",
+          "note": "Docker/OCI registry、tar；亦可选择本地 Docker。"
+        },
+        "secret_mount": {
+          "value": "no",
+          "note": "支持仓库认证，但没有通用 RUN secret mount 构建模式。"
+        }
+      },
+      "sources": [
+        "https://github.com/GoogleContainerTools/jib",
+        "https://github.com/GoogleContainerTools/jib/releases/tag/v3.5.6-gradle",
+        "https://github.com/GoogleContainerTools/jib/blob/v3.5.6-gradle/LICENSE",
+        "https://github.com/GoogleContainerTools/jib/blob/v3.5.6-gradle/jib-gradle-plugin/README.md",
+        "https://github.com/GoogleContainerTools/jib/blob/v3.5.6-gradle/docs/faq.md",
+        "https://github.com/GoogleContainerTools/jib/blob/v0.14.0-cli/jib-cli/README.md",
+        "https://github.com/GoogleContainerTools/jib/blob/v3.5.6-gradle/docs/default_base_image.md",
+        "https://github.com/GoogleContainerTools/jib/releases/tag/v0.14.0-cli"
+      ],
+      "github_stars": 14462,
+      "latest_release": "v3.5.6-gradle",
+      "latest_release_date": "2026-12-12 08:03",
+      "latest_release_date_note": "GitHub published_at 2026-12-12T00:03:29Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false
+    },
+    {
+      "id": "ko-build",
+      "name": "ko",
+      "official_url": "https://ko.build/",
+      "github_url": "https://github.com/ko-build/ko",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "Go 应用直接编译为 OCI 镜像，默认生成 SBOM，适合 Kubernetes 工作流。",
+      "price_summary": "Apache-2.0 开源软件免费；构建节点、镜像仓库与依赖服务成本另计。",
+      "free_tier_limits": "需要本地 Go 工具链及可执行 main package，默认 CGO_ENABLED=0；不是任意 Dockerfile 或 C/C++ 交叉编译方案。目标平台需 Go 和基础镜像共同支持；默认可推送仓库，亦有 OCI 布局/tar 输出。免费代码不含镜像仓库、构建机或基础镜像。SBOM 默认生成上传，不等于签名或保证无漏洞。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件本身无付费限制；资源和第三方服务另计。"
+        }
+      ],
+      "features": {
+        "dockerfile": {
+          "value": "no",
+          "note": "不执行 Dockerfile。"
+        },
+        "source_build": {
+          "value": "yes",
+          "note": "Go package main 源码编译；系统依赖由基础镜像提供。"
+        },
+        "daemonless": {
+          "value": "yes",
+          "note": "直接生成并输出镜像；本地 Docker 输出另需 Docker。"
+        },
+        "cache": {
+          "value": "partial",
+          "note": "Go 编译缓存；可选 KOCACHE 对应已存在的镜像层。"
+        },
+        "multi_platform": {
+          "value": "yes",
+          "note": "Go 交叉编译并生成多平台清单；默认禁用 CGO。"
+        },
+        "reproducible": {
+          "value": "partial",
+          "note": "依赖、源码、基础镜像与工具链须固定，不保证任意程序产物。"
+        },
+        "sbom": {
+          "value": "yes",
+          "note": "默认生成并上传 SBOM；不等于签名。"
+        },
+        "registry_export": {
+          "value": "yes",
+          "note": "默认 registry，也支持 OCI 布局与 tar。"
+        },
+        "secret_mount": {
+          "value": "unknown",
+          "note": "非通用 RUN；未核实独立构建秘密 mount 能力。"
+        }
+      },
+      "sources": [
+        "https://github.com/ko-build/ko",
+        "https://github.com/ko-build/ko/releases/tag/v0.19.2",
+        "https://github.com/ko-build/ko/blob/v0.19.2/LICENSE",
+        "https://ko.build/advanced/limitations/",
+        "https://ko.build/features/multi-platform/",
+        "https://ko.build/features/sboms/",
+        "https://ko.build/reference/ko_build/",
+        "https://ko.build/configuration/",
+        "https://ko.build/install/"
+      ],
+      "github_stars": 8615,
+      "latest_release": "v0.19.2",
+      "latest_release_date": "2026-12-15 21:44",
+      "latest_release_date_note": "GitHub published_at 2026-12-15T13:44:57Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false
+    },
+    {
+      "id": "buildpacks-pack",
+      "name": "Cloud Native Buildpacks (pack)",
+      "official_url": "https://buildpacks.io/",
+      "github_url": "https://github.com/buildpacks/pack",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "通过 builder、buildpacks 和 lifecycle 自动检测源码并构建 OCI 镜像。",
+      "price_summary": "Apache-2.0 开源软件免费；构建节点、镜像仓库与依赖服务成本另计。",
+      "free_tier_limits": "pack 是平台规范的 CLI 实现，不是 Dockerfile 引擎。即使直接发布 registry，pack 仍需 Docker 兼容守护进程运行构建容器；Podman 需提供兼容 socket。不同平台依 builder 镜像、运行镜像、宿主架构或仿真；没有通用单次多架构清单保证。构建包产物和 SBOM 依 buildpack，免费 CLI 不含外部 builder、Registry 或计算。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件本身无付费限制；资源和第三方服务另计。"
+        }
+      ],
+      "features": {
+        "dockerfile": {
+          "value": "no",
+          "note": "通过 buildpacks/lifecycle 而非 Dockerfile。"
+        },
+        "source_build": {
+          "value": "yes",
+          "note": "自动检测源码类型、安装依赖和构建。"
+        },
+        "daemonless": {
+          "value": "no",
+          "note": "需要 Docker 兼容 daemon，即使直接 publish。"
+        },
+        "cache": {
+          "value": "yes",
+          "note": "由 buildpack 管理可重用层；支持缓存配置。"
+        },
+        "multi_platform": {
+          "value": "partial",
+          "note": "原生架构优先，兼容 builder/仿真；不声称单次多架构 manifest。"
+        },
+        "reproducible": {
+          "value": "partial",
+          "note": "默认镜像时间固定为 1980-01-01，lifecycle 不能保证任意 buildpack 层内容一致。"
+        },
+        "sbom": {
+          "value": "partial",
+          "note": "lifecycle 收集 buildpack 提供的 SBOM，覆盖依实现。"
+        },
+        "registry_export": {
+          "value": "yes",
+          "note": "目标可为本地 daemon 或 registry，输出摘要可能因导出方式而不同。"
+        },
+        "secret_mount": {
+          "value": "unknown",
+          "note": "平台对 buildpack 环境的秘密访问隔离未逐项核实。"
+        }
+      },
+      "sources": [
+        "https://github.com/buildpacks/pack",
+        "https://github.com/buildpacks/pack/releases/tag/v0.41.0",
+        "https://github.com/buildpacks/pack/blob/v0.41.0/LICENSE",
+        "https://buildpacks.io/docs/for-app-developers/concepts/",
+        "https://buildpacks.io/docs/for-app-developers/how-to/build-inputs/specify-export-target/",
+        "https://buildpacks.io/docs/for-app-developers/how-to/special-cases/build-on-podman/",
+        "https://buildpacks.io/docs/for-app-developers/how-to/special-cases/build-for-arm/",
+        "https://buildpacks.io/docs/for-app-developers/concepts/reproducibility/",
+        "https://buildpacks.io/docs/for-buildpack-authors/concepts/caching-strategies/",
+        "https://buildpacks.io/docs/for-buildpack-authors/how-to/write-buildpacks/add-sbom/"
+      ],
+      "github_stars": 3036,
+      "latest_release": "v0.41.0",
+      "latest_release_date": "2026-12-11 23:18",
+      "latest_release_date_note": "GitHub published_at 2026-12-11T15:18:04Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false
+    },
+    {
+      "id": "apko",
+      "name": "apko",
+      "official_url": "https://github.com/chainguard-dev/apko",
+      "github_url": "https://github.com/chainguard-dev/apko",
+      "platforms": [
+        "Linux",
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "从声明式 APK 包配置直接生成 OCI 镜像，可复现并生成系统软件包 SBOM。",
+      "price_summary": "Apache-2.0 开源软件免费；构建节点、镜像仓库与依赖服务成本另计。",
+      "free_tier_limits": "无 Dockerfile RUN；应用源码编译或软件包构建可用独立 melange，非 apko 任意执行。需要固定 APK 仓库、密钥、包与配置；可复现声明不适用于变化的依赖输入。SBOM 覆盖所有实际安装的系统 APK 包；语言依赖信息依包内嵌 SBOM，不等于完整应用安全审计。Apache-2.0 工具不代表商业 Chainguard 镜像免费。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件本身无付费限制；资源和第三方服务另计。"
+        }
+      ],
+      "features": {
+        "dockerfile": {
+          "value": "no",
+          "note": "无通用 Dockerfile/RUN。"
+        },
+        "source_build": {
+          "value": "yes",
+          "note": "APK YAML 安装包组装；编译源码由其他工具完成。"
+        },
+        "daemonless": {
+          "value": "yes",
+          "note": "Go 工具直接构建镜像，不依赖 Docker daemon。"
+        },
+        "cache": {
+          "value": "partial",
+          "note": "支持 APK 包与索引缓存，预填充后可离线读取；不等价于 Dockerfile 层缓存。"
+        },
+        "multi_platform": {
+          "value": "yes",
+          "note": "支持面向多种目标架构的 APK 镜像，所选包需对应架构。"
+        },
+        "reproducible": {
+          "value": "yes",
+          "note": "固定输入可获得位级可复现镜像；可变包版本需锁定。"
+        },
+        "sbom": {
+          "value": "yes",
+          "note": "默认覆盖 OS APK，应用依赖依包内上游 SBOM。"
+        },
+        "registry_export": {
+          "value": "yes",
+          "note": "生成 OCI 镜像归档或发布 registry。"
+        },
+        "secret_mount": {
+          "value": "unknown",
+          "note": "无通用 RUN，独立秘密 mount 未核实。"
+        }
+      },
+      "sources": [
+        "https://github.com/chainguard-dev/apko",
+        "https://github.com/chainguard-dev/apko/releases/tag/v1.5.26",
+        "https://github.com/chainguard-dev/apko/blob/v1.5.26/LICENSE",
+        "https://github.com/chainguard-dev/apko/blob/v1.5.26/README.md",
+        "https://github.com/chainguard-dev/apko/blob/v1.5.26/docs/build-process.md",
+        "https://github.com/chainguard-dev/apko/blob/v1.5.26/docs/sbom-composition.md",
+        "https://github.com/chainguard-dev/apko/blob/v1.5.26/docs/apko_file.md",
+        "https://github.com/chainguard-dev/apko/blob/v1.5.26/internal/cli/build.go",
+        "https://github.com/chainguard-dev/melange"
+      ],
+      "github_stars": 1726,
+      "latest_release": "v1.5.26",
+      "latest_release_date": "2026-12-23 23:01",
+      "latest_release_date_note": "GitHub published_at 2026-12-23T15:01:43Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false
+    },
+    {
+      "id": "kaniko-osscontainertools",
+      "name": "Kaniko (OSS Container Tools)",
+      "official_url": "https://github.com/osscontainertools/kaniko",
+      "github_url": "https://github.com/osscontainertools/kaniko",
+      "platforms": [
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "原 Kaniko 的独立社区维护分支，在容器内执行 Dockerfile，无需 Docker daemon。",
+      "price_summary": "Apache-2.0 开源软件免费；构建节点、镜像仓库与依赖服务成本另计。",
+      "free_tier_limits": "Google 原仓库 2025-06-03 归档；本条对应 OSS Container Tools 分支，不是 Chainguard 的另一个分支，星标和版本仅属本仓库。只构建 Linux 容器，executor 在自身容器根目录解包；能否非 root 取决于基础镜像与命令，安全隔离依容器运行时。遥测默认关闭，开启时可能包含未脱敏 Dockerfile/指令；审计收集器应作为秘密边界。独立指令运行一张镜像，多架构清单由 CI 组合。secret mount 不保证构建内其他 RUN 无法恢复该秘密，不能把它作为构建步骤之间的安全隔离。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件本身无付费限制；资源和第三方服务另计。"
+        }
+      ],
+      "features": {
+        "dockerfile": {
+          "value": "yes",
+          "note": "在 executor 容器自身根目录执行 Dockerfile；不是 Docker daemon。"
+        },
+        "source_build": {
+          "value": "partial",
+          "note": "可用本地/远程 build context；无独立语言自动检测。"
+        },
+        "daemonless": {
+          "value": "yes",
+          "note": "不依赖 Docker daemon，但需要受控容器运行环境。"
+        },
+        "cache": {
+          "value": "yes",
+          "note": "RUN/COPY 层缓存；首次未命中后后续层不再查缓存。"
+        },
+        "multi_platform": {
+          "value": "partial",
+          "note": "executor 单次一个架构；CI 多节点/仿真组合清单。"
+        },
+        "reproducible": {
+          "value": "partial",
+          "note": "可控制时间戳等，任意 Dockerfile 与可变输入仍不能保证。"
+        },
+        "sbom": {
+          "value": "unknown",
+          "note": "发布包的 provenance 不等于所有应用镜像的 SBOM。"
+        },
+        "registry_export": {
+          "value": "yes",
+          "note": "registry 输出及可选 tar/OCI layout。"
+        },
+        "secret_mount": {
+          "value": "partial",
+          "note": "分支支持 RUN secret mount，但文档明确构建中秘密并非安全存储，其他 RUN 可能读取；遥测可能明文传输指令。"
+        }
+      },
+      "sources": [
+        "https://github.com/osscontainertools/kaniko",
+        "https://github.com/osscontainertools/kaniko/releases/tag/v1.29.4",
+        "https://github.com/osscontainertools/kaniko/blob/v1.29.4/LICENSE",
+        "https://github.com/osscontainertools/kaniko/blob/v1.29.4/README.md",
+        "https://github.com/osscontainertools/kaniko/blob/v1.29.4/docs/telemetry.md",
+        "https://github.com/osscontainertools/kaniko/blob/v1.29.4/docs/cli.md",
+        "https://github.com/GoogleContainerTools/kaniko",
+        "https://github.com/tektoncd-catalog/kaniko"
+      ],
+      "github_stars": 486,
+      "latest_release": "v1.29.4",
+      "latest_release_date": "2026-12-22 06:04",
+      "latest_release_date_note": "GitHub published_at 2026-12-21T22:04:43Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false
+    }
+  ]
+}
