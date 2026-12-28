@@ -315,3 +315,14 @@ test('2026-12-28 ninth batch verifies official local YAMAP icon and notice', () 
   const notice = readFileSync(new URL('site/public/licenses/product-logos/' + id + '.txt', root), 'utf8');
   assert.ok(notice.includes(source) && notice.includes(digest) && notice.includes('16px'));
 });
+
+test('2026-12-28 tenth batch verifies original official XDM icon and notice', () => {
+  const id = 'xdm';
+  const source = 'https://raw.githubusercontent.com/subhra74/xdm/15253218db74c99d2b7f13b8b73be8065ad39380/xdm-app/src/main/resources/images/xdm-logo-128.png';
+  const digest = 'd220db01ef3673c8d75576da50555b277a9d509f954007eee828f897889f4131';
+  assert.equal(sources[id], source);
+  assert.equal(extensionOf(id), 'png');
+  assert.equal(createHash('sha256').update(readFileSync(new URL(id + '.png', assetDir))).digest('hex'), digest);
+  const notice = readFileSync(new URL('site/public/licenses/product-logos/' + id + '.txt', root), 'utf8');
+  assert.ok(notice.includes(source) && notice.includes(digest) && notice.includes('community material'));
+});

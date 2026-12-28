@@ -879,3 +879,8 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 ## 2026-12-28 第九批：官方品牌标识（#1862）
 
 - [yamap](https://image.yamap.co.jp/help/yamap_logodata.zip)：官方帮助中心提供数字媒体使用的 Logo 包与品牌指南 v2.2（2026-03-18），第 3、7–8 页规定响应式 Level 4 小尺寸红色图形，建议最小 16px。原包成员 `yamap_logodata/RGB/triangle/png/yamap_logo_color_triangle.png`（470×470），保持完整透明画布、隔离区、颜色及比例，等比缩放为 192×192 无损 WebP；当前最小图形约 19px，不暗示背书，不分发完整品牌包或指南。[官方说明](https://help.yamap.com/hc/ja/articles/900000917966)；原稿 SHA-256 `aaaf6303ec2105e2e092206bfb8c6326399606c813673354c702e8c5e4bc43a1`，展示 SHA-256 `0be3e4b1e296208b9bb9415e3822c7fdbb93ff43121cf7504593dcbfaf2cede9`。
+
+
+## 2026-12-28 第十批：官方品牌标识（#1864）
+
+- [xdm](https://raw.githubusercontent.com/subhra74/xdm/15253218db74c99d2b7f13b8b73be8065ad39380/xdm-app/src/main/resources/images/xdm-logo-128.png)：官方桌面客户端 128×128 PNG，与[官网页头 Logo](https://xtremedownloadmanager.com/assets/img/logo/xdm-logo-128.png)逐字节相同，不是 favicon。官方项目[商标政策](https://github.com/subhra74/xdm/blob/15253218db74c99d2b7f13b8b73be8065ad39380/xdm-android/TRADEMARK.md)允许明确非官方的社区材料使用名称及标志；本开源社区软件目录仅用于事实性辨识官方 XDM，不用作本站品牌或广告，不暗示关联、赞助、背书，不改变原稿、不主张商标或艺术品重新许可。直接使用原 PNG（未裁切、未改色、未转换），原稿及展示 SHA-256 `d220db01ef3673c8d75576da50555b277a9d509f954007eee828f897889f4131`。
