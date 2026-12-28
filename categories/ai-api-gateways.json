@@ -1,7 +1,7 @@
 {
   "category_slug": "ai-api-gateways",
   "category_name_zh": "AI 模型 API 网关",
-  "collected_at": "2026-12-24",
+  "collected_at": "2026-12-28",
   "collected_at_timezone": "Asia/Shanghai",
   "notes": "这里比对获得授权的模型 API 网关与路由软件，而非免费模型供应商。软件免费不代表模型 Token 免费，也不赋予上游账号或订阅的共享、转售或额外使用权限。仅接入有合法授权的模型与密钥；预算与限流不是绝对扣费上限，自动重试和并发可能产生额外费用。注意网关会接触请求、响应及密钥，按需脱敏、隔离日志与缓存，核对上游服务条款。",
   "features": [
@@ -303,6 +303,254 @@
       ],
       "collected_at": "2026-12-24",
       "verified_at": "2026-12-24"
+    },
+    {
+      "id": "bifrost-gateway",
+      "name": "Bifrost",
+      "official_url": "https://www.getmaxim.ai/bifrost",
+      "platforms": [
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0（公开 Gateway 源码）",
+      "pricing_model": "免费增值",
+      "summary": "Go 开发的模型网关，提供统一 API、故障切换、层级预算、虚拟 Key、语义缓存和用量观察。",
+      "price_summary": "Apache-2.0 公开核心可免费自建；企业部署和高级治理另行报价，上游模型与资源费用另计。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "单节点自建公开核心，提供自己的合法上游密钥及资源。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "集群、高级治理、安全及企业部署定制价格，未核实公开固定报价。"
+        }
+      ],
+      "free_tier_limits": "版本按组件分别发布：公开 transports/v2.9.2（2026-12-18）与 core/v1.21.0；GitHub 最新标记 ent-v2.9.2-base 是企业组件，不将其当成公开核心发行版。公开版单节点运行；仅共享 PostgreSQL 不支持多个 OSS 节点的实时状态同步，企业集群另有 RAFT。虚拟 Key、团队、客户及供应商可设置分层预算、请求与 Token 限制，可按 UTC 日历周期重置；重试、并发和供应商实际账单仍需核对。缓存依赖向量存储与缓存 Key，语义缓存会请求嵌入模型，可能产生额外费用和数据传输。关闭正文日志不等同于关闭所有元数据采集；日志配置存在客户端、Key、项目、请求头优先级，需限制覆盖权限。",
+      "github_stars": 10718,
+      "latest_release": "transports/v2.9.2",
+      "latest_release_date": "2026-12-18 22:34",
+      "maintenance_status": "活跃",
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "公开核心可自建为单节点；企业集群需要独立企业功能。"
+        },
+        "unified_api": {
+          "value": "yes",
+          "note": "统一 OpenAI 兼容接口，支持多家供应商；逐个模型验证协议能力。"
+        },
+        "routing": {
+          "value": "yes",
+          "note": "支持重试、负载均衡与 fallback；高级自适应负载均衡为企业能力。"
+        },
+        "virtual_keys": {
+          "value": "yes",
+          "note": "虚拟 Key 可绑定供应商、团队及客户，限制模型与预算；高级身份及项目治理另计。"
+        },
+        "budgets": {
+          "value": "yes",
+          "note": "层级成本预算、请求与 Token 速率限制，支持 UTC 日历周期重置；不是绝对账单上限。"
+        },
+        "usage_logs": {
+          "value": "yes",
+          "note": "日志、Token 与估算 USD 成本指标；应与上游账单核对。"
+        },
+        "response_cache": {
+          "value": "yes",
+          "note": "支持精确及语义缓存，需向量存储与缓存 Key；语义嵌入调用可能收费。"
+        },
+        "governance": {
+          "value": "partial",
+          "note": "正文日志单独控制；企业身份、审计、项目治理等能力另行提供。"
+        }
+      },
+      "sources": [
+        "https://github.com/maximhq/bifrost/releases/tag/transports%2Fv2.9.2",
+        "https://github.com/maximhq/bifrost/releases/tag/core%2Fv1.21.0",
+        "https://github.com/maximhq/bifrost/blob/transports/v2.9.2/LICENSE",
+        "https://github.com/maximhq/bifrost/blob/transports/v2.9.2/README.md",
+        "https://github.com/maximhq/bifrost/blob/transports/v2.9.2/docs/features/governance/budget-and-limits.mdx",
+        "https://github.com/maximhq/bifrost/blob/transports/v2.9.2/docs/features/governance/virtual-keys.mdx",
+        "https://github.com/maximhq/bifrost/blob/transports/v2.9.2/docs/features/semantic-caching.mdx",
+        "https://github.com/maximhq/bifrost/blob/transports/v2.9.2/docs/features/observability/content-logging.mdx",
+        "https://github.com/maximhq/bifrost/blob/transports/v2.9.2/docs/features/telemetry.mdx",
+        "https://github.com/maximhq/bifrost/blob/transports/v2.9.2/docs/deployment-guides/how-to/multinode.mdx",
+        "https://github.com/maximhq/bifrost/blob/transports/v2.9.2/docs/features/retries-and-fallbacks.mdx",
+        "https://github.com/maximhq/bifrost/blob/transports/v2.9.2/docs/deployment-guides/enterprise/overview.mdx"
+      ],
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28",
+      "github_url": "https://github.com/maximhq/bifrost",
+      "latest_release_date_note": "GitHub published_at 2026-12-18T14:34:56Z，已转换为 Asia/Shanghai"
+    },
+    {
+      "id": "agent-router",
+      "name": "Agent Router",
+      "official_url": "https://theagentrouter.ai/",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "原 Envoy AI Gateway，基于 Envoy 与 Envoy Gateway 的 Kubernetes 模型和 Agent 流量控制面，也可经 CLI 本地运行。",
+      "price_summary": "Apache-2.0 软件免费，需自行提供运行环境与获授权的模型服务；不含托管基础设施和模型费用。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自建开源网关及 CLI；Kubernetes 部署资源与上游服务按各自费用计。"
+        }
+      ],
+      "free_tier_limits": "Agent Router 是 Envoy AI Gateway 更名后的同一项目，代码、维护者、CRD、CLI aigw 和 API group 保持兼容，不与普通 Envoy Gateway 重复。基于 Envoy Gateway 的认证可使用 Key、JWT、mTLS、OIDC 或外部认证；不是独立发卡与商业账单系统。QuotaPolicy 面向供应商后端及模型，与客户端全局限流分开；部分限流按响应结束计 Token，流式失败或并发可能出现误差，不能承诺硬性费用封顶。访问日志、指标与链路可按需配置，未核实集成真实美元账单。Claude 提示词缓存的 cache_control 转换依赖 Anthropic、Vertex AI、Bedrock 服务端能力，不能当成网关自身完整响应缓存。",
+      "github_stars": 2572,
+      "latest_release": "v1.3.0",
+      "latest_release_date": "2026-11-19 02:44",
+      "maintenance_status": "活跃",
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "可在 Kubernetes 经 Envoy Gateway 与 Envoy 部署；另有独立 CLI。"
+        },
+        "unified_api": {
+          "value": "yes",
+          "note": "为多个模型供应商提供统一 OpenAI 兼容 API，具体协议能力随供应商而异。"
+        },
+        "routing": {
+          "value": "yes",
+          "note": "支持后端选择及供应商 fallback；重试范围依配置。"
+        },
+        "virtual_keys": {
+          "value": "partial",
+          "note": "通过 Envoy Gateway 认证策略实现 Key、JWT、mTLS 等访问控制，未核实独立虚拟 Key 签发平台。"
+        },
+        "budgets": {
+          "value": "partial",
+          "note": "上游 QuotaPolicy 与客户端速率限制分别配置；Token 在响应结束计费可能有误差。"
+        },
+        "usage_logs": {
+          "value": "partial",
+          "note": "可配置访问日志写入模型、Token 与 MCP 元数据，并提供指标；真实美元费用账本未核实。"
+        },
+        "response_cache": {
+          "value": "partial",
+          "note": "支持特定 Claude 上游的提示词缓存转换，网关独立完整响应缓存未核实。"
+        },
+        "governance": {
+          "value": "partial",
+          "note": "支持认证、权限策略、日志和指标配置；完整企业审计或脱敏能力未确认。"
+        }
+      },
+      "sources": [
+        "https://github.com/theagentrouter/agent-router",
+        "https://github.com/theagentrouter/agent-router/releases/tag/v1.3.0",
+        "https://github.com/theagentrouter/agent-router/blob/v1.3.0/LICENSE",
+        "https://github.com/theagentrouter/agent-router/blob/v1.3.0/README.md",
+        "https://github.com/theagentrouter/agent-router/blob/v1.3.0/site/docs/capabilities/traffic/quota-policy.md",
+        "https://github.com/theagentrouter/agent-router/blob/v1.3.0/site/docs/capabilities/traffic/usage-based-ratelimiting.md",
+        "https://github.com/theagentrouter/agent-router/blob/v1.3.0/site/docs/capabilities/traffic/provider-fallback.md",
+        "https://github.com/theagentrouter/agent-router/blob/v1.3.0/site/docs/capabilities/security/index.md",
+        "https://github.com/theagentrouter/agent-router/blob/v1.3.0/site/docs/capabilities/llm-integrations/prompt-caching.md",
+        "https://github.com/theagentrouter/agent-router/blob/v1.3.0/site/docs/capabilities/observability/accesslogs.md",
+        "https://github.com/theagentrouter/agent-router/blob/v1.3.0/site/docs/capabilities/observability/metrics.md"
+      ],
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28",
+      "github_url": "https://github.com/theagentrouter/agent-router",
+      "latest_release_date_note": "GitHub published_at 2026-11-18T18:44:18Z，已转换为 Asia/Shanghai"
+    },
+    {
+      "id": "cloudflare-ai-gateway",
+      "name": "Cloudflare AI Gateway",
+      "official_url": "https://developers.cloudflare.com/ai-gateway/",
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "专有托管服务",
+      "pricing_model": "免费增值",
+      "summary": "Cloudflare 托管模型网关，统一模型访问、路由、日志、预算策略、精确响应缓存和部分安全能力。",
+      "price_summary": "核心分析、缓存和限流免费；免费账户最多 10 个网关。日志、推理、Guardrails、Unified Billing 及导出按各自规则计费。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "核心功能免费；新账户共享 Observability 日摄入 0.5 GB、保留 7 天。"
+        },
+        {
+          "plan": "Workers Paid / Enterprise",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "付费账户 20 个网关；日志及其他资源存在额外费用，基础套餐与企业报价分开。"
+        }
+      ],
+      "free_tier_limits": "这是 Cloudflare 托管服务，不是可自建开源网关。免费账户 10 个网关，付费账户 20 个。2026-09-24 起首次建网关的客户采用 Workers Logs，免费共享 Observability 0.5 GB/天、保留 7 天，达到上限停止摄入并于 UTC 00:00 重置；付费每计费周期含 50 GB 摄入和 10 GB-month 存储，超出分别 US$0.25/GB 与 US$0.10/GB-month。更早客户 Legacy Logs 免费账户合计 100,000 条，付费每网关 10,000,000 条。Logpush 另计；DLP 扫描免费但无 Zero Trust 订阅仅两项预设，Guardrails 按 Workers AI 推理计费。Unified Billing 购买 credits 收取 5% 费用，托管凭证每账户每 60 秒 200 请求（BYOK 不适用该限额）。新网关默认认证及日志开启，缓存关闭；可独立停存正文而保留元数据。精确缓存文本/图像、TTL 60 秒至 1 个月，需防止自定义缓存 Key 跨用户混用。预算策略仍不能保证实际扣费绝对封顶。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "活跃",
+      "features": {
+        "self_host": {
+          "value": "no",
+          "note": "只提供 Cloudflare 托管网关，未提供可自建的完整网关源码。"
+        },
+        "unified_api": {
+          "value": "yes",
+          "note": "提供 OpenAI 兼容 REST 接口及供应商原生接口，也支持 AI binding；功能依端点而定。"
+        },
+        "routing": {
+          "value": "yes",
+          "note": "支持自动路由、模型别名、动态路由及多供应商回退，其中部分为 Beta。"
+        },
+        "virtual_keys": {
+          "value": "partial",
+          "note": "新网关需认证，支持网关范围 API Token 和 Access 身份；不同于独立虚拟 Key 发卡门户。"
+        },
+        "budgets": {
+          "value": "partial",
+          "note": "请求限流及 Beta 支出和模型访问策略；上游计费和并发风险仍需核对。"
+        },
+        "usage_logs": {
+          "value": "yes",
+          "note": "日志与用量成本分析；新旧日志计费、额度和保留期不同。"
+        },
+        "response_cache": {
+          "value": "yes",
+          "note": "文本及图像完整请求精确缓存，默认关闭，TTL 可设；自定义 Key 应隔离用户。"
+        },
+        "governance": {
+          "value": "partial",
+          "note": "支持身份、正文日志控制及 DLP，部分安全功能 Beta 或另外计费。"
+        }
+      },
+      "sources": [
+        "https://developers.cloudflare.com/ai-gateway/get-started/",
+        "https://developers.cloudflare.com/ai-gateway/reference/pricing/",
+        "https://developers.cloudflare.com/ai-gateway/reference/limits/",
+        "https://developers.cloudflare.com/ai-gateway/features/routing/dynamic-routing/",
+        "https://developers.cloudflare.com/ai-gateway/features/caching/",
+        "https://developers.cloudflare.com/ai-gateway/configuration/authentication/",
+        "https://developers.cloudflare.com/ai-gateway/features/policies/",
+        "https://developers.cloudflare.com/ai-gateway/observability/logging/",
+        "https://developers.cloudflare.com/ai-gateway/features/unified-billing/",
+        "https://developers.cloudflare.com/observability/pricing/"
+      ],
+      "collected_at": "2026-12-28",
+      "verified_at": "2026-12-28"
     }
   ]
 }

@@ -1,0 +1,9 @@
+# AI 模型 API 网关扩充核对（2026-12-28，Asia/Shanghai）
+
+关联 Issue #1868。只比对公开文档与 GitHub 元数据，未安装网关、请求上游模型、创建云资源或实测性能。已有三个产品的核实日期保持不变。新增条目分别标明免费软件、商业托管、上游模型与资源计费，以及预算和缓存边界。
+
+- **Bifrost**：[公开源码与许可证](https://github.com/maximhq/bifrost/blob/transports/v2.9.2/LICENSE)、[公开 transports/v2.9.2](https://github.com/maximhq/bifrost/releases/tag/transports%2Fv2.9.2)、[core/v1.21.0](https://github.com/maximhq/bifrost/releases/tag/core%2Fv1.21.0)。GitHub Latest 是企业组件 ent-v2.9.2-base，不代表公开 transport 版本；源代码与企业部署功能分开。Tagged 文档核对虚拟 Key、成本/请求/Token 限制、UTC 日历周期、正文日志控制、向量存储缓存与单节点 OSS 边界。嵌入模型、上游调用及基础设施可能产生费用。企业定价未核实固定报价。
+- **Agent Router**：[当前 README](https://github.com/theagentrouter/agent-router)、[v1.3.0](https://github.com/theagentrouter/agent-router/releases/tag/v1.3.0)，同一个原 Envoy AI Gateway 项目，不与普通 Envoy Gateway 混合。v1.3.0 官方 CLI 资产包括 darwin-arm64、linux-amd64、linux-arm64，不声称 Windows 支持。QuotaPolicy 是上游配额，客户端限制另设；流式失败与并发可能影响实际 Token 计量。认证策略不是虚拟 Key 签发门户，供应商提示词缓存不是完整网关响应缓存。真实美元账单未确认。
+- **Cloudflare AI Gateway**：[Pricing](https://developers.cloudflare.com/ai-gateway/reference/pricing/)、[Limits](https://developers.cloudflare.com/ai-gateway/reference/limits/)、[Observability Pricing](https://developers.cloudflare.com/observability/pricing/)。核心免费并不等于模型调用免费。2026-09-24 起首次建网关的客户使用 Workers Logs，Observability 额度在账户级共享，与旧版 Legacy Logs 额度有区别。Unified Billing credits 购买收取 5% 费用；自备合法上游 Key 的计费和限额另行核对。认证默认开、缓存默认关、日志默认开；可以关闭正文存储并保留元数据。动态路由和策略的 Beta 能力不当成稳定生产承诺。
+- **TensorZero 暂不新增**：[项目已归档](https://github.com/tensorzero/tensorzero)（2026-06-12），[官网](https://www.tensorzero.com/) 说明不再维护。没有将历史源码或下载量当作当前活跃状态。
+- **标识**：Bifrost 有 [官方品牌素材](https://www.getmaxim.ai/brand-assets)，但现有紧凑卡片的留白与品牌限制匹配尚未完整确认；Agent Router README 链接 [LF Projects](https://lfprojects.org/) 政策，当前卡片内部跳转的允许范围未确认；Cloudflare AI Gateway 独立产品标识及用途授权未确认，不能用通用 Cloudflare 标志代替。三个条目暂用站标。
