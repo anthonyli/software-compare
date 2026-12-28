@@ -1,0 +1,469 @@
+{
+  "category_slug": "programmatic-video",
+  "category_name_zh": "代码驱动视频与动效",
+  "collected_at": "2026-12-29",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "本类比较用代码定义场景并导出视频的引擎，而非通用剪辑器或模型生成视频。免费渲染引擎不代表免费 AI、计算、素材或编码器专利使用。源码可见不等于开源；本地渲染也不等于无遥测或无外部资源。未核实功能不作否定结论。",
+  "features": [
+    {
+      "key": "code_composition",
+      "label": "代码化场景"
+    },
+    {
+      "key": "preview",
+      "label": "交互式预览"
+    },
+    {
+      "key": "headless_render",
+      "label": "无界面批量渲染"
+    },
+    {
+      "key": "parameterization",
+      "label": "参数化模板"
+    },
+    {
+      "key": "audio",
+      "label": "音频同步及导出"
+    },
+    {
+      "key": "browser_player",
+      "label": "网页嵌入播放"
+    },
+    {
+      "key": "local_render",
+      "label": "本地文件渲染"
+    },
+    {
+      "key": "free_commercial",
+      "label": "免费商用范围"
+    }
+  ],
+  "products": [
+    {
+      "id": "remotion",
+      "name": "Remotion",
+      "official_url": "https://remotion.dev",
+      "github_url": "https://github.com/remotion-dev/remotion",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "Web"
+      ],
+      "open_source": false,
+      "license": "Remotion License",
+      "pricing_model": "免费增值",
+      "summary": "React / TypeScript 视频组合、Studio 时间线、可参数化视频与独立渲染 API。",
+      "price_summary": "个人、符合条件的小团队免费；当前官网 Creators $25/人/月；Automators $0.01/次渲染，最低 $100/月；Enterprise 最低 $500/月。",
+      "free_tier_limits": "目前 GitHub 稳定版 4.0.552 使用自定义许可证，源码公开不代表开源。个人、最多 3 名员工企业、非营利等符合条件才免费；商业成片可在许可证范围内制作。基础设施和素材授权另计。4.x 与即将到来的 5.0 条款必须分开：升级 5.0 才适用新版计入承包商和创始人的明确口径及 Automators 使用报告义务；浏览器端渲染已有遥测，服务端旧版使用报告可选。企业须按实际范围核实许可，不将个人免费等同企业无限制商用。",
+      "prices": [
+        {
+          "plan": "Free License",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "符合许可资格；渲染计算资源另计。"
+        },
+        {
+          "plan": "Creators",
+          "price": "25",
+          "currency": "USD",
+          "period": "month",
+          "note": "每实际使用者；非自动化低量制作。"
+        },
+        {
+          "plan": "Automators",
+          "price": "100",
+          "currency": "USD",
+          "period": "month",
+          "note": "最低消费；$0.01/次生产渲染；价格以官网为准。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "500",
+          "currency": "USD",
+          "period": "month",
+          "note": "最低消费，不是固定全包价格。"
+        }
+      ],
+      "features": {
+        "code_composition": {
+          "value": "yes",
+          "note": "React 组件与帧时间。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "Studio 时间线和播放器。"
+        },
+        "headless_render": {
+          "value": "yes",
+          "note": "Node 服务端 renderMedia 等；云节点另计。"
+        },
+        "parameterization": {
+          "value": "yes",
+          "note": "输入 props 与动态时长等。"
+        },
+        "audio": {
+          "value": "yes",
+          "note": "音轨、媒体组件与视频导出。"
+        },
+        "browser_player": {
+          "value": "yes",
+          "note": "Remotion Player，许可使用场景需核实。"
+        },
+        "local_render": {
+          "value": "yes",
+          "note": "本地渲染可用；浏览器端渲染遥测不能关闭，外部依赖或素材可能联网。"
+        },
+        "free_commercial": {
+          "value": "partial",
+          "note": "仅符合免费许可证的个人与组织。"
+        }
+      },
+      "sources": [
+        "https://github.com/remotion-dev/remotion",
+        "https://github.com/remotion-dev/remotion/releases/tag/v4.0.552",
+        "https://github.com/remotion-dev/remotion/blob/v4.0.552/LICENSE.md",
+        "https://www.remotion.dev/docs/license/pricing",
+        "https://www.remotion.dev/docs/license/faq",
+        "https://www.remotion.dev/docs/license/5-0-changes",
+        "https://www.remotion.dev/docs/renderer/render-media",
+        "https://www.remotion.dev/docs/client-side-rendering/"
+      ],
+      "github_stars": 82074,
+      "latest_release": "v4.0.552",
+      "latest_release_date": "2026-12-28 17:50",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false,
+      "latest_release_date_note": "GitHub published_at 2026-12-28T09:50:00Z，已转换为 Asia/Shanghai"
+    },
+    {
+      "id": "hyperframes",
+      "name": "HyperFrames",
+      "official_url": "https://hyperframes.studio",
+      "github_url": "https://github.com/heygen-com/hyperframes",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0 (framework/CLI)",
+      "pricing_model": "免费增值",
+      "summary": "HTML/CSS/JS 时间线与按帧渲染；开源 CLI 和单独的 Studio/托管 AI 服务。",
+      "price_summary": "开源框架与本地 CLI 免费；Studio Free 本地导出不限，Pro $25/月 25,000 credits，Max $59/月 60,000 credits。",
+      "free_tier_limits": "本地 CLI 无需账户。Studio 需要 HeyGen 免费账号；Free 显示一次性 5,000 credits，新账号因国家不同最多 20,000，额度不按月补充；AI 视频片段每月 3 个，免费层无云导出和云项目。Pro/Max 云导出不限、积分按月且可结转一个月，模型消耗按具体功能。外部 Agent 订阅、托管语音/头像、个人自建计算及素材权利另计。免费层是否需绑卡未核实。",
+      "prices": [
+        {
+          "plan": "CLI / Studio Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "本地导出不限；Studio AI 额度有条件。"
+        },
+        {
+          "plan": "Pro",
+          "price": "25",
+          "currency": "USD",
+          "period": "month",
+          "note": "25,000 credits/月；非首月优惠价。"
+        },
+        {
+          "plan": "Max",
+          "price": "59",
+          "currency": "USD",
+          "period": "month",
+          "note": "60,000 credits/月；非首月优惠价。"
+        }
+      ],
+      "features": {
+        "code_composition": {
+          "value": "yes",
+          "note": "HTML/CSS/JS 与可寻址时间线。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "本地预览与 Studio 应用。"
+        },
+        "headless_render": {
+          "value": "yes",
+          "note": "CLI 渲染与可自建执行环境。"
+        },
+        "parameterization": {
+          "value": "yes",
+          "note": "可复用 HTML 组合与模板化素材；不等于托管生成免费。"
+        },
+        "audio": {
+          "value": "yes",
+          "note": "支持媒体音轨与视频导出。"
+        },
+        "browser_player": {
+          "value": "unknown",
+          "note": "未核实稳定版通用独立可嵌入播放器 API。"
+        },
+        "local_render": {
+          "value": "yes",
+          "note": "本地 CLI 免费，无需账户；CLI 遥测可关闭，托管连接器会上传项目。"
+        },
+        "free_commercial": {
+          "value": "yes",
+          "note": "Apache-2.0 核心框架；素材与云产品独立。"
+        }
+      },
+      "sources": [
+        "https://github.com/heygen-com/hyperframes",
+        "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.80",
+        "https://github.com/heygen-com/hyperframes/blob/v0.10.80/LICENSE",
+        "https://github.com/heygen-com/hyperframes/blob/v0.10.80/docs/faq.mdx",
+        "https://hyperframes.studio/pricing",
+        "https://hyperframes.studio/about"
+      ],
+      "github_stars": 115494,
+      "latest_release": "v0.10.80",
+      "latest_release_date": "2026-12-28 19:12",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false,
+      "latest_release_date_note": "GitHub published_at 2026-12-28T11:12:36Z，已转换为 Asia/Shanghai"
+    },
+    {
+      "id": "motion-canvas",
+      "name": "Motion Canvas",
+      "official_url": "https://motion-canvas.io",
+      "github_url": "https://github.com/motion-canvas/motion-canvas",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "TypeScript generator 驱动的矢量动效，浏览器编辑器实时预览。",
+      "price_summary": "MIT 开源核心免费，外部运行环境和素材另计。",
+      "free_tier_limits": "默认使用图像序列或 FFmpeg 插件输出视频。新项目通常包含 FFmpeg 导出器；旧项目需配置。项目音轨可同步和导出，但未核实稳定版多轨混音或独立服务端无界面渲染 API。官方仓库未归档，发行版长时间未更新。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "无软件付费限制；计算资源与素材独立。"
+        }
+      ],
+      "features": {
+        "code_composition": {
+          "value": "yes",
+          "note": "TypeScript generator 与 Canvas 2D。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "实时编辑器、时间线与演示模式。"
+        },
+        "headless_render": {
+          "value": "partial",
+          "note": "支持编辑器 URL 触发渲染；未核实稳定独立 headless API。"
+        },
+        "parameterization": {
+          "value": "partial",
+          "note": "代码可复用场景；未核实 Revideo 式服务端动态输入 API。"
+        },
+        "audio": {
+          "value": "partial",
+          "note": "项目音轨、偏移与 FFmpeg 导出；多轨混音未核实。"
+        },
+        "browser_player": {
+          "value": "yes",
+          "note": "player 自定义元素在网页显示动画。"
+        },
+        "local_render": {
+          "value": "yes",
+          "note": "Vite 本地服务与图像序列/FFmpeg 导出；不代表外部素材离线。"
+        },
+        "free_commercial": {
+          "value": "yes",
+          "note": "MIT 核心，遵守声明与依赖/素材许可。"
+        }
+      },
+      "sources": [
+        "https://github.com/motion-canvas/motion-canvas",
+        "https://github.com/motion-canvas/motion-canvas/releases/tag/v3.17.2",
+        "https://github.com/motion-canvas/motion-canvas/blob/v3.17.2/LICENSE",
+        "https://github.com/motion-canvas/motion-canvas/blob/v3.17.2/README.md",
+        "https://motion-canvas.io/docs/rendering/",
+        "https://motion-canvas.io/docs/rendering/video/",
+        "https://motion-canvas.io/docs/media/",
+        "https://motion-canvas.io/blog/version-3.8.0/",
+        "https://motion-canvas.io/docs/configuration/"
+      ],
+      "github_stars": 21776,
+      "latest_release": "v3.17.2",
+      "latest_release_date": "2024-12-15 04:26",
+      "maintenance_status": "低频维护",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false,
+      "latest_release_date_note": "GitHub published_at 2024-12-14T20:26:49Z，已转换为 Asia/Shanghai"
+    },
+    {
+      "id": "manim-community",
+      "name": "Manim Community",
+      "official_url": "https://www.manim.community",
+      "github_url": "https://github.com/ManimCommunity/manim",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "Python 数学、图解与科普动画引擎，Cairo/OpenGL 两类渲染器。",
+      "price_summary": "MIT 开源引擎免费；字体、LaTeX 及其他依赖和计算资源另计。",
+      "free_tier_limits": "与原版 ManimGL 是独立项目。Cairo/OpenGL 可输出文件；0.22 默认格式自动选择，普通 MP4、透明 MOV 或 WebM；透明 MP4 不支持。普通文本不必安装 LaTeX，但公式需相关工具。OpenGL 实时预览若要同时录制需显式文件格式；不是通用视频编辑器，现成播放器嵌入未核实。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，渲染计算和素材另计。"
+        }
+      ],
+      "features": {
+        "code_composition": {
+          "value": "yes",
+          "note": "Python Scene 与动画对象。"
+        },
+        "preview": {
+          "value": "partial",
+          "note": "OpenGL 实时窗口与播放文件，非完整可视化时间线。"
+        },
+        "headless_render": {
+          "value": "yes",
+          "note": "manim render CLI 与批量脚本。"
+        },
+        "parameterization": {
+          "value": "yes",
+          "note": "Python 场景类与参数化编程。"
+        },
+        "audio": {
+          "value": "yes",
+          "note": "Scene.add_sound，音轨合成；不等同完整音频编辑器。"
+        },
+        "browser_player": {
+          "value": "unknown",
+          "note": "未核实通用网页播放器组件。"
+        },
+        "local_render": {
+          "value": "yes",
+          "note": "本地渲染；OpenGL 依赖设备环境。"
+        },
+        "free_commercial": {
+          "value": "yes",
+          "note": "MIT 软件本身可商用，素材独立授权。"
+        }
+      },
+      "sources": [
+        "https://github.com/ManimCommunity/manim",
+        "https://github.com/ManimCommunity/manim/releases/tag/v0.22.1",
+        "https://github.com/ManimCommunity/manim/blob/v0.22.1/LICENSE",
+        "https://docs.manim.community/en/stable/installation.html",
+        "https://docs.manim.community/en/stable/changelog/0.22.0-changelog.html",
+        "https://docs.manim.community/en/stable/tutorials/output_and_config.html",
+        "https://docs.manim.community/en/stable/reference/manim.scene.scene.Scene.html"
+      ],
+      "github_stars": 45114,
+      "latest_release": "v0.22.1",
+      "latest_release_date": "2026-10-28 04:46",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false,
+      "latest_release_date_note": "GitHub published_at 2026-10-27T20:46:53Z，已转换为 Asia/Shanghai"
+    },
+    {
+      "id": "revideo",
+      "name": "Revideo",
+      "official_url": "https://midrender.com/revideo",
+      "github_url": "https://github.com/midrender/revideo",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "Motion Canvas 衍生的 TypeScript 视频模板和无界面渲染引擎。",
+      "price_summary": "开源引擎 MIT 免费；Midrender 托管编辑器及云服务不包含。",
+      "free_tier_limits": "依赖 Node、无界面浏览器和 FFmpeg 等环境；通过 renderVideo 渲染动态模板，支持嵌入 React Player。匿名渲染计数经 PostHog，DISABLE_TELEMETRY=true 可关闭；官方团队主要转向 Midrender，未找到 GitHub 正式发行版。云节点、素材和托管商业产品独立。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "MIT 引擎免费；部署成本另计。"
+        }
+      ],
+      "features": {
+        "code_composition": {
+          "value": "yes",
+          "note": "TypeScript generator 场景。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "本地编辑器与实时预览。"
+        },
+        "headless_render": {
+          "value": "yes",
+          "note": "renderVideo/CLI 服务端接口及分段并行。"
+        },
+        "parameterization": {
+          "value": "yes",
+          "note": "动态 variables 传入模板。"
+        },
+        "audio": {
+          "value": "yes",
+          "note": "Video/Audio 与 FFmpeg 混合，分段音画需正确合并。"
+        },
+        "browser_player": {
+          "value": "yes",
+          "note": "React Player 可嵌入网页并传入变量。"
+        },
+        "local_render": {
+          "value": "yes",
+          "note": "本机运行 Node 与 headless 浏览器；可关闭遥测，素材来源仍需控制。"
+        },
+        "free_commercial": {
+          "value": "yes",
+          "note": "MIT 引擎；Midrender 和素材许可另计。"
+        }
+      },
+      "sources": [
+        "https://github.com/midrender/revideo",
+        "https://github.com/midrender/revideo/blob/main/LICENSE",
+        "https://github.com/midrender/revideo/blob/main/README.md",
+        "https://midrender.com/revideo",
+        "https://midrender.com/revideo/docs/guide/rendering-videos",
+        "https://midrender.com/revideo/docs/api-reference/renderer/renderVideo",
+        "https://midrender.com/revideo/docs/guide/parameterized-video"
+      ],
+      "github_stars": 4317,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "低频维护",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false,
+      "latest_release_date_note": "未找到 GitHub 正式发行版；不能把 npm 包版本当作 GitHub 发行版。"
+    }
+  ]
+}
