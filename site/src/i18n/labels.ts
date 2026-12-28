@@ -215,6 +215,7 @@ export const categoryNames: Record<string, { zh: string; en: string }> = {
   "quick-translation-ocr": { zh: "快捷翻译与 OCR", en: "Quick translation and OCR" },
   "input-source-switchers": { zh: "输入源切换工具", en: "Input source switchers" },
   "chinese-input-methods": { zh: "中文输入法", en: "Chinese input methods" },
+  "system-voice-dictation": { zh: "系统级 AI 语音输入与听写", en: "System-wide AI voice dictation" },
   "rss-readers": { zh: "RSS 阅读器", en: "RSS readers" },
   "menu-bar-calendars": { zh: "菜单栏日历", en: "Menu-bar calendars" },
   "finder-file-moves": { zh: "Finder 文件移动快捷键", en: "Finder file move shortcuts" },
@@ -253,6 +254,15 @@ export const groupNames: Record<string, { zh: string; en: string }> = {
 
 /** Feature column labels keyed by "slug:key". */
 export const featureColumns: Record<string, { zh: string; en: string }> = {
+  "system-voice-dictation:system_input": { zh: "跨应用语音输入", en: "Cross-app dictation" },
+  "system-voice-dictation:chinese": { zh: "中文听写", en: "Chinese dictation" },
+  "system-voice-dictation:offline": { zh: "本地离线识别", en: "Offline recognition" },
+  "system-voice-dictation:ai_format": { zh: "AI 润色或编辑", en: "AI formatting or editing" },
+  "system-voice-dictation:dictionary": { zh: "自定义词典/替换", en: "Custom vocabulary/replacements" },
+  "system-voice-dictation:context": { zh: "应用上下文", en: "App context" },
+  "system-voice-dictation:hotkey": { zh: "快捷键或浮窗", en: "Hotkeys or floating controls" },
+  "system-voice-dictation:realtime": { zh: "边说边显示", en: "Realtime preview" },
+  "system-voice-dictation:history": { zh: "听写历史", en: "Dictation history" },
   "website-change-monitoring:text_diff": { zh: "文本与元素差异", en: "Text and element differences" },
   "website-change-monitoring:visual_diff": { zh: "截图视觉差异", en: "Visual screenshot differences" },
   "website-change-monitoring:javascript": { zh: "JavaScript 页面", en: "JavaScript pages" },
