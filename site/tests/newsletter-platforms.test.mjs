@@ -34,3 +34,14 @@ test("Kit exact official editorial product mark is retained",()=>{
  assert.equal(sha("../public/licenses/product-logos/kit-newsletter-source.svg.txt"),"5af1b83a71fbcb67bbd0b25cb16e809429f12476afb6e04bb3a8e491884df0ac");
  assert.match(fs.readFileSync(new URL("../public/licenses/product-logos/kit-newsletter.txt",import.meta.url),"utf8"),/https:\/\/kit.com\/brand/);
 });
+
+test('The interactive search preview keeps all three email tool groups discoverable',async()=>{
+ const {prepareSearchIndex,searchCatalog,SEARCH_PREVIEW_LIMIT}=await import('../src/lib/search.mjs');
+ const rows=['transactional-email','email-clients','newsletter-platforms'].flatMap(slug=>{
+  const category=read('categories/'+slug+'.json');
+  return category.products.map(p=>({...p,category_name:category.category_name_zh}));
+ });
+ const hits=searchCatalog(prepareSearchIndex(rows),'邮件',SEARCH_PREVIEW_LIMIT).map(p=>p.id);
+ for(const id of ['resend','brevo','mailersend','buttondown','beehiiv','kit-newsletter','mailerlite','substack','listmonk','apple-mail','thunderbird'])assert(hits.includes(id),id);
+ assert.equal(SEARCH_PREVIEW_LIMIT,24);
+});

@@ -116,6 +116,9 @@ function includedProductQuestion(normalized) {
   return english?.[1].trim() || '';
 }
 
+// The scrollable interactive preview accommodates broad categories without changing the API default.
+export const SEARCH_PREVIEW_LIMIT = 24;
+
 export function searchCatalog(index, query, limit = 12) {
   const normalized = normalizeSearch(query);
   if (!normalized || normalized.length > 200) return [];
