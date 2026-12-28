@@ -889,3 +889,8 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 ## 2026-12-28 第十一批：官方品牌标识（#1866）
 
 - [mozilla-vpn](https://raw.githubusercontent.com/mozilla-mobile/mozilla-vpn-client/ce3e26b198556631a36bc97f063185d4df138ce8/macos/app/Images.xcassets/AppIcon.appiconset/128.png)：官方 macOS 应用 128×128 PNG，[稳定版 v2.41.0](https://raw.githubusercontent.com/mozilla-mobile/mozilla-vpn-client/v2.41.0/macos/app/Images.xcassets/AppIcon.appiconset/128.png)逐字节一致。按[官方商标政策](https://www.mozilla.org/en-US/foundation/trademarks/policy/)仅作准确的官方产品识别；原始 PNG 保留透明区，不改色、不裁切、不转码。最小图形约 20px，四周约 5px 隔离区。源文件按照[上游许可](https://github.com/mozilla-mobile/mozilla-vpn-client/blob/ce3e26b198556631a36bc97f063185d4df138ce8/LICENSE.md)提供原稿与 MPL 2.0 许可记录，商标权另行适用，不暗示关联/背书。原图及展示 SHA-256 `4c22b23eb4f247776f753c6ca72127ec6d4810e2dc42b82946fc949ba3edf19a`。
+
+
+## 2026-12-29 Kit 电子报官方产品标志（#1884）
+
+- [kit-newsletter](https://media.kit.com/images/logos/kit-logo-soft-black.svg)：Kit [官方品牌资产](https://kit.com/brand) 明确提供供评价文章及谈论品牌的现行 Soft black Logo，并提供 SVG、PNG、JPG 版本。保留完整原始矢量画布比例、原始颜色，无裁切、无重绘，透明留边以 192×192 无损 WebP 本地呈现，白底仅用于事实性独立产品辨识，不暗示关联或认可，不主张商标或通用再许可。原稿 SHA-256 `5af1b83a71fbcb67bbd0b25cb16e809429f12476afb6e04bb3a8e491884df0ac`，展示 SHA-256 `9c0f08fab16cd8d049a0a300f7812bc0f3ecda37bc5c398fe9bd16020975ef10`。Buttondown 官方案例提供原始 SVG，但修改需先询问；现有资产系统只支持 PNG/WebP，且无单独允许转码的证据，暂保留默认。Substack 品牌指南明确不授予商标许可，MailerLite 要求在使用处声明非关联且有额外使用条款，beehiiv 与 listmonk 的精确产品标志许可未核实，暂用默认站标。

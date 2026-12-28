@@ -1,0 +1,630 @@
+{
+  "category_slug": "newsletter-platforms",
+  "category_name_zh": "Newsletter 电子报与创作者邮件订阅工具",
+  "collected_at": "2026-12-29",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "这里比较经读者同意订阅的电子报发布和邮件营销工具，不是事务邮件 API 或 RSS 阅读器。订阅者数量、邮件发送次数、付费抽成与支付处理费是不同维度；免费发报不代表免费收款。支付地区、账户身份、税费、域名、名单迁移、同意记录和营销合规须单独确认。自建本体免费不等于 SMTP 或服务器免费。",
+  "features": [
+    {
+      "key": "broadcast",
+      "label": "订阅邮件发送"
+    },
+    {
+      "key": "web_archive",
+      "label": "网页归档"
+    },
+    {
+      "key": "signup",
+      "label": "订阅表单"
+    },
+    {
+      "key": "segmentation",
+      "label": "名单分组与筛选"
+    },
+    {
+      "key": "automation",
+      "label": "自动化序列"
+    },
+    {
+      "key": "export",
+      "label": "订阅者名单导出"
+    },
+    {
+      "key": "custom_domain",
+      "label": "自定义域名"
+    },
+    {
+      "key": "paid_subscription",
+      "label": "付费订阅"
+    },
+    {
+      "key": "analytics",
+      "label": "邮件数据统计"
+    },
+    {
+      "key": "self_host",
+      "label": "自托管"
+    }
+  ],
+  "products": [
+    {
+      "id": "buttondown",
+      "name": "Buttondown",
+      "official_url": "https://buttondown.com/",
+      "github_url": null,
+      "license": "Proprietary",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "轻量电子报发布工具，支持 Markdown、邮件及 Web 归档。",
+      "price_summary": "首 100 位活跃订阅者免费；按名单规模计费，付费订阅功能另加 $9/月。",
+      "free_tier_limits": "定价页首 100 位活跃订阅者免费，含富文本/Markdown、发件自有域名及托管归档；基价假设每天最多向整个名单发送一封，大量发送另询。分组/统计/付费订阅/RSS 转邮件各 $9/月附加；自动化或归档自有域名各 $29/月。付费订阅连接 Stripe，平台不按订阅收入比例额外抽成的宣传不包括固定附加费用或支付手续费；地区与账户资格须核实，未实测。超过 100 人的基价按名单动态报价，具体金额以官方报价为准。",
+      "prices": [
+        {
+          "plan": "Free first 100",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Paid subscriptions add-on",
+          "price": "9",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Analytics add-on",
+          "price": "9",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Automation add-on",
+          "price": "29",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Custom archive domain add-on",
+          "price": "29",
+          "currency": "USD",
+          "period": "month"
+        }
+      ],
+      "features": {
+        "broadcast": {
+          "value": "yes",
+          "note": "每日整名单最多一封为标准计价假设。"
+        },
+        "web_archive": {
+          "value": "yes",
+          "note": "托管归档包含在基本方案。"
+        },
+        "signup": {
+          "value": "yes",
+          "note": "官网提供订阅页及嵌入集成。"
+        },
+        "segmentation": {
+          "value": "paid",
+          "note": "标签/分组是附加项。"
+        },
+        "automation": {
+          "value": "paid",
+          "note": "自动化 $29/月附加。"
+        },
+        "export": {
+          "value": "yes",
+          "note": "导出 API 支持 CSV 及邮件 Markdown。"
+        },
+        "custom_domain": {
+          "value": "partial",
+          "note": "自定义发信域名包含；归档域名 $29/月。"
+        },
+        "paid_subscription": {
+          "value": "paid",
+          "note": "$9/月功能附加，Stripe 手续费另计。"
+        },
+        "analytics": {
+          "value": "paid",
+          "note": "Analytics 附加 $9/月。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "官方为托管产品。"
+        }
+      },
+      "sources": [
+        "https://buttondown.com/",
+        "https://buttondown.com/pricing",
+        "https://buttondown.com/features",
+        "https://docs.buttondown.com/paid-subscriptions",
+        "https://docs.buttondown.com/api-exports-introduction",
+        "https://docs.buttondown.com/data-exports-email",
+        "https://docs.buttondown.com/importing-your-data"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "托管服务，未核实统一版本及发行日期。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false
+    },
+    {
+      "id": "beehiiv",
+      "name": "beehiiv",
+      "official_url": "https://www.beehiiv.com/",
+      "github_url": null,
+      "license": "Proprietary",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "创作者电子报、站点、推荐网络和付费增长服务。",
+      "price_summary": "Free 2,500 人；1,000 人档 Lite $588/年、Pro $1,140/年。",
+      "free_tier_limits": "当前套餐为 Free、Lite、Pro、Enterprise（不要与旧 Launch/Scale/Max 混用）。Free 至多 2,500 人、1 份刊物、1 席，所有套餐邮件发送不计固定月次数上限；Lite 和 Pro 按人数阶梯计费，1,000 人档分别 $59/$109 月付或 $588/$1,140 年付。Lite 起含付费订阅、广告、自动化及 A/B；平台付费订阅抽成 0%，仍须满足 Stripe 收款资格且支付手续费另计。Pro 有去品牌、进阶统计和 Webhook，不保证收入。转移支付订阅不等于普通 CSV 导入。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Lite 1,000 monthly",
+          "price": "59",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Lite 1,000 annual",
+          "price": "588",
+          "currency": "USD",
+          "period": "year"
+        },
+        {
+          "plan": "Pro 1,000 monthly",
+          "price": "109",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Pro 1,000 annual",
+          "price": "1140",
+          "currency": "USD",
+          "period": "year"
+        }
+      ],
+      "features": {
+        "broadcast": {
+          "value": "yes",
+          "note": "所有方案发送不限固定次数。"
+        },
+        "web_archive": {
+          "value": "yes",
+          "note": "网站与电子报 Web 文章。"
+        },
+        "signup": {
+          "value": "yes",
+          "note": "落地页与订阅入口。"
+        },
+        "segmentation": {
+          "value": "yes",
+          "note": "名单字段和分组，进阶能力依方案。"
+        },
+        "automation": {
+          "value": "paid",
+          "note": "Lite 起自动化。"
+        },
+        "export": {
+          "value": "yes",
+          "note": "订阅者快速/完整 CSV 导出与文章内容导出。"
+        },
+        "custom_domain": {
+          "value": "yes",
+          "note": "官网支持连接既有域名，域名注册另计。"
+        },
+        "paid_subscription": {
+          "value": "paid",
+          "note": "Lite 起，0% 平台抽成；Stripe 费用另计。"
+        },
+        "analytics": {
+          "value": "partial",
+          "note": "基础统计；进阶分析 Pro。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "官方托管服务。"
+        }
+      },
+      "sources": [
+        "https://www.beehiiv.com/",
+        "https://www.beehiiv.com/pricing?subscriberCount=1000",
+        "https://www.beehiiv.com/pricing?subscriberCount=100000",
+        "https://www.beehiiv.com/blog/email-marketing-pricing",
+        "https://www.beehiiv.com/support/article/12258595483543-exporting-post-content-or-subscriber-data-from-beehiiv",
+        "https://www.beehiiv.com/migrate"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "托管服务，未核实统一版本及发行日期。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false
+    },
+    {
+      "id": "kit-newsletter",
+      "name": "Kit（ConvertKit）",
+      "official_url": "https://kit.com/",
+      "github_url": null,
+      "license": "Proprietary",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向创作者的邮件营销、订阅表单、自动化和数字产品销售。",
+      "price_summary": "Free 至 10,000 人；1,000 人档 Creator $390/年、Pro $790/年。",
+      "free_tier_limits": "Free 至 10,000 人，广播、表单和落地页不限固定数量，含基础分组；新版 Free 文档明确视觉自动化、邮件序列、规则及 RSS 活动属于付费方案，Creator 起无限视觉自动化/序列。免费注册会进入 Creator Network，5 个智能推荐位可编辑也可关闭，付费方案获更高推荐优先级；品牌移除付费。1,000 人档 Creator 年付 $390（官网所示月均数为约值），Pro 年付 $790，名单规模越大价格变化。Commerce 免费方案也可使用，成交费 3.5%+$0.30（含支付处理），须新建符合要求的 Stripe 收款账户。官方可售卖地区列表含香港、新加坡、日本、美国等，不含中国大陆，不能仅因拥有账号就推断可收款。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Creator 1,000 annual",
+          "price": "390",
+          "currency": "USD",
+          "period": "year"
+        },
+        {
+          "plan": "Pro 1,000 annual",
+          "price": "790",
+          "currency": "USD",
+          "period": "year"
+        }
+      ],
+      "features": {
+        "broadcast": {
+          "value": "yes",
+          "note": "免费不限广播次数。"
+        },
+        "web_archive": {
+          "value": "yes",
+          "note": "Newsletter Site。"
+        },
+        "signup": {
+          "value": "yes",
+          "note": "免费不限表单及落地页。"
+        },
+        "segmentation": {
+          "value": "yes",
+          "note": "标签和订阅者分组。"
+        },
+        "automation": {
+          "value": "paid",
+          "note": "当前 Free 说明视觉自动化与序列均需付费；Creator 起无限。"
+        },
+        "export": {
+          "value": "yes",
+          "note": "CSV 名单导出，付款详细资料迁移须另核。"
+        },
+        "custom_domain": {
+          "value": "yes",
+          "note": "可配置自有发信/站点域名，域名费独立。"
+        },
+        "paid_subscription": {
+          "value": "yes",
+          "note": "Commerce 全方案，3.5%+$0.30。"
+        },
+        "analytics": {
+          "value": "partial",
+          "note": "基础报表，Pro 进阶参与及投递报告。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "官方托管服务。"
+        }
+      },
+      "sources": [
+        "https://kit.com/",
+        "https://kit.com/pricing",
+        "https://help.kit.com/en/articles/16627071-the-kit-free-plan",
+        "https://help.kit.com/en/articles/4199324-sell-digital-products-with-kit-overview-and-faqs",
+        "https://help.kit.com/en/articles/2502489-how-to-export-subscribers-in-kit",
+        "https://help.kit.com/en/articles/6393834-migrating-from-substack-to-kit",
+        "https://help.kit.com/en/articles/7240474-how-to-join-the-creator-network"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "托管服务，未核实统一版本及发行日期。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false
+    },
+    {
+      "id": "mailerlite",
+      "name": "MailerLite",
+      "official_url": "https://www.mailerlite.com/",
+      "github_url": null,
+      "license": "Proprietary",
+      "open_source": false,
+      "platforms": [
+        "Web"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "以邮件营销、订阅表单、落地页和自动化为核心的托管平台。",
+      "price_summary": "Free 250 人、每月 2,500 封；Comfort $12/月起、Power $25/月起。",
+      "free_tier_limits": "当前 Free 限 250 订阅者、每月 2,500 封、2 席；14 天付费功能试用和永久免费是不同权益。每发给 1 人算 1 封，免费超额会暂停而非自动扣费。Comfort 从 $12/月起，单月发送为订阅者档位上限 10 倍，超限可能自动升档差额收费；Power 从 $25/月起，20 万人内发送不限（公平使用限制）。当前是 Comfort/Power，不沿用旧 Growing Business/Advanced 套餐。收费方案可通过 Stripe 销售付费电子报，收款资格、支付费用须独立查验。名单必须获订阅同意，上传字段及导出视图范围需核查。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Comfort from",
+          "price": "12",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Power from",
+          "price": "25",
+          "currency": "USD",
+          "period": "month"
+        }
+      ],
+      "features": {
+        "broadcast": {
+          "value": "yes",
+          "note": "Free 每月 2,500 封；付费各有额度。"
+        },
+        "web_archive": {
+          "value": "partial",
+          "note": "提供邮件网页查看、网站及归档相关功能，完整公开归档能力依配置。"
+        },
+        "signup": {
+          "value": "yes",
+          "note": "订阅表单和落地页。"
+        },
+        "segmentation": {
+          "value": "yes",
+          "note": "分组、动态分段和字段筛选。"
+        },
+        "automation": {
+          "value": "yes",
+          "note": "Free 有基础自动化；数量和高级触发器依套餐。"
+        },
+        "export": {
+          "value": "yes",
+          "note": "CSV/Excel，导出当下可见字段。"
+        },
+        "custom_domain": {
+          "value": "partial",
+          "note": "可配置发信域名；站点域名权益依套餐。"
+        },
+        "paid_subscription": {
+          "value": "paid",
+          "note": "Comfort/Power 可通过 Stripe 收款。"
+        },
+        "analytics": {
+          "value": "yes",
+          "note": "活动报告；高级报告与功能依方案。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "官方托管服务。"
+        }
+      },
+      "sources": [
+        "https://www.mailerlite.com/",
+        "https://www.mailerlite.com/pricing",
+        "https://www.mailerlite.com/help/free-plan-update-faq",
+        "https://www.mailerlite.com/help/plan-and-billing",
+        "https://www.mailerlite.com/help/how-to-export-subscribers",
+        "https://www.mailerlite.com/help/how-to-sell-digital-products-through-mailerlite-using-stripe",
+        "https://www.mailerlite.com/help/how-to-import-subscribers",
+        "https://www.mailerlite.com/features/subscriber-management"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "托管服务，未核实统一版本及发行日期。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false
+    },
+    {
+      "id": "substack",
+      "name": "Substack",
+      "official_url": "https://substack.com/",
+      "github_url": null,
+      "license": "Proprietary",
+      "open_source": false,
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "个人出版、电子报、付费内容与读者推荐社区。",
+      "price_summary": "免费发布不按订阅者数量收费；付费收入平台通常抽成 10%，支付费另计。",
+      "free_tier_limits": "免费发文没有按订阅人数的月费；付费电子报通常按 10% 收入抽成，Stripe 处理费和循环计费费率因地区及方式变化；最新官方美国示例卡费 2.9%+$0.30、循环计费 0.7%，另有较旧支持文档费率不同，应按当前账户报价。iOS 内购可能存在 Apple 费用。自定义出版域名一次性 $50，另需购买域名；不是发件地址自定义保证。Stripe 可收款地区/身份与订阅读者所在地区不同，不能认定中国大陆个人可开通。名单可导出，但关注者/推荐网络关系不全等于可导出电子邮件名单。",
+      "prices": [
+        {
+          "plan": "Free publishing",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Custom publication domain",
+          "price": "50",
+          "currency": "USD",
+          "period": "one-time"
+        }
+      ],
+      "features": {
+        "broadcast": {
+          "value": "yes",
+          "note": "电子报随文章发布给订阅者，可免费发布。"
+        },
+        "web_archive": {
+          "value": "yes",
+          "note": "公开或付费 Web 文章。"
+        },
+        "signup": {
+          "value": "yes",
+          "note": "刊物订阅入口。"
+        },
+        "segmentation": {
+          "value": "partial",
+          "note": "付费/免费和订阅者筛选，非完整营销分组平台。"
+        },
+        "automation": {
+          "value": "partial",
+          "note": "定时发布、欢迎邮件；通用视觉自动化未核实。"
+        },
+        "export": {
+          "value": "yes",
+          "note": "订阅者 CSV，不等于所有关注者。"
+        },
+        "custom_domain": {
+          "value": "paid",
+          "note": "出版域名 $50 一次性，域名购买另计。"
+        },
+        "paid_subscription": {
+          "value": "yes",
+          "note": "通常 10% 平台抽成，Stripe/应用商店费用另计。"
+        },
+        "analytics": {
+          "value": "yes",
+          "note": "订阅及推荐来源报表。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "托管服务。"
+        }
+      },
+      "sources": [
+        "https://substack.com/",
+        "https://support.substack.com/hc/en-us/articles/360037607131-How-much-does-Substack-cost",
+        "https://support.substack.com/hc/en-us/articles/360051222571-How-do-I-set-up-my-custom-domain-on-Substack",
+        "https://support.substack.com/hc/en-us/articles/6314498343700-How-do-I-export-my-email-list-on-Substack",
+        "https://support.substack.com/hc/en-us/articles/360041314672-Are-there-any-countries-or-geographies-where-payments-aren-t-supported-on-Substack",
+        "https://support.substack.com/hc/en-us/articles/5036794583828-How-can-I-recommend-other-publications-on-Substack",
+        "https://support.substack.com/hc/en-us/articles/4405482746132-How-do-I-set-up-my-Stripe-account-on-Substack-to-start-receiving-payments"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "托管服务，未核实统一版本及发行日期。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false
+    },
+    {
+      "id": "listmonk",
+      "name": "listmonk",
+      "official_url": "https://listmonk.app/",
+      "github_url": "https://github.com/knadh/listmonk",
+      "license": "AGPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "开源自建单向邮件名单和电子报管理器，使用 PostgreSQL 与 SMTP。",
+      "price_summary": "AGPLv3 软件免费；服务器、数据库、SMTP 邮件投递服务独立计费。",
+      "free_tier_limits": "本体免费开源，非免费托管发送服务。自建需 PostgreSQL、SMTP 或其他消息后端，硬件、运营、发送额度、退信处理、域名 DNS 与投递质量由部署者负责。支持单/双确认、退订、CSV 数据导出和可选公开归档；公开订阅 API 不强制 CAPTCHA，需部署方按风险配置限流。未核实内建付费电子报支付或跨创作者推荐网络。GitHub 最新 v7.0.0-beta.3 标记为正式但版本名为 beta；稳定版本记 v6.2.0，不把 nightly 或 beta 当稳定版。",
+      "prices": [
+        {
+          "plan": "Open-source self-host",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "broadcast": {
+          "value": "yes",
+          "note": "SMTP/自定义消息后端发送，受实际供应商额度。"
+        },
+        "web_archive": {
+          "value": "yes",
+          "note": "可选公开邮件归档。"
+        },
+        "signup": {
+          "value": "yes",
+          "note": "公开订阅表单，可单/双确认。"
+        },
+        "segmentation": {
+          "value": "yes",
+          "note": "名单、属性及筛选。"
+        },
+        "automation": {
+          "value": "partial",
+          "note": "定时邮件活动和 HTTP API，通用视觉自动化未核实。"
+        },
+        "export": {
+          "value": "yes",
+          "note": "订阅者 CSV 导出和 API。"
+        },
+        "custom_domain": {
+          "value": "yes",
+          "note": "自建地址和 SMTP 发件域名由部署者配置。"
+        },
+        "paid_subscription": {
+          "value": "unknown",
+          "note": "未核实内建付费订阅支付。"
+        },
+        "analytics": {
+          "value": "yes",
+          "note": "可选打开/点击统计，需考虑读者隐私。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "AGPLv3 自建。"
+        }
+      },
+      "sources": [
+        "https://listmonk.app/",
+        "https://listmonk.app/docs/",
+        "https://listmonk.app/docs/concepts/",
+        "https://listmonk.app/docs/configuration/",
+        "https://listmonk.app/docs/archives/",
+        "https://listmonk.app/docs/apis/subscribers/",
+        "https://listmonk.app/docs/templating/",
+        "https://listmonk.app/docs/apis/campaigns/",
+        "https://github.com/knadh/listmonk",
+        "https://github.com/knadh/listmonk/releases/tag/v6.2.0",
+        "https://github.com/knadh/listmonk/releases/tag/v7.0.0-beta.3"
+      ],
+      "github_stars": 24894,
+      "latest_release": "6.2.0",
+      "latest_release_date": "2026-06-26 18:24",
+      "latest_release_date_note": "稳定标签正式发布时间，北京时间；v7.0.0-beta.3 不列为稳定。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29",
+      "archived": false
+    }
+  ]
+}

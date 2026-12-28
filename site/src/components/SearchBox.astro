@@ -66,7 +66,7 @@ const listId = `${inputId}-list`;
 </div>
 
 <script>
-  import { prepareSearchIndex, searchCatalog } from "../lib/search.mjs";
+  import { prepareSearchIndex, searchCatalog, SEARCH_PREVIEW_LIMIT } from "../lib/search.mjs";
   type Hit = {
     name: string;
     name_en?: string;
@@ -245,7 +245,7 @@ const listId = `${inputId}-list`;
       try {
         await loadIndex();
         if (!isCurrent()) return;
-        const hits = searchCatalog(prepared, q) as Hit[];
+        const hits = searchCatalog(prepared, q, SEARCH_PREVIEW_LIMIT) as Hit[];
         const prev = states.get(root);
         const active = keepActive && prev ? prev.active : 0;
         render(root, hits, q, active);

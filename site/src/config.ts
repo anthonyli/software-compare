@@ -22,7 +22,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "office",
     name: "办公效率",
-    slugs: ["word-processors", "spreadsheets", "personal-budget-tools", "business-intelligence", "csv-table-tools", "presentation-tools", "self-hosted-wikis", "collaborative-whiteboards", "mind-mapping-tools", "note-taking", "time-tracking-tools", "task-management-tools", "self-hosted-project-management", "cloud-team-project-management", "calendar-management-tools", "appointment-scheduling-tools", "crm-tools", "email-clients", "screenshot-tools", "quick-translation-ocr", "pdf-tools", "ebook-readers", "self-hosted-book-libraries", "document-archive-management", "launchers", "clipboard-managers", "input-source-switchers", "chinese-input-methods", "system-voice-dictation", "rss-readers", "menu-bar-calendars", "form-builders"],
+    slugs: ["word-processors", "spreadsheets", "personal-budget-tools", "business-intelligence", "csv-table-tools", "presentation-tools", "self-hosted-wikis", "collaborative-whiteboards", "mind-mapping-tools", "note-taking", "time-tracking-tools", "task-management-tools", "self-hosted-project-management", "cloud-team-project-management", "calendar-management-tools", "appointment-scheduling-tools", "crm-tools", "email-clients", "screenshot-tools", "quick-translation-ocr", "pdf-tools", "ebook-readers", "self-hosted-book-libraries", "document-archive-management", "launchers", "clipboard-managers", "input-source-switchers", "chinese-input-methods", "system-voice-dictation", "rss-readers", "menu-bar-calendars", "newsletter-platforms", "form-builders"],
   },
   {
     id: "media",
@@ -269,6 +269,7 @@ export const categoryMonograms: Record<string, string> = {
   "chinese-input-methods": "拼",
   "system-voice-dictation": "话",
   "rss-readers": "阅",
+  "newsletter-platforms": "邮",
   "menu-bar-calendars": "历",
   "launchers": "启",
   "screen-recorders": "录",
@@ -494,6 +495,7 @@ export const categoryTints: Record<string, string> = {
   "chinese-input-methods": "#F6EEE0",
   "system-voice-dictation": "#E7EEF0",
   "rss-readers": "#F9EDDF",
+  "newsletter-platforms": "#F3EDE2",
   "menu-bar-calendars": "#E8EFFB",
   "launchers": "#F1E9FF",
   "screen-recorders": "#D9F3EA",

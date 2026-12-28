@@ -217,6 +217,7 @@ export const categoryNames: Record<string, { zh: string; en: string }> = {
   "chinese-input-methods": { zh: "中文输入法", en: "Chinese input methods" },
   "system-voice-dictation": { zh: "系统级 AI 语音输入与听写", en: "System-wide AI voice dictation" },
   "rss-readers": { zh: "RSS 阅读器", en: "RSS readers" },
+  "newsletter-platforms": { zh: "Newsletter 电子报与创作者邮件订阅工具", en: "Newsletter & creator email platforms" },
   "menu-bar-calendars": { zh: "菜单栏日历", en: "Menu-bar calendars" },
   "finder-file-moves": { zh: "Finder 文件移动快捷键", en: "Finder file move shortcuts" },
   "music-streaming": { zh: "音乐串流订阅", en: "Music streaming subscriptions" },
@@ -254,6 +255,16 @@ export const groupNames: Record<string, { zh: string; en: string }> = {
 
 /** Feature column labels keyed by "slug:key". */
 export const featureColumns: Record<string, { zh: string; en: string }> = {
+  "newsletter-platforms:broadcast": { zh: "订阅邮件发送", en: "Newsletter broadcasts" },
+  "newsletter-platforms:web_archive": { zh: "网页归档", en: "Web archives" },
+  "newsletter-platforms:signup": { zh: "订阅表单", en: "Signup forms" },
+  "newsletter-platforms:segmentation": { zh: "名单分组与筛选", en: "List segmentation" },
+  "newsletter-platforms:automation": { zh: "自动化序列", en: "Automation sequences" },
+  "newsletter-platforms:export": { zh: "订阅者名单导出", en: "Subscriber list export" },
+  "newsletter-platforms:custom_domain": { zh: "自定义域名", en: "Custom domain" },
+  "newsletter-platforms:paid_subscription": { zh: "付费订阅", en: "Paid subscriptions" },
+  "newsletter-platforms:analytics": { zh: "邮件数据统计", en: "Email analytics" },
+  "newsletter-platforms:self_host": { zh: "自托管", en: "Self-hosting" },
   "system-voice-dictation:system_input": { zh: "跨应用语音输入", en: "Cross-app dictation" },
   "system-voice-dictation:chinese": { zh: "中文听写", en: "Chinese dictation" },
   "system-voice-dictation:offline": { zh: "本地离线识别", en: "Offline recognition" },
