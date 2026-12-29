@@ -667,59 +667,80 @@
       "license": "专有应用/服务条款（非开源）；模型权重许可另计",
       "open_source": false,
       "platforms": [
-        "Web",
         "Windows",
         "macOS",
         "Linux",
+        "Web",
         "GitHub",
         "IDE"
       ],
       "pricing_model": "免费增值 / 用量额度",
       "summary": "GitHub Copilot 的 PR 与 IDE 审查功能，沿用原编码助手产品 ID。",
-      "price_summary": "Pro $10/月、Pro+ $39/月、Max $100/月；审查按 AI credits 和 Actions 分开计，非固定次数。",
-      "free_tier_limits": "Free 只含 VS Code Review selection，GitHub PR 审查不含；组织可开启为无许可/Free用户支付额外积分。个人 Pro每月1000基础+500 flex、Pro+3900+3100、Max10000+10000；flex 适用模型/功能另核。Business $19/席位1900、Enterprise $39/席位3900 池化积分/月；Copilot access 合格 GHE Cloud 授权用户座席$0增量或 Standalone$10/月，无积分、从首次用量计费。1 AI credit=$0.01；官方平均 Lite $0.25、Balanced $1.50、Max $10 仅估算，Actions分钟另算，旧年度请求制才是13 premium requests/次。",
+      "price_summary": "个人 Pro 每月 $10、Pro+ $39、Max $100；Business $19/席位/月、Enterprise $39/席位/月，合格企业还可选无预含积分的 Copilot access。 PR 审查按 AI credits 与 Actions 分开计，不是固定审查次数。",
+      "free_tier_limits": "Free 只含 VS Code Review selection，GitHub PR 审查不含；组织可开启为无许可/Free用户支付额外积分。个人 Pro每月1000基础+500 flex、Pro+3900+3100、Max10000+10000；flex 适用模型/功能另核。Business $19/席位1900、Enterprise $39/席位3900 池化积分/月；Copilot access 合格 GHE Cloud 授权用户座席$0增量或 Standalone$10/月，无积分、从首次用量计费。1 AI credit=$0.01；官方平均 Lite $0.25、Balanced $1.50、Max $10 仅估算，Actions分钟另算，旧年度请求制才是13 premium requests/次。 Free 编码补全每月 2000 次、自动选模；个人积分每月 1 日 00:00 UTC 重置、不结转，独立于订阅账单日。",
       "prices": [
         {
-          "plan": "Free VS Code 选区审查",
+          "plan": "Free",
           "price": "免费",
           "currency": null,
           "period": null,
-          "note": "不包含 GitHub PR 审查。"
+          "note": "每月 2000 次代码补全，Chat/Agent 有限积分，自动选模；无须信用卡，VS Code 选区审查不等于 GitHub PR 审查。"
+        },
+        {
+          "plan": "Student（符合条件）",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "经验证的学生可申请；代码补全不限量，仅自动选模，AI 积分具体数量未公布，不含第三方 Agent。"
         },
         {
           "plan": "Pro",
           "price": "10",
           "currency": "USD",
           "period": "month",
-          "note": "1000基础+500 flex。"
+          "note": "每月 1000 基础积分 + 500 可调整的 flex 积分。"
         },
         {
           "plan": "Pro+",
           "price": "39",
           "currency": "USD",
           "period": "month",
-          "note": "3900基础+3100 flex。"
+          "note": "每月 3900 基础积分 + 3100 可调整的 flex 积分。"
         },
         {
           "plan": "Max",
           "price": "100",
           "currency": "USD",
           "period": "month",
-          "note": "10000基础+10000 flex。"
+          "note": "每月 10000 基础积分 + 10000 可调整的 flex 积分。"
         },
         {
           "plan": "Business 每席位",
           "price": "19",
           "currency": "USD",
           "period": "month",
-          "note": "1900池化积分。"
+          "note": "每个授权席位每月 1900 积分，组织账单实体内池化。"
         },
         {
           "plan": "Enterprise 每席位",
           "price": "39",
           "currency": "USD",
           "period": "month",
-          "note": "3900池化积分。"
+          "note": "每个授权席位每月 3900 积分，组织账单实体内池化。"
+        },
+        {
+          "plan": "Copilot access（GHE Cloud 已授权用户）",
+          "price": "0",
+          "currency": "USD",
+          "period": "month",
+          "note": "仅合格企业，增量席位费为 0，不含积分，从首次使用起计量；不是 GitHub Enterprise Cloud 本身免费。"
+        },
+        {
+          "plan": "Copilot Standalone（每用户）",
+          "price": "10",
+          "currency": "USD",
+          "period": "month",
+          "note": "合格企业内无需另有 GHE Cloud 用户许可证；不含积分，从首次使用起计量。"
         }
       ],
       "features": {
@@ -765,7 +786,7 @@
         },
         "privacy": {
           "value": "partial",
-          "note": "个人 Free/Pro/Pro+/Max 交互可能用于训练，可个人设置退出；云端模型与 GitHub 处理规则依计划。"
+          "note": "个人 Free/Pro/Pro+/Max 交互可能用于训练，可个人设置退出；云端模型与 GitHub 处理规则依计划。 个别模型的服务商默认保留提示和输出，合格组织可另申请 ZDR；不把编码客户端的本地模型能力等同 PR 审查本地运行。"
         }
       },
       "sources": [
@@ -775,15 +796,16 @@
         "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
         "https://docs.github.com/en/copilot/get-started/whats-changing-with-github-enterprise-and-copilot",
         "https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/copilot-requests",
-        "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies"
+        "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies",
+        "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
       ],
       "github_stars": null,
       "latest_release": null,
       "latest_release_date": null,
-      "latest_release_date_note": "未发现对应公开服务版本，不采用客户端仓库版本。",
+      "latest_release_date_note": "服务和各个客户端独立更新，不用单一客户端版本代表整个服务。",
       "maintenance_status": null,
       "collected_at": "2026-12-27",
-      "verified_at": "2026-12-27"
+      "verified_at": "2026-12-29"
     }
   ]
 }

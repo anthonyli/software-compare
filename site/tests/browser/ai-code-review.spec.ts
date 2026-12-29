@@ -17,3 +17,18 @@ test('original Copilot product page retains cross-link to review context',async(
  await page.route('**/api/votes?*',r=>r.fulfill({json:{votes:[]}}));await page.goto('/p/ai-coding/github-copilot/');
  await expect(page.locator('a[href="/p/ai-code-review/github-copilot/"]').first()).toBeVisible();
 });
+
+test('GitHub Copilot coding and code review both display metered plans',async({page})=>{
+ for(const [path,zh,en] of [
+  ['ai-coding/github-copilot','每月 2000 次补全','2,000 monthly completions'],
+  ['ai-code-review/github-copilot','GitHub PR 审查不含','GitHub PR review not included'],
+ ] as const){
+  await page.setViewportSize({width:390,height:900});
+  await page.goto('/p/'+path+'/');
+  for(const lang of ['zh-CN','en']){
+   await page.locator('[data-lang="'+lang+'"]').click();
+   await expect(page.locator(lang==='en'?'.t-en':'.t-zh').filter({hasText:lang==='en'?en:zh}).first()).toBeVisible();
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  }
+ }
+});
