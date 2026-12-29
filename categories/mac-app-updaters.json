@@ -1,0 +1,559 @@
+{
+  "category_slug": "mac-app-updaters",
+  "category_name_zh": "Mac 应用更新管理",
+  "collected_at": "2026-12-29",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "应用更新管理工具不等同于 macOS 系统升级或安全保证。检测到版本不代表能够自动安装；App Store、授权安装程序和不同来源的更新权限有差异。备份旧版本应用不等于备份应用数据。扫描通常需要联网查询版本，注意软件清单分享设置、来源真实性、签名与备份。MacUpdater 3 已停止维护，官方计划数据库服务运行至 2026-12-31；截止日期之后需重新核实实际可用性。",
+  "features": [
+    {
+      "key": "appcast",
+      "label": "Sparkle / Electron"
+    },
+    {
+      "key": "app_store",
+      "label": "App Store 更新"
+    },
+    {
+      "key": "homebrew",
+      "label": "Homebrew 支持"
+    },
+    {
+      "key": "github",
+      "label": "GitHub Release 检测"
+    },
+    {
+      "key": "batch_update",
+      "label": "批量安装更新"
+    },
+    {
+      "key": "signature_checks",
+      "label": "更新签名校验"
+    },
+    {
+      "key": "rollback",
+      "label": "旧版本备份恢复"
+    },
+    {
+      "key": "schedule",
+      "label": "定时扫描"
+    },
+    {
+      "key": "private_inventory",
+      "label": "软件清单本地保留"
+    }
+  ],
+  "products": [
+    {
+      "id": "latest-app-updater",
+      "name": "Latest",
+      "official_url": "https://max.codes/latest/",
+      "github_url": "https://github.com/mangerlahn/Latest",
+      "platforms": [
+        "macOS"
+      ],
+      "license": "GPL-3.0",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "轻量开源的 Mac 应用版本扫描与更新工具。",
+      "price_summary": "软件完全免费；稳定版和测试版的安装支持有差异。",
+      "free_tier_limits": "macOS 10.15+。稳定版支持 Sparkle、Mac App Store 和 Homebrew Cask 的部分识别；近期 macOS 安全补丁影响商店更新安装。0.12-beta2 提供需额外授权的商店更新方案，并非稳定版保证。部分未支持的应用默认隐藏。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "appcast": {
+          "value": "partial",
+          "note": "支持 Sparkle；Electron 覆盖未核实。"
+        },
+        "app_store": {
+          "value": "partial",
+          "note": "可检测商店更新，当前系统补丁影响稳定版安装。"
+        },
+        "homebrew": {
+          "value": "partial",
+          "note": "支持 Cask 检测，formula 未核实。"
+        },
+        "github": {
+          "value": "unknown",
+          "note": "独立 GitHub Release 来源未核实。"
+        },
+        "batch_update": {
+          "value": "yes",
+          "note": "可批量处理符合条件的应用。"
+        },
+        "signature_checks": {
+          "value": "unknown",
+          "note": "未核实独立签名校验机制。"
+        },
+        "rollback": {
+          "value": "unknown",
+          "note": "未核实恢复功能。"
+        },
+        "schedule": {
+          "value": "unknown",
+          "note": "未核实定时扫描设置。"
+        },
+        "private_inventory": {
+          "value": "unknown",
+          "note": "未核实完整清单分享政策。"
+        }
+      },
+      "sources": [
+        "https://max.codes/latest/",
+        "https://github.com/mangerlahn/Latest",
+        "https://github.com/mangerlahn/Latest/releases/tag/0.11",
+        "https://github.com/mangerlahn/Latest/releases/tag/0.12-beta2"
+      ],
+      "github_stars": 4890,
+      "latest_release": "0.11",
+      "latest_release_date": "2025-06-13 05:28",
+      "latest_release_date_note": "GitHub 正式 Release，北京时间；另有 0.12-beta2 测试版。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "updatest",
+      "name": "Updatest",
+      "official_url": "https://updatest.app/",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "license": "Proprietary",
+      "open_source": false,
+      "pricing_model": "免费增值",
+      "summary": "统一应用、Homebrew 软件包与系统更新入口，额外社区版本网络可选。",
+      "price_summary": "基础免费；Network 个人或家庭订阅 US$1.99/月（3 台 Mac）或 US$12.99/年（10 台 Mac）。",
+      "free_tier_limits": "macOS 15+；安装 Homebrew 可增加覆盖。基础版可检查并安装符合条件的更新，商店、Creative Cloud、Microsoft AutoUpdate 等交给原安装器。Network 仅报告版本，不提供安装链接。软件版本、标识和来源等及匿名设备标识默认共享，免费用户也如此，可在设置关闭。基础软件允许内部商业用途，Network 订阅限个人或家庭。",
+      "prices": [
+        {
+          "plan": "Base",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Network Monthly",
+          "price": "1.99",
+          "currency": "USD",
+          "period": "month",
+          "note": "最多 3 台 Mac，个人或家庭。"
+        },
+        {
+          "plan": "Network Yearly",
+          "price": "12.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "最多 10 台 Mac，个人或家庭。"
+        }
+      ],
+      "features": {
+        "appcast": {
+          "value": "yes",
+          "note": "Sparkle 与 Electron 来源。"
+        },
+        "app_store": {
+          "value": "partial",
+          "note": "检测并打开 App Store，由商店安装。"
+        },
+        "homebrew": {
+          "value": "yes",
+          "note": "Cask、formula 和可选接管。"
+        },
+        "github": {
+          "value": "yes",
+          "note": "匹配应用版本或手动添加仓库。"
+        },
+        "batch_update": {
+          "value": "yes",
+          "note": "符合条件的条目可批量更新。"
+        },
+        "signature_checks": {
+          "value": "yes",
+          "note": "按可用摘要、身份、签名与系统安全检查。"
+        },
+        "rollback": {
+          "value": "unknown",
+          "note": "未核实旧版本恢复。"
+        },
+        "schedule": {
+          "value": "unknown",
+          "note": "定时扫描周期未核实。"
+        },
+        "private_inventory": {
+          "value": "partial",
+          "note": "默认共享部分清单，可关闭。"
+        }
+      },
+      "sources": [
+        "https://updatest.app/",
+        "https://updatest.app/faq/",
+        "https://updatest.app/howto/",
+        "https://updatest.app/network/how-it-works/",
+        "https://updatest.app/network",
+        "https://updatest.app/terms/",
+        "https://updatest.app/changelog/"
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "upto-mac",
+      "name": "Upto",
+      "official_url": "https://macupto.com/",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "license": "Proprietary",
+      "open_source": false,
+      "pricing_model": "免费增值",
+      "summary": "整合 Mac 应用更新、历史版本备份与可选 Upto Index。",
+      "price_summary": "免费试用后扫描免费；上市优惠 US$39 一次性（3 台 Mac）或 US$14.99/年（5 台 Mac），优惠至 2027-01-31。",
+      "free_tier_limits": "macOS 15+；完整试用时长未核实，试用结束后安装需授权。一次性许可含 1.x 更新及 Index；年付新订阅优惠后 US$19.99/年，连续订阅保留优惠价。取消后保留当前版本及本地功能，停止 Upto 更新和 Index。Index 开启时共享签名应用标识、开发者、版本和部分来源信息；跨设备共享还含下载链接等，可关闭。应用备份不是数据备份。",
+      "prices": [
+        {
+          "plan": "Free scan",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Pay once (launch)",
+          "price": "39",
+          "currency": "USD",
+          "period": "once",
+          "note": "最多 3 台 Mac；常规 US$49。"
+        },
+        {
+          "plan": "Yearly (launch)",
+          "price": "14.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "最多 5 台 Mac；新订阅常规 US$19.99/年。"
+        }
+      ],
+      "features": {
+        "appcast": {
+          "value": "partial",
+          "note": "支持 Sparkle；Electron 覆盖未核实。"
+        },
+        "app_store": {
+          "value": "partial",
+          "note": "支持部分商店内安装，iOS/iPad 应用等交由商店。"
+        },
+        "homebrew": {
+          "value": "yes",
+          "note": "支持 cask；formula 需 Homebrew。"
+        },
+        "github": {
+          "value": "unknown",
+          "note": "独立 GitHub Release 来源未核实。"
+        },
+        "batch_update": {
+          "value": "yes",
+          "note": "付费功能，按符合条件来源执行。"
+        },
+        "signature_checks": {
+          "value": "yes",
+          "note": "签名身份校验；部分未公证版本需手动确认。"
+        },
+        "rollback": {
+          "value": "yes",
+          "note": "启用备份后可恢复旧应用版本；不保证应用数据。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "可设置定时检查。"
+        },
+        "private_inventory": {
+          "value": "partial",
+          "note": "Index 与跨设备共享可关闭。"
+        }
+      },
+      "sources": [
+        "https://macupto.com/",
+        "https://macupto.com/pricing",
+        "https://macupto.com/faq",
+        "https://macupto.com/changelog"
+      ],
+      "github_stars": null,
+      "latest_release": "1.5.3",
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "floodtide",
+      "name": "Floodtide",
+      "official_url": "https://bhopstudio.com/floodtide",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "license": "Proprietary",
+      "open_source": false,
+      "pricing_model": "免费增值",
+      "summary": "侧重验证更新来源与应用身份，提供备份撤销和持续人工维护的 Tide 目录。",
+      "price_summary": "14 天完整试用；之后扫描和安全检查免费，安装许可 US$14.99 一次性（3 台 Mac），可选 Tide US$13.99/年。",
+      "free_tier_limits": "macOS 13+，Intel 与 Apple Silicon。一次性许可包含 1.x，小版本更新；主要升级折扣另计。Tide 首月免费，扩展人工核对目录。商店应用内安装需可选授权的安装服务；超大应用、iOS/iPad 应用、账号不匹配等交给商店。默认共享软件名称、标识、版本及更新来源等，政策称无设备 ID 和账户信息；可在隐私设置关闭，匿名使用统计独立且默认关闭。",
+      "prices": [
+        {
+          "plan": "Free scan",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "App licence",
+          "price": "14.99",
+          "currency": "USD",
+          "period": "once",
+          "note": "最多 3 台 Mac。"
+        },
+        {
+          "plan": "Tide",
+          "price": "13.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "可选目录订阅；首月免费。"
+        }
+      ],
+      "features": {
+        "appcast": {
+          "value": "yes",
+          "note": "Sparkle 与 Electron。"
+        },
+        "app_store": {
+          "value": "partial",
+          "note": "兼容更新需可选安装服务，部分交给商店。"
+        },
+        "homebrew": {
+          "value": "yes",
+          "note": "Cask 及已安装 Homebrew 的 formula、tap。"
+        },
+        "github": {
+          "value": "yes",
+          "note": "GitHub 或自定义来源。"
+        },
+        "batch_update": {
+          "value": "yes",
+          "note": "符合条件的更新可批量安装。"
+        },
+        "signature_checks": {
+          "value": "yes",
+          "note": "验证代码签名、开发者团队及可用校验和。"
+        },
+        "rollback": {
+          "value": "yes",
+          "note": "启用备份时可撤销应用更新，不等于回滚数据。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "自动扫描与部分符合规则的自动更新。"
+        },
+        "private_inventory": {
+          "value": "partial",
+          "note": "软件清单分享默认打开，可关闭。"
+        }
+      },
+      "sources": [
+        "https://bhopstudio.com/floodtide",
+        "https://bhopstudio.com/floodtide/tide",
+        "https://bhopstudio.com/floodtide/changelog",
+        "https://bhopstudio.com/floodtide/terms"
+      ],
+      "github_stars": null,
+      "latest_release": "1.7.1",
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "version-tracker-mac",
+      "name": "Version Tracker",
+      "official_url": "https://version-tracker.app/",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "license": "Proprietary",
+      "open_source": false,
+      "pricing_model": "免费增值",
+      "summary": "同时检查桌面应用、开发环境、插件和软件包的版本管理面板。",
+      "price_summary": "扫描长期免费；7 天完整试用无需信用卡。上市年付优惠 €19.90/€29.90/€44.90（1/2/5 个 Mac 用户账户）至 2026-12-31，另有买断。",
+      "free_tier_limits": "1.4.4 要求 macOS 15.6+。官方列 57 个来源；不代表所有来源都可一键安装。支持 Homebrew、MacPorts、npm、pip、SDK 和多种应用更新源。免费扫描，付费一键更新、CVE/SOFA 与定时扫描；可选特权辅助程序支持旧应用备份。每个使用账户独立计席，报价未含 VAT；年付常规 €32.90/€49.90/€74.90，买断仅包含当前主版本的小更新。官方称无遥测或清单上传，仍需许可证验证及来源查询；可选第三方搜索/安全扫描另有数据边界。",
+      "prices": [
+        {
+          "plan": "Free scan",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Mono yearly (launch)",
+          "price": "19.90",
+          "currency": "EUR",
+          "period": "year"
+        },
+        {
+          "plan": "Solo yearly (launch)",
+          "price": "29.90",
+          "currency": "EUR",
+          "period": "year"
+        },
+        {
+          "plan": "Family yearly (launch)",
+          "price": "44.90",
+          "currency": "EUR",
+          "period": "year"
+        },
+        {
+          "plan": "Mono lifetime",
+          "price": "49.90",
+          "currency": "EUR",
+          "period": "once"
+        },
+        {
+          "plan": "Solo lifetime",
+          "price": "69.90",
+          "currency": "EUR",
+          "period": "once"
+        },
+        {
+          "plan": "Family lifetime",
+          "price": "99.90",
+          "currency": "EUR",
+          "period": "once"
+        }
+      ],
+      "features": {
+        "appcast": {
+          "value": "yes",
+          "note": "支持 Sparkle 与 Electron Squirrel。"
+        },
+        "app_store": {
+          "value": "yes",
+          "note": "通过 CommerceKit 执行支持的商店更新。"
+        },
+        "homebrew": {
+          "value": "yes",
+          "note": "Cask 与 formula。"
+        },
+        "github": {
+          "value": "yes",
+          "note": "检测 GitHub Releases 并安装兼容二进制。"
+        },
+        "batch_update": {
+          "value": "yes",
+          "note": "付费 Update All；部分条目需下载或打开原程序。"
+        },
+        "signature_checks": {
+          "value": "partial",
+          "note": "有安全检查；各来源签名链覆盖不一。"
+        },
+        "rollback": {
+          "value": "yes",
+          "note": "启用特权辅助程序后支持应用备份恢复。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "付费定期或指定时间扫描。"
+        },
+        "private_inventory": {
+          "value": "yes",
+          "note": "官方称清单本地保留，许可证及来源请求联网。"
+        }
+      },
+      "sources": [
+        "https://version-tracker.app/",
+        "https://version-tracker.app/support.html",
+        "https://version-tracker.app/mac-app-updater.html"
+      ],
+      "github_stars": null,
+      "latest_release": "1.4.4",
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "macupdater",
+      "name": "MacUpdater 3",
+      "official_url": "https://www.corecode.io/macupdater/",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "license": "Proprietary",
+      "open_source": false,
+      "pricing_model": "完全免费",
+      "summary": "已停止维护的经典 Mac 应用更新管理器；官方数据库计划于 2026 年末结束运行。",
+      "price_summary": "最终版已免费开放；停止开发和日常版本核对，不建议作为长期在维护方案。",
+      "free_tier_limits": "macOS 13+；CoreCode 表示自 2026-01-01 起停止维护，数据库服务计划保留至 2026-12-31。3.5.0 最终版本开放全部功能，包含 Pro 功能，但不能保证未来识别或安装新的更新。App Store 应用可检测并转到商店，不是工具内安装。数据库依赖不是完全离线使用。",
+      "prices": [
+        {
+          "plan": "Final version",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "appcast": {
+          "value": "partial",
+          "note": "历史支持 Sparkle 等来源；当前版本数据有截止边界。"
+        },
+        "app_store": {
+          "value": "partial",
+          "note": "检测后跳转商店。"
+        },
+        "homebrew": {
+          "value": "unknown",
+          "note": "Homebrew 支持边界未核实。"
+        },
+        "github": {
+          "value": "unknown",
+          "note": "独立 GitHub Release 检测未核实。"
+        },
+        "batch_update": {
+          "value": "yes",
+          "note": "历史支持批量处理，未来有效性不保证。"
+        },
+        "signature_checks": {
+          "value": "partial",
+          "note": "历史版本包含 Gatekeeper 检查，各来源签名链未核实。"
+        },
+        "rollback": {
+          "value": "partial",
+          "note": "历史备份设置，完整恢复未核实。"
+        },
+        "schedule": {
+          "value": "yes",
+          "note": "历史支持定时扫描，不代表数据库继续更新。"
+        },
+        "private_inventory": {
+          "value": "partial",
+          "note": "官方称无需注册，但依赖远程版本数据库。"
+        }
+      },
+      "sources": [
+        "https://www.corecode.io/macupdater/",
+        "https://www.corecode.io/macupdater/history3.html",
+        "https://www.corecode.io/macupdater/readme.html",
+        "https://www.corecode.io/macupdater/faq.html"
+      ],
+      "github_stars": null,
+      "latest_release": "3.5.0",
+      "latest_release_date": null,
+      "latest_release_date_note": null,
+      "maintenance_status": "停止维护"
+    }
+  ]
+}
