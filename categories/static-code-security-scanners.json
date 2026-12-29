@@ -1,0 +1,562 @@
+{
+  "category_slug": "static-code-security-scanners",
+  "category_name_zh": "静态代码安全扫描（SAST）",
+  "collected_at": "2026-12-29",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "SAST 检查有权审查的第一方源代码，不替代依赖漏洞扫描、动态测试、人工业务逻辑审查或实际运行测试。规则匹配、单函数数据流与跨文件分析的覆盖和误报不同；报告无警告不等于安全。云端扫描、报告上传、模型辅助、构建脚本和依赖解析可能外传源码或执行项目代码，须使用受信环境及明确授权。未安装扫描工具、未运行扫描、未实测检测率。",
+  "features": [
+    {
+      "key": "multilanguage",
+      "label": "多语言源码"
+    },
+    {
+      "key": "patterns",
+      "label": "安全规则与模式匹配"
+    },
+    {
+      "key": "dataflow",
+      "label": "数据流与污点分析"
+    },
+    {
+      "key": "crossfile",
+      "label": "跨文件安全分析"
+    },
+    {
+      "key": "custom",
+      "label": "自定义安全规则"
+    },
+    {
+      "key": "local",
+      "label": "自建或本地扫描"
+    },
+    {
+      "key": "ci",
+      "label": "CI 门禁与报告"
+    },
+    {
+      "key": "sarif",
+      "label": "SARIF 报告导出"
+    },
+    {
+      "key": "dashboard",
+      "label": "持续结果管理"
+    }
+  ],
+  "products": [
+    {
+      "id": "semgrep-ce",
+      "name": "Semgrep CE",
+      "official_url": "https://docs.semgrep.dev/semgrep-ce-languages",
+      "github_url": "https://github.com/semgrep/semgrep",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows (Beta)",
+        "Docker"
+      ],
+      "license": "LGPL-2.1 引擎；官方规则 SRL 1.0，Pro 专有",
+      "open_source": true,
+      "pricing_model": "免费增值",
+      "summary": "轻量多语言源码分析，适合开发者本地规则检查及 CI。",
+      "price_summary": "CE 本地引擎免费；独立 AppSec Platform 免费档最多 10 仓库和 10 贡献者，Teams Code 从 US$30/贡献者/月起。",
+      "free_tier_limits": "CE 引擎 LGPL-2.1，官方 semgrep-rules 的 SRL 1.0 允许内部业务使用但不允许在竞争产品或 SaaS 中复用；第三方规则独立许可。CE 做单函数污点分析及跨函数常量传播，不等于 Pro 跨文件污点分析。独立云平台免费档含 Pro 规则、60 AI 积分（免费积分重置周期未核实）和 10 仓库/10 贡献者，贡献者口径为近 90 天被扫描私有仓库有提交的人员；Teams Code US$30/贡献者/月起。云端需要 GitHub/GitLab 账户，绑卡未核实。CE 本地规则无联网需求，Registry 下载及登录会触发指标上报；使用全本地规则并禁用指标，云托管扫描与模型处理另论。1.183.0 起 Intel Mac 无原生引擎包，需容器或源码构建；Apple Silicon 使用 arm64 Python，Windows 为 Beta。",
+      "prices": [
+        {
+          "plan": "CE",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Platform Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "10 仓库、10 贡献者；60 AI 积分。"
+        },
+        {
+          "plan": "Teams Code",
+          "price": "30",
+          "currency": "USD",
+          "period": "month",
+          "note": "每贡献者/月起；企业档询价。"
+        }
+      ],
+      "features": {
+        "multilanguage": {
+          "value": "yes",
+          "note": "按官方语言成熟度列表，社区支持。"
+        },
+        "patterns": {
+          "value": "yes",
+          "note": "内置及本地 YAML 安全规则。"
+        },
+        "dataflow": {
+          "value": "partial",
+          "note": "单函数污点与跨函数常量传播。"
+        },
+        "crossfile": {
+          "value": "no",
+          "note": "CE 不含 Pro 跨文件污点分析。"
+        },
+        "custom": {
+          "value": "yes",
+          "note": "可编写测试 YAML 规则。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "纯本地规则及 CLI；云扫描独立。"
+        },
+        "ci": {
+          "value": "yes",
+          "note": "CE 可在 CI 使用退出状态和报告。"
+        },
+        "sarif": {
+          "value": "yes",
+          "note": "CLI 支持 SARIF。"
+        },
+        "dashboard": {
+          "value": "no",
+          "note": "CE 单独 CLI 无平台统一处置面板。"
+        }
+      },
+      "sources": [
+        "https://github.com/semgrep/semgrep",
+        "https://github.com/semgrep/semgrep/releases/tag/v1.190.0",
+        "https://docs.semgrep.dev/licensing",
+        "https://docs.semgrep.dev/prerequisites",
+        "https://docs.semgrep.dev/semgrep-pro-vs-oss",
+        "https://docs.semgrep.dev/semgrep-ce-languages",
+        "https://docs.semgrep.dev/metrics",
+        "https://docs.semgrep.dev/customize-semgrep-ce",
+        "https://semgrep.dev/pricing/"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.190.0",
+      "latest_release_date": "2026-12-18 03:23",
+      "latest_release_date_note": "GitHub 正式发行时间，转换为北京时间。",
+      "maintenance_status": "活跃",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "github-codeql",
+      "name": "GitHub CodeQL",
+      "official_url": "https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-cli",
+      "github_url": "https://github.com/github/codeql-cli-binaries",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "CI"
+      ],
+      "license": "CodeQL CLI 专有许可；开源查询库单独许可",
+      "open_source": false,
+      "pricing_model": "免费增值",
+      "summary": "构建代码数据库并使用查询分析安全与代码问题。",
+      "price_summary": "符合条款的公开开源仓库免费；私有组织仓库需 GitHub Code Security，US$30/活跃提交者/月。",
+      "free_tier_limits": "CLI 条款免费允许分析 OSI 许可开源源码、学术研究和演示；免费自动化分析/CI/CD 数据库生成限 GitHub.com 托管且维护的开源代码库。私有组织仓库需适用的 GitHub Code Security 授权及 Team/Enterprise 资格；付费按活跃提交者计，基础计划及 CI 资源另计，专有 CLI 不能直接作为任意自建扫描 SaaS。查询库公开不等于 CLI 开源。支持 C/C++、C#、Go、Java/Kotlin、JS/TS、Python、Ruby、Rust、Swift 和 GitHub Actions 工作流，不支持 PHP/Scala；部分编译语言涉及项目构建须可信。CLI 可本地生成数据库及 SARIF，上传到 GitHub 是独立步骤，数据库与报告可能含源码。",
+      "prices": [
+        {
+          "plan": "Eligible open-source",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "GitHub Code Security",
+          "price": "30",
+          "currency": "USD",
+          "period": "month",
+          "note": "每活跃提交者/月；适用组织计划另计。"
+        }
+      ],
+      "features": {
+        "multilanguage": {
+          "value": "yes",
+          "note": "只支持清单所列语言及工作流。"
+        },
+        "patterns": {
+          "value": "yes",
+          "note": "官方及社区查询包。"
+        },
+        "dataflow": {
+          "value": "yes",
+          "note": "查询及框架数据流模型。"
+        },
+        "crossfile": {
+          "value": "yes",
+          "note": "支持跨过程数据流，依语言与模型。"
+        },
+        "custom": {
+          "value": "yes",
+          "note": "支持自定义 QL 查询及模型。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "CLI 可本地使用，须符合许可。"
+        },
+        "ci": {
+          "value": "yes",
+          "note": "GitHub Actions 及合规外部 CI。"
+        },
+        "sarif": {
+          "value": "yes",
+          "note": "CLI 输出 SARIF。"
+        },
+        "dashboard": {
+          "value": "yes",
+          "note": "符合资格的 GitHub code scanning 管理告警。"
+        }
+      },
+      "sources": [
+        "https://github.com/github/codeql-cli-binaries",
+        "https://github.com/github/codeql-cli-binaries/releases/tag/v2.27.7",
+        "https://github.com/github/codeql",
+        "https://github.com/github/codeql-cli-binaries/blob/main/LICENSE.md",
+        "https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-cli",
+        "https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-code-scanning",
+        "https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-the-command-line/set-up-codeql-cli",
+        "https://github.com/security/plans"
+      ],
+      "github_stars": null,
+      "latest_release": "v2.27.7",
+      "latest_release_date": "2026-12-15 01:56",
+      "latest_release_date_note": "GitHub 正式发行时间，转换为北京时间。",
+      "maintenance_status": "活跃",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "sonarqube-community-build",
+      "name": "SonarQube Community Build",
+      "official_url": "https://docs.sonarsource.com/sonarqube-community-build",
+      "github_url": "https://github.com/SonarSource/sonarqube",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Docker",
+        "Self-hosted",
+        "Web"
+      ],
+      "license": "LGPL-3.0 服务端；套装分析器 SSALv1 源码可见",
+      "open_source": false,
+      "pricing_model": "免费增值",
+      "summary": "自建质量与安全规则检查平台，集成质量门禁及问题处置。",
+      "price_summary": "Community Build 自建免费；付费 Server/Cloud 及高级安全能力另计。",
+      "free_tier_limits": "Community Build 服务端 LGPLv3，但 2024-11-29 起捆绑分析器 SSALv1，限制竞争用途；不能把完整发行包标为 OSI 开源。可自建扫描主分支，支持自定义质量配置和质量门禁；官方矩阵明确无 PR 分析、注入漏洞检测和 Advanced SAST，后者需符合资格的高级安全订阅。普通安全问题和安全热点并非完整污点分析。服务器和扫描器需满足 Java、数据库及存储要求；默认每日遥测可关闭，结果会传给自己的 SonarQube 服务端。付费版本以官方报价为准，云档不是本条目。",
+      "prices": [
+        {
+          "plan": "Community Build",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "仅主分支；自备服务器。"
+        },
+        {
+          "plan": "Server / Advanced Security",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "其它版本/订阅按官网配置。"
+        }
+      ],
+      "features": {
+        "multilanguage": {
+          "value": "yes",
+          "note": "按 Community Build 支持语言列表。"
+        },
+        "patterns": {
+          "value": "yes",
+          "note": "规则包括安全问题及热点。"
+        },
+        "dataflow": {
+          "value": "partial",
+          "note": "基本安全规则；注入漏洞检测在此版不可用。"
+        },
+        "crossfile": {
+          "value": "unknown",
+          "note": "未核实社区版跨文件安全分析范围。"
+        },
+        "custom": {
+          "value": "partial",
+          "note": "质量配置、插件规则模板；不等于自主高级引擎。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "本地服务端与扫描器。"
+        },
+        "ci": {
+          "value": "partial",
+          "note": "主分支质量门禁；无 PR 分析。"
+        },
+        "sarif": {
+          "value": "unknown",
+          "note": "未核实原生 SARIF 导出。"
+        },
+        "dashboard": {
+          "value": "yes",
+          "note": "自建项目问题与质量门禁界面。"
+        }
+      },
+      "sources": [
+        "https://github.com/SonarSource/sonarqube",
+        "https://github.com/SonarSource/sonarqube/releases/tag/26.12.0.136340",
+        "https://github.com/SonarSource/docker-sonarqube",
+        "https://www.sonarsource.com/license/",
+        "https://www.sonarsource.com/open-source/source-available/",
+        "https://docs.sonarsource.com/sonarqube-community-build/feature-comparison-table",
+        "https://docs.sonarsource.com/sonarqube-community-build/quality-standards-administration/managing-rules/rules",
+        "https://docs.sonarsource.com/sonarqube-community-build/server-installation/server-host-requirements",
+        "https://docs.sonarsource.com/sonarqube-community-build/instance-administration/system-functions/telemetry"
+      ],
+      "github_stars": null,
+      "latest_release": "26.12.0.136340",
+      "latest_release_date": "2026-12-03 20:10",
+      "latest_release_date_note": "GitHub 正式发行时间，转换为北京时间。",
+      "maintenance_status": "活跃",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "bandit-python",
+      "name": "Bandit",
+      "official_url": "https://bandit.readthedocs.io/en/latest/",
+      "github_url": "https://github.com/PyCQA/bandit",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Docker"
+      ],
+      "license": "Apache-2.0",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "Python 专用 AST 安全检查器，以插件识别常见安全问题。",
+      "price_summary": "本地开源工具免费，自备 Python 运行环境与 CI。",
+      "free_tier_limits": "按文件构造 Python AST 并执行相应安全插件，支持配置、置信度与严重级别过滤、基线及特定规则忽略；不等同通用跨文件污点分析。SARIF 需安装可选 sarif extras。当前源码包要求 Python 3.10 或更新，元数据列 Linux/macOS，Windows 原生支持未核实；可用官方容器。默认本地处理，报告可能含代码信息。自定义插件执行 Python 代码，须使用可信插件及配置。",
+      "prices": [
+        {
+          "plan": "Local",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "multilanguage": {
+          "value": "no",
+          "note": "仅 Python。"
+        },
+        "patterns": {
+          "value": "yes",
+          "note": "基于 AST 节点的安全插件。"
+        },
+        "dataflow": {
+          "value": "partial",
+          "note": "逐文件 AST 插件；非通用污点引擎。"
+        },
+        "crossfile": {
+          "value": "no",
+          "note": "按文件构造 AST 执行插件。"
+        },
+        "custom": {
+          "value": "yes",
+          "note": "支持配置及 Python 插件。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "本地 Python 或容器。"
+        },
+        "ci": {
+          "value": "yes",
+          "note": "退出状态、基线及 CI 流程。"
+        },
+        "sarif": {
+          "value": "yes",
+          "note": "安装可选 sarif extras 后导出。"
+        },
+        "dashboard": {
+          "value": "no",
+          "note": "CLI 不自带统一处置面板。"
+        }
+      },
+      "sources": [
+        "https://github.com/PyCQA/bandit",
+        "https://github.com/PyCQA/bandit/releases/tag/1.9.4",
+        "https://github.com/PyCQA/bandit/blob/main/LICENSE",
+        "https://github.com/PyCQA/bandit/blob/main/setup.cfg",
+        "https://github.com/PyCQA/bandit/blob/main/setup.py",
+        "https://bandit.readthedocs.io/en/latest/start.html",
+        "https://bandit.readthedocs.io/en/latest/config.html",
+        "https://bandit.readthedocs.io/en/latest/man/bandit.html"
+      ],
+      "github_stars": null,
+      "latest_release": "1.9.4",
+      "latest_release_date": "2026-02-25 14:37",
+      "latest_release_date_note": "GitHub 正式发行时间，转换为北京时间。",
+      "maintenance_status": "稳定版较旧",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "gosec",
+      "name": "gosec",
+      "official_url": "https://github.com/securego/gosec",
+      "github_url": "https://github.com/securego/gosec",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Docker"
+      ],
+      "license": "Apache-2.0",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "Go 专用安全静态分析器，利用 AST 和 SSA 发现代码风险。",
+      "price_summary": "开源扫描免费；CI 资源、可选 AI 修复服务独立收费。",
+      "free_tier_limits": "扫描 Go 源码 AST 与 SSA，提供规则配置、抑制审计、严重程度筛选和结构化报告；部分规则做污点分析，跨文件范围依具体规则，不承诺完整覆盖。Go 包解析可能访问模块仓库，须先准备依赖及可信构建环境；私有依赖凭据和报告均需保护。官方二进制及容器按版本发布。可选 AI 修复可能把代码片段交给外部服务，不能把它当本地扫描的一部分，需明确授权。",
+      "prices": [
+        {
+          "plan": "Local",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "multilanguage": {
+          "value": "no",
+          "note": "仅 Go。"
+        },
+        "patterns": {
+          "value": "yes",
+          "note": "内置 Go 安全检查规则。"
+        },
+        "dataflow": {
+          "value": "yes",
+          "note": "官方列出 SSA 与污点分析规则。"
+        },
+        "crossfile": {
+          "value": "partial",
+          "note": "包级与 SSA 分析，跨文件范围依规则。"
+        },
+        "custom": {
+          "value": "partial",
+          "note": "可配置规则并通过 Go 分析接口扩展。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "本地 CLI，先准备 Go 依赖。"
+        },
+        "ci": {
+          "value": "yes",
+          "note": "官方 GitHub Action 与报告。"
+        },
+        "sarif": {
+          "value": "yes",
+          "note": "支持 SARIF、JSON 等。"
+        },
+        "dashboard": {
+          "value": "no",
+          "note": "CLI 未内置持续处置平台。"
+        }
+      },
+      "sources": [
+        "https://github.com/securego/gosec",
+        "https://github.com/securego/gosec/releases/tag/v2.31.0",
+        "https://github.com/securego/gosec/blob/master/README.md",
+        "https://github.com/securego/gosec/blob/master/action.yml",
+        "https://github.com/securego/gosec/blob/master/report/formatter.go",
+        "https://github.com/securego/gosec/blob/master/cmd/gosec/main.go"
+      ],
+      "github_stars": null,
+      "latest_release": "v2.31.0",
+      "latest_release_date": "2026-12-21 20:40",
+      "latest_release_date_note": "GitHub 正式发行时间，转换为北京时间。",
+      "maintenance_status": "活跃",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "brakeman",
+      "name": "Brakeman",
+      "official_url": "https://brakemanscanner.org/",
+      "github_url": "https://github.com/presidentbeef/brakeman",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Docker"
+      ],
+      "license": "Brakeman Public Use License；2018 年前代码 MIT",
+      "open_source": false,
+      "pricing_model": "免费受限 / 商业授权",
+      "summary": "Ruby on Rails 专用源码安全检查器，无需运行 Rails 应用。",
+      "price_summary": "扫描自身软件免费；商业托管、商业分发和增值服务需另购许可，价格未公开。",
+      "free_tier_limits": "当前发行版为 Brakeman Public Use License，不是整体 MIT 开源。条款将分析许可接受者自己的软件列为非 Commercial Use；将工具提供商业 SaaS、作为商业产品分发或作为增值服务组件须商业许可，其他用途不确定时向维护者确认。针对 Rails 应用源代码，分析不需启动其服务，但不验证实际运行配置与第三方服务。支持规则选择、置信度、忽略列表、新旧结果对比和 SARIF；Ruby/容器环境按版本，Windows 原生支持未核实。站点内容 CC-BY 许可不覆盖灯笼 Logo。",
+      "prices": [
+        {
+          "plan": "Own software / non-commercial",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Commercial license",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业托管、产品分发或增值服务按许可询价。"
+        }
+      ],
+      "features": {
+        "multilanguage": {
+          "value": "no",
+          "note": "仅面向 Ruby on Rails。"
+        },
+        "patterns": {
+          "value": "yes",
+          "note": "针对 Rails 的内置安全检查。"
+        },
+        "dataflow": {
+          "value": "partial",
+          "note": "框架相关静态跟踪，非通用污点引擎。"
+        },
+        "crossfile": {
+          "value": "partial",
+          "note": "可分析完整 Rails 项目，覆盖依检查。"
+        },
+        "custom": {
+          "value": "partial",
+          "note": "支持配置和额外自定义检查路径。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "本地 Ruby CLI，不需启动应用。"
+        },
+        "ci": {
+          "value": "yes",
+          "note": "退出状态、报告及基线对比。"
+        },
+        "sarif": {
+          "value": "yes",
+          "note": "支持 SARIF、JSON、HTML 等。"
+        },
+        "dashboard": {
+          "value": "no",
+          "note": "CLI 无持续处置平台。"
+        }
+      },
+      "sources": [
+        "https://github.com/presidentbeef/brakeman",
+        "https://github.com/presidentbeef/brakeman/releases/tag/v8.1.1",
+        "https://github.com/presidentbeef/brakeman/blob/main/LICENSE.md",
+        "https://github.com/presidentbeef/brakeman/blob/main/COPYING.md",
+        "https://github.com/presidentbeef/brakeman/blob/main/OPTIONS.md",
+        "https://brakemanscanner.org/docs/introduction/",
+        "https://brakemanscanner.org/content_license/index.html"
+      ],
+      "github_stars": null,
+      "latest_release": "v8.1.1",
+      "latest_release_date": "2026-11-21 02:54",
+      "latest_release_date_note": "GitHub 正式发行时间，转换为北京时间。",
+      "maintenance_status": "活跃",
+      "verified_at": "2026-12-29"
+    }
+  ]
+}
