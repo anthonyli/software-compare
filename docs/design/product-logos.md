@@ -925,3 +925,18 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 - [yabai](https://raw.githubusercontent.com/asmvik/yabai/b96339d1f8c2bbb45387154da830e96c987a116c/assets/icon/1x/icon-128px.png)：参见 [来源和许可](../../site/public/licenses/product-logos/yabai.txt)。
 - [wordpress](https://s.w.org/images/wmark.png)：参见 [来源和许可](../../site/public/licenses/product-logos/wordpress.txt)。
 - [hammerspoon-2](https://raw.githubusercontent.com/Hammerspoon/Hammerspoon2/327fbc50bb63e3e4650d580b07e2f64c495cb29c/Hammerspoon%202/AppIcon.icon/Assets/Logo.svg)：参见 [来源和许可](../../site/public/licenses/product-logos/hammerspoon-2.txt)。
+
+### 已核实产品图标批次（2026-12-30 第一批）
+
+仅真实产品识别，保留原稿、来源及许可，不暗示背书。
+
+- [biome](https://raw.githubusercontent.com/biomejs/resources/8829f6bb708d202ea6e796a0077503a0a35552ff/svg/icon-light-transparent.svg)：参见 [来源和许可](../../site/public/licenses/product-logos/biome.txt)。
+- [mpc-be](https://commons.wikimedia.org/wiki/File:MPC-BE.logo.1.png)：参见 [来源和许可](../../site/public/licenses/product-logos/mpc-be.txt)。
+- [openspeedtest](https://commons.wikimedia.org/wiki/File:Open-Speed-Test.png)：参见 [来源和许可](../../site/public/licenses/product-logos/openspeedtest.txt)。
+- [iobroker](https://raw.githubusercontent.com/ioBroker/ioBroker/6adbefb48a89fe38fb3dd0f12c1d8a003f9eb63e/img/logos/ioBroker_Logo_512px.png)：参见 [来源和许可](../../site/public/licenses/product-logos/iobroker.txt)。
+- [pipenv](https://raw.githubusercontent.com/pypa/pipenv/b756d98826f989fba1393b2a4bd233d785ec663b/docs/_static/pipenv.png)：参见 [来源和许可](../../site/public/licenses/product-logos/pipenv.txt)。
+- [ranger](https://raw.githubusercontent.com/ranger/ranger-assets/a614c62d96d9a358ca8c3ee58748c2e6393ae7ac/logo/ranger312.png)：参见 [来源和许可](../../site/public/licenses/product-logos/ranger.txt)。
+- [dify](https://assets.dify.ai/official/resources/dify-design-kit.zip)：参见 [来源和许可](../../site/public/licenses/product-logos/dify.txt)。
+- [puppet](https://commons.wikimedia.org/wiki/File:Logo-puppet-icon-reg.svg)：参见 [来源和许可](../../site/public/licenses/product-logos/puppet.txt)。
+- [irfanview](https://commons.wikimedia.org/wiki/File:IrfanView_Logo.png)：参见 [来源和许可](../../site/public/licenses/product-logos/irfanview.txt)。
+- [gnome-sound-recorder](https://download.gnome.org/sources/gnome-sound-recorder/3.31/gnome-sound-recorder-3.31.90.tar.xz)：参见 [来源和许可](../../site/public/licenses/product-logos/gnome-sound-recorder.txt)。

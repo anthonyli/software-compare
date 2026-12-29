@@ -4,7 +4,7 @@ test('Smart home platforms matrix and cards retain boundaries and exact logo fal
  await page.route('**/api/votes?*',r=>r.fulfill({json:{votes:[]}}));
  for(const [width,scope] of [[1280,'#matrix'],[390,'#card-list']] as const)for(const lang of ['zh-CN','en']){
   await page.setViewportSize({width,height:900});await page.goto('/c/home-automation-platforms/');await page.locator('[data-lang="'+lang+'"]').click();await expect(page.locator('html')).toHaveAttribute('lang',lang);await expect(page.locator('[data-home-automation-notes] '+(lang==='zh-CN'?'.t-zh':'.t-en'))).toBeVisible();
-  for(const [id] of rows){const row=page.locator(scope+' [data-product-id="'+id+'"]');await expect(row).toBeVisible();await expect(row.locator(id==='openhab'?'img[src*="/product-logos/openhab.webp"]':'[data-product-logo="placeholder"]').first()).toBeVisible();}
+  for(const [id] of rows){const row=page.locator(scope+' [data-product-id="'+id+'"]');await expect(row).toBeVisible();await expect(row.locator(['openhab','iobroker'].includes(id)?'img[src*="/product-logos/'+id+'.webp"]':'[data-product-logo="placeholder"]').first()).toBeVisible();}
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
 });

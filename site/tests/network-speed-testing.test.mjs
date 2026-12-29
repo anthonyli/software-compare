@@ -15,7 +15,7 @@ test('speed tests distinguish destination, protocol, throughput and public measu
  assert.match(m.free_tier_limits,/公开测试结果包含 ISP 分配的 IP 地址/);assert.match(m.free_tier_limits,/客户端可选择数据传输上限/);
  assert.match(c.notes,/HTTP 请求失败率不是 UDP 丢包率/);
  for(const p of c.products){
-  assert.deepEqual(Object.keys(p.features),c.features.map(x=>x.key));assert(!logos[p.id]);assert(p.sources.length>=2);
+  assert.deepEqual(Object.keys(p.features),c.features.map(x=>x.key));assert.equal(logos[p.id],p.id==='openspeedtest'?"https://commons.wikimedia.org/wiki/File:Open-Speed-Test.png":undefined);assert(p.sources.length>=2);
   for(const s of [p.license,p.summary,p.price_summary,p.free_tier_limits,p.latest_release_date_note,...Object.values(p.features).map(x=>x.note)].filter(x=>/[\u4e00-\u9fff]/.test(x))){assert.equal(typeof en[s],'string',s);assert.doesNotMatch(en[s],/[\u4e00-\u9fff]/,s);}
  }
 });
