@@ -1,0 +1,10 @@
+# 键盘改键与桌面宏自动化 #1908（2026-12-29 UTC+8）
+仅核对公开目录资料，未安装工具、打开用户输入监听、修改键盘映射、执行第三方脚本或访问生产站。GitHub Star 取公开仓库 HTML 的 stargazerCount，正式发布时间取 releases/latest 页的 relative-time datetime，已转北京时间。
+
+- [Karabiner-Elements v17.0.0](https://github.com/pqrs-org/Karabiner-Elements/releases/tag/v17.0.0) 23310 stars，Unlicense 源码；[官网](https://karabiner-elements.pqrs.org/) v17 支持 macOS 13、14、15、26、27；[免费](https://karabiner-elements.pqrs.org/docs/pricing/) 可捐赠，[改键功能](https://karabiner-elements.pqrs.org/docs/getting-started/features/) 和 [必要权限](https://karabiner-elements.pqrs.org/docs/getting-started/installation/)。正式版本说明修复旧版本地权限边界问题，保留系统保护。
+- [BetterTouchTool](https://folivora.ai/) 官网标准 US$15（2 年更新后保留最后获取版本），终身 US$25，[正常价格页面](https://folivora.ai/buy/)（税费及地区以结账为准），[45 天全功能试用](https://docs.folivora.ai/docs/getting-started/installation/)，[稳定普通 appcast](https://updates.folivora.ai/appcast.xml) 6.1253，日期 2026-12-22 14:29:15 +0100，最低 macOS 12。归档目录中有更新构建，不据此推定正式版；黑五旧促销不算当前价格。
+- [Keyboard Maestro 11.1.1](https://www.keyboardmaestro.com/main/) US$36 当前主要版本买断，升级 US$25，适用税费另计；[许可](https://wiki.keyboardmaestro.com/manual/Administrative_Details) 每位用户 5 台 Mac，短期全功能试用的具体天数未核实；[现行发布说明](https://wiki.keyboardmaestro.com/manual/Whats_New)，最低 10.13；[必要系统权限](https://wiki.keyboardmaestro.com/assistance/Accessibility_Permission_Problem)。正式发布日期未核实。
+- [Hammerspoon 2 2.0.1](https://github.com/Hammerspoon/Hammerspoon2/releases/tag/2.0.1) 354 stars，MIT；[正式版 README](https://github.com/Hammerspoon/Hammerspoon2/blob/2.0.1/README.md) macOS 27+，JavaScriptCore，原 v1 [仓库](https://github.com/Hammerspoon/hammerspoon) 2026-12-26 归档；[迁移](https://www.hammerspoon.org/2/latest/js/migration-guide.html) 需重写旧 Lua 配置，不算两个新产品。
+- [AutoHotkey v2.0.35](https://github.com/AutoHotkey/AutoHotkey/releases/tag/v2.0.35) 13721 stars，GPL-2.0；[官方 README](https://github.com/AutoHotkey/AutoHotkey) 说明旧 Windows 可能可运行但发行仅测试 Windows 11，区分旧 v1/v2 语法，不执行任何脚本。
+- [Kanata v1.13.0](https://github.com/jtroo/kanata/releases/tag/v1.13.0) 8256 stars，LGPL-3.0-only；[配置与平台说明](https://github.com/jtroo/kanata/blob/v1.13.0/README.md)，Mac 版依赖对应虚拟输入驱动，Windows 后端差异及 Linux 设备权限；不实测版本或系统兼容性。
+六款精确产品图标未核实可用于公开产品列表的独立许可，均使用默认站标。
