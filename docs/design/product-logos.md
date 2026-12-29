@@ -940,3 +940,7 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 - [puppet](https://commons.wikimedia.org/wiki/File:Logo-puppet-icon-reg.svg)：参见 [来源和许可](../../site/public/licenses/product-logos/puppet.txt)。
 - [irfanview](https://commons.wikimedia.org/wiki/File:IrfanView_Logo.png)：参见 [来源和许可](../../site/public/licenses/product-logos/irfanview.txt)。
 - [gnome-sound-recorder](https://download.gnome.org/sources/gnome-sound-recorder/3.31/gnome-sound-recorder-3.31.90.tar.xz)：参见 [来源和许可](../../site/public/licenses/product-logos/gnome-sound-recorder.txt)。
+
+### 2026-12-30 第二批（6 款）
+
+官方图稿已核验：OpenVox、WireMock OSS、Kluctl、Windmill、Zoho CRM、Midjourney。仅在独立软件资料中用于准确辨识，保留必要的原作者、许可、转换说明与非关联声明；具体见 [本批素材通知](../../site/public/licenses/product-logos/official-icons-2026-12-30-batch-16.txt)。采用 96 × 96 同站 WebP，无热链，不改页面布局。其余缺少准确图稿或使用条件的产品继续显示站标。
