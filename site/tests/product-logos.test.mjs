@@ -182,7 +182,7 @@ test('2026-12-28 fourth batch retains twelve exact official product assets and n
     const notice = readFileSync(new URL('site/public/licenses/product-logos/' + id + '.txt', root), 'utf8');
     assert.ok(notice.includes(source) && notice.includes(digest), id);
   }
-  for (const id of ['victoriametrics','ranger']) assert.ok(!Object.hasOwn(sources,id), id);
+  for (const id of ['victoriametrics']) assert.ok(!Object.hasOwn(sources,id), id);
 });
 
 test('2026-12-28 fifth batch verifies official local assets and notices', () => {

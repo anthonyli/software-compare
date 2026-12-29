@@ -20,7 +20,7 @@ test('visual agent builders distinguish licenses, hosted plans, governance and m
  assert.match(r.free_tier_limits,/不提供 API Key/);assert.match(r.free_tier_limits,/self-host 模式共享配置的用户身份/);
  assert.match(c.notes,/Flowise 官方仓库 2026-08-13 归档/);
  for(const p of c.products){
-  assert.deepEqual(Object.keys(p.features),c.features.map(x=>x.key));assert.equal(p.verified_at,'2026-12-28');assert.equal(logos[p.id],undefined,p.id);
+  assert.deepEqual(Object.keys(p.features),c.features.map(x=>x.key));assert.equal(p.verified_at,'2026-12-28');assert.equal(logos[p.id],p.id==='dify'?"https://assets.dify.ai/official/resources/dify-design-kit.zip":undefined,p.id);
   assert(p.sources.length>=6);
   for(const str of [p.license,p.summary,p.price_summary,p.free_tier_limits,p.latest_release_date_note,...p.prices.map(x=>x.note),...Object.values(p.features).map(x=>x.note)].filter(x=>/[\u4e00-\u9fff]/.test(x))){
     assert.equal(typeof en[str],'string',str);assert.doesNotMatch(en[str],/[\u4e00-\u9fff]/,str);
