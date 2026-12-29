@@ -3,7 +3,7 @@
   "category_name_zh": "站点可用性监控与状态页",
   "collected_at": "2026-12-25",
   "collected_at_timezone": "Asia/Shanghai",
-  "notes": "可用性探针反映特定探测位置、周期和规则，不等于实际访客访问统计或真实用户体验；HTTP 成功也不代表登录、结账等多步操作成功。主动探测、后台任务推送心跳、证书/域名到期和用户状态页是不同能力。比较云端免费计划、自己部署的探针与服务器成本；不要向外部探针发送敏感凭据，公开状态页只展示适合对外的信息。",
+  "notes": "可用性探针反映特定探测位置、周期和规则，不等于实际访客访问统计或真实用户体验；HTTP 成功也不代表登录、结账等多步操作成功。主动探测、后台任务推送心跳、证书/域名到期和用户状态页是不同能力。比较云端免费计划、自己部署的探针与服务器成本；不要向外部探针发送敏感凭据，公开状态页只展示适合对外的信息。 StatusCake 官网主定价与注册推广页分别列 Free 10 项和 3 项/5 分钟，实际以账号为准；年付折合价不是月付价。",
   "features": [
     {
       "key": "http",
@@ -571,36 +571,85 @@
       ],
       "pricing_model": "免费增值",
       "summary": "托管网站可用性、SSL、域名、页面速度与心跳监控，独立 StatusCake Pages 用于状态沟通。",
-      "price_summary": "监控 Free 免费；Superior 官网页价自 US$20.41/月、Business US$66.66/月起；独立 Pages 另收费。",
-      "free_tier_limits": "监控 Free 面向个人/小企业，10 个 uptime、5 分钟，1 个页面速度/24 小时、1 个域名/7 日、1 个 SSL/24 小时；官方推送监控文档称 Free 也支持用心跳监测内网任务。付费 7 天试用无需信用卡。Superior 官网显示自 US$20.41/月，100 项/1 分钟、15 速度/15 分钟、50 域名/7 日、50 SSL/30 分钟、3 服务器监控、75 SMS 积分/月、报告、1 额外团队成员；Business 自 US$66.66/月，300 项/30 秒、30 速度/5 分钟、120 域名/5 日、100 SSL/10 分钟、10 服务器、400 SMS 积分/月、9 额外成员。官网有年/月付切换，但公开展示的起价未能核实精确年付账单，勿直接视为月付固定价。Business 年付及以上可发票付款，官方发票 FAQ 写自动续费并至少提前 70 天取消。独立 StatusCake Pages 公示 Bronze US$12.46/月（1 页/300 订阅者/10 服务指标）、Silver US$41.63/月（5/1,500/50）、Gold US$208.29/月（10/7,000/100），同样需确认具体结算周期，不把免费监控或公共报告页当成该独立付费产品。托管探测来自第三方位置；页面速度测试不等于可编程多步浏览器流程。",
+      "price_summary": "监控 Free 免费；Superior 月付 US$24.49 或年付约 US$244.92；Business 月付 US$79.99 或年付约 US$799.92。独立 Pages 另收费。",
+      "free_tier_limits": "监控 Free 面向个人/小企业：主定价表写 10 个 uptime/5 分钟、1 个页面速度/24 小时、1 个域名/7 日、1 个 SSL/24 小时；官方注册推广页却写单用户 3 个 uptime/5 分钟，免费说明另写 SSL/30 分钟。公开资料存在差异，保守按 3 个 uptime、5 分钟及 SSL/24 小时理解，不保证所有新账号均可获得 10 项；实际账号限制须确认。官方推送监控文档称 Free 支持用心跳监测内网任务；付费 7 天试用无需信用卡。Superior 月付 US$24.49，年付折合 US$20.41/月（按显示价×12 约 US$244.92/年）；100 项/1 分钟、15 速度/15 分钟、50 域名/7 日、50 SSL/30 分钟、3 服务器监控、75 SMS 积分/月、报告、1 额外团队成员。Business 月付 US$79.99，年付折合 US$66.66/月（约 US$799.92/年）；300 项/30 秒、30 速度/5 分钟、120 域名/5 日、100 SSL/10 分钟、10 服务器、400 SMS 积分/月、9 额外成员。Business 年付及以上可发票付款，官方发票 FAQ 写自动续费并至少提前 70 天取消。独立 StatusCake Pages 月付 Bronze US$14.95（1 页/300 订阅者/10 服务指标）、Silver US$49.95（5/1,500/50）、Gold US$249.96（10/7,000/100）；年付折合分别 US$12.46、41.63、208.29/月，按显示价×12 约 US$149.52、499.56、2499.48/年。年付总额为折合月价计算，实际结账金额、币种和税费以官方为准；不把免费监控或公共报告页当成独立付费 Pages。托管探测来自第三方位置；页面速度测试不等于可编程多步浏览器流程。",
       "prices": [
         {
           "plan": "Free monitoring",
           "price": "免费",
           "currency": null,
           "period": null,
-          "note": "10 Uptime、5 分钟，另各 1 SSL/域名/速度。"
+          "note": "主定价 10 项/5 分钟，官方推广页 3 项/5 分钟；Free 实际账号上限需确认。"
         },
         {
-          "plan": "Superior",
-          "price": "20.41",
+          "plan": "Superior Monthly",
+          "price": "24.49",
           "currency": "USD",
           "period": "month",
-          "note": "首页展示月均起价，实际结算周期/年价待确认。"
+          "note": "官网月付标价。"
         },
         {
-          "plan": "Business",
-          "price": "66.66",
+          "plan": "Superior Annual",
+          "price": "244.92",
           "currency": "USD",
-          "period": "month",
-          "note": "首页展示月均起价，实际结算周期/年价待确认。"
+          "period": "year",
+          "note": "年付折合 US$20.41/月，按官网显示价×12 估算，实际结账为准。"
         },
         {
-          "plan": "Pages Bronze",
-          "price": "12.46",
+          "plan": "Business Monthly",
+          "price": "79.99",
           "currency": "USD",
           "period": "month",
-          "note": "独立状态页产品，展示月均价，账单周期待确认。"
+          "note": "官网月付标价。"
+        },
+        {
+          "plan": "Business Annual",
+          "price": "799.92",
+          "currency": "USD",
+          "period": "year",
+          "note": "年付折合 US$66.66/月，按官网显示价×12 估算，实际结账为准。"
+        },
+        {
+          "plan": "Pages Bronze Monthly",
+          "price": "14.95",
+          "currency": "USD",
+          "period": "month",
+          "note": "独立状态页产品的月付价格。"
+        },
+        {
+          "plan": "Pages Bronze Annual",
+          "price": "149.52",
+          "currency": "USD",
+          "period": "year",
+          "note": "独立 Pages 年付折合 US$12.46/月，按显示价×12 估算。"
+        },
+        {
+          "plan": "Pages Silver Monthly",
+          "price": "49.95",
+          "currency": "USD",
+          "period": "month",
+          "note": "独立状态页产品的月付价格。"
+        },
+        {
+          "plan": "Pages Silver Annual",
+          "price": "499.56",
+          "currency": "USD",
+          "period": "year",
+          "note": "独立 Pages 年付折合 US$41.63/月，按显示价×12 估算。"
+        },
+        {
+          "plan": "Pages Gold Monthly",
+          "price": "249.96",
+          "currency": "USD",
+          "period": "month",
+          "note": "独立状态页产品的月付价格。"
+        },
+        {
+          "plan": "Pages Gold Annual",
+          "price": "2499.48",
+          "currency": "USD",
+          "period": "year",
+          "note": "独立 Pages 年付折合 US$208.29/月，按显示价×12 估算。"
         },
         {
           "plan": "Enterprise",
@@ -613,7 +662,7 @@
       "features": {
         "http": {
           "value": "yes",
-          "note": "免费 10 Uptime 检查。"
+          "note": "主定价 Free 10 项，官方注册推广页 3 项，均写 5 分钟；实际资格需确认。"
         },
         "network": {
           "value": "yes",
@@ -629,7 +678,7 @@
         },
         "ssl_expiry": {
           "value": "yes",
-          "note": "免费 1 SSL，24 小时周期。"
+          "note": "Free 1 SSL，主定价表为 24 小时，免费说明为 30 分钟；实际周期需确认。"
         },
         "domain_expiry": {
           "value": "yes",
@@ -675,15 +724,17 @@
         "https://www.statuscake.com/website-monitoring-frequently-asked-questions/",
         "https://developers.statuscake.com/guides/api/resources/",
         "https://www.statuscake.com/kb/knowledge-base/what-is-push-monitoring/",
-        "https://www.statuscake.com/kb/knowledge-base/what-features-are-available-at-statuscake/"
+        "https://www.statuscake.com/kb/knowledge-base/what-features-are-available-at-statuscake/",
+        "https://www.statuscake.com/statuscake-long-page/",
+        "https://www.statuscake.com/"
       ],
       "github_stars": null,
       "latest_release": null,
       "latest_release_date": null,
       "latest_release_date_note": null,
       "maintenance_status": "活跃",
-      "collected_at": "2026-12-25",
-      "verified_at": "2026-12-25"
+      "collected_at": "2026-12-29",
+      "verified_at": "2026-12-29"
     },
     {
       "id": "atlassian-statuspage",
