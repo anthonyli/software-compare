@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Original illustration for Compare; no third-party marks. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none">
+<defs>
+ <pattern id="dots-sbom-tools" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1" fill="#344C55" opacity=".17"/></pattern>
+ <linearGradient id="wash-sbom-tools" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#A9C4CC" stop-opacity=".25"/></linearGradient>
+ <filter id="soft-sbom-tools" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#374D56" flood-opacity=".15"/></filter>
+</defs>
+<rect width="480" height="260" fill="#E7EEF0"/><rect width="480" height="260" fill="url(#wash-sbom-tools)"/><ellipse cx="66" cy="35" rx="85" ry="60" fill="#fff" opacity=".48"/><rect width="480" height="260" fill="url(#dots-sbom-tools)"/>
+<g stroke="#30434A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft-sbom-tools)">
+ <rect x="61" y="35" width="147" height="189" rx="12" fill="#fff"/><path d="M61 70h147" stroke="#BED1D7"/><circle cx="79" cy="53" r="4" fill="#8FB7C1" stroke="none"/><path d="M94 53h73" stroke="#ADC3CB" stroke-width="6"/>
+ <g fill="#E9F0F2"><rect x="79" y="85" width="110" height="31" rx="5"/><rect x="79" y="124" width="110" height="31" rx="5"/><rect x="79" y="163" width="110" height="31" rx="5"/></g>
+ <g stroke="#849FA8" stroke-width="4"><path d="M113 96h61M113 106h37M113 135h61M113 145h37M113 174h61M113 184h37"/></g>
+ <g fill="#D6BDA0"><path d="m86 93 14-6 8 5v13l-14 6-8-5z"/><path d="m86 132 14-6 8 5v13l-14 6-8-5z"/><path d="m86 171 14-6 8 5v13l-14 6-8-5z"/></g>
+ <path d="M208 130h34m0 0V71h32m-32 59h32m-32 0v61h32" stroke="#6F929E"/>
+ <g fill="#fff"><rect x="274" y="48" width="104" height="44" rx="8"/><rect x="274" y="108" width="104" height="44" rx="8"/><rect x="274" y="169" width="104" height="44" rx="8"/></g>
+ <g fill="#B4CAD0"><circle cx="296" cy="70" r="8"/><circle cx="296" cy="130" r="8"/><circle cx="296" cy="191" r="8"/></g>
+ <g stroke="#9DB5BC" stroke-width="5"><path d="M313 65h47m-47 10h31m-31 50h47m-47 10h31m-31 51h47m-47 10h31"/></g>
+ <circle cx="409" cy="130" r="28" fill="#F8FBF9"/><path d="m396 130 10 10 17-20" stroke="#78A18F" stroke-width="6"/>
+</g></svg>

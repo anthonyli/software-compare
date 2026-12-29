@@ -1,0 +1,531 @@
+{
+  "category_slug": "sbom-tools",
+  "category_name_zh": "SBOM 生成、验证与管理",
+  "collected_at": "2026-12-29",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "软件物料清单（SBOM）描述已识别的软件组件、版本和关系，不是安全证明。生成、文档格式验证、签名与制品实际一致性、集中管理和漏洞分析是不同工作；格式转换可能丢失信息。仅处理自有或获授权项目，清单可能暴露私有包名、供应商和路径，须限制报告访问及外部元数据查询。软件免费不包括自建基础设施和外部服务费用。",
+  "features": [
+    {
+      "key": "project",
+      "label": "项目依赖/制品生成"
+    },
+    {
+      "key": "image",
+      "label": "容器镜像生成"
+    },
+    {
+      "key": "cyclonedx",
+      "label": "CycloneDX 输出或管理"
+    },
+    {
+      "key": "spdx",
+      "label": "SPDX 输出或处理"
+    },
+    {
+      "key": "validate",
+      "label": "清单文档验证"
+    },
+    {
+      "key": "convert",
+      "label": "格式转换"
+    },
+    {
+      "key": "sign",
+      "label": "签名或证明"
+    },
+    {
+      "key": "portfolio",
+      "label": "跨项目集中管理"
+    },
+    {
+      "key": "local",
+      "label": "无需厂商云账户"
+    }
+  ],
+  "products": [
+    {
+      "id": "syft-sbom",
+      "name": "Syft",
+      "official_url": "https://oss.anchore.com/docs/guides/sbom/",
+      "github_url": "https://github.com/anchore/syft",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "Docker"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "面向文件系统及容器镜像的开源 SBOM 生成 CLI 和 Go 库。",
+      "price_summary": "Apache-2.0 核心免费；Anchore 商业平台与额外漏洞分析服务另计。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源软件，无软件席位付费墙；基础设施与可选外部服务另计。"
+        }
+      ],
+      "free_tier_limits": "支持目录、镜像及部分语言包依赖目录识别，可生成 SPDX、CycloneDX 和 Syft JSON 等格式。格式转换仍有实验性及信息损失风险；可使用 in-toto 制作签名证明，但并不证明清单完整或没有漏洞。默认启动时检查更新；可选元数据丰富和镜像下载可能联网。需要离线运行时应使用本地制品、关闭外部查询并独立验证网络隔离。漏洞检测需要另用 Grype 等工具。",
+      "features": {
+        "project": {
+          "value": "yes",
+          "note": "识别目录和文件系统中的支持生态。"
+        },
+        "image": {
+          "value": "yes",
+          "note": "支持容器镜像及本地镜像制品。"
+        },
+        "cyclonedx": {
+          "value": "yes",
+          "note": "支持 CycloneDX JSON/XML 输出。"
+        },
+        "spdx": {
+          "value": "yes",
+          "note": "支持 SPDX 输出。"
+        },
+        "validate": {
+          "value": "unknown",
+          "note": "未核实独立的完整规范验证器。"
+        },
+        "convert": {
+          "value": "partial",
+          "note": "实验性格式转换，可能丢失字段。"
+        },
+        "sign": {
+          "value": "yes",
+          "note": "支持基于 in-toto 的签名证明。"
+        },
+        "portfolio": {
+          "value": "no",
+          "note": "CLI 和库，不是团队管理平台。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "本地工具；可选外部查询与镜像下载需限制。"
+        }
+      },
+      "github_stars": 10146,
+      "latest_release": "v1.58.0",
+      "latest_release_date": "2026-12-17 03:39",
+      "latest_release_date_note": "GitHub published_at 2026-12-16T19:39:57Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "last_push_at": "2026-12-28T01:25:39Z",
+      "sources": [
+        "https://github.com/anchore/syft",
+        "https://github.com/anchore/syft/releases/tag/v1.58.0",
+        "https://github.com/anchore/syft/blob/v1.58.0/README.md",
+        "https://github.com/anchore/syft/blob/v1.58.0/LICENSE",
+        "https://oss.anchore.com/docs/guides/sbom/formats/",
+        "https://oss.anchore.com/docs/guides/sbom/conversion/",
+        "https://oss.anchore.com/docs/reference/syft/configuration/",
+        "https://oss.anchore.com/docs/installation/syft/",
+        "https://anchore.com/opensource/"
+      ]
+    },
+    {
+      "id": "cdxgen-sbom",
+      "name": "cdxgen",
+      "official_url": "https://cdxgen.github.io/cdxgen/",
+      "github_url": "https://github.com/cdxgen/cdxgen",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "Docker"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "多生态源码与制品 SBOM 生成器，同时提供文档检查、转换和签名。",
+      "price_summary": "Apache-2.0 开源 CLI、库及服务端；运行依赖和第三方服务自行承担。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源软件，无软件席位付费墙；基础设施与可选外部服务另计。"
+        }
+      ],
+      "free_tier_limits": "v13.12.0 默认 CycloneDX 1.7，支持 1.6、1.7、2.0 生成及旧格式降级，并支持 SPDX 3.0.1 JSON-LD 导出。版本说明明确可配置私有包前缀、严格策略和出口报告，降低私有包名称泄露；项目自身构建代码的网络行为不一定受这些选项覆盖，包管理器可能访问注册表。不能把本地 CLI 等同于完全离线或任意代码可安全执行；可使用已准备本地制品和隔离环境。",
+      "features": {
+        "project": {
+          "value": "yes",
+          "note": "多语言与包管理器项目分析。"
+        },
+        "image": {
+          "value": "yes",
+          "note": "支持本地容器归档和 rootfs。"
+        },
+        "cyclonedx": {
+          "value": "yes",
+          "note": "默认输出 CycloneDX JSON 1.7。"
+        },
+        "spdx": {
+          "value": "yes",
+          "note": "支持 SPDX 3.0.1 JSON-LD 导出。"
+        },
+        "validate": {
+          "value": "yes",
+          "note": "提供 BOM 验证功能。"
+        },
+        "convert": {
+          "value": "partial",
+          "note": "支持指定降级和 SPDX 导出，非任意格式无损互转。"
+        },
+        "sign": {
+          "value": "yes",
+          "note": "支持 JSON Signature Format 文档签名和验证。"
+        },
+        "portfolio": {
+          "value": "no",
+          "note": "生成服务可自建，但不等同集中资产台账。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "不依赖厂商云账号，需限制外部依赖请求。"
+        }
+      },
+      "github_stars": 1168,
+      "latest_release": "v13.12.0",
+      "latest_release_date": "2026-12-25 04:36",
+      "latest_release_date_note": "GitHub published_at 2026-12-24T20:36:07Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "last_push_at": "2026-12-29T05:00:47Z",
+      "sources": [
+        "https://github.com/cdxgen/cdxgen",
+        "https://github.com/cdxgen/cdxgen/releases/tag/v13.12.0",
+        "https://github.com/cdxgen/cdxgen/blob/v13.12.0/README.md",
+        "https://github.com/cdxgen/cdxgen/blob/v13.12.0/LICENSE",
+        "https://github.com/cdxgen/cdxgen/blob/v13.12.0/docs/INTERNAL_PACKAGES.md",
+        "https://github.com/cdxgen/cdxgen/blob/v13.12.0/package.json"
+      ]
+    },
+    {
+      "id": "microsoft-sbom-tool",
+      "name": "Microsoft SBOM Tool",
+      "official_url": "https://github.com/microsoft/sbom-tool",
+      "github_url": "https://github.com/microsoft/sbom-tool",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "Docker"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "根据发布制品和源码构建目录生成、验证 SPDX 物料清单的开源工具。",
+      "price_summary": "MIT 免费 CLI 与 API；外部依赖、CI 和运行成本另计。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源软件，无软件席位付费墙；基础设施与可选外部服务另计。"
+        }
+      ],
+      "free_tier_limits": "v4.1.5 默认 SPDX 2.2，可选择 SPDX 3.0；发布目录用于文件哈希，构建组件目录用于依赖识别。验证需对应制品目录；移除文件引用的 redact 仅支持 SPDX 2.2。官方说明默认遥测写到本地输出而不发给 Microsoft，但许可证补全使用 ClearlyDefined API，不能将其误当作无网络。Microsoft 目前不接受外部代码贡献，不影响 MIT 许可；最新正式发布为 2025 年 12 月。",
+      "features": {
+        "project": {
+          "value": "yes",
+          "note": "制品文件哈希和源码组件检测。"
+        },
+        "image": {
+          "value": "unknown",
+          "note": "未核实直接扫描容器镜像或归档。"
+        },
+        "cyclonedx": {
+          "value": "no",
+          "note": "官方生成格式是 SPDX。"
+        },
+        "spdx": {
+          "value": "yes",
+          "note": "SPDX 2.2 和 3.0。"
+        },
+        "validate": {
+          "value": "yes",
+          "note": "支持与制品目录配合验证。"
+        },
+        "convert": {
+          "value": "unknown",
+          "note": "未核实任意格式互转。"
+        },
+        "sign": {
+          "value": "unknown",
+          "note": "未核实内置清单签名。"
+        },
+        "portfolio": {
+          "value": "no",
+          "note": "生成及验证工具，不是团队台账。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "本地 CLI 不需厂商账号；许可证补全可能联网。"
+        }
+      },
+      "github_stars": 2107,
+      "latest_release": "v4.1.5",
+      "latest_release_date": "2025-12-16 05:40",
+      "latest_release_date_note": "GitHub published_at 2025-12-15T21:40:14Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "有近期提交，正式发行偏旧",
+      "archived": false,
+      "last_push_at": "2026-12-04T19:14:27Z",
+      "sources": [
+        "https://github.com/microsoft/sbom-tool",
+        "https://github.com/microsoft/sbom-tool/releases/tag/v4.1.5",
+        "https://github.com/microsoft/sbom-tool/blob/v4.1.5/README.md",
+        "https://github.com/microsoft/sbom-tool/blob/v4.1.5/LICENSE",
+        "https://github.com/microsoft/sbom-tool/blob/v4.1.5/docs/sbom-tool-cli-reference.md",
+        "https://github.com/microsoft/component-detection"
+      ]
+    },
+    {
+      "id": "cyclonedx-cli",
+      "name": "CycloneDX CLI",
+      "official_url": "https://github.com/CycloneDX/cyclonedx-cli",
+      "github_url": "https://github.com/CycloneDX/cyclonedx-cli",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "Docker"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "面向 CycloneDX 清单的合并、分析、版本转换、签名及验证工具。",
+      "price_summary": "Apache-2.0 开源 CLI，无按次收费。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源软件，无软件席位付费墙；基础设施与可选外部服务另计。"
+        }
+      ],
+      "free_tier_limits": "v0.33.1 主要处理已有 BOM，可附加文件列表，但不等同自动识别项目依赖的完整生成器。支持 CycloneDX XML、JSON、Protobuf、CSV 与 SPDX JSON 2.3 之间受限转换；验证支持 CycloneDX 1.0 到 1.7，不要把 cdxgen 的 2.0 生成能力算给它。签名与验证用于文档或文件的完整性，不证明包清单实际完整。",
+      "features": {
+        "project": {
+          "value": "partial",
+          "note": "可生成或补充文件清单，非完整依赖识别。"
+        },
+        "image": {
+          "value": "no",
+          "note": "不是容器镜像组件发现器。"
+        },
+        "cyclonedx": {
+          "value": "yes",
+          "note": "处理和输出多种 CycloneDX 格式。"
+        },
+        "spdx": {
+          "value": "partial",
+          "note": "支持 SPDX JSON 2.3 转换。"
+        },
+        "validate": {
+          "value": "yes",
+          "note": "验证 CycloneDX JSON/XML 规范。"
+        },
+        "convert": {
+          "value": "yes",
+          "note": "支持指定格式转换及合并。"
+        },
+        "sign": {
+          "value": "yes",
+          "note": "文档签名、文件签名与验证。"
+        },
+        "portfolio": {
+          "value": "no",
+          "note": "本地文档 CLI。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "本地文档处理无需厂商账号。"
+        }
+      },
+      "github_stars": 571,
+      "latest_release": "v0.33.1",
+      "latest_release_date": "2026-07-24 03:48",
+      "latest_release_date_note": "GitHub published_at 2026-07-23T19:48:51Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "last_push_at": "2026-10-19T05:32:36Z",
+      "sources": [
+        "https://github.com/CycloneDX/cyclonedx-cli",
+        "https://github.com/CycloneDX/cyclonedx-cli/releases/tag/v0.33.1",
+        "https://github.com/CycloneDX/cyclonedx-cli/blob/v0.33.1/README.md",
+        "https://github.com/CycloneDX/cyclonedx-cli/blob/v0.33.1/LICENSE"
+      ]
+    },
+    {
+      "id": "spdx-tools-python",
+      "name": "SPDX Tools Python",
+      "official_url": "https://spdx.github.io/tools-python/",
+      "github_url": "https://github.com/spdx/tools-python",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "Python"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "用于解析、创建、转换和验证 SPDX 文档的 Python 库及命令行工具。",
+      "price_summary": "Apache-2.0 免费库和 CLI；可选图可视化依赖另行安装。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源软件，无软件席位付费墙；基础设施与可选外部服务另计。"
+        }
+      ],
+      "free_tier_limits": "v0.8.5 正式支持 SPDX 2.2 和 2.3 的解析、校验、生成及序列化格式转换。SPDX 3.0 仍为实验性写出和从 v2 转换，官方明确只支持写而不支持读取 3.0，不建议生产使用这一实验功能。它是文档 API，并不自动扫描项目或容器，也不是法律合规结论。",
+      "features": {
+        "project": {
+          "value": "partial",
+          "note": "可通过 API 创建清单，需自行提供组件资料。"
+        },
+        "image": {
+          "value": "no",
+          "note": "不自动扫描容器组件。"
+        },
+        "cyclonedx": {
+          "value": "no",
+          "note": "面向 SPDX 文档。"
+        },
+        "spdx": {
+          "value": "yes",
+          "note": "SPDX 2.2/2.3 完整处理；3.0 仅实验写出。"
+        },
+        "validate": {
+          "value": "yes",
+          "note": "验证 SPDX 2.2 和 2.3。"
+        },
+        "convert": {
+          "value": "yes",
+          "note": "在支持的 SPDX 序列化格式中转换。"
+        },
+        "sign": {
+          "value": "unknown",
+          "note": "没有核实独立签名功能。"
+        },
+        "portfolio": {
+          "value": "no",
+          "note": "库与 CLI，不含集中台账。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "本地文档库无需厂商账号。"
+        }
+      },
+      "github_stars": 263,
+      "latest_release": "v0.8.5",
+      "latest_release_date": "2026-03-13 17:17",
+      "latest_release_date_note": "GitHub published_at 2026-03-13T09:17:37Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "低频维护",
+      "archived": false,
+      "last_push_at": "2026-03-13T09:17:37Z",
+      "sources": [
+        "https://github.com/spdx/tools-python",
+        "https://github.com/spdx/tools-python/releases/tag/v0.8.5",
+        "https://github.com/spdx/tools-python/blob/v0.8.5/README.md",
+        "https://github.com/spdx/tools-python/blob/v0.8.5/LICENSE",
+        "https://github.com/spdx/tools-python/blob/v0.8.5/pyproject.toml",
+        "https://spdx.github.io/tools-python/"
+      ]
+    },
+    {
+      "id": "dependency-track",
+      "name": "Dependency-Track",
+      "official_url": "https://dependencytrack.github.io/docs/",
+      "github_url": "https://github.com/DependencyTrack/dependency-track",
+      "platforms": [
+        "Web",
+        "Linux",
+        "Docker"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "自建 SBOM 集中分析及资产台账，跨应用版本追踪组件、已知风险和策略。",
+      "price_summary": "Apache-2.0 自建软件免费；服务器、数据库及外部风险数据源费用另计。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源软件，无软件席位付费墙；基础设施与可选外部服务另计。"
+        }
+      ],
+      "free_tier_limits": "主要接收生成器提供的 CycloneDX 清单，而不是自动从源码构建依赖关系；支持基于项目版本管理、API 导入和风险监测。5.2.3 是正式发布，v5 使用 PostgreSQL；在线部署会查询漏洞源、包元数据及按配置启用的外部分析器。隔离网络需准备内部镜像数据源并限制所有外部集成，不等同默认离线。漏洞匹配和风险策略不能保证没有漏洞。",
+      "features": {
+        "project": {
+          "value": "no",
+          "note": "从上传的清单建立台账，不计算源码依赖。"
+        },
+        "image": {
+          "value": "no",
+          "note": "镜像清单由外部生成器提供。"
+        },
+        "cyclonedx": {
+          "value": "yes",
+          "note": "支持 CycloneDX 导入及项目清单导出。"
+        },
+        "spdx": {
+          "value": "partial",
+          "note": "处理 SPDX 许可证标识，未核实直接 SPDX 清单导入。"
+        },
+        "validate": {
+          "value": "partial",
+          "note": "导入时有规范验证，不代替制品核对。"
+        },
+        "convert": {
+          "value": "no",
+          "note": "不是通用 SBOM 格式转换 CLI。"
+        },
+        "sign": {
+          "value": "unknown",
+          "note": "未核实稳定版独立签名验证能力。"
+        },
+        "portfolio": {
+          "value": "yes",
+          "note": "项目、版本、组件、风险和策略集中管理。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "自建无需厂商云账号；外部数据源需隔离配置。"
+        }
+      },
+      "github_stars": 4676,
+      "latest_release": "5.2.3",
+      "latest_release_date": "2026-12-10 06:18",
+      "latest_release_date_note": "GitHub published_at 2026-12-09T22:18:29Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "archived": false,
+      "last_push_at": "2026-12-28T08:12:53Z",
+      "sources": [
+        "https://github.com/DependencyTrack/dependency-track",
+        "https://github.com/DependencyTrack/dependency-track/releases/tag/5.2.3",
+        "https://github.com/DependencyTrack/dependency-track/blob/5.2.3/README.md",
+        "https://github.com/DependencyTrack/dependency-track/blob/5.2.3/LICENSE.txt",
+        "https://dependencytrack.github.io/docs/next/concepts/dependency-graph/",
+        "https://dependencytrack.github.io/docs/next/guides/user/uploading-boms/",
+        "https://dependencytrack.github.io/docs/next/reference/file-formats/",
+        "https://dependencytrack.github.io/docs/next/concepts/changes-in-v5/",
+        "https://dependencytrack.github.io/docs/next/guides/administration/running-air-gapped/",
+        "https://dependencytrack.github.io/docs/next/guides/administration/configuring-http-proxy/"
+      ]
+    }
+  ]
+}
