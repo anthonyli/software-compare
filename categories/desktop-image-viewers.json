@@ -1,0 +1,618 @@
+{
+  "category_slug": "desktop-image-viewers",
+  "category_name_zh": "桌面图片查看与浏览",
+  "collected_at": "2026-12-29",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "本类聚焦本地快速查看与浏览，不等于专业照片资产库或完整图层编辑器。相机 RAW、HEIC、动图帧与压缩包支持依版本、编译选项或插件；读取格式不代表可以写入或完整编辑。免费个人使用不必然允许商用，软件开源许可与付费版本、品牌标识权限分开。隐私及性能以官方说明为据，未实际安装或进行基准测试。",
+  "features": [
+    {
+      "key": "folder",
+      "label": "文件夹浏览"
+    },
+    {
+      "key": "raw",
+      "label": "RAW 相机格式"
+    },
+    {
+      "key": "animation",
+      "label": "动图播放"
+    },
+    {
+      "key": "metadata",
+      "label": "查看元数据"
+    },
+    {
+      "key": "compare",
+      "label": "多图对比"
+    },
+    {
+      "key": "batch",
+      "label": "批量操作"
+    },
+    {
+      "key": "edit",
+      "label": "基础编辑"
+    },
+    {
+      "key": "archive",
+      "label": "压缩包内浏览"
+    },
+    {
+      "key": "commercial",
+      "label": "免费商用"
+    }
+  ],
+  "products": [
+    {
+      "id": "imageglass",
+      "name": "ImageGlass",
+      "official_url": "https://imageglass.org/",
+      "github_url": "https://github.com/d2phap/ImageGlass",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "Classic GPL-3.0；Pro 独立商业许可",
+      "open_source": true,
+      "pricing_model": "免费增值",
+      "summary": "跨平台图片查看器，Classic 基础功能完整，Pro 侧重进阶浏览与管理。",
+      "price_summary": "Classic 免费；Pro Individual US$14.90 买断、Team US$69 买断；Business 按组织人数报价。",
+      "free_tier_limits": "Classic GPLv3 免费个人与商用、用户数不限、无需账户或激活，含 90 多种格式、浏览、基础编辑。HDR Tone Mapper、File Watcher、自由平移、管理锁等为 Pro。官网 Individual 仅个人，Team 最多 3 用户含商用，买断覆盖 v10.x；Microsoft Store 购买的 Windows 版跨大版本更新权益不同，导出的许可证仍仅 v10.x。Business 按组织人数档位预付 1–3 年、不自动续费；14 天 Business 试用不是永久免费 Pro。官方隐私政策称不上传图片、文件名或路径；购买有支付记录。",
+      "prices": [
+        {
+          "plan": "Classic",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Pro Individual",
+          "price": "14.90",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "仅个人，官网买断 v10.x。"
+        },
+        {
+          "plan": "Pro Team",
+          "price": "69",
+          "currency": "USD",
+          "period": "lifetime",
+          "note": "最多 3 用户，含商用，v10.x。"
+        },
+        {
+          "plan": "Pro Business",
+          "price": "询价",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "folder": {
+          "value": "yes",
+          "note": "文件夹缩略图、缓存和排序。"
+        },
+        "raw": {
+          "value": "yes",
+          "note": "官方列相机 RAW 与 90 多种格式。"
+        },
+        "animation": {
+          "value": "yes",
+          "note": "GIF、WebP、APNG、SVG 播放与帧导航。"
+        },
+        "metadata": {
+          "value": "partial",
+          "note": "EXIF 通过配套 ExifGlass。"
+        },
+        "compare": {
+          "value": "unknown",
+          "note": "专门的同步多图对比未核实。"
+        },
+        "batch": {
+          "value": "unknown",
+          "note": "批量格式转换能力未核实；支持单图转换及多文件复制。"
+        },
+        "edit": {
+          "value": "yes",
+          "note": "旋转、翻转、裁剪、缩放等。"
+        },
+        "archive": {
+          "value": "unknown",
+          "note": "压缩包内直接浏览未核实。"
+        },
+        "commercial": {
+          "value": "yes",
+          "note": "Classic 可免费商用，Pro Individual 仅个人许可。"
+        }
+      },
+      "sources": [
+        "https://imageglass.org/pricing",
+        "https://imageglass.org/license?type=classic",
+        "https://imageglass.org/terms",
+        "https://imageglass.org/docs/features",
+        "https://imageglass.org/privacy",
+        "https://github.com/d2phap/ImageGlass/releases/tag/10.1.0.1221"
+      ],
+      "github_stars": 15507,
+      "latest_release": "10.1.0.1221",
+      "latest_release_date": "2026-12-18 23:56",
+      "latest_release_date_note": "GitHub 正式发行，日期按北京时间。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "qview",
+      "name": "qView",
+      "official_url": "https://interversehq.com/qview/",
+      "github_url": "https://github.com/jurplel/qView",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "license": "GPL-3.0",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "极简跨平台查看器，重点是快速切图而非完整编辑。",
+      "price_summary": "软件免费开源。",
+      "free_tier_limits": "GPLv3 免费，支持多线程预载、动图控制、历史与旋转镜像；官方提供 Windows、macOS 和 Linux 渠道，macOS 当前 DMG 要求 12 及以上，旧版渠道另有说明。常见 BMP、GIF、JPEG、PNG、TIFF、WebP 等格式；相机 RAW、元数据编辑与复杂批处理没有充分官方证据。2025 年正式版之后仍有 2026 年自动构建，自动构建不等同正式版本。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "folder": {
+          "value": "yes",
+          "note": "快速切换相邻文件与多线程预载。"
+        },
+        "raw": {
+          "value": "unknown",
+          "note": "相机 RAW 支持未核实。"
+        },
+        "animation": {
+          "value": "yes",
+          "note": "动图 GIF 控制。"
+        },
+        "metadata": {
+          "value": "unknown",
+          "note": "EXIF 查看未核实。"
+        },
+        "compare": {
+          "value": "unknown",
+          "note": "同步多图对比未核实。"
+        },
+        "batch": {
+          "value": "unknown",
+          "note": "批量处理未核实。"
+        },
+        "edit": {
+          "value": "partial",
+          "note": "支持旋转镜像；文件级裁剪和保存未核实。"
+        },
+        "archive": {
+          "value": "unknown",
+          "note": "压缩包直接浏览未核实。"
+        },
+        "commercial": {
+          "value": "yes",
+          "note": "GPLv3 许可可商用。"
+        }
+      },
+      "sources": [
+        "https://interversehq.com/qview/",
+        "https://interversehq.com/qview/download/",
+        "https://github.com/jurplel/qView",
+        "https://github.com/jurplel/qView/releases/tag/7.1"
+      ],
+      "github_stars": 3860,
+      "latest_release": "7.1",
+      "latest_release_date": "2025-07-27 06:28",
+      "latest_release_date_note": "GitHub 正式版本；2026-11 存在 nightly。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "nomacs",
+      "name": "nomacs",
+      "official_url": "https://nomacs.org/",
+      "github_url": "https://github.com/nomacs/nomacs",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "FreeBSD",
+        "OS/2"
+      ],
+      "license": "GPL-3.0",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "跨平台看图与多实例同步对比，含缩略图、元数据、直方图与基础调整。",
+      "price_summary": "GPLv3 免费，官方允许个人和商用。",
+      "free_tier_limits": "官方文档列 RAW、PSD 和 ZIP/Office 文档内图片查看，但格式依 LibRaw/Qt/KImageFormats 等构建选项。多实例支持同步缩放、平移与透明叠加。正式 3.22.6 为安全更新；发行说明称当前 macOS 发行包无 Intel 二进制，新安装应按官方可用版本确认。非所有平台都有同版本预编译包。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "folder": {
+          "value": "yes",
+          "note": "目录、缩略图、文件过滤。"
+        },
+        "raw": {
+          "value": "partial",
+          "note": "RAW 需相应 LibRaw 或 KImageFormats 构建。"
+        },
+        "animation": {
+          "value": "unknown",
+          "note": "GIF 可读取；动画播放控制未核实。"
+        },
+        "metadata": {
+          "value": "yes",
+          "note": "元数据、直方图及图片注释。"
+        },
+        "compare": {
+          "value": "yes",
+          "note": "多实例同步缩放、平移与透明叠加。"
+        },
+        "batch": {
+          "value": "unknown",
+          "note": "当前正式版本批量转换边界未核实。"
+        },
+        "edit": {
+          "value": "yes",
+          "note": "亮度、饱和度、对比度等。"
+        },
+        "archive": {
+          "value": "yes",
+          "note": "ZIP 和部分 MS Office 文档内图片。"
+        },
+        "commercial": {
+          "value": "yes",
+          "note": "官方明确免费个人与商用。"
+        }
+      },
+      "sources": [
+        "https://nomacs.org/docs/getting-started/introduction/",
+        "https://nomacs.org/docs/getting-started/installation/",
+        "https://nomacs.org/docs/documentation/features/",
+        "https://github.com/nomacs/nomacs/releases/tag/3.22.6"
+      ],
+      "github_stars": 3469,
+      "latest_release": "3.22.6",
+      "latest_release_date": "2026-12-19 21:00",
+      "latest_release_date_note": "GitHub 正式安全更新，北京时间。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "picview",
+      "name": "PicView",
+      "official_url": "https://picview.org/",
+      "github_url": "https://github.com/Ruben2776/PicView",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux（预览）"
+      ],
+      "license": "GPL-3.0",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "本地桌面看图器，支持标签页、并排比较、图库条与漫画压缩包。",
+      "price_summary": "GPLv3 开源免费；自愿捐赠。",
+      "free_tier_limits": "Windows 10/11 和 macOS 正式渠道；5.3.1 首次提供 Linux 预览（x64/arm64、仅试过 X11，Wayland 未验证，文件关联和自动安装更新等未就绪）。支持多种 RAW、动图、压缩包及并排对比。5.3.1 的 HEIC、TIFF 与相机 RAW 元数据界面只读，PNG/WebP 支持部分写入；不要把读取等同编辑。项目自述无追踪；地图外链会打开相应在线服务。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "folder": {
+          "value": "yes",
+          "note": "标签页、目录图库、历史与收藏。"
+        },
+        "raw": {
+          "value": "yes",
+          "note": "官方列 CR2/CR3、NEF、ARW、DNG 等。"
+        },
+        "animation": {
+          "value": "yes",
+          "note": "GIF、WebP 和 AVIF 动画与帧控制。"
+        },
+        "metadata": {
+          "value": "yes",
+          "note": "图片信息与 EXIF；部分格式只读。"
+        },
+        "compare": {
+          "value": "yes",
+          "note": "分栏与标签页并排比较。"
+        },
+        "batch": {
+          "value": "yes",
+          "note": "批量缩放。"
+        },
+        "edit": {
+          "value": "yes",
+          "note": "裁剪、缩放与部分效果。"
+        },
+        "archive": {
+          "value": "yes",
+          "note": "CBZ、CBR、ZIP、RAR 等。"
+        },
+        "commercial": {
+          "value": "yes",
+          "note": "GPLv3 软件可商用。"
+        }
+      },
+      "sources": [
+        "https://picview.org/",
+        "https://picview.org/changelog/",
+        "https://github.com/Ruben2776/PicView/blob/dev/LICENSE.txt",
+        "https://github.com/Ruben2776/PicView/releases/tag/5.3.1",
+        "https://picview.org/download/"
+      ],
+      "github_stars": 4052,
+      "latest_release": "5.3.1",
+      "latest_release_date": "2026-12-22 18:04",
+      "latest_release_date_note": "GitHub 正式发行，Linux 为预览渠道。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "faststone-image-viewer",
+      "name": "FastStone Image Viewer",
+      "official_url": "https://www.faststone.org/FSViewerDetail.htm",
+      "github_url": null,
+      "platforms": [
+        "Windows"
+      ],
+      "license": "闭源商业许可；个人与教育免费",
+      "open_source": false,
+      "pricing_model": "免费增值",
+      "summary": "Windows 看图、基础处理与快速筛片工具，带全屏隐藏面板。",
+      "price_summary": "个人和教育免费；商用 US$34.95 一次性永久许可。",
+      "free_tier_limits": "官方列个人与教育使用免费，商用购买一次性永久许可，含免费升级。不是 FastStone Capture 或 MaxView，二者许可独立。支持多种 RAW、并排最多 4 张、快速 EXIF 及批量转换/重命名；HEIC 在 Windows 10/11 依赖 WIC 编解码器。厂商声明无广告软件或间谍软件，联网行为未实测。",
+      "prices": [
+        {
+          "plan": "Personal & educational",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Commercial lifetime",
+          "price": "34.95",
+          "currency": "USD",
+          "period": "lifetime"
+        }
+      ],
+      "features": {
+        "folder": {
+          "value": "yes",
+          "note": "资源管理器式文件夹与缩略图。"
+        },
+        "raw": {
+          "value": "yes",
+          "note": "多种相机 RAW。"
+        },
+        "animation": {
+          "value": "unknown",
+          "note": "GIF 格式可打开，动图帧控制未核实。"
+        },
+        "metadata": {
+          "value": "yes",
+          "note": "EXIF 查看及 JPEG 注释编辑。"
+        },
+        "compare": {
+          "value": "yes",
+          "note": "最多 4 张并排。"
+        },
+        "batch": {
+          "value": "yes",
+          "note": "批量转换和重命名。"
+        },
+        "edit": {
+          "value": "yes",
+          "note": "裁剪、缩放、旋转、颜色调整。"
+        },
+        "archive": {
+          "value": "unknown",
+          "note": "直接浏览压缩包未核实。"
+        },
+        "commercial": {
+          "value": "no",
+          "note": "商业使用需要许可证；教育用途另有免费范围。"
+        }
+      },
+      "sources": [
+        "https://www.faststone.org/FSViewerDetail.htm",
+        "https://www.faststone.org/order.htm"
+      ],
+      "github_stars": null,
+      "latest_release": "8.5",
+      "latest_release_date": "2026-06-24",
+      "latest_release_date_note": "官方版本说明日期。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "irfanview",
+      "name": "IrfanView",
+      "official_url": "https://www.irfanview.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows"
+      ],
+      "license": "闭源；非商用免费，教育公益特定例外",
+      "open_source": false,
+      "pricing_model": "免费增值",
+      "summary": "Windows 轻量图片浏览器及批处理工具，支持丰富格式与插件。",
+      "price_summary": "非商用免费；商业单许可证 US$18 或 EUR15。",
+      "free_tier_limits": "EULA 允许家庭非商用及规定的教育、公益等例外；工作场所或商业使用需注册购买，企业单用户/设备许可、11+ 许可证有折扣，永久许可覆盖 32/64 位版本。格式页以星号标识需要插件的格式；插件版本、编解码器和许可独立。支持快捷目录浏览、批量转换、EXIF/IPTC、裁剪；没有实际速度或隐私网络测试。",
+      "prices": [
+        {
+          "plan": "Private & eligible non-commercial",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Commercial single license",
+          "price": "18",
+          "currency": "USD",
+          "period": "lifetime"
+        },
+        {
+          "plan": "Commercial single license (EUR)",
+          "price": "15",
+          "currency": "EUR",
+          "period": "lifetime"
+        }
+      ],
+      "features": {
+        "folder": {
+          "value": "yes",
+          "note": "目录快速切图和预览。"
+        },
+        "raw": {
+          "value": "partial",
+          "note": "相机 RAW 依插件和格式清单。"
+        },
+        "animation": {
+          "value": "unknown",
+          "note": "动图逐帧控制未核实。"
+        },
+        "metadata": {
+          "value": "yes",
+          "note": "显示 EXIF/IPTC 与注释；部分操作依插件。"
+        },
+        "compare": {
+          "value": "unknown",
+          "note": "同步多图对比未核实。"
+        },
+        "batch": {
+          "value": "yes",
+          "note": "批量转换与高级图像处理。"
+        },
+        "edit": {
+          "value": "yes",
+          "note": "裁剪、画线、旋转、色彩和滤镜。"
+        },
+        "archive": {
+          "value": "unknown",
+          "note": "压缩包内直接浏览未核实。"
+        },
+        "commercial": {
+          "value": "no",
+          "note": "商业及工作场所使用须购买；教育与公益例外依 EULA。"
+        }
+      },
+      "sources": [
+        "https://www.irfanview.com/main_what_is_engl.htm",
+        "https://www.irfanview.com/eula.htm",
+        "https://www.irfanview.com/main_formats.htm",
+        "https://www.irfanview.com/plugins.htm",
+        "https://www.irfanview.com/main_history.htm"
+      ],
+      "github_stars": null,
+      "latest_release": "4.76",
+      "latest_release_date": "2026-09-18",
+      "latest_release_date_note": "官方版本历史日期；插件更新独立。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "pixea",
+      "name": "Pixea",
+      "official_url": "https://www.imagetasks.com/pixea/",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "license": "闭源；免费基础版及 Plus 内购",
+      "open_source": false,
+      "pricing_model": "免费增值",
+      "summary": "原生 Mac 图片与媒体浏览器，结合基础修改和进阶编辑。",
+      "price_summary": "基础版免费；美国 App Store Plus US$1.99/月、US$14.99/年、US$19.99 永久。",
+      "free_tier_limits": "官方功能表：免费包含所有受支持的读取/导出格式、浏览及基础调整，批量编辑最多 3 张、仅类型过滤、2x 放大；Plus 批量不限、搜索和排序、对象移除、LUT、4x 及更多高级工具。美国 App Store 价格快照，其他地区以当地商店为准；macOS 11+、Apple Silicon 与 Intel，部分功能需要新系统或 Apple Silicon。官方称图片在本机处理、应用不采集个人信息，部分模型可按需下载；不表示所有联网功能都离线。免费商用许可范围未确认。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Plus monthly (US App Store)",
+          "price": "1.99",
+          "currency": "USD",
+          "period": "month"
+        },
+        {
+          "plan": "Plus annual (US App Store)",
+          "price": "14.99",
+          "currency": "USD",
+          "period": "year"
+        },
+        {
+          "plan": "Plus lifetime (US App Store)",
+          "price": "19.99",
+          "currency": "USD",
+          "period": "lifetime"
+        }
+      ],
+      "features": {
+        "folder": {
+          "value": "yes",
+          "note": "媒体文件夹、子目录、图库浏览；搜索排序属 Plus。"
+        },
+        "raw": {
+          "value": "yes",
+          "note": "RAW 多种格式支持，依系统与具体相机。"
+        },
+        "animation": {
+          "value": "yes",
+          "note": "支持动图自动播放与帧切换。"
+        },
+        "metadata": {
+          "value": "yes",
+          "note": "Details 面板及元数据查看。"
+        },
+        "compare": {
+          "value": "partial",
+          "note": "调整前后对照；非已核实的独立多图同步对比。"
+        },
+        "batch": {
+          "value": "partial",
+          "note": "免费最多 3 张批量编辑，Plus 不限。"
+        },
+        "edit": {
+          "value": "yes",
+          "note": "基础裁剪、旋转、曝光等免费。"
+        },
+        "archive": {
+          "value": "yes",
+          "note": "支持 ZIP 与 CBZ 等归档浏览。"
+        },
+        "commercial": {
+          "value": "unknown",
+          "note": "官方公开价格及功能表未明确免费商用范围。"
+        }
+      },
+      "sources": [
+        "https://www.imagetasks.com/pixea/",
+        "https://www.imagetasks.com/pixea/privacy/",
+        "https://apps.apple.com/us/app/pixea/id1507782672?mt=12"
+      ],
+      "github_stars": null,
+      "latest_release": "8.4.1",
+      "latest_release_date": "2026-10-28 02:23",
+      "latest_release_date_note": "美国 App Store Lookup 发行时间，北京时间。",
+      "maintenance_status": "活跃"
+    }
+  ]
+}
