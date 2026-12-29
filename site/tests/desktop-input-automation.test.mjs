@@ -14,7 +14,7 @@ test('desktop input automation distinguishes remapping, graphical macros, permis
  assert.match(n.free_tier_limits,/Karabiner 虚拟输入驱动/);assert.equal(n.features.layers.value,'yes');
  assert.match(c.notes,/获授权/);
  for(const p of c.products){
-  assert(!logos[p.id]);assert.deepEqual(Object.keys(p.features),c.features.map(f=>f.key));assert(p.sources.length>=4);
+  assert.equal(logos[p.id],p.id==='hammerspoon-2'?"https://raw.githubusercontent.com/Hammerspoon/Hammerspoon2/327fbc50bb63e3e4650d580b07e2f64c495cb29c/Hammerspoon%202/AppIcon.icon/Assets/Logo.svg":undefined);assert.deepEqual(Object.keys(p.features),c.features.map(f=>f.key));assert(p.sources.length>=4);
   for(const v of [p.license,p.summary,p.price_summary,p.free_tier_limits,p.latest_release_date_note,...p.prices.map(x=>x.note),...Object.values(p.features).map(x=>x.note)].filter(x=>x&&/[\u4e00-\u9fff]/.test(x))){assert.equal(typeof en[v],'string',v);assert.doesNotMatch(en[v],/[\u4e00-\u9fff]/,v);}
  }
 });

@@ -13,8 +13,8 @@ test('self-hosted DNS distinguishes forwarding, independent recursion, and encry
  assert.equal(t.features.full_recursion.value,'yes');assert.equal(t.features.dnssec_validation.value,'yes');assert.match(t.free_tier_limits,/开放递归解析器/);
  assert.equal(u.features.full_recursion.value,'yes');assert.equal(u.features.network_filter.value,'partial');assert.match(u.features.encrypted_client.note,/HTTP\/2/);
 });
-test('self-hosted DNS translations and exact default logos',()=>{
+test('self-hosted DNS translations and verified and default logos',()=>{
  for(const x of [c.notes,...c.products.flatMap(p=>[p.summary,p.price_summary,p.free_tier_limits,p.latest_release_date_note,...p.prices.map(y=>y.note),...Object.values(p.features).map(y=>y.note)])]){assert.equal(typeof en[x],'string',x);assert(en[x].length);assert.doesNotMatch(en[x],/[\u4e00-\u9fff]/,x)}
- const logos=read('site/src/lib/product-logo-sources.json');for(const p of c.products)assert.equal(logos[p.id],undefined);
+ const logos=read('site/src/lib/product-logo-sources.json');for(const p of c.products)assert.equal(logos[p.id],p.id==='pi-hole'?"https://wp-cdn.pi-hole.net/wp-content/uploads/2016/12/Vortex-R.png":undefined);
  assert.match(fs.readFileSync(new URL('../src/config.ts',import.meta.url),'utf8'),/public-dns-resolvers", "self-hosted-dns", "http-debugging"/);
 });

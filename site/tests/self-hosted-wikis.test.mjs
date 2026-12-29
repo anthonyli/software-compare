@@ -22,9 +22,10 @@ test('team wiki comparisons distinguish private permissions, realtime, backups, 
  assert.match(read('site/src/pages/c/[slug].astro').toString(),/data-self-hosted-wiki-notes/);
  for(const f of c.features)assert.match(read('site/src/i18n/labels.ts').toString(),new RegExp('self-hosted-wikis:'+f.key));
 });
-test('BookStack exact permitted mark; other products use fallback',()=>{
+test('BookStack and XWiki exact permitted marks; remaining products use fallback',()=>{
+ assert.equal(logos.xwiki,"https://www.xwiki.org/xwiki/bin/download/Main/Logo/XWiki-logo-color.svg?rev=1.1");
  assert.equal(logos.bookstack,'https://www.bookstackapp.com/');
  assert.equal(createHash('sha256').update(read('site/public/product-logos/bookstack.webp')).digest('hex'),'aa32fc2b50fba0bda3f61b41d09f9fa98cc5b9570903b738e894d2c6d129c7af');
  assert.match(read('docs/design/product-logos.md').toString(),/https:\/\/www\.bookstackapp\.com\/about\/project-faq\//);
- for(const p of c.products.filter(p=>!['bookstack','dokuwiki'].includes(p.id)))assert.equal(logos[p.id],undefined,p.id);
+ for(const p of c.products.filter(p=>!['bookstack','dokuwiki','xwiki'].includes(p.id)))assert.equal(logos[p.id],undefined,p.id);
 });
