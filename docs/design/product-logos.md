@@ -904,3 +904,7 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 
 - [rogue-amoeba-loopback](https://www.rogueamoeba.com/company/presskit/#loopback)（Rogue Amoeba published press artwork）：官方独立产品 Icon PNG，仅作产品辨识。
 - [rogue-amoeba-soundsource](https://www.rogueamoeba.com/company/presskit/#soundsource)（Rogue Amoeba published press artwork）：官方独立产品 Icon PNG，仅作产品辨识。
+
+## 2026-12-29 SBOM 工具批次（#1906）
+
+- [syft-sbom](https://anchore.com/wp-content/uploads/2021/11/image-112.png)：[Anchore 开源页面](https://anchore.com/opensource/)明确标注 Syft Logo © 2021 by Anchore，CC BY 4.0。原始 154 × 162 PNG 透明底，等比缩小至最长边 96px、无损 WebP，不裁剪、不改色；来源及署名记录保留于站点许可页，仅用于独立产品辨识，不代表背书。原稿 SHA-256 `e14f1fbd2c3d53383e78c01101695710efc65c6926c864080269590ae842f974`，展示 SHA-256 `f32abe1a37f40ab25e2300b764ae60e7bbb4d50a418a8e48fcaaba9ea156e942`。

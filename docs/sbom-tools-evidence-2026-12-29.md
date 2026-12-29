@@ -1,0 +1,11 @@
+# SBOM 生成、验证与管理 #1906（2026-12-29 UTC+8）
+本轮只核对官方资料，未扫描任何代码、镜像或上传清单，不访问生产站。GitHub API 元数据及正式发布日期见数据文件；非归档不等于维护质量保证。各开源工具均免费，外部服务和自建成本另计。
+
+- [Syft v1.58.0](https://github.com/anchore/syft/releases/tag/v1.58.0)：Apache-2.0；支持目录、镜像和多生态包识别；[格式转换](https://oss.anchore.com/docs/guides/sbom/conversion/) 可能丢失信息；[配置](https://oss.anchore.com/docs/reference/syft/configuration/) 清楚区分可选网络元数据丰富与启动更新检查。SBOM 生成与 Grype 漏洞检测分开。官方 [Anchore 开源页](https://anchore.com/opensource/)明确 Syft Logo © 2021 by Anchore 为 CC BY 4.0，使用原始授权 PNG 等比缩放无损 WebP，独立许可页署名。
+- [cdxgen v13.12.0](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.0)：Apache-2.0、默认 CycloneDX 1.7，同时支持 1.6/1.7/2.0 生成及 SPDX 3.0.1 JSON-LD 导出；新版本私有包名保护政策、出口报告不覆盖项目自身构建脚本全部网络行为。参考[该版本 README](https://github.com/cdxgen/cdxgen/blob/v13.12.0/README.md) 和 [内部包配置](https://github.com/cdxgen/cdxgen/blob/v13.12.0/docs/INTERNAL_PACKAGES.md)。不将它等同完全离线。
+- [Microsoft SBOM Tool v4.1.5](https://github.com/microsoft/sbom-tool/releases/tag/v4.1.5)：MIT，[正式标签文档](https://github.com/microsoft/sbom-tool/blob/v4.1.5/README.md) 默认 SPDX 2.2，支持 3.0，redact 仅 2.2；默认遥测本地，但 ClearlyDefined API 补齐许可证，外部贡献当前不接受。最近提交存在，正式发行日期较旧。
+- [CycloneDX CLI v0.33.1](https://github.com/CycloneDX/cyclonedx-cli/releases/tag/v0.33.1) Apache-2.0；[CLI 说明](https://github.com/CycloneDX/cyclonedx-cli/blob/v0.33.1/README.md) 支持 CycloneDX 1.0–1.7 验证、SPDX JSON 2.3 转换、合并与签名。与依赖发现生成器不同，不将 cdxgen 的 2.0 生成算作该 CLI 的能力。CycloneDX 标准官方 Logo 具有 CC BY-ND 4.0 许可，但未证实是独立 CLI 产品 Logo，因此保留站标。
+- [SPDX Tools Python v0.8.5](https://github.com/spdx/tools-python/releases/tag/v0.8.5) Apache-2.0，[正式标签 README](https://github.com/spdx/tools-python/blob/v0.8.5/README.md) 支持 SPDX 2.2/2.3 解析校验，3.0 实验性写出，不读 3.0；这是文档工具，不自动扫描制品。近期维护较少。
+- [Dependency-Track 5.2.3](https://github.com/DependencyTrack/dependency-track/releases/tag/5.2.3) Apache-2.0，正式版发布时间 2026-12-10（北京时间）。官方 next 文档用于概念边界核对：[依赖图](https://dependencytrack.github.io/docs/next/concepts/dependency-graph/) 依赖上传清单、不重新计算源码依赖；[上传](https://dependencytrack.github.io/docs/next/guides/user/uploading-boms/) 有规范校验，[v5 变化](https://dependencytrack.github.io/docs/next/concepts/changes-in-v5/) PostgreSQL，[隔离网络](https://dependencytrack.github.io/docs/next/guides/administration/running-air-gapped/) 外部数据需镜像和配置；未实测稳定版网络隔离或签名验证。
+
+其余五款的精确产品图标授权未核实，保留站标。已有 Trivy、Grype、OSV-Scanner 不重复新收录。
