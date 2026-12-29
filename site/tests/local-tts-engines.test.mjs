@@ -4,8 +4,8 @@ import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
 const c=read('categories/local-tts-engines.json'),en=read('site/src/i18n/local-tts-engines-en.json'),logos=read('site/src/lib/product-logo-sources.json');
 test('local TTS engines distinguish model rights, languages, runtime and commercial use',()=>{
- const [p,k,po,co,q,ct,s]=c.products;
- assert.deepEqual(c.products.map(p=>p.id),['piper-tts','kokoro-tts','pocket-tts','cosyvoice','qwen3-tts','coqui-tts-idiap','sherpa-onnx']);
+ const [p,k,po,co,q,ct,s,n]=c.products;
+ assert.deepEqual(c.products.map(p=>p.id),['piper-tts','kokoro-tts','pocket-tts','cosyvoice','qwen3-tts','coqui-tts-idiap','sherpa-onnx','neutts-mini-1']);
  assert.match(p.license,/GPL-3.0-or-later/);assert.match(p.free_tier_limits,/完整训练及微调链/);assert.equal(p.features.commercial.value,'partial');
  assert.match(k.free_tier_limits,/独立中文 v1.1-zh/);assert.equal(k.features.streaming.value,'partial');
  assert.equal(po.features.chinese.value,'unknown');assert.equal(po.features.cpu.value,'yes');assert.match(po.license,/CC-BY-4.0/);
@@ -13,6 +13,7 @@ test('local TTS engines distinguish model rights, languages, runtime and commerc
  assert.match(q.free_tier_limits,/CustomVoice 为预设声音/);assert.match(q.free_tier_limits,/Base 才是参考音色模型/);assert.equal(q.features.cpu.value,'unknown');
  assert.match(ct.free_tier_limits,/XTTS-v2.*非商业使用/);assert.equal(ct.features.commercial.value,'partial');
  assert.match(s.free_tier_limits,/不是新的独立音色模型/);assert.match(s.free_tier_limits,/eSpeak/);
+ assert.equal(n.open_source,false);assert.equal(n.features.commercial.value,'partial');assert.match(n.license,/NeuTTS Open License 1.1/);assert.match(n.free_tier_limits,/127.8 MB/);assert.match(n.free_tier_limits,/100 万美元/);assert.match(n.free_tier_limits,/NEUTTS_TELEMETRY=0/);assert.match(n.free_tier_limits,/Hugging Face/);
  assert.match(c.notes,/只能使用自己或已取得明确合法授权的参考声音/);
  for(const p of c.products){
   assert.deepEqual(Object.keys(p.features),c.features.map(x=>x.key));assert(!logos[p.id]);assert(p.sources.length>=2);

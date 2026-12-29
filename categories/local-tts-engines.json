@@ -566,6 +566,91 @@
       "latest_release_date": null,
       "latest_release_date_note": "运行时正式版本，非 ASR 附件包；未核得精确北京时间。",
       "maintenance_status": "活跃"
+    },
+    {
+      "id": "neutts-mini-1",
+      "name": "NeuTTS Mini 1",
+      "official_url": "https://huggingface.co/neuphonic/neutts-mini-1",
+      "github_url": "https://github.com/neuphonic/neutts",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "iOS",
+        "Android"
+      ],
+      "license": "NeuTTS Open License 1.1；编码器 Apache-2.0；日语词典 BSD-3-Clause",
+      "open_source": false,
+      "pricing_model": "免费受限 / 商业授权",
+      "summary": "面向本地 CPU 的轻量九语言 TTS，支持流式音频、词级时间戳与经授权的声音克隆。",
+      "price_summary": "本地可免费用于符合许可证条件的用途；达到约定年收入门槛的商业使用需要另行授权，未公布统一授权价。",
+      "free_tier_limits": "Mini 1 基本 CPU 权重约 78.6 MB，克隆编码器另约 49.2 MB（合计 127.8 MB），日语词典另约 107.3 MB，Apple Neural Engine 权重另约 122.1 MB；运行依赖另计。首次下载需 Hugging Face 账户、同意许可并认证；模型和依赖齐备后本地推理，关闭匿名使用计数需 NEUTTS_TELEMETRY=0。Python 支持 macOS 13+ Apple Silicon、Linux x86_64/ARM64、64 位 Windows；x86 需 AVX2，ARM Linux 需 Armv8.2 对应指令。另有 Swift iPhone/Mac、Android 和 C 接口。NeuTTS Open License 1.1 第 5 条将商业使用（含模型、衍生作品和输出）与年收入 100 万美元门槛绑定，并定义关联法律实体；达到门槛勿假定免费商用，具体情形以许可及供应商确认为准。仅比较 Mini 1；NeuTTS-2E 的 Apache-2.0 模型许可不同，不应套用到 Mini 1 或整个 SDK。",
+      "prices": [
+        {
+          "plan": "Local (eligible use)",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Commercial license (threshold applies)",
+          "price": "企业询价",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "模型和依赖齐备后本地推理；初始下载需认证，匿名计数可关闭。"
+        },
+        "chinese": {
+          "value": "yes",
+          "note": "Mini 1 官方支持中文，使用语音匹配语言的参考。"
+        },
+        "english": {
+          "value": "yes",
+          "note": "支持英语等九种语言，亦含日语。"
+        },
+        "cpu": {
+          "value": "yes",
+          "note": "CPU 可运行，无需 GPU 或 PyTorch；Apple Neural Engine 可选。"
+        },
+        "preset_voices": {
+          "value": "yes",
+          "note": "官方模型卡列 22 种内置音色。"
+        },
+        "reference_voice": {
+          "value": "yes",
+          "note": "参考录音需本人或明确授权，建议 5–8 秒，最长 20 秒，需准确转写。"
+        },
+        "streaming": {
+          "value": "yes",
+          "note": "支持分块音频输出和词级时间戳；不推断双向文本输入。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "Python、Swift、Android、C 和 CLI；非默认托管 API。"
+        },
+        "commercial": {
+          "value": "partial",
+          "note": "自定义条件许可；商业使用含输出受 100 万美元年收入门槛约束，并非无限制开源。"
+        }
+      },
+      "sources": [
+        "https://github.com/neuphonic/neutts",
+        "https://github.com/neuphonic/neutts/blob/main/LICENSE",
+        "https://github.com/neuphonic/neutts/blob/main/THIRD_PARTY_NOTICES.md",
+        "https://huggingface.co/neuphonic/neutts-mini-1",
+        "https://github.com/neuphonic/neutts/releases/tag/v2.0.0",
+        "https://github.com/neuphonic/neutts/blob/main/pyproject.toml",
+        "https://neuphonic.com/legal/privacy-policy"
+      ],
+      "github_stars": 6790,
+      "latest_release": "v2.0.0",
+      "latest_release_date": "2026-12-22 22:13:12",
+      "latest_release_date_note": "GitHub Release v2.0.0，发布时间转为北京时间；当前 Python 源码版本 2.0.1，不把源码版本当成 GitHub Release。",
+      "maintenance_status": "活跃"
     }
   ]
 }
