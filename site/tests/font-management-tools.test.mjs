@@ -15,7 +15,7 @@ test('Font manager editions distinguish font rights, early access, offline licen
  assert.match(m.free_tier_limits,/企业只可评估 30 天/);assert.match(m.free_tier_limits,/离线最多 90 天/);assert.equal(m.prices[2].price,'79');
  for(const p of c.products){
   assert.deepEqual(Object.keys(p.features),c.features.map(x=>x.key));
-  if(p.id==='maintype')assert.equal(logos[p.id],'https://www.high-logic.com/images/global/presskit/maintype-icon-windows-512.png');else assert.equal(logos[p.id],undefined,p.id);
+  if(p.id==='maintype')assert.equal(logos[p.id],'https://www.high-logic.com/images/global/presskit/maintype-icon-windows-512.png');else if(p.id==='typeface-font-manager')assert.equal(logos[p.id],"https://www.dropbox.com/scl/fo/fqmfrt10k55zhj25zzb6d/ALmSpckypXtCjItzu4aGjak?rlkey=nqb78v9bujoh0qjbd36uwm1tt&dl=1");else if(p.id==='font-manager-gtk')assert.equal(logos[p.id],"https://raw.githubusercontent.com/FontManager/font-manager/9758009fd1e9051e45e8facbcf77026221a3c2d2/data/com.github.FontManager.FontManager.svg");else assert.equal(logos[p.id],undefined,p.id);
   assert(p.sources.length>=5);
   for(const str of [p.summary,p.price_summary,p.free_tier_limits,p.latest_release_date_note,...p.prices.map(x=>x.note),...Object.values(p.features).map(x=>x.note)].filter(x=>/[\u4e00-\u9fff]/.test(x))){assert.equal(typeof en[str],'string',str);assert.doesNotMatch(en[str],/[\u4e00-\u9fff]/,str);}
  }

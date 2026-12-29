@@ -17,7 +17,7 @@ test('podcast clients bilingual details and exact official press icon',()=>{
  for(const x of [c.notes,...c.products.flatMap(p=>[p.summary,p.price_summary,p.free_tier_limits,p.latest_release_date_note,...p.prices.map(y=>y.note),...Object.values(p.features).map(y=>y.note)].filter(Boolean))]){assert.equal(typeof en[x],'string',x);assert(en[x].length);assert.doesNotMatch(en[x],/[\u4e00-\u9fff]/,x)}
  const logos=read('site/src/lib/product-logo-sources.json');
  assert.equal(logos.antennapod,'https://antennapod.org/assets/branding/logos/logo-icon.png');
- for(const id of ['pocket-casts','overcast','apple-podcasts','snipd'])assert.equal(logos[id],undefined);
+ assert.equal(logos['pocket-casts'],"https://blog.pocketcasts.com/wp-content/uploads/2026/10/pc_press_kit.zip");for(const id of ['overcast','apple-podcasts','snipd'])assert.equal(logos[id],undefined);
  const icon=fs.readFileSync(new URL('../public/product-logos/antennapod.webp',import.meta.url));
  assert.equal(icon.subarray(0,4).toString(),'RIFF');assert.equal(icon.subarray(8,12).toString(),'WEBP');assert(icon.length<=24576);
  assert.match(fs.readFileSync(new URL('../src/config.ts',import.meta.url),'utf8'),/"music-streaming", "podcast-clients"/);
