@@ -1705,80 +1705,124 @@
             "macOS"
           ],
           "open_source": true,
-          "license": "GPL-3.0-or-later（部分组件为 Apache-2.0）",
-          "pricing_model": "完全免费",
-          "price_summary": "客户端开源免费；翻译/高级识别等在线服务可能需要账户或积分，不锁定本地截图与录屏。",
+          "license": "主程序 GPL-3.0-or-later（部分组件为 Apache-2.0 或 GPL-3.0-only）",
+          "pricing_model": "免费增值",
+          "price_summary": "开源客户端的截图、标注、录屏和普通本地 OCR 免费；在线服务另有可选积分。1 元人民币兑换 100 积分，支持一次性充值，无需为本地功能订阅。",
           "prices": [
             {
               "plan": "本地功能",
               "price": "免费",
               "currency": null,
               "period": null,
-              "note": "README：核心截图、标注、录屏和标准 OCR 在本地运行"
+              "note": "截图、标注、录屏和普通本地 OCR 免费；OCR 模型可能需要提前下载。"
+            },
+            {
+              "plan": "990 积分充值",
+              "price": "9.90",
+              "currency": "CNY",
+              "period": "once",
+              "note": "一次性充值，不是月费。"
+            },
+            {
+              "plan": "2990 积分充值",
+              "price": "29.90",
+              "currency": "CNY",
+              "period": "once",
+              "note": "一次性充值，不是月费。"
+            },
+            {
+              "plan": "8880 积分充值",
+              "price": "88.80",
+              "currency": "CNY",
+              "period": "once",
+              "note": "一次性充值，不是月费。"
+            },
+            {
+              "plan": "18800 积分充值",
+              "price": "188",
+              "currency": "CNY",
+              "period": "once",
+              "note": "一次性充值，不是月费。"
+            },
+            {
+              "plan": "99900 积分充值",
+              "price": "999",
+              "currency": "CNY",
+              "period": "once",
+              "note": "一次性充值，不是月费。"
             }
           ],
-          "free_tier_limits": "本地录屏/截图免费。可选在线翻译、高级识别和云上传需按官方服务条款使用。",
-          "github_stars": 6969,
-          "latest_release": "1.5.4",
-          "latest_release_date": "2026-11-11 01:19",
-          "latest_release_date_note": "GitHub tag v1.5.4_snow-shot，published_at 2026-11-10T17:19:44Z，已转换",
-          "last_push_at": "2026-11-12 19:30",
+          "free_tier_limits": "Fast 模型每 IP 每月免费 5 次请求（文字和图片共用）；表格专用模型和 LaTeX 专用模型各每月免费 10 次，超额消耗账户积分。免费翻译不消耗账户积分；Fast 翻译按源文本计费，涉及中文的常见语种组合每千字符 4.8 积分，其他组合 10 积分。累计净充值达到 18800 积分（退款扣减）时，纯文字 Fast（含 Fast 翻译）减免 70%、Fast 图片与 Expert 减免 20%，表格和 LaTeX 专用模型免费、权益无期限且不限月度次数，消耗积分本身不减少累计充值额。自配翻译或 AI 服务按服务商规则收费。",
+          "github_stars": 9549,
+          "latest_release": "1.9.9",
+          "latest_release_date": "2026-12-29 06:55",
+          "latest_release_date_note": "GitHub v1.9.9_snow-shot 发布时间 2026-12-28T22:55:15Z，已转换为北京时间。",
+          "last_push_at": null,
           "archived": false,
           "maintenance_status": "活跃",
-          "summary": "Windows/macOS 开源截图与录屏工具，可导出视频或 GIF，本地功能免费，在线翻译等为可选服务。",
+          "summary": "开源截图与录屏工具，支持区域录制、摄像头和独立麦克风/系统音控制。Windows x64/ARM64、macOS 15+（Apple Silicon 或 Intel）；Mini 仅 Windows 和 Apple Silicon，包含本地基础功能，不含高级翻译、AI、表格、LaTeX 和扩展设置。",
           "features": {
             "region_recording": {
               "value": "yes",
-              "note": "README 与 1.5.4 说明支持区域录屏，并可让录制区域跟随鼠标"
+              "note": "支持区域录屏，可让录制区域跟随鼠标。"
             },
             "webcam_overlay": {
-              "value": "unknown",
-              "note": "未在 README 功能列表中确认摄像头叠加"
+              "value": "yes",
+              "note": "音频和摄像头指南展示录屏摄像头设置。"
             },
             "system_audio": {
               "value": "yes",
-              "note": "README：可包含系统或麦克风音频"
+              "note": "可分别设置系统声音和麦克风增益；MP4 可选混音或独立音轨，GIF/APNG/WebP 动画无声。"
             },
             "microphone": {
               "value": "yes",
-              "note": "README：可包含系统或麦克风音频"
+              "note": "可分别设置系统声音和麦克风增益；MP4 可选混音或独立音轨，GIF/APNG/WebP 动画无声。"
             },
             "builtin_editor": {
               "value": "partial",
-              "note": "截图有完整标注工具；是否有独立视频时间线未写明"
+              "note": "有裁剪、变速和导出时间线，不等同于完整多轨视频编辑器。"
             },
             "export_gif": {
               "value": "yes",
-              "note": "README：可导出视频或 GIF、APNG、WebP 动画"
+              "note": "可导出 MP4、GIF、APNG 和 WebP；动画格式不含音频。"
             },
             "rec_4k_60fps": {
-              "value": "unknown",
-              "note": "未写明 4K/60"
+              "value": "partial",
+              "note": "选项支持最高 4K 输出和 60fps 设置，实际帧率取决于硬件和录制条件。"
             },
             "livestream": {
-              "value": "no",
-              "note": "未宣传直播"
+              "value": "unknown",
+              "note": "当前录屏指南未确认直播推流功能。"
             },
             "annotation": {
-              "value": "yes",
-              "note": "截图标注工具丰富；录屏场景是否同步画笔未单独拆开，截图侧已确认"
+              "value": "partial",
+              "note": "截图有标注；录屏同步画笔功能未确认。"
             },
             "cloud_share": {
               "value": "partial",
-              "note": "可选云上传/在线账户，不作为本地录屏的前提"
+              "note": "核心处理在本地；在线翻译、表格、公式和 AI 可将所选内容发送给服务方。截图或贴图可上传到自备 S3 存储并复制链接，链接公开性取决于存储权限；录屏直接上传未确认。"
             },
             "free_no_watermark": {
-              "value": "yes",
-              "note": "GPL 开源，本地功能未见水印"
+              "value": "unknown",
+              "note": "本地录制免费；当前官方指南未明确承诺所有导出无水印。"
             }
           },
           "sources": [
+            "https://snowshot.top",
             "https://github.com/mg-chao/snow-shot",
-            "https://snowshot.top/about.html",
-            "https://cdn.jsdelivr.net/gh/mg-chao/snow-shot@main/LICENSE.md"
+            "https://github.com/mg-chao/snow-shot/blob/main/LICENSE.md",
+            "https://github.com/mg-chao/snow-shot/releases/tag/v1.9.9_snow-shot",
+            "https://snowshot.top/changelog.html",
+            "https://snowshot.top/pricing.html",
+            "https://snowshot.top/blog/choose-edition-installer.html",
+            "https://snowshot.top/zh/privacy.html",
+            "https://snowshot.top/guides/recording/audio-camera.html",
+            "https://snowshot.top/guides/recording/trim-export.html",
+            "https://snowshot.top/guides/output/cloud-upload.html"
           ],
           "source_repo_url": "https://github.com/mg-chao/snow-shot",
-          "source_repo_label": "GitHub"
+          "source_repo_label": "GitHub",
+          "verified_at": "2026-12-29"
         },
         {
           "id": "kooha",

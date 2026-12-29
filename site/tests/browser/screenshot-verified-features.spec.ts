@@ -30,3 +30,20 @@ test('screenshot prices and privacy limits render in both languages across deskt
   }
  }
 });
+
+test('Snow Shot local features and optional paid cloud credits match across both listings',async({page})=>{
+ for(const path of ['screenshot-tools/snow-shot','screen-recorders/snow-shot']){
+  await page.setViewportSize({width:390,height:900});
+  await page.goto('/p/'+path+'/');
+  for(const lang of ['zh-CN','en']){
+   await page.locator(`[data-lang="${lang}"]`).click();
+   const text=lang==='en'?'five free requests per IP each month':'每 IP 每月免费 5 次';
+   await expect(page.locator(`.t-${lang==='en'?'en':'zh'}`).filter({hasText:text}).first()).toBeVisible();
+   if(path==='screenshot-tools/snow-shot' && lang==='en'){
+    for(const note of ['The official demo shows region capture.','The official site includes details about window capture.','The official site explicitly lists scrolling screenshots.','The official English page describes delayed capture.','Official annotation tools include arrows, boxes and highlighting.','The official site lists pin references and pin to screen.'])
+     await expect(page.locator('.t-en').filter({hasText:note}).first()).toBeVisible();
+   }
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  }
+ }
+});
