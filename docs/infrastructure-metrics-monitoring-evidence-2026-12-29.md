@@ -1,0 +1,13 @@
+# 基础设施指标监控与可视化（2026-12-29，北京时间）
+
+关联 #1896。仅核对官方文档、发行记录和价格；不安装、不扫描网络、不接入真实监控系统或生产站。六个新唯一产品 ID，VictoriaMetrics 沿用数据库分类已有 ID，价格、版本和许可证保留此前快照，仅新增该类别的比较维度及证据。
+
+- [Prometheus 概览](https://prometheus.io/docs/introduction/overview/) / [存储](https://prometheus.io/docs/prometheus/latest/storage/) / [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) / [下载](https://prometheus.io/download/)：3.17.0，拉取指标、本地 TSDB、规则及 PromQL；独立 exporter、Alertmanager、可视化外接和远程存储，不把单个服务器当成 HA 存储。
+- [Grafana OSS](https://grafana.com/docs/learning-hub/which-grafana/02-understand-your-options/03-grafana-oss/) / [价格](https://grafana.com/pricing/) / [发行](https://github.com/grafana/grafana/releases/tag/v13.4.1)：OSS AGPL-3.0，仪表板与 Grafana Alerting 独立于采集和时序数据源。Cloud Metrics 免费每月 10k 活跃 series、14 天保留，无需信用卡；Visualization 3 活跃用户/月，Pro 平台费及超额分别计量。
+- [Zabbix](https://www.zabbix.com/true_open_source.php) / [8.0.1](https://www.zabbix.com/rn/rn8.0.1) / [下载](https://www.zabbix.com/download_sources) / [订阅](https://www.zabbix.com/subscriptions)：7.0 起 AGPLv3、软件免费、无设备许可上限，支持付费 SLA 与独立托管云。8.0 LTS 版本线。
+- [Netdata 2026 功能及许可](https://learn.netdata.cloud/docs/welcome-to-netdata/complete-product-description) / [价格](https://www.netdata.cloud/pricing/) / [发行](https://github.com/netdata/netdata/releases/tag/v2.13.1)：GPLv3+ Agent 与非开源 NCUL1 UI 分离。单 Agent 本地使用无指标数付费墙，云 Community 5 活跃节点、1 自定义面板/房间；Business 最低 5 节点。年付与月付按节点计，额外产品独立。
+- [Checkmk Community](https://checkmk.com/product/checkmk-community) / [产品价格](https://checkmk.com/pricing) / [开源仓库](https://github.com/Checkmk/checkmk) / [部署](https://docs.checkmk.com/latest/en/intro_setup.html) / [分布式](https://docs.checkmk.com/latest/en/distributed_monitoring.html)：GPLv2 Community；约 100 主机是官方适配建议，不等同硬性许可上限。商业版试用后 750 services / 一 site 免费模式是另一产品边界。2.5.0p24 由官方论坛公告。
+- [LibreNMS](https://github.com/librenms/librenms) / [功能](https://docs.librenms.org/Support/Features/) / [分布式 poller](https://docs.librenms.org/Extensions/Distributed-Poller/) / [26.12.1](https://github.com/librenms/librenms/releases/tag/26.12.1)：GPL-3.0-or-later，网络设备 SNMP、自动发现、历史图表、告警及扩展组件。分布式轮询不等于全部共享组件内置 HA。
+- [VictoriaMetrics](https://docs.victoriametrics.com/victoriametrics/) / [vmagent](https://docs.victoriametrics.com/victoriametrics/vmagent/) / [vmalert](https://docs.victoriametrics.com/victoriametrics/vmalert/) / [Grafana 数据源](https://docs.victoriametrics.com/victoriametrics/integrations/grafana/datasource/)：沿用 time-series-databases 中产品 ID 和快照，不重新计数。vmalert 评估规则，Alertmanager 路由通知；vmagent 负责采集与发送。
+
+新产品默认站标：Checkmk 官方品牌 ZIP 含精确图标，但原始 PNG 2001×2316 超出现有尺寸限制且官方禁止修改文件；网页缩略图有大量空白，在最小卡片上难辨识。Zabbix 官方宽格式公司/产品标识不裁切；其余合规小尺寸原图未核实。未新增真实 Logo。未核得精确 Star 与部分 UTC 发行时刻，保持 null，按项目正常元数据流程更新。
