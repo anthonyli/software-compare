@@ -908,3 +908,20 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 ## 2026-12-29 SBOM 工具批次（#1906）
 
 - [syft-sbom](https://anchore.com/wp-content/uploads/2021/11/image-112.png)：[Anchore 开源页面](https://anchore.com/opensource/)明确标注 Syft Logo © 2021 by Anchore，CC BY 4.0。原始 154 × 162 PNG 透明底，等比缩小至最长边 96px、无损 WebP，不裁剪、不改色；来源及署名记录保留于站点许可页，仅用于独立产品辨识，不代表背书。原稿 SHA-256 `e14f1fbd2c3d53383e78c01101695710efc65c6926c864080269590ae842f974`，展示 SHA-256 `f32abe1a37f40ab25e2300b764ae60e7bbb4d50a418a8e48fcaaba9ea156e942`。
+
+### 已核实产品图标批次（2026-12-29 第二批）
+
+仅产品识别，不暗示背书；保留原稿、官方许可/政策和归属说明，XWiki 等要求署名的图标保留 WebP 归属元数据。
+
+- [manim-community](https://docs.manim.community/en/stable/_images/ManimCELogo-1.png)：参见 [来源和许可](../../site/public/licenses/product-logos/manim-community.txt)。
+- [freeplane](https://raw.githubusercontent.com/freeplane/freeplane/master/freeplane_framework/script/freeplane.svg)：参见 [来源和许可](../../site/public/licenses/product-logos/freeplane.txt)。
+- [mermaid](https://raw.githubusercontent.com/mermaid-js/mermaid/f5bd1e08098fa688ef889e73c8b06696e75e62d8/docs/public/favicon.svg)：参见 [来源和许可](../../site/public/licenses/product-logos/mermaid.txt)。
+- [scoop](https://raw.githubusercontent.com/ScoopInstaller/scoopinstaller.github.io/335d043bd4abf953ce549d0e02c9cce9683fa2e3/public/logo/scoop.svg)：参见 [来源和许可](../../site/public/licenses/product-logos/scoop.txt)。
+- [pi-hole](https://wp-cdn.pi-hole.net/wp-content/uploads/2016/12/Vortex-R.png)：参见 [来源和许可](../../site/public/licenses/product-logos/pi-hole.txt)。
+- [macports](https://raw.githubusercontent.com/macports/macports-www/ce1b2a9e1b20885b8c0f24e136014ecb8eea9f44/img/macports-avatar.svg)：参见 [来源和许可](../../site/public/licenses/product-logos/macports.txt)。
+- [audiobookshelf](https://raw.githubusercontent.com/audiobookshelf/audiobookshelf-client-react/7c76eb42bd7ab981b82ad56ffa4cf8a7068ffa8f/public/images/icon.svg)：参见 [来源和许可](../../site/public/licenses/product-logos/audiobookshelf.txt)。
+- [xwiki](https://www.xwiki.org/xwiki/bin/download/Main/Logo/XWiki-logo-color.svg?rev=1.1)：参见 [来源和许可](../../site/public/licenses/product-logos/xwiki.txt)。
+- [hypothesis](https://raw.githubusercontent.com/HypothesisWorks/hypothesis/42f845c1a07a740a20b56ccbd5b72b5e029af270/brand/dragonfly-rainbow.png)：参见 [来源和许可](../../site/public/licenses/product-logos/hypothesis.txt)。
+- [yabai](https://raw.githubusercontent.com/asmvik/yabai/b96339d1f8c2bbb45387154da830e96c987a116c/assets/icon/1x/icon-128px.png)：参见 [来源和许可](../../site/public/licenses/product-logos/yabai.txt)。
+- [wordpress](https://s.w.org/images/wmark.png)：参见 [来源和许可](../../site/public/licenses/product-logos/wordpress.txt)。
+- [hammerspoon-2](https://raw.githubusercontent.com/Hammerspoon/Hammerspoon2/327fbc50bb63e3e4650d580b07e2f64c495cb29c/Hammerspoon%202/AppIcon.icon/Assets/Logo.svg)：参见 [来源和许可](../../site/public/licenses/product-logos/hammerspoon-2.txt)。

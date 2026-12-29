@@ -12,7 +12,7 @@ test('Programmatic video tools distinguish code license, AI credits, render APIs
  assert.match(man.free_tier_limits,/透明 MP4 不支持/);assert.equal(man.features.browser_player.value,'unknown');
  assert.equal(re.latest_release,null);assert.match(re.free_tier_limits,/DISABLE_TELEMETRY=true/);assert.equal(re.features.headless_render.value,'yes');
  for(const p of c.products){
-  assert.deepEqual(Object.keys(p.features),c.features.map(x=>x.key));assert.equal(p.archived,false);assert.equal(logos[p.id],undefined,p.id);
+  assert.deepEqual(Object.keys(p.features),c.features.map(x=>x.key));assert.equal(p.archived,false);assert.equal(logos[p.id],p.id==='manim-community'?"https://docs.manim.community/en/stable/_images/ManimCELogo-1.png":undefined,p.id);
   assert(p.sources.length>=5);
   for(const str of [p.summary,p.price_summary,p.free_tier_limits,p.latest_release_date_note,...p.prices.map(x=>x.note),...Object.values(p.features).map(x=>x.note)].filter(x=>/[\u4e00-\u9fff]/.test(x))){
    assert.equal(typeof en[str],'string',str);assert.doesNotMatch(en[str],/[\u4e00-\u9fff]/,str);
