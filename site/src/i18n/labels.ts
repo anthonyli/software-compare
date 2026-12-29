@@ -161,6 +161,7 @@ export const categoryNames: Record<string, { zh: string; en: string }> = {
   "mobile-frameworks": { zh: "跨平台移动开发框架", en: "Cross-platform mobile frameworks" },
   "mobile-development-ides": { zh: "移动开发 IDE", en: "Mobile development IDEs" },
   "http-debugging": { zh: "HTTP(S) 抓包与调试", en: "HTTP(S) capture and debugging" },
+  "network-speed-testing": { zh: "网络测速与连接质量诊断", en: "Network speed & connection quality testing" },
   "network-packet-analyzers": { zh: "网络数据包分析", en: "Network packet analysis" },
   "agent-browser-tools": { zh: "Agent 浏览器操作工具", en: "Agent browser tools" },
   "mcp-testing-tools": { zh: "MCP 调试与测试工具", en: "MCP debugging and testing tools" },
@@ -257,6 +258,15 @@ export const groupNames: Record<string, { zh: string; en: string }> = {
 
 /** Feature column labels keyed by "slug:key". */
 export const featureColumns: Record<string, { zh: string; en: string }> = {
+  "network-speed-testing:download": { zh: "下行吞吐", en: "Download throughput" },
+  "network-speed-testing:upload": { zh: "上行吞吐", en: "Upload throughput" },
+  "network-speed-testing:latency": { zh: "空闲延迟", en: "Idle latency" },
+  "network-speed-testing:loaded_latency": { zh: "负载延迟", en: "Loaded latency" },
+  "network-speed-testing:jitter": { zh: "延迟抖动", en: "Jitter" },
+  "network-speed-testing:loss": { zh: "丢包或失败率", en: "Packet loss or failure rate" },
+  "network-speed-testing:self_host": { zh: "自建测试端", en: "Self-hosted target" },
+  "network-speed-testing:export": { zh: "报告或数据接口", en: "Report or data interface" },
+  "network-speed-testing:cli": { zh: "命令行或 SDK", en: "CLI or SDK" },
   "duplicate-file-finders:content": { zh: "内容重复匹配", en: "Content matching" },
   "duplicate-file-finders:similar_image": { zh: "相似图片", en: "Similar images" },
   "duplicate-file-finders:similar_audio": { zh: "相似音频", en: "Similar audio" },
