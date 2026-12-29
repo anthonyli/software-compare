@@ -11,3 +11,9 @@
 - sherpa-onnx：[官方运行时](https://github.com/k2-fsa/sherpa-onnx)、[TTS C API](https://k2-fsa.github.io/sherpa/onnx/c-api/html/tts.html)、[v2.0.4](https://github.com/k2-fsa/sherpa-onnx/releases/tag/v2.0.4)、[依赖问题](https://github.com/k2-fsa/sherpa-onnx/issues/3731)。模型独立于运行时，具体版本和绑定依赖仍须审阅，避免推断 eSpeak 已经完全移除或所有模型都是 Apache-2.0。GitHub latest 指向 RKNN ASR 模型附件，运行时以版本化正式发行 v2.0.4 为准。
 
 公开 GitHub API 暂时返回 403，未填造精确 Star/发行时刻；以直接官方版本页、模型卡或软件包版本记录代替，后续正常同步由项目既有流程进行。七款均先保留 Compare 默认站标，不计入真 Logo；不推断代码许可覆盖品牌素材。
+
+### 补充：NeuTTS Mini 1（Issue #1921，2026-12-29 北京时间）
+
+- [模型卡](https://huggingface.co/neuphonic/neutts-mini-1) 说明 9 语言、CPU / Apple Neural Engine、22 内置音色、词级时间戳及流式输出；基本 GGUF 54.1 + 24.5 MB，克隆编码器 49.2 MB，日语 107.3 MB，Apple 加速额外 122.1 MB。首次获取权重需要模型访问许可、账户及认证。语音参考必须获得本人授权。匿名计数可用 `NEUTTS_TELEMETRY=0` 关闭；不是无需联网即可首次下载。
+- [当前许可证](https://github.com/neuphonic/neutts/blob/main/LICENSE) 2026-12-22 NeuTTS Open License 1.1 定义 100 万美元年收入门槛及法律实体关系，商业使用涵盖模型、衍生作品与输出，适用条件与官方授权另核。[第三方声明](https://github.com/neuphonic/neutts/blob/main/THIRD_PARTY_NOTICES.md) 区分 Apache-2.0 编码器、其他部分及 BSD-3-Clause 日语词典；不能把 NeuTTS-2E 的 Apache 模型版权扩展至 Mini 1、SDK、音色或商用输出。未核实对外产品标志的使用权限，继续使用站标。
+- GitHub API 2026-12-29 19:35 CST：6790 stars，非归档，v2.0.0 Released 2026-12-22 14:13:12 UTC；[pyproject.toml](https://github.com/neuphonic/neutts/blob/main/pyproject.toml) 当前源码 2.0.1。未下载模型、安装运行时、克隆声音或测速。

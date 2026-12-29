@@ -99,5 +99,20 @@
   "部分模型及 API 支持分块输出，不保证双向流。": "Some models and APIs yield chunks; no general bidirectional streaming guarantee.",
   "多个语言绑定与命令行工具。": "Multiple language bindings and CLI tools.",
   "运行时代码与各模型、词典、打包依赖独立许可。": "Runtime code, models, lexicons and bundled dependencies have separate licenses.",
-  "运行时正式版本，非 ASR 附件包；未核得精确北京时间。": "Stable runtime version, not ASR asset bundle; exact Beijing-time timestamp unverified."
+  "运行时正式版本，非 ASR 附件包；未核得精确北京时间。": "Stable runtime version, not ASR asset bundle; exact Beijing-time timestamp unverified.",
+  "NeuTTS Open License 1.1；编码器 Apache-2.0；日语词典 BSD-3-Clause": "NeuTTS Open License 1.1; encoder Apache-2.0; Japanese dictionary BSD-3-Clause",
+  "免费受限 / 商业授权": "Limited free / commercial license",
+  "面向本地 CPU 的轻量九语言 TTS，支持流式音频、词级时间戳与经授权的声音克隆。": "Lightweight nine-language on-device CPU TTS with streaming audio, word timestamps and authorized voice cloning.",
+  "本地可免费用于符合许可证条件的用途；达到约定年收入门槛的商业使用需要另行授权，未公布统一授权价。": "Local use is free within license conditions; commercial use at the specified annual revenue threshold requires a separate license, with no verified standard price.",
+  "Mini 1 基本 CPU 权重约 78.6 MB，克隆编码器另约 49.2 MB（合计 127.8 MB），日语词典另约 107.3 MB，Apple Neural Engine 权重另约 122.1 MB；运行依赖另计。首次下载需 Hugging Face 账户、同意许可并认证；模型和依赖齐备后本地推理，关闭匿名使用计数需 NEUTTS_TELEMETRY=0。Python 支持 macOS 13+ Apple Silicon、Linux x86_64/ARM64、64 位 Windows；x86 需 AVX2，ARM Linux 需 Armv8.2 对应指令。另有 Swift iPhone/Mac、Android 和 C 接口。NeuTTS Open License 1.1 第 5 条将商业使用（含模型、衍生作品和输出）与年收入 100 万美元门槛绑定，并定义关联法律实体；达到门槛勿假定免费商用，具体情形以许可及供应商确认为准。仅比较 Mini 1；NeuTTS-2E 的 Apache-2.0 模型许可不同，不应套用到 Mini 1 或整个 SDK。": "Mini 1 CPU base weights are about 78.6 MB, plus 49.2 MB for the cloning encoder (127.8 MB total); the Japanese dictionary adds 107.3 MB and Apple Neural Engine weights 122.1 MB. Runtime dependencies are separate. Initial download requires a Hugging Face account, acceptance of terms and authentication. Inference runs locally after resources are present; disable anonymous usage counts with NEUTTS_TELEMETRY=0. Python supports macOS 13+ Apple Silicon, Linux x86_64/ARM64 and 64-bit Windows; x86 needs AVX2, ARM Linux requires the specified Armv8.2 instructions. Swift for iPhone/Mac, Android and C interfaces are also available. Section 5 of NeuTTS Open License 1.1 conditions commercial use (including the model, derivatives and outputs) on a US$1 million annual revenue threshold and defines affiliated legal entities; do not assume free commercial use at the threshold, and confirm the applicable terms with the provider. This entry compares Mini 1 only; NeuTTS-2E has a different Apache-2.0 model license, not transferable to Mini 1 or the whole SDK.",
+  "GitHub Release v2.0.0，发布时间转为北京时间；当前 Python 源码版本 2.0.1，不把源码版本当成 GitHub Release。": "GitHub Release v2.0.0, published timestamp converted to Beijing time. Current Python source version is 2.0.1, not treated as a GitHub Release.",
+  "模型和依赖齐备后本地推理；初始下载需认证，匿名计数可关闭。": "Local inference after obtaining model and dependencies; initial download requires authentication, and anonymous usage counts can be disabled.",
+  "Mini 1 官方支持中文，使用语音匹配语言的参考。": "Mini 1 officially supports Chinese; match the reference voice to the speech language.",
+  "支持英语等九种语言，亦含日语。": "Supports English and eight other languages, including Japanese.",
+  "CPU 可运行，无需 GPU 或 PyTorch；Apple Neural Engine 可选。": "Runs on CPU without GPU or PyTorch; optional Apple Neural Engine.",
+  "官方模型卡列 22 种内置音色。": "The model card lists 22 built-in voices.",
+  "参考录音需本人或明确授权，建议 5–8 秒，最长 20 秒，需准确转写。": "Reference recording requires the speaker’s permission; 5–8 seconds recommended, up to 20 seconds, with an accurate transcript.",
+  "支持分块音频输出和词级时间戳；不推断双向文本输入。": "Streams audio chunks with word timings; no inference of bidirectional text streaming.",
+  "Python、Swift、Android、C 和 CLI；非默认托管 API。": "Python, Swift, Android, C and CLI; not a default hosted API.",
+  "自定义条件许可；商业使用含输出受 100 万美元年收入门槛约束，并非无限制开源。": "Custom conditional license; commercial use, including outputs, is subject to a US$1 million annual revenue threshold, not unrestricted open source."
 }
