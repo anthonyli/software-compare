@@ -445,25 +445,60 @@
         "macOS"
       ],
       "open_source": true,
-      "license": "主程序 GPL-3.0-or-later（仓库为多许可证，部分目录 Apache-2.0）",
-      "pricing_model": "完全免费",
-      "price_summary": "完全免费开源。官网写明 Free, open-source screenshots & recording。",
+      "license": "主程序 GPL-3.0-or-later（部分组件为 Apache-2.0 或 GPL-3.0-only）",
+      "pricing_model": "免费增值",
+      "price_summary": "开源客户端的截图、标注、录屏和普通本地 OCR 免费；在线服务另有可选积分。1 元人民币兑换 100 积分，支持一次性充值，无需为本地功能订阅。",
       "prices": [
         {
-          "plan": "全部功能",
+          "plan": "本地功能",
           "price": "免费",
           "currency": null,
           "period": null,
-          "note": "LICENSE.md 声明 SPDX-License-Identifier: GPL-3.0-or-later；snow_shot/ 等核心目录为 GPL-3.0-or-later"
+          "note": "截图、标注、录屏和普通本地 OCR 免费；OCR 模型可能需要提前下载。"
+        },
+        {
+          "plan": "990 积分充值",
+          "price": "9.90",
+          "currency": "CNY",
+          "period": "once",
+          "note": "一次性充值，不是月费。"
+        },
+        {
+          "plan": "2990 积分充值",
+          "price": "29.90",
+          "currency": "CNY",
+          "period": "once",
+          "note": "一次性充值，不是月费。"
+        },
+        {
+          "plan": "8880 积分充值",
+          "price": "88.80",
+          "currency": "CNY",
+          "period": "once",
+          "note": "一次性充值，不是月费。"
+        },
+        {
+          "plan": "18800 积分充值",
+          "price": "188",
+          "currency": "CNY",
+          "period": "once",
+          "note": "一次性充值，不是月费。"
+        },
+        {
+          "plan": "99900 积分充值",
+          "price": "999",
+          "currency": "CNY",
+          "period": "once",
+          "note": "一次性充值，不是月费。"
         }
       ],
-      "free_tier_limits": "无",
-      "github_stars": 6969,
-      "latest_release": "1.5.4",
-      "latest_release_date": "2026-11-11 01:19",
-      "latest_release_date_note": "GitHub 发布名 Snow Shot 1.5.4，published_at 2026-11-10T17:19:44Z，已转换为 Asia/Shanghai",
+      "free_tier_limits": "Fast 模型每 IP 每月免费 5 次请求（文字和图片共用）；表格专用模型和 LaTeX 专用模型各每月免费 10 次，超额消耗账户积分。免费翻译不消耗账户积分；Fast 翻译按源文本计费，涉及中文的常见语种组合每千字符 4.8 积分，其他组合 10 积分。累计净充值达到 18800 积分（退款扣减）时，纯文字 Fast（含 Fast 翻译）减免 70%、Fast 图片与 Expert 减免 20%，表格和 LaTeX 专用模型免费、权益无期限且不限月度次数，消耗积分本身不减少累计充值额。自配翻译或 AI 服务按服务商规则收费。",
+      "github_stars": 9549,
+      "latest_release": "1.9.9",
+      "latest_release_date": "2026-12-29 06:55",
+      "latest_release_date_note": "GitHub v1.9.9_snow-shot 发布时间 2026-12-28T22:55:15Z，已转换为北京时间。",
       "maintenance_status": "活跃",
-      "summary": "较新的 Windows/macOS 开源截图录屏工具，官网突出标注、滚动截图、本地 OCR 和贴图。",
+      "summary": "开源截图工具，支持标注、滚动截图、普通本地 OCR、贴图和取色。Windows x64/ARM64、macOS 15+（Apple Silicon 或 Intel）；Mini 仅 Windows 和 Apple Silicon，包含本地基础功能，不含高级翻译、AI、表格、LaTeX 和扩展设置。",
       "features": {
         "region_capture": {
           "value": "yes",
@@ -487,31 +522,41 @@
         },
         "ocr": {
           "value": "yes",
-          "note": "官网：Local OCR，本地文字识别"
+          "note": "普通 OCR 在本地运行，可能需要准备模型；在线表格和公式识别与普通 OCR 不同。"
         },
         "pin_to_screen": {
           "value": "yes",
           "note": "官网：pin references / Pin to screen"
         },
         "color_picker": {
-          "value": "unknown",
-          "note": "官网首页未明确列出取色器"
+          "value": "yes",
+          "note": "截图界面提供取色器。"
         },
         "cloud_share": {
-          "value": "unknown",
-          "note": "官网强调开源与本地工作流，未列出官方云分享"
+          "value": "partial",
+          "note": "核心处理在本地；在线翻译、表格、公式和 AI 可将所选内容发送给服务方。截图或贴图可上传到自备 S3 存储并复制链接，链接公开性取决于存储权限；录屏直接上传未确认。"
         },
         "history": {
           "value": "yes",
-          "note": "官网功能演示含 History"
+          "note": "默认保留 7 天、100 条记录、1 GiB；仍打开的贴图另计。关闭历史不等于删除旧记录。"
         }
       },
       "sources": [
         "https://snowshot.top",
         "https://github.com/mg-chao/snow-shot",
         "https://github.com/mg-chao/snow-shot/blob/main/LICENSE.md",
-        "https://github.com/mg-chao/snow-shot/releases/tag/v1.5.4_snow-shot"
-      ]
+        "https://github.com/mg-chao/snow-shot/releases/tag/v1.9.9_snow-shot",
+        "https://snowshot.top/changelog.html",
+        "https://snowshot.top/pricing.html",
+        "https://snowshot.top/blog/choose-edition-installer.html",
+        "https://snowshot.top/zh/privacy.html",
+        "https://snowshot.top/guides/capture/color-picker.html",
+        "https://snowshot.top/guides/output/cloud-upload.html",
+        "https://snowshot.top/guides/output/history.html"
+      ],
+      "archived": false,
+      "verified_at": "2026-12-29",
+      "last_push_at": null
     },
     {
       "id": "satty",
