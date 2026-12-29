@@ -1,0 +1,699 @@
+{
+  "category_slug": "infrastructure-metrics-monitoring",
+  "category_name_zh": "基础设施指标监控与可视化",
+  "collected_at": "2026-12-29",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "指标采集器、时序存储、可视化前端和告警路由通常是不同组件；可组合使用，并非每款都独立覆盖整套能力。网络设备与容器监控需对应采集器、凭据及授权。自建免费不代表没有存储、资源、维护成本；高可用、历史保留、云托管和企业功能依版本与架构。未扫描真实网络、未连接生产系统、未实测容量或告警延时。",
+  "features": [
+    {
+      "key": "collect",
+      "label": "指标采集"
+    },
+    {
+      "key": "hosts",
+      "label": "主机资源监控"
+    },
+    {
+      "key": "snmp",
+      "label": "SNMP 网络设备"
+    },
+    {
+      "key": "containers",
+      "label": "容器与 Kubernetes"
+    },
+    {
+      "key": "discovery",
+      "label": "目标自动发现"
+    },
+    {
+      "key": "query",
+      "label": "指标查询"
+    },
+    {
+      "key": "dashboards",
+      "label": "可视化仪表板"
+    },
+    {
+      "key": "alerts",
+      "label": "告警评估与通知"
+    },
+    {
+      "key": "retention",
+      "label": "指标历史存储"
+    },
+    {
+      "key": "distributed",
+      "label": "分布式部署"
+    }
+  ],
+  "products": [
+    {
+      "id": "prometheus",
+      "name": "Prometheus",
+      "official_url": "https://prometheus.io/",
+      "github_url": "https://github.com/prometheus/prometheus",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Docker",
+        "Self-hosted"
+      ],
+      "license": "Apache-2.0",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "采集和查询带标签的时序指标并评估告警规则，常与 Grafana、Alertmanager 组合。",
+      "price_summary": "开源自建免费，采集目标、存储、运行资源独立。",
+      "free_tier_limits": "以 HTTP 拉取为主，短任务可用独立 Pushgateway；主机、SNMP 与容器数据需相应 exporter 或应用暴露指标。内置 PromQL 查询与本地 TSDB，不是完整日志或追踪平台。内置表达式浏览器可看图，完整仪表板通常交给 Grafana；告警通知由独立 Alertmanager 处理。单个服务器本地存储非分布式高可用数据库，保留通常默认 15 天（未设置大小或时间时），长期存储可接 remote write 后端。",
+      "prices": [
+        {
+          "plan": "Self-hosted",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "collect": {
+          "value": "yes",
+          "note": "从暴露端点采集指标。"
+        },
+        "hosts": {
+          "value": "partial",
+          "note": "通过 node exporter 等。"
+        },
+        "snmp": {
+          "value": "partial",
+          "note": "独立 SNMP exporter。"
+        },
+        "containers": {
+          "value": "yes",
+          "note": "支持 Kubernetes 服务发现、应用及容器指标端点。"
+        },
+        "discovery": {
+          "value": "yes",
+          "note": "服务发现或静态目标。"
+        },
+        "query": {
+          "value": "yes",
+          "note": "PromQL。"
+        },
+        "dashboards": {
+          "value": "partial",
+          "note": "有表达式图表，完整面板外接 Grafana。"
+        },
+        "alerts": {
+          "value": "partial",
+          "note": "规则在 Prometheus，通知由 Alertmanager。"
+        },
+        "retention": {
+          "value": "yes",
+          "note": "本地时序存储及远程写入。"
+        },
+        "distributed": {
+          "value": "partial",
+          "note": "独立服务器、联邦和外部存储组合，非内置分布式存储。"
+        }
+      },
+      "sources": [
+        "https://prometheus.io/docs/introduction/overview/",
+        "https://prometheus.io/docs/prometheus/latest/storage/",
+        "https://prometheus.io/docs/alerting/latest/overview/",
+        "https://prometheus.io/docs/alerting/latest/alertmanager/",
+        "https://prometheus.io/download/",
+        "https://github.com/prometheus/prometheus/releases/tag/v3.17.0"
+      ],
+      "github_stars": null,
+      "latest_release": "v3.17.0",
+      "latest_release_date": "2026-12-10",
+      "latest_release_date_note": "官网列正式发行日期。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "grafana-oss",
+      "name": "Grafana OSS",
+      "official_url": "https://grafana.com/oss/grafana/",
+      "github_url": "https://github.com/grafana/grafana",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Docker",
+        "Self-hosted",
+        "Web"
+      ],
+      "license": "AGPL-3.0 OSS；Cloud/Enterprise 独立服务",
+      "open_source": true,
+      "pricing_model": "免费增值",
+      "summary": "面向多种数据源的查询、可视化及告警前端，不是指标采集或时序存储本身。",
+      "price_summary": "OSS 软件免费；云托管免费档与 Pro 计价独立。",
+      "free_tier_limits": "Grafana OSS 核心面板、告警和社区数据源插件免费。需 Prometheus、VictoriaMetrics 等数据源，配置数据库不是遥测存储。集中权限治理、企业插件及企业支持按版本另计。官方 Cloud Metrics 免费无需信用卡，每月 10k 活跃 series、14 天保留；Visualization 免费每月 3 活跃用户。Cloud Pro 平台费 US$19/月，指标含 10k 活跃 series 后按 US$6.50/千 series 起计，13 个月保留；可视化费用独立计量。OSS 部署与云限制不可互换。",
+      "prices": [
+        {
+          "plan": "Self-hosted",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Cloud Free",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Cloud Pro platform fee",
+          "price": "19",
+          "currency": "USD",
+          "period": "month",
+          "note": "超额指标及其它用量单独计费。"
+        }
+      ],
+      "features": {
+        "collect": {
+          "value": "no",
+          "note": "查询外部数据源，不是采集代理。"
+        },
+        "hosts": {
+          "value": "partial",
+          "note": "展示外部采集的主机指标。"
+        },
+        "snmp": {
+          "value": "partial",
+          "note": "查询外部采集的 SNMP 指标。"
+        },
+        "containers": {
+          "value": "partial",
+          "note": "展示外部 Kubernetes 监控数据。"
+        },
+        "discovery": {
+          "value": "no",
+          "note": "非目标发现采集器。"
+        },
+        "query": {
+          "value": "yes",
+          "note": "按数据源使用查询语言和编辑器。"
+        },
+        "dashboards": {
+          "value": "yes",
+          "note": "OSS 核心仪表板。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "支持 Grafana Alerting，依数据源及配置。"
+        },
+        "retention": {
+          "value": "no",
+          "note": "指标保留由数据源负责。"
+        },
+        "distributed": {
+          "value": "partial",
+          "note": "Grafana 可扩展配置；指标高可用由数据源架构负责。"
+        }
+      },
+      "sources": [
+        "https://grafana.com/oss/grafana/",
+        "https://grafana.com/docs/learning-hub/which-grafana/02-understand-your-options/03-grafana-oss/",
+        "https://grafana.com/pricing/",
+        "https://grafana.com/grafana/download?edition=oss",
+        "https://github.com/grafana/grafana/releases/tag/v13.4.1"
+      ],
+      "github_stars": null,
+      "latest_release": "v13.4.1",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub 正式发行，精确北京时间未核实。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "zabbix",
+      "name": "Zabbix",
+      "official_url": "https://www.zabbix.com/",
+      "github_url": "https://github.com/zabbix/zabbix",
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Self-hosted",
+        "Web"
+      ],
+      "license": "AGPL-3.0（7.0 及以后）",
+      "open_source": true,
+      "pricing_model": "免费增值",
+      "summary": "开源一体化基础设施监控，包含主机代理、网络采集、触发器和分布式代理。",
+      "price_summary": "自建软件免费，无软件许可设备上限；官方云和 SLA 支持付费。",
+      "free_tier_limits": "8.0 LTS 的 8.0.1 官方发行。7.0 起改为 AGPL-3.0；自建可商用，无按主机的软件许可费和功能付费墙，服务器、数据库和运维成本另计。通过代理、SNMP、HTTP 与模板监控主机、网络和容器，支持触发器、通知、仪表板、自动发现和代理分布式采集。服务器主要部署于 Linux，端点 Agent 可在 Windows 等运行。官方 Cloud 为独立商业托管，官网提供 5 天免费试用，非长期免费；订阅为支持和承诺。",
+      "prices": [
+        {
+          "plan": "Self-hosted",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Cloud trial",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "5 天，正式托管费用另计。"
+        },
+        {
+          "plan": "Support subscription",
+          "price": "询价",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "collect": {
+          "value": "yes",
+          "note": "代理、SNMP、HTTP 和其它检查。"
+        },
+        "hosts": {
+          "value": "yes",
+          "note": "主机资源模板与 Agent。"
+        },
+        "snmp": {
+          "value": "yes",
+          "note": "原生 SNMP 与网络设备模板。"
+        },
+        "containers": {
+          "value": "yes",
+          "note": "支持容器及 Kubernetes 监控模板。"
+        },
+        "discovery": {
+          "value": "yes",
+          "note": "网络与低级别发现。"
+        },
+        "query": {
+          "value": "yes",
+          "note": "历史、趋势、表达式与 API，非 PromQL 替代。"
+        },
+        "dashboards": {
+          "value": "yes",
+          "note": "内置仪表板和图表。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "触发器与通知动作。"
+        },
+        "retention": {
+          "value": "yes",
+          "note": "后端数据库存储历史与趋势，可配置。"
+        },
+        "distributed": {
+          "value": "yes",
+          "note": "Proxy 分布式采集及服务器 HA 依部署。"
+        }
+      },
+      "sources": [
+        "https://www.zabbix.com/true_open_source.php",
+        "https://www.zabbix.com/rn/rn8.0.1",
+        "https://www.zabbix.com/download_sources",
+        "https://www.zabbix.com/life_cycle_and_release_policy.html",
+        "https://www.zabbix.com/subscriptions",
+        "https://www.zabbix.com/documentation/current/en/manual"
+      ],
+      "github_stars": null,
+      "latest_release": "8.0.1",
+      "latest_release_date": "2026-12-22",
+      "latest_release_date_note": "官方源代码下载和发行记录。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "netdata",
+      "name": "Netdata",
+      "official_url": "https://www.netdata.cloud/",
+      "github_url": "https://github.com/netdata/netdata",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Docker",
+        "Self-hosted",
+        "Web"
+      ],
+      "license": "GPL-3.0-or-later Agent；NCUL1 dashboard 非开源",
+      "open_source": true,
+      "pricing_model": "免费增值",
+      "summary": "分布式 Agent 采集和就地分析系统指标，本地仪表板与可选集中云视图。",
+      "price_summary": "Agent 免费；云 Community 5 活跃连接节点；Business 基础设施 US$84/节点/年起。",
+      "free_tier_limits": "Agent GPL-3.0-or-later，随附 dashboard UI 为 NCUL1 非开源；单 Agent 本地面板和指标自建免费，无指标数量许可上限，多节点集中视图有限制。云 Community 最多 5 活跃连接节点、每房间 1 个自定义面板，不含应用日志和分布式追踪；Business 基础设施年付 US$84/节点/年（按月 US$8.75/节点）、5 节点最低，添加产品按用量。免费不等于所有可观测性功能免费；数据保留用自有资源，云控制面和功能按计划，绑卡条件未核实。Windows/macOS Agent 及采集插件能力不同。",
+      "prices": [
+        {
+          "plan": "Self-hosted",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Cloud Community",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Business infrastructure annual per node",
+          "price": "84",
+          "currency": "USD",
+          "period": "year",
+          "note": "最低 5 节点，额外产品独立计费。"
+        },
+        {
+          "plan": "Business infrastructure monthly per node",
+          "price": "8.75",
+          "currency": "USD",
+          "period": "month"
+        }
+      ],
+      "features": {
+        "collect": {
+          "value": "yes",
+          "note": "分布式 Agent 采集及本地处理。"
+        },
+        "hosts": {
+          "value": "yes",
+          "note": "主机 CPU、内存、磁盘等指标。"
+        },
+        "snmp": {
+          "value": "yes",
+          "note": "免费 Community 含 SNMP，拓扑和 traps 另计。"
+        },
+        "containers": {
+          "value": "yes",
+          "note": "主机容器和 Kubernetes 指标，按平台。"
+        },
+        "discovery": {
+          "value": "yes",
+          "note": "采集器发现并生成图表。"
+        },
+        "query": {
+          "value": "partial",
+          "note": "默认图表和过滤查询，不等同 PromQL。"
+        },
+        "dashboards": {
+          "value": "yes",
+          "note": "本地 dashboard UI 非开源，云档有面板上限。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "本地告警与云通知，渠道随计划。"
+        },
+        "retention": {
+          "value": "yes",
+          "note": "数据在 Agent/Parent，磁盘和保留依配置。"
+        },
+        "distributed": {
+          "value": "partial",
+          "note": "Agent 与 Parent 分布式；集中面板及云 On-Premises 按许可。"
+        }
+      },
+      "sources": [
+        "https://github.com/netdata/netdata",
+        "https://github.com/netdata/netdata/releases/tag/v2.13.1",
+        "https://learn.netdata.cloud/docs/welcome-to-netdata/complete-product-description",
+        "https://www.netdata.cloud/pricing/",
+        "https://learn.netdata.cloud/docs/developer-and-contributor-corner/redistributed-software"
+      ],
+      "github_stars": null,
+      "latest_release": "v2.13.1",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub Agent 正式发行，精确北京时间未核实。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "checkmk-community",
+      "name": "Checkmk Community",
+      "official_url": "https://checkmk.com/product/checkmk-community",
+      "github_url": "https://github.com/Checkmk/checkmk",
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Self-hosted",
+        "Web"
+      ],
+      "license": "GPL-2.0 Community；商业版独立",
+      "open_source": true,
+      "pricing_model": "免费增值",
+      "summary": "以 Nagios 内核为基础的开源基础设施监控版，支持 Agent 与无代理检查。",
+      "price_summary": "Community 自建免费；Pro/Ultimate/Cloud 按商业计划。",
+      "free_tier_limits": "2.5.0p24，Community（旧称 Raw）GPLv2、完全开源，官方推荐适合约 100 主机级别的小型单服务器环境；不是硬性免费软件主机上限。支持主机及 SNMP 检查、发现、通知、趋势图；商业版附加 Micro Core、自动 Agent 部署、SLA/PDF 报告、企业认证与高级 Kubernetes/云动态监控。商业自建试用 30 天后 Free mode 750 services/一个站点，不等同 Community 限制；Cloud 30 天试用也非长期免费。",
+      "prices": [
+        {
+          "plan": "Self-hosted",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Commercial self-hosted trial",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "30 天后商业版 Free mode 限 750 services、一个 site。"
+        },
+        {
+          "plan": "Commercial editions",
+          "price": "询价",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "collect": {
+          "value": "yes",
+          "note": "Agent、SNMP 和特殊检查插件。"
+        },
+        "hosts": {
+          "value": "yes",
+          "note": "服务器与主机服务指标。"
+        },
+        "snmp": {
+          "value": "yes",
+          "note": "网络设备 SNMP 采集。"
+        },
+        "containers": {
+          "value": "partial",
+          "note": "部分检查；高级动态 Kubernetes 功能为商业版。"
+        },
+        "discovery": {
+          "value": "yes",
+          "note": "自动发现主机服务。"
+        },
+        "query": {
+          "value": "partial",
+          "note": "服务检查趋势和数据接口，不是通用 PromQL。"
+        },
+        "dashboards": {
+          "value": "yes",
+          "note": "内置 Web UI 图表。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "检查状态与通知。"
+        },
+        "retention": {
+          "value": "yes",
+          "note": "服务状态与指标历史保留，依部署。"
+        },
+        "distributed": {
+          "value": "partial",
+          "note": "手动分布式监控与 Livestatus；官方推荐小型单站点，商业版扩展。"
+        }
+      },
+      "sources": [
+        "https://checkmk.com/product/checkmk-community",
+        "https://checkmk.com/pricing",
+        "https://github.com/Checkmk/checkmk",
+        "https://docs.checkmk.com/latest/en/intro_setup.html",
+        "https://docs.checkmk.com/latest/en/distributed_monitoring.html",
+        "https://forum.checkmk.com/t/release-checkmk-stable-release-2-5-0p24/61054"
+      ],
+      "github_stars": null,
+      "latest_release": "2.5.0p24",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方稳定发行公告，精确北京时间未核实。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "librenms",
+      "name": "LibreNMS",
+      "official_url": "https://www.librenms.org/",
+      "github_url": "https://github.com/librenms/librenms",
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Self-hosted",
+        "Web"
+      ],
+      "license": "GPL-3.0-or-later",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "以 SNMP 自动发现与设备健康诊断为重点的社区网络监控系统。",
+      "price_summary": "开源自建免费，不含设备、运行服务器、数据库和存储成本。",
+      "free_tier_limits": "PHP、MySQL/MariaDB 与 SNMP 为主，支持路由器、交换机及系统设备自动发现、接口和传感器指标、趋势图以及告警；兼容其它服务检查插件、API 与分布式 poller。需自备数据库、RRD 存储和采集账户，网络设备发现只对已有权限的目标执行。不是通用 Kubernetes 遥测或 PromQL 存储；指标历史依轮询及 RRD 配置。最新核对 26.12.1 修复发行。",
+      "prices": [
+        {
+          "plan": "Self-hosted",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "collect": {
+          "value": "yes",
+          "note": "SNMP 主动轮询及支持的插件。"
+        },
+        "hosts": {
+          "value": "yes",
+          "note": "有受支持的 Linux 等系统设备监控。"
+        },
+        "snmp": {
+          "value": "yes",
+          "note": "SNMP 网络监控是核心。"
+        },
+        "containers": {
+          "value": "unknown",
+          "note": "独立 Kubernetes 全栈指标未核实。"
+        },
+        "discovery": {
+          "value": "yes",
+          "note": "多种协议的已授权设备自动发现。"
+        },
+        "query": {
+          "value": "partial",
+          "note": "设备与图表查询及 API，非 PromQL。"
+        },
+        "dashboards": {
+          "value": "yes",
+          "note": "设备、端口及指标仪表板。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "告警规则和通知。"
+        },
+        "retention": {
+          "value": "yes",
+          "note": "RRD 历史图与数据库。"
+        },
+        "distributed": {
+          "value": "yes",
+          "note": "分布式 poller 依共享资源和配置。"
+        }
+      },
+      "sources": [
+        "https://github.com/librenms/librenms",
+        "https://github.com/librenms/librenms/releases/tag/26.12.1",
+        "https://docs.librenms.org/Support/Features/",
+        "https://docs.librenms.org/Extensions/Auto-Discovery/",
+        "https://docs.librenms.org/Extensions/Distributed-Poller/"
+      ],
+      "github_stars": null,
+      "latest_release": "26.12.1",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub 修复发行，精确北京时间未核实。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "victoriametrics",
+      "name": "VictoriaMetrics",
+      "official_url": "https://victoriametrics.com/",
+      "github_url": "https://github.com/VictoriaMetrics/VictoriaMetrics",
+      "license": "Apache-2.0 (Community)",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Docker",
+        "Self-hosted",
+        "Cloud"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "指标存储、采集代理和告警规则工具可组合成 Prometheus 兼容监控体系。",
+      "price_summary": "Community 单节点和集群免费；云端 US$200 / 30 天试用，企业功能另计。",
+      "free_tier_limits": "当前 v1.159.0。Apache-2.0 Community 单节点与集群可商用自建；集群 vminsert / vmselect / vmstorage 各自扩展、按 series 分布，可配置复制，但不是强一致数据库。默认 1 个月保留，可修改，每个 vmstorage 单一保留期；按指标/租户多保留策略、企业自动降采样、自动备份等为 Enterprise。MetricsQL 兼容 PromQL，非 SQL 数据库；对象存储备份不等于直接在对象存储上查时序数据。Cloud 首次部署启动 30 天试用 US$200，结束未添加付款方式则停止部署，7 天后删除。",
+      "prices": [
+        {
+          "plan": "免费自建",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费，硬件和运维另计。"
+        },
+        {
+          "plan": "Cloud Trial",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "首次部署后 30 天，US$200 credit。"
+        },
+        {
+          "plan": "企业询价",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业版本、托管和支持按配置报价。"
+        }
+      ],
+      "features": {
+        "collect": {
+          "value": "yes",
+          "note": "vmagent 独立采集与转发。"
+        },
+        "hosts": {
+          "value": "partial",
+          "note": "通过 node exporter 等指标来源。"
+        },
+        "snmp": {
+          "value": "partial",
+          "note": "通过兼容 SNMP exporter。"
+        },
+        "containers": {
+          "value": "yes",
+          "note": "支持 Kubernetes 采集配置与 Operator 生态。"
+        },
+        "discovery": {
+          "value": "yes",
+          "note": "vmagent 支持 Prometheus 服务发现。"
+        },
+        "query": {
+          "value": "yes",
+          "note": "MetricsQL 兼容 PromQL。"
+        },
+        "dashboards": {
+          "value": "partial",
+          "note": "VMUI 查询，完整面板常搭配 Grafana。"
+        },
+        "alerts": {
+          "value": "partial",
+          "note": "vmalert 规则与 Alertmanager 通知组合。"
+        },
+        "retention": {
+          "value": "yes",
+          "note": "Community 单节点与集群指标存储。"
+        },
+        "distributed": {
+          "value": "yes",
+          "note": "单节点和按 series 分布的集群，需配置复制。"
+        }
+      },
+      "sources": [
+        "https://docs.victoriametrics.com/victoriametrics/cluster-victoriametrics/",
+        "https://docs.victoriametrics.com/victoriametrics/enterprise/",
+        "https://docs.victoriametrics.com/victoriametrics/quick-start/",
+        "https://docs.victoriametrics.com/victoriametrics-cloud/account-management/registration-and-trial/",
+        "https://docs.victoriametrics.com/victoriametrics/faq/",
+        "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.159.0",
+        "https://docs.victoriametrics.com/victoriametrics/vmagent/",
+        "https://docs.victoriametrics.com/victoriametrics/vmalert/",
+        "https://docs.victoriametrics.com/victoriametrics/integrations/grafana/datasource/"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.159.0",
+      "latest_release_date": "2026-12-21",
+      "latest_release_date_note": "GitHub Latest 正式发行。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-26",
+      "verified_at": "2026-12-26"
+    }
+  ]
+}
