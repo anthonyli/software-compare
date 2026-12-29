@@ -27,7 +27,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "media",
     name: "影音媒体",
-    slugs: ["screen-recorders", "video-editors", "audio-editors", "audio-recorders", "transcription-tools", "converters", "self-hosted-media-servers", "local-video-players", "local-music-players", "music-streaming", "podcast-clients"],
+    slugs: ["screen-recorders", "video-editors", "audio-editors", "audio-recorders", "transcription-tools", "local-tts-engines", "converters", "self-hosted-media-servers", "local-video-players", "local-music-players", "music-streaming", "podcast-clients"],
   },
   {
     id: "files",
@@ -246,6 +246,7 @@ export const categoryMonograms: Record<string, string> = {
 
   "audio-recorders": "录",
   "transcription-tools": "译",
+  "local-tts-engines": "诵",
   "fitness-training": "练",
   "cycling-tools": "骑",
   "outdoor-navigation": "山",
@@ -475,6 +476,7 @@ export const categoryTints: Record<string, string> = {
 
   "audio-recorders": "#E8F8F0",
   "transcription-tools": "#E8F8F0",
+  "local-tts-engines": "#F2EAF8",
   "fitness-training": "#E8F8F0",
   "cycling-tools": "#E8F8F0",
   "outdoor-navigation": "#E8F8F0",

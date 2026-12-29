@@ -1,0 +1,571 @@
+{
+  "category_slug": "local-tts-engines",
+  "category_name_zh": "本地文本转语音（TTS）",
+  "collected_at": "2026-12-29",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "这里比较本地文本转语音模型、推理库和语音运行时，不是录音转写或完整实时 Agent。下载权重、词典和依赖后才可能离线；公开代码不代表每个权重、音色、训练数据或输出用途都获商用许可。只能使用自己或已取得明确合法授权的参考声音，不得冒充他人；使用平台的合成内容标注规则也需遵守。CPU 支持不意味着同等质量或速度，未实测任何硬件、音质或口型。",
+  "features": [
+    {
+      "key": "offline",
+      "label": "离线文字转语音"
+    },
+    {
+      "key": "chinese",
+      "label": "中文合成"
+    },
+    {
+      "key": "english",
+      "label": "英语合成"
+    },
+    {
+      "key": "cpu",
+      "label": "CPU 推理"
+    },
+    {
+      "key": "preset_voices",
+      "label": "预设音色"
+    },
+    {
+      "key": "reference_voice",
+      "label": "授权参考音色"
+    },
+    {
+      "key": "streaming",
+      "label": "流式音频输出"
+    },
+    {
+      "key": "api",
+      "label": "开发 API / CLI"
+    },
+    {
+      "key": "commercial",
+      "label": "模型商用许可范围"
+    }
+  ],
+  "products": [
+    {
+      "id": "piper-tts",
+      "name": "Piper",
+      "official_url": "https://github.com/OHF-Voice/piper1-gpl",
+      "github_url": "https://github.com/OHF-Voice/piper1-gpl",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "license": "GPL-3.0-or-later 引擎；音色及数据独立许可",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "面向 CPU 与边缘设备的本地神经语音合成引擎，适合朗读和自动化。",
+      "price_summary": "本地软件免费，自备运行设备与模型文件；托管服务费用另计。",
+      "free_tier_limits": "当前维护版为 OHF-Voice/piper1-gpl，而非旧 MIT 仓库。支持 ONNX 模型，需先下载所选音色及额外语言模型，中文音色可能需要 g2pW。按句输出音频，部分拆分模型可进一步流式解码；不保证实时交互延迟。每个音色的 MODEL_CARD、完整训练及微调链、录音授权和使用限制须分别检查；例如历史 Lessac 来源限制商业使用。官方商用列表只归纳来源，不授予声音权利。",
+      "prices": [
+        {
+          "plan": "Local",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "模型与语言资源齐备后本地推理。"
+        },
+        "chinese": {
+          "value": "yes",
+          "note": "有中文音色及中文语言处理。"
+        },
+        "english": {
+          "value": "yes",
+          "note": "有英语音色。"
+        },
+        "cpu": {
+          "value": "yes",
+          "note": "主要 CPU ONNX 推理，可选 GPU。"
+        },
+        "preset_voices": {
+          "value": "yes",
+          "note": "按音色模型下载，部分多说话人。"
+        },
+        "reference_voice": {
+          "value": "unknown",
+          "note": "普通推理不等同参考音色克隆。"
+        },
+        "streaming": {
+          "value": "yes",
+          "note": "Python 按句输出；兼容拆分模型支持进一步流式解码。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "CLI、Python、C API 与本地 HTTP。"
+        },
+        "commercial": {
+          "value": "partial",
+          "note": "音色许可按完整训练链分别核对。"
+        }
+      },
+      "sources": [
+        "https://github.com/OHF-Voice/piper1-gpl",
+        "https://github.com/OHF-Voice/piper1-gpl/releases/tag/v1.9.3",
+        "https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md",
+        "https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md",
+        "https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/API_PYTHON.md",
+        "https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/STREAMING.md",
+        "https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/BUILDING.md"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.9.3",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub 正式 Release，未核得精确北京时间。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "kokoro-tts",
+      "name": "Kokoro",
+      "official_url": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "github_url": "https://github.com/hexgrad/kokoro",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "license": "Apache-2.0 推理库与所列模型权重",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "82M 参数的轻量多语言 TTS 模型，配独立 Python 推理库和预设音色。",
+      "price_summary": "本地软件免费，自备运行设备与模型文件；托管服务费用另计。",
+      "free_tier_limits": "Kokoro-82M v1.0 与独立中文 v1.1-zh 模型分别发布，所列模型卡为 Apache-2.0；Python 库 0.9.4 支持 3.10–3.12，需要模型文件及语言依赖。模型卡列中文等多语言，但质量和音色覆盖不一致。分段生成不等于客户端流式文本输入。未核实官方参考音色克隆和真实硬件延迟；本地推理不包含托管 API 的免费承诺。",
+      "prices": [
+        {
+          "plan": "Local",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "模型和语言依赖齐备后本地运行。"
+        },
+        "chinese": {
+          "value": "yes",
+          "note": "包含中文路径，并有独立 v1.1-zh。"
+        },
+        "english": {
+          "value": "yes",
+          "note": "美国英语与英国英语音色。"
+        },
+        "cpu": {
+          "value": "yes",
+          "note": "支持本地 PyTorch CPU 路径；速度未实测。"
+        },
+        "preset_voices": {
+          "value": "yes",
+          "note": "使用所发布的预设音色文件。"
+        },
+        "reference_voice": {
+          "value": "unknown",
+          "note": "官方推理库独立参考音色克隆未核实。"
+        },
+        "streaming": {
+          "value": "partial",
+          "note": "生成器按段返回，不等同双向流。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "Python 推理 API。"
+        },
+        "commercial": {
+          "value": "yes",
+          "note": "列出的 Apache 权重支持商业用途；仍需核实音色与使用权。"
+        }
+      },
+      "sources": [
+        "https://github.com/hexgrad/kokoro",
+        "https://huggingface.co/hexgrad/Kokoro-82M",
+        "https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh",
+        "https://pypi.org/project/kokoro/"
+      ],
+      "github_stars": null,
+      "latest_release": "0.9.4",
+      "latest_release_date": "2025-04-05",
+      "latest_release_date_note": "PyPI 推理库 0.9.4，并非模型权重版本。",
+      "maintenance_status": "稳定版较旧"
+    },
+    {
+      "id": "pocket-tts",
+      "name": "Pocket TTS",
+      "official_url": "https://github.com/kyutai-labs/pocket-tts",
+      "github_url": "https://github.com/kyutai-labs/pocket-tts",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "license": "MIT 代码；官方模型 CC-BY-4.0，音色另核",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "面向普通 CPU 的小型语音模型，支持本地音频流与开发接口。",
+      "price_summary": "本地软件免费，自备运行设备与模型文件；托管服务费用另计。",
+      "free_tier_limits": "官方模型卡列英语、法语、德语、葡萄牙语、意大利语和西班牙语；官方仓库另列荷兰语，未核实官方中文模型，不把社区模型算作官方。100M 参数主模型及若干更小英语模型；代码 MIT，官方模型卡 CC-BY-4.0（需遵守署名等），不同音色许可独立。官方列 MacBook Air M4 基准，非本项目实测；模型与依赖下载后可本地推理。官方禁止未获合法明确授权的声音仿冒。",
+      "prices": [
+        {
+          "plan": "Local",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "先准备模型与音色可本地运行。"
+        },
+        "chinese": {
+          "value": "unknown",
+          "note": "官方列出语言中未见中文；社区模型单独。"
+        },
+        "english": {
+          "value": "yes",
+          "note": "多种英语模型。"
+        },
+        "cpu": {
+          "value": "yes",
+          "note": "官方 CPU 优先设计。"
+        },
+        "preset_voices": {
+          "value": "yes",
+          "note": "有预设音色；各自许可需查。"
+        },
+        "reference_voice": {
+          "value": "yes",
+          "note": "支持参考音色，仅合法明确授权。"
+        },
+        "streaming": {
+          "value": "yes",
+          "note": "支持逐块音频流。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "Python、CLI、本地 HTTP。"
+        },
+        "commercial": {
+          "value": "partial",
+          "note": "CC-BY 权重与音色授权分别核对。"
+        }
+      },
+      "sources": [
+        "https://github.com/kyutai-labs/pocket-tts",
+        "https://github.com/kyutai-labs/pocket-tts/releases/tag/v4.0.2",
+        "https://huggingface.co/kyutai/pocket-tts",
+        "https://huggingface.co/kyutai/tts-voices",
+        "https://pypi.org/project/pocket-tts/"
+      ],
+      "github_stars": null,
+      "latest_release": "v4.0.2",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub 正式 Release；未核得精确北京时间。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "cosyvoice",
+      "name": "Fun-CosyVoice",
+      "official_url": "https://github.com/QwenAudio/CosyVoice",
+      "github_url": "https://github.com/QwenAudio/CosyVoice",
+      "platforms": [
+        "Linux"
+      ],
+      "license": "Apache-2.0 代码及所列 3.0 权重",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "以多语言和中文方言语音生成、发音及韵律控制为重点的模型系列。",
+      "price_summary": "本地软件免费，自备运行设备与模型文件；托管服务费用另计。",
+      "free_tier_limits": "Fun-CosyVoice3-0.5B-2512 官方卡列 9 种语言和 18+ 中文方言或口音。代码、指定模型卡 Apache-2.0，实际使用需独立检查输入、声音、词典和附加组件许可。支持音频输出与文本输入流式设计，官方示例以自建 Python 环境和加速运行时为主；CPU 实时性和 Apple Silicon 官方支持未核实。自建需下载模型、资源及依赖，非免费云服务。仅使用获得合法授权的参考声音。",
+      "prices": [
+        {
+          "plan": "Local",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "自建并准备权重与资源后本地合成。"
+        },
+        "chinese": {
+          "value": "yes",
+          "note": "中文及多种方言或口音。"
+        },
+        "english": {
+          "value": "yes",
+          "note": "官方列英语。"
+        },
+        "cpu": {
+          "value": "unknown",
+          "note": "CPU 适用性与性能未核实。"
+        },
+        "preset_voices": {
+          "value": "partial",
+          "note": "预置和参考音色能力随模型版本不同。"
+        },
+        "reference_voice": {
+          "value": "yes",
+          "note": "支持授权参考音色，多语言特性依模型。"
+        },
+        "streaming": {
+          "value": "yes",
+          "note": "模型设计支持文本输入和音频输出流。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "Python 推理和部署接口。"
+        },
+        "commercial": {
+          "value": "yes",
+          "note": "指定权重 Apache-2.0，输入声音与附加组件权利独立。"
+        }
+      },
+      "sources": [
+        "https://github.com/QwenAudio/CosyVoice",
+        "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+        "https://github.com/QwenAudio/CosyVoice/releases"
+      ],
+      "github_stars": null,
+      "latest_release": "Fun-CosyVoice3-0.5B-2512",
+      "latest_release_date": null,
+      "latest_release_date_note": "所列官方模型卡版本，非 GitHub Release。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "qwen3-tts",
+      "name": "Qwen3-TTS",
+      "official_url": "https://github.com/QwenLM/Qwen3-TTS",
+      "github_url": "https://github.com/QwenLM/Qwen3-TTS",
+      "platforms": [
+        "Linux"
+      ],
+      "license": "Apache-2.0 代码及所列 12Hz 权重",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "0.6B 与 1.7B 模型系列，覆盖普通多语言合成、预设声音和声音风格设计。",
+      "price_summary": "本地软件免费，自备运行设备与模型文件；托管服务费用另计。",
+      "free_tier_limits": "官方 12Hz 系列列 10 种语言，包括中英日韩。CustomVoice 为预设声音；VoiceDesign 为描述型声音设计；Base 才是参考音色模型。不同规模支持不同指令控制，不混为同一模型功能。代码与所列 Base 等模型卡为 Apache-2.0；引用真人音色须另取得授权。官方本地示例主要面向 CUDA/PyTorch 或 vLLM 部署，CPU 和 Apple Silicon 性能未核实。DashScope API 与本地开源权重费用及数据政策独立。",
+      "prices": [
+        {
+          "plan": "Local",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "自建并准备所选权重及 tokenizer 后本地运行。"
+        },
+        "chinese": {
+          "value": "yes",
+          "note": "普通话和部分方言音色。"
+        },
+        "english": {
+          "value": "yes",
+          "note": "官方列英语。"
+        },
+        "cpu": {
+          "value": "unknown",
+          "note": "CPU 可用性和性能未核实。"
+        },
+        "preset_voices": {
+          "value": "yes",
+          "note": "CustomVoice 模型预设声音。"
+        },
+        "reference_voice": {
+          "value": "yes",
+          "note": "Base 模型支持合法授权参考音色。"
+        },
+        "streaming": {
+          "value": "yes",
+          "note": "官方模型架构支持流模式；接入方式独立。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "Python、本地 Web UI 与支持的运行时。"
+        },
+        "commercial": {
+          "value": "yes",
+          "note": "所列模型卡 Apache-2.0；并非他人声音授权。"
+        }
+      },
+      "sources": [
+        "https://github.com/QwenLM/Qwen3-TTS",
+        "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+        "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "https://pypi.org/project/qwen-tts/"
+      ],
+      "github_stars": null,
+      "latest_release": "12Hz 0.6B / 1.7B",
+      "latest_release_date": "2026-01-22",
+      "latest_release_date_note": "官方模型系列发布日期，非推理 Python 包版本。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "coqui-tts-idiap",
+      "name": "Coqui TTS (Idiap)",
+      "official_url": "https://github.com/idiap/coqui-ai-TTS",
+      "github_url": "https://github.com/idiap/coqui-ai-TTS",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "license": "MPL-2.0 代码；各模型单独许可，XTTS-v2 为 CPML",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "原 Coqui TTS 的持续维护分支，支持多种神经语音模型及训练与推理接口。",
+      "price_summary": "本地软件免费，自备运行设备与模型文件；托管服务费用另计。",
+      "free_tier_limits": "以 Idiap 维护的 coqui-tts 软件包为准，不等同原 Coqui 商业服务。MPL-2.0 代码不改变预训练模型许可；XTTS-v2 的 Coqui Public Model License 限制非商业使用，不应把其输出用于商业项目。其它模型按独立模型清单和数据来源核实。提供 macOS、Windows 与 Linux wheel；0.29.0 改进通用设备支持，不保证 Apple Silicon 每个模型可用或实时。参考声音必须合法授权。",
+      "prices": [
+        {
+          "plan": "Local",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "有本地推理，预下载模型及依赖。"
+        },
+        "chinese": {
+          "value": "yes",
+          "note": "XTTS-v2 等支持中文，需核对具体模型。"
+        },
+        "english": {
+          "value": "yes",
+          "note": "多种英语模型。"
+        },
+        "cpu": {
+          "value": "yes",
+          "note": "可在 CPU 执行，性能按模型。"
+        },
+        "preset_voices": {
+          "value": "yes",
+          "note": "支持多说话人模型。"
+        },
+        "reference_voice": {
+          "value": "yes",
+          "note": "部分模型支持参考音色，许可和授权独立。"
+        },
+        "streaming": {
+          "value": "partial",
+          "note": "部分模型（如 XTTS）支持流式推理。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "Python、CLI 和服务接口。"
+        },
+        "commercial": {
+          "value": "partial",
+          "note": "XTTS-v2 CPML 非商业；其它模型分别核实。"
+        }
+      },
+      "sources": [
+        "https://github.com/idiap/coqui-ai-TTS",
+        "https://github.com/idiap/coqui-ai-TTS/releases/tag/v0.29.0",
+        "https://github.com/idiap/coqui-ai-TTS/blob/dev/TTS/.models.json",
+        "https://github.com/idiap/coqui-ai-TTS/blob/dev/docs/source/models/xtts.md",
+        "https://huggingface.co/coqui/XTTS-v2",
+        "https://github.com/idiap/coqui-ai-TTS/discussions/216"
+      ],
+      "github_stars": null,
+      "latest_release": "v0.29.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "Idiap 维护分支正式 Release，未核得精确北京时间。",
+      "maintenance_status": "活跃"
+    },
+    {
+      "id": "sherpa-onnx",
+      "name": "sherpa-onnx",
+      "official_url": "https://k2-fsa.github.io/sherpa/onnx/",
+      "github_url": "https://github.com/k2-fsa/sherpa-onnx",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "Android",
+        "iOS",
+        "HarmonyOS"
+      ],
+      "license": "Apache-2.0 运行时代码；模型与依赖独立许可",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "面向桌面、移动端和嵌入式设备的本地语音运行时，可加载多类 TTS 模型。",
+      "price_summary": "本地软件免费，自备运行设备与模型文件；托管服务费用另计。",
+      "free_tier_limits": "运行时支持将 Kokoro、Piper、Matcha、Pocket TTS 等兼容模型用于离线合成，不是新的独立音色模型。平台、语言、流式回调和推理性能均由模型与适配层决定。顶层 Apache-2.0 不代表预训练 ONNX 模型、词典、语音数据及绑定依赖统一授权；eSpeak 相关构建、版本和组件应分别核查。v2.0.4 是运行时版本，不把 ASR 模型附件包当作 TTS 最新版本。",
+      "prices": [
+        {
+          "plan": "Local",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "offline": {
+          "value": "yes",
+          "note": "主要离线运行时，模型与依赖须齐备。"
+        },
+        "chinese": {
+          "value": "yes",
+          "note": "支持含中文的兼容模型。"
+        },
+        "english": {
+          "value": "yes",
+          "note": "支持英语兼容模型。"
+        },
+        "cpu": {
+          "value": "yes",
+          "note": "支持 CPU ONNX Runtime，部分平台有加速。"
+        },
+        "preset_voices": {
+          "value": "partial",
+          "note": "取决于所加载的模型。"
+        },
+        "reference_voice": {
+          "value": "partial",
+          "note": "部分兼容模型有授权参考声音能力。"
+        },
+        "streaming": {
+          "value": "partial",
+          "note": "部分模型及 API 支持分块输出，不保证双向流。"
+        },
+        "api": {
+          "value": "yes",
+          "note": "多个语言绑定与命令行工具。"
+        },
+        "commercial": {
+          "value": "partial",
+          "note": "运行时代码与各模型、词典、打包依赖独立许可。"
+        }
+      },
+      "sources": [
+        "https://github.com/k2-fsa/sherpa-onnx",
+        "https://k2-fsa.github.io/sherpa/onnx/",
+        "https://k2-fsa.github.io/sherpa/onnx/c-api/html/tts.html",
+        "https://github.com/k2-fsa/sherpa-onnx/releases/tag/v2.0.4",
+        "https://github.com/k2-fsa/sherpa-onnx/issues/3731"
+      ],
+      "github_stars": null,
+      "latest_release": "v2.0.4",
+      "latest_release_date": null,
+      "latest_release_date_note": "运行时正式版本，非 ASR 附件包；未核得精确北京时间。",
+      "maintenance_status": "活跃"
+    }
+  ]
+}
