@@ -14,6 +14,10 @@ test('local TTS engines distinguish model rights, languages, runtime and commerc
  assert.match(ct.free_tier_limits,/XTTS-v2.*非商业使用/);assert.equal(ct.features.commercial.value,'partial');
  assert.match(s.free_tier_limits,/不是新的独立音色模型/);assert.match(s.free_tier_limits,/eSpeak/);
  assert.equal(n.open_source,false);assert.equal(n.features.commercial.value,'partial');assert.match(n.license,/NeuTTS Open License 1.1/);assert.match(n.free_tier_limits,/127.8 MB/);assert.match(n.free_tier_limits,/100 万美元/);assert.match(n.free_tier_limits,/NEUTTS_TELEMETRY=0/);assert.match(n.free_tier_limits,/Hugging Face/);
+ assert.equal(n.features.preset_voices.value,'yes');
+ assert.match(n.features.preset_voices.note,/模型卡列 20 个.*SDK.*22 个.*中文 3 个、日语 2 个/);
+ assert.match(en[n.features.preset_voices.note],/model card lists 20.*SDK.*lists 22/);
+ assert(n.sources.includes('https://github.com/neuphonic/neutts/blob/main/neutts/voices/VOICES.md'));
  assert.match(c.notes,/只能使用自己或已取得明确合法授权的参考声音/);
  for(const p of c.products){
   assert.deepEqual(Object.keys(p.features),c.features.map(x=>x.key));assert(!logos[p.id]);assert(p.sources.length>=2);
