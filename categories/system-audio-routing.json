@@ -1,0 +1,616 @@
+{
+  "category_slug": "system-audio-routing",
+  "category_name_zh": "系统音频路由与虚拟声卡",
+  "collected_at": "2026-12-29",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "虚拟声卡、软件混音器、每应用音量控制器与音频服务器不是同一种产品。将声音传给录音程序不等于自身录音；多输出可能需要时钟同步，并不能保证零延迟或无损。只路由有权处理的音频，系统音频和麦克风权限按需开启；保留录音程序和设备的原始权限。未安装驱动或实测延迟、音质、稳定性。",
+  "features": [
+    {
+      "key": "virtual_input",
+      "label": "虚拟录音输入"
+    },
+    {
+      "key": "virtual_output",
+      "label": "虚拟播放输出"
+    },
+    {
+      "key": "app_route",
+      "label": "按应用选择路由"
+    },
+    {
+      "key": "mix",
+      "label": "多源混音与通道"
+    },
+    {
+      "key": "monitor",
+      "label": "监听及多输出"
+    },
+    {
+      "key": "effects",
+      "label": "增益与音频效果"
+    },
+    {
+      "key": "record",
+      "label": "独立录音到文件"
+    },
+    {
+      "key": "graph",
+      "label": "可视化路由或控制"
+    },
+    {
+      "key": "local",
+      "label": "本地音频处理"
+    }
+  ],
+  "products": [
+    {
+      "id": "blackhole-audio",
+      "name": "BlackHole",
+      "official_url": "https://existential.audio/blackhole/",
+      "github_url": "https://github.com/ExistentialAudio/BlackHole",
+      "license": "GPL-3.0 源码，品牌另受限制",
+      "open_source": true,
+      "platforms": [
+        "macOS"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "macOS 开源虚拟音频回环驱动，将其他应用输出送给音频输入。",
+      "price_summary": "驱动免费；捐赠可选，非 GPLv3 项目集成需另行许可。",
+      "free_tier_limits": "官方提供 2/16/64 通道包，源码可构建更多通道版本，适用 macOS 10.10+、Intel/Apple Silicon。是虚拟驱动而非应用级混音软件；需由音频设置或外部录音程序选择设备。源码 GPLv3，官方明确非 GPLv3 项目集成需许可，Logo 不随 GPL 授权。安装或卸载系统驱动影响系统音频；多设备监听依赖系统设备配置与时钟。",
+      "prices": [
+        {
+          "plan": "Driver",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        },
+        {
+          "plan": "Non-GPLv3 integration",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "按项目许可另行咨询。"
+        }
+      ],
+      "features": {
+        "virtual_input": {
+          "value": "yes",
+          "note": "虚拟回环输入。"
+        },
+        "virtual_output": {
+          "value": "yes",
+          "note": "虚拟回环输出。"
+        },
+        "app_route": {
+          "value": "partial",
+          "note": "应用须能选择设备或使用系统音频设置。"
+        },
+        "mix": {
+          "value": "partial",
+          "note": "内置多通道传递，混音由外部工具完成。"
+        },
+        "monitor": {
+          "value": "partial",
+          "note": "可与系统 Multi-Output Device 配合。"
+        },
+        "effects": {
+          "value": "no",
+          "note": "不是音频效果处理器。"
+        },
+        "record": {
+          "value": "no",
+          "note": "独立产品不内置录音文件功能。"
+        },
+        "graph": {
+          "value": "no",
+          "note": "驱动无独立路由 GUI。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "音频处理在本机；第三方输出或应用另计。"
+        }
+      },
+      "sources": [
+        "https://existential.audio/blackhole/",
+        "https://github.com/ExistentialAudio/BlackHole",
+        "https://github.com/ExistentialAudio/BlackHole/blob/master/LICENSE",
+        "https://github.com/ExistentialAudio/BlackHole/releases/tag/v0.7.1",
+        "https://api.github.com/repos/ExistentialAudio/BlackHole"
+      ],
+      "github_stars": 20239,
+      "latest_release": "0.7.1",
+      "latest_release_date": "2026-07-04 01:58",
+      "maintenance_status": "活跃",
+      "verified_at": "2026-12-29",
+      "latest_release_date_note": "GitHub 发布日期已转换为北京时间。"
+    },
+    {
+      "id": "rogue-amoeba-loopback",
+      "name": "Loopback",
+      "official_url": "https://rogueamoeba.com/loopback/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "macOS"
+      ],
+      "pricing_model": "付费",
+      "summary": "用可视化连线把应用与硬件音源组合为系统级虚拟音频设备。",
+      "price_summary": "US$99 一次性单用户许可证，税费可能另计；完整试用每个活跃设备 20 分钟后加噪声。",
+      "free_tier_limits": "2.5.2 官方要求 macOS 14.5 至 27。单用户可在个人拥有的多台 Mac 使用；多人共用环境可按设备许可，非永久免费试用。支持最多 64 通道、应用和硬件音源、监控输出与虚拟布线。ARK 插件需相应系统音频/麦克风权限；输出交给录音程序，不自动创建录音文件。",
+      "prices": [
+        {
+          "plan": "Trial",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "20 分钟后活跃虚拟设备加噪声。"
+        },
+        {
+          "plan": "Single user",
+          "price": "99",
+          "currency": "USD",
+          "period": "one-time"
+        }
+      ],
+      "features": {
+        "virtual_input": {
+          "value": "yes",
+          "note": "虚拟设备可被录音软件选为输入。"
+        },
+        "virtual_output": {
+          "value": "yes",
+          "note": "支持虚拟设备 Pass-Thru 音源。"
+        },
+        "app_route": {
+          "value": "yes",
+          "note": "可选多个应用音源。"
+        },
+        "mix": {
+          "value": "yes",
+          "note": "自定义布线，最多 64 通道。"
+        },
+        "monitor": {
+          "value": "yes",
+          "note": "可配置监听设备。"
+        },
+        "effects": {
+          "value": "partial",
+          "note": "音源和监听可调音量；不是完整效果机架。"
+        },
+        "record": {
+          "value": "no",
+          "note": "独立产品不内置录音文件功能。"
+        },
+        "graph": {
+          "value": "yes",
+          "note": "可视化虚拟连线。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "音频处理在本机；第三方输出或应用另计。"
+        }
+      },
+      "sources": [
+        "https://rogueamoeba.com/loopback/",
+        "https://rogueamoeba.com/loopback/buy.php",
+        "https://rogueamoeba.com/support/manuals/loopback/?print=true",
+        "https://rogueamoeba.com/support/knowledgebase/?product=Loopback&showArticle=Misc-AboutAppTrials",
+        "https://www.rogueamoeba.com/company/presskit/#loopback"
+      ],
+      "github_stars": null,
+      "latest_release": "2.5.2",
+      "latest_release_date": "2026-12-15",
+      "maintenance_status": "活跃",
+      "verified_at": "2026-12-29",
+      "latest_release_date_note": "官方产品页或发布日志日级日期。"
+    },
+    {
+      "id": "rogue-amoeba-soundsource",
+      "name": "SoundSource",
+      "official_url": "https://rogueamoeba.com/soundsource/",
+      "github_url": null,
+      "license": "专有软件",
+      "open_source": false,
+      "platforms": [
+        "macOS"
+      ],
+      "pricing_model": "付费",
+      "summary": "菜单栏音频控制、逐应用音量和输出选择、音频效果及多输出组。",
+      "price_summary": "US$49 一次性单用户许可，税费可能另计；试用每次启动 20 分钟后处理音频降质。",
+      "free_tier_limits": "6.3.1 官方要求 macOS 15 至 27；单用户可用于本人多台 Mac，共享环境可按设备许可。支持逐应用音量、独立设备路由、效果及 Output Groups（系统可见虚拟输出），不是独立多源虚拟录音输入。ARK 需要适用的系统音频权限；录音仍须外部工具。",
+      "prices": [
+        {
+          "plan": "Trial",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每次启动 20 分钟后音频降质。"
+        },
+        {
+          "plan": "Single user",
+          "price": "49",
+          "currency": "USD",
+          "period": "one-time"
+        },
+        {
+          "plan": "Eligible v4/v5 upgrade",
+          "price": "25",
+          "currency": "USD",
+          "period": "one-time"
+        }
+      ],
+      "features": {
+        "virtual_input": {
+          "value": "no",
+          "note": "不负责创建混合后的虚拟录音输入。"
+        },
+        "virtual_output": {
+          "value": "yes",
+          "note": "输出组可显示为系统虚拟输出。"
+        },
+        "app_route": {
+          "value": "yes",
+          "note": "逐应用输出设备与音量。"
+        },
+        "mix": {
+          "value": "partial",
+          "note": "应用音量及多个输出组控制，不是多源输入混音器。"
+        },
+        "monitor": {
+          "value": "yes",
+          "note": "可用多个输出设备及 AirPlay；网络输出另计。"
+        },
+        "effects": {
+          "value": "yes",
+          "note": "内置 EQ、Magic Boost 与 Audio Unit 插件。"
+        },
+        "record": {
+          "value": "no",
+          "note": "独立产品不内置录音文件功能。"
+        },
+        "graph": {
+          "value": "yes",
+          "note": "菜单栏及设备控制窗口。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "音频处理在本机；第三方输出或应用另计。"
+        }
+      },
+      "sources": [
+        "https://rogueamoeba.com/soundsource/",
+        "https://rogueamoeba.com/soundsource/buy.php",
+        "https://rogueamoeba.com/support/manuals/soundsource/?print=true",
+        "https://rogueamoeba.com/support/manuals/soundsource/?page=purchasing",
+        "https://www.rogueamoeba.com/support/manuals/soundsource/?page=output-groups",
+        "https://www.rogueamoeba.com/company/presskit/#soundsource"
+      ],
+      "github_stars": null,
+      "latest_release": "6.3.1",
+      "latest_release_date": "2026-12-14",
+      "maintenance_status": "活跃",
+      "verified_at": "2026-12-29",
+      "latest_release_date_note": "官方产品页或发布日志日级日期。"
+    },
+    {
+      "id": "vb-cable",
+      "name": "VB-CABLE",
+      "official_url": "https://vb-audio.com/Cable/",
+      "github_url": null,
+      "license": "专有 Donationware",
+      "open_source": false,
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "虚拟线缆驱动，适合把一个应用或系统输出交给另一个程序录音。",
+      "price_summary": "基础单线缆可免费使用，鼓励按使用情况捐赠；A+B/C+D 扩展需商城付费取得下载。",
+      "free_tier_limits": "基础 VB-CABLE 为 Donationware；官方建议有用或专业使用时支付许可证。扩展 A+B/C+D 为捐赠后下载，不能称为免费。Windows Pack46（2026-11）含 Arm64/x86/x64，macOS Pack108（2021-05）提供 Intel 和 Apple Silicon；最新 macOS 实测未核。驱动仅传递输入到输出、无独立混音或音频文件录制。安装涉及系统驱动和权限。",
+      "prices": [
+        {
+          "plan": "Basic",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自愿选择捐赠金额；专业使用按官方期望付费。"
+        },
+        {
+          "plan": "A+B / C+D",
+          "price": "付费",
+          "currency": null,
+          "period": null,
+          "note": "平台指定下载许可证，价格可选。"
+        }
+      ],
+      "features": {
+        "virtual_input": {
+          "value": "yes",
+          "note": "虚拟录音设备。"
+        },
+        "virtual_output": {
+          "value": "yes",
+          "note": "虚拟播放设备。"
+        },
+        "app_route": {
+          "value": "partial",
+          "note": "依应用选择播放设备。"
+        },
+        "mix": {
+          "value": "no",
+          "note": "线缆驱动不提供独立混音。"
+        },
+        "monitor": {
+          "value": "partial",
+          "note": "监听需要其他音频工具或系统功能。"
+        },
+        "effects": {
+          "value": "no",
+          "note": "基础驱动无独立效果器。"
+        },
+        "record": {
+          "value": "no",
+          "note": "独立产品不内置录音文件功能。"
+        },
+        "graph": {
+          "value": "partial",
+          "note": "有设备控制面板，非路由图。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "音频处理在本机；第三方输出或应用另计。"
+        }
+      },
+      "sources": [
+        "https://vb-audio.com/Cable/",
+        "https://vb-audio.com/Services/licensing.htm",
+        "https://shop.vb-audio.com/en/win-apps/11-vb-cable.html",
+        "https://shop.vb-audio.com/en/mac-apps/30-vb-cable-ab-mac.html"
+      ],
+      "github_stars": null,
+      "latest_release": "Windows Pack46 / Mac Pack108",
+      "latest_release_date": null,
+      "maintenance_status": "活跃",
+      "verified_at": "2026-12-29",
+      "latest_release_date_note": "官网仅公布各平台包的年月。"
+    },
+    {
+      "id": "voicemeeter",
+      "name": "Voicemeeter",
+      "official_url": "https://vb-audio.com/Voicemeeter/",
+      "github_url": null,
+      "license": "专有 Donationware；Potato 激活单独",
+      "open_source": false,
+      "platforms": [
+        "Windows"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "Windows 虚拟混音器，将麦克风和应用声混合送往虚拟及物理输出。",
+      "price_summary": "标准版和 Banana 免费使用、建议捐赠；Potato 需要购买激活码，价格可选。",
+      "free_tier_limits": "标准版 1.1.3.4（2026-12）支持 XP 至 Win11、32/64 位及 Arm64，30 天后提示捐赠或继续评估；专业用途官方期望付费。Banana 属普通 Donationware；Potato 为激活码 Donationware，不能称为永久免费。标准版 3 输入/3 输出、2 总线与效果；高级版通道、效果、文件录制能力不同。官方说明标准版不需联网、不收集用户数据；驱动安装涉及管理员权限和重启。",
+      "prices": [
+        {
+          "plan": "Standard / Banana",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "普通 Donationware，专业使用期望付费。"
+        },
+        {
+          "plan": "Potato",
+          "price": "付费",
+          "currency": null,
+          "period": null,
+          "note": "激活码价格可选。"
+        }
+      ],
+      "features": {
+        "virtual_input": {
+          "value": "yes",
+          "note": "虚拟音频输入。"
+        },
+        "virtual_output": {
+          "value": "yes",
+          "note": "虚拟音频输出。"
+        },
+        "app_route": {
+          "value": "partial",
+          "note": "应用可选虚拟设备，混音器管理输入。"
+        },
+        "mix": {
+          "value": "yes",
+          "note": "标准版含 3 输入/3 输出与 2 总线。"
+        },
+        "monitor": {
+          "value": "yes",
+          "note": "可送往物理与虚拟输出。"
+        },
+        "effects": {
+          "value": "yes",
+          "note": "标准版含 DSP；高级版效果更多。"
+        },
+        "record": {
+          "value": "partial",
+          "note": "Banana 含文件播放/录音；标准版用外部录音程序。"
+        },
+        "graph": {
+          "value": "yes",
+          "note": "可视化混音台。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "音频处理在本机；第三方输出或应用另计。"
+        }
+      },
+      "sources": [
+        "https://vb-audio.com/Voicemeeter/",
+        "https://vb-audio.com/Services/licensing.htm",
+        "https://shop.vb-audio.com/en/win-apps/9-voicemeeter.html",
+        "https://shop.vb-audio.com/en/win-apps/10-voicemeeter-banana.html",
+        "https://shop.vb-audio.com/en/win-apps/21-voicemeeter8.html"
+      ],
+      "github_stars": null,
+      "latest_release": "1.1.3.4",
+      "latest_release_date": null,
+      "maintenance_status": "活跃",
+      "verified_at": "2026-12-29",
+      "latest_release_date_note": "官方页面仅标 2026 年 12 月。"
+    },
+    {
+      "id": "pipewire",
+      "name": "PipeWire",
+      "official_url": "https://pipewire.org/",
+      "github_url": "https://github.com/PipeWire/pipewire",
+      "license": "MIT 为主，部分 LGPL/GPL-2.0 模块",
+      "open_source": true,
+      "platforms": [
+        "Linux"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "Linux 音视频图处理框架与服务，可结合会话管理器统一设备与应用流。",
+      "price_summary": "开源免费，使用发行版软件包；图形工具和会话管理器独立。",
+      "free_tier_limits": "主要源码 MIT，ALSA 插件有 LGPL 代码，libjackserver 受 GPL2。支持节点、端口、连接、虚拟源/汇及 PulseAudio/JACK 兼容层；实际路由和访问策略由会话管理器（如 WirePlumber）及桌面/portal 决定，不等于自带完整图形混音或隔离。官方文档 1.6.12、Arch 软件包 2026-11-26 构建；上游 GitLab release 访问受限，正式发布时间未核。GitHub 为官方镜像，星标仅镜像。",
+      "prices": [
+        {
+          "plan": "Open source",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "virtual_input": {
+          "value": "yes",
+          "note": "支持虚拟 source。"
+        },
+        "virtual_output": {
+          "value": "yes",
+          "note": "支持虚拟 sink。"
+        },
+        "app_route": {
+          "value": "yes",
+          "note": "基于应用流、节点和连接路由。"
+        },
+        "mix": {
+          "value": "yes",
+          "note": "图和模块可组合或重映射通道。"
+        },
+        "monitor": {
+          "value": "yes",
+          "note": "可连接并管理多个设备与监控流。"
+        },
+        "effects": {
+          "value": "yes",
+          "note": "可用过滤模块及音量控制。"
+        },
+        "record": {
+          "value": "partial",
+          "note": "随包 CLI 可记录授权音频流，非独立录音工作站。"
+        },
+        "graph": {
+          "value": "partial",
+          "note": "有 CLI/图接口；图形界面为其它工具。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "音频处理在本机；第三方输出或应用另计。"
+        }
+      },
+      "sources": [
+        "https://pipewire.org/",
+        "https://docs.pipewire.org/",
+        "https://docs.pipewire.org/page_session_manager.html",
+        "https://docs.pipewire.org/devel/page_module_loopback.html",
+        "https://docs.pipewire.org/page_pulseaudio.html",
+        "https://github.com/PipeWire/pipewire/blob/master/LICENSE",
+        "https://github.com/PipeWire/pipewire",
+        "https://archlinux.org/packages/extra/x86_64/pipewire/",
+        "https://docs.pipewire.org/page_man_pw-cat_1.html"
+      ],
+      "github_stars": 2192,
+      "latest_release": "1.6.12",
+      "latest_release_date": null,
+      "maintenance_status": "活跃",
+      "verified_at": "2026-12-29",
+      "latest_release_date_note": "官方文档版本；上游正式发布日期未核。"
+    },
+    {
+      "id": "jack2",
+      "name": "JACK2",
+      "official_url": "https://jackaudio.org/",
+      "github_url": "https://github.com/jackaudio/jack2",
+      "license": "GPL-2.0 服务端；JACK 客户端库 LGPL",
+      "open_source": true,
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "面向实时音频工作流的低延迟音频服务器，在支持 JACK 的客户端和硬件之间连接端口。",
+      "price_summary": "开源免费；图形连接控制与录音客户端分别使用。",
+      "free_tier_limits": "JACK2 是 JACK 服务端的独立实现，不等于系统全局虚拟声卡。支持 Linux、macOS 和 Windows，官方 1.9.22（2023-02）提供 Mac Intel/Universal 与 Windows 安装包，当前系统签名及兼容性未实测；官方仓库仍有提交但正式发行较旧。JACK 客户端库 LGPL，服务器 GPL2；其他录音和 GUI 软件分别授权。延迟受硬件、缓冲和实时调度影响。",
+      "prices": [
+        {
+          "plan": "Open source",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "virtual_input": {
+          "value": "partial",
+          "note": "JACK 客户端端口可接收，非任意应用系统输入。"
+        },
+        "virtual_output": {
+          "value": "partial",
+          "note": "JACK 输出端口，依客户端/驱动。"
+        },
+        "app_route": {
+          "value": "partial",
+          "note": "对支持 JACK 的客户端连接端口。"
+        },
+        "mix": {
+          "value": "partial",
+          "note": "端口图与多通道连接，独立效果混音由客户端。"
+        },
+        "monitor": {
+          "value": "yes",
+          "note": "连接硬件与多个监听客户端。"
+        },
+        "effects": {
+          "value": "partial",
+          "note": "使用兼容客户端处理。"
+        },
+        "record": {
+          "value": "no",
+          "note": "独立产品不内置录音文件功能。"
+        },
+        "graph": {
+          "value": "partial",
+          "note": "QjackCtl 等客户端提供图形控制。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "音频处理在本机；第三方输出或应用另计。"
+        }
+      },
+      "sources": [
+        "https://jackaudio.org/api/",
+        "https://jackaudio.org/api/index.html",
+        "https://jackaudio.org/downloads/",
+        "https://jackaudio.org/news/2023/02/03/jack2-v1922-release.html",
+        "https://github.com/jackaudio/jack2",
+        "https://github.com/jackaudio/jack2-releases"
+      ],
+      "github_stars": 2462,
+      "latest_release": "1.9.22",
+      "latest_release_date": "2023-02-02 19:10",
+      "maintenance_status": "活跃",
+      "verified_at": "2026-12-29",
+      "latest_release_date_note": "GitHub 发布日期已转换为北京时间。"
+    }
+  ]
+}

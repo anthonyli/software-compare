@@ -899,3 +899,8 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 ## 2026-12-29 MainType 官方应用标志（#1886）
 
 - [maintype](https://www.high-logic.com/images/global/presskit/maintype-icon-windows-512.png)：High-Logic [官方 Press Kit](https://www.high-logic.com/company/press-kit)（2026-12-18 更新）明确允许编辑报道、评论、教程和产品列表使用资源。MainType Windows 独立产品图标，非公司 Logo 或宣传图，512 × 512 PNG 38100 字节，直接原图，不裁切、不变色、不转换；白底等比展示，图形与公司 Logo 的尺寸规则区分，不暗示关系或背书。原稿及展示 SHA-256 `640d90e9689759356b3152249409b7629a736ff5305be54004733cca5b62e691`。Typeface Press Kit 有评论使用图标但 Dropbox 无法核实精确文件；其余产品精确资产许可未核实，保留默认站标。
+
+## 2026-12-29 系统音频路由批次
+
+- [rogue-amoeba-loopback](https://www.rogueamoeba.com/company/presskit/#loopback)（Rogue Amoeba published press artwork）：官方独立产品 Icon PNG，仅作产品辨识。
+- [rogue-amoeba-soundsource](https://www.rogueamoeba.com/company/presskit/#soundsource)（Rogue Amoeba published press artwork）：官方独立产品 Icon PNG，仅作产品辨识。
