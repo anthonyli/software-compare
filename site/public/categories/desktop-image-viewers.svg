@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Original illustration for Compare / 软件对比. No third-party marks. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="wash-desktop-image-viewers" x1="0" y1="0" x2="480" y2="260" gradientUnits="userSpaceOnUse"><stop stop-color="#E8EEF5" stop-opacity="0"/><stop offset="1" stop-color="#CAD9E6" stop-opacity=".6"/></linearGradient>
+    <pattern id="dots-desktop-image-viewers" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="translate(18 16)"><circle cx="1.2" cy="1.2" r="1.05" fill="#111111" opacity=".35"/></pattern>
+    <filter id="soft-desktop-image-viewers" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#111111" flood-opacity=".12"/></filter>
+  </defs>
+  <rect width="480" height="260" fill="#E8EEF5"/><rect width="480" height="260" fill="url(#wash-desktop-image-viewers)"/><ellipse cx="40" cy="40" rx="80" ry="50" fill="#FFF" opacity=".4"/><ellipse cx="440" cy="210" rx="80" ry="50" fill="#FFF" opacity=".35"/><rect width="480" height="260" fill="url(#dots-desktop-image-viewers)" opacity=".45"/>
+  <g filter="url(#soft-desktop-image-viewers)" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="91" y="37" width="258" height="186" rx="14" fill="#FFF"/><path d="M91 59h258"/><circle cx="106" cy="48" r="2.8" fill="#111" stroke="none"/><circle cx="116" cy="48" r="2.8" fill="#111" stroke="none"/><circle cx="126" cy="48" r="2.8" fill="#111" stroke="none"/>
+    <rect x="109" y="73" width="222" height="106" rx="8" fill="#E8EEF5" stroke-width="3"/><circle cx="272" cy="98" r="13" fill="#FFF"/><path d="m113 161 57-56 44 39 31-30 83 47v15H113z" fill="#C8D9E8" stroke="none"/><path d="m113 161 57-56 44 39 31-30 83 47" stroke-width="3"/>
+    <g stroke-width="2.5"><rect x="113" y="190" width="55" height="23" rx="4" fill="#D6E3EE"/><path d="m117 207 14-12 13 8 8-5 12 9"/><rect x="179" y="190" width="55" height="23" rx="4" fill="#FFF"/><path d="m184 207 18-11 13 8 13-7"/><rect x="245" y="190" width="55" height="23" rx="4" fill="#D6E3EE"/><path d="m250 207 12-11 12 9 10-8 11 10"/></g>
+    <circle cx="350" cy="143" r="39" fill="#FFF"/><circle cx="350" cy="143" r="28" fill="#E8EEF5" stroke-width="3"/><path d="m337 151 12-15 11 10 7-8" stroke-width="3"/><path d="m379 174 31 31" stroke-width="17"/><path d="m379 174 31 31" stroke="#FFF" stroke-width="8"/>
+  </g>
+</svg>

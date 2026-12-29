@@ -18,7 +18,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   { id: "network", name: "网络工具", slugs: ["proxy-clients", "browsers", "network-packet-analyzers", "network-speed-testing", "public-dns-resolvers", "self-hosted-dns", "http-debugging", "telegram-desktop-clients", "home-automation-platforms"] },
   { id: "lifestyle", name: "运动与户外", slugs: ["fitness-training", "habit-tracking-tools", "cycling-tools", "outdoor-navigation"] },
   { id: "ai", name: "AI 工具", slugs: ["ai-assistants", "ai-coding", "ai-agent-workbenches", "ai-image-workflows", "ai-memory", "personal-ai-assistants", "rag-document-parsers", "realtime-voice-agents", "agent-development-frameworks", "llm-evaluation-tools", "ai-agent-observability", "ai-api-gateways", "visual-agent-builders"] },
-  { id: "creative", name: "设计与摄影", slugs: ["image-editors", "pixel-art-editors", "vector-graphics", "cad", "desktop-gis", "texture-materials", "photo-management", "desktop-publishing", "font-management-tools", "animation-3d", "3d-print-slicers", "animation-2d", "programmatic-video", "compositing", "gltf-asset-tools"] },
+  { id: "creative", name: "设计与摄影", slugs: ["image-editors", "pixel-art-editors", "vector-graphics", "cad", "desktop-gis", "texture-materials", "photo-management", "desktop-image-viewers", "desktop-publishing", "font-management-tools", "animation-3d", "3d-print-slicers", "animation-2d", "programmatic-video", "compositing", "gltf-asset-tools"] },
   {
     id: "office",
     name: "办公效率",
@@ -263,7 +263,7 @@ export const categoryMonograms: Record<string, string> = {
   "database-clients": "库",
   "api-clients": "接",
 
-  "ai-assistants": "智", "image-editors": "绘", "vector-graphics": "矢", "photo-management": "摄", "desktop-publishing": "版", "font-management-tools": "字",
+  "ai-assistants": "智", "image-editors": "绘", "vector-graphics": "矢", "photo-management": "摄", "desktop-image-viewers": "览", "desktop-publishing": "版", "font-management-tools": "字",
   "note-taking": "记",
   "screenshot-tools": "截",
   "pdf-tools": "档",
@@ -494,7 +494,7 @@ export const categoryTints: Record<string, string> = {
   "database-clients": "#E8F1FF",
   "api-clients": "#E8F1FF",
 
-  "ai-assistants": "#E7EEFF", "image-editors": "#FFE4EA", "vector-graphics": "#F1E9FF", "photo-management": "#FFF0D6", "desktop-publishing": "#E8F1FF", "font-management-tools": "#EEE9F5",
+  "ai-assistants": "#E7EEFF", "image-editors": "#FFE4EA", "vector-graphics": "#F1E9FF", "photo-management": "#FFF0D6", "desktop-image-viewers": "#E8EEF5", "desktop-publishing": "#E8F1FF", "font-management-tools": "#EEE9F5",
   "note-taking": "#E8F1FF",
   "screenshot-tools": "#E8F8F0",
   "pdf-tools": "#FFF3C9",
