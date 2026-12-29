@@ -1,0 +1,510 @@
+{
+  "category_slug": "mobile-app-demo-recording",
+  "category_name_zh": "手机应用录屏与演示制作",
+  "collected_at": "2026-12-29",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较面向应用开发者和创作者的手机录屏、设备外框和演示制作。真机录屏不同于导入截图或视频，也不等于电脑控制手机；3D 外框与透明输出的支持取决于设备、格式及版本。只录制自有或获授权设备与内容，不绕过系统授权或录屏限制；发布前检查通知、个人信息和商店素材规范。不要把本地录制等同完全离线或把试用等同免费商用。",
+  "features": [
+    {
+      "key": "ios",
+      "label": "iPhone/iPad 真机录屏"
+    },
+    {
+      "key": "android",
+      "label": "Android 真机录屏"
+    },
+    {
+      "key": "usb",
+      "label": "USB 有线连接"
+    },
+    {
+      "key": "wireless",
+      "label": "本地无线录屏"
+    },
+    {
+      "key": "device_audio",
+      "label": "设备声音"
+    },
+    {
+      "key": "camera_voice",
+      "label": "摄像头与麦克风"
+    },
+    {
+      "key": "frame",
+      "label": "设备外框与背景"
+    },
+    {
+      "key": "editing",
+      "label": "内置剪辑及动效"
+    },
+    {
+      "key": "alpha",
+      "label": "透明视频导出"
+    },
+    {
+      "key": "store",
+      "label": "商店素材尺寸预设"
+    }
+  ],
+  "products": [
+    {
+      "id": "frameos-demo",
+      "name": "FrameOS",
+      "official_url": "https://www.tryframeos.com/",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "license": "商业专有软件",
+      "open_source": false,
+      "pricing_model": "买断",
+      "summary": "Mac 上通过手机真机或模拟器录制应用演示，结合人像、配音、设备框与剪辑。",
+      "price_summary": "官网个人授权 US$29 买断，最多 3 台自有 Mac；无免费试用，30 天退款政策不等于免费试用。",
+      "free_tier_limits": "macOS 14+。官网版支持 iPhone/iPad 无线录制与 iOS Simulator，Mac App Store 版不含 Apple 无线录制；Android 无线调试和设备声音要求 Android 11+，USB 需授权。录制、剪辑和渲染在本机；购买激活、统计和可选语音模型需联网，最后一次成功许可检查后离线最多 3 天。保护内容可能无法录制。",
+      "prices": [
+        {
+          "plan": "Personal",
+          "price": "29",
+          "currency": "USD",
+          "period": "one-time",
+          "note": "个人授权最多 3 台自有 Mac，含自动更新与支持。"
+        }
+      ],
+      "features": {
+        "ios": {
+          "value": "yes",
+          "note": "通过 USB 或官网版本地无线录制 iPhone/iPad；官网版支持模拟器。"
+        },
+        "android": {
+          "value": "yes",
+          "note": "真机 Android 支持授权 USB 与无线调试。"
+        },
+        "usb": {
+          "value": "yes",
+          "note": "需数据线及配对/调试授权。"
+        },
+        "wireless": {
+          "value": "partial",
+          "note": "同一 Wi-Fi；Apple 无线仅官网版，Android 11+ 无线调试。"
+        },
+        "device_audio": {
+          "value": "yes",
+          "note": "设备声音视来源，Android 11+；模拟器设备声音不录。"
+        },
+        "camera_voice": {
+          "value": "yes",
+          "note": "摄像头、麦克风和手机画面可共同录制。"
+        },
+        "frame": {
+          "value": "yes",
+          "note": "标准外框及支持型号的 3D 手机、布局、背景。"
+        },
+        "editing": {
+          "value": "yes",
+          "note": "裁剪、缩放、布局切换和支持机型模板；英文字幕 macOS 26+。"
+        },
+        "alpha": {
+          "value": "yes",
+          "note": "HEVC alpha 透明 MOV，网页需兼容格式。"
+        },
+        "store": {
+          "value": "yes",
+          "note": "App Store 尺寸预设及截图，需另核平台审核规范。"
+        }
+      },
+      "github_stars": null,
+      "latest_release": "1.26",
+      "latest_release_date": null,
+      "maintenance_status": "未评估",
+      "sources": [
+        "https://www.tryframeos.com/",
+        "https://www.tryframeos.com/faq",
+        "https://www.tryframeos.com/changelog",
+        "https://www.tryframeos.com/press-kit",
+        "https://www.tryframeos.com/features/iphone-recording",
+        "https://tryframeos.com/terms-of-use"
+      ]
+    },
+    {
+      "id": "bezel-phone-mirror",
+      "name": "Bezel",
+      "official_url": "https://nonstrict.eu/bezel/",
+      "github_url": null,
+      "platforms": [
+        "macOS",
+        "iOS",
+        "iPadOS",
+        "visionOS"
+      ],
+      "license": "商业专有软件",
+      "open_source": false,
+      "pricing_model": "免费增值",
+      "summary": "围绕 Apple 手机和平板的投屏录制、设备外框和演示素材编辑；Mac 负责主要真机捕获。",
+      "price_summary": "免费版有水印和投屏时限；个人 Pro 官网 US$9/月、29/年或 99 买断，商业 US$35/席位/年。",
+      "free_tier_limits": "Mac 版 macOS 14+；iPhone/iPad 端 iOS 18+ 提供编辑与投屏发送。个人版单用户最多 3 台自己的设备；官网 Pro 解除水印和投屏时限。Siri AI 需兼容 macOS/iOS 27 及硬件。官方隐私政策称镜像内容不会由 Bezel 外传，记录和截图按用户要求存储，但会收集不关联个人的基础使用统计。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "水印及每次投屏时间限制，具体时长未核实。"
+        },
+        {
+          "plan": "Monthly",
+          "price": "9",
+          "currency": "USD",
+          "period": "month",
+          "note": "个人 Pro 月付。"
+        },
+        {
+          "plan": "Yearly",
+          "price": "29",
+          "currency": "USD",
+          "period": "year",
+          "note": "个人 Pro 年付总额。"
+        },
+        {
+          "plan": "Lifetime",
+          "price": "99",
+          "currency": "USD",
+          "period": "one-time",
+          "note": "应用存续期间 Pro 功能与更新。"
+        },
+        {
+          "plan": "Business",
+          "price": "35",
+          "currency": "USD",
+          "period": "year",
+          "note": "每席位年度价格。"
+        }
+      ],
+      "features": {
+        "ios": {
+          "value": "yes",
+          "note": "Mac 版支持 Apple 移动设备投屏及录制。"
+        },
+        "android": {
+          "value": "no",
+          "note": "官方面向 Apple 设备，不录 Android 真机。"
+        },
+        "usb": {
+          "value": "yes",
+          "note": "Apple 手机/平板等可有线镜像。"
+        },
+        "wireless": {
+          "value": "partial",
+          "note": "支持 AirPlay 无线镜像；无线录制和音频的当前完整范围未核实。"
+        },
+        "device_audio": {
+          "value": "partial",
+          "note": "官网列音频镜像；无线和特殊来源录音未核实。"
+        },
+        "camera_voice": {
+          "value": "unknown",
+          "note": "未核实在 Bezel 内直接合并摄像头旁白。"
+        },
+        "frame": {
+          "value": "yes",
+          "note": "像素级外框、设备颜色、背景及新折叠机姿态。"
+        },
+        "editing": {
+          "value": "yes",
+          "note": "支持裁剪录屏、外框编辑和折叠机短片，非通用专业剪辑器。"
+        },
+        "alpha": {
+          "value": "partial",
+          "note": "编辑器支持透明背景，具体透明视频编码未核实。"
+        },
+        "store": {
+          "value": "partial",
+          "note": "可做 App Store 截图素材，未核实完整自动校验。"
+        }
+      },
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未评估",
+      "sources": [
+        "https://nonstrict.eu/bezel/",
+        "https://nonstrict.eu/bezel/pricing/",
+        "https://nonstrict.eu/bezel/presskit/",
+        "https://nonstrict.eu/bezel/privacy/",
+        "https://nonstrict.eu/bezel/terms/",
+        "https://apps.apple.com/us/app/bezel-phone-mirror/id6476268685",
+        "https://impresskit.net/2f56d9ba-8430-406a-9093-7eb8a08f1319"
+      ]
+    },
+    {
+      "id": "device-demo",
+      "name": "Device Demo",
+      "official_url": "https://devicedemo.app/",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "license": "商业专有软件",
+      "open_source": false,
+      "pricing_model": "买断",
+      "summary": "将 Apple 真机录屏与准确设备外框、透明背景输出结合的原生 Mac 工具。",
+      "price_summary": "官网条款提供 7 天全功能试用和当前大版本买断，具体金额未核实；Setapp 渠道另按订阅。",
+      "free_tier_limits": "macOS 14+，Intel/Apple Silicon。试用 7 天无需账号，官网买断最多 2 台 Mac，未来大版本可能另收费；Setapp 仅在订阅活跃时可用。iPhone/iPad 可 USB 或本地无线，Vision Pro 支持无线。仅授权设备；不推定能录受保护内容或所有音频。",
+      "prices": [
+        {
+          "plan": "7-day trial",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "从首次启动起 7 天全功能试用。"
+        },
+        {
+          "plan": "Direct license",
+          "price": "未知",
+          "currency": null,
+          "period": "one-time",
+          "note": "当前 1.x 大版本长期可用；最多 2 台 Mac，金额未核实。"
+        }
+      ],
+      "features": {
+        "ios": {
+          "value": "yes",
+          "note": "支持 iPhone、iPad 与 Vision Pro 真机。"
+        },
+        "android": {
+          "value": "no",
+          "note": "官方设备清单未包括 Android。"
+        },
+        "usb": {
+          "value": "yes",
+          "note": "iPhone 和 iPad 支持 USB。"
+        },
+        "wireless": {
+          "value": "yes",
+          "note": "自有网络内无线连接兼容 Apple 设备。"
+        },
+        "device_audio": {
+          "value": "yes",
+          "note": "官网列设备音频捕获和同步。"
+        },
+        "camera_voice": {
+          "value": "unknown",
+          "note": "未核实独立摄像头或旁白合成。"
+        },
+        "frame": {
+          "value": "yes",
+          "note": "自动匹配外框，颜色、旋转和折叠姿态。"
+        },
+        "editing": {
+          "value": "partial",
+          "note": "录制和外框输出为主；未核实多轨剪辑。"
+        },
+        "alpha": {
+          "value": "yes",
+          "note": "ProRes 4444 透明视频及 PNG/WebP 透明截图。"
+        },
+        "store": {
+          "value": "unknown",
+          "note": "未核实独立商店尺寸预设。"
+        }
+      },
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "未评估",
+      "sources": [
+        "https://devicedemo.app/",
+        "https://devicedemo.app/terms.html",
+        "https://devicedemo.app/how-to-mirror-iphone-to-mac.html",
+        "https://setapp.com/apps/device-demo"
+      ]
+    },
+    {
+      "id": "rotato",
+      "name": "Rotato",
+      "official_url": "https://rotato.app/",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "license": "商业专有软件",
+      "open_source": false,
+      "pricing_model": "免费增值",
+      "summary": "面向产品演示的 3D 设备样机与动画工具，Mac 版也可将有线 iPhone 录屏作为屏幕内容。",
+      "price_summary": "官网价格页结构化数据：Mac Basic US$79、Standard 89、Premium 199 买断；免费导出带水印。网页端独立定价，不在此比较。",
+      "free_tier_limits": "macOS 11+；免费试用无需信用卡，导出带水印。Basic 含 6 个月更新，Standard/Premium 12 个月，之后保留已有版本与模型；Premium 才有 8K、Cinema 渲染及正式 MCP/CLI 套餐能力，自备 AI 订阅；试用开放部分自动化不等于所有计划均包含。导入 Android 画面不等于真机 Android 捕获。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费导出带水印。"
+        },
+        {
+          "plan": "Basic",
+          "price": "79",
+          "currency": "USD",
+          "period": "one-time",
+          "note": "手机模型，6 个月更新；官网价格页结构化数据。"
+        },
+        {
+          "plan": "Standard",
+          "price": "89",
+          "currency": "USD",
+          "period": "one-time",
+          "note": "多设备场景与模板，12 个月更新。"
+        },
+        {
+          "plan": "Premium",
+          "price": "199",
+          "currency": "USD",
+          "period": "one-time",
+          "note": "Cinema、8K、更多模板及 MCP/CLI，12 个月更新。"
+        }
+      ],
+      "features": {
+        "ios": {
+          "value": "partial",
+          "note": "官网指南验证有线 iPhone 捕获，iPad 真机未单独核实。"
+        },
+        "android": {
+          "value": "unknown",
+          "note": "可导入 Android 画面做模型，未核实真机 Android 录制。"
+        },
+        "usb": {
+          "value": "yes",
+          "note": "iPhone 通过数据线录入屏幕轨道。"
+        },
+        "wireless": {
+          "value": "unknown",
+          "note": "未核实无线真机录制。"
+        },
+        "device_audio": {
+          "value": "partial",
+          "note": "163 版之前已新增录屏声音，具体设备音源范围未核实。"
+        },
+        "camera_voice": {
+          "value": "unknown",
+          "note": "未核实同录摄像头和麦克风。"
+        },
+        "frame": {
+          "value": "yes",
+          "note": "3D 设备模型、反射、背景和相机控制。"
+        },
+        "editing": {
+          "value": "yes",
+          "note": "动画时间线、录屏片段时序、设备和相机运动。"
+        },
+        "alpha": {
+          "value": "yes",
+          "note": "付费 Mac 套餐支持 ProRes 4444 导出。"
+        },
+        "store": {
+          "value": "yes",
+          "note": "App Store 图片输出及社媒尺寸。"
+        }
+      },
+      "github_stars": null,
+      "latest_release": "163",
+      "latest_release_date": "2026-12-05",
+      "maintenance_status": "活跃",
+      "sources": [
+        "https://rotato.app/",
+        "https://rotato.app/pricing",
+        "https://rotato.app/help/record-iphone",
+        "https://rotato.app/blog/releases/2026-12-05-rotato-163",
+        "https://rotato.app/blog/releases/2026-10-17-pixel-tablet-homeview-and-sound-from-screen-recordings",
+        "https://rotato.app/developers"
+      ],
+      "latest_release_date_note": "官网仅列日期，未提供时区和具体时分。"
+    },
+    {
+      "id": "imazing",
+      "name": "iMazing",
+      "official_url": "https://imazing.com/",
+      "github_url": null,
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "license": "商业专有软件",
+      "open_source": false,
+      "pricing_model": "免费增值",
+      "summary": "移动设备管理工具，Mac 版具备 USB iPhone/iPad 原始视频录制；并非演示动画编辑器。",
+      "price_summary": "个人试用无时间限制，部分管理功能免费；完整功能按设备关联个人或商业订阅，当前金额和录屏专属免费额度未核实。",
+      "free_tier_limits": "Mac 正式下载版 3.7.3。录屏功能仅 macOS，iPhone/iPad 需要 USB 配对及 macOS 摄像头权限，输出 H.264 MOV + AAC；Windows 和 Android 数据管理支持不表示支持同样的录屏。个人试用的录屏额度未在官方试用表中列明，不据此标为完全免费。只连接授权设备并留意敏感数据。",
+      "prices": [
+        {
+          "plan": "Trial",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "个人试用无时间限制；录屏专属限制未知。"
+        },
+        {
+          "plan": "Personal / Business",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "按设备关联订阅；具体当前价格、期限按官网结账确认。"
+        }
+      ],
+      "features": {
+        "ios": {
+          "value": "yes",
+          "note": "Mac 专用录屏功能支持 USB 连接 iPhone/iPad。"
+        },
+        "android": {
+          "value": "unknown",
+          "note": "支持安卓设备管理，但未核实 Android 录屏。"
+        },
+        "usb": {
+          "value": "yes",
+          "note": "USB 配对、解锁和授权。"
+        },
+        "wireless": {
+          "value": "no",
+          "note": "官方录屏指南要求有线连接；无线设备管理不同。"
+        },
+        "device_audio": {
+          "value": "yes",
+          "note": "H.264 MOV 带 AAC 立体声。"
+        },
+        "camera_voice": {
+          "value": "unknown",
+          "note": "摄像头权限用于镜像；未核实摄像头/旁白合成。"
+        },
+        "frame": {
+          "value": "no",
+          "note": "提供原始设备录制文件，非设备外框模板工具。"
+        },
+        "editing": {
+          "value": "no",
+          "note": "官方录屏流程输出原始视频，不属于演示动画剪辑器。"
+        },
+        "alpha": {
+          "value": "no",
+          "note": "官方录屏输出 H.264 MOV，不是透明视频。"
+        },
+        "store": {
+          "value": "unknown",
+          "note": "未核实商店素材尺寸预设。"
+        }
+      },
+      "github_stars": null,
+      "latest_release": "3.7.3",
+      "latest_release_date": "2026-12-28",
+      "maintenance_status": "活跃",
+      "sources": [
+        "https://imazing.com/",
+        "https://imazing.com/download",
+        "https://imazing.com/guides/record-an-iphone-or-ipads-screen-from-your-mac",
+        "https://imazing.com/faq/imazing-trial",
+        "https://imazing.com/licensing-policy",
+        "https://imazing.com/store",
+        "https://imazing.com/faq/general-information"
+      ],
+      "latest_release_date_note": "官网仅列日期，未提供时区和具体时分。"
+    }
+  ]
+}
