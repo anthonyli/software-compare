@@ -1,0 +1,500 @@
+{
+  "category_slug": "desktop-input-automation",
+  "category_name_zh": "键盘改键与桌面宏自动化",
+  "collected_at": "2026-12-29",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较桌面输入自定义与本机效率自动化：键位层、应用快捷键、鼠标手势和多步骤宏不是同一种能力。仅配置自己拥有或获授权的设备，避免不可信脚本或宏，按实际功能最小化系统辅助权限、输入监控和驱动授权；不要记录他人的输入。云端插件、授权激活和可选第三方 API 可能联网，本地运行不等于完全离线。",
+  "features": [
+    {
+      "key": "remap",
+      "label": "键位映射"
+    },
+    {
+      "key": "layers",
+      "label": "键位层与短长按"
+    },
+    {
+      "key": "app",
+      "label": "应用级触发条件"
+    },
+    {
+      "key": "gestures",
+      "label": "鼠标或触控板手势"
+    },
+    {
+      "key": "macro",
+      "label": "多步骤宏"
+    },
+    {
+      "key": "script",
+      "label": "脚本或配置规则"
+    },
+    {
+      "key": "gui",
+      "label": "图形化编辑"
+    },
+    {
+      "key": "local",
+      "label": "本地自动化"
+    }
+  ],
+  "products": [
+    {
+      "id": "karabiner-elements",
+      "name": "Karabiner-Elements",
+      "official_url": "https://karabiner-elements.pqrs.org/",
+      "github_url": "https://github.com/pqrs-org/Karabiner-Elements",
+      "platforms": [
+        "macOS"
+      ],
+      "license": "Unlicense",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "Mac 上的开源键盘自定义工具，支持按设备和上下文配置改键。",
+      "price_summary": "免费使用，捐赠可选，无额外功能订阅。",
+      "free_tier_limits": "v17.0.0 支持 macOS 13–15、26–27，Intel 与 Apple Silicon；旧系统需选兼容旧版本。简单映射可以直接用 GUI，自定义复杂规则用配置编辑器或规则文件；某些键受硬件及系统限制。需用户授权后台服务、辅助功能、输入监控及虚拟输入驱动；新版修复了旧版的本地权限边界问题。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源软件无功能订阅付费墙。"
+        }
+      ],
+      "features": {
+        "remap": {
+          "value": "yes",
+          "note": "支持普通键与组合键映射。"
+        },
+        "layers": {
+          "value": "yes",
+          "note": "复杂规则支持短按、长按与条件层。"
+        },
+        "app": {
+          "value": "yes",
+          "note": "可按前台应用及设备配置条件。"
+        },
+        "gestures": {
+          "value": "partial",
+          "note": "支持鼠标键及部分设备按钮，非完整触控板手势编辑器。"
+        },
+        "macro": {
+          "value": "partial",
+          "note": "可配置多动作规则，不是通用宏编辑器。"
+        },
+        "script": {
+          "value": "yes",
+          "note": "复杂规则支持配置文件。"
+        },
+        "gui": {
+          "value": "yes",
+          "note": "简单改键和规则管理有图形界面。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "本地输入改键不需厂商账号。"
+        }
+      },
+      "github_stars": 23310,
+      "latest_release": "v17.0.0",
+      "latest_release_date": "2026-11-27 07:02",
+      "latest_release_date_note": "GitHub 发布页时间 2026-11-26T23:02:09Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "sources": [
+        "https://karabiner-elements.pqrs.org/",
+        "https://github.com/pqrs-org/Karabiner-Elements",
+        "https://karabiner-elements.pqrs.org/docs/pricing/",
+        "https://karabiner-elements.pqrs.org/docs/getting-started/features/",
+        "https://karabiner-elements.pqrs.org/docs/getting-started/installation/",
+        "https://github.com/pqrs-org/Karabiner-Elements/releases/tag/v17.0.0",
+        "https://github.com/pqrs-org/Karabiner-Elements/blob/v17.0.0/LICENSE.md",
+        "https://karabiner-elements.pqrs.org/docs/help/advanced-topics/security/"
+      ]
+    },
+    {
+      "id": "bettertouchtool",
+      "name": "BetterTouchTool",
+      "official_url": "https://folivora.ai/",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "license": "商业专有软件",
+      "open_source": false,
+      "pricing_model": "买断",
+      "summary": "支持键盘、触控板、鼠标及多种控制器的 Mac 图形化效率自动化工具。",
+      "price_summary": "官网标准版 US$15 买断含 2 年更新，终身版 US$25 买断；实际税费和币种由结账页面确认。",
+      "free_tier_limits": "45 天全功能试用，之后需购买授权；标准版在更新期结束后仍可继续使用已获取的版本，终身版包含软件存续期间的更新，并非保证兼容未来每个 macOS。个人可覆盖自有多台 Mac，或按座位授权；BTT Mobile 是配套应用。现行普通更新源 6.1253 要求 macOS 12+，更晚归档构建未当成正式版。系统控制需授权辅助权限；核心本地动作不代表云端插件和可选 AI 功能也免费或离线。",
+      "prices": [
+        {
+          "plan": "45-day trial",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "全功能试用 45 天。"
+        },
+        {
+          "plan": "Standard",
+          "price": "15",
+          "currency": "USD",
+          "period": "one-time",
+          "note": "至少 2 年更新，之后保留最后已获得版本。"
+        },
+        {
+          "plan": "Lifetime",
+          "price": "25",
+          "currency": "USD",
+          "period": "one-time",
+          "note": "软件存续期间更新；实际税费和地区价格由结账确定。"
+        }
+      ],
+      "features": {
+        "remap": {
+          "value": "yes",
+          "note": "支持快捷键自定义和按键触发。"
+        },
+        "layers": {
+          "value": "partial",
+          "note": "支持短长按及按键序列，非底层专用键位层引擎。"
+        },
+        "app": {
+          "value": "yes",
+          "note": "可按应用和窗口等条件配置。"
+        },
+        "gestures": {
+          "value": "yes",
+          "note": "支持触控板、鼠标和多类控制器手势。"
+        },
+        "macro": {
+          "value": "yes",
+          "note": "可组合多个动作与条件。"
+        },
+        "script": {
+          "value": "yes",
+          "note": "支持脚本与自动化接口。"
+        },
+        "gui": {
+          "value": "yes",
+          "note": "图形化触发器、动作及属性编辑。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "核心动作本机运行；可选插件和授权可能联网。"
+        }
+      },
+      "github_stars": null,
+      "latest_release": "6.1253",
+      "latest_release_date": "2026-12-22 21:29",
+      "latest_release_date_note": "官方普通更新源 pubDate 2026-12-22 14:29:15 +0100，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "sources": [
+        "https://folivora.ai/",
+        "https://folivora.ai/buy/",
+        "https://docs.folivora.ai/docs/getting-started/installation/",
+        "https://updates.folivora.ai/appcast.xml",
+        "https://updates.folivora.ai/bettertouchtool_release_notes.html"
+      ]
+    },
+    {
+      "id": "keyboard-maestro",
+      "name": "Keyboard Maestro",
+      "official_url": "https://www.keyboardmaestro.com/main/",
+      "github_url": null,
+      "platforms": [
+        "macOS"
+      ],
+      "license": "商业专有软件",
+      "open_source": false,
+      "pricing_model": "买断",
+      "summary": "通过图形化宏编辑流程组合快捷键、应用操作、条件、循环和脚本的 Mac 工具。",
+      "price_summary": "版本 11 官网 US$36 买断，旧版本升级 US$25，均未含适用税费。",
+      "free_tier_limits": "官方提供全功能试用，公开文档仅称短期试用，未核实具体天数；期满需购买。每位用户可在最多 5 台 Mac 使用，包含当前主要版本的小版本更新，未来大版本通常另付升级费。11.1.1 支持 macOS 10.13+；部分系统操作需要辅助功能和输入监控许可。实际宏行为依赖窗口与应用状态，不能保证任何任务都稳定完成。",
+      "prices": [
+        {
+          "plan": "Trial",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "全功能短期试用；天数未核实。"
+        },
+        {
+          "plan": "Version 11",
+          "price": "36",
+          "currency": "USD",
+          "period": "one-time",
+          "note": "每位用户最多 5 台 Mac，含当期主要版本更新。"
+        },
+        {
+          "plan": "Upgrade",
+          "price": "25",
+          "currency": "USD",
+          "period": "one-time",
+          "note": "从之前主要版本升级，非首次购买价格。"
+        }
+      ],
+      "features": {
+        "remap": {
+          "value": "partial",
+          "note": "快捷键可触发宏或模拟按键，不是底层设备改键引擎。"
+        },
+        "layers": {
+          "value": "partial",
+          "note": "宏组和条件可形成上下文行为，不是专用键位层。"
+        },
+        "app": {
+          "value": "yes",
+          "note": "应用、窗口、快捷键和定时条件可组合。"
+        },
+        "gestures": {
+          "value": "partial",
+          "note": "支持鼠标操作和触发，未核实完整原生触控板手势。"
+        },
+        "macro": {
+          "value": "yes",
+          "note": "多步骤操作、条件和循环。"
+        },
+        "script": {
+          "value": "yes",
+          "note": "支持执行脚本和本地自动化。"
+        },
+        "gui": {
+          "value": "yes",
+          "note": "图形宏编辑器。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "宏引擎本机运行；可选联网动作自行配置。"
+        }
+      },
+      "github_stars": null,
+      "latest_release": "11.1.1",
+      "latest_release_date": null,
+      "latest_release_date_note": "官网明确当前版本；本轮未核实准确发布日期。",
+      "maintenance_status": "未评估",
+      "sources": [
+        "https://www.keyboardmaestro.com/main/",
+        "https://wiki.keyboardmaestro.com/manual/Whats_New",
+        "https://wiki.keyboardmaestro.com/manual/Purchase",
+        "https://wiki.keyboardmaestro.com/manual/Administrative_Details",
+        "https://wiki.keyboardmaestro.com/manual/Overview",
+        "https://wiki.keyboardmaestro.com/assistance/Accessibility_Permission_Problem"
+      ]
+    },
+    {
+      "id": "hammerspoon-2",
+      "name": "Hammerspoon 2",
+      "official_url": "https://www.hammerspoon.org/",
+      "github_url": "https://github.com/Hammerspoon/Hammerspoon2",
+      "platforms": [
+        "macOS"
+      ],
+      "license": "MIT",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "面向编程用户的 macOS 本机 JavaScript 自动化环境，是原 Lua 版本的新版。",
+      "price_summary": "MIT 免费开源，不需软件订阅。",
+      "free_tier_limits": "2.0.1 已为正式发行；原 Hammerspoon 1 Lua 仓库于 2026 年 12 月归档，不再当成维护中。新版要求 macOS 27+，由 JavaScriptCore 执行 JavaScript，需要迁移已有 Lua 配置，不能直接当作兼容升级。用户需按能力授权辅助功能和事件权限；脚本作用范围以用户授权的本机任务为限。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源软件无功能订阅付费墙。"
+        }
+      ],
+      "features": {
+        "remap": {
+          "value": "partial",
+          "note": "可用 API 实现输入转换和快捷键，不是底层专用驱动。"
+        },
+        "layers": {
+          "value": "partial",
+          "note": "脚本可组合状态和触发条件，需自行实现。"
+        },
+        "app": {
+          "value": "yes",
+          "note": "脚本可依据应用与窗口状态。"
+        },
+        "gestures": {
+          "value": "partial",
+          "note": "支持鼠标事件，未核实原生多指手势编辑器。"
+        },
+        "macro": {
+          "value": "yes",
+          "note": "JavaScript 代码可组织多步骤本机操作。"
+        },
+        "script": {
+          "value": "yes",
+          "note": "JavaScript/TypeScript 工作流，旧 Lua 需迁移。"
+        },
+        "gui": {
+          "value": "partial",
+          "note": "设置和控制台有界面，自动化需写代码。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "本地脚本引擎无需厂商云账号。"
+        }
+      },
+      "github_stars": 354,
+      "latest_release": "2.0.1",
+      "latest_release_date": "2026-12-27 02:54",
+      "latest_release_date_note": "GitHub 发布页时间 2026-12-26T18:54:10Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "sources": [
+        "https://www.hammerspoon.org/",
+        "https://github.com/Hammerspoon/Hammerspoon2",
+        "https://github.com/Hammerspoon/Hammerspoon2/releases/tag/2.0.1",
+        "https://github.com/Hammerspoon/Hammerspoon2/blob/2.0.1/README.md",
+        "https://github.com/Hammerspoon/Hammerspoon2/blob/2.0.1/LICENSE",
+        "https://www.hammerspoon.org/2/latest/js/migration-guide.html",
+        "https://www.hammerspoon.org/2/latest/ts/modules/hs.eventtap.html",
+        "https://github.com/Hammerspoon/hammerspoon"
+      ]
+    },
+    {
+      "id": "autohotkey-v2",
+      "name": "AutoHotkey v2",
+      "official_url": "https://www.autohotkey.com/",
+      "github_url": "https://github.com/AutoHotkey/AutoHotkey",
+      "platforms": [
+        "Windows"
+      ],
+      "license": "GPL-2.0",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "Windows 开源桌面自动化脚本语言，支持快捷键、文本扩展、改键和应用操作。",
+      "price_summary": "GPL-2.0 免费，官方赞助可选；编写或取得脚本另计。",
+      "free_tier_limits": "v2.0.35 正式版，v2 脚本语法与旧 v1 不同；官方仓库说明 Windows 7 或更新系统理论支持，但发行版仅测试 Windows 11，不保证旧系统兼容。需要自行编写或审查脚本；普通用户权限与系统保护会限制部分操作。不要执行不可信第三方脚本，也不应为自动化绕过系统安全保护。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源软件无功能订阅付费墙。"
+        }
+      ],
+      "features": {
+        "remap": {
+          "value": "yes",
+          "note": "脚本可定义快捷键与按键映射。"
+        },
+        "layers": {
+          "value": "partial",
+          "note": "组合键、按压状态可通过脚本配置。"
+        },
+        "app": {
+          "value": "yes",
+          "note": "支持窗口或应用上下文条件。"
+        },
+        "gestures": {
+          "value": "partial",
+          "note": "支持鼠标按钮热键，专用触控板手势未核实。"
+        },
+        "macro": {
+          "value": "yes",
+          "note": "脚本可实现多步骤桌面动作。"
+        },
+        "script": {
+          "value": "yes",
+          "note": "使用 AutoHotkey v2 脚本语言。"
+        },
+        "gui": {
+          "value": "no",
+          "note": "主要工作流使用脚本，而非图形宏编辑器。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "本机运行，无厂商云账号门槛。"
+        }
+      },
+      "github_stars": 13721,
+      "latest_release": "v2.0.35",
+      "latest_release_date": "2026-12-19 13:37",
+      "latest_release_date_note": "GitHub 发布页时间 2026-12-19T05:37:04Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "sources": [
+        "https://www.autohotkey.com/",
+        "https://github.com/AutoHotkey/AutoHotkey",
+        "https://github.com/AutoHotkey/AutoHotkey/releases/tag/v2.0.35",
+        "https://github.com/AutoHotkey/AutoHotkey/blob/v2.0.35/license.txt",
+        "https://github.com/AutoHotkey/AutoHotkey/blob/v2.0.35/README.md"
+      ]
+    },
+    {
+      "id": "kanata",
+      "name": "Kanata",
+      "official_url": "https://github.com/jtroo/kanata",
+      "github_url": "https://github.com/jtroo/kanata",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "license": "LGPL-3.0-only",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "跨平台 Rust 键盘改键器，适合在普通键盘上使用可编程键位层和动作规则。",
+      "price_summary": "LGPL-3.0-only 免费；第三方驱动和相关组件遵循各自许可。",
+      "free_tier_limits": "v1.13.0 正式版；Linux 需合适设备权限，Windows 输入后端不同，macOS 依赖指定版本的 Karabiner 虚拟输入驱动。各平台功能并非完全一致，实际兼容需验证。以文字配置文件为主；支持键位层、短按长按和宏序列。核心本地执行，不应随意启用额外网络控制或导入未经检查的规则。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源软件无功能订阅付费墙。"
+        }
+      ],
+      "features": {
+        "remap": {
+          "value": "yes",
+          "note": "支持跨平台键位重映射。"
+        },
+        "layers": {
+          "value": "yes",
+          "note": "键位层和短长按是核心功能。"
+        },
+        "app": {
+          "value": "unknown",
+          "note": "未核实内置通用前台应用条件。"
+        },
+        "gestures": {
+          "value": "partial",
+          "note": "支持部分鼠标动作，不等同多指手势工具。"
+        },
+        "macro": {
+          "value": "partial",
+          "note": "支持按键宏序列，不是通用桌面业务流程工具。"
+        },
+        "script": {
+          "value": "yes",
+          "note": "使用文本规则配置。"
+        },
+        "gui": {
+          "value": "no",
+          "note": "官方主要界面是文本配置和 CLI。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "本机运行；必要系统权限按平台而异。"
+        }
+      },
+      "github_stars": 8256,
+      "latest_release": "v1.13.0",
+      "latest_release_date": "2026-12-18 14:22",
+      "latest_release_date_note": "GitHub 发布页时间 2026-12-18T06:22:13Z，已转换为 Asia/Shanghai",
+      "maintenance_status": "活跃",
+      "sources": [
+        "https://github.com/jtroo/kanata",
+        "https://github.com/jtroo/kanata/releases/tag/v1.13.0",
+        "https://github.com/jtroo/kanata/blob/v1.13.0/README.md",
+        "https://github.com/jtroo/kanata/blob/v1.13.0/LICENSE",
+        "https://github.com/jtroo/kanata/blob/v1.13.0/docs/config.adoc"
+      ]
+    }
+  ]
+}
