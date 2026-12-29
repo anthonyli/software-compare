@@ -13,7 +13,7 @@ test('System dictation distinguishes local speech, cloud postprocessing, allowan
  assert.match(h.free_tier_limits,/关闭云后处理/);assert.equal(h.license,'MIT');
  assert.match(t.free_tier_limits,/内部商业工作/);assert.equal(t.license,'GPL-3.0-or-later');
  for(const p of c.products){
-  assert.deepEqual(Object.keys(p.features),c.features.map(x=>x.key));assert.equal(logos[p.id],undefined,p.id);assert(p.sources.length>=5);
+  assert.deepEqual(Object.keys(p.features),c.features.map(x=>x.key));if(p.id==='wispr-flow')assert.equal(logos[p.id],"https://cdn.prod.website-files.com/682f84b3838c89f8ff7667db/68d427c7c5f98194a1c53c61_logo-symbol-dark.png");else assert.equal(logos[p.id],undefined,p.id);assert(p.sources.length>=5);
   for(const str of [p.summary,p.price_summary,p.free_tier_limits,p.latest_release_date_note,...p.prices.map(x=>x.note),...Object.values(p.features).map(x=>x.note)].filter(x=>/[\u4e00-\u9fff]/.test(x))){assert.equal(typeof en[str],'string',str);assert.doesNotMatch(en[str],/[\u4e00-\u9fff]/,str);}
  }
 });

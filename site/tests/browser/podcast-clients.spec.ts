@@ -9,7 +9,8 @@ test('Podcast clients show accurate bilingual scopes and exact press icon',async
    const logo=list.locator('[data-product-id="antennapod"] [data-product-logo="verified"] img');
    await expect(logo).toHaveAttribute('src','/product-logos/antennapod.webp');
    await expect.poll(()=>logo.evaluate((img: HTMLImageElement)=>img.complete && img.naturalWidth===96)).toBe(true);
-   for(const id of ['pocket-casts','overcast','apple-podcasts','snipd'])await expect(list.locator('[data-product-id="'+id+'"] [data-product-logo="placeholder"] svg.product-logo-mark')).toBeVisible();
+   await expect(list.locator('[data-product-id="pocket-casts"] [data-product-logo="verified"] img')).toHaveAttribute('src','/product-logos/pocket-casts.png');
+   for(const id of ['overcast','apple-podcasts','snipd'])await expect(list.locator('[data-product-id="'+id+'"] [data-product-logo="placeholder"] svg.product-logo-mark')).toBeVisible();
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
    for(const [id,zh,en] of [
     ['antennapod','不自带 AI 语音转录','not built-in AI speech transcription'],

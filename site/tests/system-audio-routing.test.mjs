@@ -15,7 +15,7 @@ test('audio routing distinguishes virtual devices, sound controls, commercial tr
  for(const pro of c.products){
   assert.deepEqual(Object.keys(pro.features),c.features.map(f=>f.key));assert(pro.sources.length>=4);
   for(const v of [pro.license,pro.summary,pro.price_summary,pro.free_tier_limits,pro.latest_release_date_note,...pro.prices.flatMap(x=>[x.note]),...Object.values(pro.features).map(x=>x.note)].filter(x=>/[\u4e00-\u9fff]/.test(x))){assert.equal(typeof en[v],'string',v);assert.doesNotMatch(en[v],/[\u4e00-\u9fff]/,v);}
-  if([l.id,s.id].includes(pro.id)){assert.match(logos[pro.id],/rogueamoeba\.com\/global\/images\/icons\/1024/);assert(fs.existsSync(new URL('../public/product-logos/'+pro.id+'.webp',import.meta.url)));assert(fs.existsSync(new URL('../public/licenses/product-logos/'+pro.id+'.txt',import.meta.url)));}else assert(!logos[pro.id]);
+  if([l.id,s.id].includes(pro.id)){assert.match(logos[pro.id],/rogueamoeba\.com\/global\/images\/icons\/1024/);assert(fs.existsSync(new URL('../public/product-logos/'+pro.id+'.webp',import.meta.url)));assert(fs.existsSync(new URL('../public/licenses/product-logos/'+pro.id+'.txt',import.meta.url)));}else if(pro.id==="pipewire") assert.equal(logos[pro.id],"https://gitlab.freedesktop.org/pipewire/pipewire-org/-/raw/d83949e0c503f6688ede97aaa17ec9837abd0d7e/apple-touch-icon.png");else assert(!logos[pro.id]);
  }
 });
 test('audio routing is grouped after recording, localized, and discoverable in search',async()=>{

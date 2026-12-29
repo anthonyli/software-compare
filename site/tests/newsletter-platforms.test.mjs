@@ -14,7 +14,7 @@ test('Newsletter tools separate list size, sending, payments, subscriber portabi
  assert.match(s.free_tier_limits,/10% 收入抽成/);assert.equal(s.prices[1].price,'50');
  assert.equal(l.latest_release,'6.2.0');assert.equal(l.features.self_host.value,'yes');assert.match(l.free_tier_limits,/非免费托管发送服务/);
  for(const p of c.products){
-  assert.deepEqual(Object.keys(p.features),c.features.map(x=>x.key));if(p.id==='kit-newsletter')assert.equal(logos[p.id],'https://media.kit.com/images/logos/kit-logo-soft-black.svg');else assert.equal(logos[p.id],undefined,p.id);assert(p.sources.length>=5);
+  assert.deepEqual(Object.keys(p.features),c.features.map(x=>x.key));if(p.id==='kit-newsletter')assert.equal(logos[p.id],'https://media.kit.com/images/logos/kit-logo-soft-black.svg');else if(p.id==='buttondown')assert.equal(logos[p.id],"https://raw.githubusercontent.com/buttondown/brand/61279b01677a95d2e29fbb30f4297360962d59fe/Buttondown_Logo.svg");else assert.equal(logos[p.id],undefined,p.id);assert(p.sources.length>=5);
   for(const str of [p.summary,p.price_summary,p.free_tier_limits,p.latest_release_date_note,...p.prices.map(x=>x.note),...Object.values(p.features).map(x=>x.note)].filter(x=>/[\u4e00-\u9fff]/.test(x))){assert.equal(typeof en[str],'string',str);assert.doesNotMatch(en[str],/[\u4e00-\u9fff]/,str);}
  }
 });
