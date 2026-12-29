@@ -13,11 +13,16 @@ test('monitoring products distinguish check paths, periods and status-page entit
  assert.match(b.free_tier_limits,/商业 Free 资格未确认/);assert.match(b.free_tier_limits,/US\$1\/100 分钟/);assert.equal(b.features.browser_check.value,'paid');
  assert.equal(o.license,'AGPL-3.0');assert.match(o.free_tier_limits,/第二个会被拒绝/);assert.match(o.free_tier_limits,/默认 Compose 的面板测试可能走 OpenStatus Cloud/);assert.equal(o.features.page_subscribers.value,'paid');
  assert.match(s.free_tier_limits,/独立 StatusCake Pages/);assert.equal(s.features.status_page.value,'partial');assert.equal(s.features.heartbeat.value,'yes');
+ assert.match(s.free_tier_limits,/10 个 uptime\/5 分钟.*3 个 uptime\/5 分钟/);assert.match(s.features.ssl_expiry.note,/24 小时.*30 分钟/);
+ assert.deepEqual(s.prices.slice(1,5).map(p=>[p.price,p.period]),[['24.49','month'],['244.92','year'],['79.99','month'],['799.92','year']]);
+ assert.deepEqual(s.prices.slice(5,11).map(p=>[p.price,p.period]),[['14.95','month'],['149.52','year'],['49.95','month'],['499.56','year'],['249.96','month'],['2499.48','year']]);
+ assert.match(s.free_tier_limits,/实际结账金额、币种和税费以官方为准/);assert(s.sources.includes('https://www.statuscake.com/statuscake-long-page/'));
 });
 test('monitoring notes and price boundaries remain public and bilingual',async()=>{
  const result=await build({entryPoints:[new URL('../src/lib/display.ts',import.meta.url).pathname],bundle:true,platform:'node',format:'esm',write:false});
  const {cleanPublicText,formatPriceDisplay}=await import('data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].text).toString('base64'));
  assert.equal(cleanPublicText(c.notes),c.notes);assert(en[c.notes]);
+ assert.match(c.notes,/StatusCake 官网主定价与注册推广页分别列 Free 10 项和 3 项/);assert.match(fs.readFileSync(new URL('../src/pages/c/[slug].astro',import.meta.url),'utf8'),/data-uptime-monitoring-notes/);
  for(const p of c.products){for(const s of [p.summary,p.price_summary,p.free_tier_limits,...p.prices.map(x=>x.note),...Object.values(p.features).map(x=>x.note)]){assert.equal(cleanPublicText(s),s);assert(en[s],s);assert.doesNotMatch(en[s],/[\u4e00-\u9fff]/);}if(p.latest_release_date_note)assert(en[p.latest_release_date_note]);const d=formatPriceDisplay(p,'en');assert.equal(d.summary,en[p.price_summary]);for(const row of d.rows)assert.doesNotMatch(row.plan+row.note,/[\u4e00-\u9fff]/);}
 });
 test('monitoring platform exact searches',async()=>{
