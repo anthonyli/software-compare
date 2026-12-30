@@ -4,7 +4,7 @@ test('Mac battery care compares documented charge-control boundaries, monitoring
  const [a,d,b,g,t,coco]=c.products;
  assert.deepEqual(c.products.map(x=>x.id),['macos-charge-limit','aldente','batfi','energiza','batt','coconutbattery']);
  assert.match(a.free_tier_limits,/Apple Silicon 与 macOS 26.4/);assert.match(a.free_tier_limits,/超过 5%/);assert.equal(a.features.below_80.value,'no');
- assert.equal(d.open_source,false);assert.match(d.free_tier_limits,/旧源码/);assert.match(d.features.privacy.note,/30天/);assert.deepEqual(d.prices.filter(x=>x.period==='year').map(x=>x.price),['11.49']);
+ assert.equal(d.open_source,false);assert.match(d.free_tier_limits,/旧源码/);assert.match(d.free_tier_limits,/评估无固定时限.*限定用于评估.*不等于不受限制的长期生产使用/);assert.match(d.prices[0].note,/不限期评估/);assert.ok(d.sources.includes('https://apphousekitchen.com/wp-content/uploads/2025/03/AlDente-Free-License.pdf'));assert.match(d.features.privacy.note,/30天/);assert.deepEqual(d.prices.filter(x=>x.period==='year').map(x=>x.price),['11.49']);
  assert.equal(b.open_source,false);assert.equal(b.latest_release,'4.2.1');assert.match(b.free_tier_limits,/结束回退系统控制/);assert.match(b.features.privacy.note,/默认关闭/);assert.match(b.features.heat.note,/不一致/);
  assert.equal(g.latest_release,'1.3.8');assert.match(g.free_tier_limits,/30 天试用/);assert.deepEqual(g.prices.filter(x=>x.period==='year').map(x=>x.price),['9.99']);
  assert.equal(t.open_source,true);assert.equal(t.license,'GPL-2.0');assert.match(t.features.sleep.note,/仅清醒工作/);assert.equal(t.features.below_80.value,'partial');

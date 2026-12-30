@@ -146,14 +146,14 @@
       "pricing_model": "免费增值",
       "summary": "菜单栏充电限制与监测，Free 支持基本限充/放电，Pro 提供调度和更多控制。",
       "price_summary": "免费版；Pro €11.49/年或 €23.99 永久，一份许可最多 3 个 macOS 用户账户。",
-      "free_tier_limits": "现行 1.40.3 为专有软件，GitHub 仅保留旧源码并发布当前二进制，星标为该仓库。macOS 12–27，Apple Silicon 与所列 Intel 机型，OCLP 不支持。Free 基础上限/手动放电；Pro 自动放电、Sailing、热保护、Top Up、校准、计划、睡眠及快捷指令。1.39 起使用 26.4+ 原生上限，低于 80% 需额外选项；新固件会限制部分功能。Pro 每 30 天联网验证，否则回退 Free；不能承诺所有睡眠或合盖情况。",
+      "free_tier_limits": "现行 1.40.3 为专有软件，GitHub 仅保留旧源码并发布当前二进制，星标为该仓库。macOS 12–27，Apple Silicon 与所列 Intel 机型，OCLP 不支持。Free 基础上限/手动放电；Pro 自动放电、Sailing、热保护、Top Up、校准、计划、睡眠及快捷指令。1.39 起使用 26.4+ 原生上限，低于 80% 需额外选项；新固件会限制部分功能。Pro 每 30 天联网验证，否则回退 Free；不能承诺所有睡眠或合盖情况。 官网现行 Free 许可称评估无固定时限，但限定用于评估；另有商用条文，不等于不受限制的长期生产使用。",
       "prices": [
         {
           "plan": "免费版",
           "price": "0",
           "currency": null,
           "period": null,
-          "note": "基本上限与手动放电，硬件限制另计。"
+          "note": "基本上限与手动放电，硬件限制另计。 免费许可用于不限期评估，具体用途依条款。"
         },
         {
           "plan": "Pro 年付",
@@ -223,7 +223,9 @@
         "https://apphousekitchen.com/privacy-policy/",
         "https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring",
         "https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring/blob/master/LICENSE",
-        "https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring/releases/tag/1.40.3"
+        "https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring/releases/tag/1.40.3",
+        "https://apphousekitchen.com/licence-agreements/",
+        "https://apphousekitchen.com/wp-content/uploads/2025/03/AlDente-Free-License.pdf"
       ],
       "github_stars": 9271,
       "latest_release": "1.40.3",

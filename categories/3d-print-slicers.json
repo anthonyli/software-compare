@@ -571,9 +571,9 @@
       "open_source": false,
       "license": "Proprietary",
       "pricing_model": "免费增值",
-      "summary": "面向树脂和线材 3D 打印的桌面切片器，提供多品牌机型预设、支撑及本地切片文件导出。",
+      "summary": "面向树脂和线材 3D 打印的桌面切片器，提供多品牌机型预设、支撑及本地切片文件导出。 历史安全提醒：厂商披露过 Windows 8.0.5 安装包被替换事件，受影响范围及处置见详情与官方公告。",
       "price_summary": "Lite 免费，导出有广告。官网 Plus 标价 €9.99/月或 €99.90/年，年付总额另加适用税费；含素材库的订阅另计。",
-      "free_tier_limits": "首次需联网登录，之后可离线最多 7 天，再联网重新登录。免费多打印板受限；官方提供 30 天 Plus 试用，当前绑卡和续费流程未实测。8.0.7 要求 macOS 13 或以上。",
+      "free_tier_limits": "首次需联网登录，之后可离线最多 7 天，再联网重新登录。免费多打印板受限；官方提供 30 天 Plus 试用，当前绑卡和续费流程未实测。8.0.7 要求 macOS 13 或以上。 8.0.8 于 2026-12-23 发布，官方说明此版不提供自动更新；从官网获取，未实测。2026-12-03 厂商通报：官网 Windows 8.0.5 安装包在 2026-11-30 12:00 至 12-03 19:00（北京时间，UTC+8）被恶意替换，已停止分发并称现有安装包已更换为干净版本。仅涉及这段时间从官网取得的 Windows 安装包；macOS/Linux 和时间窗外下载不属此次事件。只下载未运行者按官方指引删除旧安装包；运行过（即使安装失败）应隔离设备、从可信设备更换凭据并依官方安全公告/IT 指引处理，单纯卸载、升级或杀毒不足以确保清理。未下载或检测任何安装包，不保证当前软件无风险。",
       "prices": [
         {
           "plan": "Lite",
@@ -621,13 +621,15 @@
         "https://lychee.co/pricing-and-subscription",
         "https://lychee.co/changelogs/lychee-slicer-8-0-7",
         "https://lychee.co/changelogs/lychee-slicer-8-0-5",
+        "https://lychee.co/changelogs/lychee-slicer-8-0-8",
+        "https://lychee.co/whats-new/lychee-slicer-8-0-5-security-notice",
         "https://support.mango3d.io/support/solutions/articles/79000151839-security-privacy-your-data-in-lychee-slicer",
         "https://support.mango3d.io/support/solutions/articles/79000150649-3d-printers-compatibility-list"
       ],
       "collected_at": "2026-12-12",
       "github_stars": null,
-      "latest_release": "8.0.7",
-      "latest_release_date": "2026-12-10",
+      "latest_release": "8.0.8",
+      "latest_release_date": "2026-12-23",
       "maintenance_status": null
     }
   ]

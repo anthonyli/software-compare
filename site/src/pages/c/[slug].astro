@@ -14,6 +14,7 @@ import VoteButton from '../../components/VoteButton.astro';
 import VoteStatus from '../../components/VoteStatus.astro';
 import GitHubFreshness from '../../components/GitHubFreshness.astro';
 import AppStoreAccountGuide from '../../components/AppStoreAccountGuide.astro';
+import { macUtilityTasks, macUtilityTaskIds, macUtilityRelated } from "../../lib/mac-utility-tasks.mjs";
 import AdSlot from "../../components/AdSlot.astro";
 import { siteConfig } from "../../config";
 import { loadCatalog, formatStars, featClass, sourceRepoButton, type Category } from "../../lib/load-data";
@@ -224,6 +225,13 @@ const sortedProducts = [...category.products].sort((a, b) => {
           <li><T zh="交付可离线编辑的 HTML：在无缓存的浏览器里断网打开实际交付的单个 HTML，分别验证能播放和能编辑。在线预览不算验收。" en="Editable offline HTML: in a clean browser with networking disabled, open the actual single HTML file. Verify playback and editing separately; a hosted preview is not an offline check." /></li>
         </ol>
       </section>}
+      {category.slug === "mac-utilities" && <section class="mt-4 rounded-xl border border-line bg-white p-4 text-sm sm:p-5" aria-labelledby="mac-utility-tasks-title" data-mac-utility-guide>
+        <h2 id="mac-utility-tasks-title" class="font-semibold"><T zh="按用途找 Mac 工具" en="Find Mac utilities by task" /></h2>
+        <p class="mt-1 text-muted"><T zh="窗口切换、菜单栏整理和系统监控是不同任务。使用下方用途筛选，仅查看支持或部分支持该任务的工具；默认显示全部。" en="Switching windows, organizing menu bar icons and monitoring the system are different jobs. Use the task filter below to find tools with full or partial support; all products are shown by default." /></p>
+        <div class="mt-3 flex flex-wrap gap-x-4 gap-y-2" aria-label="专业对比入口" data-i18n="aria-label" data-zh="专业对比入口" data-en="Specialist comparisons" data-mac-utility-related>
+          {macUtilityRelated.map(link => <a class="prose-link" href={`/c/${link.slug}/`}><T zh={link.label} en={link.labelEn} /></a>)}
+        </div>
+      </section>}
       {category.slug === "app-store-account-tools" && <AppStoreAccountGuide />}
       <GitHubFreshness/>
       {guide && <p class="mt-4"><GuideLink path={guide.path} title={guide.title} /></p>}
@@ -250,6 +258,13 @@ const sortedProducts = [...category.products].sort((a, b) => {
         <label class="filter-chip">
           <input type="checkbox" name="oss" class="sr-only" /> <T zh={ui.zh.openSource} en={ui.en.openSource} />
         </label>
+        {category.slug === "mac-utilities" && <FilterMenu
+          name="utilityTask"
+          label="用途"
+          labelEn="Task"
+          value=""
+          options={[{ value: "", label: ui.zh.all, labelEn: ui.en.all }, ...macUtilityTasks.map(({ value, label, labelEn }) => ({ value, label, labelEn }))]}
+        />}
         {category.slug === "team-project-management" && <FilterMenu
           name="deployment"
           label="部署方式"
@@ -363,6 +378,7 @@ const sortedProducts = [...category.products].sort((a, b) => {
                   data-platforms={p.platforms.join(",")}
                   data-status={p.maintenance_status || ""}
                   data-deployment={category.slug === "team-project-management" ? p.features.self_host?.value || "unknown" : (category.slug === "content-management-systems" || category.slug === "artifact-registries") ? p.category_variant : undefined}
+                  data-utility-tasks={category.slug === "mac-utilities" ? macUtilityTaskIds(p.features).join(",") : undefined}
                 >
                   <td class="sticky-col">
                     <div class="flex items-start justify-between gap-2">
@@ -456,6 +472,7 @@ const sortedProducts = [...category.products].sort((a, b) => {
             data-platforms={p.platforms.join(",")}
             data-status={p.maintenance_status || ""}
                   data-deployment={category.slug === "team-project-management" ? p.features.self_host?.value || "unknown" : (category.slug === "content-management-systems" || category.slug === "artifact-registries") ? p.category_variant : undefined}
+                  data-utility-tasks={category.slug === "mac-utilities" ? macUtilityTaskIds(p.features).join(",") : undefined}
           >
             <div class="flex items-start justify-between gap-3">
               <div class="flex min-w-0 items-center gap-2">
@@ -544,7 +561,8 @@ const sortedProducts = [...category.products].sort((a, b) => {
   const cards = cardList ? ([...cardList.querySelectorAll(".product-card")] as HTMLElement[]) : [];
   const units = tableRows.length ? tableRows : cards;
 
-  function matches(el: HTMLElement, free: boolean, oss: boolean, platform: string, status: string, deployment: string) {
+  function matches(el: HTMLElement, free: boolean, oss: boolean, platform: string, status: string, deployment: string, utilityTask: string) {
+    if (utilityTask && !(el.dataset.utilityTasks || "").split(",").includes(utilityTask)) return false;
     if (deployment && el.dataset.deployment !== deployment) return false;
     if (free && el.dataset.free !== "1") return false;
     if (oss && el.dataset.oss !== "1") return false;
@@ -576,10 +594,11 @@ const sortedProducts = [...category.products].sort((a, b) => {
     const platform = String(fd.get("platform") || "");
     const status = String(fd.get("status") || "");
     const deployment = String(fd.get("deployment") || "");
+    const utilityTask = String(fd.get("utilityTask") || "");
     const sort = String(fd.get("sort") || "likes");
 
-    const visRows = tableRows.filter((r) => matches(r, free, oss, platform, status, deployment)).sort((a, b) => compare(a, b, sort));
-    const visCards = cards.filter((r) => matches(r, free, oss, platform, status, deployment)).sort((a, b) => compare(a, b, sort));
+    const visRows = tableRows.filter((r) => matches(r, free, oss, platform, status, deployment, utilityTask)).sort((a, b) => compare(a, b, sort));
+    const visCards = cards.filter((r) => matches(r, free, oss, platform, status, deployment, utilityTask)).sort((a, b) => compare(a, b, sort));
 
     if (table) {
       const body = table.tBodies[0];
