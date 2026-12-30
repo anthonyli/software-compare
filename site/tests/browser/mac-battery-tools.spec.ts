@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-const rows=[['macos-charge-limit','超过 5%','more than 5%'],['aldente','旧源码','legacy source'],['batfi','结束回退系统控制','controls revert to macOS'],['energiza','30 天试用','30-day trial'],['batt','仅设备清醒时工作','only while awake'],['coconutbattery','结算不可用','checkout unavailable']] as const;
+const rows=[['macos-charge-limit','超过 5%','more than 5%'],['aldente','评估无固定时限','evaluation without a fixed time limit'],['batfi','结束回退系统控制','controls revert to macOS'],['energiza','30 天试用','30-day trial'],['batt','仅设备清醒时工作','only while awake'],['coconutbattery','结算不可用','checkout unavailable']] as const;
 test('Mac battery tools matrix and cards retain six products and boundary notes',async({page})=>{
  await page.route('**/api/votes?*',r=>r.fulfill({json:{votes:[]}}));
  for(const [width,scope] of [[1280,'#matrix'],[390,'#card-list']] as const)for(const lang of ['zh-CN','en']){

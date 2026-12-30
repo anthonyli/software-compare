@@ -66,7 +66,13 @@ test('Simplify3D 6 documents annual subscription and scoped LAN separately from 
 test('Lychee distinguishes free export and account-gated offline use', () => {
   const p = read('../../categories/3d-print-slicers.json').products.find(p => p.id === 'lychee-slicer');
   const en = read('../src/i18n/3d-print-slicers-en.json');
-  assert.equal(p.latest_release, '8.0.7');
+  assert.equal(p.latest_release, '8.0.8');
+  assert.equal(p.latest_release_date, '2026-12-23');
+  assert.match(p.summary,/Windows 8\.0\.5 安装包被替换/);
+  assert.match(p.free_tier_limits,/不提供自动更新.*2026-11-30 12:00 至 12-03 19:00.*macOS\/Linux.*只下载未运行.*运行过.*安装失败.*卸载、升级或杀毒不足/);
+  assert.match(en[p.free_tier_limits], /not offered as an automatic update.*November 30 at 12:00 and December 3 at 19:00.*macOS\/Linux.*never run.*installation failed.*does not ensure cleanup/);
+  assert.ok(p.sources.includes('https://lychee.co/whats-new/lychee-slicer-8-0-5-security-notice'));
+  assert.ok(p.sources.includes('https://lychee.co/changelogs/lychee-slicer-8-0-8'));
   assert.match(p.free_tier_limits, /联网登录.*离线最多 7 天.*macOS 13/);
   assert.match(en[p.free_tier_limits], /Offline use lasts up to seven days/);
   assert.equal(p.features.support_control.value, 'paid');

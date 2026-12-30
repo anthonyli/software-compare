@@ -30,7 +30,7 @@ test('terminal emulators compare desktop apps, not libraries, AI agents, or fram
   for (const p of data.products.filter(p => !['windows-terminal', 'macos-terminal', 'konsole'].includes(p.id))) {
     assert.equal(p.license, { iterm2: 'GPL-2.0-or-later', alacritty: 'Apache-2.0', kitty: 'GPL-3.0', 'warp-terminal': 'AGPL-3.0' }[p.id] ?? 'MIT');
     assert.equal(p.open_source, true);
-    assert.equal(p.pricing_model, p.id === 'warp-terminal' ? '免费增值' : '免费开源');
+    assert.equal(p.pricing_model, p.id === 'warp-terminal' ? '免费增值' : '完全免费');
     assert(p.sources.some(source => /\/LICENSE(?:-AGPL|-APACHE|\.md)?$/.test(source)));
     assert.deepEqual(Object.keys(p.features), features);
     assert.equal(p.features.terminal_tabs_splits.value, p.id === 'alacritty' ? 'partial' : 'yes');
@@ -124,7 +124,7 @@ test('system terminal entries distinguish native, preview and GPU scope', () => 
   }
   assert.equal(windows.open_source,true);
   assert.equal(windows.license,'MIT');
-  assert.equal(windows.pricing_model,'免费开源');
+  assert.equal(windows.pricing_model,'完全免费');
   assert.equal(windows.features.terminal_tabs_splits.value,'yes');
   assert.equal(windows.features.terminal_gpu.value,'yes');
   assert.match(windows.features.terminal_gpu.note,/WARP 软件渲染/);

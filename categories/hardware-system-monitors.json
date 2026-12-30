@@ -248,7 +248,7 @@
       "platforms": [
         "Windows"
       ],
-      "pricing_model": "免费开源",
+      "pricing_model": "完全免费",
       "summary": "开源 Windows 硬件传感器读取与日志，提供 .NET 库。",
       "price_summary": "免费开源，无软件订阅费。",
       "free_tier_limits": "MPL-2.0 免费；当前稳定桌面版 v0.9.6 为 Windows Forms，部分低层传感器需管理员权限。不能将开发分支的 Linux 库支持当成稳定桌面版 Linux 支持。",
@@ -329,7 +329,7 @@
         "macOS",
         "FreeBSD"
       ],
-      "pricing_model": "免费开源",
+      "pricing_model": "完全免费",
       "summary": "终端资源监控，交互式显示 CPU、内存、磁盘、网络与进程。",
       "price_summary": "免费开源，无软件订阅费。",
       "free_tier_limits": "Apache-2.0 免费；稳定发布预编译 Linux 二进制不含 GPU 支持，GPU 需兼容的构建、驱动和库。macOS 可用包管理器或源码；Windows 为独立 btop4win 项目，不属于本条。",
@@ -412,7 +412,7 @@
         "Docker",
         "Web"
       ],
-      "pricing_model": "免费开源",
+      "pricing_model": "完全免费",
       "summary": "跨平台 Python 系统监控，支持终端、Web/API 与指标导出。",
       "price_summary": "免费开源，无软件订阅费。",
       "free_tier_limits": "LGPL-3.0 免费；Glances 5 需 Python 3.11+，最小安装不含 Web、GPU、传感器等可选依赖。Web/API 5 与 v4 不同，默认仅监听本机，开放远程需自行鉴权。",
@@ -492,7 +492,7 @@
       "platforms": [
         "Linux"
       ],
-      "pricing_model": "免费开源",
+      "pricing_model": "完全免费",
       "summary": "Linux 图形化资源监控，覆盖进程、应用、硬件和服务。",
       "price_summary": "免费开源，无软件订阅费。",
       "free_tier_limits": "GPL-3.0-or-later 免费；官方提供 Flatpak、Snap 和 AppImage。硬件数据、服务控制及进程信号受系统与沙盒权限限制。",
@@ -572,7 +572,7 @@
       "platforms": [
         "macOS"
       ],
-      "pricing_model": "免费开源",
+      "pricing_model": "完全免费",
       "summary": "原生 Mac 菜单栏系统监控，远程功能可选择连接独立 System Stats 服务。",
       "price_summary": "本地 Stats 免费开源；远程 System Stats 是独立免费增值 SaaS。",
       "free_tier_limits": "macOS 12+ 稳定版，Apple Silicon 和 Intel；机型会影响传感器，Wi-Fi 名称需定位权限，macOS 26 起需允许菜单栏项目。可选 Remote 模块需 System Stats 账号并上传指标；本地监控无需该账号，远程硬件传感器为 SaaS 付费档。远程代理需活跃登录会话。",

@@ -56,3 +56,56 @@ test('OnlySwitch separates macOS 27 icon permissions from monitoring', async ({p
   await expect(page.getByText('the first collapse requests Accessibility access', {exact:false}).filter({visible:true}).first()).toBeVisible();
   await expect(page.getByText('System Monitor shows CPU, GPU, memory, disk, and network usage', {exact:false}).filter({visible:true}).first()).toBeVisible();
 });
+
+test('Mac task filters and free-only options work in both views without changing original routes', async ({page})=>{
+  await page.route('**/api/votes?*',r=>r.fulfill({json:{votes:[]}}));
+  for(const [width,scope] of [[1280,'#matrix'],[390,'#card-list']] as const){
+    await page.setViewportSize({width,height:900});
+    await page.goto('/c/mac-utilities/');
+    const rows=page.locator(scope+' [data-product-id]');
+    await expect(rows.filter({visible:true})).toHaveCount(10);
+    await expect(page.locator('[data-mac-utility-guide]')).toContainText('按用途找 Mac 工具');
+    const related=page.locator('[data-mac-utility-related]');
+    for(const slug of ['mac-window-layouts','hardware-system-monitors','mac-display-controls','mac-keep-awake','mac-battery-tools','mac-app-updaters','finder-file-moves','batch-file-renamers']){
+      await expect(related.locator('a[href="/c/'+slug+'/"]')).toBeAttached();
+    }
+    await page.locator('[data-lang="en"]').click();
+    await expect(page.locator('[data-mac-utility-guide]')).toContainText('Find Mac utilities by task');
+    if(width===390)await page.locator('[data-drawer-open]').click();
+    const menu=page.locator('[data-filter-menu]').filter({has:page.locator('input[name="utilityTask"]')});
+    const choose=async (value:string)=>{
+      await menu.locator('[data-fmenu-btn]').click();
+      await menu.locator('[data-value="'+value+'"]').click();
+    };
+    const visible=rows.filter({visible:true});
+    await choose('window');
+    await expect(visible).toHaveCount(1);
+    await expect(visible.first()).toHaveAttribute('data-product-id','alttab');
+    await choose('menu');
+    await expect(visible).toHaveCount(6);
+    await expect(page.locator(scope+' [data-product-id="onlyswitch"]:visible')).toHaveCount(1);
+    const free=page.locator('label.filter-chip').filter({has:page.locator('input[name="free"]')});
+    await free.click();
+    await expect(visible).toHaveCount(4);
+    await choose('monitor');
+    await expect(visible).toHaveCount(3);
+    await expect(page.locator(scope+' [data-product-id="onlyswitch"]:visible')).toHaveCount(1);
+    await choose('');
+    await expect(visible).toHaveCount(7);
+    await free.click();
+    await expect(visible).toHaveCount(10);
+    await choose('menu');
+    const oss=page.locator('label.filter-chip').filter({has:page.locator('input[name="oss"]')});
+    await oss.click();
+    await expect(visible).toHaveCount(4);
+    if(width===390)await page.keyboard.press('Escape');
+    await page.locator('[data-view="'+(width===390?'table':'cards')+'"]').click();
+    const other=page.locator((width===390?'#matrix':'#card-list')+' [data-product-id]:visible');
+    await expect(other).toHaveCount(4);
+    // Reuse the form reset contract and confirm it resets both views.
+    await page.locator('#filters').evaluate((form:HTMLFormElement)=>form.reset());
+    await expect(menu.locator('input[name="utilityTask"]')).toHaveValue('');
+    await expect(other).toHaveCount(10);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  }
+});

@@ -45,5 +45,9 @@ test('Lychee shows the free export and limited offline use in both languages', a
     await page.locator(`[data-lang="${lang}"]`).click();
     await expect(page.locator('.price-panel')).toContainText(lang==='en'?'Offline use lasts up to seven days':'离线最多 7 天',{useInnerText:true});
     await expect(page.locator('.feature-row').first()).toContainText(lang==='en'?'ads on export':'导出时有广告',{useInnerText:true});
+    await expect(page.locator('.price-panel')).toContainText(lang==='en'?'November 30 at 12:00 and December 3 at 19:00':'2026-11-30 12:00 至 12-03 19:00',{useInnerText:true});
+    await expect(page.locator('.price-panel')).toContainText(lang==='en'?'macOS/Linux and downloads outside that window':'macOS/Linux 和时间窗外下载',{useInnerText:true});
+    await expect(page.locator('.price-panel')).toContainText(lang==='en'?'not offered as an automatic update':'不提供自动更新',{useInnerText:true});
+    await expect(page.locator('a[href="https://lychee.co/whats-new/lychee-slicer-8-0-5-security-notice"]')).toHaveCount(1);
   }
 });
