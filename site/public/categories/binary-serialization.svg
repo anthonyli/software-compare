@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Original illustration for Compare / 软件对比. No third-party marks. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none" role="img" aria-hidden="true">
+ <defs>
+  <linearGradient id="wash-binary-serialization" x1="0" y1="0" x2="480" y2="260" gradientUnits="userSpaceOnUse"><stop stop-color="#FAF8F2"/><stop offset="1" stop-color="#E2D6C9" stop-opacity=".55"/></linearGradient>
+  <filter id="soft-binary-serialization" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#111111" flood-opacity=".1"/></filter>
+  <pattern id="dots-binary-serialization" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="translate(18,16)"><circle cx="1.2" cy="1.2" r="1.05" fill="#111111" opacity=".3"/></pattern>
+ </defs>
+ <rect width="480" height="260" fill="#F0EBE4"/>
+ <rect width="480" height="260" fill="url(#wash-binary-serialization)" opacity=".8"/>
+ <ellipse cx="35" cy="211" rx="68" ry="44" fill="#FFFFFF" opacity=".4"/>
+ <ellipse cx="449" cy="35" rx="68" ry="46" fill="#FFFFFF" opacity=".4"/>
+ <rect width="480" height="260" fill="url(#dots-binary-serialization)" opacity=".45"/>
+ <g filter="url(#soft-binary-serialization)" stroke-linejoin="round" stroke-linecap="round">
+  <g stroke="#111111" stroke-width="3"><rect x="62" y="49" width="150" height="162" rx="15" fill="#FFF"/><path d="M62 81h150"/></g>
+  <g fill="#111111"><circle cx="81" cy="65" r="3"/><circle cx="92" cy="65" r="3"/><circle cx="103" cy="65" r="3"/></g>
+  <g fill="#EAD3B8"><rect x="78" y="94" width="28" height="26" rx="5"/><rect x="78" y="130" width="28" height="26" rx="5"/><rect x="78" y="166" width="28" height="26" rx="5"/></g>
+  <g stroke="#111111" stroke-width="3"><path d="M115 107h74m-74 36h52m-52 36h64"/><path d="M228 129h47m-12-11 12 11-12 11"/></g>
+  <rect x="291" y="75" width="125" height="110" rx="13" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+  <g stroke="#111111" stroke-width="2"><rect x="304" y="91" width="22" height="22" rx="3" fill="#EAD3B8"/><rect x="330" y="91" width="34" height="22" rx="3" fill="#F4E8D6"/><rect x="368" y="91" width="34" height="22" rx="3" fill="#D8C9B9"/><rect x="304" y="119" width="34" height="22" rx="3" fill="#F4E8D6"/><rect x="342" y="119" width="22" height="22" rx="3" fill="#D8C9B9"/><rect x="368" y="119" width="34" height="22" rx="3" fill="#EAD3B8"/><rect x="304" y="147" width="48" height="22" rx="3" fill="#EAD3B8"/><rect x="356" y="147" width="46" height="22" rx="3" fill="#F4E8D6"/></g>
+ </g>
+</svg>
