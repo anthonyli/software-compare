@@ -22,7 +22,8 @@ test('fill duplicate-search coverage without confusing similarity, safety, and p
  assert.equal(czOld.sources.filter(s=>s.endsWith('/Cargo.toml')&&s.includes('/12.0.2/')).length,4);
  assert.match(czOld.latest_release_date_note,/开发分支后来声明 MIT/);
  assert(legacy.products.some(p=>p.id==='dupeguru'));assert(logos.czkawka);assert(logos.dupeguru);
- for(const p of [fd,a,g,n]) assert.equal(logos[p.id],undefined);
+ for(const p of [fd,a,g]) assert.equal(logos[p.id],undefined);
+ assert.equal(logos[n.id],'https://nektony.com/downloads/presskits/press-kit_duplicate-file-finder.zip');
 });
 test('category has bilingual grouping and exact product search',async()=>{
  assert.match(fs.readFileSync(new URL('../src/config.ts',import.meta.url),'utf8'),/"disk-space-analyzers", "duplicate-file-finders", "mac-utilities"/);
