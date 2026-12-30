@@ -24,7 +24,12 @@ test('topic deep links, legacy anchor and mobile discovery work without losing c
  await expect(page.locator('#group-data a[href="/c/cloud-sql-databases/"]')).toBeHidden();
  await page.goto('/#group-files');
  await expect(page.locator('#group-system a[href="/c/file-backup/"]')).toBeVisible();
+ await expect(page.locator('#group-system a[href="/c/batch-file-renamers/"]')).toBeVisible();
+ await page.locator('#topic-system-organize').click();
+ await expect(page.locator('#group-system a[href="/c/batch-file-renamers/"]')).toBeVisible();
+ await expect(page.locator('#group-system a[href="/c/file-backup/"]')).toBeHidden();
  await page.locator('[data-lang="en"]').click();
- await expect(page.locator('#topic-system-file')).toContainText('File management, downloads & backup');
+ await expect(page.locator('#topic-system-organize')).toContainText('File organization & downloads');
+ await expect(page.locator('#topic-system-file')).toContainText('File sync, storage & backup');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
