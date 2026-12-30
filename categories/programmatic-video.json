@@ -464,6 +464,100 @@
       "verified_at": "2026-12-29",
       "archived": false,
       "latest_release_date_note": "未找到 GitHub 正式发行版；不能把 npm 包版本当作 GitHub 发行版。"
+    },
+    {
+      "id": "raea",
+      "name": "raea",
+      "official_url": "https://raea.io/",
+      "github_url": "https://github.com/shinyobjectz/raea",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "FSL-1.1-ALv2",
+      "pricing_model": "免费增值",
+      "summary": "以 React/TypeScript 定义动效及 3D 场景，由本机 GPU 渲染，面向编码 Agent 的创作引擎及桌面工作室。",
+      "price_summary": "本地引擎与桌面 App 免费、无按次渲染费；云 Pro 创始会员 US$15/月，Studio US$99/月。",
+      "free_tier_limits": "支持 Apple Silicon macOS、Windows 10/11 与 x86_64 Linux；本地引擎安装无需账号或 API Key，自己的 AI、计算、素材及外部资源费用另计。RAEA_OFFLINE=1 限制引擎网络请求，不代表整个桌面 App 和云功能无遥测。Pro 创始会员 US$15/月（计划价 US$25），250 GB 同步、2 台电脑、云审片与发布；Studio US$99/月（计划价 US$149），1 TB、10 台电脑；保持订阅有效才保留创始价格。超额费用、年付折扣及地区资格未核实。v0.2.0 使用 FSL-1.1-ALv2：源码可见而非当前 OSI 开源，允许非竞争用途（包括企业内部使用）但限制用软件提供竞争性商业产品或服务；每个版本在首次提供两年后另获 Apache-2.0 授权。本地渲染不会自动产生 AI 视频或保证所有素材离线。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "引擎和 App，本地不限按次渲染；无需引擎账号。"
+        },
+        {
+          "plan": "Pro (founding)",
+          "price": "15",
+          "currency": "USD",
+          "period": "month",
+          "note": "250 GB 云同步，2 台电脑，云审片；计划价 US$25/月。"
+        },
+        {
+          "plan": "Studio (founding)",
+          "price": "99",
+          "currency": "USD",
+          "period": "month",
+          "note": "1 TB 云同步，10 台电脑；计划价 US$149/月。"
+        }
+      ],
+      "features": {
+        "code_composition": {
+          "value": "yes",
+          "note": "TSX/React 帧驱动场景，GPU 绘制；支持 3D。"
+        },
+        "preview": {
+          "value": "yes",
+          "note": "桌面 App 可查看实时场景及帧。"
+        },
+        "headless_render": {
+          "value": "yes",
+          "note": "CLI 无窗口渲染 MP4、单帧与透明 PNG 序列等。"
+        },
+        "parameterization": {
+          "value": "yes",
+          "note": "CLI 传入 props；组合按 ID 选择。"
+        },
+        "audio": {
+          "value": "yes",
+          "note": "同一次渲染输出画面和声音，也可单独导出 WAV。"
+        },
+        "browser_player": {
+          "value": "unknown",
+          "note": "云审片播放的是上传的成品；实时视频组合的网页嵌入播放器未核实。"
+        },
+        "local_render": {
+          "value": "yes",
+          "note": "本机 GPU 渲染无需浏览器录帧；远程素材与 AI 另计，离线模式仅约束引擎。"
+        },
+        "free_commercial": {
+          "value": "partial",
+          "note": "非竞争用途免费；FSL 限制竞争性产品或服务，不是无条件商用许可。"
+        }
+      },
+      "sources": [
+        "https://github.com/shinyobjectz/raea",
+        "https://github.com/shinyobjectz/raea/releases/tag/v0.2.0",
+        "https://github.com/shinyobjectz/raea/blob/v0.2.0/LICENSE",
+        "https://github.com/shinyobjectz/raea#readme",
+        "https://raea.io/#pricing",
+        "https://raea.io/docs/start/install/",
+        "https://raea.io/docs/concepts/compositions/",
+        "https://raea.io/docs/reference/cli/render/",
+        "https://raea.io/docs/tutorials/share-for-review/",
+        "https://raea.io/press/"
+      ],
+      "github_stars": 7950,
+      "latest_release": "v0.2.0",
+      "latest_release_date": "2026-12-13 23:45",
+      "latest_release_date_note": "GitHub 发布 2026-12-13T15:45:32Z。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30",
+      "archived": false
     }
   ]
 }
