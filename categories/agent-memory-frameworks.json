@@ -1,0 +1,669 @@
+{
+  "category_slug": "agent-memory-frameworks",
+  "category_name_zh": "Agent 长期记忆框架",
+  "collected_at": "2026-12-30",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "对比开发者构建 Agent 的长期记忆层，而非消费级 AI 记忆助手。区分语义检索、时序知识图谱和可版本化文件记忆；用户范围不等于访问权限，删除或忘记不等于备份物理擦除。自建不等于模型离线或免费：读取的历史、文档与个人信息可能发送给选定模型，生产需按租户授权、脱敏并验证删除。以下为官方文档对照，未独立实测。",
+  "features": [
+    {
+      "key": "self_host",
+      "label": "自建部署"
+    },
+    {
+      "key": "managed_cloud",
+      "label": "官方托管"
+    },
+    {
+      "key": "semantic_retrieval",
+      "label": "语义检索"
+    },
+    {
+      "key": "temporal_graph",
+      "label": "时序知识图谱"
+    },
+    {
+      "key": "memory_update_delete",
+      "label": "更新与遗忘"
+    },
+    {
+      "key": "user_scope",
+      "label": "用户及会话范围"
+    },
+    {
+      "key": "authorization",
+      "label": "访问权限隔离"
+    },
+    {
+      "key": "persistent_store",
+      "label": "持久化存储"
+    },
+    {
+      "key": "python_sdk",
+      "label": "Python SDK"
+    },
+    {
+      "key": "typescript_sdk",
+      "label": "JS / TS SDK"
+    },
+    {
+      "key": "own_models",
+      "label": "自选模型"
+    }
+  ],
+  "products": [
+    {
+      "id": "mem0",
+      "name": "Mem0",
+      "official_url": "https://mem0.ai/",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "API"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0 (OSS); Platform commercial service",
+      "pricing_model": "免费开源框架 / 可选付费服务",
+      "summary": "为多轮 Agent 提取、保存与检索记忆，提供开源 Python/JS、可自建服务和独立托管平台。",
+      "price_summary": "OSS 免费；Platform 首 30 天含每月 10,000 次添加和 1,000 次检索，随后 BYOK 每月 50,000 次添加和 10,000 次检索，超额另计。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费自建的软件许可不收费；模型、数据库、存储及服务另计。"
+        },
+        {
+          "plan": "Platform first 30 days",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每月 10,000 次添加、1,000 次检索，含平台模型调用。"
+        },
+        {
+          "plan": "Platform BYOK",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每月 50,000 次添加、10,000 次检索；模型及超额计费。"
+        },
+        {
+          "plan": "Custom",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "企业图记忆、权限及部署条件另议。"
+        }
+      ],
+      "free_tier_limits": "开源软件 Apache-2.0，自备 LLM、向量库及 embedding。Platform 首 30 天含平台模型调用，之后需自带模型 Key（模型费用独立）；超额按用量收费，可设月度上限，公开定价页未列明具体费率及绑卡要求。企业 Custom 可选图记忆、SSO、审计及本地部署。当前 OSS 移除内置图记忆，实体索引不等同于时序图谱；过期隐藏不等于永久删除。",
+      "github_stars": 71143,
+      "latest_release": "v2.2.1 (Python)",
+      "latest_release_date": "2026-09-26 01:35",
+      "maintenance_status": "活跃",
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "自建 OSS Python/JS 或 Docker 服务。"
+        },
+        "managed_cloud": {
+          "value": "yes",
+          "note": "Mem0 Platform 为独立云服务。"
+        },
+        "semantic_retrieval": {
+          "value": "yes",
+          "note": "向量语义、关键字及实体检索。"
+        },
+        "temporal_graph": {
+          "value": "partial",
+          "note": "当前 OSS 不含内置图记忆；Custom 图记忆不等于已验证时序图谱。"
+        },
+        "memory_update_delete": {
+          "value": "yes",
+          "note": "显式更新与删除；过期不是永久删除。"
+        },
+        "user_scope": {
+          "value": "yes",
+          "note": "支持 user、agent、run 范围。"
+        },
+        "authorization": {
+          "value": "partial",
+          "note": "自建可配置 API 访问控制；范围键不等于租户权限，企业 SSO、审计另议。"
+        },
+        "persistent_store": {
+          "value": "yes",
+          "note": "可配置外部向量库及持久后端。"
+        },
+        "python_sdk": {
+          "value": "yes",
+          "note": "OSS Python 包 mem0ai。"
+        },
+        "typescript_sdk": {
+          "value": "yes",
+          "note": "OSS JS/TS 和 Platform SDK。"
+        },
+        "own_models": {
+          "value": "yes",
+          "note": "配置 LLM、embedding；Platform BYOK。"
+        }
+      },
+      "sources": [
+        "https://github.com/mem0ai/mem0",
+        "https://github.com/mem0ai/mem0/releases/tag/v2.2.1",
+        "https://pypi.org/project/mem0ai/",
+        "https://docs.mem0.ai/open-source/overview",
+        "https://docs.mem0.ai/open-source/setup",
+        "https://docs.mem0.ai/migration/oss-v2-to-v3",
+        "https://docs.mem0.ai/platform/overview",
+        "https://docs.mem0.ai/platform/features/memory-expiration",
+        "https://mem0.ai/pricing"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30",
+      "github_url": "https://github.com/mem0ai/mem0",
+      "latest_release_date_note": "Python v2.2.1, published_at 2026-09-25T17:35:20Z; TS ts-v3.3.1 separate.",
+      "release_source": "catalog"
+    },
+    {
+      "id": "zep-cloud",
+      "name": "Zep Cloud",
+      "official_url": "https://www.getzep.com/",
+      "platforms": [
+        "Web",
+        "API"
+      ],
+      "open_source": false,
+      "license": "专有托管服务",
+      "pricing_model": "免费增值",
+      "summary": "托管的时序上下文图，为 Agent 提供用户、线程、群组和记忆检索管理；与开源 Graphiti 库分开。",
+      "price_summary": "Free 每月 10,000 episode credits；Flex US$125/月（50,000），Flex Plus US$375/月（200,000）；企业询价。",
+      "prices": [
+        {
+          "plan": "Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每月 10,000 episode credits；不能充值/结转。"
+        },
+        {
+          "plan": "Flex",
+          "price": "125",
+          "currency": "USD",
+          "period": "month",
+          "note": "每月 50,000 credits；自动充值另计。"
+        },
+        {
+          "plan": "Flex Plus",
+          "price": "375",
+          "currency": "USD",
+          "period": "month",
+          "note": "每月 200,000 credits；自动充值另计。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "BYOC、BYOK 等条件按企业合同。"
+        }
+      ],
+      "free_tier_limits": "每 350 字节向上取整计 1 episode credit，按月重置；检索、用户、存储不按该指标计费。Free 包含 2 项目、1 MCP 席位、5 种自定义实体/边类型，无结转和超额购买，速率与优先级受限；绑卡条件未核实。Flex/Plus 在余额降至 20% 时自动充值 US$25/10,000 或 US$75/40,000，余额分别 30/60 天结转。企业 BYOC/BYOK 需协商。Zep 的 GitHub 示例仓库不是 Cloud 产品源码。",
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "活跃",
+      "features": {
+        "self_host": {
+          "value": "partial",
+          "note": "商业 Enterprise BYOC 需协商；非开源自建。"
+        },
+        "managed_cloud": {
+          "value": "yes",
+          "note": "Zep Cloud 托管图及 API。"
+        },
+        "semantic_retrieval": {
+          "value": "yes",
+          "note": "按语义、关键字、图关系检索上下文。"
+        },
+        "temporal_graph": {
+          "value": "yes",
+          "note": "时序事实、实体、关系及事件。"
+        },
+        "memory_update_delete": {
+          "value": "yes",
+          "note": "支持删除用户/线程与图数据，按 API 范围操作。"
+        },
+        "user_scope": {
+          "value": "yes",
+          "note": "用户、线程、群组与项目。"
+        },
+        "authorization": {
+          "value": "yes",
+          "note": "项目访问策略和 API 凭证；仍需正确配置应用权限。"
+        },
+        "persistent_store": {
+          "value": "yes",
+          "note": "托管时序图存储。"
+        },
+        "python_sdk": {
+          "value": "yes",
+          "note": "官方 Python SDK。"
+        },
+        "typescript_sdk": {
+          "value": "yes",
+          "note": "官方 TypeScript SDK。"
+        },
+        "own_models": {
+          "value": "partial",
+          "note": "企业 BYOK 另议，普通 Cloud 为托管模型。"
+        }
+      },
+      "sources": [
+        "https://www.getzep.com/pricing/",
+        "https://help.getzep.com/v4/zep-vs-graphiti",
+        "https://help.getzep.com/v4/faq",
+        "https://help.getzep.com/v4/graph-overview",
+        "https://help.getzep.com/v4/episodes",
+        "https://github.com/getzep/zep"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "graphiti",
+      "name": "Graphiti",
+      "official_url": "https://help.getzep.com/v4/graphiti/getting-started/overview",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "API"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "Zep 团队的开源 Python 时序知识图谱框架，增量构建并检索随时间变化的事实。",
+      "price_summary": "Apache-2.0 库免费，LLM、embedding、图数据库及服务器独立计费；不包含 Zep Cloud。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费自建的软件许可不收费；模型、数据库、存储及服务另计。"
+        }
+      ],
+      "free_tier_limits": "需自备支持的图数据库（Neo4j、FalkorDB、Neptune、Relate 等）和模型。区分事实有效时间和采集时间，保留来源；group_id 隔离数据不等于 RBAC，参考服务不内置鉴权。应用须实现用户/租户与权限，使用 group 范围更新和删除；不保证备份物理擦除。",
+      "github_stars": 34036,
+      "latest_release": "v1.0.1 (core)",
+      "latest_release_date": "2026-12-17 23:35",
+      "maintenance_status": "活跃",
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Python 库和自建 MCP 服务。"
+        },
+        "managed_cloud": {
+          "value": "no",
+          "note": "Zep Cloud 是独立产品，不算本库托管版。"
+        },
+        "semantic_retrieval": {
+          "value": "yes",
+          "note": "语义、关键词与图检索。"
+        },
+        "temporal_graph": {
+          "value": "yes",
+          "note": "增量时序关系、有效性及来源。"
+        },
+        "memory_update_delete": {
+          "value": "yes",
+          "note": "事实维护和 group 范围删除。"
+        },
+        "user_scope": {
+          "value": "partial",
+          "note": "按 group_id；应用自建用户/线程。"
+        },
+        "authorization": {
+          "value": "no",
+          "note": "参考服务不内置鉴权，分组不是访问控制。"
+        },
+        "persistent_store": {
+          "value": "yes",
+          "note": "自备图数据库。"
+        },
+        "python_sdk": {
+          "value": "yes",
+          "note": "graphiti-core Python 包。"
+        },
+        "typescript_sdk": {
+          "value": "unknown",
+          "note": "未核实独立原生 JS/TS SDK；可自建服务调用。"
+        },
+        "own_models": {
+          "value": "yes",
+          "note": "自选 LLM/embedding。"
+        }
+      },
+      "sources": [
+        "https://github.com/getzep/graphiti",
+        "https://github.com/getzep/graphiti/releases",
+        "https://pypi.org/project/graphiti-core/1.0.1/",
+        "https://help.getzep.com/v4/graphiti/getting-started/overview",
+        "https://help.getzep.com/v4/graphiti/getting-started/migrating-to-1-0",
+        "https://help.getzep.com/v4/zep-vs-graphiti"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30",
+      "github_url": "https://github.com/getzep/graphiti",
+      "latest_release_date_note": "Core v1.0.1, published_at 2026-12-17T15:35:50Z; MCP mcp-v2.0.0 separately.",
+      "release_source": "catalog"
+    },
+    {
+      "id": "cognee",
+      "name": "Cognee",
+      "official_url": "https://www.cognee.ai/",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "API"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0 (OSS); Cognee Cloud separate",
+      "pricing_model": "免费开源框架 / 可选付费服务",
+      "summary": "以图、向量和关系存储组合提取记忆，提供 Python SDK、CLI、REST 与 MCP。",
+      "price_summary": "OSS 免费；Cloud 按 US$0.10/百万 Token 计费，每工作区 US$10 初始额度，额外工作区 US$5/月。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费自建的软件许可不收费；模型、数据库、存储及服务另计。"
+        },
+        {
+          "plan": "Cloud usage",
+          "price": "0.10",
+          "currency": "USD",
+          "period": null,
+          "note": "每百万 Token；每工作区 US$10 初始额度，不保证每月续送。"
+        },
+        {
+          "plan": "Extra workspace",
+          "price": "5",
+          "currency": "USD",
+          "period": "month",
+          "note": "额外工作区。"
+        },
+        {
+          "plan": "Premium ontology",
+          "price": "99",
+          "currency": "USD",
+          "period": "month",
+          "note": "可选高级 ontology。"
+        }
+      ],
+      "free_tier_limits": "初始 US$10 不等于每月免费额度；额外工作区 US$5/月、可选高级 ontology US$99/月；免费额度超限及绑卡条件未完全核实。自建默认 Ladybug 文件存储有锁限制，多 Agent 并发需考察数据库配置；托管版使用 PostgreSQL/pgvector 与工作区、数据集权限。forget 可保留源数据，删除派生记忆不一定物理擦除。外部 LLM、embedding 和自建资源另计。",
+      "github_stars": 34299,
+      "latest_release": "v1.6.21",
+      "latest_release_date": "2026-12-29 05:00",
+      "maintenance_status": "活跃",
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Python、REST/MCP 自建。"
+        },
+        "managed_cloud": {
+          "value": "yes",
+          "note": "独立 Cognee Cloud。"
+        },
+        "semantic_retrieval": {
+          "value": "yes",
+          "note": "图及向量检索。"
+        },
+        "temporal_graph": {
+          "value": "partial",
+          "note": "知识图谱，完整事实有效时间语义未核实。"
+        },
+        "memory_update_delete": {
+          "value": "yes",
+          "note": "remember/recall/improve/forget；可保留源数据。"
+        },
+        "user_scope": {
+          "value": "yes",
+          "note": "数据集、工作区和会话缓存。"
+        },
+        "authorization": {
+          "value": "partial",
+          "note": "托管数据集 ACL；自建依后端及鉴权配置。"
+        },
+        "persistent_store": {
+          "value": "yes",
+          "note": "图、向量及关系数据库。"
+        },
+        "python_sdk": {
+          "value": "yes",
+          "note": "Python SDK。"
+        },
+        "typescript_sdk": {
+          "value": "unknown",
+          "note": "REST 可供 JS 调用，独立原生 SDK 未核实。"
+        },
+        "own_models": {
+          "value": "yes",
+          "note": "可配置模型和后端。"
+        }
+      },
+      "sources": [
+        "https://github.com/topoteretes/cognee",
+        "https://github.com/topoteretes/cognee/releases/tag/v1.6.21",
+        "https://docs.cognee.ai/getting-started/introduction",
+        "https://docs.cognee.ai/how-to-guides/cognee-sdk/deployment/index",
+        "https://docs.cognee.ai/cognee-cloud/overview",
+        "https://docs.cognee.ai/python-api/forget",
+        "https://docs.cognee.ai/setup-configuration/security"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30",
+      "github_url": "https://github.com/topoteretes/cognee",
+      "latest_release_date_note": "GitHub published_at 2026-12-28T21:00:58Z, Asia/Shanghai."
+    },
+    {
+      "id": "letta",
+      "name": "Letta (Letta Code / Agent SDK)",
+      "official_url": "https://docs.letta.com/",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "API"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0 (Letta Code); managed service separate",
+      "pricing_model": "免费开源框架 / 可选付费服务",
+      "summary": "有状态 Agent 运行时，当前 MemFS 以 Git 管理 Markdown 记忆文件，提供 TypeScript Agent SDK；与旧 Letta v1 API 不同。",
+      "price_summary": "本地 Apache-2.0；Cloud Free 3 Agent、每库 5 MiB，模型自带；Pro US$20/月含 US$20 runtime credits。",
+      "prices": [
+        {
+          "plan": "Local",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费自建的软件许可不收费；模型、数据库、存储及服务另计。"
+        },
+        {
+          "plan": "Cloud Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "3 Agent、每库 5 MiB，模型另计。"
+        },
+        {
+          "plan": "Pro",
+          "price": "20",
+          "currency": "USD",
+          "period": "month",
+          "note": "含 US$20 runtime credits/月；20 Agent、50 MiB/库。"
+        },
+        {
+          "plan": "Teams Pro",
+          "price": "20",
+          "currency": "USD",
+          "period": "month",
+          "note": "每席位每月，协作。"
+        }
+      ],
+      "free_tier_limits": "现行 Letta Code/App Server 要求 Node.js 22.19+，Git 文件记忆默认靠文件搜索而非向量索引，可选扩展。Cloud Free 3 Agent、每库 5 MiB，自带模型 Key 或订阅，推理及 runtime credits 另计；绑卡未核实。Pro 每月 US$20 credits、20 Agent、每库 50 MiB；Teams Pro US$20/席/月。自建服务认证令牌与模型连接需要配置，外部模型会接收上下文；删除文件不等于清除 Git 历史。旧版 v1 归档/向量记忆和旧仓库星数不计入本行。",
+      "github_stars": 4102,
+      "latest_release": "v0.34.130",
+      "latest_release_date": "2026-12-30 07:59",
+      "maintenance_status": "活跃",
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "本地 Letta Code 或 App Server。"
+        },
+        "managed_cloud": {
+          "value": "yes",
+          "note": "Letta Cloud 单独提供。"
+        },
+        "semantic_retrieval": {
+          "value": "partial",
+          "note": "MemFS 默认文件搜索；可选扩展，不默认向量检索。"
+        },
+        "temporal_graph": {
+          "value": "no",
+          "note": "MemFS 默认不是时序知识图谱。"
+        },
+        "memory_update_delete": {
+          "value": "yes",
+          "note": "更新/删除记忆文件；不保证 Git 历史擦除。"
+        },
+        "user_scope": {
+          "value": "yes",
+          "note": "按 Agent、记忆库和会话组织。"
+        },
+        "authorization": {
+          "value": "partial",
+          "note": "自建访问令牌及权限配置，Cloud 团队协作独立。"
+        },
+        "persistent_store": {
+          "value": "yes",
+          "note": "Git 管理 Markdown 文件记忆。"
+        },
+        "python_sdk": {
+          "value": "unknown",
+          "note": "现行 SDK 为 TypeScript；不将旧 v1 Python SDK 算入。"
+        },
+        "typescript_sdk": {
+          "value": "yes",
+          "note": "当前 Agent SDK TypeScript。"
+        },
+        "own_models": {
+          "value": "yes",
+          "note": "本地或自选供应商；模型及上下文费用另计。"
+        }
+      },
+      "sources": [
+        "https://github.com/letta-ai/letta-code",
+        "https://github.com/letta-ai/letta-code/releases/tag/v0.34.130",
+        "https://github.com/letta-ai/letta",
+        "https://docs.letta.com/concepts/memfs",
+        "https://docs.letta.com/agent-sdk",
+        "https://docs.letta.com/agent-sdk/deployment",
+        "https://docs.letta.com/self-hosting",
+        "https://docs.letta.com/pricing",
+        "https://docs.letta.com/configuration/permissions"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30",
+      "github_url": "https://github.com/letta-ai/letta-code",
+      "latest_release_date_note": "Letta Code GitHub published_at 2026-12-29T23:59:51Z, Asia/Shanghai."
+    },
+    {
+      "id": "langmem",
+      "name": "LangMem",
+      "official_url": "https://langchain-ai.github.io/langmem/",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "API"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "面向 LangGraph 的 Python 记忆工具包，支持语义、情景和程序性记忆，提供在线和后台提取更新。",
+      "price_summary": "MIT 开源库免费；模型调用、持久化存储与 LangGraph 托管服务各自计费。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "免费自建的软件许可不收费；模型、数据库、存储及服务另计。"
+        }
+      ],
+      "free_tier_limits": "使用 LangGraph BaseStore，自选 InMemoryStore（内存，非持久）或 AsyncPostgresStore 等；需配置模型和 embedding。命名空间组织用户记忆不自动提供访问授权。支持结构化提取、搜索、更新和删除；后台运行依赖应用调度。非独立托管记忆平台；GitHub 无正式 Release，此处为 PyPI 0.0.30（2025-10-27），不伪造发布时间。",
+      "github_stars": 1835,
+      "latest_release": "0.0.30 (PyPI)",
+      "latest_release_date": "2025-10-27",
+      "maintenance_status": "活跃",
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Python 库集成自建 LangGraph 应用。"
+        },
+        "managed_cloud": {
+          "value": "no",
+          "note": "不是独立托管平台；LangGraph 托管另算。"
+        },
+        "semantic_retrieval": {
+          "value": "yes",
+          "note": "使用配置向量索引检索语义记忆。"
+        },
+        "temporal_graph": {
+          "value": "no",
+          "note": "不提供内置时序知识图谱。"
+        },
+        "memory_update_delete": {
+          "value": "yes",
+          "note": "结构化提取与更新、删除。"
+        },
+        "user_scope": {
+          "value": "partial",
+          "note": "动态命名空间由应用设置。"
+        },
+        "authorization": {
+          "value": "no",
+          "note": "命名空间不是 ACL，应用实现鉴权。"
+        },
+        "persistent_store": {
+          "value": "partial",
+          "note": "依赖 BaseStore，InMemoryStore 不持久。"
+        },
+        "python_sdk": {
+          "value": "yes",
+          "note": "LangMem Python 库。"
+        },
+        "typescript_sdk": {
+          "value": "unknown",
+          "note": "原生 JS/TS SDK 未核实。"
+        },
+        "own_models": {
+          "value": "yes",
+          "note": "使用配置模型和 embedding。"
+        }
+      },
+      "sources": [
+        "https://github.com/langchain-ai/langmem",
+        "https://pypi.org/project/langmem/",
+        "https://langchain-ai.github.io/langmem/concepts/conceptual_guide/",
+        "https://langchain-ai.github.io/langmem/hot_path_quickstart/",
+        "https://langchain-ai.github.io/langmem/background_quickstart/",
+        "https://langchain-ai.github.io/langmem/guides/dynamically_configure_namespaces/",
+        "https://langchain-ai.github.io/langmem/reference/memory/"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30",
+      "github_url": "https://github.com/langchain-ai/langmem",
+      "latest_release_date_note": "PyPI date only; no verified minute-level timestamp.",
+      "release_source": "catalog"
+    }
+  ]
+}
