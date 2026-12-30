@@ -22,7 +22,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "office",
     name: "办公效率",
-    slugs: ["word-processors", "spreadsheets", "personal-budget-tools", "business-intelligence", "csv-table-tools", "presentation-tools", "self-hosted-wikis", "collaborative-whiteboards", "mind-mapping-tools", "note-taking", "time-tracking-tools", "task-management-tools", "self-hosted-project-management", "cloud-team-project-management", "calendar-management-tools", "appointment-scheduling-tools", "crm-tools", "email-clients", "screenshot-tools", "quick-translation-ocr", "pdf-tools", "ebook-readers", "self-hosted-book-libraries", "document-archive-management", "launchers", "clipboard-managers", "input-source-switchers", "chinese-input-methods", "system-voice-dictation", "rss-readers", "menu-bar-calendars", "newsletter-platforms", "form-builders"],
+    slugs: ["word-processors", "spreadsheets", "personal-budget-tools", "business-intelligence", "csv-table-tools", "presentation-tools", "self-hosted-wikis", "collaborative-whiteboards", "mind-mapping-tools", "note-taking", "time-tracking-tools", "task-management-tools", "self-hosted-project-management", "cloud-team-project-management", "calendar-management-tools", "appointment-scheduling-tools", "crm-tools", "email-clients", "screenshot-tools", "quick-translation-ocr", "pdf-tools", "ebook-readers", "self-hosted-book-libraries", "document-archive-management", "launchers", "clipboard-managers", "input-source-switchers", "chinese-input-methods", "system-voice-dictation", "rss-readers", "menu-bar-calendars", "newsletter-platforms", "form-builders", "web-translation-extensions"],
   },
   {
     id: "media",
@@ -279,6 +279,7 @@ export const categoryMonograms: Record<string, string> = {
   "screenshot-tools": "截",
   "pdf-tools": "档",
   "quick-translation-ocr": "译",
+  "web-translation-extensions": "双",
   "input-source-switchers": "切",
   "chinese-input-methods": "拼",
   "system-voice-dictation": "话",
@@ -522,6 +523,7 @@ export const categoryTints: Record<string, string> = {
   "screenshot-tools": "#E8F8F0",
   "pdf-tools": "#FFF3C9",
   "quick-translation-ocr": "#F8EAF1",
+  "web-translation-extensions": "#ECE8F5",
   "input-source-switchers": "#EAF2E2",
   "chinese-input-methods": "#F6EEE0",
   "system-voice-dictation": "#E7EEF0",
