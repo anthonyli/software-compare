@@ -109,7 +109,7 @@ test('English chrome drops Chinese monograms and brand subtitle', async ({ page 
   await page.locator('[data-cat-btn]').click();
   const menu = page.locator('[data-cat-panel]');
   const visible = await menu.evaluate((el) => (el as HTMLElement).innerText);
-  expect(visible).toContain('Transactional email');
+  expect(visible).toContain('Domains, web hosting & cloud services');
   expect(visible).not.toContain('邮');
   expect(visible).not.toContain('事务邮件');
   await expect(page.locator('.scenario-top a')).toHaveCSS('color', 'rgb(21, 22, 21)');

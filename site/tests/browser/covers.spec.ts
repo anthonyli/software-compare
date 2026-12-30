@@ -4,7 +4,10 @@ test('every catalog card cover loads on desktop and mobile',async({page})=>{
   await page.setViewportSize({width,height:900});
   await page.goto('/');
   // Homepage role previews reuse .dir-cover but intentionally hide overflow cards on mobile.
+  // Topic navigation hides non-selected cards; explicitly expand every group before checking every cover.
+  for(const button of await page.locator('#categories [data-topic-link="all"]').all()) await button.click();
   const covers=page.locator('#categories .dir-cover img');
+  await expect(page.locator('#categories .dir-cover img:visible')).toHaveCount(await covers.count());
   expect(await covers.count()).toBeGreaterThan(0);
   for(const img of await covers.all()){
    await img.scrollIntoViewIfNeeded();

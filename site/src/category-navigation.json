@@ -1,0 +1,623 @@
+[
+  {
+    "id": "media",
+    "name": "影音与创作",
+    "nameEn": "Media & creation",
+    "sections": [
+      {
+        "id": "capture",
+        "name": "录屏与截图",
+        "nameEn": "Screen capture & demos",
+        "slugs": [
+          "screen-recorders",
+          "screenshot-tools",
+          "mobile-app-demo-recording"
+        ]
+      },
+      {
+        "id": "video",
+        "name": "视频、动画与合成",
+        "nameEn": "Video, animation & compositing",
+        "slugs": [
+          "video-editors",
+          "animation-2d",
+          "programmatic-video",
+          "compositing",
+          "converters"
+        ]
+      },
+      {
+        "id": "audio",
+        "name": "音频与语音制作",
+        "nameEn": "Audio & voice production",
+        "slugs": [
+          "audio-editors",
+          "audio-recorders",
+          "system-audio-routing",
+          "transcription-tools",
+          "local-tts-engines"
+        ]
+      },
+      {
+        "id": "playback",
+        "name": "播放与媒体库",
+        "nameEn": "Playback & media libraries",
+        "slugs": [
+          "self-hosted-media-servers",
+          "local-video-players",
+          "local-music-players",
+          "music-streaming",
+          "podcast-clients"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai",
+    "name": "AI 与智能体",
+    "nameEn": "AI & agents",
+    "sections": [
+      {
+        "id": "assist",
+        "name": "日常助手与 AI 编程",
+        "nameEn": "Assistants & AI coding",
+        "slugs": [
+          "ai-assistants",
+          "personal-ai-assistants",
+          "ai-memory",
+          "ai-coding",
+          "ai-agent-workbenches",
+          "ai-code-review",
+          "ai-image-workflows"
+        ]
+      },
+      {
+        "id": "build",
+        "name": "Agent 开发与编排",
+        "nameEn": "Agent development & orchestration",
+        "slugs": [
+          "agent-development-frameworks",
+          "visual-agent-builders",
+          "agent-browser-tools",
+          "mcp-testing-tools",
+          "agent-code-intelligence",
+          "agent-memory-frameworks",
+          "rag-document-parsers",
+          "realtime-voice-agents"
+        ]
+      },
+      {
+        "id": "run",
+        "name": "模型部署与运行环境",
+        "nameEn": "Model serving & execution",
+        "slugs": [
+          "ai-api-gateways",
+          "llm-serving-runtimes",
+          "agent-execution-sandboxes",
+          "managed-code-sandboxes"
+        ]
+      },
+      {
+        "id": "quality",
+        "name": "AI 评估与观测",
+        "nameEn": "Evaluation & observability",
+        "slugs": [
+          "llm-evaluation-tools",
+          "ai-agent-observability"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "office",
+    "name": "办公与协作",
+    "nameEn": "Office & collaboration",
+    "sections": [
+      {
+        "id": "documents",
+        "name": "文档、表格与演示",
+        "nameEn": "Documents, spreadsheets & presentations",
+        "slugs": [
+          "word-processors",
+          "spreadsheets",
+          "csv-table-tools",
+          "presentation-tools",
+          "pdf-tools"
+        ]
+      },
+      {
+        "id": "knowledge",
+        "name": "笔记、知识与阅读",
+        "nameEn": "Notes, knowledge & reading",
+        "slugs": [
+          "note-taking",
+          "self-hosted-wikis",
+          "mind-mapping-tools",
+          "collaborative-whiteboards",
+          "document-archive-management",
+          "ebook-readers",
+          "self-hosted-book-libraries",
+          "rss-readers",
+          "webpage-archiving"
+        ]
+      },
+      {
+        "id": "planning",
+        "name": "项目、任务与日程",
+        "nameEn": "Projects, tasks & calendars",
+        "slugs": [
+          "team-project-management",
+          "task-management-tools",
+          "time-tracking-tools",
+          "calendar-management-tools",
+          "menu-bar-calendars",
+          "appointment-scheduling-tools"
+        ]
+      },
+      {
+        "id": "input",
+        "name": "输入、剪贴板与翻译",
+        "nameEn": "Input, clipboard & translation",
+        "slugs": [
+          "clipboard-managers",
+          "text-expansion-tools",
+          "quick-translation-ocr",
+          "web-translation-extensions",
+          "chinese-input-methods",
+          "input-source-switchers",
+          "system-voice-dictation"
+        ]
+      },
+      {
+        "id": "communication",
+        "name": "沟通与协作",
+        "nameEn": "Communication",
+        "slugs": [
+          "email-clients",
+          "telegram-desktop-clients",
+          "workflow-automation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "creative",
+    "name": "设计、摄影与 3D",
+    "nameEn": "Design, photography & 3D",
+    "sections": [
+      {
+        "id": "graphics",
+        "name": "平面、界面与排版",
+        "nameEn": "Graphics, interface design & publishing",
+        "slugs": [
+          "image-editors",
+          "pixel-art-editors",
+          "vector-graphics",
+          "desktop-publishing",
+          "font-management-tools",
+          "desktop-image-viewers",
+          "photo-management"
+        ]
+      },
+      {
+        "id": "cad3d",
+        "name": "CAD、建模与空间设计",
+        "nameEn": "CAD, modeling & spatial design",
+        "slugs": [
+          "cad",
+          "desktop-gis",
+          "animation-3d",
+          "texture-materials",
+          "gltf-asset-tools",
+          "3d-print-slicers"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "system",
+    "name": "系统与文件",
+    "nameEn": "System & files",
+    "sections": [
+      {
+        "id": "desktop",
+        "name": "桌面效率与系统维护",
+        "nameEn": "Desktop productivity & system maintenance",
+        "slugs": [
+          "launchers",
+          "desktop-input-automation",
+          "hardware-system-monitors",
+          "cleaners",
+          "disk-space-analyzers"
+        ]
+      },
+      {
+        "id": "mac",
+        "name": "Mac 专项工具",
+        "nameEn": "Mac-specific utilities",
+        "slugs": [
+          "mac-utilities",
+          "mac-window-layouts",
+          "mac-display-controls",
+          "mac-keep-awake",
+          "mac-battery-tools",
+          "mac-app-updaters",
+          "app-store-account-tools",
+          "finder-file-moves"
+        ]
+      },
+      {
+        "id": "file",
+        "name": "文件整理、下载与备份",
+        "nameEn": "File management, downloads & backup",
+        "slugs": [
+          "archivers",
+          "downloaders",
+          "duplicate-file-finders",
+          "file-sync",
+          "nearby-file-transfer",
+          "image-uploaders",
+          "file-backup",
+          "nas-operating-systems",
+          "object-storage-clients"
+        ]
+      },
+      {
+        "id": "devices",
+        "name": "远程连接与设备",
+        "nameEn": "Remote access & devices",
+        "slugs": [
+          "remote-desktop",
+          "mobile-screen-mirroring",
+          "desktop-virtual-machines"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "network",
+    "name": "网络与安全",
+    "nameEn": "Networking & security",
+    "sections": [
+      {
+        "id": "access",
+        "name": "代理、VPN 与私有组网",
+        "nameEn": "Proxy, VPN & private networking",
+        "slugs": [
+          "proxy-clients",
+          "vpn-clients",
+          "private-overlay-networks",
+          "public-service-tunnels"
+        ]
+      },
+      {
+        "id": "browsing",
+        "name": "浏览器与网络诊断",
+        "nameEn": "Browsers & network diagnostics",
+        "slugs": [
+          "browsers",
+          "network-packet-analyzers",
+          "http-debugging",
+          "network-speed-testing",
+          "public-dns-resolvers",
+          "self-hosted-dns"
+        ]
+      },
+      {
+        "id": "security",
+        "name": "安全、登录与身份",
+        "nameEn": "Security, credentials & identity",
+        "slugs": [
+          "antivirus-security",
+          "application-firewalls",
+          "password-managers",
+          "authenticators",
+          "identity-platforms"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dev",
+    "name": "开发与测试",
+    "nameEn": "Development & testing",
+    "sections": [
+      {
+        "id": "coding",
+        "name": "代码编辑、搜索与 Git",
+        "nameEn": "Code editing, search & Git",
+        "slugs": [
+          "code-editors",
+          "code-formatters-linters",
+          "git-clients",
+          "git-code-hosting",
+          "git-hook-managers",
+          "multi-repo-code-search",
+          "diagrams-as-code"
+        ]
+      },
+      {
+        "id": "terminal",
+        "name": "终端环境与 Shell",
+        "nameEn": "Terminal environment & shell",
+        "slugs": [
+          "terminal-emulators",
+          "shell-interpreters",
+          "shell-prompt-tools",
+          "shell-history-tools",
+          "terminal-multiplexers",
+          "terminal-recording-tools",
+          "ssh-clients"
+        ]
+      },
+      {
+        "id": "cli",
+        "name": "命令行工具与框架",
+        "nameEn": "Command-line utilities & frameworks",
+        "slugs": [
+          "terminal-file-managers",
+          "cli-file-search",
+          "cli-directory-jump",
+          "cli-file-viewers",
+          "cli-structured-data",
+          "cli-diff-tools",
+          "cli-frameworks",
+          "tui-frameworks",
+          "cli-task-runners"
+        ]
+      },
+      {
+        "id": "build",
+        "name": "语言、包管理与构建",
+        "nameEn": "Languages, package management & build",
+        "slugs": [
+          "runtime-version-managers",
+          "desktop-package-managers",
+          "python-package-managers",
+          "javascript-package-managers",
+          "native-build-tools",
+          "compiler-cache-tools",
+          "dependency-update-automation"
+        ]
+      },
+      {
+        "id": "web",
+        "name": "Web 与内容系统",
+        "nameEn": "Web & content systems",
+        "slugs": [
+          "content-management-systems",
+          "documentation-site-generators",
+          "static-site-generators",
+          "website-to-desktop",
+          "localization-management"
+        ]
+      },
+      {
+        "id": "api",
+        "name": "API 与通信开发",
+        "nameEn": "API & communication development",
+        "slugs": [
+          "api-clients",
+          "api-mocking-tools",
+          "api-spec-quality",
+          "api-sdk-generators",
+          "api-documentation-tools",
+          "rpc-frameworks",
+          "binary-serialization"
+        ]
+      },
+      {
+        "id": "test",
+        "name": "自动化、性能与质量测试",
+        "nameEn": "Automation, performance & QA",
+        "slugs": [
+          "performance-test-tools",
+          "web-e2e-testing",
+          "web-accessibility-testing",
+          "javascript-unit-testing",
+          "python-unit-testing",
+          "mobile-app-ui-testing"
+        ]
+      },
+      {
+        "id": "mobile",
+        "name": "移动与游戏开发",
+        "nameEn": "Mobile & game development",
+        "slugs": [
+          "mobile-development-ides",
+          "mobile-frameworks",
+          "game-engines",
+          "game-level-editors"
+        ]
+      },
+      {
+        "id": "supply",
+        "name": "代码安全与供应链",
+        "nameEn": "Code security & supply chain",
+        "slugs": [
+          "software-vulnerability-scanners",
+          "static-code-security-scanners",
+          "application-secrets-management",
+          "developer-secret-scanners",
+          "sbom-tools"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cloud",
+    "name": "云服务与运维",
+    "nameEn": "Cloud & operations",
+    "sections": [
+      {
+        "id": "hosting",
+        "name": "域名、网站部署与云服务",
+        "nameEn": "Domains, web hosting & cloud services",
+        "slugs": [
+          "domain-registration",
+          "authoritative-dns-hosting",
+          "web-hosting",
+          "overseas-vps",
+          "http-web-servers",
+          "cdn-edge-security",
+          "object-storage",
+          "backend-as-a-service",
+          "transactional-email"
+        ]
+      },
+      {
+        "id": "containers",
+        "name": "容器、Kubernetes 与镜像",
+        "nameEn": "Containers, Kubernetes & images",
+        "slugs": [
+          "local-container-environments",
+          "container-management",
+          "kubernetes-clients",
+          "kubernetes-gitops",
+          "oci-image-builders",
+          "oci-container-registries",
+          "package-artifact-repositories"
+        ]
+      },
+      {
+        "id": "delivery",
+        "name": "基础设施与 CI/CD",
+        "nameEn": "Infrastructure & CI/CD",
+        "slugs": [
+          "infrastructure-as-code",
+          "host-configuration-management",
+          "ci-cd-platforms",
+          "release-management-tools",
+          "github-actions-workflow-tools",
+          "feature-flag-platforms"
+        ]
+      },
+      {
+        "id": "services",
+        "name": "服务通信与网关",
+        "nameEn": "Service communication & gateways",
+        "slugs": [
+          "api-gateways",
+          "service-discovery-config",
+          "message-brokers"
+        ]
+      },
+      {
+        "id": "observe",
+        "name": "监控、日志与可观测性",
+        "nameEn": "Monitoring, logs & observability",
+        "slugs": [
+          "uptime-monitoring",
+          "website-change-monitoring",
+          "log-management",
+          "infrastructure-metrics-monitoring",
+          "distributed-tracing",
+          "error-tracking",
+          "self-hosted-dashboards"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "data",
+    "name": "数据库与数据工程",
+    "nameEn": "Databases & data engineering",
+    "sections": [
+      {
+        "id": "database",
+        "name": "数据库、缓存与搜索",
+        "nameEn": "Databases, caches & search",
+        "slugs": [
+          "cloud-sql-databases",
+          "in-memory-data-stores",
+          "document-databases",
+          "wide-column-databases",
+          "graph-databases",
+          "time-series-databases",
+          "analytical-databases",
+          "vector-databases",
+          "search-engines"
+        ]
+      },
+      {
+        "id": "dbtools",
+        "name": "数据库客户端、建模与迁移",
+        "nameEn": "Database clients, modeling & migration",
+        "slugs": [
+          "database-clients",
+          "database-modeling-tools",
+          "database-migrations"
+        ]
+      },
+      {
+        "id": "pipelines",
+        "name": "数据集成、质量与版本管理",
+        "nameEn": "Data integration, quality & versioning",
+        "slugs": [
+          "data-integration",
+          "pipeline-orchestration",
+          "data-quality",
+          "data-catalogs",
+          "data-transformation",
+          "data-version-control",
+          "business-intelligence"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "business",
+    "name": "商业与运营",
+    "nameEn": "Business & operations",
+    "sections": [
+      {
+        "id": "finance",
+        "name": "支付、汇款与个人财务",
+        "nameEn": "Payments, transfers & personal finance",
+        "slugs": [
+          "international-payments",
+          "cross-border-transfers",
+          "personal-budget-tools"
+        ]
+      },
+      {
+        "id": "growth",
+        "name": "营销、客户与建站运营",
+        "nameEn": "Marketing, customers & website operations",
+        "slugs": [
+          "crm-tools",
+          "newsletter-platforms",
+          "form-builders",
+          "web-analytics",
+          "headless-commerce"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lifestyle",
+    "name": "生活、运动与户外",
+    "nameEn": "Lifestyle, fitness & outdoors",
+    "sections": [
+      {
+        "id": "fitness",
+        "name": "健身、骑行与户外",
+        "nameEn": "Fitness, cycling & outdoors",
+        "slugs": [
+          "fitness-training",
+          "cycling-tools",
+          "outdoor-navigation",
+          "habit-tracking-tools"
+        ]
+      },
+      {
+        "id": "home",
+        "name": "智能家居",
+        "nameEn": "Smart home",
+        "slugs": [
+          "home-automation-platforms"
+        ]
+      }
+    ]
+  }
+]

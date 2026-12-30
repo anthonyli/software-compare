@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { categoryGroups, siteConfig } from "../config";
+import { categoryGroups, categoryNavigationGroups, siteConfig } from "../config";
 import { githubEntry, syncTime } from './github-data';
 import { pricingReviewDate } from './data-review.mjs';
 
@@ -70,8 +70,10 @@ const ROOT = path.resolve(
 );
 
 const KNOWN_GROUPS = new Map<string, { id: string; name: string }>();
-for (const g of categoryGroups) {
-  for (const slug of g.slugs) KNOWN_GROUPS.set(slug, { id: g.id, name: g.name });
+for (const g of categoryNavigationGroups) {
+  for (const section of g.sections) {
+    for (const slug of section.slugs) KNOWN_GROUPS.set(slug, { id: g.id, name: g.name });
+  }
 }
 
 function asStr(v: unknown, fallback = ""): string {
@@ -273,6 +275,12 @@ export function loadCatalog(): { categories: Category[]; issues: string[] } {
   }
 
   const known = new Set(categoryGroups.flatMap((g) => g.slugs));
+  for (const slug of known) {
+    if (!KNOWN_GROUPS.has(slug)) issues.push(`品类 ${slug} 尚未分配导航主题`);
+  }
+  for (const slug of KNOWN_GROUPS.keys()) {
+    if (!known.has(slug)) issues.push(`导航主题引用未注册品类：${slug}`);
+  }
   for (const slug of bySlug.keys()) {
     if (!known.has(slug)) {
       issues.push(`品类 ${slug} 未列入首页分组，已归入「其他」`);

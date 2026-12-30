@@ -1,3 +1,5 @@
+import navigationData from "./category-navigation.json" with { type: "json" };
+
 /**
  * 站点名称、域名等集中配置，改一处即可。
  */
@@ -12,7 +14,7 @@ export const siteConfig = {
   lang: "zh-CN",
 };
 
-/** 首页分组：slug 必须与数据里的品类 id 一致。 */
+/** 数据目录注册清单：为现有数据校验与采集维护保留。用户可见归属由 categoryNavigationGroups 定义。 */
 export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   { id: "cloud", name: "云服务与开发基础设施", slugs: ["transactional-email", "domain-registration", "authoritative-dns-hosting", "international-payments", "cross-border-transfers", "web-hosting", "overseas-vps", "http-web-servers", "cdn-edge-security", "cloud-sql-databases", "object-storage", "object-storage-clients", "backend-as-a-service", "uptime-monitoring", "website-change-monitoring", "log-management", "infrastructure-metrics-monitoring", "distributed-tracing", "error-tracking", "database-migrations", "service-discovery-config", "public-service-tunnels", "message-brokers", "search-engines", "in-memory-data-stores", "document-databases", "wide-column-databases", "graph-databases", "time-series-databases", "analytical-databases", "data-integration", "pipeline-orchestration", "data-quality", "data-catalogs", "data-transformation", "data-version-control", "web-analytics", "self-hosted-dashboards"] },
   { id: "network", name: "网络工具", slugs: ["proxy-clients", "browsers", "network-packet-analyzers", "network-speed-testing", "public-dns-resolvers", "self-hosted-dns", "http-debugging", "telegram-desktop-clients", "home-automation-platforms"] },
@@ -50,6 +52,9 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
     slugs: ["code-editors", "code-formatters-linters", "content-management-systems", "documentation-site-generators", "static-site-generators", "git-clients", "git-code-hosting", "git-hook-managers", "remote-desktop", "ssh-clients", "database-clients", "api-clients", "agent-browser-tools", "agent-execution-sandboxes", "managed-code-sandboxes", "agent-code-intelligence", "multi-repo-code-search", "mcp-testing-tools", "ai-code-review", "api-mocking-tools", "api-spec-quality", "api-sdk-generators", "performance-test-tools", "web-e2e-testing", "web-accessibility-testing", "javascript-unit-testing", "python-unit-testing", "mobile-development-ides", "mobile-frameworks", "game-engines", "game-level-editors", "localization-management", "mobile-app-ui-testing", "cli-task-runners", "desktop-package-managers", "runtime-version-managers", "python-package-managers", "javascript-package-managers", "native-build-tools", "cli-frameworks", "tui-frameworks", "terminal-emulators", "shell-interpreters", "shell-prompt-tools", "terminal-multiplexers", "terminal-recording-tools", "shell-history-tools", "cli-file-search", "cli-directory-jump", "cli-file-viewers", "cli-structured-data", "cli-diff-tools", "desktop-virtual-machines", "website-to-desktop", "local-container-environments", "container-management", "kubernetes-clients", "infrastructure-as-code", "host-configuration-management", "ci-cd-platforms", "release-management-tools", "github-actions-workflow-tools", "feature-flag-platforms", "kubernetes-gitops", "oci-image-builders", "oci-container-registries", "package-artifact-repositories", "dependency-update-automation", "software-vulnerability-scanners", "static-code-security-scanners", "application-secrets-management", "developer-secret-scanners", "sbom-tools", "diagrams-as-code", "workflow-automation", "vector-databases", "llm-serving-runtimes", "api-gateways", "api-documentation-tools", "headless-commerce", "mobile-screen-mirroring", "database-modeling-tools", "mobile-app-demo-recording", "binary-serialization", "rpc-frameworks", "compiler-cache-tools"],
   },
 ];
+
+/** 用户可见的分类主题。每个注册 slug 必须且只能出现一次。 */
+export const categoryNavigationGroups = navigationData;
 
 export const featureLabels: Record<string, string> = {
   yes: "✓",

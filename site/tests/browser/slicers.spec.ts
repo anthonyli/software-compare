@@ -4,6 +4,7 @@ for (const width of [1280, 390]) {
   test(`3D slicers cover and comparison work at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
+    await page.locator('#topic-creative-cad3d').click();
     const cover = page.locator('#categories img[src="/categories/3d-print-slicers.svg"]');
     await cover.scrollIntoViewIfNeeded();
     await expect.poll(() => cover.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);

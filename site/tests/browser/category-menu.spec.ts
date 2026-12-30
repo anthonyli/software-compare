@@ -52,5 +52,6 @@ test('open category menu resizes and keeps final link usable', async ({page}) =>
   const href = await last.getAttribute('href');
   await last.press('Enter');
   await expect(page).toHaveURL(new RegExp(`${href}$`));
+  await expect(page.locator(href!.slice(1))).toHaveAttribute('aria-current','true');
   await expect(page.locator('[data-cat-panel]')).toBeHidden();
 });

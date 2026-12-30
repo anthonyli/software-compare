@@ -258,17 +258,17 @@ export const categoryNames: Record<string, { zh: string; en: string }> = {
 };
 
 export const groupNames: Record<string, { zh: string; en: string }> = {
-  "cloud": { zh: "云服务与开发基础设施", en: "Cloud & developer infrastructure" },
-  lifestyle: { zh: "运动与户外", en: "Fitness & outdoors" },
-  ai: { zh: "AI 工具", en: "AI tools" },
-  creative: { zh: "设计与摄影", en: "Design & photography" },
-  office: { zh: "办公效率", en: "Productivity" },
-  media: { zh: "影音媒体", en: "Media" },
-  files: { zh: "文件工具", en: "Files" },
-  system: { zh: "系统工具", en: "System" },
-  network: { zh: "网络工具", en: "Network tools" },
-  security: { zh: "安全隐私", en: "Security & privacy" },
-  dev: { zh: "开发工具", en: "Developer tools" },
+  "media": { zh: "影音与创作", en: "Media & creation" },
+  "ai": { zh: "AI 与智能体", en: "AI & agents" },
+  "office": { zh: "办公与协作", en: "Office & collaboration" },
+  "creative": { zh: "设计、摄影与 3D", en: "Design, photography & 3D" },
+  "system": { zh: "系统与文件", en: "System & files" },
+  "network": { zh: "网络与安全", en: "Networking & security" },
+  "dev": { zh: "开发与测试", en: "Development & testing" },
+  "cloud": { zh: "云服务与运维", en: "Cloud & operations" },
+  "data": { zh: "数据库与数据工程", en: "Databases & data engineering" },
+  "business": { zh: "商业与运营", en: "Business & operations" },
+  "lifestyle": { zh: "生活、运动与户外", en: "Lifestyle, fitness & outdoors" },
   other: { zh: "其他", en: "Other" },
 };
 
