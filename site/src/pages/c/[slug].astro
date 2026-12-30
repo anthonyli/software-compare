@@ -197,6 +197,7 @@ const sortedProducts = [...category.products].sort((a, b) => {
       {category.slug === "mobile-screen-mirroring" && category.notes && <p class="mt-3 text-sm text-muted" data-mobile-mirroring-notes><T zh={category.notes} en={tr(category.notes)} /></p>}
       {category.slug === "mobile-app-demo-recording" && category.notes && <p class="mt-3 text-sm text-muted" data-mobile-app-demo-notes><T zh={category.notes} en={tr(category.notes)} /></p>}
       {category.slug === "headless-commerce" && category.notes && <p class="mt-3 text-sm text-muted" data-headless-commerce-notes><T zh={category.notes} en={tr(category.notes)} /></p>}
+      {category.slug === "artifact-registries" && category.notes && <p class="mt-3 text-sm text-muted" data-artifact-registries-notes><T zh={category.notes} en={tr(category.notes)} /></p>}
       {category.slug === "content-management-systems" && category.notes && <p class="mt-3 text-sm text-muted" data-content-management-systems-notes><T zh={category.notes} en={tr(category.notes)} /></p>}
       {category.slug === "ai-code-review" && category.notes && <p class="mt-3 text-sm text-muted" data-ai-code-review-notes><T zh={category.notes} en={tr(category.notes)} /></p>}
       {category.slug === "private-overlay-networks" && category.notes && <p class="mt-3 text-sm text-muted" data-private-overlay-networks-notes><T zh={category.notes} en={tr(category.notes)} /></p>}
@@ -264,6 +265,18 @@ const sortedProducts = [...category.products].sort((a, b) => {
             { value: "", label: ui.zh.all, labelEn: ui.en.all },
             { value: "site", label: "网站型（可支持 Headless）", labelEn: "Site-oriented (may support headless)" },
             { value: "api-first", label: "API-first Headless", labelEn: "API-first headless" },
+          ]}
+        />}
+        {category.slug === "artifact-registries" && <FilterMenu
+          name="deployment"
+          label="仓库类型"
+          labelEn="Registry type"
+          value=""
+          options={[
+            { value: "", label: ui.zh.all, labelEn: ui.en.all },
+            { value: "oci-registry", label: "OCI 镜像仓库", labelEn: "OCI image registry" },
+            { value: "multi-format", label: "多格式制品仓库", labelEn: "Multi-format repository" },
+            { value: "npm-registry", label: "npm 专项仓库", labelEn: "npm-focused registry" },
           ]}
         />}
         <FilterMenu
@@ -344,7 +357,7 @@ const sortedProducts = [...category.products].sort((a, b) => {
                   data-oss={p.open_source ? "1" : "0"}
                   data-platforms={p.platforms.join(",")}
                   data-status={p.maintenance_status || ""}
-                  data-deployment={category.slug === "team-project-management" ? p.features.self_host?.value || "unknown" : category.slug === "content-management-systems" ? p.category_variant : undefined}
+                  data-deployment={category.slug === "team-project-management" ? p.features.self_host?.value || "unknown" : (category.slug === "content-management-systems" || category.slug === "artifact-registries") ? p.category_variant : undefined}
                 >
                   <td class="sticky-col">
                     <div class="flex items-start justify-between gap-2">
@@ -437,7 +450,7 @@ const sortedProducts = [...category.products].sort((a, b) => {
             data-oss={p.open_source ? "1" : "0"}
             data-platforms={p.platforms.join(",")}
             data-status={p.maintenance_status || ""}
-                  data-deployment={category.slug === "team-project-management" ? p.features.self_host?.value || "unknown" : category.slug === "content-management-systems" ? p.category_variant : undefined}
+                  data-deployment={category.slug === "team-project-management" ? p.features.self_host?.value || "unknown" : (category.slug === "content-management-systems" || category.slug === "artifact-registries") ? p.category_variant : undefined}
           >
             <div class="flex items-start justify-between gap-3">
               <div class="flex min-w-0 items-center gap-2">

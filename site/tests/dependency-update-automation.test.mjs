@@ -15,7 +15,7 @@ test('dependency update automation distinguishes core, native service, lockfiles
 test('dependency update facts have bilingual notes and developer grouping',()=>{
  for(const x of [c.notes,...c.products.flatMap(p=>[p.summary,p.price_summary,p.free_tier_limits,p.latest_release_date_note,...p.prices.map(x=>x.note),...Object.values(p.features).map(x=>x.note)])]){assert.equal(typeof en[x],'string',x);assert(en[x].length>0);assert.doesNotMatch(en[x],/[\u4e00-\u9fff]/,x)}
  const t=p=>fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8');
- assert.match(t('site/src/config.ts'),/"package-artifact-repositories", "dependency-update-automation", "software-vulnerability-scanners"/);
+ assert.match(t('site/src/config.ts'),/"artifact-registries", "dependency-update-automation", "software-vulnerability-scanners"/);
  assert.match(t('site/src/i18n/labels.ts'),/"dependency-update-automation": \{ zh: "依赖版本更新自动化", en: "Dependency update automation" \}/);
  assert.match(t('site/public/categories/dependency-update-automation.svg'),/viewBox="0 0 480 260"/);
 });
