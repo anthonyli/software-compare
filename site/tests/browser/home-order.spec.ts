@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import nav from '../../src/category-navigation.json';
+import nav from '../../src/category-navigation.json' with { type: 'json' };
 test('homepage keeps media first and presents a manageable topic at a time',async({page})=>{
  await page.goto('/');
  const groups=page.locator('#categories > [data-category-group]');
