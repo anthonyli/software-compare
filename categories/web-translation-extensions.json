@@ -1,0 +1,593 @@
+{
+  "category_slug": "web-translation-extensions",
+  "category_name_zh": "网页双语翻译与语言学习扩展",
+  "collected_at": "2026-12-30",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较浏览器扩展或其相关网页阅读功能，不把桌面 OCR、独立翻译 API 或移动应用能力一概算给扩展。区分免费基础引擎、内置 AI 额度、既有字幕与语音转写；本地识别或翻译缓存不等同离线生成译文。保留原文与术语一致性是选型因素，不以营销准确率作实测排行。云端文档或网页内容可能传给所选服务，私密网页优先避免上传并核实隐私处理。",
+  "features": [
+    {
+      "key": "bilingual",
+      "label": "网页双语对照"
+    },
+    {
+      "key": "selection",
+      "label": "划词与段落翻译"
+    },
+    {
+      "key": "subtitles",
+      "label": "现有视频字幕翻译"
+    },
+    {
+      "key": "asr",
+      "label": "无字幕语音转写"
+    },
+    {
+      "key": "pdf",
+      "label": "PDF 文档翻译"
+    },
+    {
+      "key": "glossary",
+      "label": "术语表与自定义词汇"
+    },
+    {
+      "key": "byok",
+      "label": "自配服务与密钥"
+    },
+    {
+      "key": "local",
+      "label": "本地翻译模型"
+    },
+    {
+      "key": "learning",
+      "label": "词汇收藏与复习"
+    }
+  ],
+  "products": [
+    {
+      "id": "trancy",
+      "name": "Trancy",
+      "official_url": "https://www.trancy.org/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux",
+        "iOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "专有许可",
+      "pricing_model": "免费增值",
+      "summary": "浏览器双语网页阅读、视频字幕和语言学习工具，可阅读、收藏、复习词句并配置翻译引擎。",
+      "price_summary": "免费网页及已有字幕翻译；Premium 和 Advanced AI 付费，官方价格未正常显示，具体金额未核实。",
+      "free_tier_limits": "官网免费档明确不限词句翻译、已有视频双语字幕及其下载，词/句收藏分别 100/50；价格比较表列免费 PDF 50 页/月（高级功能描述侧重 Premium，具体以账户实际额度为准）。Premium 2,000 PDF 页/月、YouTube AI 转写 40 个视频/天；Advanced AI 4,000 页/月、60 视频/天、20M tokens/月。付费价格页面显示 0 占位，不能视为免费；试用后续费条件按方案，未开通。已有字幕与无字幕 AI 转写不等价。浏览器插件与 Trancy Air 桌面端独立，按所选引擎及隐私政策判断传输，不认为默认本地翻译。",
+      "prices": [
+        {
+          "plan": "免费档",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "基本功能免费；第三方模型或翻译服务费用独立。"
+        },
+        {
+          "plan": "Premium / Advanced AI",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "订阅金额未正常显示；按地区、计划及结算页核对，不将 0 当真实价格。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": "8.0.9",
+      "latest_release_date": "2026-12-11",
+      "latest_release_date_note": "Chrome 商店 8.0.9 更新日期；非所有平台的统一版本。",
+      "maintenance_status": "活跃",
+      "features": {
+        "bilingual": {
+          "value": "yes",
+          "note": "原文与译文显示，或仅显示翻译。"
+        },
+        "selection": {
+          "value": "yes",
+          "note": "免费词句翻译与悬停查词。"
+        },
+        "subtitles": {
+          "value": "yes",
+          "note": "YouTube、Netflix 等已支持平台；已有字幕可双语显示、导出。"
+        },
+        "asr": {
+          "value": "paid",
+          "note": "Premium 40 视频/天，Advanced 60 视频/天。"
+        },
+        "pdf": {
+          "value": "partial",
+          "note": "价格表列 50/2,000/4,000 页每月，免费实际权益需核对。"
+        },
+        "glossary": {
+          "value": "partial",
+          "note": "词汇学习、个人收藏与词典；专业术语一致性未实测。"
+        },
+        "byok": {
+          "value": "yes",
+          "note": "自定义翻译引擎 API Key，具体支持看场景。"
+        },
+        "local": {
+          "value": "unknown",
+          "note": "未核实浏览器端独立离线生成译文。"
+        },
+        "learning": {
+          "value": "yes",
+          "note": "收藏、词书、闪卡和学习中心；免费收藏有上限。"
+        }
+      },
+      "sources": [
+        "https://www.trancy.org/en/pricing",
+        "https://www.trancy.org/en/changelog",
+        "https://manual.trancy.org/en/get-started/use-extension/custom-translation-engine",
+        "https://manual.trancy.org/en/legal/privacy-policy",
+        "https://chromewebstore.google.com/detail/trancy-dual-subtitles-ai/mjdbhokoopacimoekfgkcoogikbfgngb"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "immersive-translate",
+      "name": "沉浸式翻译 (Immersive Translate)",
+      "official_url": "https://immersivetranslate.com/",
+      "github_url": "https://github.com/immersive-translate/immersive-translate",
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux",
+        "iOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "专有许可",
+      "pricing_model": "免费增值",
+      "summary": "网页、PDF、电子书与视频字幕双语翻译，按场景选择传统或 AI 引擎。",
+      "price_summary": "免费基础翻译；官网 Pro 首年 US$83.92、续年 US$119.88，Max 首年 US$167.92、续年 US$239.88，限时年付活动。",
+      "free_tier_limits": "免费网页、非扫描普通 PDF、已有 YouTube 双语字幕、电子书和输入框翻译标为不限量，受合理使用与反滥用约束。Pro 高级模型 20M tokens/月；Max 高级 50M 加顶级 2M tokens/月。PDF Pro 与扫描件、公式处理、版式保留功能不能按普通 PDF 免费档推断；AI 生成字幕、导出等看具体套餐和额度。活动报价为已核官网当日展示、3 天试用后按首年金额扣款、次年另价，其他地区可能不同。当前产品闭源，GitHub 仅发布和反馈，旧开源版本已归档；Stars 不是当前源码项目。官网称直连自配 Key 的内容发给所选服务；云端 PDF 可传第三方处理，不能用不保存原文承诺代替第三方隐私核验。",
+      "prices": [
+        {
+          "plan": "免费档",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "基本功能免费；第三方模型或翻译服务费用独立。"
+        },
+        {
+          "plan": "Pro 首年促销",
+          "price": "83.92",
+          "currency": "USD",
+          "period": "year",
+          "note": "官网活动首年，第二年 US$119.88；地区及活动以结算为准。"
+        },
+        {
+          "plan": "Max 首年促销",
+          "price": "167.92",
+          "currency": "USD",
+          "period": "year",
+          "note": "官网活动首年，第二年 US$239.88；地区及活动以结算为准。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": "v1.36.7",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub 发布页列 12 月 24 日，精确时区未核实；仓库仅发布与反馈，不含当前源码。",
+      "maintenance_status": "活跃",
+      "features": {
+        "bilingual": {
+          "value": "yes",
+          "note": "正文双语或整页/仅译文。"
+        },
+        "selection": {
+          "value": "yes",
+          "note": "划词、悬停与输入框翻译。"
+        },
+        "subtitles": {
+          "value": "yes",
+          "note": "支持已有字幕的 YouTube 等指定平台。"
+        },
+        "asr": {
+          "value": "partial",
+          "note": "另有无字幕 AI 生成，套餐和额度依功能；不等同免费已有字幕。"
+        },
+        "pdf": {
+          "value": "yes",
+          "note": "普通非扫描 PDF 免费；PDF Pro 扩展扫描等能力。"
+        },
+        "glossary": {
+          "value": "yes",
+          "note": "部分服务支持术语库、领域与上下文。"
+        },
+        "byok": {
+          "value": "yes",
+          "note": "可选择引擎及自配 API；服务费用独立。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "支持自配 Ollama；1.35.2 起另有 Pro/Max 浏览器本地翻译，均依浏览器与配置。"
+        },
+        "learning": {
+          "value": "unknown",
+          "note": "未核实独立词汇复习体系，非主要定位。"
+        }
+      },
+      "sources": [
+        "https://github.com/immersive-translate/immersive-translate",
+        "https://github.com/immersive-translate/immersive-translate/releases/tag/v1.36.7",
+        "https://github.com/immersive-translate/immersive-translate/blob/main/README_english.md",
+        "https://immersivetranslate.com/en/pricing/",
+        "https://immersivetranslate.com/docs/features/pdf/",
+        "https://immersivetranslate.com/en/docs/",
+        "https://immersivetranslate.com/en/docs/PRIVACY",
+        "https://immersivetranslate.com/en/security/",
+        "https://immersivetranslate.com/zh-Hans/docs/services/ollama/",
+        "https://immersivetranslate.com/zh-Hans/docs/CHANGELOG/"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "read-frog",
+      "name": "Read Frog (陪读蛙)",
+      "official_url": "https://www.readfrog.app/",
+      "github_url": "https://github.com/mengxi-ream/read-frog",
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "免费增值",
+      "summary": "开源浏览器双语翻译与语言学习扩展；配合词汇、闪卡和可选托管内置模型。",
+      "price_summary": "传统翻译或自配 Key 可免账号使用；当前 Pro US$49/年，Ultra US$129/年；模型服务费用独立。",
+      "free_tier_limits": "扩展源码 v1.71.2 为 GPL-3.0，个别商业授权和服务器功能另行区分。无账号可网页、选区、输入框、已有字幕翻译并自配 Key；未登录内置 AI 仅少量每日自定义 AI Actions，登录免费每周约 120,000 tokens 共享，不累计。PDF 独立 Web 服务、需上传，免费一份，不走自配 Key；最多每份 100 页/50 MB，上限不等于免费额度。无字幕语音转写为 Pro/Ultra；词汇笔记免费额度有限。价格页年费当前 Pro 49/Ultra 129 美元，内置 AI token 约数取决于模型，周期每周重置；不可混用历史早鸟价格。",
+      "prices": [
+        {
+          "plan": "免费档",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "基本功能免费；第三方模型或翻译服务费用独立。"
+        },
+        {
+          "plan": "Pro 年付",
+          "price": "49",
+          "currency": "USD",
+          "period": "year",
+          "note": "当前官网年付总价。"
+        },
+        {
+          "plan": "Ultra 年付",
+          "price": "129",
+          "currency": "USD",
+          "period": "year",
+          "note": "当前官网年付总价。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": "v1.71.2",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub 发布页列 12 月 26 日，精确时区未核实；自动同步按仓库发行记录。",
+      "maintenance_status": "活跃",
+      "features": {
+        "bilingual": {
+          "value": "yes",
+          "note": "正文/全文双语或仅译文，可按站点自动翻译。"
+        },
+        "selection": {
+          "value": "yes",
+          "note": "划词、输入框与段落。"
+        },
+        "subtitles": {
+          "value": "yes",
+          "note": "支持指定视频站；已有字幕可使用自配模型。"
+        },
+        "asr": {
+          "value": "paid",
+          "note": "Pro/Ultra AI 字幕使用内置服务。"
+        },
+        "pdf": {
+          "value": "partial",
+          "note": "独立上传 PDF 网页，免费一份，不能使用自配 Key。"
+        },
+        "glossary": {
+          "value": "yes",
+          "note": "术语表仅对各翻译功能所选 LLM 生效；命中词随提示发送给模型，纯翻译 API 忽略术语表。支持 CSV 导入导出及可选 Google Drive 同步。"
+        },
+        "byok": {
+          "value": "yes",
+          "note": "Google/Microsoft 无 Key；LLM 可自配。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "可连接本地模型；PDF 与 AI 字幕不是离线功能。"
+        },
+        "learning": {
+          "value": "yes",
+          "note": "Notebase、词汇与闪卡，账号及免费额度约束。"
+        }
+      },
+      "sources": [
+        "https://github.com/mengxi-ream/read-frog",
+        "https://github.com/mengxi-ream/read-frog/releases/tag/v1.71.2",
+        "https://github.com/mengxi-ream/read-frog/blob/v1.71.2/LICENSE",
+        "https://www.readfrog.app/en/docs/account-and-plans",
+        "https://www.readfrog.app/en/pricing",
+        "https://www.readfrog.app/en/docs/pdf-translation",
+        "https://www.readfrog.app/en/docs/providers/overview",
+        "https://www.readfrog.app/en/docs/providers/ollama",
+        "https://www.readfrog.app/en/docs/page-translation",
+        "https://www.readfrog.app/zh/docs/glossary"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "kiss-translator",
+      "name": "KISS Translator (简约翻译)",
+      "official_url": "https://kiss-translator.rayjar.com/",
+      "github_url": "https://github.com/fishjar/kiss-translator",
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "完全免费",
+      "summary": "开源网页双语扩展及油猴脚本；面向自定义翻译服务、本地模型和规则。",
+      "price_summary": "扩展源码免费，无订阅要求；联网引擎和自建/计算另计。",
+      "free_tier_limits": "GPL-3.0 v2.2.10，桌面 Chrome/Edge/Firefox 完整版提供本地 AI、服务插件、文件翻译；Lite 去掉端侧运行时，油猴脚本也缺扩展专属入口。Safari 原生扩展未支持；iOS 脚本路径依赖 Userscripts，不能视为同等。当地模型需下载和硬件能力，可用 WebGPU/WASM 或本地 Ollama OpenAI 兼容接口；并非所有场景自动离线。PDF 可分阶段识别、翻译并导出 Markdown/HTML/ZIP，不还原 PDF 排版或导出 PDF；第三方 OCR/ASR/模型费用和数据传输依配置。",
+      "prices": [
+        {
+          "plan": "免费档",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "基本功能免费；第三方模型或翻译服务费用独立。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": "v2.2.10",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub 发布页列 12 月 19 日，精确时区未核实。",
+      "maintenance_status": "活跃",
+      "features": {
+        "bilingual": {
+          "value": "yes",
+          "note": "原文对照、翻译范围和站点规则。"
+        },
+        "selection": {
+          "value": "yes",
+          "note": "划词、查词、输入框与网页。"
+        },
+        "subtitles": {
+          "value": "yes",
+          "note": "YouTube 双语字幕、合并及断句。"
+        },
+        "asr": {
+          "value": "yes",
+          "note": "可选 ASR 生成字幕，取决于服务和模型。"
+        },
+        "pdf": {
+          "value": "yes",
+          "note": "完整版独立文件翻译，PDF 不支持还原版式的 PDF 输出。"
+        },
+        "glossary": {
+          "value": "yes",
+          "note": "专业术语库、规则与提示词模板。"
+        },
+        "byok": {
+          "value": "yes",
+          "note": "按任务选服务、接口插件和 Key。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "完整版 WebGPU/WASM 或本地 Ollama；Lite 不含端侧运行时。"
+        },
+        "learning": {
+          "value": "partial",
+          "note": "生词收藏；完整复习体系未核实。"
+        }
+      },
+      "sources": [
+        "https://github.com/fishjar/kiss-translator",
+        "https://github.com/fishjar/kiss-translator/releases/tag/v2.2.10",
+        "https://github.com/fishjar/kiss-translator/blob/v2.2.10/LICENSE",
+        "https://github.com/fishjar/kiss-translator/blob/v2.2.10/README.md",
+        "https://github.com/fishjar/kiss-translator/blob/v2.2.10/PRIVACY.md",
+        "https://kiss-translator.rayjar.com/"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "deepl-browser-extension",
+      "name": "DeepL 浏览器扩展",
+      "official_url": "https://www.deepl.com/en/chrome-extension",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": false,
+      "license": "专有许可",
+      "pricing_model": "免费增值",
+      "summary": "DeepL 官方浏览器翻译与写作助手；免费划词，Pro 整页翻译及术语表。",
+      "price_summary": "免费档字符受限；德国官网 Individual EUR 89.88/年，Team EUR 299.88/人/年，Business EUR 599.88/人/年（按标示年付月均价计算）。",
+      "free_tier_limits": "Chrome、Edge、Firefox 免费安装；整页及自动翻译需 Translator Pro，官网套餐 Individual 300,000 字符/月、3 个文件/月、1 术语表，Team 1,000,000 字符/人/月；Business 不限字符受条款约束。不把旧宣传“Pro 无限字符”泛化。桌面端与浏览扩展独立，不把 Translator Web 文档翻译视为插件原位 PDF。免费版可用提交内容改进服务，官网商店提醒不要处理机密或个人数据；Pro 条款与独立 Write/API 计费分开。没有核实原文并排阅读或视频双语字幕。",
+      "prices": [
+        {
+          "plan": "免费档",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "基本功能免费；第三方模型或翻译服务费用独立。"
+        },
+        {
+          "plan": "Individual 德国年付",
+          "price": "89.88",
+          "currency": "EUR",
+          "period": "year",
+          "note": "官网月均 7.49 欧元，按年计费。"
+        },
+        {
+          "plan": "Team 德国年付",
+          "price": "299.88",
+          "currency": "EUR",
+          "period": "year",
+          "note": "每人，官网月均 24.99 欧元。"
+        },
+        {
+          "plan": "Business 德国年付",
+          "price": "599.88",
+          "currency": "EUR",
+          "period": "year",
+          "note": "每人，官网月均 49.99 欧元。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": "1.111.0",
+      "latest_release_date": "2026-12-14",
+      "latest_release_date_note": "Chrome 商店登记版本及更新日；非各浏览器同版本。",
+      "maintenance_status": "活跃",
+      "features": {
+        "bilingual": {
+          "value": "partial",
+          "note": "Pro 整页翻译；不确认同时保留原文对照。"
+        },
+        "selection": {
+          "value": "yes",
+          "note": "免费划词受字符限制。"
+        },
+        "subtitles": {
+          "value": "unknown",
+          "note": "支持在视频站选字，不证明专用双语字幕。"
+        },
+        "asr": {
+          "value": "unknown",
+          "note": "未核实扩展内 AI 转写。"
+        },
+        "pdf": {
+          "value": "partial",
+          "note": "Translator 提供独立文件翻译，扩展内原位 PDF 未核实。"
+        },
+        "glossary": {
+          "value": "paid",
+          "note": "Pro 可应用词汇表，等级及数量有限。"
+        },
+        "byok": {
+          "value": "no",
+          "note": "官方扩展使用 DeepL 服务/登录，不提供可切换多服务商。"
+        },
+        "local": {
+          "value": "no",
+          "note": "依赖 DeepL 云服务翻译。"
+        },
+        "learning": {
+          "value": "unknown",
+          "note": "词典与保存译文不等于闪卡复习体系。"
+        }
+      },
+      "sources": [
+        "https://www.deepl.com/en/chrome-extension",
+        "https://www.deepl.com/en/pro",
+        "https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions",
+        "https://support.deepl.com/hc/en-us/articles/4407516019218-Get-started-DeepL-browser-extensions",
+        "https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "twp",
+      "name": "TWP – Translate Web Pages",
+      "official_url": "https://github.com/FilipePS/Traduzir-paginas-web",
+      "github_url": "https://github.com/FilipePS/Traduzir-paginas-web",
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android"
+      ],
+      "open_source": true,
+      "license": "MPL-2.0",
+      "pricing_model": "完全免费",
+      "summary": "开源页面翻译扩展，支持选区、原位全文替换及 Google/Bing/Yandex 等引擎。",
+      "price_summary": "开源扩展免费，第三方翻译服务受各自可用性和条款约束。",
+      "free_tier_limits": "MPL-2.0 v10.2.1.0 官方版本 Chrome/Edge/Firefox；Android 有 Firefox 官方移动扩展，其他同名产品未必官方。整页在当前标签内替换，悬停可查看原文或译文；不把悬停等同逐段双语并排。DeepL 选中文字新版不再打开新标签；曾文档化可自配 DeepL Free API，但不用于整页，当前具体 Key 配置需按版本验证。历史版本提供独立 PDF 工具，当前同等能力未核实。翻译发生时文本发给所选在线服务（或使用缓存）；本地语言检测不代表本地生成译文。",
+      "prices": [
+        {
+          "plan": "免费档",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "基本功能免费；第三方模型或翻译服务费用独立。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": "v10.2.1.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub 发布页列 8 月 16 日，精确时区未核实。",
+      "maintenance_status": "活跃",
+      "features": {
+        "bilingual": {
+          "value": "partial",
+          "note": "整页原位替换及悬停原文，不是完整逐段双语对照。"
+        },
+        "selection": {
+          "value": "yes",
+          "note": "划词与全文，支持单独设置引擎。"
+        },
+        "subtitles": {
+          "value": "unknown",
+          "note": "未核实专门视频双语字幕。"
+        },
+        "asr": {
+          "value": "unknown",
+          "note": "未核实无字幕转写。"
+        },
+        "pdf": {
+          "value": "unknown",
+          "note": "历史独立 PDF 工具当前未核实。"
+        },
+        "glossary": {
+          "value": "unknown",
+          "note": "未核实用户术语表。"
+        },
+        "byok": {
+          "value": "partial",
+          "note": "可切换在线引擎，曾提供 DeepL Free API 划词 Key；当前设置待核实。"
+        },
+        "local": {
+          "value": "no",
+          "note": "翻译需在线服务，语言检测或缓存并非离线翻译。"
+        },
+        "learning": {
+          "value": "unknown",
+          "note": "未核实词汇收藏及复习。"
+        }
+      },
+      "sources": [
+        "https://github.com/FilipePS/Traduzir-paginas-web",
+        "https://github.com/FilipePS/Traduzir-paginas-web/releases/tag/v10.2.1.0",
+        "https://github.com/FilipePS/Traduzir-paginas-web/blob/v10.2.1.0/LICENSE",
+        "https://github.com/FilipePS/Traduzir-paginas-web/discussions/537",
+        "https://github.com/FilipePS/Traduzir-paginas-web/discussions/658"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    }
+  ]
+}
