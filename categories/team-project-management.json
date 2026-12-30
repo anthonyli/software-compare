@@ -1,13 +1,17 @@
 {
-  "category_slug": "cloud-team-project-management",
-  "category_name_zh": "云端团队项目管理",
+  "category_slug": "team-project-management",
+  "category_name_zh": "团队项目管理",
   "collected_at": "2026-12-27",
   "collected_at_timezone": "Asia/Shanghai",
-  "notes": "比较托管云端团队项目管理，不是个人待办或免费自建开源核心。免费人数、工作区、任务与自动化的额度范围不同；年付按每人每年及最低席位理解，不把 AI 赠金或折扣视为永久不限量。工程迭代、通用任务、时间线和原生工时应分开判断，导出不必然等同可完整恢复。",
+  "notes": "比较团队项目管理，而非个人待办清单。云端托管、自建核心与付费云服务分开核算：免费云档不等于免费自建；自建仍有主机运维成本。年付按每人每年及最低席位理解，不把赠金或折扣视为永久不限量。看板、迭代、甘特图与原生工时分别判断；导出不必然等同可完整恢复。未核实的跨部署功能保留为未知。",
   "features": [
     {
+      "key": "self_host",
+      "label": "免费自建核心"
+    },
+    {
       "key": "free",
-      "label": "永久免费基础档"
+      "label": "永久免费云端基础档"
     },
     {
       "key": "board",
@@ -23,11 +27,15 @@
     },
     {
       "key": "time",
-      "label": "原生工时记录"
+      "label": "工时记录"
     },
     {
       "key": "docs",
       "label": "项目文档 / Wiki"
+    },
+    {
+      "key": "roles",
+      "label": "角色与权限"
     },
     {
       "key": "automation",
@@ -35,26 +43,686 @@
     },
     {
       "key": "api",
-      "label": "开放 API / Agent 接入"
-    },
-    {
-      "key": "roles",
-      "label": "细化角色权限"
+      "label": "API 与集成"
     },
     {
       "key": "sso",
-      "label": "企业 SSO / SCIM"
+      "label": "组织登录 / SSO"
     },
     {
       "key": "export",
       "label": "数据导出"
-    },
-    {
-      "key": "self_host",
-      "label": "官方可自建核心"
     }
   ],
   "products": [
+    {
+      "id": "openproject",
+      "name": "OpenProject",
+      "official_url": "https://www.openproject.org/",
+      "github_url": "https://github.com/opf/openproject",
+      "license": "GPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux（服务端）"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向工程和组织的项目管理平台，支持工作包、敏捷与传统时间计划。",
+      "price_summary": "Community 自建无限用户和项目；云 Basic 年付每人 71.40 欧元（至少 5 人、357 欧元/年），无永久免费云。",
+      "free_tier_limits": "Community 免费自建，主机运维另计。官网实时计算器的云 Basic 年付每人 €71.40 或 US$87，至少 5 人，最低 €357 或 US$435/年；月付每人 €6.95 或 US$8.50，最低 €34.75 或 US$42.50/月。自建 Enterprise Basic 年付最少 25 人，最低 €1,785 或 US$2,175/年；Professional 最少 25 人，年付 €131.40 或 US$162/人/年；Premium 最少 100 人，€191.40 或 US$234/人/年；Corporate 询价。云试用 14 天不是永久免费。Community 有基础看板、甘特图、Scrum、工时、Wiki、基本昨日基线、LDAP/2FA；高级看板、完整历史基线、企业 SSO 和高级工作流属于付费范围。",
+      "prices": [
+        {
+          "plan": "免费自建核心",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Community 自建无限用户与项目。"
+        },
+        {
+          "plan": "Cloud Basic 年付 / 人 (EUR)",
+          "price": "71.40",
+          "currency": "EUR",
+          "period": "year",
+          "note": "至少 5 人，最低 €357/年。"
+        },
+        {
+          "plan": "Cloud Basic 月付 / 人 (EUR)",
+          "price": "6.95",
+          "currency": "EUR",
+          "period": "month",
+          "note": "至少 5 人，最低 €34.75/月。"
+        },
+        {
+          "plan": "Cloud Basic 年付 / 人 (USD)",
+          "price": "87",
+          "currency": "USD",
+          "period": "year",
+          "note": "至少 5 人，最低 US$435/年。"
+        },
+        {
+          "plan": "Enterprise Basic 自建年付 / 人 (EUR)",
+          "price": "71.40",
+          "currency": "EUR",
+          "period": "year",
+          "note": "至少 25 人，最低 €1,785/年。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "社区版不限用户与项目。"
+        },
+        "free": {
+          "value": "unknown",
+          "note": ""
+        },
+        "board": {
+          "value": "partial",
+          "note": "基础看板免费；高级看板另计。"
+        },
+        "scrum": {
+          "value": "yes",
+          "note": "Scrum 待办与冲刺。"
+        },
+        "gantt": {
+          "value": "yes",
+          "note": "依赖关系与甘特图；完整历史基线另计。"
+        },
+        "time": {
+          "value": "yes",
+          "note": "工作包工时。"
+        },
+        "docs": {
+          "value": "yes",
+          "note": "项目 Wiki。"
+        },
+        "roles": {
+          "value": "partial",
+          "note": "基础角色；高级工作流付费。"
+        },
+        "automation": {
+          "value": "unknown",
+          "note": ""
+        },
+        "api": {
+          "value": "yes",
+          "note": "REST API 和 MCP；需按实例权限配置。"
+        },
+        "sso": {
+          "value": "partial",
+          "note": "LDAP/2FA 免费，企业 SSO 付费。"
+        },
+        "export": {
+          "value": "partial",
+          "note": "自建可备份；甘特 PDF 导出附加功能。"
+        }
+      },
+      "sources": [
+        "https://www.openproject.org/",
+        "https://github.com/opf/openproject",
+        "https://github.com/opf/openproject/releases/tag/v18.0.3",
+        "https://www.openproject.org/community-edition/",
+        "https://www.openproject.org/pricing/",
+        "https://www.openproject.org/assets/javascripts/pricing-50ce5b32.js",
+        "https://www.openproject.org/docs/"
+      ],
+      "github_stars": 18608,
+      "latest_release": "18.0.3",
+      "latest_release_date": "2026-12-21 17:39",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "plane",
+      "name": "Plane",
+      "official_url": "https://plane.so/",
+      "github_url": "https://github.com/makeplane/plane",
+      "license": "AGPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux（服务端）"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向研发和产品团队的工作项、周期、模块与项目协作平台。",
+      "price_summary": "Community 自建不限人数；Cloud 免费和 Commercial 自建免费均为每空间 12 人，Pro 年付 US$72/人。",
+      "free_tier_limits": "AGPL Community 独立自建，不依赖闭源 Commercial Edition；Community 不限席位，与 Cloud 免费及 Commercial 自建免费各 12 人/空间不同。Cloud Pro 年付 US$72/人/年，Business US$156/人/年，Enterprise 询价；试用 14 天。Community 包含项目、工作项、周期、模块、项目 Pages、包括甘特的五种布局、intake、估算与 API/Webhook；工作空间 Wiki、工时与高级 SSO/工作流按版本付费。Airgapped 版本单独，不能认为普通自建许可证可完全断网运行。AI 额度另计。",
+      "prices": [
+        {
+          "plan": "免费自建核心",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Community 不限席位，主机自理。"
+        },
+        {
+          "plan": "Cloud Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每工作空间最多 12 人；不等于 CE。"
+        },
+        {
+          "plan": "Commercial 自建 Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每工作空间最多 12 人。"
+        },
+        {
+          "plan": "Cloud Pro 年付 / 人",
+          "price": "72",
+          "currency": "USD",
+          "period": "year",
+          "note": "按人年付；企业高级功能另外分档。"
+        },
+        {
+          "plan": "Cloud Business 年付 / 人",
+          "price": "156",
+          "currency": "USD",
+          "period": "year",
+          "note": "按人年付。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "Community 独立免费自建。"
+        },
+        "free": {
+          "value": "unknown",
+          "note": ""
+        },
+        "board": {
+          "value": "yes",
+          "note": "工作项看板。"
+        },
+        "scrum": {
+          "value": "yes",
+          "note": "Cycles、Modules 和估算。"
+        },
+        "gantt": {
+          "value": "partial",
+          "note": "甘特布局；完整组合管理另计。"
+        },
+        "time": {
+          "value": "paid",
+          "note": "工作日志与工时属于付费功能。"
+        },
+        "docs": {
+          "value": "partial",
+          "note": "项目 Pages 免费；空间 Wiki 付费。"
+        },
+        "roles": {
+          "value": "partial",
+          "note": "基础项目权限；高级自定义角色和流程付费。"
+        },
+        "automation": {
+          "value": "unknown",
+          "note": ""
+        },
+        "api": {
+          "value": "yes",
+          "note": "REST API 与 Webhooks。"
+        },
+        "sso": {
+          "value": "paid",
+          "note": "高级 SSO 按商业版。"
+        },
+        "export": {
+          "value": "unknown",
+          "note": "自建可管理存储；各版完整迁移与导出范围未核实。"
+        }
+      },
+      "sources": [
+        "https://plane.so/",
+        "https://github.com/makeplane/plane",
+        "https://github.com/makeplane/plane/releases/tag/v1.5.3",
+        "https://plane.so/open-source",
+        "https://plane.so/pricing",
+        "https://developers.plane.so/self-hosting/editions-and-versions",
+        "https://developers.plane.so/self-hosting/self-hosting-101",
+        "https://docs.plane.so/workspaces-and-users/billing-and-plans",
+        "https://docs.plane.so/core-concepts/issues/time-tracking"
+      ],
+      "github_stars": 64713,
+      "latest_release": "1.5.3",
+      "latest_release_date": "2026-12-22 06:42",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "taiga",
+      "name": "Taiga",
+      "official_url": "https://taiga.io/",
+      "github_url": "https://github.com/taigaio/taiga-back",
+      "license": "MPL-2.0（后端） / AGPL-3.0（前端）",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux（服务端）"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "面向 Scrum 和 Kanban 的敏捷项目管理系统。",
+      "price_summary": "免费自建；官方托管免费 1 个公开 + 1 个私有项目、10 MB、不限人数。",
+      "free_tier_limits": "Taiga 后端 MPL-2.0，前端 AGPL-3.0；GitHub 星标与稳定版本仅采用后端仓库和后端 Changelog，6.10.3 未发布。官方云免费 1 个公开 + 1 个私有项目、10 MB、不限人数；Enthusiast 5+5 项目 /100 MB，€5/月或 €50/年；Basic 不限项目/500 MB，€20/月或 €200/年；Premium 不限项目/3 GB，€60/月或 €600/年。自建免费不受云配额限制；私有托管/运维询价。官方 FAQ 明确原生工时记录缺失，自定义字段或 CSV 不等于计费工时；原生甘特图未核实。",
+      "prices": [
+        {
+          "plan": "免费自建核心",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源核心免费自建；主机、数据库、备份与运维另计。"
+        },
+        {
+          "plan": "Cloud Free",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "1 公开 + 1 私有，10 MB，不限人数。"
+        },
+        {
+          "plan": "Enthusiast 年付",
+          "price": "50",
+          "currency": "EUR",
+          "period": "year",
+          "note": "5+5 项目、100 MB。"
+        },
+        {
+          "plan": "Basic 年付",
+          "price": "200",
+          "currency": "EUR",
+          "period": "year",
+          "note": "不限项目、500 MB。"
+        },
+        {
+          "plan": "Premium 年付",
+          "price": "600",
+          "currency": "EUR",
+          "period": "year",
+          "note": "不限项目、3 GB。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "免费自建，服务器运维自理。"
+        },
+        "free": {
+          "value": "unknown",
+          "note": ""
+        },
+        "board": {
+          "value": "yes",
+          "note": "Kanban、泳道。"
+        },
+        "scrum": {
+          "value": "yes",
+          "note": "Scrum、Sprint、燃尽图、Epics。"
+        },
+        "gantt": {
+          "value": "unknown",
+          "note": "未核实原生甘特。"
+        },
+        "time": {
+          "value": "no",
+          "note": "官方 FAQ 无原生工时记录。"
+        },
+        "docs": {
+          "value": "yes",
+          "note": "项目 Wiki。"
+        },
+        "roles": {
+          "value": "yes",
+          "note": "项目角色和权限。"
+        },
+        "automation": {
+          "value": "unknown",
+          "note": ""
+        },
+        "api": {
+          "value": "yes",
+          "note": "Taiga REST API 与项目 Webhook。"
+        },
+        "sso": {
+          "value": "unknown",
+          "note": "完整企业 SSO 未核实。"
+        },
+        "export": {
+          "value": "partial",
+          "note": "导出工具和自行备份；非完整托管迁移保证。"
+        }
+      },
+      "sources": [
+        "https://taiga.io/",
+        "https://github.com/taigaio/taiga-back",
+        "https://github.com/taigaio/taiga-back/blob/main/CHANGELOG.md",
+        "https://github.com/taigaio/taiga-front",
+        "https://github.com/taigaio/taiga-docker",
+        "https://taiga.io/deployment-pricing-options/",
+        "https://docs.taiga.io/",
+        "https://community.taiga.io/t/why-is-there-no-time-tracking/152"
+      ],
+      "github_stars": 859,
+      "latest_release": "6.10.2",
+      "latest_release_date": "2026-07-02",
+      "latest_release_date_note": "官方稳定版公告日期（无精确发布时间）；GitHub 仅为对应仓库。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false,
+      "release_source": "catalog"
+    },
+    {
+      "id": "redmine",
+      "name": "Redmine",
+      "official_url": "https://www.redmine.org/",
+      "github_url": "https://github.com/redmine/redmine",
+      "license": "GPL-2.0-or-later",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux（服务端）"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "经典自建项目管理、问题跟踪和角色工作流系统。",
+      "price_summary": "开源核心免费，第三方插件、托管与支持另计。",
+      "free_tier_limits": "官方站称 GPL v2；源码许可明确为第 2 版或更高版本。GitHub 是镜像，正式版本从官网公告核实，7.0.4 为 2026-12-02 安全更新；第三方插件及托管费用独立。核心有多项目、可配置问题类型/状态与角色工作流、甘特图和日历、工时、Wiki、REST API 与 SCM 集成。看板和 Scrum 完整功能依赖插件或定制，未核实原生。自建数据库及文件需要备份。",
+      "prices": [
+        {
+          "plan": "免费自建核心",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源核心免费自建；主机、数据库、备份与运维另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "自建核心免费。"
+        },
+        "free": {
+          "value": "unknown",
+          "note": ""
+        },
+        "board": {
+          "value": "partial",
+          "note": "通过第三方看板插件，不把插件算作核心。"
+        },
+        "scrum": {
+          "value": "partial",
+          "note": "迭代与敏捷插件；原生完整 Scrum 未核实。"
+        },
+        "gantt": {
+          "value": "yes",
+          "note": "甘特图、日历、问题关系。"
+        },
+        "time": {
+          "value": "yes",
+          "note": "工时记录及报告。"
+        },
+        "docs": {
+          "value": "yes",
+          "note": "每项目 Wiki。"
+        },
+        "roles": {
+          "value": "yes",
+          "note": "角色和可配置状态转换。"
+        },
+        "automation": {
+          "value": "unknown",
+          "note": ""
+        },
+        "api": {
+          "value": "yes",
+          "note": "REST API、SCM 和邮件。"
+        },
+        "sso": {
+          "value": "partial",
+          "note": "LDAP；企业 SSO 视插件/配置。"
+        },
+        "export": {
+          "value": "yes",
+          "note": "问题导出、自建数据库和文件备份。"
+        }
+      },
+      "sources": [
+        "https://www.redmine.org/",
+        "https://github.com/redmine/redmine",
+        "https://github.com/redmine/redmine/blob/master/LICENSE.txt",
+        "https://www.redmine.org/issues/40202?tab=history",
+        "https://www.redmine.org/projects/redmine/wiki/Download",
+        "https://www.redmine.org/news",
+        "https://www.redmine.org/projects/redmine/wiki/Features",
+        "https://www.redmine.org/projects/redmine/wiki/Rest_api"
+      ],
+      "github_stars": 6125,
+      "latest_release": "7.0.4",
+      "latest_release_date": "2026-12-02",
+      "latest_release_date_note": "官方稳定版公告日期（无精确发布时间）；GitHub 仅为对应仓库。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false,
+      "release_source": "catalog"
+    },
+    {
+      "id": "leantime",
+      "name": "Leantime",
+      "official_url": "https://leantime.io/",
+      "github_url": "https://github.com/Leantime/leantime",
+      "license": "AGPL-3.0",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux（服务端）"
+      ],
+      "pricing_model": "免费增值",
+      "summary": "结合项目规划、目标、工作执行和知识协作的开源自建工具。",
+      "price_summary": "核心自建不限人数/项目/待办；云 US$96/人/年或 US$10/人/月，自建商业插件另付。",
+      "free_tier_limits": "开源核心不限用户、项目和待办；云 US$96/人/年或 US$10/人/月，14 天试用，不是永久免费。自建插件按团队规模从 US$19 起；3 人 Bundle 一次性 US$99（首年更新），10 人 US$149；MCP 插件 3 人 US$29。自建核心包含看板、甘特/里程碑、冲刺与燃尽图、工时/CSV、Wiki、内置角色、2FA、OIDC/LDAP、JSON-RPC API。自定义角色、SAML 等高级认证及 MCP 属付费插件；内置 AI 仅云端可选。云完整数据迁出可能另收费，不等同工时报表 CSV。",
+      "prices": [
+        {
+          "plan": "免费自建核心",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "核心不限用户、项目、待办。"
+        },
+        {
+          "plan": "Cloud 年付 / 人",
+          "price": "96",
+          "currency": "USD",
+          "period": "year",
+          "note": "云端，试用 14 天。"
+        },
+        {
+          "plan": "Cloud 月付 / 人",
+          "price": "10",
+          "currency": "USD",
+          "period": "month",
+          "note": "云端。"
+        },
+        {
+          "plan": "自建 Bundle（3 人）",
+          "price": "99",
+          "currency": "USD",
+          "period": null,
+          "note": "一次性，包含首年更新。"
+        },
+        {
+          "plan": "自建 MCP（3 人）",
+          "price": "29",
+          "currency": "USD",
+          "period": null,
+          "note": "自建付费插件。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "免费核心不限规模。"
+        },
+        "free": {
+          "value": "unknown",
+          "note": ""
+        },
+        "board": {
+          "value": "yes",
+          "note": "看板、泳道。"
+        },
+        "scrum": {
+          "value": "yes",
+          "note": "Backlog、冲刺、燃尽。"
+        },
+        "gantt": {
+          "value": "yes",
+          "note": "甘特、里程碑与依赖。"
+        },
+        "time": {
+          "value": "yes",
+          "note": "计时与报告 CSV。"
+        },
+        "docs": {
+          "value": "yes",
+          "note": "核心项目 Wiki。"
+        },
+        "roles": {
+          "value": "partial",
+          "note": "内置角色；自定义角色付费。"
+        },
+        "automation": {
+          "value": "unknown",
+          "note": ""
+        },
+        "api": {
+          "value": "partial",
+          "note": "JSON-RPC 核心；MCP 付费。"
+        },
+        "sso": {
+          "value": "partial",
+          "note": "自建 OIDC/LDAP/2FA；SAML 等插件付费。"
+        },
+        "export": {
+          "value": "partial",
+          "note": "工时 CSV，自建备份；云整库迁出可能另收费。"
+        }
+      },
+      "sources": [
+        "https://github.com/Leantime/leantime",
+        "https://github.com/Leantime/leantime/releases/tag/v3.19.0",
+        "https://docs.leantime.io/getting-started/prices/",
+        "https://docs.leantime.io/getting-started/compare-open-source-and-cloud/",
+        "https://docs.leantime.io/"
+      ],
+      "github_stars": 12266,
+      "latest_release": "3.19.0",
+      "latest_release_date": "2026-12-24 21:55",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
+    {
+      "id": "kanboard",
+      "name": "Kanboard",
+      "official_url": "https://kanboard.org/",
+      "github_url": "https://github.com/kanboard/kanboard",
+      "license": "MIT",
+      "open_source": true,
+      "platforms": [
+        "Web",
+        "Linux（服务端）"
+      ],
+      "pricing_model": "完全免费",
+      "summary": "轻量自建项目看板，侧重任务流转、自动动作与可控 WIP。",
+      "price_summary": "MIT 核心免费自建；第三方主机及服务另计，官方托管价未核实。",
+      "free_tier_limits": "官方 README 明确维护模式，作者不再开发主要功能，社区仍提交修复和发布版本；1.2.60 更新 PHP 安全 Docker 基础镜像及 SameSite 会话。自建 PHP 与 SQLite/MySQL/PostgreSQL；看板、WIP、子任务、重复任务、自动动作、工时和分析以及甘特视图。官方文档确认项目甘特视图，不能等同完整关键路径或依赖计划。角色、LDAP、反向代理认证和 JSON-RPC/Webhooks；Web 插件安装默认关闭，管理员核验插件。完整原生 Scrum 与 Wiki 未核实。",
+      "prices": [
+        {
+          "plan": "免费自建核心",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源核心免费自建；主机、数据库、备份与运维另计。"
+        }
+      ],
+      "features": {
+        "self_host": {
+          "value": "yes",
+          "note": "免费自建核心。"
+        },
+        "free": {
+          "value": "unknown",
+          "note": ""
+        },
+        "board": {
+          "value": "yes",
+          "note": "看板、WIP 与列限制。"
+        },
+        "scrum": {
+          "value": "unknown",
+          "note": "未核实完整 Scrum 与冲刺。"
+        },
+        "gantt": {
+          "value": "partial",
+          "note": "甘特视图；完整依赖排程未核实。"
+        },
+        "time": {
+          "value": "yes",
+          "note": "任务工时记录。"
+        },
+        "docs": {
+          "value": "unknown",
+          "note": "原生项目 Wiki 未核实。"
+        },
+        "roles": {
+          "value": "yes",
+          "note": "自定义项目角色和自动动作。"
+        },
+        "automation": {
+          "value": "unknown",
+          "note": ""
+        },
+        "api": {
+          "value": "yes",
+          "note": "JSON-RPC、Webhook、自动动作。"
+        },
+        "sso": {
+          "value": "partial",
+          "note": "LDAP、反向代理、OAuth2；企业 SSO 模式需配置。"
+        },
+        "export": {
+          "value": "partial",
+          "note": "CSV 和自建备份；不保证完全迁移。"
+        }
+      },
+      "sources": [
+        "https://github.com/kanboard/kanboard",
+        "https://github.com/kanboard/kanboard/releases/tag/v1.2.60",
+        "https://docs.kanboard.org/v1/",
+        "https://docs.kanboard.org/v1/user/boards/",
+        "https://docs.kanboard.org/v1/user/projects/",
+        "https://docs.kanboard.org/v1/user/users/",
+        "https://docs.kanboard.org/v1/admin/plugins/"
+      ],
+      "github_stars": 10027,
+      "latest_release": "1.2.60",
+      "latest_release_date": "2026-12-21 08:31",
+      "latest_release_date_note": "官方 GitHub 稳定版发布时间，已换算北京时间。",
+      "maintenance_status": "维护模式（社区修复）",
+      "collected_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "archived": false
+    },
     {
       "id": "jira-cloud",
       "name": "Jira Cloud",
@@ -102,6 +770,10 @@
         }
       ],
       "features": {
+        "self_host": {
+          "value": "no",
+          "note": "Jira Cloud 不自建；Data Center 单列且有明确停止销售和到期计划。"
+        },
         "free": {
           "value": "yes",
           "note": "10 人免费档；2GB。"
@@ -126,6 +798,10 @@
           "value": "partial",
           "note": "项目描述和任务内容；完整协作文档通常为独立 Confluence。"
         },
+        "roles": {
+          "value": "paid",
+          "note": "Standard 起细化用户角色与访问权限。"
+        },
         "automation": {
           "value": "partial",
           "note": "Free 150 步骤/订阅/月；Standard 400、Premium 750、Enterprise 1000 步骤/人/月；按量另计。"
@@ -134,10 +810,6 @@
           "value": "yes",
           "note": "REST API、Atlassian Rovo MCP；按账户权限与服务额度。"
         },
-        "roles": {
-          "value": "paid",
-          "note": "Standard 起细化用户角色与访问权限。"
-        },
         "sso": {
           "value": "paid",
           "note": "Enterprise 含 Guard Standard SAML/SCIM；较低档 Guard 独立选配。"
@@ -145,10 +817,6 @@
         "export": {
           "value": "partial",
           "note": "支持工作事项 CSV；不包含附件原文件，多项目 Plans 导出高级档。"
-        },
-        "self_host": {
-          "value": "no",
-          "note": "Jira Cloud 不自建；Data Center 单列且有明确停止销售和到期计划。"
         }
       },
       "sources": [
@@ -220,6 +888,10 @@
         }
       ],
       "features": {
+        "self_host": {
+          "value": "no",
+          "note": "托管 SaaS，无官方自建核心。"
+        },
         "free": {
           "value": "yes",
           "note": "不限成员，但 2 团队和 250 issues；不能当不限量。"
@@ -244,6 +916,10 @@
           "value": "yes",
           "note": "项目文档、资源和更新。"
         },
+        "roles": {
+          "value": "paid",
+          "note": "Free 均管理员，Basic 管理员角色，Business 私密团队/来宾。"
+        },
         "automation": {
           "value": "partial",
           "note": "Automations 平台提供；AI 触发等按量。"
@@ -252,10 +928,6 @@
           "value": "yes",
           "note": "API、Webhooks、Linear MCP；Business API 2×，Enterprise 5×。"
         },
-        "roles": {
-          "value": "paid",
-          "note": "Free 均管理员，Basic 管理员角色，Business 私密团队/来宾。"
-        },
         "sso": {
           "value": "paid",
           "note": "Enterprise SAML 与 SCIM。"
@@ -263,10 +935,6 @@
         "export": {
           "value": "yes",
           "note": "定价页列各档导入/导出；工作区问题 CSV 不包含附件原文件。"
-        },
-        "self_host": {
-          "value": "no",
-          "note": "托管 SaaS，无官方自建核心。"
         }
       },
       "sources": [
@@ -337,6 +1005,10 @@
         }
       ],
       "features": {
+        "self_host": {
+          "value": "no",
+          "note": "官方托管服务，不自建。"
+        },
         "free": {
           "value": "yes",
           "note": "10 协作者和 10 看板/工作区，卡片不限。"
@@ -361,6 +1033,10 @@
           "value": "partial",
           "note": "卡片描述、附件、看板文档；独立 Wiki 不确认。"
         },
+        "roles": {
+          "value": "paid",
+          "note": "Free 成员均管理员；Premium 工作区管理控制，Enterprise 组织限制。"
+        },
         "automation": {
           "value": "partial",
           "note": "Free 250、Standard 1000、Premium 不限 command runs/月；外部服务独立。"
@@ -369,10 +1045,6 @@
           "value": "yes",
           "note": "API、Trello MCP，按授权工作区和读/写/搜索权限。"
         },
-        "roles": {
-          "value": "paid",
-          "note": "Free 成员均管理员；Premium 工作区管理控制，Enterprise 组织限制。"
-        },
         "sso": {
           "value": "paid",
           "note": "Enterprise 含 Guard Standard，低档 Guard 单独计费。"
@@ -380,10 +1052,6 @@
         "export": {
           "value": "partial",
           "note": "单看板 JSON；Premium CSV/工作区 JSON/CSV 及可选附件 ZIP。官方说明 JSON/CSV 不可直接还原看板。"
-        },
-        "self_host": {
-          "value": "no",
-          "note": "官方托管服务，不自建。"
         }
       },
       "sources": [
@@ -466,6 +1134,10 @@
         }
       ],
       "features": {
+        "self_host": {
+          "value": "no",
+          "note": "云端 Agentic Work Management，不自建；Service/Client/Command 另算。"
+        },
         "free": {
           "value": "yes",
           "note": "免费 2 人，任务/项目不限。"
@@ -490,6 +1162,10 @@
           "value": "partial",
           "note": "项目概览、brief 与关键资源；并非独立完整 Wiki 服务。"
         },
+        "roles": {
+          "value": "paid",
+          "note": "付费自定义字段与来宾；Enterprise 更细项目管理员和邀请控制。"
+        },
         "automation": {
           "value": "paid",
           "note": "Starter 不限常规规则自动化；AI Requests/AI Studio 另有计量。"
@@ -498,10 +1174,6 @@
           "value": "yes",
           "note": "官方 API、集成和 Agent/MCP 接入需账户授权；使用限制依服务。"
         },
-        "roles": {
-          "value": "paid",
-          "note": "付费自定义字段与来宾；Enterprise 更细项目管理员和邀请控制。"
-        },
         "sso": {
           "value": "paid",
           "note": "Enterprise SAML/SCIM。"
@@ -509,10 +1181,6 @@
         "export": {
           "value": "yes",
           "note": "项目 JSON 或 CSV；完整工时明细可用 API，附件/还原能力有边界。"
-        },
-        "self_host": {
-          "value": "no",
-          "note": "云端 Agentic Work Management，不自建；Service/Client/Command 另算。"
         }
       },
       "sources": [
@@ -591,6 +1259,10 @@
         }
       ],
       "features": {
+        "self_host": {
+          "value": "no",
+          "note": "官方托管，不自建。"
+        },
         "free": {
           "value": "yes",
           "note": "60MB、5 Spaces、任务/成员不限。"
@@ -615,6 +1287,10 @@
           "value": "yes",
           "note": "各档协作 Docs，Business 私有 Docs，Protect Docs 高档。"
         },
+        "roles": {
+          "value": "paid",
+          "note": "Core 来宾权限、Business 私密视图，Enterprise 自定义角色与治理。"
+        },
         "automation": {
           "value": "partial",
           "note": "Free 每工作区 100 actions/月、5 条启用规则；Core 1K/月，帮助页写 500 条启用规则而定价页写不限，按保守 500 核对；Business 10K/月、Enterprise/Max 1M/月（旧计划额度不同）。独立于 AI 信用额。"
@@ -623,10 +1299,6 @@
           "value": "partial",
           "note": "开放 API、所有计划官方 MCP；无 Everything AI 附加项时 Free/Core/Business/Enterprise 每人滚动 24h 分别 100/300/1000/5000 次，附加项共享 API 限额；MCP 不耗 AI Super Credits。Max 独立 MCP Connections 不等于外部 Agent 服务。"
         },
-        "roles": {
-          "value": "paid",
-          "note": "Core 来宾权限、Business 私密视图，Enterprise 自定义角色与治理。"
-        },
         "sso": {
           "value": "paid",
           "note": "Business Google SSO，Enterprise 高级 SAML/SCIM。"
@@ -634,10 +1306,6 @@
         "export": {
           "value": "partial",
           "note": "任务/Docs 等导出支持；Free/Core 与多种视图导出有限制，不能说所有导出免费不限。"
-        },
-        "self_host": {
-          "value": "no",
-          "note": "官方托管，不自建。"
         }
       },
       "sources": [
@@ -714,6 +1382,10 @@
         }
       ],
       "features": {
+        "self_host": {
+          "value": "no",
+          "note": "托管服务，不自建；monday dev/CRM/service 独立。"
+        },
         "free": {
           "value": "yes",
           "note": "2 席、3 看板/3 Docs；免费无信用卡。"
@@ -738,6 +1410,10 @@
           "value": "yes",
           "note": "Free 3 workdocs，付费扩展文档协作。"
         },
+        "roles": {
+          "value": "paid",
+          "note": "Standard 来宾，Pro 私密板和 Docs，Enterprise 多层权限。"
+        },
         "automation": {
           "value": "paid",
           "note": "Standard 自动化和集成各 250 actions/月，Pro 各 25K，Enterprise 各250K，AI 信用额独立。"
@@ -746,10 +1422,6 @@
           "value": "partial",
           "note": "API 与官方 MCP，二者共用日 API 调用额度；Standard 1K/日、Pro 10K、Enterprise 25K，受授权与限额约束。"
         },
-        "roles": {
-          "value": "paid",
-          "note": "Standard 来宾，Pro 私密板和 Docs，Enterprise 多层权限。"
-        },
         "sso": {
           "value": "paid",
           "note": "Enterprise 高级组织登录与 SCIM。"
@@ -757,10 +1429,6 @@
         "export": {
           "value": "partial",
           "note": "表格 Excel 导出最多 100,000 items/板，部分视图和子项动态不含；管理员整账号 ZIP，权限限制。"
-        },
-        "self_host": {
-          "value": "no",
-          "note": "托管服务，不自建；monday dev/CRM/service 独立。"
         }
       },
       "sources": [

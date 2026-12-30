@@ -3,13 +3,13 @@ const rows=[['wordpress','WordPress.com 托管不是','WordPress.com hosting is 
 test('Website CMS matrix and mobile cards preserve original layout',async({page})=>{
  await page.route('**/api/votes?*',r=>r.fulfill({json:{votes:[]}}));
  for(const [width,scope] of [[1280,'#matrix'],[390,'#card-list']] as const) for(const lang of ['zh-CN','en']){
-  await page.setViewportSize({width,height:900});await page.goto('/c/website-cms/');await page.locator('[data-lang="'+lang+'"]').click();await expect(page.locator('html')).toHaveAttribute('lang',lang);
-  await expect(page.locator('[data-website-cms-notes] '+(lang==='zh-CN'?'.t-zh':'.t-en'))).toBeVisible();
+  await page.setViewportSize({width,height:900});await page.goto('/c/content-management-systems/');await page.locator('[data-lang="'+lang+'"]').click();await expect(page.locator('html')).toHaveAttribute('lang',lang);
+  await expect(page.locator('[data-content-management-systems-notes] '+(lang==='zh-CN'?'.t-zh':'.t-en'))).toBeVisible();
   for(const [id] of rows){const row=page.locator(scope+' [data-product-id="'+id+'"]');await expect(row).toBeVisible();const logo=row.locator('[data-product-logo="'+(['drupal','grav','wordpress'].includes(id)?'verified':'placeholder')+'"]').first();await expect(logo).toBeVisible();if(id==='drupal'){const img=logo.locator('img');await expect(img).toHaveAttribute('src','/product-logos/drupal.webp');await expect.poll(()=>img.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true)};}
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
 });
 for(const [id,zh,en] of rows)test('Website CMS product boundaries bilingual: '+id,async({page})=>{
- await page.route('**/api/votes?*',r=>r.fulfill({json:{votes:[]}}));await page.goto('/p/website-cms/'+id+'/');
+ await page.route('**/api/votes?*',r=>r.fulfill({json:{votes:[]}}));await page.goto('/p/content-management-systems/'+id+'/');
  for(const lang of ['zh-CN','en']){await page.locator('[data-lang="'+lang+'"]').click();await expect(page.locator('html')).toHaveAttribute('lang',lang);await expect(page.locator('main '+(lang==='zh-CN'?'.t-zh':'.t-en')+':visible').filter({hasText:lang==='zh-CN'?zh:en}).first()).toBeVisible();}
 });

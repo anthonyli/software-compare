@@ -204,7 +204,7 @@ const records=[
   },
   {
     "id": "wordpress",
-    "category": "website-cms",
+    "category": "content-management-systems",
     "url": "https://s.w.org/images/wmark.png",
     "extension": "webp",
     "display_sha": "f9edf58df43a7dab0bd9cb6295f2c95bf50c7a6ece12b4d49d8b3bc1a08e4bc5",

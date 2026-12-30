@@ -101,7 +101,7 @@ const records=[
   },
   {
     "id": "kanboard",
-    "category": "self-hosted-project-management",
+    "category": "team-project-management",
     "url": "https://raw.githubusercontent.com/kanboard/kanboard/6cefec6b612f91009a759f5a1689167f9199aa51/assets/img/inkscape-optimized-icon.svg",
     "source_file": "kanboard-source.svg.txt",
     "source_sha": "5e343a13cb0df0bf0f7186201442ea1f7c253b9cd6b0f087aab5bb75334fb306",

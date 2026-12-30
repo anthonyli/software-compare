@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-const entries=[["nearby-file-transfer", "kde-connect"], ["self-hosted-wikis", "dokuwiki"], ["database-modeling-tools", "pgmodeler"], ["diagrams-as-code", "plantuml"], ["desktop-gis", "saga-gis"], ["csv-table-tools", "openrefine"], ["self-hosted-project-management", "kanboard"], ["hardware-system-monitors", "btop"], ["javascript-package-managers", "pnpm"], ["desktop-package-managers", "homebrew"], ["terminal-multiplexers", "zellij"], ["localization-management", "weblate"]] as const;
+const entries=[["nearby-file-transfer", "kde-connect"], ["self-hosted-wikis", "dokuwiki"], ["database-modeling-tools", "pgmodeler"], ["diagrams-as-code", "plantuml"], ["desktop-gis", "saga-gis"], ["csv-table-tools", "openrefine"], ["team-project-management", "kanboard"], ["hardware-system-monitors", "btop"], ["javascript-package-managers", "pnpm"], ["desktop-package-managers", "homebrew"], ["terminal-multiplexers", "zellij"], ["localization-management", "weblate"]] as const;
 for(const [category,id] of entries)test('third verified logo renders desktop, mobile and detail: '+id,async({page})=>{
  await page.route('**/api/votes?*',route=>route.fulfill({json:{votes:[]}}));
  for(const [width,scope] of [[1280,'#matrix'],[390,'#card-list']] as const){

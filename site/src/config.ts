@@ -22,7 +22,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "office",
     name: "办公效率",
-    slugs: ["word-processors", "spreadsheets", "personal-budget-tools", "business-intelligence", "csv-table-tools", "presentation-tools", "self-hosted-wikis", "collaborative-whiteboards", "mind-mapping-tools", "note-taking", "time-tracking-tools", "task-management-tools", "self-hosted-project-management", "cloud-team-project-management", "calendar-management-tools", "appointment-scheduling-tools", "crm-tools", "email-clients", "screenshot-tools", "quick-translation-ocr", "pdf-tools", "ebook-readers", "self-hosted-book-libraries", "document-archive-management", "text-expansion-tools", "launchers", "clipboard-managers", "input-source-switchers", "chinese-input-methods", "system-voice-dictation", "rss-readers", "menu-bar-calendars", "newsletter-platforms", "form-builders", "web-translation-extensions"],
+    slugs: ["word-processors", "spreadsheets", "personal-budget-tools", "business-intelligence", "csv-table-tools", "presentation-tools", "self-hosted-wikis", "collaborative-whiteboards", "mind-mapping-tools", "note-taking", "time-tracking-tools", "task-management-tools", "team-project-management", "calendar-management-tools", "appointment-scheduling-tools", "crm-tools", "email-clients", "screenshot-tools", "quick-translation-ocr", "pdf-tools", "ebook-readers", "self-hosted-book-libraries", "document-archive-management", "text-expansion-tools", "launchers", "clipboard-managers", "input-source-switchers", "chinese-input-methods", "system-voice-dictation", "rss-readers", "menu-bar-calendars", "newsletter-platforms", "form-builders", "web-translation-extensions"],
   },
   {
     id: "media",
@@ -47,7 +47,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "dev",
     name: "开发工具",
-    slugs: ["code-editors", "headless-cms", "code-formatters-linters", "website-cms", "documentation-site-generators", "static-site-generators", "git-clients", "git-code-hosting", "git-hook-managers", "remote-desktop", "ssh-clients", "database-clients", "api-clients", "agent-browser-tools", "agent-execution-sandboxes", "managed-code-sandboxes", "agent-code-intelligence", "multi-repo-code-search", "mcp-testing-tools", "ai-code-review", "api-mocking-tools", "api-spec-quality", "api-sdk-generators", "performance-test-tools", "web-e2e-testing", "web-accessibility-testing", "javascript-unit-testing", "python-unit-testing", "mobile-development-ides", "mobile-frameworks", "game-engines", "game-level-editors", "localization-management", "mobile-app-ui-testing", "cli-task-runners", "desktop-package-managers", "runtime-version-managers", "python-package-managers", "javascript-package-managers", "native-build-tools", "cli-frameworks", "tui-frameworks", "terminal-emulators", "shell-interpreters", "shell-prompt-tools", "terminal-multiplexers", "terminal-recording-tools", "shell-history-tools", "cli-file-search", "cli-directory-jump", "cli-file-viewers", "cli-structured-data", "cli-diff-tools", "desktop-virtual-machines", "website-to-desktop", "local-container-environments", "container-management", "kubernetes-clients", "infrastructure-as-code", "host-configuration-management", "ci-cd-platforms", "release-management-tools", "github-actions-workflow-tools", "feature-flag-platforms", "kubernetes-gitops", "oci-image-builders", "oci-container-registries", "package-artifact-repositories", "dependency-update-automation", "software-vulnerability-scanners", "static-code-security-scanners", "application-secrets-management", "developer-secret-scanners", "sbom-tools", "diagrams-as-code", "workflow-automation", "vector-databases", "llm-serving-runtimes", "api-gateways", "api-documentation-tools", "headless-commerce", "mobile-screen-mirroring", "database-modeling-tools", "mobile-app-demo-recording", "binary-serialization", "rpc-frameworks", "compiler-cache-tools"],
+    slugs: ["code-editors", "code-formatters-linters", "content-management-systems", "documentation-site-generators", "static-site-generators", "git-clients", "git-code-hosting", "git-hook-managers", "remote-desktop", "ssh-clients", "database-clients", "api-clients", "agent-browser-tools", "agent-execution-sandboxes", "managed-code-sandboxes", "agent-code-intelligence", "multi-repo-code-search", "mcp-testing-tools", "ai-code-review", "api-mocking-tools", "api-spec-quality", "api-sdk-generators", "performance-test-tools", "web-e2e-testing", "web-accessibility-testing", "javascript-unit-testing", "python-unit-testing", "mobile-development-ides", "mobile-frameworks", "game-engines", "game-level-editors", "localization-management", "mobile-app-ui-testing", "cli-task-runners", "desktop-package-managers", "runtime-version-managers", "python-package-managers", "javascript-package-managers", "native-build-tools", "cli-frameworks", "tui-frameworks", "terminal-emulators", "shell-interpreters", "shell-prompt-tools", "terminal-multiplexers", "terminal-recording-tools", "shell-history-tools", "cli-file-search", "cli-directory-jump", "cli-file-viewers", "cli-structured-data", "cli-diff-tools", "desktop-virtual-machines", "website-to-desktop", "local-container-environments", "container-management", "kubernetes-clients", "infrastructure-as-code", "host-configuration-management", "ci-cd-platforms", "release-management-tools", "github-actions-workflow-tools", "feature-flag-platforms", "kubernetes-gitops", "oci-image-builders", "oci-container-registries", "package-artifact-repositories", "dependency-update-automation", "software-vulnerability-scanners", "static-code-security-scanners", "application-secrets-management", "developer-secret-scanners", "sbom-tools", "diagrams-as-code", "workflow-automation", "vector-databases", "llm-serving-runtimes", "api-gateways", "api-documentation-tools", "headless-commerce", "mobile-screen-mirroring", "database-modeling-tools", "mobile-app-demo-recording", "binary-serialization", "rpc-frameworks", "compiler-cache-tools"],
   },
 ];
 
@@ -82,12 +82,10 @@ export const categoryMonograms: Record<string, string> = {
   "native-build-tools": "构",
   "compiler-cache-tools": "缓",
   "overseas-vps": "云",
-  "self-hosted-project-management": "项",
-  "cloud-team-project-management": "项",
+  "team-project-management": "项",
   "private-overlay-networks": "网",
   "ai-code-review": "审",
-  "website-cms": "站",
-  "headless-cms": "内",
+  "content-management-systems": "内",
   "desktop-gis": "地",
   "headless-commerce": "商",
   "home-automation-platforms": "家",
@@ -328,12 +326,10 @@ export const categoryTints: Record<string, string> = {
   "native-build-tools": "#E8EEED",
   "compiler-cache-tools": "#F3ECD9",
   "overseas-vps": "#E7EEF2",
-  "self-hosted-project-management": "#EAEFE9",
-  "cloud-team-project-management": "#E8EDF3",
+  "team-project-management": "#EAEFE9",
   "private-overlay-networks": "#E4F0EF",
   "ai-code-review": "#E9EDF4",
-  "website-cms": "#E9EFE9",
-  "headless-cms": "#E8EDF4",
+  "content-management-systems": "#E9EFE9",
   "desktop-gis": "#E5F0E8",
   "headless-commerce": "#E9EDF5",
   "home-automation-platforms": "#E8EFF3",

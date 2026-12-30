@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 const entries=[
- ['headless-cms','sanity','webp',96],['headless-cms','strapi','webp',96],
+ ['content-management-systems','sanity','webp',96],['content-management-systems','strapi','webp',96],
  ['javascript-package-managers','deno','webp',128],['http-web-servers','traefik-proxy','webp',96],
  ['ci-cd-platforms','woodpecker-ci','webp',96],['ssh-clients','electerm','webp',96],
  ['package-artifact-repositories','pulp','webp',96],['business-intelligence','metabase','webp',96],

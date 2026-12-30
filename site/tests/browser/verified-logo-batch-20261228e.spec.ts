@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-const entries=[["website-cms","grav","webp",192],["feature-flag-platforms","unleash","webp",192],["shell-prompt-tools","starship","webp",192],["headless-commerce","vendure","webp",192],["terminal-file-managers","nnn","webp",192],["cli-directory-jump","zoxide","webp",192],["cli-file-search","fd","webp",192],["habit-tracking-tools","habitkit","webp",192],["clipboard-managers","paste-app","webp",192]] as const;
+const entries=[["content-management-systems","grav","webp",192],["feature-flag-platforms","unleash","webp",192],["shell-prompt-tools","starship","webp",192],["headless-commerce","vendure","webp",192],["terminal-file-managers","nnn","webp",192],["cli-directory-jump","zoxide","webp",192],["cli-file-search","fd","webp",192],["habit-tracking-tools","habitkit","webp",192],["clipboard-managers","paste-app","webp",192]] as const;
 for(const [category,id,extension,natural] of entries)test('verified local icon renders in both layouts and detail: '+id,async({page})=>{
  await page.route('**/api/votes?*',r=>r.fulfill({json:{votes:[]}}));
  for(const [width,scope] of [[1280,'#matrix'],[390,'#card-list']] as const){
