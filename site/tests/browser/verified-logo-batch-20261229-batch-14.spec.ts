@@ -108,7 +108,7 @@ const categories = [
     ]
   ],
   [
-    "website-cms",
+    "content-management-systems",
     [
       [
         "wordpress",

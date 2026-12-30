@@ -20,7 +20,14 @@ export const GET: APIRoute = () => {
         name: p.name,
         name_en: tr(p.name),
         // Retain the full description even if public-display cleanup removes a sentence.
-        search_description: [...new Set([p.summary, tr(p.summary)])].filter(Boolean).join(" "),
+        search_description: [...new Set([p.summary, tr(p.summary),
+          c.slug === "team-project-management" ? (p.features.self_host?.value === "yes"
+            ? "开源自建项目管理 自建团队项目管理 open-source self-hosted project management"
+            : "云端团队项目管理 cloud team project management") : "",
+          c.slug === "content-management-systems" ? (p.category_variant === "site"
+            ? "网站内容管理 网站 CMS Website CMS"
+            : "Headless CMS 无头内容管理 API-first") : "",
+        ])].filter(Boolean).join(" "),
         summary,
         summary_en: presentCatalog(summary) || names.en,
         category_name: names.zh,

@@ -262,3 +262,33 @@ test("Photoshop task links target a unique bilingual section in initial HTML, wi
   }
   assert.ok(sitemap.every(url => new URL(url).hash === ""), "fragments are not sitemap URLs");
 });
+
+
+test("merged project-management and CMS routes preserve old bookmarks and product identities", () => {
+  const redirects = read("_redirects").split(/\r?\n/);
+  const search = JSON.parse(read("search-index.json")).products;
+  const votes = new Set(JSON.parse(read("vote-catalog.json")).ids);
+  const migrations = [
+    ["self-hosted-project-management", "team-project-management", ["openproject","plane","taiga","redmine","leantime","kanboard"]],
+    ["cloud-team-project-management", "team-project-management", ["jira-cloud","linear","trello","asana-work-management","clickup","monday-work-management"]],
+    ["website-cms", "content-management-systems", ["wordpress","drupal","joomla","ghost","typo3","grav"]],
+    ["headless-cms", "content-management-systems", ["strapi","directus","payload","sanity","contentful","storyblok"]],
+  ];
+  for (const [oldSlug,newSlug,ids] of migrations) {
+    assert.ok(!sitemap.includes(origin + "/c/" + oldSlug + "/"));
+    assert.ok(sitemap.includes(origin + "/c/" + newSlug + "/"));
+    for (const suffix of ["","/"]) {
+      assert.ok(redirects.includes("/c/"+oldSlug+suffix+" /c/"+newSlug+"/ 301"));
+      for (const id of ids) {
+        const from="/p/"+oldSlug+"/"+id;
+        const to="/p/"+newSlug+"/"+id+"/";
+        assert.ok(redirects.includes(from+suffix+" "+to+" 301"));
+        assert.ok(!sitemap.includes(origin+from+"/"));
+        assert.ok(sitemap.includes(origin+to));
+        assert.equal(search.filter(p=>p.id===id && p.href===to).length,1);
+        assert.ok(votes.has(id));
+        assert.deepEqual(tags(html(to).split("</head>")[0],"link").filter(l=>l.rel==="canonical").map(l=>l.href),[origin+to]);
+      }
+    }
+  }
+});
