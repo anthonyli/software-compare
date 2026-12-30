@@ -32,7 +32,7 @@ for (const [category, id, naturalSize, ext = 'webp'] of [
   ['cad', 'freecad', 96],
   ['converters', 'ffmpeg', 64],
   ['mobile-frameworks', 'dioxus', 96],
-  ['remote-desktop', 'scrcpy', 96],
+  ['mobile-screen-mirroring', 'scrcpy', 96],
   ['fitness-training', 'wger', 96],
   ['vector-graphics', 'inkscape', 96],
 ] as const) {

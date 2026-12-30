@@ -3,7 +3,7 @@ const read=p=>fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8'),json=p
 test('phone mirroring distinguishes OS, connection, controls and consent',()=>{
  const [s,q,v,a,m,d]=c.products;
  assert.deepEqual(c.products.map(x=>x.id),['scrcpy','qtscrcpy','vysor','iphone-mirroring','phone-link','airdroid-cast']);
- assert.equal(s.license,'Apache-2.0');assert.match(s.free_tier_limits,/OTG 仅控制不投屏/);assert.equal(s.features.ios.value,'no');assert.equal(s.features.audio.value,'partial');assert.equal(s.id,json('categories/remote-desktop.json').products.find(x=>x.id==='scrcpy').id);assert.ok(logos[s.id]);
+ assert.equal(s.license,'Apache-2.0');assert.match(s.free_tier_limits,/OTG 仅控制不投屏/);assert.equal(s.features.ios.value,'no');assert.equal(s.features.audio.value,'partial');assert.equal(s.id,json('docs/research/taxonomy-1960/remote-desktop.json').products.find(x=>x.id==='scrcpy').id);assert.ok(logos[s.id]);
  assert.equal(q.latest_release,'4.2.1');assert.match(q.free_tier_limits,/不属于 QtScrcpy 本体/);assert.match(q.features.audio.note,/外部 sndcpy/);
  assert.equal(v.features.wireless.value,'paid');assert.match(v.free_tier_limits,/旧地区页面数值不作为当前价/);assert.match(v.features.privacy.note,/不应公开/);
  assert.equal(a.features.remote.value,'no');assert.match(a.free_tier_limits,/欧盟不可用/);assert.match(a.free_tier_limits,/摄像头\/麦克风不支持/);

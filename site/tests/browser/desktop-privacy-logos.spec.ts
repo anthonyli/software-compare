@@ -8,7 +8,7 @@ for (const [category, ids] of [
   ['ai-agent-workbenches', ['t3-code', 'orca']],
   ['note-taking', ['standard-notes']],
   ['http-debugging', ['http-toolkit']],
-  ['antivirus-security', ['portmaster']],
+  ['application-firewalls', ['portmaster']],
   ['desktop-publishing', ['scribus']],
   ['spreadsheets', ['gnumeric']],
   ['converters', ['staxrip']],
