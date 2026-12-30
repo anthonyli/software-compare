@@ -1,0 +1,365 @@
+{
+  "category_slug": "compiler-cache-tools",
+  "category_name_zh": "编译缓存与构建加速",
+  "collected_at": "2026-12-30",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "编译缓存复用相同输入的产物，不等同于构建系统、远程任务执行或全量增量构建。共享缓存必须隔离项目、信任域、编译器/目标平台并限制写权限；远端存储和算力可能收费。缓存命中与正确性优先，无法直接用不同供应商基准推导加速倍数。",
+  "features": [
+    {
+      "key": "cpp",
+      "label": "C/C++ 编译缓存"
+    },
+    {
+      "key": "rust",
+      "label": "Rust 编译缓存"
+    },
+    {
+      "key": "cuda",
+      "label": "CUDA 编译缓存"
+    },
+    {
+      "key": "local",
+      "label": "本地磁盘缓存"
+    },
+    {
+      "key": "remote",
+      "label": "远端共享缓存"
+    },
+    {
+      "key": "multilevel",
+      "label": "本地与远端分层缓存"
+    },
+    {
+      "key": "distributed",
+      "label": "分布式编译执行"
+    },
+    {
+      "key": "ci",
+      "label": "CI 与构建工具集成"
+    },
+    {
+      "key": "stats",
+      "label": "缓存统计及容量管理"
+    }
+  ],
+  "products": [
+    {
+      "id": "sccache",
+      "name": "sccache",
+      "official_url": "https://github.com/mozilla/sccache",
+      "github_url": "https://github.com/mozilla/sccache",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "Mozilla 编译器包装器，可复用本地和远端编译结果，也可配置独立的分布式编译服务。",
+      "price_summary": "开源软件免费，不需订阅；共享存储及算力独立计费。",
+      "free_tier_limits": "Apache-2.0。Rust 系统链接器产物通常不缓存，proc-macro 有显式选项；增量单元默认不缓存；SCCACHE_ALLOW_INCREMENTAL=1 允许编译但不缓存增量单元，=cache 可缓存符合条件的输出，但命中不会恢复或更新本地增量工作目录，这类编译也不分发给远端执行。C++20 模块支持限于部分 Clang 场景。远端缓存和 sccache-dist 是两种能力；分布式调度/构建服务应使用 v0.23.0 或更新安全修复版。工具本身免费，不包含对象存储或构建机器。",
+      "prices": [
+        {
+          "plan": "开源工具",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费；磁盘、云存储、网络和远端执行资源费用独立。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": "v0.23.0",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub Latest 稳定版，发布页显示 12 月 23 日；精确时区由同步补齐。",
+      "maintenance_status": "活跃",
+      "features": {
+        "cpp": {
+          "value": "yes",
+          "note": "GCC、Clang、MSVC 等；不等于所有参数均可缓存。"
+        },
+        "rust": {
+          "value": "yes",
+          "note": "Cargo rustc-wrapper；系统链接及增量限制见说明。"
+        },
+        "cuda": {
+          "value": "yes",
+          "note": "NVCC、Clang CUDA 及 HIP 支持；具体参数按文档。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "本地磁盘缓存，可设置大小。"
+        },
+        "remote": {
+          "value": "yes",
+          "note": "可配置 S3、R2、Redis、GCS、Azure、WebDAV 等后端。"
+        },
+        "multilevel": {
+          "value": "yes",
+          "note": "多级缓存支持回填；按配置选择后端。"
+        },
+        "distributed": {
+          "value": "yes",
+          "note": "sccache-dist 需调度器和构建服务器；使用安全修复版本。"
+        },
+        "ci": {
+          "value": "yes",
+          "note": "Cargo、CMake、GitHub Actions 集成。"
+        },
+        "stats": {
+          "value": "yes",
+          "note": "统计命中/未命中与本地容量设置。"
+        }
+      },
+      "sources": [
+        "https://github.com/mozilla/sccache/blob/v0.23.0/LICENSE",
+        "https://github.com/mozilla/sccache/blob/v0.23.0/README.md",
+        "https://github.com/mozilla/sccache/releases/tag/v0.23.0",
+        "https://github.com/mozilla/sccache/blob/v0.23.0/docs/Rust.md",
+        "https://github.com/mozilla/sccache/blob/v0.23.0/docs/MultiLevel.md",
+        "https://github.com/mozilla/sccache/blob/v0.23.0/docs/DistributedQuickstart.md",
+        "https://github.com/mozilla/sccache/blob/v0.23.0/docs/Local.md",
+        "https://github.com/mozilla/sccache/blob/v0.23.0/docs/GHA.md"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "ccache",
+      "name": "ccache",
+      "official_url": "https://ccache.dev/",
+      "github_url": "https://github.com/ccache/ccache",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0-or-later",
+      "pricing_model": "完全免费",
+      "summary": "成熟的 C 系列编译缓存，适合本地重复构建和共享编译产物。",
+      "price_summary": "开源软件免费，不需订阅；共享存储及算力独立计费。",
+      "free_tier_limits": "GPL-3.0-or-later；支持 C/C++、汇编、CUDA 与部分 Objective-C 场景，不是 Rust rustc 缓存。缓存通常针对编译输出，不替代构建图或链接器；远端储存可用自定义 helper，内置 HTTP/Redis 在后续非修复版本计划移除。跨用户共享必须隔离信任域及权限，不能把命中率当作构建加速倍数。",
+      "prices": [
+        {
+          "plan": "开源工具",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费；磁盘、云存储、网络和远端执行资源费用独立。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": "v4.14.4",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub Latest 稳定版，官方发布页显示 11 月 30 日；精确时间由同步补齐。",
+      "maintenance_status": "活跃",
+      "features": {
+        "cpp": {
+          "value": "yes",
+          "note": "GCC、Clang、MSVC 等。"
+        },
+        "rust": {
+          "value": "no",
+          "note": "官方语言范围不含 Rust rustc。"
+        },
+        "cuda": {
+          "value": "yes",
+          "note": "NVCC 编译缓存；不代表 CUDA 所有操作。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "默认本地文件系统缓存。"
+        },
+        "remote": {
+          "value": "yes",
+          "note": "文件或远程存储 helper，后端按版本选择。"
+        },
+        "multilevel": {
+          "value": "yes",
+          "note": "本地缓存可搭配一个或多个远端缓存。"
+        },
+        "distributed": {
+          "value": "partial",
+          "note": "可与外部分布式编译工具联用；自身不是调度器。"
+        },
+        "ci": {
+          "value": "yes",
+          "note": "编译器前缀、CMake/Meson launcher，可在 CI 配置。"
+        },
+        "stats": {
+          "value": "yes",
+          "note": "命中统计、容量清理和压缩等。"
+        }
+      },
+      "sources": [
+        "https://ccache.dev/",
+        "https://ccache.dev/license.html",
+        "https://ccache.dev/manual/4.14.4.html",
+        "https://github.com/ccache/ccache/releases/tag/v4.14.4",
+        "https://ccache.dev/releasenotes.html",
+        "https://mesonbuild.com/Machine-files.html"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "buildcache",
+      "name": "BuildCache",
+      "official_url": "https://gitlab.com/bits-n-bites/buildcache",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Zlib",
+      "pricing_model": "完全免费",
+      "summary": "可扩展的编译器及可重复产物缓存，提供本地文件系统、Lua 包装器及共享后端。",
+      "price_summary": "开源软件免费，不需订阅；共享存储及算力独立计费。",
+      "free_tier_limits": "Zlib 许可证；GitLab 是当前主仓库，旧 GitHub 镜像不用于统计最新版本或活跃度。默认本地缓存 5 GiB，单条本地/远端未压缩上限各 128 MiB，可配置而非免费额度；可选择缓存精度，不能把宽松模式视为等价。链接缓存选项当前仅 TI C6x 后端支持；其他语言增量/链接边界需按编译器确认。0.x 配置及缓存格式可能变化。",
+      "prices": [
+        {
+          "plan": "开源工具",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费；磁盘、云存储、网络和远端执行资源费用独立。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": "v0.33.2",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方 GitLab 标签列表 2026-10-06 标记 v0.33.2；精确发布时刻未核实。GitHub 旧仓库已迁移。",
+      "maintenance_status": "活跃",
+      "features": {
+        "cpp": {
+          "value": "yes",
+          "note": "内置 GCC、Clang、MSVC、clang-cl 及部分嵌入式编译器。"
+        },
+        "rust": {
+          "value": "yes",
+          "note": "官方列表有 rustc；具体增量行为未核实。"
+        },
+        "cuda": {
+          "value": "unknown",
+          "note": "官方内置编译器表未列 NVCC，Lua 扩展不等于已支持。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "本地文件系统缓存，压缩与可配置容量。"
+        },
+        "remote": {
+          "value": "yes",
+          "note": "配置文档列 HTTP、Redis、S3；认证及权限单独设置。"
+        },
+        "multilevel": {
+          "value": "yes",
+          "note": "可选共享服务器作为第二级缓存。"
+        },
+        "distributed": {
+          "value": "partial",
+          "note": "可配置前缀为 icecc；需外部执行工具。"
+        },
+        "ci": {
+          "value": "yes",
+          "note": "编译器包装器及 Meson 集成；CI 可配置。"
+        },
+        "stats": {
+          "value": "yes",
+          "note": "容量和条目限制、会话统计、只读选项。"
+        }
+      },
+      "sources": [
+        "https://gitlab.com/bits-n-bites/buildcache/-/tags",
+        "https://gitlab.com/bits-n-bites/buildcache/-/raw/v0.33.2/LICENSE",
+        "https://gitlab.com/bits-n-bites/buildcache/-/raw/v0.33.2/README.md",
+        "https://gitlab.com/bits-n-bites/buildcache/-/raw/v0.33.2/doc/configuration.md",
+        "https://github.com/mbitsnbites/buildcache",
+        "https://mesonbuild.com/Machine-files.html"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "kache",
+      "name": "Kache",
+      "official_url": "https://github.com/kunobi-ninja/kache",
+      "github_url": "https://github.com/kunobi-ninja/kache",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "面向 Rust、C/C++ 和 CUDA 的内容寻址编译缓存，可跨工作树、CI 与共享后端复用产物。",
+      "price_summary": "开源软件免费，不需订阅；共享存储及算力独立计费。",
+      "free_tier_limits": "Apache-2.0。v2.6.1 文档显示 Rust 可执行文件和 build script 默认缓存于 Linux/macOS，Windows 可执行文件默认关闭；支持 rustc 1.98+ 的私有增量状态管理及兼容种子，并非跨机器任意复用。安装编译需要 Rust 1.95+，也有预构建包。v2.6.1 修复旧或错误缓存产物；已有受影响条目按官方升级说明处理。远端存储不等同远程编译执行。",
+      "prices": [
+        {
+          "plan": "开源工具",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费；磁盘、云存储、网络和远端执行资源费用独立。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": "v2.6.1",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub Latest 发布页显示 12 月 27 日；精确时间由同步补齐。",
+      "maintenance_status": "活跃",
+      "features": {
+        "cpp": {
+          "value": "yes",
+          "note": "GCC、Clang、Apple Clang、clang-cl 及符合条件的 MSVC。"
+        },
+        "rust": {
+          "value": "yes",
+          "note": "库与符合条件的可执行文件/增量状态，平台差异见说明。"
+        },
+        "cuda": {
+          "value": "yes",
+          "note": "单源 NVCC 对象编译 -c / -dc。"
+        },
+        "local": {
+          "value": "yes",
+          "note": "本地内容寻址缓存，依文件系统选择复用方式。"
+        },
+        "remote": {
+          "value": "yes",
+          "note": "S3 兼容、GCS、文件系统与 OCI registry。"
+        },
+        "multilevel": {
+          "value": "yes",
+          "note": "本地 store 与可选远端复用。"
+        },
+        "distributed": {
+          "value": "unknown",
+          "note": "共享缓存已有文档，内置远程编译调度未确认。"
+        },
+        "ci": {
+          "value": "yes",
+          "note": "Cargo、C/C++ 构建及 GitHub Actions 官方集成。"
+        },
+        "stats": {
+          "value": "yes",
+          "note": "本地存储和清理配置、命中报告。"
+        }
+      },
+      "sources": [
+        "https://github.com/kunobi-ninja/kache/blob/v2.6.1/LICENSE",
+        "https://github.com/kunobi-ninja/kache/releases/tag/v2.6.1",
+        "https://github.com/kunobi-ninja/kache/blob/v2.6.1/docs/index.mdx",
+        "https://docs.rs/crate/kache/2.6.1",
+        "https://github.com/kunobi-ninja/kache-action",
+        "https://github.com/kunobi-ninja/kache/security"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    }
+  ]
+}
