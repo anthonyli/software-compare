@@ -17,6 +17,7 @@ test('time tracking tools show bilingual privacy, free limits and billing bounda
     await page.goto('/p/time-tracking-tools/'+id+'/');
     await page.locator('[data-lang="'+lang+'"]').click();
     await expect(page.locator('main').getByText(lang==='en'?en:zh,{exact:false}).first()).toBeVisible();
+    if(id==='clockify') await expect(page.locator('main').getByText(lang==='en'?'do not authorize personal or household use unrelated to business or profession':'不授权与商业或职业无关的个人或家庭使用',{exact:false}).first()).toBeVisible();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
    }
   }

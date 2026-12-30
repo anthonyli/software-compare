@@ -260,16 +260,16 @@
         "Android"
       ],
       "pricing_model": "免费增值",
-      "summary": "云计时和工时表工具，支持个人本地活动记录，再按需转成团队时间条目。",
+      "summary": "职业与团队云计时和工时表工具，支持个人设备本地活动记录，再按需转成团队工时；不等于获准用于非职业个人或家庭计时。",
       "price_summary": "当前免费 5 位活跃用户；Basic US$47.88、Standard US$65.88、Pro US$95.88、Enterprise US$143.88 / 人 / 年；月付及区域金额不同。",
-      "free_tier_limits": "当前免费限制为所有者加 4 位活跃成员，计时次数不限，不是不限用户；新工作区开始试用，结束后多余成员停用，旧账户可能未迁移。单份报表最多 31 天范围，不是自动删除旧工时；免费报告只能导出 PDF，项目资料可另行 CSV/Excel 导出；共享报告与 CSV/XLSX 工时报表 Basic 起。免费 API 30 次/小时，最多 3 个活跃 webhook/工作区；付费 Basic/Standard/Pro 20 次/秒、Enterprise 50 次/秒（官方矩阵），付费最多 100 webhook/工作区。Basic 计费费率，Standard 发票、审批、锁定。7 天 Pro 试用不需要信用卡。个人 Auto tracker 原始记录留本地，超过 45 天自动删除，主动加入工时时才按工作区权限共享；Mac App Store 版本不含 Auto tracker/idle detection，官网下载版不同。云工时与本地原始日志是两类数据，另有独立团队功能。桌面可离线新增工时，退出前需同步，未同步数据可能丢失。",
+      "free_tier_limits": "使用范围：CAKE.com 使用条款（2026-04-30，含免费服务及试用）第 2 节限定商业或职业用途，不授权与商业或职业无关的个人或家庭使用。官方开户和付款帮助也说明，自由职业者或自雇个人可为职业工作创建工作区，不必有正式公司名；个人设备活动记录是数据和共享方式，不意味着非职业个人使用获准。当前免费限制为所有者加 4 位活跃成员，计时次数不限，不是不限用户；新工作区开始试用，结束后多余成员停用，旧账户可能未迁移。单份报表最多 31 天范围，不是自动删除旧工时；免费报告只能导出 PDF，项目资料可另行 CSV/Excel 导出；共享报告与 CSV/XLSX 工时报表 Basic 起。免费 API 30 次/小时，最多 3 个活跃 webhook/工作区；付费 Basic/Standard/Pro 20 次/秒、Enterprise 50 次/秒（官方矩阵），付费最多 100 webhook/工作区。Basic 计费费率，Standard 发票、审批、锁定。7 天 Pro 试用不需要信用卡。个人 Auto tracker 原始记录留本地，超过 45 天自动删除，主动加入工时时才按工作区权限共享；Mac App Store 版本不含 Auto tracker/idle detection，官网下载版不同。云工时与本地原始日志是两类数据，另有独立团队功能。桌面可离线新增工时，退出前需同步，未同步数据可能丢失。",
       "prices": [
         {
           "plan": "Free",
           "price": "免费",
           "currency": null,
           "period": null,
-          "note": "最多 5 位活跃用户，单份报告范围 31 天。"
+          "note": "最多 5 位活跃用户，单份报告范围 31 天；同样受职业/商业使用条款约束。"
         },
         {
           "plan": "Basic",
@@ -307,7 +307,7 @@
         },
         "personal_activity": {
           "value": "yes",
-          "note": "个人 Auto tracker 需相应桌面版本；原始历史保存在本地。"
+          "note": "个人 Auto tracker 需相应桌面版本；原始历史保存在本地，仍受职业/商业用途条款约束。"
         },
         "project_tracking": {
           "value": "yes",
@@ -351,7 +351,10 @@
         "https://clockify.me/help/apps/mac-desktop-app",
         "https://clockify.me/help/apps/windows-desktop-app",
         "https://clockify.me/help/apps/linux-desktop-app",
-        "https://clockify.me/help/administration/subscription-plans"
+        "https://clockify.me/help/administration/subscription-plans",
+        "https://cake.com/terms",
+        "https://cake.com/help/getting-started/sign-up-at-cake-com/",
+        "https://clockify.me/help/administration/payment-process"
       ],
       "github_stars": null,
       "latest_release": null,
