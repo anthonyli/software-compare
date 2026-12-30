@@ -22,7 +22,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "office",
     name: "办公效率",
-    slugs: ["word-processors", "spreadsheets", "personal-budget-tools", "business-intelligence", "csv-table-tools", "presentation-tools", "self-hosted-wikis", "collaborative-whiteboards", "mind-mapping-tools", "note-taking", "time-tracking-tools", "task-management-tools", "self-hosted-project-management", "cloud-team-project-management", "calendar-management-tools", "appointment-scheduling-tools", "crm-tools", "email-clients", "screenshot-tools", "quick-translation-ocr", "pdf-tools", "ebook-readers", "self-hosted-book-libraries", "document-archive-management", "launchers", "clipboard-managers", "input-source-switchers", "chinese-input-methods", "system-voice-dictation", "rss-readers", "menu-bar-calendars", "newsletter-platforms", "form-builders", "web-translation-extensions"],
+    slugs: ["word-processors", "spreadsheets", "personal-budget-tools", "business-intelligence", "csv-table-tools", "presentation-tools", "self-hosted-wikis", "collaborative-whiteboards", "mind-mapping-tools", "note-taking", "time-tracking-tools", "task-management-tools", "self-hosted-project-management", "cloud-team-project-management", "calendar-management-tools", "appointment-scheduling-tools", "crm-tools", "email-clients", "screenshot-tools", "quick-translation-ocr", "pdf-tools", "ebook-readers", "self-hosted-book-libraries", "document-archive-management", "text-expansion-tools", "launchers", "clipboard-managers", "input-source-switchers", "chinese-input-methods", "system-voice-dictation", "rss-readers", "menu-bar-calendars", "newsletter-platforms", "form-builders", "web-translation-extensions"],
   },
   {
     id: "media",
@@ -246,6 +246,7 @@ export const categoryMonograms: Record<string, string> = {
   "cross-border-transfers": "汇",
   "domain-registration": "域",
   "clipboard-managers": "贴",
+  "text-expansion-tools": "词",
   "authenticators": "验",
   "proxy-clients": "代",
   "ai-memory": "忆",
@@ -490,6 +491,7 @@ export const categoryTints: Record<string, string> = {
   "cross-border-transfers": "#E7F1EA",
   "domain-registration": "#DDEFEA",
   "clipboard-managers": "#E8F3EF",
+  "text-expansion-tools": "#F4EBDC",
   "authenticators": "#E8F4EF",
   "proxy-clients": "#E4F4F2",
   "ai-memory": "#F1E9FF",

@@ -1,0 +1,608 @@
+{
+  "category_slug": "text-expansion-tools",
+  "category_name_zh": "文字展开与常用短语",
+  "collected_at": "2026-12-30",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较专注缩写展开、固定短语、代码模板与字段的工具，不把剪贴板历史、键盘映射或完整 RPA 等同于文字展开。区分永久免费与试用、个人与商用、桌面输入权限及移动键盘限制。短语内可能含私密数据，优先核对本地存储、同步路径和第三方脚本/API；未安装或进行输入性能实测。",
+  "features": [
+    {
+      "key": "system_wide",
+      "label": "跨应用文字展开"
+    },
+    {
+      "key": "trigger_search",
+      "label": "缩写触发与搜索"
+    },
+    {
+      "key": "rich_content",
+      "label": "富文本与图片"
+    },
+    {
+      "key": "forms",
+      "label": "变量与填空表单"
+    },
+    {
+      "key": "date_math",
+      "label": "日期与计算"
+    },
+    {
+      "key": "automation",
+      "label": "脚本或流程自动化"
+    },
+    {
+      "key": "app_rules",
+      "label": "应用专属规则"
+    },
+    {
+      "key": "local_data",
+      "label": "本地数据与自管存储"
+    },
+    {
+      "key": "sync",
+      "label": "跨设备同步"
+    },
+    {
+      "key": "team",
+      "label": "共享短语与团队管理"
+    }
+  ],
+  "products": [
+    {
+      "id": "espanso",
+      "name": "Espanso",
+      "official_url": "https://espanso.org/",
+      "github_url": "https://github.com/espanso/espanso",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0-or-later",
+      "pricing_model": "完全免费",
+      "summary": "跨平台开源文字替换器，以本地 YAML 规则管理短语、代码片段、表单和脚本。",
+      "price_summary": "GPL-3.0-or-later 免费使用，无订阅或短语数量付费门槛。",
+      "free_tier_limits": "本体免费且本地文件配置；维护者在许可证 Issue #1889 明确 GPL-3.0-or-later，v2.4.1 源码头部一致。Windows、macOS 和 Linux；Linux X11 与 Wayland 使用不同安装路径，Wayland 仍为实验支持，需输入权限，应用过滤在部分 KDE 环境依赖 kdotool，其他环境不能保证。同步可自行使用 Git 或选定云盘，不是内置账号云同步；导入社区包或脚本前审查其内容。",
+      "prices": [
+        {
+          "plan": "免费档",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源本体不限短语，外部同步或服务费用另计。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": "v2.4.1",
+      "latest_release_date": null,
+      "latest_release_date_note": "GitHub 发布页 9 月 2 日；精确时间由 GitHub 同步提供。",
+      "maintenance_status": "活跃",
+      "features": {
+        "system_wide": {
+          "value": "yes",
+          "note": "系统范围的触发；目标应用及 Wayland 兼容有差异。"
+        },
+        "trigger_search": {
+          "value": "yes",
+          "note": "字面缩写、正则及搜索栏。"
+        },
+        "rich_content": {
+          "value": "yes",
+          "note": "Markdown、HTML 和图片替换。"
+        },
+        "forms": {
+          "value": "yes",
+          "note": "变量、表单、下拉列表。"
+        },
+        "date_math": {
+          "value": "yes",
+          "note": "日期变量，复杂计算可由脚本完成。"
+        },
+        "automation": {
+          "value": "yes",
+          "note": "脚本与 Shell 扩展，执行前需信任来源。"
+        },
+        "app_rules": {
+          "value": "partial",
+          "note": "按应用及窗口标题过滤；Wayland 仅部分 KDE 环境尝试支持。"
+        },
+        "local_data": {
+          "value": "yes",
+          "note": "本地 YAML，无需厂商账号。"
+        },
+        "sync": {
+          "value": "partial",
+          "note": "自管 Git 或云盘同步配置；冲突需自行处理。"
+        },
+        "team": {
+          "value": "partial",
+          "note": "可共享配置及包，无内置团队账号管理。"
+        }
+      },
+      "sources": [
+        "https://github.com/espanso/espanso",
+        "https://github.com/espanso/espanso/releases/tag/v2.4.1",
+        "https://github.com/espanso/espanso/issues/1889",
+        "https://github.com/espanso/espanso/blob/v2.4.1/espanso-detect/src/event.rs",
+        "https://espanso.org/docs/install/linux/",
+        "https://espanso.org/docs/matches/basics/",
+        "https://espanso.org/docs/matches/forms/",
+        "https://espanso.org/docs/configuration/basics/",
+        "https://espanso.org/docs/configuration/app-specific-configurations/"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "textexpander",
+      "name": "TextExpander",
+      "official_url": "https://textexpander.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "open_source": false,
+      "license": "专有许可",
+      "pricing_model": "免费增值",
+      "summary": "以云端短语库和跨设备同步为核心的文字展开工具，可供个人及团队共享标准话术。",
+      "price_summary": "免费档 5 个活跃短语；Pro US$60/人/年，Business US$120/人/年（美国税前），Enterprise 询价。",
+      "free_tier_limits": "免费档无需信用卡；可保存无限短语，但仅 5 个活跃，每两周可替换 1 个；每人此额度，最多 5 人、3 个团队。新账号 30 天付费功能体验，未升级回免费档。Pro 最多 5 人，解除活跃短语限制并提供条件填空、日期运算、嵌套、JavaScript 等；AppleScript/Shell 只在 Mac。官网 FAQ 和学习中心确认 Mac、Windows、Chrome、iPhone/iPad、Android，移动端依键盘权限及版本，不能认为所有宏等效。厂商云账号同步短语，不等于纯本地保管；厂商称输入监听缓冲不会存储或上传，安全输入框受系统限制。",
+      "prices": [
+        {
+          "plan": "免费档",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每人 5 个活跃，保存不限，1 次替换/2 周。"
+        },
+        {
+          "plan": "Pro 年付",
+          "price": "60",
+          "currency": "USD",
+          "period": "year",
+          "note": "每人；最多 5 人；月付 US$6。"
+        },
+        {
+          "plan": "Business 年付",
+          "price": "120",
+          "currency": "USD",
+          "period": "year",
+          "note": "每人；月付 US$12。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "各客户端版本独立，未核实统一发布版本及日期。",
+      "maintenance_status": "活跃",
+      "features": {
+        "system_wide": {
+          "value": "yes",
+          "note": "桌面及 Chrome 扩展；移动端使用对应键盘。"
+        },
+        "trigger_search": {
+          "value": "yes",
+          "note": "缩写、搜索及快捷键。"
+        },
+        "rich_content": {
+          "value": "yes",
+          "note": "有格式的内容和图像，客户端支持不同。"
+        },
+        "forms": {
+          "value": "yes",
+          "note": "基础填空免费，条件填空及嵌套付费。"
+        },
+        "date_math": {
+          "value": "yes",
+          "note": "日期时间免费，日期/时间运算付费。"
+        },
+        "automation": {
+          "value": "paid",
+          "note": "Pro 及以上 JavaScript；Mac AppleScript/Shell。"
+        },
+        "app_rules": {
+          "value": "yes",
+          "note": "扩展设置与应用排除。"
+        },
+        "local_data": {
+          "value": "no",
+          "note": "短语存于厂商云账号；本地缓存并不等于自管库。"
+        },
+        "sync": {
+          "value": "yes",
+          "note": "各客户端登录同账号同步。"
+        },
+        "team": {
+          "value": "yes",
+          "note": "免费有限团队；Business/Enterprise 增加管理能力。"
+        }
+      },
+      "sources": [
+        "https://textexpander.com/pricing",
+        "https://textexpander.com/learn/free-plan",
+        "https://textexpander.com/free",
+        "https://textexpander.com/what-is-textexpander",
+        "https://textexpander.com/what-is-textexpander/snippets-and-fill-ins",
+        "https://textexpander.com/blog/textexpander-5-migration"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "typinator",
+      "name": "Typinator",
+      "official_url": "https://ergonis.com/en/typinator/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "iOS"
+      ],
+      "open_source": false,
+      "license": "专有许可",
+      "pricing_model": "付费",
+      "summary": "重视数据自主的桌面文字展开器，支持本地短语集、正则、变量和自选同步。",
+      "price_summary": "Basic Mac 私用 US$59.99 买断；Advanced 私用 US$39.99/年；Business 商用 US$79.99/人/年（官方 12 月 9 日未税价格）。",
+      "free_tier_limits": "无完整永久免费档。Windows 30 天试用无需信用卡，Mac 功能受限试用无时间限制。Basic 仅 Mac 2 台设备、当前大版本、无产品支持；Advanced 3 台、Business 5 台/人，工作或公司使用需要 Business/Enterprise。macOS 13+；Windows 10+ x64（不是 ARM）；iOS 18+ 伴侣应用需要桌面版和 Advanced/Business，仅 iCloud 同步。桌面短语文件保存在本机或用户选择的网络盘/云盘；厂商不存储短语。Windows 脚本能力较 Mac 有限。",
+      "prices": [
+        {
+          "plan": "Basic Mac 买断",
+          "price": "59.99",
+          "currency": "USD",
+          "period": "once",
+          "note": "私用，2 台，当前大版本。"
+        },
+        {
+          "plan": "Advanced 年付",
+          "price": "39.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "私用，3 台。"
+        },
+        {
+          "plan": "Business 年付",
+          "price": "79.99",
+          "currency": "USD",
+          "period": "year",
+          "note": "每人，商用，5 台设备。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": "10.4 (Mac)",
+      "latest_release_date": null,
+      "latest_release_date_note": "Mac 10.4；Windows 版于 2026-11-30 发布，独立版本。",
+      "maintenance_status": "活跃",
+      "features": {
+        "system_wide": {
+          "value": "yes",
+          "note": "Mac/Windows 桌面系统范围；iOS 属伴侣应用。"
+        },
+        "trigger_search": {
+          "value": "yes",
+          "note": "缩写、正则、Quick Search。"
+        },
+        "rich_content": {
+          "value": "yes",
+          "note": "格式化文字及图片。"
+        },
+        "forms": {
+          "value": "yes",
+          "note": "输入字段、嵌套展开及剪贴板变量。"
+        },
+        "date_math": {
+          "value": "yes",
+          "note": "日期与时间计算。"
+        },
+        "automation": {
+          "value": "partial",
+          "note": "Mac 支持 AppleScript/Python/Shell 等；Windows 有限。"
+        },
+        "app_rules": {
+          "value": "yes",
+          "note": "应用专属短语集。"
+        },
+        "local_data": {
+          "value": "yes",
+          "note": "本机保存或自行选择服务器，无厂商短语云。"
+        },
+        "sync": {
+          "value": "yes",
+          "note": "桌面自选存储；iOS 仅 iCloud。"
+        },
+        "team": {
+          "value": "paid",
+          "note": "Business 商用及许可管理，团队可自管共享目录。"
+        }
+      },
+      "sources": [
+        "https://ergonis.com/en/facts/",
+        "https://ergonis.com/en/typinator/pricing/",
+        "https://ergonis.com/en/typinator/features/",
+        "https://ergonis.com/en/typinator/download/",
+        "https://blog.ergonis.com/hc/en-us/articles/32197939798556-Typinator-for-Windows-is-here-the-fast-and-private-text-expander"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "atext",
+      "name": "aText",
+      "official_url": "https://www.trankynam.com/atext/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "open_source": false,
+      "license": "专有许可",
+      "pricing_model": "免费增值",
+      "summary": "桌面短语、富文本、变量与键鼠宏工具，支持自行选择同步目录。",
+      "price_summary": "Mac 版 21 天试用；Windows 有免费/高级版入口，具体免费限制及各平台报价未核实。",
+      "free_tier_limits": "官网 Mac v3 支持 macOS 10.12–15，更新日志日期 2024-09-07（未确认较新 macOS 兼容）；Windows 最近公开更新 2024-09-09。官网购买表的金额与平台列解析不清，暂不写具体美元价。个人一年版单人 3 台、到期不自动续扣；个人永久版 5 台且每年最多激活 5 次；商业版按设备，浮动许可按同时在线 1 人且需联网。普通许可每台一次联网激活。Windows 与 Mac 许可证不通用，Mac v2 与 v3 也不通用。Windows 免费版具体上限未核实；不可将 21 天试用当长期免费。厂商称监听其他应用按键但不保存或上传，用户自选网盘同步另计。",
+      "prices": [
+        {
+          "plan": "Mac 试用",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "21 天，非长期免费。"
+        },
+        {
+          "plan": "付费许可",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "平台与价格列未清晰对应；以官方许可结算为准。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": "3.21 (Mac) / 1.41 (Windows)",
+      "latest_release_date": "2024-09-09",
+      "latest_release_date_note": "Windows 1.41 为 2024-09-09；Mac 3.21 为 2024-09-07，官网 changelog 采用日/月/年。",
+      "maintenance_status": "稳定版较旧",
+      "features": {
+        "system_wide": {
+          "value": "yes",
+          "note": "Mac 和 Windows 跨应用展开；安全输入和权限会限制。"
+        },
+        "trigger_search": {
+          "value": "yes",
+          "note": "缩写、分隔符、快捷键与搜索。"
+        },
+        "rich_content": {
+          "value": "yes",
+          "note": "富文本、图片、附件，目标应用支持有差异。"
+        },
+        "forms": {
+          "value": "yes",
+          "note": "字段、参数、菜单字段及变量。"
+        },
+        "date_math": {
+          "value": "yes",
+          "note": "日期时间变量及脚本。"
+        },
+        "automation": {
+          "value": "yes",
+          "note": "键盘、鼠标脚本、条件与自动化。"
+        },
+        "app_rules": {
+          "value": "yes",
+          "note": "应用配置及特定应用的输入行为。"
+        },
+        "local_data": {
+          "value": "yes",
+          "note": "本地数据及自动备份，用户可自行导出。"
+        },
+        "sync": {
+          "value": "yes",
+          "note": "自选云盘或网络文件夹，跨 Mac/Windows 数据同步。"
+        },
+        "team": {
+          "value": "partial",
+          "note": "共享目录协作；专门角色/审批管理未核实。"
+        }
+      },
+      "sources": [
+        "https://www.trankynam.com/atext/buy",
+        "https://www.trankynam.com/atext/doc/",
+        "https://www.trankynam.com/atext/privacypolicy",
+        "https://www.trankynam.com/atext/changelog.mac",
+        "https://www.trankynam.com/atext/changelog.windows"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "text-blaze",
+      "name": "Text Blaze",
+      "official_url": "https://blaze.today/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Web"
+      ],
+      "open_source": false,
+      "license": "专有许可",
+      "pricing_model": "免费增值",
+      "summary": "浏览器及桌面文字模板、动态表单和团队工作流程自动化，侧重低代码。",
+      "price_summary": "免费 20 个活跃短语；Pro US$35.88/年、Business US$83.88/人/年，Enterprise 询价。",
+      "free_tier_limits": "官网定价及 2026-08-25 官方对比说明 20 个活跃短语，基础展开不限次数；包含 Pro 功能的短语合计每天可试用 5 次，而非每个 5 次。Pro 支持动态字段、表单、图片、公式；Business 提供团队权限与用量统计。Chrome/Edge 扩展及 Mac/Windows 桌面应用；移动网页可运行模板后复制，并非系统级移动键盘。网页读取与浏览器 Autopilot 依浏览器环境，不能把它当任意本地 Shell。短语数据存厂商云，官网 FAQ 说明传输及静态加密；连接外部 API 时另核其数据和授权。",
+      "prices": [
+        {
+          "plan": "免费档",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "20 个活跃短语基础不限；Pro 功能合计试用 5 次/天。"
+        },
+        {
+          "plan": "Pro 年付",
+          "price": "35.88",
+          "currency": "USD",
+          "period": "year",
+          "note": "月付 US$3.49。"
+        },
+        {
+          "plan": "Business 年付",
+          "price": "83.88",
+          "currency": "USD",
+          "period": "year",
+          "note": "每人，月付 US$8.39。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "latest_release_date_note": "官网客户端与扩展为不同发布渠道，未核实统一版本。",
+      "maintenance_status": "活跃",
+      "features": {
+        "system_wide": {
+          "value": "yes",
+          "note": "Windows/macOS 桌面；浏览器扩展内展开。"
+        },
+        "trigger_search": {
+          "value": "yes",
+          "note": "缩写与搜索模板。"
+        },
+        "rich_content": {
+          "value": "partial",
+          "note": "基本格式；图片和部分高级格式付费试用受限。"
+        },
+        "forms": {
+          "value": "partial",
+          "note": "高级表单、字段及条件逻辑，免费仅有试用次数。"
+        },
+        "date_math": {
+          "value": "partial",
+          "note": "日期、公式、计算，部分付费能力。"
+        },
+        "automation": {
+          "value": "partial",
+          "note": "代码块、API、浏览器 Autopilot；不支持任意本地 Shell。"
+        },
+        "app_rules": {
+          "value": "unknown",
+          "note": "按应用精细配置未充分核实；网页条件不同。"
+        },
+        "local_data": {
+          "value": "no",
+          "note": "厂商账号云短语库，非纯本地自管。"
+        },
+        "sync": {
+          "value": "yes",
+          "note": "账号同步；移动网页复制结果。"
+        },
+        "team": {
+          "value": "yes",
+          "note": "免费共享受限；Business 增加权限与统计。"
+        }
+      },
+      "sources": [
+        "https://blaze.today/plans/",
+        "https://blaze.today/blog/text-blaze-vs-textexpander/",
+        "https://blaze.today/productivity/",
+        "https://blaze.today/faq/"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "phraseexpress",
+      "name": "PhraseExpress",
+      "official_url": "https://www.phraseexpress.com/",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "iOS"
+      ],
+      "open_source": false,
+      "license": "专有许可",
+      "pricing_model": "免费增值",
+      "summary": "桌面自动短语、宏、表单与可自建同步的工具，另提供免费 iOS 键盘。",
+      "price_summary": "个人非商用免费有条件；专业版一次性许可含 12 个月升级，当前地区各档金额未核实。",
+      "free_tier_limits": "Windows 免费只限非商用独立使用；职业场景、多账号、服务器或商业版功能使用达到 30 天后会出现许可提示或插入提示文字；Mac 免费私用有功能限制。专业许可按用户、普通独立安装同用户名最多 3 台，Mac/Windows 不可同时共用一份许可；一次性购买永久使用维护期内版本、含 12 个月更新，后续维护可选，注册需要短时联网。iOS App 免费，内含可选第三方键盘，受系统输入限制，桌面同步需已授权 Mac/Windows；同步格式不等于 iOS 富文本插入。私密短语可放本地或自选 NAS/云盘，SQL 等功能有版本及许可要求。",
+      "prices": [
+        {
+          "plan": "免费档",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "Windows 非商用独立、Mac 私用功能受限；iOS 免费。"
+        },
+        {
+          "plan": "付费许可",
+          "price": "未知",
+          "currency": null,
+          "period": null,
+          "note": "一次性许可，12 个月更新，金额依官方购买页。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": "v18 (Windows) / v7 (Mac)",
+      "latest_release_date": null,
+      "latest_release_date_note": "官网分别列 Windows v18、Mac v7；精确补丁号与日期未核实。",
+      "maintenance_status": "活跃",
+      "features": {
+        "system_wide": {
+          "value": "yes",
+          "note": "Windows/Mac 桌面；iOS 自定义键盘受安全输入限制。"
+        },
+        "trigger_search": {
+          "value": "yes",
+          "note": "自动文本触发、快捷键及菜单查找。"
+        },
+        "rich_content": {
+          "value": "partial",
+          "note": "桌面支持格式化短语；iOS 插入不保留格式/位图。"
+        },
+        "forms": {
+          "value": "partial",
+          "note": "按平台/版本提供输入表单及动态字段。"
+        },
+        "date_math": {
+          "value": "yes",
+          "note": "时间戳、计数及计算宏。"
+        },
+        "automation": {
+          "value": "partial",
+          "note": "内置宏和条件逻辑，Macro Recorder 需独立许可证。"
+        },
+        "app_rules": {
+          "value": "yes",
+          "note": "按应用限制短语触发；平台细节不同。"
+        },
+        "local_data": {
+          "value": "yes",
+          "note": "本机短语文件、自选 NAS/SQL/云盘。"
+        },
+        "sync": {
+          "value": "yes",
+          "note": "自选共享目录；iOS 需授权桌面产品同步。"
+        },
+        "team": {
+          "value": "paid",
+          "note": "商用共享、SQL 和管理按版本与每用户许可。"
+        }
+      },
+      "sources": [
+        "https://www.phraseexpress.com/shop/freeware/",
+        "https://www.phraseexpress.com/mac/shop/freeware/",
+        "https://www.phraseexpress.com/shop/",
+        "https://www.phraseexpress.com/mac/shop/",
+        "https://www.phraseexpress.com/mac/",
+        "https://www.phraseexpress.com/ios/",
+        "https://www.phraseexpress.com/ios/doc/insert-phrases/",
+        "https://www.phraseexpress.com/doc/license/",
+        "https://www.phraseexpress.com/support/faq/"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    }
+  ]
+}
