@@ -1,0 +1,559 @@
+{
+  "category_slug": "binary-serialization",
+  "category_name_zh": "二进制序列化与协议工具",
+  "collected_at": "2026-12-30",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较结构化数据的二进制序列化、schema、工具及 RPC 集成。区分 wire 兼容和生成代码/运行时版本兼容，原位读取并非所有环节不复制；自描述文件容器并非每条消息都附 schema。RPC、加密和 Schema Registry 不由序列化格式自动提供。各语言库和编译器支持范围不同，业务验证、限额和不可信数据防护仍需明确。只核对官方材料，不以营销倍率作性能排名。",
+  "features": [
+    {
+      "key": "schema",
+      "label": "明确数据模式"
+    },
+    {
+      "key": "codegen",
+      "label": "生成代码"
+    },
+    {
+      "key": "direct_access",
+      "label": "原位二进制读取"
+    },
+    {
+      "key": "schema_evolution",
+      "label": "模式兼容演进"
+    },
+    {
+      "key": "schema_optional",
+      "label": "无模式对象编码"
+    },
+    {
+      "key": "rpc",
+      "label": "RPC 框架"
+    },
+    {
+      "key": "framing",
+      "label": "消息或流边界"
+    },
+    {
+      "key": "container",
+      "label": "自描述文件容器"
+    },
+    {
+      "key": "text_mapping",
+      "label": "文本或 JSON 映射"
+    },
+    {
+      "key": "validation",
+      "label": "输入结构校验"
+    }
+  ],
+  "products": [
+    {
+      "id": "protobuf",
+      "name": "Protocol Buffers",
+      "official_url": "https://protobuf.dev/",
+      "github_url": "https://github.com/protocolbuffers/protobuf",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "BSD-3-Clause",
+      "pricing_model": "完全免费",
+      "summary": "跨语言 schema、编译器和运行时，利用字段编号形成紧凑的二进制表示，常用于 RPC 数据模型。",
+      "price_summary": "开源编译器或运行时免费；计算与托管服务另计。",
+      "free_tier_limits": "protoc 及运行时采用 BSD-3-Clause 型许可，生成代码归输入文件所有者，运行时许可仍适用。v37.1 是项目发行号，不等同各语言包主版本。二进制字段编号需保持、删除字段应保留编号；ProtoJSON 兼容规则不同。Wire 兼容不代表生成代码和运行时跨版本兼容，C++/Rust 要求精确匹配。消息不自带完整 schema 和通用流边界；gRPC 是独立 RPC 框架。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源库或工具免费，运行环境及第三方服务成本独立。"
+        }
+      ],
+      "github_stars": 72269,
+      "latest_release": "v37.1",
+      "latest_release_date": "2026-12-19 02:10",
+      "latest_release_date_note": "GitHub 发布 2026-12-18T18:10:32Z。",
+      "maintenance_status": "活跃",
+      "features": {
+        "schema": {
+          "value": "yes",
+          "note": "使用 .proto schema 与 Editions。"
+        },
+        "codegen": {
+          "value": "yes",
+          "note": "protoc 生成语言绑定。"
+        },
+        "direct_access": {
+          "value": "no",
+          "note": "通常解析为语言对象；并非原位访问格式。"
+        },
+        "schema_evolution": {
+          "value": "yes",
+          "note": "遵循字段编号、类型及保留规则，不任意改 schema。"
+        },
+        "schema_optional": {
+          "value": "no",
+          "note": "普通消息需定义或 descriptor。"
+        },
+        "rpc": {
+          "value": "partial",
+          "note": "可定义 service，实际 RPC 如 gRPC 单独接入。"
+        },
+        "framing": {
+          "value": "partial",
+          "note": "消息无通用边界，应用或框架加长度边界。"
+        },
+        "container": {
+          "value": "no",
+          "note": "普通消息并不携带完整 schema。"
+        },
+        "text_mapping": {
+          "value": "yes",
+          "note": "ProtoJSON 与 TextFormat，规则不同于二进制。"
+        },
+        "validation": {
+          "value": "yes",
+          "note": "解析器结构/大小约束；业务校验另行实现。"
+        }
+      },
+      "sources": [
+        "https://github.com/protocolbuffers/protobuf",
+        "https://github.com/protocolbuffers/protobuf/releases/tag/v37.1",
+        "https://github.com/protocolbuffers/protobuf/blob/v37.1/LICENSE",
+        "https://protobuf.dev/overview/",
+        "https://protobuf.dev/programming-guides/proto3/",
+        "https://protobuf.dev/support/version-support/",
+        "https://protobuf.dev/support/cross-version-runtime-guarantee/",
+        "https://protobuf.dev/programming-guides/techniques/"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "flatbuffers",
+      "name": "FlatBuffers",
+      "official_url": "https://flatbuffers.dev/",
+      "github_url": "https://github.com/google/flatbuffers",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "通过 schema 和生成访问器直接读取二进制缓冲区，适用于资产、游戏或低开销数据访问。",
+      "price_summary": "开源编译器或运行时免费；计算与托管服务另计。",
+      "free_tier_limits": "FlatBuffers 原位读取不需要先解包到对象，但构建、传输、验证和可选对象 API 可能分配或复制。表字段演进遵循追加或显式 id 等规则，struct 布局约束更强；flatc 可检查 schema 演进。FlexBuffers 是独立无模式格式，不能把它等同普通 FlatBuffers。未实测吞吐；不可信输入需根据语言 API 验证。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源库或工具免费，运行环境及第三方服务成本独立。"
+        }
+      ],
+      "github_stars": 26717,
+      "latest_release": "v26.12.11",
+      "latest_release_date": "2026-12-12 11:50",
+      "latest_release_date_note": "GitHub 发布 2026-12-12T03:50:06Z。",
+      "maintenance_status": "活跃",
+      "features": {
+        "schema": {
+          "value": "yes",
+          "note": "使用 .fbs schema。"
+        },
+        "codegen": {
+          "value": "yes",
+          "note": "flatc 生成多语言访问器。"
+        },
+        "direct_access": {
+          "value": "yes",
+          "note": "通过偏移量读取原缓冲；对象 API 可解包。"
+        },
+        "schema_evolution": {
+          "value": "yes",
+          "note": "表按规则追加或固定 id，flatc 支持检查。"
+        },
+        "schema_optional": {
+          "value": "partial",
+          "note": "另有 FlexBuffers 无模式格式。"
+        },
+        "rpc": {
+          "value": "partial",
+          "note": "可定义 RPC service 并配合 gRPC 等外部框架。"
+        },
+        "framing": {
+          "value": "partial",
+          "note": "可用 size-prefixed 缓冲，传输层自己处理流。"
+        },
+        "container": {
+          "value": "no",
+          "note": "普通缓冲不携带完整 schema。"
+        },
+        "text_mapping": {
+          "value": "yes",
+          "note": "工具可从 schema 和 JSON 转换。"
+        },
+        "validation": {
+          "value": "yes",
+          "note": "Verifier 可验证不受信任的缓冲，语言能力需核对。"
+        }
+      },
+      "sources": [
+        "https://github.com/google/flatbuffers",
+        "https://github.com/google/flatbuffers/releases/tag/v26.12.11",
+        "https://flatbuffers.dev/",
+        "https://flatbuffers.dev/evolution/",
+        "https://flatbuffers.dev/languages/cpp/",
+        "https://flatbuffers.dev/flexbuffers/",
+        "https://flatbuffers.dev/tutorial/",
+        "https://flatbuffers.dev/flatc/"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "capn-proto",
+      "name": "Cap'n Proto",
+      "official_url": "https://capnproto.org/",
+      "github_url": "https://github.com/capnproto/capnproto",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "原位二进制 schema 编码和 capability RPC；本行以 C++ 参考实现及工具为准。",
+      "price_summary": "开源编译器或运行时免费；计算与托管服务另计。",
+      "free_tier_limits": "官方 C++ 1.6.1 下载包可用，GitHub v1.6.1 标签对应 2026-12-09 版本提交，未核实发行包精确发布时间。未压缩编码可直接访问，packed 数据通常需要解包；指针结构须校验，C++ 运行时设遍历量和嵌套深度限制。Schema 按兼容规则演进；各语言绑定、RPC 功能和协议等级不同，传输加密需另配 TLS 等机制。MIT 工具许可不覆盖所有独立实现。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源库或工具免费，运行环境及第三方服务成本独立。"
+        }
+      ],
+      "github_stars": 13284,
+      "latest_release": "1.6.1",
+      "latest_release_date": null,
+      "latest_release_date_note": "官方 C++ 1.6.1；标签提交 2026-12-09T14:44:25Z，非发行发布时间。",
+      "maintenance_status": "活跃",
+      "features": {
+        "schema": {
+          "value": "yes",
+          "note": "定义 .capnp schema。"
+        },
+        "codegen": {
+          "value": "yes",
+          "note": "capnp 编译器与语言插件。"
+        },
+        "direct_access": {
+          "value": "yes",
+          "note": "未 packed 编码原位访问；packed 需解包。"
+        },
+        "schema_evolution": {
+          "value": "yes",
+          "note": "按 ordinal 及兼容变更规则演进。"
+        },
+        "schema_optional": {
+          "value": "no",
+          "note": "消息非自描述，需要 schema。"
+        },
+        "rpc": {
+          "value": "yes",
+          "note": "C++ capability RPC；其他语言实现等级不同。"
+        },
+        "framing": {
+          "value": "yes",
+          "note": "有标准 message framing 及 packed 编码。"
+        },
+        "container": {
+          "value": "no",
+          "note": "普通消息不含完整 schema。"
+        },
+        "text_mapping": {
+          "value": "partial",
+          "note": "C++ 动态 schema 与工具解码；JSON 能力按实现。"
+        },
+        "validation": {
+          "value": "yes",
+          "note": "指针校验、遍历量和嵌套限制；并非通用安全保证。"
+        }
+      },
+      "sources": [
+        "https://github.com/capnproto/capnproto",
+        "https://github.com/capnproto/capnproto/tree/v1.6.1",
+        "https://github.com/capnproto/capnproto/blob/v1.6.1/LICENSE",
+        "https://capnproto.org/install",
+        "https://capnproto.org/language",
+        "https://capnproto.org/encoding",
+        "https://capnproto.org/rpc.html",
+        "https://capnproto.org/cxx",
+        "https://capnproto.org/capnp-tool",
+        "https://capnproto.org/news/2018-08-28-capnproto-0.7"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30",
+      "release_source": "catalog"
+    },
+    {
+      "id": "apache-avro",
+      "name": "Apache Avro",
+      "official_url": "https://avro.apache.org/",
+      "github_url": "https://github.com/apache/avro",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "以 writer/reader schema 解析和自描述对象容器为重点，适合事件流和持久化数据交换。",
+      "price_summary": "开源编译器或运行时免费；计算与托管服务另计。",
+      "free_tier_limits": "Avro schema 必须可知，但代码生成非必需；Object Container File 携带 writer schema，单条 binary 或 Single Object Encoding 不直接包含完整 schema，后者带指纹需查找 schema。字段名称、别名、默认值及类型解析规则决定兼容性；Schema Registry 是单独服务。项目 1.12.2 的正式公告为 2026-08-12，GitHub 后续发布记录日期如列。不要把全部语言实现的校验能力或性能视为相同。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源库或工具免费，运行环境及第三方服务成本独立。"
+        }
+      ],
+      "github_stars": 3322,
+      "latest_release": "release-1.12.2",
+      "latest_release_date": "2026-08-23 20:24",
+      "latest_release_date_note": "GitHub 发布 2026-08-23T12:24:24Z。",
+      "maintenance_status": "活跃",
+      "features": {
+        "schema": {
+          "value": "yes",
+          "note": "JSON 形式的数据 schema。"
+        },
+        "codegen": {
+          "value": "partial",
+          "note": "可以生成类，但动态读取不必生成代码。"
+        },
+        "direct_access": {
+          "value": "no",
+          "note": "通常按 schema 解码，不是通用原位随机访问格式。"
+        },
+        "schema_evolution": {
+          "value": "yes",
+          "note": "Writer/reader schema resolution、别名及默认值。"
+        },
+        "schema_optional": {
+          "value": "no",
+          "note": "读取必须获得 writer schema。"
+        },
+        "rpc": {
+          "value": "yes",
+          "note": "规范定义 RPC 协议与握手，具体 SDK 支持不同。"
+        },
+        "framing": {
+          "value": "yes",
+          "note": "容器 block、同步标记及 RPC 消息 framing。"
+        },
+        "container": {
+          "value": "yes",
+          "note": "Object Container File 内含 writer schema，非每条 raw 消息。"
+        },
+        "text_mapping": {
+          "value": "yes",
+          "note": "JSON 编码和 JSON schema。"
+        },
+        "validation": {
+          "value": "yes",
+          "note": "schema 解析和解码校验；需控制资源上限。"
+        }
+      },
+      "sources": [
+        "https://github.com/apache/avro",
+        "https://github.com/apache/avro/releases/tag/release-1.12.2",
+        "https://avro.apache.org/blog/2026/08/12/avro-1.12.2/",
+        "https://avro.apache.org/docs/1.12.0/",
+        "https://avro.apache.org/docs/1.12.0/specification/",
+        "https://avro.apache.org/"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "msgpack-c",
+      "name": "MessagePack (msgpack-c)",
+      "official_url": "https://msgpack.org/",
+      "github_url": "https://github.com/msgpack/msgpack-c",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "BSL-1.0",
+      "pricing_model": "完全免费",
+      "summary": "MessagePack 二进制对象格式的 C++ 实现；不强制额外 schema，适用于跨语言通用数据交换。",
+      "price_summary": "开源编译器或运行时免费；计算与托管服务另计。",
+      "free_tier_limits": "本行版本、Stars、Boost Software License 1.0 指 msgpack-c C++ 实现 cpp-9.0.0，不代表规范仓库、C 分支或各语言实现。格式编码类型及值，不自带业务 schema 兼容约束；Map key 和 extension type 需双方约定。可连续解析对象，但不是 RPC 协议；解包方式、资源限制及零拷贝能力依实现。本行未进行大小或吞吐实测。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源库或工具免费，运行环境及第三方服务成本独立。"
+        }
+      ],
+      "github_stars": 3372,
+      "latest_release": "cpp-9.0.0",
+      "latest_release_date": "2026-08-25 16:58",
+      "latest_release_date_note": "GitHub 发布 2026-08-25T08:58:38Z。",
+      "maintenance_status": "活跃",
+      "features": {
+        "schema": {
+          "value": "no",
+          "note": "无需独立 schema；业务类型约定由应用负责。"
+        },
+        "codegen": {
+          "value": "no",
+          "note": "本实现以运行时 pack/unpack 为主。"
+        },
+        "direct_access": {
+          "value": "partial",
+          "note": "引用特定缓冲可减少复制，解包与对象构建仍依 API。"
+        },
+        "schema_evolution": {
+          "value": "partial",
+          "note": "Map key 和扩展类型兼容由业务约定，无统一 schema 演进机制。"
+        },
+        "schema_optional": {
+          "value": "yes",
+          "note": "动态类型及对象编码。"
+        },
+        "rpc": {
+          "value": "no",
+          "note": "独立序列化格式，不提供 RPC 框架。"
+        },
+        "framing": {
+          "value": "yes",
+          "note": "类型/长度可用于连续对象解析。"
+        },
+        "container": {
+          "value": "no",
+          "note": "值包含类型标记但无完整业务 schema 容器。"
+        },
+        "text_mapping": {
+          "value": "partial",
+          "note": "可映射 JSON 常见类型，bin/ext/时间戳不完全等价。"
+        },
+        "validation": {
+          "value": "yes",
+          "note": "解包检查格式与长度；业务约束需自行验证。"
+        }
+      },
+      "sources": [
+        "https://github.com/msgpack/msgpack-c",
+        "https://github.com/msgpack/msgpack-c/releases/tag/cpp-9.0.0",
+        "https://github.com/msgpack/msgpack-c/blob/cpp-9.0.0/COPYING",
+        "https://msgpack.org/",
+        "https://github.com/msgpack/msgpack/blob/master/spec.md",
+        "https://github.com/msgpack/msgpack-c/wiki/v2_0_cpp_unpacker",
+        "https://github.com/msgpack/msgpack-c/wiki/v2_0_cpp_visitor"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "apache-thrift",
+      "name": "Apache Thrift",
+      "official_url": "https://thrift.apache.org/",
+      "github_url": "https://github.com/apache/thrift",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "跨语言 IDL 与代码生成框架，提供数据序列化、协议、transport 和 RPC 客户端/服务端。",
+      "price_summary": "开源编译器或运行时免费；计算与托管服务另计。",
+      "free_tier_limits": "用 .thrift 定义结构与服务，编译器生成绑定；Binary、Compact、JSON 等 protocol 与 transport/processor 组合，语言矩阵支持不同。字段编号和 required/optional 影响兼容，不能任意更改必需字段。RPC transport 及服务器需配置，HTTPS/TLS 不因使用 Thrift 自动开启；限制不可信输入的长度、深度和异常。未进行多语言互通或性能实测。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源库或工具免费，运行环境及第三方服务成本独立。"
+        }
+      ],
+      "github_stars": 10979,
+      "latest_release": "v0.25.0",
+      "latest_release_date": "2026-10-01 05:48",
+      "latest_release_date_note": "GitHub 发布 2026-09-30T21:48:52Z。",
+      "maintenance_status": "活跃",
+      "features": {
+        "schema": {
+          "value": "yes",
+          "note": "IDL 定义 struct、types 和 service。"
+        },
+        "codegen": {
+          "value": "yes",
+          "note": "thrift compiler 生成客户端和服务端代码。"
+        },
+        "direct_access": {
+          "value": "no",
+          "note": "协议解析为对象，不是原位访问格式。"
+        },
+        "schema_evolution": {
+          "value": "yes",
+          "note": "字段 ID/类型以及 optional 约束决定。"
+        },
+        "schema_optional": {
+          "value": "no",
+          "note": "IDL/生成代码作为常规路线。"
+        },
+        "rpc": {
+          "value": "yes",
+          "note": "包含 RPC processor、客户端、服务端。"
+        },
+        "framing": {
+          "value": "yes",
+          "note": "framed transport 等，按语言及 transport 选择。"
+        },
+        "container": {
+          "value": "no",
+          "note": "常规 thrift 消息不携带完整 IDL。"
+        },
+        "text_mapping": {
+          "value": "yes",
+          "note": "JSON protocol 是否可用看语言矩阵。"
+        },
+        "validation": {
+          "value": "yes",
+          "note": "协议解析与各语言限额；需业务校验。"
+        }
+      },
+      "sources": [
+        "https://github.com/apache/thrift",
+        "https://github.com/apache/thrift/releases/tag/v0.25.0",
+        "https://thrift.apache.org/",
+        "https://thrift.apache.org/docs/concepts",
+        "https://thrift.apache.org/docs/Languages.html",
+        "https://thrift.apache.org/docs/idl"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    }
+  ]
+}
