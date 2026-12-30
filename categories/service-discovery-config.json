@@ -1,0 +1,603 @@
+{
+  "category_slug": "service-discovery-config",
+  "category_name_zh": "服务注册发现与配置中心",
+  "collected_at": "2026-12-30",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较服务注册发现、配置发布与分布式协调。明确 Nacos/Consul 等完整服务目录、Apollo 配置中心以及 etcd/ZooKeeper 底层原语不同，不把 TTL 当作主动业务探活，不把配置 KV 当完整版本发布、灰度与回滚。服务发现并非负载均衡器；ACL、TLS 与集群隔离必须按部署配置。自建免费不等于基础设施免费，第三方托管另计。仅核对官方材料，未运行集群。",
+  "features": [
+    {
+      "key": "registry",
+      "label": "服务注册发现"
+    },
+    {
+      "key": "dns",
+      "label": "DNS 查找"
+    },
+    {
+      "key": "health",
+      "label": "实例健康检查"
+    },
+    {
+      "key": "config",
+      "label": "动态配置中心"
+    },
+    {
+      "key": "watch",
+      "label": "变更监听"
+    },
+    {
+      "key": "rollback",
+      "label": "配置版本回滚"
+    },
+    {
+      "key": "gray",
+      "label": "配置灰度发布"
+    },
+    {
+      "key": "coordination",
+      "label": "会话与协调原语"
+    },
+    {
+      "key": "auth",
+      "label": "访问权限"
+    },
+    {
+      "key": "ha",
+      "label": "集群高可用"
+    },
+    {
+      "key": "console",
+      "label": "管理界面"
+    }
+  ],
+  "products": [
+    {
+      "id": "nacos",
+      "name": "Nacos",
+      "official_url": "https://nacos.io/",
+      "github_url": "https://github.com/alibaba/nacos",
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Kubernetes"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费增值",
+      "summary": "服务发现与动态配置平台，3.x 扩展 AI Registry，可管理 MCP、Agent 等资源。",
+      "price_summary": "Apache-2.0 自建免费；阿里云 MSE 托管另按实例及网络收费。",
+      "free_tier_limits": "Nacos 3.3 默认 Client、Admin、Console API 需认证，部署时配置凭据、鉴权与命名空间；默认弱认证插件不等于生产安全。AI Registry 管理 MCP Server、Agent、Prompt、Skill、AgentSpec 的资源生命周期，不意味着兼容任意 Agent Runtime。配置历史、灰度及回滚依具体资源；内置 DNS 需启用。MSE 的托管 Nacos 是独立商业服务，常规实例按节点、规格、地域、时长、网络计费；具体版本、免费试用和地区资格按云方案确认。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自建软件免费，服务器与运维另计。"
+        },
+        {
+          "plan": "MSE",
+          "price": "按量",
+          "currency": null,
+          "period": null,
+          "note": "独立阿里云服务，按规格、地域、节点、时长及网络收费；无通用免费额度。"
+        }
+      ],
+      "github_stars": 33622,
+      "latest_release": "3.3.1",
+      "latest_release_date": "2026-11-27 16:06",
+      "latest_release_date_note": "GitHub 发布 2026-11-27T08:06:20Z。",
+      "maintenance_status": "活跃",
+      "features": {
+        "registry": {
+          "value": "yes",
+          "note": "Naming API、SDK 和服务订阅。"
+        },
+        "dns": {
+          "value": "yes",
+          "note": "内置 DNS 需显式启用。"
+        },
+        "health": {
+          "value": "yes",
+          "note": "实例健康、临时实例与心跳策略。"
+        },
+        "config": {
+          "value": "yes",
+          "note": "配置发布、查询与环境隔离。"
+        },
+        "watch": {
+          "value": "yes",
+          "note": "配置监听和服务订阅。"
+        },
+        "rollback": {
+          "value": "yes",
+          "note": "配置历史及回滚。"
+        },
+        "gray": {
+          "value": "yes",
+          "note": "配置灰度发布。"
+        },
+        "coordination": {
+          "value": "partial",
+          "note": "临时实例及心跳，不是通用锁服务。"
+        },
+        "auth": {
+          "value": "yes",
+          "note": "3.3 三类 API 默认认证；插件和权限需配置。"
+        },
+        "ha": {
+          "value": "yes",
+          "note": "集群模式与外部数据库配置。"
+        },
+        "console": {
+          "value": "yes",
+          "note": "Nacos Console。"
+        }
+      },
+      "sources": [
+        "https://github.com/alibaba/nacos",
+        "https://github.com/alibaba/nacos/releases/tag/3.3.1",
+        "https://nacos.io/en/docs/latest/overview/",
+        "https://nacos.io/en/docs/latest/manual/admin/auth/",
+        "https://nacos.io/en/docs/latest/manual/admin/deployment/deployment-best-practices/",
+        "https://nacos.io/en/docs/next/manual/user/config/overview/",
+        "https://nacos.io/en/docs/latest/manual/user/open-api/",
+        "https://www.alibabacloud.com/help/en/mse/product-overview/billing-overview-1/"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "consul",
+      "name": "HashiCorp Consul",
+      "official_url": "https://developer.hashicorp.com/consul",
+      "github_url": "https://github.com/hashicorp/consul",
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Kubernetes"
+      ],
+      "open_source": false,
+      "license": "BUSL-1.1",
+      "pricing_model": "免费增值",
+      "summary": "服务目录、健康检查、DNS/HTTP 发现和 KV 协调，另有服务网格及企业能力。",
+      "price_summary": "Community 自建在 BUSL 许可范围内免费；Enterprise 需商业许可。",
+      "free_tier_limits": "v2.1.1 Business Source License 1.1 允许规定范围生产和内部使用，限制对第三方提供付费且与 IBM 商业版本显著重合的托管或嵌入产品；每版本四年后转 MPL-2.0，当前不是 OSI 开源。企业 Standard/Premium 按具体许可及运行环境提供命名空间、审计等能力，价格未公开核实。HCP Consul Dedicated 已于 2025-11-12 停止，不承诺云免费档。KV 能存配置但不是带版本回滚的完整配置中心。部署需配置 ACL、TLS 等，DNS 查询结果不是业务健康的绝对保证。",
+      "prices": [
+        {
+          "plan": "Community",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "BUSL 许可范围内，自备资源。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "商业许可和功能按合同。"
+        }
+      ],
+      "github_stars": 30166,
+      "latest_release": "v2.1.1",
+      "latest_release_date": "2026-12-02 00:53",
+      "latest_release_date_note": "GitHub 发布 2026-12-01T16:53:19Z。",
+      "maintenance_status": "活跃",
+      "features": {
+        "registry": {
+          "value": "yes",
+          "note": "服务目录及 HTTP API。"
+        },
+        "dns": {
+          "value": "yes",
+          "note": "Consul DNS A/SRV 查询。"
+        },
+        "health": {
+          "value": "yes",
+          "note": "HTTP、TCP、gRPC、TTL 等检查。"
+        },
+        "config": {
+          "value": "partial",
+          "note": "KV 配置原语，可结合 Consul Template。"
+        },
+        "watch": {
+          "value": "yes",
+          "note": "阻塞查询与 Watches。"
+        },
+        "rollback": {
+          "value": "no",
+          "note": "KV index 不等于配置发布回滚。"
+        },
+        "gray": {
+          "value": "partial",
+          "note": "服务流量分组/网格灰度不是完整配置灰度发布。"
+        },
+        "coordination": {
+          "value": "yes",
+          "note": "Session 与 KV 锁；TTL 不是准确失效时间保证。"
+        },
+        "auth": {
+          "value": "yes",
+          "note": "ACL；企业细粒度能力分开。"
+        },
+        "ha": {
+          "value": "yes",
+          "note": "Raft 多服务器，高可用依配置。"
+        },
+        "console": {
+          "value": "yes",
+          "note": "内置 Web UI 与 CLI。"
+        }
+      },
+      "sources": [
+        "https://github.com/hashicorp/consul",
+        "https://github.com/hashicorp/consul/releases/tag/v2.1.1",
+        "https://github.com/hashicorp/consul/blob/v2.1.1/LICENSE",
+        "https://developer.hashicorp.com/consul/docs/fundamentals/editions",
+        "https://developer.hashicorp.com/consul/docs/discover",
+        "https://developer.hashicorp.com/consul/docs/automate/kv",
+        "https://developer.hashicorp.com/consul/docs/automate/session",
+        "https://developer.hashicorp.com/consul/docs/reference/service/health-check",
+        "https://developer.hashicorp.com/consul/docs/hcp"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "etcd",
+      "name": "etcd",
+      "official_url": "https://etcd.io/",
+      "github_url": "https://github.com/etcd-io/etcd",
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Kubernetes"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "强一致分布式 KV，提供事务、Watch 和 Lease，可作为注册、配置和协调底座。",
+      "price_summary": "Apache-2.0 自建免费，资源自备。",
+      "free_tier_limits": "etcd 是协调 KV 而非完整服务目录，应用需要设计键格式、注册、租约、探活与订阅。Watch 可按版本订阅但历史受 compaction 限制；超时后写入结果可能不确定。Lease 过期可删除键，不等同端到端主动健康检查；RBAC 需要启用，建议 TLS。没有完整配置发布、回滚或灰度门户；自建资源及第三方托管成本独立。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自建软件免费，服务器与运维另计。"
+        }
+      ],
+      "github_stars": 52901,
+      "latest_release": "v3.7.5",
+      "latest_release_date": "2026-12-16 08:38",
+      "latest_release_date_note": "GitHub 发布 2026-12-16T00:38:52Z。",
+      "maintenance_status": "活跃",
+      "features": {
+        "registry": {
+          "value": "partial",
+          "note": "应用使用 KV/Lease 实现注册发现。"
+        },
+        "dns": {
+          "value": "no",
+          "note": "原生 KV API，不提供通用服务 DNS。"
+        },
+        "health": {
+          "value": "partial",
+          "note": "Lease TTL 不是主动服务健康探针。"
+        },
+        "config": {
+          "value": "partial",
+          "note": "KV 配置原语，非配置中心门户。"
+        },
+        "watch": {
+          "value": "yes",
+          "note": "Watch 按键/前缀和 revision。"
+        },
+        "rollback": {
+          "value": "partial",
+          "note": "版本历史限于 compaction 窗口；应用自行回滚。"
+        },
+        "gray": {
+          "value": "no",
+          "note": "需应用自行实现灰度。"
+        },
+        "coordination": {
+          "value": "yes",
+          "note": "Lease、事务与互斥/选举原语。"
+        },
+        "auth": {
+          "value": "yes",
+          "note": "启用认证后可配置键范围 RBAC。"
+        },
+        "ha": {
+          "value": "yes",
+          "note": "Raft 多成员 quorum。"
+        },
+        "console": {
+          "value": "no",
+          "note": "官方 etcdctl/API，不是完整 Web 管理门户。"
+        }
+      },
+      "sources": [
+        "https://github.com/etcd-io/etcd",
+        "https://github.com/etcd-io/etcd/releases/tag/v3.7.5",
+        "https://etcd.io/",
+        "https://etcd.io/docs/v3.7/learning/api_guarantees/",
+        "https://etcd.io/docs/v3.7/op-guide/authentication/rbac/",
+        "https://etcd.io/docs/v3.7/"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "apache-zookeeper",
+      "name": "Apache ZooKeeper",
+      "official_url": "https://zookeeper.apache.org/",
+      "github_url": "https://github.com/apache/zookeeper",
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Kubernetes"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "免费增值",
+      "summary": "以分层 znode、会话、Watch 和 ACL 为基础的分布式协调服务。",
+      "price_summary": "Apache-2.0 自建免费；阿里云 MSE ZooKeeper 托管另计。",
+      "free_tier_limits": "官方 current 3.10.0 与 stable 3.9.7 分开；3.10.0 最低 JDK 17。znode 存小型协调数据，临时节点随会话失效，不是端到端健康检查；Watch 可一次性或持久递归，应用仍需处理重连与状态变化。ACL 作用于 znode。其原语可实现注册或配置，但非现成完整业务服务目录及配置门户。MSE ZooKeeper 是另计的托管版本，按规格、地域、节点、时长与网络收费。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自建软件免费，服务器与运维另计。"
+        },
+        {
+          "plan": "MSE",
+          "price": "按量",
+          "currency": null,
+          "period": null,
+          "note": "独立阿里云服务，按规格、地域、节点、时长及网络收费；无通用免费额度。"
+        }
+      ],
+      "github_stars": 12859,
+      "latest_release": "3.10.0",
+      "latest_release_date": "2026-11-25",
+      "latest_release_date_note": "官方发布公告日期 2026-11-25；stable 3.9.7 于 2026-11-02 发布，未提供精确时间。",
+      "maintenance_status": "活跃",
+      "features": {
+        "registry": {
+          "value": "partial",
+          "note": "临时 znode 与 Watch 可构建注册发现。"
+        },
+        "dns": {
+          "value": "no",
+          "note": "不内置通用服务 DNS。"
+        },
+        "health": {
+          "value": "partial",
+          "note": "会话失效不是主动健康探针。"
+        },
+        "config": {
+          "value": "partial",
+          "note": "小型协调数据与 Watch，可构建配置。"
+        },
+        "watch": {
+          "value": "yes",
+          "note": "一次性及持久递归 Watch。"
+        },
+        "rollback": {
+          "value": "partial",
+          "note": "znode 版本是并发控制，不是发布历史回滚。"
+        },
+        "gray": {
+          "value": "no",
+          "note": "无完整配置灰度门户。"
+        },
+        "coordination": {
+          "value": "yes",
+          "note": "临时/顺序节点及协调配方。"
+        },
+        "auth": {
+          "value": "yes",
+          "note": "节点级 ACL 与认证。"
+        },
+        "ha": {
+          "value": "yes",
+          "note": "ensemble 多节点 quorum。"
+        },
+        "console": {
+          "value": "partial",
+          "note": "CLI / AdminServer，非完整业务配置门户。"
+        }
+      },
+      "sources": [
+        "https://github.com/apache/zookeeper",
+        "https://zookeeper.apache.org/releases/",
+        "https://zookeeper.apache.org/news/",
+        "https://zookeeper.apache.org/doc/r3.10.0/",
+        "https://zookeeper.apache.org/doc/r3.10.0/developer/programmers-guide/data-model/",
+        "https://www.alibabacloud.com/help/en/mse/product-overview/billing-overview-1/"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "netflix-eureka",
+      "name": "Netflix Eureka",
+      "official_url": "https://github.com/Netflix/eureka/wiki",
+      "github_url": "https://github.com/Netflix/eureka",
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Kubernetes"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "REST 注册发现与客户端服务选择，适合 Java 微服务的实例目录。",
+      "price_summary": "Apache-2.0 自建免费，服务器及运行资源另计。",
+      "free_tier_limits": "Eureka 通过客户端续约、缓存和节点间复制维护目录，网络分区时自我保护可能保留已失效实例，客户端还可能存在不同视图，不能当作强一致主动探活服务。注册信息与配置中心是两回事；业务鉴权和 TLS 需结合部署环境。GitHub 最新发布标签 v1.10.19-rc.4 是 RC，即使未勾选 prerelease 也不当稳定发行；此处列 v2.0.6。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自建软件免费，服务器与运维另计。"
+        }
+      ],
+      "github_stars": 12761,
+      "latest_release": "v2.0.6",
+      "latest_release_date": "2026-03-24 05:24",
+      "latest_release_date_note": "稳定 v2.0.6 发布 2026-03-23T21:24:45Z；GitHub 最新标签 v1.10.19-rc.4 为 RC。",
+      "maintenance_status": "活跃",
+      "features": {
+        "registry": {
+          "value": "yes",
+          "note": "REST 注册、续约、查询和客户端缓存。"
+        },
+        "dns": {
+          "value": "no",
+          "note": "REST 客户端发现，不提供通用服务 DNS。"
+        },
+        "health": {
+          "value": "partial",
+          "note": "心跳与状态；自我保护可能保留失效实例。"
+        },
+        "config": {
+          "value": "no",
+          "note": "非动态配置中心。"
+        },
+        "watch": {
+          "value": "partial",
+          "note": "客户端周期拉取注册表增量。"
+        },
+        "rollback": {
+          "value": "no",
+          "note": "无配置发布回滚。"
+        },
+        "gray": {
+          "value": "no",
+          "note": "无独立配置灰度。"
+        },
+        "coordination": {
+          "value": "partial",
+          "note": "实例续约，不是通用分布式锁。"
+        },
+        "auth": {
+          "value": "partial",
+          "note": "需应用和部署层认证授权。"
+        },
+        "ha": {
+          "value": "yes",
+          "note": "Peer 复制与客户端故障转移，非强一致。"
+        },
+        "console": {
+          "value": "partial",
+          "note": "服务注册状态展示；非配置管理门户。"
+        }
+      },
+      "sources": [
+        "https://github.com/Netflix/eureka",
+        "https://github.com/Netflix/eureka/releases/tag/v2.0.6",
+        "https://github.com/Netflix/eureka/releases/tag/v1.10.19-rc.4",
+        "https://github.com/Netflix/eureka/wiki/Eureka-at-a-glance",
+        "https://github.com/Netflix/eureka/wiki/Understanding-Eureka-Peer-to-Peer-Communication",
+        "https://github.com/Netflix/eureka/wiki/Server-Self-Preservation-Mode"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "apollo-config",
+      "name": "Apollo",
+      "official_url": "https://www.apolloconfig.com/",
+      "github_url": "https://github.com/apolloconfig/apollo",
+      "platforms": [
+        "Linux",
+        "Docker",
+        "Kubernetes"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "集中配置发布、版本管理、回滚与灰度的配置中心，支持环境及命名空间。",
+      "price_summary": "Apache-2.0 自建免费，数据库及运维另计。",
+      "free_tier_limits": "Apollo 以应用、集群、命名空间和环境组织配置；支持热更新、版本回滚、灰度发布、角色和审计。服务端内部发现与业务实例注册发现不同；3.x 默认数据库发现，旧 Eureka 部署按升级说明配置。需要配置数据库及服务端，生产权限和客户端访问密钥需显式管理；未核实独立官方托管免费档。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自建软件免费，服务器与运维另计。"
+        }
+      ],
+      "github_stars": 29841,
+      "latest_release": "v3.1.0",
+      "latest_release_date": "2026-12-06 10:10",
+      "latest_release_date_note": "GitHub 发布 2026-12-06T02:10:44Z。",
+      "maintenance_status": "活跃",
+      "features": {
+        "registry": {
+          "value": "no",
+          "note": "内部组件发现不等于业务注册中心。"
+        },
+        "dns": {
+          "value": "no",
+          "note": "非通用服务 DNS。"
+        },
+        "health": {
+          "value": "no",
+          "note": "不负责业务实例健康探活。"
+        },
+        "config": {
+          "value": "yes",
+          "note": "配置发布、环境、集群、命名空间。"
+        },
+        "watch": {
+          "value": "yes",
+          "note": "SDK 热更新与配置监听。"
+        },
+        "rollback": {
+          "value": "yes",
+          "note": "配置 Release 版本及回滚。"
+        },
+        "gray": {
+          "value": "yes",
+          "note": "可按应用实例灰度发布。"
+        },
+        "coordination": {
+          "value": "no",
+          "note": "非通用会话锁组件。"
+        },
+        "auth": {
+          "value": "yes",
+          "note": "角色、权限、审计与客户端访问密钥。"
+        },
+        "ha": {
+          "value": "yes",
+          "note": "多实例配置服务及数据库高可用需配置。"
+        },
+        "console": {
+          "value": "yes",
+          "note": "Apollo Portal。"
+        }
+      },
+      "sources": [
+        "https://github.com/apolloconfig/apollo",
+        "https://github.com/apolloconfig/apollo/releases/tag/v3.1.0",
+        "https://github.com/apolloconfig/apollo",
+        "https://github.com/apolloconfig/apollo/wiki/",
+        "https://charts.apolloconfig.com/",
+        "https://www.apolloconfig.com/"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    }
+  ]
+}
