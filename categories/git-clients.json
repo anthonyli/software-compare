@@ -713,6 +713,261 @@
       "latest_release_date": null,
       "maintenance_status": null,
       "collected_at": "2026-12-24"
+    },
+    {
+      "id": "tower-git-client",
+      "name": "Tower",
+      "official_url": "https://www.git-tower.com/",
+      "github_url": null,
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "open_source": false,
+      "license": "Proprietary",
+      "pricing_model": "免费增值",
+      "summary": "面向专业开发的桌面 Git 客户端，支持图形化交互变基、逐行暂存和应用内拉取请求；Mac 版提供只读免费模式。",
+      "price_summary": "官网美元年费：Basic 每用户 US$69/年、Pro US$129/年、Enterprise US$149/年；地区价格可能不同。",
+      "free_tier_limits": "30 天 Pro 试用无需信用卡。Mac 18.6 起试用结束后可永久免费只读查看仓库、差异和提交；Windows 16.0 尚未提供该模式。暂存、提交、创建分支、推送、合并及变基均需付费。",
+      "prices": [
+        {
+          "plan": "Mac 只读免费版",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "仅 Mac，试用后不限时查看；不能修改仓库。"
+        },
+        {
+          "plan": "Basic",
+          "price": "69",
+          "currency": "USD",
+          "period": "year",
+          "note": "每用户每年；云端托管服务的 PR 与服务管理。"
+        },
+        {
+          "plan": "Pro",
+          "price": "129",
+          "currency": "USD",
+          "period": "year",
+          "note": "每用户每年；增加自建托管服务和高级工作流。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "149",
+          "currency": "USD",
+          "period": "year",
+          "note": "每用户每年；增加高级团队管理和 SAML SSO。"
+        }
+      ],
+      "features": {
+        "local_branches": {
+          "value": "yes",
+          "note": "付费版可创建分支并提交；Mac 免费只读版不能写入。"
+        },
+        "partial_staging": {
+          "value": "yes",
+          "note": "按差异块或单行暂存，需付费许可。"
+        },
+        "interactive_rebase": {
+          "value": "yes",
+          "note": "付费版支持可视化重排和压缩提交。"
+        },
+        "merge_conflict_resolution": {
+          "value": "yes",
+          "note": "内置冲突向导，可设外部合并工具；实际解决需付费许可。"
+        },
+        "pull_request_workflow": {
+          "value": "yes",
+          "note": "应用内创建、查看、评论和合并 PR；Basic 支持云端托管，自建服务需 Pro 或更高；Azure DevOps 评论只读。"
+        }
+      },
+      "sources": [
+        "https://www.git-tower.com/pricing",
+        "https://www.git-tower.com/free",
+        "https://www.git-tower.com/release-notes",
+        "https://www.git-tower.com/release-notes?os=windows",
+        "https://www.git-tower.com/features/all-features",
+        "https://www.git-tower.com/help/guides/pull-requests/working-with-prs/mac",
+        "https://www.git-tower.com/help/guides/pull-requests/working-with-prs/windows",
+        "https://www.git-tower.com/company/press/"
+      ],
+      "github_stars": null,
+      "latest_release": "macOS 18.6 / Windows 16.0",
+      "latest_release_date": "2026-12-15",
+      "maintenance_status": null,
+      "collected_at": "2026-12-30"
+    },
+    {
+      "id": "gitup",
+      "name": "GitUp",
+      "official_url": "https://gitup.co/",
+      "github_url": "https://github.com/git-up/GitUp",
+      "platforms": [
+        "macOS"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "完全免费",
+      "summary": "Mac 原生开源 Git 客户端，在实时提交图中重写历史、拆分和压缩提交，并提供快照和撤销机制。",
+      "price_summary": "GPL-3.0 开源，客户端完全免费。",
+      "free_tier_limits": "无客户端付费档；连接远端仍需相应权限。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_branches": {
+          "value": "yes",
+          "note": "在本地提交图中操作仓库、分支及提交。"
+        },
+        "partial_staging": {
+          "value": "yes",
+          "note": "高级提交视图可选择差异中的单行暂存及取消暂存。"
+        },
+        "interactive_rebase": {
+          "value": "yes",
+          "note": "支持在图形界面交互重排、拆分、压缩及重写历史。"
+        },
+        "merge_conflict_resolution": {
+          "value": "partial",
+          "note": "可标记冲突已解决并启动外部合并工具；不是内置三栏文本合并编辑器。"
+        },
+        "pull_request_workflow": {
+          "value": "unknown",
+          "note": "本地和远端 Git 操作已核实；未核实应用内托管平台 PR 创建或审阅。"
+        }
+      },
+      "sources": [
+        "https://gitup.co/",
+        "https://github.com/git-up/GitUp/blob/v1.6.0/README.md",
+        "https://github.com/git-up/GitUp/releases/tag/v1.6.0",
+        "https://github.com/git-up/GitUp/wiki/Using-GitUp-Advanced-Commit-View",
+        "https://github.com/git-up/GitUp/wiki/Handling-Merge-Conflicts-in-GitUp"
+      ],
+      "github_stars": null,
+      "latest_release": "v1.6.0",
+      "latest_release_date": "2026-12-08",
+      "maintenance_status": null,
+      "collected_at": "2026-12-30"
+    },
+    {
+      "id": "git-extensions",
+      "name": "Git Extensions",
+      "official_url": "https://gitextensions.github.io/",
+      "github_url": "https://github.com/gitextensions/gitextensions",
+      "platforms": [
+        "Windows"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "完全免费",
+      "summary": "Windows 开源桌面 Git 客户端，支持资源管理器与 Visual Studio 集成、逐行暂存以及 GitHub PR 插件。",
+      "price_summary": "GPL v3 开源，客户端免费下载，无付费档。",
+      "free_tier_limits": "当前稳定版提供 Windows x64 和 ARM64 安装及便携包；旧版 Mono 跨平台实现不代表当前版本支持 macOS/Linux。",
+      "prices": [
+        {
+          "plan": "客户端全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_branches": {
+          "value": "yes",
+          "note": "支持本地分支、提交及变更历史。"
+        },
+        "partial_staging": {
+          "value": "yes",
+          "note": "可在差异视图选择一行或多行暂存。"
+        },
+        "interactive_rebase": {
+          "value": "yes",
+          "note": "支持交互式变基及 Autosquash；部分操作通过 Git 编辑器完成。"
+        },
+        "merge_conflict_resolution": {
+          "value": "partial",
+          "note": "冲突处理界面可启动配置的外部合并工具。"
+        },
+        "pull_request_workflow": {
+          "value": "partial",
+          "note": "GitHub 插件可查看 PR 差异与评论、创建 PR；带模板的仓库应使用对应网页流程，未核实完整应用内审阅。"
+        }
+      },
+      "sources": [
+        "https://gitextensions.github.io/",
+        "https://github.com/gitextensions/gitextensions/releases/tag/v7.2.1",
+        "https://github.com/gitextensions/gitextensions/blob/v7.2.1/LICENSE.md",
+        "https://git-extensions-documentation.readthedocs.io/en/release-7.2/commit.html",
+        "https://git-extensions-documentation.readthedocs.io/en/release-7.2/modify_history.html",
+        "https://git-extensions-documentation.readthedocs.io/en/release-7.2/github.html"
+      ],
+      "github_stars": null,
+      "latest_release": "v7.2.1",
+      "latest_release_date": "2026-08-19",
+      "maintenance_status": null,
+      "collected_at": "2026-12-30"
+    },
+    {
+      "id": "gittyup",
+      "name": "Gittyup",
+      "official_url": "https://murmele.github.io/Gittyup/",
+      "github_url": "https://github.com/Murmele/Gittyup",
+      "platforms": [
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "由 GitAhead 延续发展的开源图形 Git 客户端；支持多仓库标签页、分支视图、逐行暂存和变基冲突处理。",
+      "price_summary": "MIT 开源，客户端免费，由志愿者和捐赠支持。",
+      "free_tier_limits": "稳定 v2.0.0 官方发布附件仅有 Linux AppImage 和 Flatpak；文档也提到 Windows/macOS，但当前稳定版对应二进制未确认，开发版不计。",
+      "prices": [
+        {
+          "plan": "客户端全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null
+        }
+      ],
+      "features": {
+        "local_branches": {
+          "value": "yes",
+          "note": "支持分支视图及本地提交整理。"
+        },
+        "partial_staging": {
+          "value": "yes",
+          "note": "差异视图可勾选单行暂存、取消暂存。"
+        },
+        "interactive_rebase": {
+          "value": "unknown",
+          "note": "已核实普通变基冲突处理与 amend；未核实稳定版本拥有完整交互式变基编辑器。"
+        },
+        "merge_conflict_resolution": {
+          "value": "partial",
+          "note": "已核实变基冲突处理和继续变基；未核实完整内置合并编辑器。"
+        },
+        "pull_request_workflow": {
+          "value": "unknown",
+          "note": "未核实集成托管平台 PR 的创建或审阅。"
+        }
+      },
+      "sources": [
+        "https://github.com/Murmele/Gittyup",
+        "https://github.com/Murmele/Gittyup/releases/tag/gittyup_v2.0.0",
+        "https://github.com/Murmele/Gittyup/blob/gittyup_v2.0.0/docs/index.md",
+        "https://github.com/Murmele/Gittyup/blob/gittyup_v2.0.0/LICENSE.md.in",
+        "https://github.com/Murmele/Gittyup/issues/903"
+      ],
+      "github_stars": null,
+      "latest_release": "v2.0.0",
+      "latest_release_date": "2025-11-30",
+      "maintenance_status": null,
+      "collected_at": "2026-12-30"
     }
   ]
 }
