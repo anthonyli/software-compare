@@ -944,3 +944,7 @@ LibreOffice®、Calc、Impress 与 Writer 分别采用[上游正式应用图标]
 ### 2026-12-30 第二批（6 款）
 
 官方图稿已核验：OpenVox、WireMock OSS、Kluctl、Windmill、Zoho CRM、Midjourney。仅在独立软件资料中用于准确辨识，保留必要的原作者、许可、转换说明与非关联声明；具体见 [本批素材通知](../../site/public/licenses/product-logos/official-icons-2026-12-30-batch-16.txt)。采用 96 × 96 同站 WebP，无热链，不改页面布局。其余缺少准确图稿或使用条件的产品继续显示站标。
+
+### 2026-12-30 第三批（1 款）
+
+补充 jq 官方独立图稿，项目 COPYING 明确涵盖 docs/ 全目录，适用 CC BY 3.0（非仅代码许可）。保留[作者、原稿、许可及变更说明](../../site/public/licenses/product-logos/jq.txt)，同站 96 × 96 WebP，仅供独立软件资料准确辨识，不代表关联或背书。
