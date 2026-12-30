@@ -41,7 +41,6 @@
   "支持指定视频站；已有字幕可使用自配模型。": "Supported video sites; existing captions can use BYOK.",
   "Pro/Ultra AI 字幕使用内置服务。": "Pro/Ultra AI transcription uses built-in service.",
   "独立上传 PDF 网页，免费一份，不能使用自配 Key。": "Separate PDF upload web tool, one free file, no BYOK.",
-  "术语表、定制提示词，配置保存在各浏览器。": "Glossary and custom prompts, settings stored per browser.",
   "Google/Microsoft 无 Key；LLM 可自配。": "Google/Microsoft need no key; BYOK LLM.",
   "可连接本地模型；PDF 与 AI 字幕不是离线功能。": "Connect local models; PDF and AI subtitles are not offline features.",
   "Notebase、词汇与闪卡，账号及免费额度约束。": "Notebase, vocabulary and flashcards; account and free limits apply.",
@@ -98,5 +97,6 @@
   "Read Frog (陪读蛙)": "Read Frog",
   "KISS Translator (简约翻译)": "KISS Translator",
   "DeepL 浏览器扩展": "DeepL Browser Extension",
-  "比较浏览器扩展或其相关网页阅读功能，不把桌面 OCR、独立翻译 API 或移动应用能力一概算给扩展。区分免费基础引擎、内置 AI 额度、既有字幕与语音转写；本地识别或翻译缓存不等同离线生成译文。保留原文与术语一致性是选型因素，不以营销准确率作实测排行。云端文档或网页内容可能传给所选服务，私密网页优先避免上传并核实隐私处理。": "Compare browser extensions and associated reading features, not all desktop OCR, separate API or mobile app capabilities. Distinguish free engines, built-in AI allowances, existing subtitles and speech transcription; local detection or cache is not offline generation. Keeping originals and terminology consistency matter, but marketing accuracy is not a benchmark ranking. Cloud documents and page text may be sent to providers; avoid uploading confidential content and check data handling."
+  "比较浏览器扩展或其相关网页阅读功能，不把桌面 OCR、独立翻译 API 或移动应用能力一概算给扩展。区分免费基础引擎、内置 AI 额度、既有字幕与语音转写；本地识别或翻译缓存不等同离线生成译文。保留原文与术语一致性是选型因素，不以营销准确率作实测排行。云端文档或网页内容可能传给所选服务，私密网页优先避免上传并核实隐私处理。": "Compare browser extensions and associated reading features, not all desktop OCR, separate API or mobile app capabilities. Distinguish free engines, built-in AI allowances, existing subtitles and speech transcription; local detection or cache is not offline generation. Keeping originals and terminology consistency matter, but marketing accuracy is not a benchmark ranking. Cloud documents and page text may be sent to providers; avoid uploading confidential content and check data handling.",
+  "术语表仅对各翻译功能所选 LLM 生效；命中词随提示发送给模型，纯翻译 API 忽略术语表。支持 CSV 导入导出及可选 Google Drive 同步。": "Glossaries apply only to each translation feature’s selected LLM; matched terms accompany its prompt, and traditional translation APIs ignore glossaries. Supports CSV import/export and optional Google Drive sync."
 }

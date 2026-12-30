@@ -10,7 +10,7 @@ test('translation comparison separates browser products, free caps and source/li
  for(const p of c.products){assert.deepEqual(Object.keys(p.features),c.features.map(f=>f.key));assert(p.sources.length>=4);}
  assert.equal(t.prices[1].price,'未知');assert.match(t.free_tier_limits,/价格页面显示 0 占位/);assert.match(t.free_tier_limits,/50 页\/月/);
  assert.equal(i.open_source,false);assert.match(i.free_tier_limits,/仅发布和反馈/);assert.deepEqual(i.prices.slice(1).map(x=>[x.price,x.period]),[['83.92','year'],['167.92','year']]);assert.match(i.free_tier_limits,/合理使用/);
- assert.equal(r.license,'GPL-3.0');assert.match(r.free_tier_limits,/120,000 tokens/);assert.match(r.free_tier_limits,/免费一份/);
+ assert.equal(r.license,'GPL-3.0');assert.match(r.free_tier_limits,/120,000 tokens/);assert.match(r.free_tier_limits,/免费一份/);assert.match(r.features.glossary.note,/所选 LLM 生效/);assert.match(r.features.glossary.note,/Google Drive 同步/);
  assert.equal(k.pricing_model,'完全免费');assert.match(k.free_tier_limits,/Lite 去掉端侧运行时/);assert.match(k.free_tier_limits,/不还原 PDF 排版/);
  assert.deepEqual(d.prices.slice(1).map(x=>x.price),['89.88','299.88','599.88']);assert.match(d.free_tier_limits,/300,000 字符\/月/);assert.equal(d.features.local.value,'no');
  assert.equal(w.license,'MPL-2.0');assert.equal(w.features.local.value,'no');assert.equal(w.features.pdf.value,'unknown');

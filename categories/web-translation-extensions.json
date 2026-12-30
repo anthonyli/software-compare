@@ -299,7 +299,7 @@
         },
         "glossary": {
           "value": "yes",
-          "note": "术语表、定制提示词，配置保存在各浏览器。"
+          "note": "术语表仅对各翻译功能所选 LLM 生效；命中词随提示发送给模型，纯翻译 API 忽略术语表。支持 CSV 导入导出及可选 Google Drive 同步。"
         },
         "byok": {
           "value": "yes",
@@ -323,7 +323,8 @@
         "https://www.readfrog.app/en/docs/pdf-translation",
         "https://www.readfrog.app/en/docs/providers/overview",
         "https://www.readfrog.app/en/docs/providers/ollama",
-        "https://www.readfrog.app/en/docs/page-translation"
+        "https://www.readfrog.app/en/docs/page-translation",
+        "https://www.readfrog.app/zh/docs/glossary"
       ],
       "collected_at": "2026-12-30",
       "verified_at": "2026-12-30"
