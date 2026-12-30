@@ -1,11 +1,10 @@
 ---
 // SPDX-License-Identifier: Apache-2.0
-import { categoryMonograms } from "../config";
 import { ui } from "../i18n";
 import T from "./T.astro";
 
-type Cat = { slug: string; name: string; nameEn?: string; href: string; count: number };
-type Group = { id: string; name: string; nameEn?: string; cats: Cat[] };
+type Topic = { id: string; name: string; nameEn?: string; href: string; count: number };
+type Group = { id: string; name: string; nameEn?: string; sections: Topic[] };
 
 interface Props {
   groups: Group[];
@@ -45,10 +44,9 @@ const { groups } = Astro.props;
           <div class="cat-menu-group-name">
             <T zh={g.name} en={g.nameEn || g.name} />
           </div>
-          {g.cats.map((c) => (
-            <a href={c.href} class="cat-menu-link" role="menuitem">
+          {g.sections.map((c) => (
+            <a href={c.href} class="cat-menu-link section-link" role="menuitem">
               <span>
-                {categoryMonograms[c.slug] ? <span class="cat-mono">{categoryMonograms[c.slug]}</span> : null}
                 <T zh={c.name} en={c.nameEn || c.name} />
               </span>
               <span>{c.count}</span>

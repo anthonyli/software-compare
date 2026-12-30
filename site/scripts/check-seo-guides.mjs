@@ -292,3 +292,24 @@ test("merged project-management and CMS routes preserve old bookmarks and produc
     }
   }
 });
+
+
+test("topic navigation keeps every comparison card and direct topic hash in initial HTML", () => {
+  const nav = JSON.parse(readFileSync(new URL("../src/category-navigation.json",import.meta.url),"utf8"));
+  const home = html("/");
+  const links=tags(home,"a");
+  const cards=links.filter(x=>x.class?.split(" ").includes("dir-card") && x["data-topic"]);
+  const expected=nav.flatMap(g=>g.sections.flatMap(s=>s.slugs.map(slug=>"/c/"+slug+"/")));
+  assert.deepEqual(cards.map(c=>c.href).sort(),expected.sort());
+  assert.equal(new Set(expected).size,expected.length);
+  assert.ok(cards.every(c=>c.hidden===undefined));
+  const menu=links.filter(x=>x.class?.split(" ").includes("cat-menu-link"));
+  assert.equal(menu.length,nav.flatMap(g=>g.sections).length);
+  for(const g of nav)for(const section of g.sections){
+    const id="topic-"+g.id+"-"+section.id;
+    assert.equal(links.filter(x=>x.id===id && x.href==="#"+id).length,1);
+    assert.equal(menu.filter(x=>x.href==="/#"+id).length,1);
+    for(const slug of section.slugs)assert.ok(cards.some(x=>x.href==="/c/"+slug+"/" && x["data-topic"]===section.id));
+  }
+  assert.match(home,/id="group-files"/);assert.match(home,/id="group-security"/);
+});

@@ -8,36 +8,25 @@ import SearchBox from "../components/SearchBox.astro";
 import GuideLink from "../components/GuideLink.astro";
 import { hubPath, topics } from "../lib/guides";
 import T from "../components/T.astro";
-import { siteConfig, categoryGroups, categoryTints } from "../config";
+import { siteConfig, categoryNavigationGroups, categoryTints } from "../config";
 import { loadCatalog } from "../lib/load-data";
 import { ui, uiT, catPair, groupPair } from "../i18n";
 
 const { categories, issues } = loadCatalog();
 const bySlug = new Map(categories.map((c) => [c.slug, c]));
-// Prioritize media on the homepage without changing shared navigation order.
-const homeGroups = [
-  ...categoryGroups.filter((group) => group.id === "media"),
-  ...categoryGroups.filter((group) => group.id !== "media"),
-];
-const groups = homeGroups
-  .map((g) => ({
-    ...g,
-    nameEn: groupPair(g.id, g.name).en,
-    cats: g.slugs.map((s) => bySlug.get(s)).filter(Boolean),
-  }))
-  .filter((g) => g.cats.length);
-
-const ungrouped = categories.filter(
-  (c) => !categoryGroups.some((g) => g.slugs.includes(c.slug)),
-);
+// Media stays first. A topic contains a short set of comparison pages.
+const groups = categoryNavigationGroups.map(g => {
+  const sections = g.sections.map(section => ({
+    ...section,
+    cats: section.slugs.map(slug => bySlug.get(slug)).filter((cat): cat is NonNullable<typeof cat> => !!cat),
+  })).filter(section => section.cats.length);
+  return { ...g, sections, cats: sections.flatMap(section => section.cats) };
+}).filter(g => g.cats.length);
+const grouped = new Set(groups.flatMap(g => g.cats.map(c => c.slug)));
+const ungrouped = categories.filter(c => !grouped.has(c.slug));
 if (ungrouped.length) {
-  groups.push({
-    id: "other",
-    name: groupPair("other").zh,
-    nameEn: groupPair("other").en,
-    slugs: ungrouped.map((c) => c.slug),
-    cats: ungrouped,
-  });
+  groups.push({ id: "other", name: groupPair("other").zh, nameEn: groupPair("other").en,
+    sections: [{ id: "misc", name: "其他", nameEn: "Other", slugs: ungrouped.map(c => c.slug), cats: ungrouped }], cats: ungrouped });
 }
 
 const productCount = categories.reduce((n, c) => n + c.products.length, 0);
@@ -137,6 +126,14 @@ const ossCount = categories.reduce(
         <h3 class="mb-3 text-sm font-semibold text-muted">
           <T zh={group.name} en={group.nameEn} />
         </h3>
+        {group.id === "system" && <span id="group-files" class="legacy-group-anchor" aria-hidden="true"></span>}
+        {group.id === "network" && <span id="group-security" class="legacy-group-anchor" aria-hidden="true"></span>}
+        <nav class="topic-jump" aria-label={`${group.name}主题`} data-i18n="aria-label" data-zh={`${group.name}主题`} data-en={`${group.nameEn} topics`}>
+          {group.sections.map(section => <a id={`topic-${group.id}-${section.id}`} href={`#topic-${group.id}-${section.id}`} data-topic-link={section.id}>
+            <T zh={section.name} en={section.nameEn}/> <span>{section.cats.length}</span>
+          </a>)}
+          {group.sections.length > 1 && <a id={`topic-${group.id}-all`} href={`#topic-${group.id}-all`} data-topic-link="all"><T zh="全部" en="All"/> <span>{group.cats.length}</span></a>}
+        </nav>
         <div class="dir-grid">
           {group.cats.map((cat) => {
             const oss = cat!.products.filter((p) => p.open_source).length;
@@ -144,7 +141,7 @@ const ossCount = categories.reduce(
             const tint = categoryTints[cat!.slug] || "#EEF1F6";
             const names = catPair(cat!.slug, cat!.name);
             return (
-              <a href={cat!.href} class="dir-card">
+              <a href={cat!.href} class="dir-card" data-topic={group.sections.find(section => section.slugs.includes(cat!.slug))?.id}>
                 <span class="dir-cover" style={`--tile: ${tint}`}>
                   <img
                     src={`/categories/${cat!.slug}.svg`}
@@ -199,6 +196,37 @@ const ossCount = categories.reduce(
     </section>
   )}
 </Layout>
+
+<script>
+  const groups = [...document.querySelectorAll<HTMLElement>('[data-category-group]')];
+  function selectTopic(group: HTMLElement, topic: string) {
+    for (const card of group.querySelectorAll<HTMLElement>('.dir-card[data-topic]')) {
+      card.hidden = topic !== 'all' && card.dataset.topic !== topic;
+    }
+    for (const link of group.querySelectorAll<HTMLElement>('[data-topic-link]')) {
+      if (link.dataset.topicLink === topic) link.setAttribute('aria-current','true');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  function selectHash() {
+    const hash = location.hash.slice(1);
+    const alias = hash === 'group-files' ? 'topic-system-file' : hash === 'group-security' ? 'topic-network-security' : hash;
+    const target = document.getElementById(alias);
+    const topic = target?.dataset.topicLink;
+    const group = target?.closest<HTMLElement>('[data-category-group]');
+    if (group && topic) selectTopic(group, topic);
+  }
+  for (const group of groups) {
+    const first = group.querySelector<HTMLElement>('[data-topic-link]');
+    if (first?.dataset.topicLink) selectTopic(group, first.dataset.topicLink);
+  }
+  selectHash();
+  window.addEventListener('hashchange', selectHash);
+  for (const link of document.querySelectorAll<HTMLElement>('[data-topic-link]')) link.addEventListener('click', () => {
+    const group = link.closest<HTMLElement>('[data-category-group]');
+    if (group && link.dataset.topicLink) selectTopic(group, link.dataset.topicLink);
+  });
+</script>
 
 <style is:global>
 body:has([data-scenario]){background-color:#f5f5ed;background-image:linear-gradient(#26311c0a 1px,transparent 1px),linear-gradient(90deg,#26311c0a 1px,transparent 1px);background-size:48px 48px}

@@ -1,7 +1,7 @@
 ---
 // SPDX-License-Identifier: Apache-2.0
 import "../styles/global.css";
-import { siteConfig, categoryGroups } from "../config";
+import { siteConfig, categoryNavigationGroups } from "../config";
 import SearchBox from "../components/SearchBox.astro";
 import GuideLink from "../components/GuideLink.astro";
 import { hubPath } from "../lib/guide-routes";
@@ -68,39 +68,19 @@ const authorProducts = [
 
 const { categories } = loadCatalog();
 const bySlug = new Map(categories.map((c) => [c.slug, c]));
-const groups = categoryGroups
-  .map((g) => ({
-    id: g.id,
-    name: g.name,
-    nameEn: groupPair(g.id, g.name).en,
-    cats: g.slugs
-      .map((s) => bySlug.get(s))
-      .filter(Boolean)
-      .map((c) => ({
-        slug: c!.slug,
-        name: c!.name,
-        nameEn: catPair(c!.slug, c!.name).en,
-        href: c!.href,
-        count: c!.products.length,
-      })),
-  }))
-  .filter((g) => g.cats.length);
+const groups = categoryNavigationGroups.map(g => ({
+  id: g.id, name: g.name, nameEn: g.nameEn,
+  sections: g.sections.map(section => ({
+    id: section.id, name: section.name, nameEn: section.nameEn,
+    count: section.slugs.filter(slug => bySlug.has(slug)).length,
+    href: `/#topic-${g.id}-${section.id}`,
+  })).filter(section => section.count),
+})).filter(g => g.sections.length);
+const grouped = new Set(categoryNavigationGroups.flatMap(g => g.sections.flatMap(section => section.slugs)));
+const ungrouped=categories.filter(c=>!grouped.has(c.slug));
+if (ungrouped.length) groups.push({id:"other",name:groupPair("other").zh,nameEn:groupPair("other").en,
+  sections:[{id:"misc",name:"其他",nameEn:"Other",count:ungrouped.length,href:"/#topic-other-misc"}]});
 
-const ungrouped = categories.filter((c) => !categoryGroups.some((g) => g.slugs.includes(c.slug)));
-if (ungrouped.length) {
-  groups.push({
-    id: "other",
-    name: groupPair("other").zh,
-    nameEn: groupPair("other").en,
-    cats: ungrouped.map((c) => ({
-      slug: c.slug,
-      name: c.name,
-      nameEn: catPair(c.slug, c.name).en,
-      href: c.href,
-      count: c.products.length,
-    })),
-  });
-}
 ---
 
 <!doctype html>

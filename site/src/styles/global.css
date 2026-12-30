@@ -630,6 +630,19 @@ body:not(.is-home) .header-search {
   border-color: var(--color-line-strong);
 }
 
+/* Short topic links replace the previous full-grid scan, while all category
+   anchors remain in the initial HTML for accessible and no-JS browsing. */
+.topic-jump { display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 .85rem; }
+.topic-jump a {
+  display:inline-flex; align-items:center; gap:.4rem; border-radius:var(--radius-pill);
+  border:1px solid var(--color-line-strong); padding:.35rem .65rem; color:var(--color-ink);
+  background:white; font-size:.83rem; min-height:36px; scroll-margin-top:120px;
+}
+.topic-jump a > span:last-child { color:var(--color-muted); font-size:.75rem; font-variant-numeric:tabular-nums; }
+.topic-jump a[aria-current=true] { background:#e3eee3; border-color:#829885; color:#263d2f; font-weight:600; }
+.topic-jump a:focus-visible { outline:2px solid #527f65; outline-offset:3px; }
+.legacy-group-anchor { display:block; height:0; scroll-margin-top:120px; }
+[data-category-group] .dir-card[hidden] { display:none; }
 .dir-grid {
   display: grid;
   gap: 0.85rem;
