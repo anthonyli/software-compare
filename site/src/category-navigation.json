@@ -247,13 +247,21 @@
         ]
       },
       {
-        "id": "file",
-        "name": "文件整理、下载与备份",
-        "nameEn": "File management, downloads & backup",
+        "id": "organize",
+        "name": "文件整理与下载",
+        "nameEn": "File organization & downloads",
         "slugs": [
           "archivers",
           "downloaders",
           "duplicate-file-finders",
+          "batch-file-renamers"
+        ]
+      },
+      {
+        "id": "file",
+        "name": "文件同步、存储与备份",
+        "nameEn": "File sync, storage & backup",
+        "slugs": [
           "file-sync",
           "nearby-file-transfer",
           "image-uploaders",
@@ -312,7 +320,8 @@
           "application-firewalls",
           "password-managers",
           "authenticators",
-          "identity-platforms"
+          "identity-platforms",
+          "human-verification-captcha"
         ]
       }
     ]

@@ -210,7 +210,7 @@ const ossCount = categories.reduce(
   }
   function selectHash() {
     const hash = location.hash.slice(1);
-    const alias = hash === 'group-files' ? 'topic-system-file' : hash === 'group-security' ? 'topic-network-security' : hash;
+    const alias = hash === 'group-files' ? 'topic-system-all' : hash === 'group-security' ? 'topic-network-security' : hash;
     const target = document.getElementById(alias);
     const topic = target?.dataset.topicLink;
     const group = target?.closest<HTMLElement>('[data-category-group]');

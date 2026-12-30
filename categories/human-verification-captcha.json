@@ -1,0 +1,793 @@
+{
+  "category_slug": "human-verification-captcha",
+  "category_name_zh": "人机验证与验证码",
+  "collected_at": "2026-12-30",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较网站、登录和表单的人机验证/验证码服务，并非身份登录、通用 WAF 或完整反欺诈系统。永久免费额度、测试试用、按量和商业许可须分别核算；各厂商计数口径不同。所有方案都需正确完成服务端验证，并按业务处理服务不可用或额度错误。中国内地专用服务与实际连通性是不同问题，未进行网络或无障碍实测。",
+  "features": [
+    {
+      "key": "free_production",
+      "label": "免费正式使用"
+    },
+    {
+      "key": "self_host",
+      "label": "完整验证自建"
+    },
+    {
+      "key": "web",
+      "label": "网页与移动网页"
+    },
+    {
+      "key": "mobile_sdk",
+      "label": "原生移动 SDK"
+    },
+    {
+      "key": "nonvisual",
+      "label": "无需视觉拼图方式"
+    },
+    {
+      "key": "visual",
+      "label": "图形交互挑战"
+    },
+    {
+      "key": "backend",
+      "label": "服务端验证"
+    },
+    {
+      "key": "analytics",
+      "label": "验证统计"
+    },
+    {
+      "key": "mainland",
+      "label": "中国内地专用服务"
+    },
+    {
+      "key": "accessibility",
+      "label": "无障碍支持"
+    }
+  ],
+  "products": [
+    {
+      "id": "cloudflare-turnstile",
+      "name": "Cloudflare Turnstile",
+      "official_url": "https://www.cloudflare.com/products/turnstile/",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "summary": "面向网站表单和登录的托管人机验证，无需接入 Cloudflare CDN。",
+      "price_summary": "全球免费档不限验证请求数，20 个组件、每组件 10 个主机名；企业版询价。",
+      "free_tier_limits": "全球免费档可用于正式业务，20 个组件、每组件最多 10 个主机名，统计回看 7 天。企业版支持中国内地专用服务、无限组件、每组件最多 200 个主机名及 30 天统计。免费档没有内地专用服务，不代表对全球档实际访问情况作出测试结论；内地版本需按官方说明配置专用组件和后端。移动应用用 WebView 而非原生 SDK；后端必须验证令牌。隐私条款列明 IP、TLS 指纹、UA 与站点信息等信号；不可见模式需确保隐私告知。绑定支付方式未核实。",
+      "prices": [
+        {
+          "plan": "全球免费档",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "不限流量验证请求，20 个组件，10 主机名/组件。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "内地专用服务等功能需企业版。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "活跃",
+      "features": {
+        "free_production": {
+          "value": "yes",
+          "note": "全球免费档不限验证请求数。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": "托管验证服务，不是可自行部署的完整验证引擎。"
+        },
+        "web": {
+          "value": "yes",
+          "note": ""
+        },
+        "mobile_sdk": {
+          "value": "no",
+          "note": "移动端通过 WebView。"
+        },
+        "nonvisual": {
+          "value": "yes",
+          "note": "提供托管、非交互与不可见方式。"
+        },
+        "visual": {
+          "value": "no",
+          "note": "设计为不要求图形拼图。"
+        },
+        "backend": {
+          "value": "yes",
+          "note": "必须在服务端验证令牌。"
+        },
+        "analytics": {
+          "value": "yes",
+          "note": "免费 7 天，企业 30 天。"
+        },
+        "mainland": {
+          "value": "paid",
+          "note": "内地专用服务仅企业版。"
+        },
+        "accessibility": {
+          "value": "yes",
+          "note": "供应商声明符合 WCAG 2.2 AAA；未实测。"
+        }
+      },
+      "sources": [
+        "https://developers.cloudflare.com/turnstile/plans/",
+        "https://developers.cloudflare.com/turnstile/get-started/",
+        "https://developers.cloudflare.com/turnstile/get-started/turnstile-in-china/",
+        "https://developers.cloudflare.com/turnstile/get-started/mobile-implementation/",
+        "https://developers.cloudflare.com/turnstile/reference/turnstile-privacy-addendum/",
+        "https://developers.cloudflare.com/cloudflare-challenges/challenge-types/turnstile/"
+      ],
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "google-recaptcha",
+      "name": "Google Cloud Fraud Defense (reCAPTCHA)",
+      "official_url": "https://cloud.google.com/security/products/recaptcha",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "Android",
+        "iOS"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "summary": "Google 托管风险评估、复选框验证及 Android／iOS 原生 SDK。",
+      "price_summary": "Essentials 免费每月 10,000 次评估；Premium 超出后阶梯收费。",
+      "free_tier_limits": "Essentials 不开通计费，每自然月每组织共 10,000 次评估，跨账号、项目、站点、Web 与移动端累计。新评估接口超额返回 429，次月重置。Premium 开通计费后，前 10,000 次免费，10,001–100,000 次固定 US$8，超过 100,000 次部分 US$1/千次。遗留接口行为与新评估接口不同，不应混用配额及错误处理。官方建议移动原生 SDK，视觉挑战并非所有用户都能完成；未验证内地专用服务或实际连通性。",
+      "prices": [
+        {
+          "plan": "Essentials",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每自然月每组织 10,000 次评估。"
+        },
+        {
+          "plan": "Premium",
+          "price": "8",
+          "currency": "USD",
+          "period": "month",
+          "note": "10,001–100,000 次评估的固定费用，超过 100,000 次部分另计。"
+        },
+        {
+          "plan": "Premium 超额",
+          "price": "1",
+          "currency": "USD",
+          "period": null,
+          "note": "超过 100,000 次的部分每 1,000 次评估。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "活跃",
+      "features": {
+        "free_production": {
+          "value": "yes",
+          "note": "组织每月共 10,000 次评估。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": ""
+        },
+        "web": {
+          "value": "yes",
+          "note": ""
+        },
+        "mobile_sdk": {
+          "value": "yes",
+          "note": "官方提供 Android 和 iOS SDK。"
+        },
+        "nonvisual": {
+          "value": "yes",
+          "note": "风险评分模式。"
+        },
+        "visual": {
+          "value": "yes",
+          "note": "复选框及风险触发的挑战。"
+        },
+        "backend": {
+          "value": "yes",
+          "note": "由后端执行评估。"
+        },
+        "analytics": {
+          "value": "yes",
+          "note": ""
+        },
+        "mainland": {
+          "value": "unknown",
+          "note": "未核实内地专用服务或实际连通性。"
+        },
+        "accessibility": {
+          "value": "partial",
+          "note": "视觉挑战并非对每位用户可访问；可以选择风险评分模式。"
+        }
+      },
+      "sources": [
+        "https://docs.cloud.google.com/recaptcha/docs/billing-information",
+        "https://docs.cloud.google.com/recaptcha/docs/compare-tiers",
+        "https://docs.cloud.google.com/recaptcha/docs/choose-key-type",
+        "https://docs.cloud.google.com/recaptcha/docs/setup-overview-mobile",
+        "https://docs.cloud.google.com/recaptcha/docs/faq",
+        "https://docs.cloud.google.com/recaptcha/docs/verify"
+      ],
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "hcaptcha",
+      "name": "hCaptcha",
+      "official_url": "https://www.hcaptcha.com/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "Android",
+        "iOS"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "summary": "托管人机验证，提供图形挑战、付费低干扰方式及企业风控评分。",
+      "price_summary": "Basic 每月 10,000 次；Pro US$1,188/年或 US$139/月，含 100,000 次/月。",
+      "free_tier_limits": "免费 Basic 条款限制每月 10,000 次请求，个人或组织账号需合计，WAF 合同另有例外；超限处理的实时行为未核实。Pro 含每月 100,000 次评估，超出 US$0.99/千次，低干扰模式与统计为付费；企业风控评分和无 CAPTCHA 模式需询价。官方支持原生 Android／iOS SDK。无障碍文字挑战受站点配置影响，另有无障碍账号方案。隐私文档涉及 IP 和设备信息；企业可选部署不等于免费完整自建。",
+      "prices": [
+        {
+          "plan": "Basic",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "每月 10,000 次请求。"
+        },
+        {
+          "plan": "Pro 年付",
+          "price": "1188",
+          "currency": "USD",
+          "period": "year",
+          "note": "一年总价，含每月 100,000 次评估。"
+        },
+        {
+          "plan": "Pro 月付",
+          "price": "139",
+          "currency": "USD",
+          "period": "month",
+          "note": "含每月 100,000 次评估。"
+        },
+        {
+          "plan": "Pro 超额",
+          "price": "0.99",
+          "currency": "USD",
+          "period": null,
+          "note": "每额外 1,000 次评估。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "高级风险评分和无 CAPTCHA 模式。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "活跃",
+      "features": {
+        "free_production": {
+          "value": "yes",
+          "note": "Basic 每月 10,000 次请求。"
+        },
+        "self_host": {
+          "value": "unknown",
+          "note": "企业可选部署边界不等于完整自建验证器。"
+        },
+        "web": {
+          "value": "yes",
+          "note": ""
+        },
+        "mobile_sdk": {
+          "value": "yes",
+          "note": ""
+        },
+        "nonvisual": {
+          "value": "paid",
+          "note": "Pro 低干扰与企业无 CAPTCHA 模式。"
+        },
+        "visual": {
+          "value": "yes",
+          "note": ""
+        },
+        "backend": {
+          "value": "yes",
+          "note": ""
+        },
+        "analytics": {
+          "value": "paid",
+          "note": "Pro 提供统计。"
+        },
+        "mainland": {
+          "value": "unknown",
+          "note": "官网称多国可用，内地专用服务与实际连通性未核实。"
+        },
+        "accessibility": {
+          "value": "partial",
+          "note": "文字挑战依站点配置；另有无障碍账号方案。"
+        }
+      },
+      "sources": [
+        "https://www.hcaptcha.com/pricing",
+        "https://www.hcaptcha.com/terms",
+        "https://www.hcaptcha.com/service-abuse-information",
+        "https://docs.hcaptcha.com/mobile_app_sdks",
+        "https://www.hcaptcha.com/accessibility",
+        "https://www.hcaptcha.com/privacy",
+        "https://docs.hcaptcha.com/ent_overview"
+      ],
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "friendly-captcha",
+      "name": "Friendly Captcha",
+      "official_url": "https://friendlycaptcha.com/",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "Android",
+        "iOS"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "免费增值",
+      "summary": "无需视觉拼图的托管验证，面向重视无障碍和欧洲数据处理的站点。",
+      "price_summary": "非商业免费 1,000 次/月；商业 Starter €9/月，Growth €39/月，Advanced €200/月。",
+      "free_tier_limits": "一般免费档限非商业、1 个域名和每月 1,000 次请求；获批的非商业开源项目可使用每月 50,000 次及 50 域名的单独计划。商业 Starter 1 域名/1,000 次，Growth 5 域名/5,000 次，Advanced 50 域名/50,000 次；商业试用不等于永久免费。统计按组件请求而非仅成功验证计数，超额通知后有两周升级窗口，后续处理未核实。Enterprise 可提供自建端点选项，但不代表完整系统可自建；高级档有欧盟专用端点选项，原生 SDK 开源不等于后台服务开源。",
+      "prices": [
+        {
+          "plan": "非商业免费",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "1 域名，每月 1,000 次请求。"
+        },
+        {
+          "plan": "Starter",
+          "price": "9",
+          "currency": "EUR",
+          "period": "month",
+          "note": "1 域名，每月 1,000 次请求。"
+        },
+        {
+          "plan": "Growth",
+          "price": "39",
+          "currency": "EUR",
+          "period": "month",
+          "note": "5 域名，每月 5,000 次请求。"
+        },
+        {
+          "plan": "Advanced",
+          "price": "200",
+          "currency": "EUR",
+          "period": "month",
+          "note": "50 域名，每月 50,000 次请求。"
+        },
+        {
+          "plan": "Enterprise",
+          "price": "询价",
+          "currency": null,
+          "period": null,
+          "note": "按企业需求及端点部署方式。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "活跃",
+      "features": {
+        "free_production": {
+          "value": "partial",
+          "note": "免费仅非商业；正式商用需付费。"
+        },
+        "self_host": {
+          "value": "unknown",
+          "note": "企业自建端点不等于完整验证后台自建。"
+        },
+        "web": {
+          "value": "yes",
+          "note": ""
+        },
+        "mobile_sdk": {
+          "value": "yes",
+          "note": ""
+        },
+        "nonvisual": {
+          "value": "yes",
+          "note": "不要求用户完成视觉或音频拼图。"
+        },
+        "visual": {
+          "value": "no",
+          "note": ""
+        },
+        "backend": {
+          "value": "yes",
+          "note": ""
+        },
+        "analytics": {
+          "value": "unknown",
+          "note": "统计具体套餐边界未核实。"
+        },
+        "mainland": {
+          "value": "unknown",
+          "note": ""
+        },
+        "accessibility": {
+          "value": "yes",
+          "note": "供应商称 WCAG 2.2 AA 认证；未实测。"
+        }
+      },
+      "sources": [
+        "https://friendlycaptcha.com/signup/",
+        "https://developer.friendlycaptcha.com/blog/friendly-captcha-for-open-source",
+        "https://support.friendlycaptcha.com/en/article/how-are-the-puzzle-requests-counted-9p9vja/",
+        "https://friendlycaptcha.com/accessibility/",
+        "https://friendlycaptcha.com/compliance/",
+        "https://friendlycaptcha.com/integrations/",
+        "https://developer.friendlycaptcha.com/blog/mobile-sdk-for-android-ios"
+      ],
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "altcha",
+      "name": "ALTCHA",
+      "official_url": "https://altcha.org/",
+      "github_url": "https://github.com/altcha-org/altcha",
+      "platforms": [
+        "Web",
+        "Android",
+        "iOS"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "免费开源核心 / 可选付费服务",
+      "summary": "MIT 开源人机验证组件及后端验证库，可自行托管；另有 Cloud 和 Sentinel 商业服务。",
+      "price_summary": "开源核心免费，无供应商计量额度；Cloud €47/月起，Sentinel 专业版 €99/月起。",
+      "free_tier_limits": "MIT 许可覆盖开源 Widget 和验证库，由使用者自建后端；无需供应商账户、无厂商计量额度，服务器与运维成本自理。Cloud 是欧洲托管付费服务，€47/137/187 月付分别含 3/10/50 站点及每月 15,000/150,000/300,000 次软容量限制；持续超限会联系升级，非硬停服额度。年付按官方两个月免费折算分别 €470/1,370/1,870 年总价。Sentinel 是单独商业许可平台，正式使用须付费，专业版月付 €99，支持离线许可选项。Flutter 组件支持移动端，不能据此宣称独立 Android/iOS 原生 SDK。MIT 不覆盖 Sentinel/Cloud。",
+      "prices": [
+        {
+          "plan": "MIT 开源核心",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "自建，无供应商按次额度。"
+        },
+        {
+          "plan": "Cloud",
+          "price": "47",
+          "currency": "EUR",
+          "period": "month",
+          "note": "3 站点，15,000 次/月软限制。"
+        },
+        {
+          "plan": "Cloud 年付",
+          "price": "470",
+          "currency": "EUR",
+          "period": "year",
+          "note": "两个月免费折算年总价。"
+        },
+        {
+          "plan": "Cloud Plus",
+          "price": "137",
+          "currency": "EUR",
+          "period": "month",
+          "note": "10 站点，150,000 次/月软限制。"
+        },
+        {
+          "plan": "Cloud Max",
+          "price": "187",
+          "currency": "EUR",
+          "period": "month",
+          "note": "50 站点，300,000 次/月软限制。"
+        },
+        {
+          "plan": "Sentinel Professional",
+          "price": "99",
+          "currency": "EUR",
+          "period": "month",
+          "note": "独立商业许可，不是 MIT 核心。"
+        }
+      ],
+      "github_stars": 3006,
+      "latest_release": "v3.9.2",
+      "latest_release_date": "2026-12-24 07:26",
+      "maintenance_status": "活跃",
+      "features": {
+        "free_production": {
+          "value": "yes",
+          "note": "MIT 自建核心无供应商按次额度。"
+        },
+        "self_host": {
+          "value": "yes",
+          "note": "组件和后端库可自行部署，商业 Sentinel 另行许可。"
+        },
+        "web": {
+          "value": "yes",
+          "note": ""
+        },
+        "mobile_sdk": {
+          "value": "partial",
+          "note": "Flutter 组件支持 Android/iOS，不是独立原生 SDK。"
+        },
+        "nonvisual": {
+          "value": "yes",
+          "note": "开源计算型验证无需视觉拼图。"
+        },
+        "visual": {
+          "value": "no",
+          "note": "核心不是图形拼图服务。"
+        },
+        "backend": {
+          "value": "yes",
+          "note": "使用自行部署的后端验证库。"
+        },
+        "analytics": {
+          "value": "paid",
+          "note": "Cloud 或 Sentinel 提供商业统计。"
+        },
+        "mainland": {
+          "value": "unknown",
+          "note": "自建可选部署地点，不等同于厂商内地专用托管。"
+        },
+        "accessibility": {
+          "value": "partial",
+          "note": "非视觉挑战设计；未实测完整无障碍。"
+        }
+      },
+      "sources": [
+        "https://altcha.org/docs/open-source-vs-paid/",
+        "https://altcha.org/pricing/",
+        "https://altcha.org/faq/",
+        "https://github.com/altcha-org/altcha/blob/main/LICENSE.txt",
+        "https://github.com/altcha-org/altcha/releases/tag/v3.9.2",
+        "https://github.com/altcha-org/altcha-flutter"
+      ],
+      "verified_at": "2026-12-30",
+      "release_source": "github",
+      "latest_release_date_note": "GitHub published_at 2026-12-23T23:26:36Z，转换为北京时间。",
+      "archived": false
+    },
+    {
+      "id": "tencent-cloud-captcha",
+      "name": "Tencent Cloud Captcha",
+      "official_url": "https://cloud.tencent.com/product/captcha",
+      "github_url": null,
+      "platforms": [
+        "Web",
+        "Android",
+        "iOS"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "按量付费 / 套餐",
+      "summary": "腾讯云验证码，国内与国际站有不同计费和接入条件。",
+      "price_summary": "中国站 7 天测试包 20,000 次，正式 30,000 次 ¥300/年起；国际首开优惠条件另计。",
+      "free_tier_limits": "中国站需实名认证，新主账号可领一次仅测试用的 20,000 次/7 天，超量或过期停服；正式业务需购套餐。3 万次 ¥300/年、8 万 ¥600/年、20 万 ¥1,000/年、100 万 ¥2,000/年，各包独立有效一年，不续期。购买套餐后可开后付费，超额 ¥0.005/次，否则停服。国内按前端已完成交互计费，成功或失败均计，仅加载不收费。国际站官方优惠为首次开通账号限时每月 10,000 次，长期有效性和 SDK 独立费率不得混同国内方案；国际完整价格未核实。官方支持 Android/iOS SDK（国际版），国内可用性说明按产品文档核实；无障碍未验证。",
+      "prices": [
+        {
+          "plan": "中国站测试包",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "20,000 次，7 天，仅供测试。"
+        },
+        {
+          "plan": "中国站 3 万次",
+          "price": "300",
+          "currency": "CNY",
+          "period": "year",
+          "note": "独立一年有效。"
+        },
+        {
+          "plan": "中国站 8 万次",
+          "price": "600",
+          "currency": "CNY",
+          "period": "year",
+          "note": "独立一年有效。"
+        },
+        {
+          "plan": "中国站 20 万次",
+          "price": "1000",
+          "currency": "CNY",
+          "period": "year",
+          "note": "独立一年有效。"
+        },
+        {
+          "plan": "中国站后付费",
+          "price": "0.005",
+          "currency": "CNY",
+          "period": null,
+          "note": "每次验证，须先购套餐并开通。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "活跃",
+      "features": {
+        "free_production": {
+          "value": "partial",
+          "note": "中国站只有测试免费包；国际限时首开优惠不等于永久免费。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": ""
+        },
+        "web": {
+          "value": "yes",
+          "note": ""
+        },
+        "mobile_sdk": {
+          "value": "yes",
+          "note": "国际站公告提供 Android/iOS SDK，SDK 独立计费。"
+        },
+        "nonvisual": {
+          "value": "yes",
+          "note": "可选择低干扰验证，风险时仍可要求图形交互。"
+        },
+        "visual": {
+          "value": "yes",
+          "note": "滑块或点选等。"
+        },
+        "backend": {
+          "value": "yes",
+          "note": ""
+        },
+        "analytics": {
+          "value": "yes",
+          "note": "控制台提供验证统计。"
+        },
+        "mainland": {
+          "value": "yes",
+          "note": "中国站独立服务及定价。"
+        },
+        "accessibility": {
+          "value": "unknown",
+          "note": ""
+        }
+      },
+      "sources": [
+        "https://cloud.tencent.com/document/product/1110/95040",
+        "https://cloud.tencent.com/document/product/1110/36839/",
+        "https://cloud.tencent.com/document/product/1110/36841/",
+        "https://indonesia.tencentcloud.com/document/product/1159/67464",
+        "https://indonesia.tencentcloud.com/document/product/1159/49677",
+        "https://buy.tencentcloud.com/pricing/captcha/calculator"
+      ],
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "alibaba-cloud-captcha",
+      "name": "Alibaba Cloud Captcha 2.0",
+      "official_url": "https://www.aliyun.com/product/captcha",
+      "github_url": null,
+      "platforms": [
+        "Web"
+      ],
+      "open_source": false,
+      "license": "商业服务条款",
+      "pricing_model": "按量付费 / 订阅",
+      "summary": "阿里云验证码 2.0，支持 Web、H5 与小程序接入，国内及非内地调用分开计费。",
+      "price_summary": "中国站基础版 ¥199/月或 ¥2,388/年；按量内地 ¥0.005/次、非内地 ¥0.007/次。",
+      "free_tier_limits": "中国站基础/标准/企业版分别含 2,000/60,000/5,000,000 次每日调用，超出自动按量日结；基础 ¥199/月，标准 ¥5,400/月，企业 ¥45,000/月。按量版内地 ¥0.005/次、非内地 ¥0.007/次，3 个场景内免场景费，不是免费验证；超场景、策略等另外计费。基础版不含无痕方式，标准、企业及按量支持；H5 和微信小程序接入并非独立 Android/iOS 原生 SDK。官方列明浏览器、设备、网络与交互信号，非零个人信息；大陆之外产品站点价格与无障碍未核实。",
+      "prices": [
+        {
+          "plan": "基础版月付",
+          "price": "199",
+          "currency": "CNY",
+          "period": "month",
+          "note": "每日 2,000 次；超额按量。"
+        },
+        {
+          "plan": "基础版年付",
+          "price": "2388",
+          "currency": "CNY",
+          "period": "year",
+          "note": "全年总价，每日 2,000 次。"
+        },
+        {
+          "plan": "标准版月付",
+          "price": "5400",
+          "currency": "CNY",
+          "period": "month",
+          "note": "每日 60,000 次。"
+        },
+        {
+          "plan": "企业版月付",
+          "price": "45000",
+          "currency": "CNY",
+          "period": "month",
+          "note": "每日 5,000,000 次。"
+        },
+        {
+          "plan": "内地按量",
+          "price": "0.005",
+          "currency": "CNY",
+          "period": null,
+          "note": "每次调用，额外场景费用另计。"
+        },
+        {
+          "plan": "非内地按量",
+          "price": "0.007",
+          "currency": "CNY",
+          "period": null,
+          "note": "每次调用，中国站费率。"
+        }
+      ],
+      "github_stars": null,
+      "latest_release": null,
+      "latest_release_date": null,
+      "maintenance_status": "活跃",
+      "features": {
+        "free_production": {
+          "value": "no",
+          "note": "3 个场景免场景费不是免费验证。"
+        },
+        "self_host": {
+          "value": "no",
+          "note": ""
+        },
+        "web": {
+          "value": "yes",
+          "note": "Web、H5、小程序。"
+        },
+        "mobile_sdk": {
+          "value": "no",
+          "note": "H5 和小程序不是独立 Android/iOS SDK。"
+        },
+        "nonvisual": {
+          "value": "paid",
+          "note": "按量、标准及企业支持无痕，基础版不支持。"
+        },
+        "visual": {
+          "value": "yes",
+          "note": ""
+        },
+        "backend": {
+          "value": "yes",
+          "note": ""
+        },
+        "analytics": {
+          "value": "yes",
+          "note": ""
+        },
+        "mainland": {
+          "value": "yes",
+          "note": "中国站内地按量单价与区域明确。"
+        },
+        "accessibility": {
+          "value": "unknown",
+          "note": ""
+        }
+      },
+      "sources": [
+        "https://help.aliyun.com/zh/captcha/captcha2-0/billing",
+        "https://help.aliyun.com/zh/captcha/captcha2-0/product-overview/version-description",
+        "https://help.aliyun.com/zh/captcha/captcha2-0/product-overview/captcha-2-0-collection-letter-description",
+        "https://help.aliyun.com/zh/captcha/captcha2-0/user-guide/quick-start",
+        "https://help.aliyun.com/zh/captcha/captcha2-0/product-overview/verification-code-1-0-and-2-0-comparison"
+      ],
+      "verified_at": "2026-12-30"
+    }
+  ]
+}
