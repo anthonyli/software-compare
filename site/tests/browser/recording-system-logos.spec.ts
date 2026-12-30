@@ -6,7 +6,8 @@ test.beforeEach(async ({ page }) => {
 
 for (const [category, ids] of [
   ['authenticators', ['ente-auth']],
-  ['cleaners', ['pearcleaner', 'dupeguru']],
+  ['cleaners', ['pearcleaner']],
+  ['duplicate-file-finders', ['dupeguru']],
   ['database-clients', ['letos']],
   ['pdf-tools', ['okular']],
   ['screen-recorders', ['obs-studio', 'peek']],

@@ -319,7 +319,7 @@ test("specialist category consolidation keeps only canonical product URLs, votes
   const redirects=readFileSync(new URL("_redirects",dist),"utf8");
   const search=JSON.parse(read("search-index.json")).products;
   const votes=new Set(JSON.parse(readFileSync(new URL("vote-catalog.json",dist),"utf8")).ids);
-  const moves=[["antivirus-security","application-firewalls",["lulu","opensnitch","portmaster"]],["remote-desktop","mobile-screen-mirroring",["scrcpy"]]];
+  const moves=[["antivirus-security","application-firewalls",["lulu","opensnitch","portmaster"]],["remote-desktop","mobile-screen-mirroring",["scrcpy"]],["cleaners","disk-space-analyzers",["dua-cli","windirstat","ncdu","gdu"]],["cleaners","duplicate-file-finders",["czkawka","dupeguru","fclones"]]];
   for(const [oldSlug,newSlug,ids] of moves){
     const oldCategory=html("/c/"+oldSlug+"/");
     assert.ok(tags(oldCategory,"a").some(a=>a.href==="/c/"+newSlug+"/"));

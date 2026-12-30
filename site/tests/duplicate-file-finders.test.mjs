@@ -5,7 +5,7 @@ const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url),'ut
 const c=read('categories/duplicate-file-finders.json'),en=read('site/src/i18n/duplicate-file-finders-en.json'),logos=read('site/src/lib/product-logo-sources.json');
 test('fill duplicate-search coverage without confusing similarity, safety, and paid cleanup',()=>{
  const [cz,du,fd,a,g,n]=c.products;
- assert.deepEqual(c.products.map(p=>p.id),['czkawka','dupeguru','fdupes','alldup','gemini-2','nektony-duplicate-file-finder']);
+ assert.deepEqual(c.products.map(p=>p.id),['czkawka','dupeguru','fdupes','alldup','gemini-2','nektony-duplicate-file-finder','fclones']);
  assert.match(cz.free_tier_limits,/正式版 12.0.2.*GPL-3.0-only.*master.*MIT/);assert.match(cz.free_tier_limits,/不是逐字节复核/);
  assert.equal(du.latest_release,'4.3.1');assert.equal(du.maintenance_status,'停滞');
  assert.match(fd.free_tier_limits,/重复传入同一目录或跟随符号链接会导致数据丢失/);assert.equal(fd.features.recoverable.value,'no');assert.equal(fd.features.hardlink.value,'no');
@@ -17,7 +17,7 @@ test('fill duplicate-search coverage without confusing similarity, safety, and p
   for(const s of [p.license,p.summary,p.price_summary,p.free_tier_limits,p.latest_release_date_note,...p.prices.map(x=>x.note),...Object.values(p.features).map(x=>x.note)].filter(x=>/[\u4e00-\u9fff]/.test(x))){assert.equal(typeof en[s],'string',s);assert.doesNotMatch(en[s],/[\u4e00-\u9fff]/,s);}
  }
  assert.match(c.notes,/硬链接共享同一数据/);assert.match(en[c.notes],/Hard links share data/);
- const legacy=read('data.json').categories.find(x=>x.id==='cleaners');
+ const legacy=read('docs/research/taxonomy-1962/cleaners.json');
  const czOld=legacy.products.find(x=>x.id==='czkawka');
  assert.equal(czOld.sources.filter(s=>s.endsWith('/Cargo.toml')&&s.includes('/12.0.2/')).length,4);
  assert.match(czOld.latest_release_date_note,/开发分支后来声明 MIT/);

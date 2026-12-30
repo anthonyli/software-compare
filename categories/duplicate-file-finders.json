@@ -519,6 +519,88 @@
       "latest_release_date": "2026-12-18",
       "latest_release_date_note": "美国 Mac App Store 版本记录；官网为 12 月发布。",
       "maintenance_status": "活跃"
+    },
+    {
+      "id": "fclones",
+      "name": "fclones",
+      "official_url": "https://github.com/pkolaczk/fclones",
+      "github_url": "https://github.com/pkolaczk/fclones",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "price_summary": "MIT 开源，免费商用；独立 fclones-gui 不计入此 CLI 功能。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源项目，无官方付费墙"
+        }
+      ],
+      "free_tier_limits": "正式版 0.35.0，仓库自 2025-03-03 后未见新推送（截至 2026-12-30）。Linux 为主要验证平台，Windows 有正式发行包，macOS 可用 Homebrew；Windows 不支持 reflink 去重。完整哈希不是逐字节一致性校验，先复核报告和 dry-run，再决定是否删除。",
+      "github_stars": 3054,
+      "latest_release": "0.35.0",
+      "latest_release_date": "2025-03-03 17:52",
+      "latest_release_date_note": "GitHub 发布于 2025-03-03T09:52:10Z，已转为北京时间。",
+      "last_push_at": "2025-03-03 17:50",
+      "archived": false,
+      "maintenance_status": "活跃",
+      "summary": "Rust 编写的重复文件查找 CLI，先输出候选组，再由用户复核、移动或链接。",
+      "features": {
+        "content": {
+          "value": "yes",
+          "note": "按大小、部分哈希、完整内容哈希逐级筛选；官方明确没有逐字节比较。"
+        },
+        "similar_image": {
+          "value": "no",
+          "note": "匹配相同内容，不是视觉相似度。"
+        },
+        "similar_audio": {
+          "value": "no",
+          "note": "匹配相同内容，不是音频相似度。"
+        },
+        "review": {
+          "value": "yes",
+          "note": "查找组与变更文件分为不同子命令，支持编辑报告和 dry-run。"
+        },
+        "exclude": {
+          "value": "yes",
+          "note": "多扫描根、名称路径模式、大小、深度、隐藏文件和 ignore 规则。"
+        },
+        "recoverable": {
+          "value": "partial",
+          "note": "可移动到指定目录以保留副本；未核实系统回收站或自动撤销。"
+        },
+        "hardlink": {
+          "value": "yes",
+          "note": "支持硬链接或符号链接；部分文件系统支持 reflink，Windows 不支持 reflink。"
+        },
+        "export": {
+          "value": "yes",
+          "note": "支持标准文本、CSV、JSON；变更命令接受默认和 JSON 报告。"
+        },
+        "cli": {
+          "value": "yes",
+          "note": "核心为命令行；独立桌面前端不计入。"
+        }
+      },
+      "sources": [
+        "https://github.com/pkolaczk/fclones",
+        "https://github.com/pkolaczk/fclones/releases/tag/v0.35.0",
+        "https://github.com/pkolaczk/fclones/blob/v0.35.0/fclones/README.md",
+        "https://github.com/pkolaczk/fclones/blob/v0.35.0/LICENSE",
+        "https://formulae.brew.sh/formula/fclones"
+      ],
+      "source_repo_url": "https://github.com/pkolaczk/fclones",
+      "source_repo_label": "GitHub",
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
     }
   ]
 }
