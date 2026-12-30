@@ -28,9 +28,8 @@ test('product search finds familiar short names and separator variants', async (
     }
     for (const [query, id] of [['WinDirStat 有收录嘛？', 'windirstat'], ['Is ncdu listed?', 'ncdu']]) {
       await input.fill(query);
-      for (const category of ['disk-space-analyzers', 'cleaners']) {
-        await expect(results.locator(`a[href="/p/${category}/${id}/"]`)).toBeVisible();
-      }
+      await expect(results.locator(`a[href="/p/disk-space-analyzers/${id}/"]`)).toBeVisible();
+      await expect(results.locator(`a[href="/p/cleaners/${id}/"]`)).toHaveCount(0);
     }
     await input.fill('VS Code');
     await expect(results.locator('a').first()).toHaveAttribute('href', '/p/code-editors/vscode/');

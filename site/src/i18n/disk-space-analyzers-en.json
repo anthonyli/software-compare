@@ -145,5 +145,19 @@
   "可输出文本树与 SVG 火焰图；清理候选模式不支持快照导入或导出。": "Text trees and SVG flame graphs; cleanup candidate mode does not import or export snapshots.",
   "交互终端和非交互命令行报告，支持排除模式。": "Interactive terminal and noninteractive CLI reports with exclusion patterns.",
   "官网试用不限时间，无需信用卡，不自动扣费；需邮件激活。免费可扫描、浏览图形和预览文件，不能从应用删除、扫描云盘或以管理员模式扫描。App Store 版无官网式试用，且只能检测部分隐藏或可清除空间，不能提权揭示或清除；已购买商店版可免费迁移到独立版，反向需重新购买。当前 4.34.5 官网独立版和美国 Mac App Store 版均要求 macOS 12 或更高，支持 Intel 和 Apple 芯片；旧 4.25 的 macOS 10.13 门槛不是最新版要求。删除个人数据仍须谨慎。": "The website trial has no time limit, card or automatic charge; email activation is required. Scanning, map browsing and file preview are free, but in-app deletion, cloud scans and elevated scans are locked. The App Store edition lacks the website trial and can detect but not reveal or purge some hidden space; purchasers can migrate to standalone for free, but not in reverse without repurchase. Current 4.34.5 standalone and US Mac App Store editions both require macOS 12 or later, with Intel and Apple silicon support; the older 4.25 macOS 10.13 minimum does not apply to the current version. Take care when deleting personal data.",
-  "官网独立版 4.34.5 日期为 2026-12-14；美国 Mac App Store 同版本记录为 2026-12-18。仅标来源显示日期，未核实具体时间/时区及旧系统安装。": "Standalone website 4.34.5 dated December 14, 2026; US Mac App Store lists the same version on December 18, 2026. Dates as displayed by each source; exact time/time zone and installation on older systems not verified."
+  "官网独立版 4.34.5 日期为 2026-12-14；美国 Mac App Store 同版本记录为 2026-12-18。仅标来源显示日期，未核实具体时间/时区及旧系统安装。": "Standalone website 4.34.5 dated December 14, 2026; US Mac App Store lists the same version on December 18, 2026. Dates as displayed by each source; exact time/time zone and installation on older systems not verified.",
+  "Go 编写的磁盘空间分析器，6.0 提供终端和浏览器空间图、清理候选提示与手动删除。": "Go disk-usage analyzer with terminal and browser space maps, cleanup candidates, and manual deletion in 6.0.",
+  "MIT 开源，免费商用，无官方付费墙。": "MIT open source, free for commercial use, with no official paywall.",
+  "6.0 改变旧版数据库格式，并修复删除安全问题。默认浏览器服务只监听本机，有随机访问令牌；公开监听时链接可能泄露目录信息。清理候选不等于自动删除或保证安全，建议使用只读扫描。": "Version 6.0 changes the old database format and fixes deletion safety issues. The browser server defaults to loopback with a random access token; exposing it can disclose directory information. Cleanup candidates are not automatic deletion or a safety guarantee; prefer read-only scans.",
+  "6.0 浏览器视图包含环形图和树状图。": "The 6.0 browser UI includes donut and treemap views.",
+  "可按大小排序、逐层浏览和输出最大文件。": "Sort by size, drill down and list the largest files.",
+  "支持实际占用和逻辑大小；Linux/macOS 独占大小估算共享块释放量，受文件系统支持限制。": "Supports disk usage and apparent size; exclusive-size on Linux/macOS estimates reclaimable shared blocks when the filesystem supports it.",
+  "以容量和目录结构为核心，未提供内容重复文件查找。": "Focuses on space and directory structure rather than content-based duplicate detection.",
+  "终端和浏览器可手动选择删除；支持禁用删除。清理候选只是提示。": "Terminal and browser allow manual deletion; deletion can be disabled. Cleanup candidates are only suggestions.",
+  "读取取决于运行用户权限；6.0 明确标记无法访问的目录，不绕过系统限制。": "Access depends on the running user; 6.0 marks unreadable directories rather than bypassing OS restrictions.",
+  "可扫描系统已挂载的文件系统，不代表支持原生云盘 API。": "Can scan mounted filesystems, not an integrated cloud-drive API.",
+  "JSON 导出导入、SQLite 或 Badger 保存分析；6.0 不兼容旧数据库格式。": "JSON export/import and SQLite or Badger storage; 6.0 is incompatible with the old database format.",
+  "终端交互和非交互统计模式；浏览器视图可选。": "Interactive terminal and noninteractive statistics, with an optional browser UI.",
+  "GitHub 发布于 2026-12-07T21:50:22Z，已转为北京时间。": "GitHub published at 2026-12-07T21:50:22Z, converted to Asia/Shanghai.",
+  "开源项目，无官方付费墙": "Open-source project, no official paywall"
 }

@@ -129,7 +129,7 @@ test('filter reset and empty search do not leave stale state',async({page})=>{
  await choose('sort','name');await choose('platform','Windows');await choose('status','暂停维护');
  await page.locator('label.filter-chip').filter({has:page.locator('input[name="oss"]')}).click();
  await expect(page.locator('#empty-filter')).toBeVisible();
- await page.locator('[data-reset]').click();await expect(page.locator('[data-count]')).toHaveText('显示 23 / 23');
+ await page.locator('[data-reset]').click();await expect(page.locator('[data-count]')).toHaveText('显示 16 / 16');
  await expect(page.locator('input[name="sort"]')).toHaveValue('likes');
  const menu=page.locator('[data-filter-menu]').filter({has:page.locator('input[name="platform"]')});
  await expect(menu.locator('[data-fmenu-btn]')).toContainText('全部');

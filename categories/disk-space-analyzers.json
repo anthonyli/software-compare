@@ -798,6 +798,88 @@
       "archived": false,
       "last_push_at": "2026-12-14 21:52",
       "latest_release_date_note": "GitHub published_at 2026-12-13T15:39:26Z，已转换为 Asia/Shanghai"
+    },
+    {
+      "id": "gdu",
+      "name": "gdu",
+      "official_url": "https://github.com/dundee/gdu",
+      "github_url": "https://github.com/dundee/gdu",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "price_summary": "MIT 开源，免费商用，无官方付费墙。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源项目，无官方付费墙"
+        }
+      ],
+      "free_tier_limits": "6.0 改变旧版数据库格式，并修复删除安全问题。默认浏览器服务只监听本机，有随机访问令牌；公开监听时链接可能泄露目录信息。清理候选不等于自动删除或保证安全，建议使用只读扫描。",
+      "github_stars": 6314,
+      "latest_release": "6.0.0",
+      "latest_release_date": "2026-12-08 05:50",
+      "latest_release_date_note": "GitHub 发布于 2026-12-07T21:50:22Z，已转为北京时间。",
+      "last_push_at": "2026-12-29 07:56",
+      "archived": false,
+      "maintenance_status": "活跃",
+      "summary": "Go 编写的磁盘空间分析器，6.0 提供终端和浏览器空间图、清理候选提示与手动删除。",
+      "features": {
+        "visualization": {
+          "value": "yes",
+          "note": "6.0 浏览器视图包含环形图和树状图。"
+        },
+        "largest": {
+          "value": "yes",
+          "note": "可按大小排序、逐层浏览和输出最大文件。"
+        },
+        "allocated_size": {
+          "value": "yes",
+          "note": "支持实际占用和逻辑大小；Linux/macOS 独占大小估算共享块释放量，受文件系统支持限制。"
+        },
+        "duplicate_detection": {
+          "value": "no",
+          "note": "以容量和目录结构为核心，未提供内容重复文件查找。"
+        },
+        "manual_delete": {
+          "value": "yes",
+          "note": "终端和浏览器可手动选择删除；支持禁用删除。清理候选只是提示。"
+        },
+        "permissions": {
+          "value": "partial",
+          "note": "读取取决于运行用户权限；6.0 明确标记无法访问的目录，不绕过系统限制。"
+        },
+        "network_cloud": {
+          "value": "partial",
+          "note": "可扫描系统已挂载的文件系统，不代表支持原生云盘 API。"
+        },
+        "scan_report": {
+          "value": "yes",
+          "note": "JSON 导出导入、SQLite 或 Badger 保存分析；6.0 不兼容旧数据库格式。"
+        },
+        "terminal": {
+          "value": "yes",
+          "note": "终端交互和非交互统计模式；浏览器视图可选。"
+        }
+      },
+      "sources": [
+        "https://github.com/dundee/gdu",
+        "https://github.com/dundee/gdu/releases/tag/v6.0.0",
+        "https://github.com/dundee/gdu/blob/v6.0.0/README.md",
+        "https://github.com/dundee/gdu/blob/v6.0.0/LICENSE.md",
+        "https://github.com/dundee/gdu/blob/v6.0.0/INSTALL.md"
+      ],
+      "source_repo_url": "https://github.com/dundee/gdu",
+      "source_repo_label": "GitHub",
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
     }
   ]
 }

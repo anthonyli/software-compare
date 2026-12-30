@@ -1,0 +1,582 @@
+{
+  "id": "cleaners",
+  "name": "电脑缓存/系统清理工具",
+  "feature_keys": [
+    {
+      "key": "browser_cache",
+      "label": "浏览器缓存清理"
+    },
+    {
+      "key": "system_junk",
+      "label": "系统垃圾"
+    },
+    {
+      "key": "registry",
+      "label": "注册表清理"
+    },
+    {
+      "key": "duplicate_files",
+      "label": "重复文件查找"
+    },
+    {
+      "key": "uninstall_leftovers",
+      "label": "卸载残留"
+    },
+    {
+      "key": "startup_manager",
+      "label": "启动项管理"
+    },
+    {
+      "key": "privacy",
+      "label": "隐私清理"
+    },
+    {
+      "key": "scheduled",
+      "label": "定时清理"
+    },
+    {
+      "key": "ads_or_bundle",
+      "label": "广告/捆绑软件提示"
+    }
+  ],
+  "products": [
+    {
+      "id": "czkawka",
+      "name": "Czkawka",
+      "official_url": "https://github.com/qarmin/czkawka",
+      "github_url": "https://github.com/qarmin/czkawka",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "核心、CLI 与旧 GTK GUI 的包声明为 MIT；Krokiet 为 GPL-3.0-only",
+      "pricing_model": "完全免费",
+      "price_summary": "免费开源。稳定版 12.0.2 包声明：核心、CLI 与旧 GTK GUI 为 MIT，Krokiet 为 GPL-3.0-only；Krokiet README 另列图标和图片为 CC-BY 4.0。分发二进制或复用素材仍需核对对应依赖与素材许可，不应将整个系列视为单一许可。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": null
+        }
+      ],
+      "free_tier_limits": "官方说明旧 Czkawka GTK GUI 的最后发布版本为 12.0，后续不再提供新二进制，建议使用 Slint 界面的 Krokiet；这不等于整个项目停止。Krokiet 预构建包无强制运行依赖，但相似视频工具需要 FFmpeg。相似结果不等于可安全删除，删除前应核对并备份。macOS/M4 16GB 性能未实测，未做隐私审计。 当前开发分支 Krokiet 的包声明已改为 MIT，但正式版 12.0.2 仍按 GPL-3.0-only 记录。",
+      "github_stars": 35112,
+      "latest_release": "12.0.2",
+      "latest_release_date": "2026-09-10 03:48",
+      "latest_release_date_note": "正式版 12.0.2 发布于北京时间 2026-09-10；稳定 Krokiet 包为 GPL-3.0-only，开发分支后来声明 MIT，不等于已发行版本改证。",
+      "summary": "Czkawka 系列提供重复、大文件与临时文件查找；旧 GTK 界面由 Krokiet 接替，不是传统缓存规则库或注册表清理器。",
+      "features": {
+        "browser_cache": {
+          "value": "no",
+          "note": "不以浏览器清理器为定位"
+        },
+        "system_junk": {
+          "value": "partial",
+          "note": "可查找临时文件、空文件夹、大文件等，而非系统垃圾规则库"
+        },
+        "registry": {
+          "value": "no",
+          "note": "不处理注册表"
+        },
+        "duplicate_files": {
+          "value": "yes",
+          "note": "核心功能：重复文件、相似图片/音乐/视频等"
+        },
+        "uninstall_leftovers": {
+          "value": "no",
+          "note": "不是应用卸载器"
+        },
+        "startup_manager": {
+          "value": "no",
+          "note": "无此功能"
+        },
+        "privacy": {
+          "value": "no",
+          "note": "不是隐私擦除工具"
+        },
+        "scheduled": {
+          "value": "no",
+          "note": "仓库/说明未把它定位为定时清理器（CLI 可自行脚本化，但无官方定时功能承诺）"
+        },
+        "ads_or_bundle": {
+          "value": "no",
+          "note": "开源工具，无广告模式"
+        }
+      },
+      "sources": [
+        "https://github.com/qarmin/czkawka",
+        "https://github.com/qarmin/czkawka/blob/master/krokiet/README.md",
+        "https://github.com/qarmin/czkawka/blob/12.0.2/krokiet/Cargo.toml",
+        "https://github.com/qarmin/czkawka/blob/12.0.2/czkawka_core/Cargo.toml",
+        "https://github.com/qarmin/czkawka/blob/12.0.2/czkawka_gui/Cargo.toml",
+        "https://github.com/qarmin/czkawka/blob/12.0.2/czkawka_cli/Cargo.toml"
+      ],
+      "archived": false,
+      "last_push_at": null,
+      "maintenance_status": "活跃",
+      "source_repo_url": "https://github.com/qarmin/czkawka",
+      "source_repo_label": "GitHub"
+    },
+    {
+      "id": "dupeguru",
+      "name": "dupeGuru",
+      "official_url": "https://dupeguru.voltaicideas.net",
+      "github_url": "https://github.com/arsenetar/dupeguru",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0",
+      "pricing_model": "完全免费",
+      "price_summary": "完全免费开源",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源项目，无官方付费墙"
+        }
+      ],
+      "free_tier_limits": "无官方收费限制",
+      "github_stars": 7959,
+      "latest_release": "4.3.1",
+      "latest_release_date": "2022-07-09 08:31",
+      "latest_release_date_note": "GitHub 最新 Release 为 4.3.1，published_at 2022-07-09T00:31:52Z，已转换。仓库在 2026-11-12 仍有推送，但已超过两年未发 Release，按规则标为停滞。",
+      "last_push_at": "2026-11-12 08:39",
+      "archived": false,
+      "maintenance_status": "停滞",
+      "summary": "跨平台开源重复文件查找工具，仍有代码提交，但最新正式版还停留在 2022 年。",
+      "features": {
+        "browser_cache": {
+          "value": "no",
+          "note": "只做重复文件"
+        },
+        "system_junk": {
+          "value": "no",
+          "note": "不是系统垃圾清理器"
+        },
+        "registry": {
+          "value": "no",
+          "note": "不适用/不做"
+        },
+        "duplicate_files": {
+          "value": "yes",
+          "note": "项目目标就是 Find duplicate files"
+        },
+        "uninstall_leftovers": {
+          "value": "no",
+          "note": "无"
+        },
+        "startup_manager": {
+          "value": "no",
+          "note": "无"
+        },
+        "privacy": {
+          "value": "no",
+          "note": "无"
+        },
+        "scheduled": {
+          "value": "no",
+          "note": "未见"
+        },
+        "ads_or_bundle": {
+          "value": "no",
+          "note": "开源免费"
+        }
+      },
+      "sources": [
+        "https://dupeguru.voltaicideas.net",
+        "https://github.com/arsenetar/dupeguru"
+      ],
+      "source_repo_url": "https://github.com/arsenetar/dupeguru",
+      "source_repo_label": "GitHub"
+    },
+    {
+      "id": "dua-cli",
+      "name": "dua-cli",
+      "official_url": "https://github.com/Byron/dua-cli",
+      "github_url": "https://github.com/Byron/dua-cli",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "price_summary": "完全免费开源",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源项目，无官方付费墙"
+        }
+      ],
+      "free_tier_limits": "磁盘占用分析与删除工具，不是缓存清理套件。",
+      "github_stars": 6605,
+      "latest_release": "3.2.0",
+      "latest_release_date": "2026-12-13 23:39",
+      "latest_release_date_note": "GitHub tag v3.2.0，published_at 2026-12-13T15:39:26Z，已转换",
+      "last_push_at": "2026-12-14 21:52",
+      "archived": false,
+      "maintenance_status": "活跃",
+      "summary": "很快的开源磁盘占用分析命令行工具，可交互删除大文件，但不能自动清浏览器缓存或注册表。",
+      "features": {
+        "browser_cache": {
+          "value": "no",
+          "note": "不按软件类别清理缓存"
+        },
+        "system_junk": {
+          "value": "partial",
+          "note": "可找出并删除占用空间的目录，需用户自己判断"
+        },
+        "registry": {
+          "value": "no",
+          "note": "不做"
+        },
+        "duplicate_files": {
+          "value": "no",
+          "note": "不做哈希去重"
+        },
+        "uninstall_leftovers": {
+          "value": "no",
+          "note": "不做"
+        },
+        "startup_manager": {
+          "value": "no",
+          "note": "不做"
+        },
+        "privacy": {
+          "value": "no",
+          "note": "不做"
+        },
+        "scheduled": {
+          "value": "no",
+          "note": "不做"
+        },
+        "ads_or_bundle": {
+          "value": "no",
+          "note": "开源 CLI"
+        }
+      },
+      "sources": [
+        "https://github.com/Byron/dua-cli"
+      ],
+      "source_repo_url": "https://github.com/Byron/dua-cli",
+      "source_repo_label": "GitHub"
+    },
+    {
+      "id": "gdu",
+      "name": "gdu",
+      "official_url": "https://github.com/dundee/gdu",
+      "github_url": "https://github.com/dundee/gdu",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "price_summary": "完全免费开源",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源项目，无官方付费墙"
+        }
+      ],
+      "free_tier_limits": "磁盘占用分析工具，不是缓存清理套件。",
+      "github_stars": 6196,
+      "latest_release": "5.39.0",
+      "latest_release_date": "2026-11-07 07:23",
+      "latest_release_date_note": "GitHub tag v5.39.0，published_at 2026-11-06T23:23:17Z，已转换",
+      "last_push_at": "2026-11-12 17:26",
+      "archived": false,
+      "maintenance_status": "活跃",
+      "summary": "用 Go 写的开源终端磁盘分析器，扫描很快，适合找大目录，同样不是一键清缓存工具。",
+      "features": {
+        "browser_cache": {
+          "value": "no",
+          "note": "不按软件类别清理"
+        },
+        "system_junk": {
+          "value": "partial",
+          "note": "可浏览并删除占用空间的文件/目录"
+        },
+        "registry": {
+          "value": "no",
+          "note": "不做"
+        },
+        "duplicate_files": {
+          "value": "no",
+          "note": "不做"
+        },
+        "uninstall_leftovers": {
+          "value": "no",
+          "note": "不做"
+        },
+        "startup_manager": {
+          "value": "no",
+          "note": "不做"
+        },
+        "privacy": {
+          "value": "no",
+          "note": "不做"
+        },
+        "scheduled": {
+          "value": "no",
+          "note": "不做"
+        },
+        "ads_or_bundle": {
+          "value": "no",
+          "note": "开源 CLI"
+        }
+      },
+      "sources": [
+        "https://github.com/dundee/gdu"
+      ],
+      "source_repo_url": "https://github.com/dundee/gdu",
+      "source_repo_label": "GitHub"
+    },
+    {
+      "id": "windirstat",
+      "name": "WinDirStat",
+      "official_url": "https://windirstat.net",
+      "github_url": "https://github.com/windirstat/windirstat",
+      "platforms": [
+        "Windows"
+      ],
+      "open_source": true,
+      "license": "GPL-3.0-or-later",
+      "pricing_model": "完全免费",
+      "price_summary": "完全免费开源",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源项目，无官方付费墙"
+        }
+      ],
+      "free_tier_limits": "无官方收费限制",
+      "github_stars": 4519,
+      "latest_release": "2.9.3",
+      "latest_release_date": "2026-10-12 07:00",
+      "latest_release_date_note": "GitHub tag release/v2.9.3，published_at 2026-10-11T23:00:01Z，已转换",
+      "last_push_at": "2026-11-11 18:30",
+      "archived": false,
+      "maintenance_status": "活跃",
+      "summary": "经典的 Windows 开源磁盘树状图分析工具，新版本还加上了大文件发现和重复文件检测。",
+      "features": {
+        "browser_cache": {
+          "value": "no",
+          "note": "不按浏览器配置清理"
+        },
+        "system_junk": {
+          "value": "partial",
+          "note": "通过树状图发现并删除大文件/目录"
+        },
+        "registry": {
+          "value": "no",
+          "note": "不做注册表清理"
+        },
+        "duplicate_files": {
+          "value": "yes",
+          "note": "GitHub 描述含 duplicate detection"
+        },
+        "uninstall_leftovers": {
+          "value": "no",
+          "note": "不是卸载器"
+        },
+        "startup_manager": {
+          "value": "no",
+          "note": "不做"
+        },
+        "privacy": {
+          "value": "no",
+          "note": "不做"
+        },
+        "scheduled": {
+          "value": "no",
+          "note": "未见定时清理"
+        },
+        "ads_or_bundle": {
+          "value": "no",
+          "note": "开源免费"
+        }
+      },
+      "sources": [
+        "https://windirstat.net",
+        "https://github.com/windirstat/windirstat"
+      ],
+      "source_repo_url": "https://github.com/windirstat/windirstat",
+      "source_repo_label": "GitHub"
+    },
+    {
+      "id": "ncdu",
+      "name": "ncdu",
+      "official_url": "https://dev.yorhel.nl/ncdu",
+      "github_url": null,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "price_summary": "完全免费开源。官方代码在 g.blicky.net，不在 GitHub（GitHub 上的镜像/分支不是官方仓库）。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源项目，无官方付费墙"
+        }
+      ],
+      "free_tier_limits": "磁盘占用分析工具，不是缓存清理套件。",
+      "github_stars": null,
+      "latest_release": "2.9.2（Zig 稳定版）；LTS 1.22",
+      "latest_release_date": "2025-10-24",
+      "latest_release_date_note": "官网：Zig version (stable) 2.9.2 (2025-10-24)；C LTS 1.22 (2025-03-05)。无 GitHub 星标。",
+      "last_push_at": "未知",
+      "archived": false,
+      "maintenance_status": "活跃",
+      "summary": "老牌开源终端磁盘占用分析器，官方站点是 dev.yorhel.nl，不要把 GitHub 上的非官方 fork 当成上游。",
+      "features": {
+        "browser_cache": {
+          "value": "no",
+          "note": "不按软件类别清理"
+        },
+        "system_junk": {
+          "value": "partial",
+          "note": "用于找出空间占用大户并删除"
+        },
+        "registry": {
+          "value": "no",
+          "note": "不做"
+        },
+        "duplicate_files": {
+          "value": "no",
+          "note": "不做"
+        },
+        "uninstall_leftovers": {
+          "value": "no",
+          "note": "不做"
+        },
+        "startup_manager": {
+          "value": "no",
+          "note": "不做"
+        },
+        "privacy": {
+          "value": "no",
+          "note": "不做"
+        },
+        "scheduled": {
+          "value": "no",
+          "note": "不做"
+        },
+        "ads_or_bundle": {
+          "value": "no",
+          "note": "开源"
+        }
+      },
+      "sources": [
+        "https://dev.yorhel.nl/ncdu",
+        "https://code.blicky.net/yorhel/ncdu"
+      ],
+      "source_repo_url": "https://code.blicky.net/yorhel/ncdu",
+      "source_repo_label": "官方源码（Forgejo）"
+    },
+    {
+      "id": "fclones",
+      "name": "fclones",
+      "official_url": "https://github.com/pkolaczk/fclones",
+      "github_url": "https://github.com/pkolaczk/fclones",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "price_summary": "完全免费开源。另有独立的 fclones-gui，但该 GUI 仓库较久未推送。",
+      "prices": [
+        {
+          "plan": "全部功能",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源项目，无官方付费墙"
+        }
+      ],
+      "free_tier_limits": "无官方收费限制",
+      "github_stars": 2999,
+      "latest_release": "0.35.0",
+      "latest_release_date": "2025-03-03 17:52",
+      "latest_release_date_note": "GitHub tag v0.35.0，published_at 2025-03-03T09:52:10Z，已转换；与最近推送同一时段",
+      "last_push_at": "2025-03-03 17:50",
+      "archived": false,
+      "maintenance_status": "活跃",
+      "summary": "高效的开源重复文件查找命令行工具，跨平台，适合与 Czkawka、dupeGuru 对照。",
+      "features": {
+        "browser_cache": {
+          "value": "no",
+          "note": "只做重复文件"
+        },
+        "system_junk": {
+          "value": "no",
+          "note": "不是系统清理器"
+        },
+        "registry": {
+          "value": "no",
+          "note": "不做"
+        },
+        "duplicate_files": {
+          "value": "yes",
+          "note": "Efficient Duplicate File Finder"
+        },
+        "uninstall_leftovers": {
+          "value": "no",
+          "note": "不做"
+        },
+        "startup_manager": {
+          "value": "no",
+          "note": "不做"
+        },
+        "privacy": {
+          "value": "no",
+          "note": "不做"
+        },
+        "scheduled": {
+          "value": "no",
+          "note": "不做"
+        },
+        "ads_or_bundle": {
+          "value": "no",
+          "note": "开源 CLI"
+        }
+      },
+      "sources": [
+        "https://github.com/pkolaczk/fclones"
+      ],
+      "source_repo_url": "https://github.com/pkolaczk/fclones",
+      "source_repo_label": "GitHub"
+    }
+  ]
+}

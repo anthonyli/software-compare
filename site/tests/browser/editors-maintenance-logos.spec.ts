@@ -5,7 +5,9 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const [category, ids] of [
-  ['cleaners', ['bulk-crap-uninstaller', 'bleachbit', 'czkawka', 'optimizer', 'stacer', 'windirstat']],
+  ['cleaners', ['bulk-crap-uninstaller', 'bleachbit', 'optimizer', 'stacer']],
+  ['duplicate-file-finders', ['czkawka']],
+  ['disk-space-analyzers', ['windirstat']],
   ['image-editors', ['drawing', 'photodemon']],
   ['video-editors', ['filmcraft', 'pitivi']],
   ['code-editors', ['notepad-plus-plus', 'vim']],
