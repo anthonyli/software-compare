@@ -3,6 +3,8 @@ test.use({extraHTTPHeaders:{'CF-Connecting-IP':'192.0.2.194'}});
 test('browser discovery, comparison and detail retain bilingual boundaries',async({page})=>{
  for(const width of [1280,390]){
   await page.setViewportSize({width,height:900});await page.goto('/');
+  await page.locator('#topic-network-browsing').click();
+  await expect(page.locator('#topic-network-browsing')).toHaveAttribute('aria-current','true');
   const card=page.locator('a.dir-card[href="/c/browsers/"]');await card.scrollIntoViewIfNeeded();await expect(card).toBeVisible();
   await expect.poll(()=>card.locator('img').evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);
   await page.goto('/c/browsers/');
