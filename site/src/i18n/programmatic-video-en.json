@@ -75,5 +75,20 @@
   "依赖 Node、无界面浏览器和 FFmpeg 等环境；通过 renderVideo 渲染动态模板，支持嵌入 React Player。匿名渲染计数经 PostHog，DISABLE_TELEMETRY=true 可关闭；官方团队主要转向 Midrender，未找到 GitHub 正式发行版。云节点、素材和托管商业产品独立。": "Requires Node, headless browser, FFmpeg and related runtime; renderVideo renders dynamic templates, with an embeddable React Player. Anonymous render counting via PostHog is disabled using DISABLE_TELEMETRY=true. Team primarily works on Midrender; no GitHub release found. Cloud workers, assets and hosted products separate.",
   "未找到 GitHub 正式发行版；不能把 npm 包版本当作 GitHub 发行版。": "No GitHub release found; npm package versions are not GitHub releases.",
   "本类比较用代码定义场景并导出视频的引擎，而非通用剪辑器或模型生成视频。免费渲染引擎不代表免费 AI、计算、素材或编码器专利使用。源码可见不等于开源；本地渲染也不等于无遥测或无外部资源。未核实功能不作否定结论。": "Code-defined scenes rendered to video, not general editors or video generation models. A free rendering engine does not include AI, compute, assets or codec patent rights. Source availability is not open source, and local rendering does not imply no telemetry or external resources. Unverified features are not marked unsupported.",
-  "代码驱动视频与动效": "Programmatic video and motion graphics"
+  "代码驱动视频与动效": "Programmatic video and motion graphics",
+  "以 React/TypeScript 定义动效及 3D 场景，由本机 GPU 渲染，面向编码 Agent 的创作引擎及桌面工作室。": "A creation engine and desktop studio for coding agents, defining motion graphics and 3D scenes in React/TypeScript and rendering on a local GPU.",
+  "本地引擎与桌面 App 免费、无按次渲染费；云 Pro 创始会员 US$15/月，Studio US$99/月。": "Local engine and desktop app are free without per-render fees; cloud Pro founding offer $15/month and Studio $99/month.",
+  "支持 Apple Silicon macOS、Windows 10/11 与 x86_64 Linux；本地引擎安装无需账号或 API Key，自己的 AI、计算、素材及外部资源费用另计。RAEA_OFFLINE=1 限制引擎网络请求，不代表整个桌面 App 和云功能无遥测。Pro 创始会员 US$15/月（计划价 US$25），250 GB 同步、2 台电脑、云审片与发布；Studio US$99/月（计划价 US$149），1 TB、10 台电脑；保持订阅有效才保留创始价格。超额费用、年付折扣及地区资格未核实。v0.2.0 使用 FSL-1.1-ALv2：源码可见而非当前 OSI 开源，允许非竞争用途（包括企业内部使用）但限制用软件提供竞争性商业产品或服务；每个版本在首次提供两年后另获 Apache-2.0 授权。本地渲染不会自动产生 AI 视频或保证所有素材离线。": "Supports Apple Silicon macOS, Windows 10/11 and x86_64 Linux. Local engine installation needs no account or API key; your own AI, compute, media and external resources are separate costs. RAEA_OFFLINE=1 limits engine network requests, not a promise of zero telemetry across the desktop app and cloud features. Pro founding offer $15/month (planned $25), 250 GB sync, two computers, cloud review and publishing; Studio $99/month (planned $149), 1 TB, ten computers. Founding prices persist while the subscription remains active. Overage rates, annual discount and regional eligibility are unverified. v0.2.0 uses FSL-1.1-ALv2: source available, not currently OSI open source. Non-competing uses including internal business use are allowed; making the software available in competing commercial products or services is restricted. Each release gains an additional Apache-2.0 license two years after first availability. Local rendering does not itself generate AI video or guarantee offline assets.",
+  "引擎和 App，本地不限按次渲染；无需引擎账号。": "Engine and app, no per-render charge locally; no engine account needed.",
+  "250 GB 云同步，2 台电脑，云审片；计划价 US$25/月。": "250 GB cloud sync, two computers, cloud review; planned $25/month.",
+  "1 TB 云同步，10 台电脑；计划价 US$149/月。": "1 TB cloud sync, ten computers; planned $149/month.",
+  "TSX/React 帧驱动场景，GPU 绘制；支持 3D。": "Frame-driven TSX/React compositions rendered on GPU, including 3D.",
+  "桌面 App 可查看实时场景及帧。": "Desktop app supports live composition and frame previews.",
+  "CLI 无窗口渲染 MP4、单帧与透明 PNG 序列等。": "Headless CLI renders MP4, individual frames and transparent PNG sequences, among other outputs.",
+  "CLI 传入 props；组合按 ID 选择。": "CLI input props and composition selection by ID.",
+  "同一次渲染输出画面和声音，也可单独导出 WAV。": "Render picture and sound in the same pass or export WAV separately.",
+  "云审片播放的是上传的成品；实时视频组合的网页嵌入播放器未核实。": "Cloud review plays an uploaded export; an embeddable live composition player is unverified.",
+  "本机 GPU 渲染无需浏览器录帧；远程素材与 AI 另计，离线模式仅约束引擎。": "Native GPU rendering without browser frame capture; remote assets and AI are separate, offline mode is engine-scoped.",
+  "非竞争用途免费；FSL 限制竞争性产品或服务，不是无条件商用许可。": "Free for non-competing uses; FSL restricts competing products or services, not unconditional commercial licensing.",
+  "GitHub 发布 2026-12-13T15:45:32Z。": "GitHub published 2026-12-13T15:45:32Z."
 }
