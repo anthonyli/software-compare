@@ -26,22 +26,25 @@ test('Mac utilities is readable as cards on a phone', async ({ page }) => {
   await expect(cards.getByRole('link', { name: 'AltTab', exact: true })).toBeVisible();
 });
 
-test('Thaw distinguishes the macOS 14 legacy release from current platform prereleases', async ({ page }) => {
+test('Thaw distinguishes platform releases, permission scope and optional monitoring', async ({ page }) => {
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/p/mac-utilities/thaw/');
     for (const [lang, cls, legacy, prerelease] of [
-      ['zh-CN', 'zh', 'macOS 14 可用旧版 1.2.0', 'macOS 15 的 2.2 和 macOS 27 的 3.0 仍是预发行'],
-      ['en', 'en', 'macOS 14 can use the legacy 1.2.0 release', 'Thaw 2.2 for macOS 15 and 3.0 for macOS 27 remain prereleases'],
+      ['zh-CN', 'zh', 'macOS 14 可用旧版 1.2.0', 'macOS 15 的 2.2 仍为预发行；macOS 26 用稳定版 2.1.0；macOS 27 用稳定版 3.0.2'],
+      ['en', 'en', 'macOS 14 can use the legacy 1.2.0 release', 'Thaw 2.2 for macOS 15 remains a prerelease; macOS 26 uses stable 2.1.0; macOS 27 uses stable 3.0.2'],
     ]) {
       await page.locator(`[data-lang="${lang}"]`).click();
       const limits = page.locator(`.price-panel > .mt-5 p .t-${cls}`);
       await expect(limits).toBeVisible();
       await expect(limits).toContainText(legacy);
       await expect(limits).toContainText(prerelease);
+      await expect(limits).toContainText('System & App Protection Override');
+      await expect(limits).toContainText(lang === 'zh-CN' ? '屏幕录制可选' : 'Screen Recording is optional');
       const sources = page.locator('.sources-details');
       if (await sources.getAttribute('open') === null) await sources.locator('summary').click();
       await expect(sources.locator('a[href="https://github.com/thaw-app/Thaw/releases/tag/1.2.0"]')).toBeVisible();
+      await expect(sources.locator('a[href="https://www.getthaw.app/changelog/3.0.2"]')).toBeVisible();
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
@@ -88,7 +91,8 @@ test('Mac task filters and free-only options work in both views without changing
     await free.click();
     await expect(visible).toHaveCount(4);
     await choose('monitor');
-    await expect(visible).toHaveCount(3);
+    await expect(visible).toHaveCount(4);
+    await expect(page.locator(scope+' [data-product-id="thaw"]:visible')).toHaveCount(1);
     await expect(page.locator(scope+' [data-product-id="onlyswitch"]:visible')).toHaveCount(1);
     await choose('');
     await expect(visible).toHaveCount(7);
