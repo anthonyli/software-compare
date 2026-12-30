@@ -80,17 +80,17 @@ function paceFixture({latency=270,early=false,respond=()=>new Response(null,{sta
    }
  };
 }
-function assertIntervals(starts,min=400) {
+function assertIntervals(starts,min=300) {
  for(let i=1;i<starts.length;i++) assert.ok(starts[i]-starts[i-1]>=min,`dispatch interval at ${i}`);
 }
 test('full cached pass remains serial, conditional, complete and evenly paced',async()=>{
- const repositories=Array.from({length:992},(_,i)=>`org/repo-${i}`);
+ const repositories=Array.from({length:1109},(_,i)=>`org/repo-${i}`);
  const fixture=paceFixture();
  const cached=previous.repositories['a/b'];
  const old={last_success_at:previous.last_success_at,repositories:Object.fromEntries(repositories.map(k=>[k,cached]))};
  const result=await syncRepositories({repositories,previous:old,now,...fixture.args});
- assert.deepEqual(result.summary,{total:992,succeeded:992,pending:0});
- assert.equal(fixture.calls.length,1984);
+ assert.deepEqual(result.summary,{total:1109,succeeded:1109,pending:0});
+ assert.equal(fixture.calls.length,2218);
  assertIntervals(fixture.starts);
  const expected= repositories.flatMap(k=>[
    {url:`https://api.github.com/repos/${k}`,conditional:'r1'},
@@ -103,7 +103,7 @@ test('full cached pass remains serial, conditional, complete and evenly paced',a
    assert.equal(result.snapshot.repositories[k].synced_at,now);
  }
  assert.equal(result.snapshot.last_success_at,now);
- assert.equal(fixture.time(),(1984-1)*400+270);
+ assert.equal(fixture.time(),(2218-1)*300+270);
 });
 test('slow responses count toward dispatch interval without post-response sleeps',async()=>{
  const fixture=paceFixture({latency:550});
@@ -141,4 +141,29 @@ for(const responseStatus of [401,403,429]) test(`paced ${responseStatus} stops w
  assert.deepEqual(result.snapshot.repositories['a/b'].repository,previous.repositories['a/b'].repository);
  assert.equal(result.snapshot.repositories['a/b'].synced_at,previous.repositories['a/b'].synced_at);
  assert.match(result.snapshot.repositories['c/d'].error,/Deferred/);
+});
+
+test('pace reduction preserves complete snapshot and request sequence across mixed outcomes',async()=>{
+ const repositories=Array.from({length:1109},(_,i)=>`org/repo-${i}`);
+ const cached=previous.repositories['a/b'];
+ const old={last_success_at:previous.last_success_at,repositories:Object.fromEntries(repositories.map(k=>[k,cached]))};
+ async function simulate(delayMs){
+  const f=paceFixture({latency:270,respond:(url,n)=>{
+   if(n===20)throw Error('mock network error');
+   if(n===38)return new Response(null,{status:503});
+   if(n===64)return new Response(null,{status:404});
+   if(n===80)return Response.json(release,{headers:{etag:'v2'}});
+   if(n===140)return new Response(null,{status:429});
+   return new Response(null,{status:304});
+  }});
+  const result=await syncRepositories({repositories,previous:old,now,delayMs,...f.args});
+  assertIntervals(f.starts,delayMs);
+  return {result,calls:f.calls,time:f.time()};
+ }
+ const before=await simulate(400),after=await simulate(300);
+ assert.deepEqual(after.result,before.result);
+ assert.deepEqual(after.calls,before.calls);
+ assert.equal(after.calls.length,140);
+ assert.equal(after.result.summary.pending,1041);
+ assert(after.time<before.time);
 });

@@ -37,9 +37,11 @@ function normalizeRelease(data) {
   return {tag:data.tag_name, published_at:data.published_at};
 }
 
-export async function syncRepositories({repositories, previous, token, fetchImpl=fetch, now=new Date().toISOString(), delayMs=400, sleep=ms=>new Promise(r=>setTimeout(r,ms)), monotonic=()=>performance.now()}) {
+export async function syncRepositories({repositories, previous, token, fetchImpl=fetch, now=new Date().toISOString(), delayMs=300, sleep=ms=>new Promise(r=>setTimeout(r,ms)), monotonic=()=>performance.now()}) {
   const next = {schema_version:1, last_attempt_at:now, last_success_at:previous.last_success_at || null, repositories:{}};
   let succeeded=0, blocked=false, lastRequestStart=null;
+  // At 300 ms, serial GET starts are capped at 200/minute. Keep conditional
+  // requests, retry/backoff and immediate rate-limit termination unchanged.
   // One request in flight at a time. Pace dispatches rather than adding
   // an unconditional delay after already-spent network and parse time.
   async function paceNextRequest() {
