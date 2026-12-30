@@ -49,7 +49,7 @@ export const categoryGroups: { id: string; name: string; slugs: string[] }[] = [
   {
     id: "dev",
     name: "开发工具",
-    slugs: ["code-editors", "code-formatters-linters", "content-management-systems", "documentation-site-generators", "static-site-generators", "git-clients", "git-code-hosting", "git-hook-managers", "remote-desktop", "ssh-clients", "database-clients", "api-clients", "agent-browser-tools", "agent-execution-sandboxes", "managed-code-sandboxes", "agent-code-intelligence", "multi-repo-code-search", "mcp-testing-tools", "ai-code-review", "api-mocking-tools", "api-spec-quality", "api-sdk-generators", "performance-test-tools", "web-e2e-testing", "web-accessibility-testing", "javascript-unit-testing", "python-unit-testing", "mobile-development-ides", "mobile-frameworks", "game-engines", "game-level-editors", "localization-management", "mobile-app-ui-testing", "cli-task-runners", "desktop-package-managers", "runtime-version-managers", "python-package-managers", "javascript-package-managers", "native-build-tools", "cli-frameworks", "tui-frameworks", "terminal-emulators", "shell-interpreters", "shell-prompt-tools", "terminal-multiplexers", "terminal-recording-tools", "shell-history-tools", "cli-file-search", "cli-directory-jump", "cli-file-viewers", "cli-structured-data", "cli-diff-tools", "desktop-virtual-machines", "website-to-desktop", "local-container-environments", "container-management", "kubernetes-clients", "infrastructure-as-code", "host-configuration-management", "ci-cd-platforms", "release-management-tools", "github-actions-workflow-tools", "feature-flag-platforms", "kubernetes-gitops", "oci-image-builders", "oci-container-registries", "package-artifact-repositories", "dependency-update-automation", "software-vulnerability-scanners", "static-code-security-scanners", "application-secrets-management", "developer-secret-scanners", "sbom-tools", "diagrams-as-code", "workflow-automation", "vector-databases", "llm-serving-runtimes", "api-gateways", "api-documentation-tools", "headless-commerce", "mobile-screen-mirroring", "database-modeling-tools", "mobile-app-demo-recording", "binary-serialization", "rpc-frameworks", "compiler-cache-tools"],
+    slugs: ["code-editors", "code-formatters-linters", "content-management-systems", "documentation-site-generators", "static-site-generators", "git-clients", "git-code-hosting", "git-hook-managers", "remote-desktop", "ssh-clients", "database-clients", "api-clients", "agent-browser-tools", "agent-execution-sandboxes", "managed-code-sandboxes", "agent-code-intelligence", "multi-repo-code-search", "mcp-testing-tools", "ai-code-review", "api-mocking-tools", "api-spec-quality", "api-sdk-generators", "performance-test-tools", "web-e2e-testing", "web-accessibility-testing", "javascript-unit-testing", "python-unit-testing", "mobile-development-ides", "mobile-frameworks", "game-engines", "game-level-editors", "localization-management", "mobile-app-ui-testing", "cli-task-runners", "desktop-package-managers", "runtime-version-managers", "python-package-managers", "javascript-package-managers", "native-build-tools", "cli-frameworks", "tui-frameworks", "terminal-emulators", "shell-interpreters", "shell-prompt-tools", "terminal-multiplexers", "terminal-recording-tools", "shell-history-tools", "cli-file-search", "cli-directory-jump", "cli-file-viewers", "cli-structured-data", "cli-diff-tools", "desktop-virtual-machines", "website-to-desktop", "local-container-environments", "container-management", "kubernetes-clients", "infrastructure-as-code", "host-configuration-management", "ci-cd-platforms", "release-management-tools", "github-actions-workflow-tools", "feature-flag-platforms", "kubernetes-gitops", "oci-image-builders", "artifact-registries", "dependency-update-automation", "software-vulnerability-scanners", "static-code-security-scanners", "application-secrets-management", "developer-secret-scanners", "sbom-tools", "diagrams-as-code", "workflow-automation", "vector-databases", "llm-serving-runtimes", "api-gateways", "api-documentation-tools", "headless-commerce", "mobile-screen-mirroring", "database-modeling-tools", "mobile-app-demo-recording", "binary-serialization", "rpc-frameworks", "compiler-cache-tools"],
   },
 ];
 
@@ -199,7 +199,6 @@ export const categoryMonograms: Record<string, string> = {
   "service-discovery-config": "配",
   "website-change-monitoring": "变",
   "feature-flag-platforms": "灰",
-  "package-artifact-repositories": "包",
   "documentation-site-generators": "文",
   "git-code-hosting": "仓",
   "document-archive-management": "档",
@@ -211,7 +210,7 @@ export const categoryMonograms: Record<string, string> = {
   "static-code-security-scanners": "安",
   "developer-secret-scanners": "防",
   "oci-image-builders": "构",
-  "oci-container-registries": "仓",
+  "artifact-registries": "仓",
   "kubernetes-gitops": "G",
   "ci-cd-platforms": "CI",
   "kubernetes-clients": "K",
@@ -443,7 +442,6 @@ export const categoryTints: Record<string, string> = {
   "service-discovery-config": "#E8F0EB",
   "website-change-monitoring": "#E5EFE9",
   "feature-flag-platforms": "#EAE8F2",
-  "package-artifact-repositories": "#E8ECE3",
   "documentation-site-generators": "#E9EEF4",
   "git-code-hosting": "#E7EDF6",
   "document-archive-management": "#EAF0E2",
@@ -455,7 +453,7 @@ export const categoryTints: Record<string, string> = {
   "static-code-security-scanners": "#E7EDF1",
   "developer-secret-scanners": "#EAF0EA",
   "oci-image-builders": "#E6EEF3",
-  "oci-container-registries": "#E7EDF6",
+  "artifact-registries": "#E7EDF6",
   "kubernetes-gitops": "#E8EFE8",
   "ci-cd-platforms": "#E8EEF2",
   "kubernetes-clients": "#EAE9F4",

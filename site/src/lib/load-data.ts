@@ -45,7 +45,7 @@ export type Product = {
   last_push_at: string | null;
   collected_at: string;
   verified_at: string | null;
-  category_variant?: "site" | "api-first";
+  category_variant?: "site" | "api-first" | "oci-registry" | "multi-format" | "npm-registry";
   category_slug: string;
   category_name: string;
   href: string;
@@ -174,7 +174,7 @@ function normalizeProduct(
     last_push_at: synced?.repository ? synced.repository.pushed_at : asStrOrNull(raw.last_push_at),
     collected_at: asStr(raw.collected_at, cat.collected_at),
     verified_at: pricingReviewDate(raw.verified_at),
-    category_variant: raw.category_variant === "site" || raw.category_variant === "api-first" ? raw.category_variant : undefined,
+    category_variant: raw.category_variant === "site" || raw.category_variant === "api-first" || raw.category_variant === "oci-registry" || raw.category_variant === "multi-format" || raw.category_variant === "npm-registry" ? raw.category_variant : undefined,
     category_slug: cat.slug,
     category_name: cat.name,
     href: `/p/${cat.slug}/${id}/`,

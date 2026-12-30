@@ -27,7 +27,7 @@ test('OCI builders distinguish daemon and security boundaries, version and image
 });
 test('OCI image builders are a searchable distinct bilingual category',async()=>{
  const cfg=fs.readFileSync(new URL('../src/config.ts',import.meta.url),'utf8');
- assert.match(cfg,/"kubernetes-gitops", "oci-image-builders", "oci-container-registries"/);
+ assert.match(cfg,/"kubernetes-gitops", "oci-image-builders", "artifact-registries"/);
  assert.match(en[c.notes],/original Google Kaniko repository was archived/);
  assert.match(fs.readFileSync(new URL('../src/pages/c/[slug].astro',import.meta.url),'utf8'),/data-oci-image-builders-notes/);
  const {prepareSearchIndex,searchCatalog}=await import('../src/lib/search.mjs');

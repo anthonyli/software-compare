@@ -27,6 +27,9 @@ export const GET: APIRoute = () => {
           c.slug === "content-management-systems" ? (p.category_variant === "site"
             ? "网站内容管理 网站 CMS Website CMS"
             : "Headless CMS 无头内容管理 API-first") : "",
+          c.slug === "artifact-registries" ? (p.category_variant === "oci-registry"
+            ? "自建 OCI 镜像与制品仓库 Container registry Docker OCI"
+            : "软件包与二进制制品仓库 Package artifact repository") : "",
         ])].filter(Boolean).join(" "),
         summary,
         summary_en: presentCatalog(summary) || names.en,

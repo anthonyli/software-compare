@@ -10,6 +10,17 @@ test('merged comparison bookmarks serve exact 301s and reachable destinations',a
   ['/p/website-cms/wordpress','/p/content-management-systems/wordpress/'],
   ['/c/headless-cms','/c/content-management-systems/'],
   ['/p/headless-cms/strapi','/p/content-management-systems/strapi/'],
+  ['/c/oci-container-registries','/c/artifact-registries/'],
+  ['/p/oci-container-registries/harbor','/p/artifact-registries/harbor/'],
+  ['/p/oci-container-registries/zot-registry','/p/artifact-registries/zot-registry/'],
+  ['/p/oci-container-registries/distribution-registry','/p/artifact-registries/distribution-registry/'],
+  ['/p/oci-container-registries/project-quay','/p/artifact-registries/project-quay/'],
+  ['/c/package-artifact-repositories','/c/artifact-registries/'],
+  ['/p/package-artifact-repositories/nexus-repository','/p/artifact-registries/nexus-repository/'],
+  ['/p/package-artifact-repositories/jfrog-artifactory','/p/artifact-registries/jfrog-artifactory/'],
+  ['/p/package-artifact-repositories/verdaccio','/p/artifact-registries/verdaccio/'],
+  ['/p/package-artifact-repositories/proget','/p/artifact-registries/proget/'],
+  ['/p/package-artifact-repositories/pulp','/p/artifact-registries/pulp/'],
  ] as const;
  for(const [oldPath,newPath] of pairs){
   for(const suffix of ['','/']){

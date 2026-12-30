@@ -264,7 +264,7 @@ test("Photoshop task links target a unique bilingual section in initial HTML, wi
 });
 
 
-test("merged project-management and CMS routes preserve old bookmarks and product identities", () => {
+test("merged comparison routes preserve old bookmarks and product identities", () => {
   const redirects = read("_redirects").split(/\r?\n/);
   const search = JSON.parse(read("search-index.json")).products;
   const votes = new Set(JSON.parse(read("vote-catalog.json")).ids);
@@ -273,6 +273,8 @@ test("merged project-management and CMS routes preserve old bookmarks and produc
     ["cloud-team-project-management", "team-project-management", ["jira-cloud","linear","trello","asana-work-management","clickup","monday-work-management"]],
     ["website-cms", "content-management-systems", ["wordpress","drupal","joomla","ghost","typo3","grav"]],
     ["headless-cms", "content-management-systems", ["strapi","directus","payload","sanity","contentful","storyblok"]],
+    ["oci-container-registries", "artifact-registries", ["harbor","zot-registry","distribution-registry","project-quay"]],
+    ["package-artifact-repositories", "artifact-registries", ["nexus-repository","jfrog-artifactory","verdaccio","proget","pulp"]],
   ];
   for (const [oldSlug,newSlug,ids] of migrations) {
     assert.ok(!sitemap.includes(origin + "/c/" + oldSlug + "/"));
