@@ -14,8 +14,8 @@ const verified = /^[a-z0-9-]+$/.test(id) && Object.hasOwn(sources, id);
 const verifiedSizes = { 24: 32, 28: 40, 44: 64 } as const;
 // CodeRabbit's clear-space grid requires one full mark-height on each side.
 const unframedThird = verified && id === "coderabbit";
-// Netbird artwork has the required full-height clear space in the image itself.
-const unframedPadded = verified && id === "netbird";
+// Netbird, Astro, Qdrant, Bifrost, Thunderbird and Evidence artwork carry required clear space in the asset.
+const unframedPadded = verified && ["netbird", "astro", "qdrant", "bifrost-gateway", "thunderbird", "evidence"].includes(id);
 // Keep the full ScyllaDB lockup readable, preserving the publisher’s original asset.
 const unframedLockup = verified && id === "scylladb";
 const clearSpaceSizes = { 24: 54, 28: 60, 44: 66 } as const;
