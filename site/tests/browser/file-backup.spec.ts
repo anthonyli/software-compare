@@ -11,6 +11,7 @@ test('file backup exposes its original cover and recovery boundaries', async ({ 
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     await page.locator(`[data-lang="${lang}"]`).click();
+    await page.locator('#topic-system-file').click();
     const cover = page.locator('.dir-cover img[src$="/file-backup.svg"]');
     await cover.scrollIntoViewIfNeeded();
     await expect.poll(() => cover.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);

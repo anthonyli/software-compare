@@ -280,6 +280,17 @@
     "nameEn": "Networking & security",
     "sections": [
       {
+        "id": "access",
+        "name": "代理、VPN 与私有组网",
+        "nameEn": "Proxy, VPN & private networking",
+        "slugs": [
+          "proxy-clients",
+          "vpn-clients",
+          "private-overlay-networks",
+          "public-service-tunnels"
+        ]
+      },
+      {
         "id": "browsing",
         "name": "浏览器与网络诊断",
         "nameEn": "Browsers & network diagnostics",
@@ -290,17 +301,6 @@
           "network-speed-testing",
           "public-dns-resolvers",
           "self-hosted-dns"
-        ]
-      },
-      {
-        "id": "access",
-        "name": "代理、VPN 与私有组网",
-        "nameEn": "Proxy, VPN & private networking",
-        "slugs": [
-          "proxy-clients",
-          "vpn-clients",
-          "private-overlay-networks",
-          "public-service-tunnels"
         ]
       },
       {
