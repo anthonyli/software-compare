@@ -19,3 +19,15 @@ test('time tracking data has bilingual notes and office grouping',()=>{
  assert.match(t('site/src/i18n/labels.ts'),/"time-tracking-tools": \{ zh: "时间追踪与工时统计", en: "Time tracking and timesheets" \}/);
  assert.match(t('site/public/categories/time-tracking-tools.svg'),/viewBox="0 0 480 260"/);
 });
+
+test('Clockify free and personal-device logging distinguish professional-use eligibility from household tracking',()=>{
+ assert.match(k.free_tier_limits,/2026-04-30，含免费服务及试用/);
+ assert.match(k.free_tier_limits,/不授权与商业或职业无关的个人或家庭使用/);
+ assert.match(k.free_tier_limits,/自由职业者或自雇个人.*不必有正式公司名/);
+ assert.match(k.features.personal_activity.note,/仍受职业\/商业用途条款约束/);
+ assert.match(k.prices[0].note,/职业\/商业使用条款/);
+ assert.match(en[k.free_tier_limits],/including free services and trials.*do not authorize personal or household use.*freelancers or self-employed individuals/);
+ for(const url of ['https://cake.com/terms','https://cake.com/help/getting-started/sign-up-at-cake-com/','https://clockify.me/help/administration/payment-process'])assert(k.sources.includes(url));
+ assert.equal(k.verified_at,'2026-12-25'); // Notes review does not change the prior pricing verification date.
+ assert.deepEqual(k.prices.slice(1).map(x=>x.price),['47.88','65.88','95.88','143.88']);
+});
