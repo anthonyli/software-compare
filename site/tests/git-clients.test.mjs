@@ -7,7 +7,7 @@ const category = read('categories/git-clients.json');
 
 test('Git client products preserve price, platform and workflow boundaries', () => {
   const [desktop, fork, cola] = category.products;
-  assert.deepEqual(category.products.map(product => product.id), ['github-desktop', 'fork-git-client', 'git-cola', 'sourcetree', 'gitbutler', 'gitkraken-desktop', 'smartgit', 'tortoisegit', 'lazygit', 'sublime-merge', 'gitui', 'tig']);
+  assert.deepEqual(category.products.map(product => product.id), ['github-desktop', 'fork-git-client', 'git-cola', 'sourcetree', 'gitbutler', 'gitkraken-desktop', 'smartgit', 'tortoisegit', 'lazygit', 'sublime-merge', 'gitui', 'tig', 'tower-git-client', 'gitup', 'git-extensions', 'gittyup']);
   assert.deepEqual(desktop.platforms, ['Windows', 'macOS']);
   assert.equal(desktop.license, 'MIT');
   assert.equal(desktop.features.interactive_rebase.value, 'partial');
@@ -135,4 +135,28 @@ test('GitUI and Tig retain terminal client, roadmap, external-workflow and licen
  assert.equal(b.features.merge_conflict_resolution.value,'partial');
  assert.match(b.features.merge_conflict_resolution.note,/外部 git-mergetool/);
  assert.match(b.free_tier_limits,/2.6.1.*2.6.0/);
+});
+
+test('Tower and three open-source Git clients retain stable release and capability boundaries', () => {
+  const byId = Object.fromEntries(category.products.map(p => [p.id, p]));
+  const tower = byId['tower-git-client'];
+  assert.equal(tower.open_source, false);
+  assert.match(tower.free_tier_limits, /30 天 Pro 试用.*Mac 18\.6.*Windows 16\.0 尚未提供.*均需付费/);
+  assert.deepEqual(tower.prices.slice(1).map(p => [p.price,p.period]), [['69','year'],['129','year'],['149','year']]);
+  assert.match(tower.features.pull_request_workflow.note, /自建服务需 Pro.*Azure DevOps 评论只读/);
+  assert.equal(byId.gitup.license, 'GPL-3.0');
+  assert.equal(byId.gitup.features.merge_conflict_resolution.value, 'partial');
+  assert.equal(byId.gitup.features.pull_request_workflow.value, 'unknown');
+  assert.deepEqual(byId['git-extensions'].platforms, ['Windows']);
+  assert.equal(byId['git-extensions'].features.pull_request_workflow.value, 'partial');
+  assert.match(byId['git-extensions'].free_tier_limits, /x64 和 ARM64.*旧版 Mono/);
+  assert.deepEqual(byId.gittyup.platforms, ['Linux']);
+  assert.match(byId.gittyup.free_tier_limits, /稳定 v2\.0\.0.*Linux AppImage 和 Flatpak.*开发版不计/);
+  assert.equal(byId.gittyup.features.interactive_rebase.value, 'unknown');
+  assert.equal(byId.gittyup.features.pull_request_workflow.value, 'unknown');
+  const logoSources = read('site/src/lib/product-logo-sources.json');
+  assert.equal(logoSources['tower-git-client'], 'https://downloads.git-tower.com/press/tower-dock-icon.zip');
+  const notice = fs.readFileSync(new URL('../../site/public/licenses/product-logos/tower-git-client.txt', import.meta.url),'utf8');
+  assert.match(notice, /tower-dock-icon-light\.png/);
+  for (const id of ['gitup','git-extensions','gittyup']) assert.ok(!Object.hasOwn(logoSources,id));
 });
