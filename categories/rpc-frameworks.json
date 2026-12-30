@@ -1,0 +1,544 @@
+{
+  "category_slug": "rpc-frameworks",
+  "category_name_zh": "RPC 与微服务通信框架",
+  "collected_at": "2026-12-30",
+  "collected_at_timezone": "Asia/Shanghai",
+  "notes": "比较 RPC 框架和微服务通信，而非序列化格式或外部注册中心。各框架的语言绑定、传输模式、浏览器和跨协议兼容范围不同；服务端订阅、WebSocket 与原生双向流并不自动等价。超时、重试、幂等性、认证、授权及资源限额均需结合部署。版本和 Stars 按所列仓库统计，禁止以厂商不同负载的性能数字作横评。",
+  "features": [
+    {
+      "key": "idl",
+      "label": "接口契约与 IDL"
+    },
+    {
+      "key": "codegen",
+      "label": "生成客户端与服务端"
+    },
+    {
+      "key": "cross_language",
+      "label": "跨语言互操作"
+    },
+    {
+      "key": "web_client",
+      "label": "浏览器客户端"
+    },
+    {
+      "key": "server_stream",
+      "label": "服务端流式响应"
+    },
+    {
+      "key": "bidi_stream",
+      "label": "双向流式 RPC"
+    },
+    {
+      "key": "governance",
+      "label": "服务发现与负载均衡"
+    },
+    {
+      "key": "deadline_retry",
+      "label": "超时与重试控制"
+    },
+    {
+      "key": "auth",
+      "label": "鉴权扩展"
+    }
+  ],
+  "products": [
+    {
+      "id": "grpc",
+      "name": "gRPC",
+      "official_url": "https://grpc.io/",
+      "github_url": "https://github.com/grpc/grpc",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "面向多语言分布式服务的 RPC 框架，HTTP/2 原生流式调用和 Protobuf 接口契约。",
+      "price_summary": "开源框架免费，无订阅或绑卡要求；部署成本独立。",
+      "free_tier_limits": "版本和 Stars 指 grpc/grpc 核心仓库，不等同 Go、Java 等独立发行。默认不设置 deadline；配置重试策略才有业务重试，透明重试不意味着重复请求安全。浏览器使用 gRPC-Web，通常需翻译代理，支持 unary 和服务端流的条件依客户端模式，不具备原生 gRPC 双向流。TLS、凭据、授权和限额需按实现配置。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源框架免费，计算、外部注册和托管服务另计。"
+        }
+      ],
+      "github_stars": 45554,
+      "latest_release": "v1.86.1",
+      "latest_release_date": "2026-12-15 02:15",
+      "latest_release_date_note": "GitHub 发布 2026-12-14T18:15:21Z。",
+      "maintenance_status": "活跃",
+      "features": {
+        "idl": {
+          "value": "yes",
+          "note": ".proto 定义服务与请求/响应。"
+        },
+        "codegen": {
+          "value": "yes",
+          "note": "protoc 与语言插件。"
+        },
+        "cross_language": {
+          "value": "yes",
+          "note": "多语言客户端和服务端，互操作仍需协议匹配。"
+        },
+        "web_client": {
+          "value": "partial",
+          "note": "gRPC-Web 通常需要代理，非浏览器直接原生 gRPC。"
+        },
+        "server_stream": {
+          "value": "yes",
+          "note": "原生 server-streaming。"
+        },
+        "bidi_stream": {
+          "value": "yes",
+          "note": "原生 HTTP/2 双向流，浏览器另有限制。"
+        },
+        "governance": {
+          "value": "yes",
+          "note": "DNS、resolver、客户端负载均衡策略；外部注册另配。"
+        },
+        "deadline_retry": {
+          "value": "yes",
+          "note": "deadline 和 service config retry；默认无 deadline/重试策略。"
+        },
+        "auth": {
+          "value": "yes",
+          "note": "TLS 与 call/channel credentials；业务授权由应用做。"
+        }
+      },
+      "sources": [
+        "https://github.com/grpc/grpc",
+        "https://github.com/grpc/grpc/releases/tag/v1.86.1",
+        "https://github.com/grpc/grpc/blob/v1.86.1/LICENSE",
+        "https://grpc.io/docs/what-is-grpc/introduction/",
+        "https://grpc.io/docs/what-is-grpc/core-concepts/",
+        "https://grpc.io/docs/platforms/web/basics/",
+        "https://github.com/grpc/grpc-web",
+        "https://grpc.io/docs/guides/deadlines/",
+        "https://grpc.io/docs/guides/retry/",
+        "https://grpc.io/docs/guides/service-config/",
+        "https://grpc.io/docs/guides/auth/"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "connect-rpc",
+      "name": "Connect (connect-go)",
+      "official_url": "https://connectrpc.com/",
+      "github_url": "https://github.com/connectrpc/connect-go",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "基于 Protobuf 的 HTTP RPC 库系列，兼容 gRPC 与 gRPC-Web；本行版本口径为 Go 实现。",
+      "price_summary": "开源框架免费，无订阅或绑卡要求；部署成本独立。",
+      "free_tier_limits": "Connect-Go 服务器可处理 Connect、gRPC、gRPC-Web，常规 unary 可用 JSON 或二进制，浏览器单独使用 Connect-ES。Go 支持三种流式模式；v2.2.0 新增可选 WebSocket transport；须双方支持、服务端显式开启并限制 origin/header。gRPC-Web 本身仍限制为 unary 与服务端流。Go v2 改变服务注册和拦截器接口；跨主版本升级需迁移。默认消息大小不设上限，应按部署设置，超时、HTTP/2、CORS 与鉴权需要配置。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源框架免费，计算、外部注册和托管服务另计。"
+        }
+      ],
+      "github_stars": 4193,
+      "latest_release": "v2.2.0",
+      "latest_release_date": "2026-12-10 02:18",
+      "latest_release_date_note": "GitHub 发布 2026-12-09T18:18:09Z。",
+      "maintenance_status": "活跃",
+      "features": {
+        "idl": {
+          "value": "yes",
+          "note": "Protobuf service schema。"
+        },
+        "codegen": {
+          "value": "yes",
+          "note": "protoc-gen-connect-go 等各语言生成器。"
+        },
+        "cross_language": {
+          "value": "yes",
+          "note": "Go 处理 Connect、gRPC、gRPC-Web；各 SDK 能力不同。"
+        },
+        "web_client": {
+          "value": "yes",
+          "note": "Connect-ES；服务端可直接处理 gRPC-Web。"
+        },
+        "server_stream": {
+          "value": "yes",
+          "note": "Connect-Go 支持 server streaming。"
+        },
+        "bidi_stream": {
+          "value": "yes",
+          "note": "Go 支持；浏览器按 WebSocket 实现及版本核对。"
+        },
+        "governance": {
+          "value": "partial",
+          "note": "依托 HTTP transport、基础设施，非内置注册中心。"
+        },
+        "deadline_retry": {
+          "value": "partial",
+          "note": "Context timeout 与拦截器扩展；需自行设置重试。"
+        },
+        "auth": {
+          "value": "yes",
+          "note": "net/http middleware、authn-go 与拦截器；WebSocket 逐 RPC 鉴权在拦截器或 handler。"
+        }
+      },
+      "sources": [
+        "https://github.com/connectrpc/connect-go",
+        "https://github.com/connectrpc/connect-go/releases/tag/v2.2.0",
+        "https://github.com/connectrpc/connect-go/blob/v2.2.0/LICENSE",
+        "https://connectrpc.com/docs/",
+        "https://connectrpc.com/docs/go/getting-started/",
+        "https://connectrpc.com/docs/go/streaming/",
+        "https://connectrpc.com/docs/go/deployment/",
+        "https://connectrpc.com/docs/go/interceptors/",
+        "https://connectrpc.com/docs/go/migrating-to-v2/",
+        "https://connectrpc.com/docs/web/choosing-a-protocol/",
+        "https://connectrpc.com/docs/protocol/"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "apache-dubbo",
+      "name": "Apache Dubbo",
+      "official_url": "https://dubbo.apache.org/",
+      "github_url": "https://github.com/apache/dubbo",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "包含 RPC 通信及微服务治理，支持 Triple、Dubbo2 等协议；本行以 Java 主仓库为准。",
+      "price_summary": "开源框架免费，无订阅或绑卡要求；部署成本独立。",
+      "free_tier_limits": "Triple 兼容 gRPC，基于 Protobuf 的 HTTP/2 服务提供四种 RPC 模式；HTTP/1 仅 unary。Java interface 与 IDL 两条路径均可定义服务，不能把 Java 接口序列化等同于跨语言 Protobuf 互操作。不同语言 SDK 的协议与治理支持不一。注册中心与业务权限、TLS 和超时重试策略需按环境配置；不宣称自动安全或无需外部组件。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源框架免费，计算、外部注册和托管服务另计。"
+        }
+      ],
+      "github_stars": 41566,
+      "latest_release": "3.3.8",
+      "latest_release_date": "2026-12-21 10:29",
+      "latest_release_date_note": "GitHub 发布 2026-12-21T02:29:15Z。",
+      "maintenance_status": "活跃",
+      "features": {
+        "idl": {
+          "value": "yes",
+          "note": "Triple Protobuf IDL 或 Java interface。"
+        },
+        "codegen": {
+          "value": "partial",
+          "note": "IDL 路径生成绑定，Java interface 路径不要求同样步骤。"
+        },
+        "cross_language": {
+          "value": "yes",
+          "note": "Triple Protobuf 兼容 gRPC；语言和协议需匹配。"
+        },
+        "web_client": {
+          "value": "yes",
+          "note": "Triple 浏览器兼容 HTTP API，HTTP/1 仅 unary。"
+        },
+        "server_stream": {
+          "value": "yes",
+          "note": "Triple HTTP/2 server streaming。"
+        },
+        "bidi_stream": {
+          "value": "yes",
+          "note": "Triple IDL HTTP/2 bidirectional streaming。"
+        },
+        "governance": {
+          "value": "yes",
+          "note": "注册发现、路由、负载均衡及治理机制。"
+        },
+        "deadline_retry": {
+          "value": "yes",
+          "note": "超时和容错策略按服务配置。"
+        },
+        "auth": {
+          "value": "partial",
+          "note": "框架扩展与网关/应用权限配置；非自动业务授权。"
+        }
+      },
+      "sources": [
+        "https://github.com/apache/dubbo",
+        "https://github.com/apache/dubbo/releases/tag/3.3.8",
+        "https://github.com/apache/dubbo/blob/3.3.8/LICENSE",
+        "https://dubbo.apache.org/en/overview/what/core-features/protocols/",
+        "https://dubbo.apache.org/en/overview/reference/protocols/triple-spec/",
+        "https://dubbo.apache.org/en/overview/what/architecture/",
+        "https://dubbo.apache.org/en/overview/reference/protocols/triple/"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "trpc",
+      "name": "tRPC",
+      "official_url": "https://trpc.io/",
+      "github_url": "https://github.com/trpc/trpc",
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "MIT",
+      "pricing_model": "完全免费",
+      "summary": "面向全栈 TypeScript 的端到端类型推断 RPC，直接复用服务端类型，不要求独立代码生成。",
+      "price_summary": "开源框架免费，无订阅或绑卡要求；部署成本独立。",
+      "free_tier_limits": "采用 query、mutation、subscription；可用 HTTP 批处理、SSE 或 WebSocket 订阅，但不是 gRPC 全双工方法。TypeScript 类型只在编译期生效，需运行时输入验证和独立业务鉴权，批处理不意味着数据库请求合并。运行于 Node 或支持的宿主适配器；非通用多语言 IDL，非专门服务注册/网格组件。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源框架免费，计算、外部注册和托管服务另计。"
+        }
+      ],
+      "github_stars": 41150,
+      "latest_release": "v11.37.2",
+      "latest_release_date": "2026-12-19 03:05",
+      "latest_release_date_note": "GitHub 发布 2026-12-18T19:05:16Z。",
+      "maintenance_status": "活跃",
+      "features": {
+        "idl": {
+          "value": "partial",
+          "note": "TypeScript 类型契约；无需独立 IDL。"
+        },
+        "codegen": {
+          "value": "no",
+          "note": "以类型推断为主，不要求 codegen。"
+        },
+        "cross_language": {
+          "value": "partial",
+          "note": "HTTP 协议可访问，但类型推断面向 TS，不是通用多语言 stub。"
+        },
+        "web_client": {
+          "value": "yes",
+          "note": "JS/TS 浏览器客户端与前端集成。"
+        },
+        "server_stream": {
+          "value": "yes",
+          "note": "SSE/WebSocket subscription 与 batch stream。"
+        },
+        "bidi_stream": {
+          "value": "no",
+          "note": "订阅不是同一方法的双向消息流。"
+        },
+        "governance": {
+          "value": "no",
+          "note": "不提供专门微服务注册/负载均衡控制面。"
+        },
+        "deadline_retry": {
+          "value": "partial",
+          "note": "AbortSignal、客户端链接和宿主控制；非统一服务治理。"
+        },
+        "auth": {
+          "value": "yes",
+          "note": "Context、middleware 配置身份及权限。"
+        }
+      },
+      "sources": [
+        "https://github.com/trpc/trpc",
+        "https://github.com/trpc/trpc/releases/tag/v11.37.2",
+        "https://github.com/trpc/trpc/blob/v11.37.2/LICENSE",
+        "https://trpc.io/docs",
+        "https://trpc.io/docs/server/subscriptions",
+        "https://trpc.io/docs/client/links",
+        "https://trpc.io/docs/server/validators",
+        "https://trpc.io/docs/server/authorization",
+        "https://trpc.io/docs/server/adapters"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "kitex",
+      "name": "CloudWeGo Kitex",
+      "official_url": "https://www.cloudwego.io/docs/kitex/",
+      "github_url": "https://github.com/cloudwego/kitex",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "Go RPC 框架，Thrift 与 Protobuf 服务生成、流式通信及微服务治理。",
+      "price_summary": "开源框架免费，无订阅或绑卡要求；部署成本独立。",
+      "free_tier_limits": "Kitex-Protobuf 默认传输不等同标准 gRPC；使用 gRPC 协议或流式方法时需按文档选 transport。Thrift over gRPC 使用 Thrift payload，不能据此承诺标准 Protobuf gRPC 客户端互通；TTHeader/TTHeaderStreaming 需匹配双方。代码生成工具支持 Windows 需 0.5.2+；网络库和协议能力按平台与版本。普通浏览器 HTTP 需要网关或独立 HTTP 服务。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源框架免费，计算、外部注册和托管服务另计。"
+        }
+      ],
+      "github_stars": 8093,
+      "latest_release": "v0.16.4",
+      "latest_release_date": "2026-10-10 14:15",
+      "latest_release_date_note": "GitHub 发布 2026-10-10T06:15:24Z。",
+      "maintenance_status": "活跃",
+      "features": {
+        "idl": {
+          "value": "yes",
+          "note": "Thrift 与 proto3 IDL。"
+        },
+        "codegen": {
+          "value": "yes",
+          "note": "kitex 生成 Go stub 和服务骨架。"
+        },
+        "cross_language": {
+          "value": "partial",
+          "note": "Go 框架；标准 gRPC/Thrift 按 transport 与 payload 互操作。"
+        },
+        "web_client": {
+          "value": "partial",
+          "note": "需网关泛化映射或独立 HTTP 框架。"
+        },
+        "server_stream": {
+          "value": "yes",
+          "note": "支持 gRPC/Thrift streaming 等路径。"
+        },
+        "bidi_stream": {
+          "value": "yes",
+          "note": "按 gRPC/Thrift StreamX 与 transport 支持配置。"
+        },
+        "governance": {
+          "value": "yes",
+          "note": "服务注册、发现、负载均衡、限流、熔断扩展。"
+        },
+        "deadline_retry": {
+          "value": "yes",
+          "note": "超时、deadline、retry 配置及传递条件。"
+        },
+        "auth": {
+          "value": "partial",
+          "note": "Middleware 支持扩展，具体鉴权机制由服务实现。"
+        }
+      },
+      "sources": [
+        "https://github.com/cloudwego/kitex",
+        "https://github.com/cloudwego/kitex/releases/tag/v0.16.4",
+        "https://github.com/cloudwego/kitex/blob/v0.16.4/LICENSE",
+        "https://www.cloudwego.io/docs/kitex/overview/",
+        "https://www.cloudwego.io/docs/kitex/tutorials/basic-feature/message_type/",
+        "https://www.cloudwego.io/docs/kitex/tutorials/basic-feature/protocol/transport_protocol/",
+        "https://www.cloudwego.io/docs/kitex/tutorials/basic-feature/protocol/streaming/grpc/thrift_streaming/",
+        "https://www.cloudwego.io/docs/kitex/tutorials/basic-feature/streamx/streamx_basic_programming/",
+        "https://www.cloudwego.io/docs/kitex/tutorials/service-governance/timeout/",
+        "https://www.cloudwego.io/docs/kitex/tutorials/framework-exten/middleware/",
+        "https://www.cloudwego.io/docs/kitex/faq/"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "apache-brpc",
+      "name": "Apache bRPC",
+      "official_url": "https://brpc.apache.org/",
+      "github_url": "https://github.com/apache/brpc",
+      "platforms": [
+        "macOS",
+        "Linux"
+      ],
+      "open_source": true,
+      "license": "Apache-2.0",
+      "pricing_model": "完全免费",
+      "summary": "C++ 多协议 RPC 框架，适合搜索、存储和高并发服务等场景，包含服务调用和调试能力。",
+      "price_summary": "开源框架免费，无订阅或绑卡要求；部署成本独立。",
+      "free_tier_limits": "支持 HTTP/HTTPS、h2/gRPC 与 baidu_std 等协议；本体是 C++ runtime，其他语言能发 HTTP 并不代表提供同等 SDK。Streaming RPC 文档使用 baidu_std 创建 Stream，不能把该能力等同标准 gRPC 双向流。官方构建说明核实 Linux/macOS，Windows 未核实。设置超时与重试时需考虑副作用、认证、网络边界及资源限制，不以官网性能例子作为实测。",
+      "prices": [
+        {
+          "plan": "OSS",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "开源框架免费，计算、外部注册和托管服务另计。"
+        }
+      ],
+      "github_stars": 17664,
+      "latest_release": "1.18.0",
+      "latest_release_date": "2026-09-17 23:53",
+      "latest_release_date_note": "GitHub 发布 2026-09-17T15:53:36Z。",
+      "maintenance_status": "活跃",
+      "features": {
+        "idl": {
+          "value": "yes",
+          "note": "Protobuf service 定义及其他协议适配。"
+        },
+        "codegen": {
+          "value": "yes",
+          "note": "Protobuf C++ 编译器生成 service/message。"
+        },
+        "cross_language": {
+          "value": "partial",
+          "note": "h2/gRPC、HTTP/JSON 可互通；核心实现 C++。"
+        },
+        "web_client": {
+          "value": "partial",
+          "note": "HTTP/JSON 接口可被浏览器请求，未核实专用浏览器 RPC SDK。"
+        },
+        "server_stream": {
+          "value": "yes",
+          "note": "Streaming RPC 或 HTTP 流；不同协议不同。"
+        },
+        "bidi_stream": {
+          "value": "partial",
+          "note": "baidu_std Stream 双向读写；不等同标准 gRPC 双向 streaming。"
+        },
+        "governance": {
+          "value": "yes",
+          "note": "命名服务 DNS/ZK/etcd 及负载均衡插件。"
+        },
+        "deadline_retry": {
+          "value": "yes",
+          "note": "Channel 超时、重试及错误状态。"
+        },
+        "auth": {
+          "value": "partial",
+          "note": "HTTPS 及应用/协议扩展；业务授权独立。"
+        }
+      },
+      "sources": [
+        "https://github.com/apache/brpc",
+        "https://github.com/apache/brpc/releases/tag/1.18.0",
+        "https://github.com/apache/brpc/blob/1.18.0/LICENSE",
+        "https://brpc.apache.org/",
+        "https://brpc.apache.org/docs/overview/",
+        "https://brpc.apache.org/docs/getting_started/",
+        "https://brpc.apache.org/docs/client/streaming-rpc/",
+        "https://brpc.apache.org/docs/downloadbrpc/"
+      ],
+      "collected_at": "2026-12-30",
+      "verified_at": "2026-12-30"
+    }
+  ]
+}
