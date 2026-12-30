@@ -13,7 +13,7 @@ for (const [category, ids] of [
   ['audio-recorders', ['obs-studio']],
   ['cad', ['qcad-ce']],
   ['ai-image-workflows', ['invokeai']],
-  ['antivirus-security', ['lulu']],
+  ['application-firewalls', ['lulu']],
   ['cli-frameworks', ['cobra']],
   ['converters', ['imagemagick']],
 ] as const) {

@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
 for (const [category, ids] of [
   ['photo-management', ['ansel', 'art', 'darktable', 'digikam', 'rawtherapee', 'immich']],
   ['outdoor-navigation', ['comaps', 'qmapshack']],
-  ['antivirus-security', ['opensnitch']],
+  ['application-firewalls', ['opensnitch']],
   ['ai-coding', ['aider', 'cline', 'opencode']],
 ] as const) {
   test(`official ${category} icons load on desktop, mobile and details`, async ({ page }) => {

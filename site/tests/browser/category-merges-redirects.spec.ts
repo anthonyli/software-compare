@@ -21,6 +21,10 @@ test('merged comparison bookmarks serve exact 301s and reachable destinations',a
   ['/p/package-artifact-repositories/verdaccio','/p/artifact-registries/verdaccio/'],
   ['/p/package-artifact-repositories/proget','/p/artifact-registries/proget/'],
   ['/p/package-artifact-repositories/pulp','/p/artifact-registries/pulp/'],
+  ['/p/antivirus-security/lulu','/p/application-firewalls/lulu/'],
+  ['/p/antivirus-security/opensnitch','/p/application-firewalls/opensnitch/'],
+  ['/p/antivirus-security/portmaster','/p/application-firewalls/portmaster/'],
+  ['/p/remote-desktop/scrcpy','/p/mobile-screen-mirroring/scrcpy/'],
  ] as const;
  for(const [oldPath,newPath] of pairs){
   for(const suffix of ['','/']){

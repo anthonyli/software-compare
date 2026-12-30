@@ -168,7 +168,6 @@ test("internal search results are excluded from indexing", () => {
 test("product pages link to other uses of the same software with distinct bilingual descriptions", () => {
   const pairs = [
     ["sumatra-pdf", "pdf-tools", "ebook-readers"],
-    ...["lulu", "opensnitch", "portmaster"].map(id => [id, "antivirus-security", "application-firewalls"]),
   ];
   for (const [id, left, right] of pairs) {
     const descriptions = [left, right].map((category, index) => {
@@ -314,4 +313,26 @@ test("topic navigation keeps every comparison card and direct topic hash in init
     for(const slug of section.slugs)assert.ok(cards.some(x=>x.href==="/c/"+slug+"/" && x["data-topic"]===section.id));
   }
   assert.match(home,/id="group-files"/);assert.match(home,/id="group-security"/);
+});
+
+test("specialist category consolidation keeps only canonical product URLs, votes and discovery", () => {
+  const redirects=readFileSync(new URL("_redirects",dist),"utf8");
+  const search=JSON.parse(read("search-index.json")).products;
+  const votes=new Set(JSON.parse(readFileSync(new URL("vote-catalog.json",dist),"utf8")).ids);
+  const moves=[["antivirus-security","application-firewalls",["lulu","opensnitch","portmaster"]],["remote-desktop","mobile-screen-mirroring",["scrcpy"]]];
+  for(const [oldSlug,newSlug,ids] of moves){
+    const oldCategory=html("/c/"+oldSlug+"/");
+    assert.ok(tags(oldCategory,"a").some(a=>a.href==="/c/"+newSlug+"/"));
+    assert.ok(sitemap.includes(origin+"/c/"+oldSlug+"/"));
+    for(const id of ids){
+      const from="/p/"+oldSlug+"/"+id,to="/p/"+newSlug+"/"+id+"/";
+      for(const suffix of ["","/"])assert.ok(redirects.includes(from+suffix+" "+to+" 301"));
+      assert.ok(!sitemap.includes(origin+from+"/"));
+      assert.ok(sitemap.includes(origin+to));
+      assert.equal(search.filter(p=>p.id===id).length,1);
+      assert.equal(search.find(p=>p.id===id).href,to);
+      assert.ok(votes.has(id));
+      assert.deepEqual(tags(html(to).split("</head>")[0],"link").filter(l=>l.rel==="canonical").map(l=>l.href),[origin+to]);
+    }
+  }
 });

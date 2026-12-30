@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read = path => JSON.parse(readFileSync(new URL(path,import.meta.url)));
-const c=read('../../categories/remote-desktop.json'), en=read('../src/i18n/content-en.json');
+const c=read('../../docs/research/taxonomy-1960/remote-desktop.json'), en=read('../src/i18n/content-en.json');
 const p=c.products.find(p=>p.id==='scrcpy');
 test('scrcpy is a complete bilingual Android-specific comparison row',()=>{
  assert.equal(c.products.filter(p=>p.id==='scrcpy').length,1);
