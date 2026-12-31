@@ -694,6 +694,93 @@
       "maintenance_status": "活跃",
       "collected_at": "2026-12-26",
       "verified_at": "2026-12-26"
+    },
+    {
+      "id": "beszel",
+      "name": "Beszel",
+      "official_url": "https://beszel.dev/",
+      "github_url": "https://github.com/henrygd/beszel",
+      "platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "FreeBSD",
+        "Docker",
+        "Self-hosted"
+      ],
+      "license": "MIT",
+      "open_source": true,
+      "pricing_model": "完全免费",
+      "summary": "自建开源轻量服务器监控；通过 Hub / Agent 管理多台主机，提供容器指标、历史图表和告警。",
+      "price_summary": "MIT 开源自建免费，可选赞助；未发现官方付费托管方案，自备主机、存储与运维。",
+      "free_tier_limits": "v0.22.0：Hub 基于 PocketBase，可用 Docker / Podman 或受支持的平台二进制；Agent 可通过 Linux、FreeBSD 等二进制、macOS Homebrew、Windows WinGet / Scoop 部署。容器模式需要对应 socket 与权限。30 天历史并非分钟级：1 分钟粒度仅保留 1 小时，最长 30 天为 480 分钟粒度；每用户告警历史超过 250 条后清理到 200 条。没有实测资源占用、告警时延或生产容量。",
+      "prices": [
+        {
+          "plan": "Self-hosted",
+          "price": "免费",
+          "currency": null,
+          "period": null,
+          "note": "软件免费；主机、存储和维护成本另计。"
+        }
+      ],
+      "features": {
+        "collect": {
+          "value": "yes",
+          "note": "Agent 采集主机资源、容器和网络探测指标，Hub 汇集并存储。"
+        },
+        "hosts": {
+          "value": "yes",
+          "note": "CPU、内存、磁盘、网络等主机指标；传感器和部分硬件指标受平台与权限限制。"
+        },
+        "snmp": {
+          "value": "unknown",
+          "note": "官方资料未确认通用 SNMP 设备采集；网络连通性探测不等于 SNMP。"
+        },
+        "containers": {
+          "value": "partial",
+          "note": "支持 Docker / Podman 容器指标；未核实 Kubernetes 集群服务发现。"
+        },
+        "discovery": {
+          "value": "partial",
+          "note": "可用通用 token 自动登记已部署的 Agent，不等于扫描发现任意目标。"
+        },
+        "query": {
+          "value": "partial",
+          "note": "提供 PocketBase API 与 v0.22 可选只读 MCP，不是 PromQL 或通用时序查询引擎。"
+        },
+        "dashboards": {
+          "value": "yes",
+          "note": "Hub 提供网页仪表板和历史图表。"
+        },
+        "alerts": {
+          "value": "yes",
+          "note": "阈值告警可由 Shoutrrr 投递到通用 Webhook、Bark、Telegram、企业微信等；具体接收端需配置。"
+        },
+        "retention": {
+          "value": "yes",
+          "note": "v0.22 按采样粒度自动清理：1 分钟 / 1 小时，10 分钟 / 12 小时，20 分钟 / 1 天，120 分钟 / 7 天，480 分钟 / 30 天（间隔 / 保留期）。"
+        },
+        "distributed": {
+          "value": "partial",
+          "note": "多个 Agent 可连接独立 Hub；未核实分片存储、高可用 Hub 集群或复制机制。"
+        }
+      },
+      "sources": [
+        "https://beszel.dev/guide/what-is-beszel",
+        "https://beszel.dev/guide/agent-installation",
+        "https://beszel.dev/guide/notifications/",
+        "https://github.com/henrygd/beszel/blob/v0.22.0/LICENSE",
+        "https://github.com/henrygd/beszel/releases/tag/v0.22.0",
+        "https://github.com/henrygd/beszel/blob/v0.22.0/internal/records/records_deletion.go",
+        "https://github.com/henrygd/beszel/blob/v0.22.0/.goreleaser.yml"
+      ],
+      "github_stars": null,
+      "latest_release": "v0.22.0",
+      "latest_release_date": "2026-12-30",
+      "latest_release_date_note": "GitHub 正式版本发布于北京时间 2026-12-30 01:03（UTC 2026-12-29 17:03）。",
+      "maintenance_status": "活跃",
+      "collected_at": "2026-12-31",
+      "verified_at": "2026-12-31"
     }
   ]
 }
