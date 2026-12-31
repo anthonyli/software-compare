@@ -3,23 +3,33 @@
 import CompareMark from "./CompareMark.astro";
 import sources from "../lib/product-logo-sources.json";
 import originalPng from "../lib/product-logo-original-png.json";
+import officialLinks from "../lib/product-logo-official-links.json";
 
 interface Props {
   id: string;
   size?: 24 | 28 | 44;
+  // An enclosing product link must not contain another link. Link-only artwork is omitted there.
+  embedded?: boolean;
 }
 
-const { id, size = 24 } = Astro.props;
-const verified = /^[a-z0-9-]+$/.test(id) && Object.hasOwn(sources, id);
+const { id, size = 24, embedded = false } = Astro.props;
+const official = Object.hasOwn(officialLinks, id) ? officialLinks[id as keyof typeof officialLinks] : undefined;
+const verified = /^[a-z0-9-]+$/.test(id) && Object.hasOwn(sources, id) && !(embedded && official);
+const linked = verified && official;
+const LogoTag = linked ? "a" : "span";
 const verifiedSizes = { 24: 32, 28: 40, 44: 64 } as const;
 // CodeRabbit's clear-space grid requires one full mark-height on each side.
 const unframedThird = verified && id === "coderabbit";
-// Netbird, Astro, Qdrant, Bifrost, Thunderbird and Evidence artwork carry required clear space in the asset.
-const unframedPadded = verified && ["netbird", "astro", "qdrant", "bifrost-gateway", "thunderbird", "evidence"].includes(id);
+// Netbird, Astro, Qdrant, Bifrost, Thunderbird, Evidence, MongoDB and Nextcloud artwork carry required clear space in the asset.
+const unframedPadded = verified && ["netbird", "astro", "qdrant", "bifrost-gateway", "thunderbird", "evidence", "mongodb", "nextcloud"].includes(id);
 // Keep the full ScyllaDB lockup readable, preserving the publisher’s original asset.
 const unframedLockup = verified && id === "scylladb";
 const clearSpaceSizes = { 24: 54, 28: 60, 44: 66 } as const;
-const displaySize = unframedThird || unframedPadded || unframedLockup ? clearSpaceSizes[size] : verified ? verifiedSizes[size] : size;
+// Nextcloud's standalone mark requires 50px actual width and half-mark-height clear space.
+const nextcloudSizes = { 24: 78, 28: 82, 44: 86 } as const;
+const nextcloudIcon = verified && id === "nextcloud";
+const registeredLeaf = verified && id === "mongodb";
+const displaySize = linked ? linked.wide ? clearSpaceSizes[size] : ({24:40,28:44,44:64} as const)[size] : nextcloudIcon ? nextcloudSizes[size] : unframedThird || unframedPadded || unframedLockup ? clearSpaceSizes[size] : verified ? verifiedSizes[size] : size;
 // Todoist press guidelines: no added frame, 16px minimum, half-mark clear space.
 const unframedHalf = verified && id === "todoist";
 // Memos specifies its compact mark for images at 32px or smaller.
@@ -28,16 +38,22 @@ const src = !verified ? null : memosRegular
   ? "/product-logo-variants/memos-regular.webp"
   : `/product-logos/${id}.${Object.hasOwn(originalPng, id) ? "png" : "webp"}`;
 ---
-<span
-  class:list={["product-logo", { "product-logo-unframed-half": unframedHalf, "product-logo-unframed-third": unframedThird, "product-logo-unframed-padded": unframedPadded, "product-logo-unframed-lockup": unframedLockup }]}
+<LogoTag
+  class:list={["product-logo", { "product-logo-unframed-half": unframedHalf, "product-logo-unframed-third": unframedThird, "product-logo-unframed-padded": unframedPadded, "product-logo-unframed-lockup": unframedLockup, "product-logo-registered": registeredLeaf, "product-logo-official": !!linked }]}
   data-product-logo={src ? "verified" : "placeholder"}
-  aria-hidden="true"
+  aria-hidden={linked ? undefined : "true"}
+  href={linked ? linked.href : undefined}
+  target={linked ? "_blank" : undefined}
+  rel={linked ? "noopener noreferrer" : undefined}
+  aria-label={linked ? `${linked.name} 官网 / official website` : undefined}
+  title={linked ? `${linked.name} 官网 / official website` : undefined}
   style={`--product-logo-size: ${displaySize}px`}
 >
   {src
     ? <img src={src} alt="" width={displaySize} height={displaySize} loading="eager" decoding="async" />
     : <CompareMark class="product-logo-mark" />}
-</span>
+  {registeredLeaf && <span class="product-logo-registration">®</span>}
+</LogoTag>
 
 <style>
   .product-logo {
@@ -52,6 +68,7 @@ const src = !verified ? null : memosRegular
     vertical-align: middle;
     overflow: hidden;
   }
+  .product-logo-official,
   .product-logo-unframed-half,
   .product-logo-unframed-third,
   .product-logo-unframed-padded,
@@ -60,6 +77,8 @@ const src = !verified ? null : memosRegular
     border-radius: 0;
     background: transparent;
   }
+  .product-logo-official:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .product-logo-official img { width: 100%; height: 100%; }
   .product-logo-unframed-half img {
     width: 50%;
     height: 50%;
@@ -72,6 +91,17 @@ const src = !verified ? null : memosRegular
   .product-logo-unframed-lockup img {
     width: 100%;
     height: 100%;
+  }
+  .product-logo-registered {
+    position: relative;
+  }
+  .product-logo-registration {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    font-size: 11px;
+    line-height: 1;
+    color: var(--color-muted);
   }
   .product-logo :global(.product-logo-mark) {
     display: block;
