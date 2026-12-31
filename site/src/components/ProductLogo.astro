@@ -13,7 +13,8 @@ interface Props {
 }
 
 const { id, size = 24, embedded = false } = Astro.props;
-const official = Object.hasOwn(officialLinks, id) ? officialLinks[id as keyof typeof officialLinks] : undefined;
+type OfficialLogo = { href: string; name: string; wide: boolean; treatment?: "jetbrains-icon" | "airflow-clearance" | "wide-identity" };
+const official = Object.hasOwn(officialLinks, id) ? officialLinks[id as keyof typeof officialLinks] as OfficialLogo : undefined;
 const verified = /^[a-z0-9-]+$/.test(id) && Object.hasOwn(sources, id) && !(embedded && official);
 const linked = verified && official;
 const LogoTag = linked ? "a" : "span";
@@ -29,7 +30,13 @@ const clearSpaceSizes = { 24: 54, 28: 60, 44: 66 } as const;
 const nextcloudSizes = { 24: 78, 28: 82, 44: 86 } as const;
 const nextcloudIcon = verified && id === "nextcloud";
 const registeredLeaf = verified && id === "mongodb";
-const displaySize = linked ? linked.wide ? clearSpaceSizes[size] : ({24:40,28:44,44:64} as const)[size] : nextcloudIcon ? nextcloudSizes[size] : unframedThird || unframedPadded || unframedLockup ? clearSpaceSizes[size] : verified ? verifiedSizes[size] : size;
+// Named treatments preserve original brand proportions and spacing.
+const jetbrainsIcon = linked && linked.treatment === "jetbrains-icon";
+const airflowIcon = linked && linked.treatment === "airflow-clearance";
+const wideIdentity = linked && linked.treatment === "wide-identity";
+const jetbrainsSizes = { 24: 54, 28: 60, 44: 60 } as const;
+const wideIdentitySizes = { 24: 72, 28: 76, 44: 80 } as const;
+const displaySize = linked ? jetbrainsIcon ? jetbrainsSizes[size] : airflowIcon ? clearSpaceSizes[size] : wideIdentity ? wideIdentitySizes[size] : linked.wide ? clearSpaceSizes[size] : ({24:40,28:44,44:64} as const)[size] : nextcloudIcon ? nextcloudSizes[size] : unframedThird || unframedPadded || unframedLockup ? clearSpaceSizes[size] : verified ? verifiedSizes[size] : size;
 // Todoist press guidelines: no added frame, 16px minimum, half-mark clear space.
 const unframedHalf = verified && id === "todoist";
 // Memos specifies its compact mark for images at 32px or smaller.
@@ -39,7 +46,7 @@ const src = !verified ? null : memosRegular
   : `/product-logos/${id}.${Object.hasOwn(originalPng, id) ? "png" : "webp"}`;
 ---
 <LogoTag
-  class:list={["product-logo", { "product-logo-unframed-half": unframedHalf, "product-logo-unframed-third": unframedThird, "product-logo-unframed-padded": unframedPadded, "product-logo-unframed-lockup": unframedLockup, "product-logo-registered": registeredLeaf, "product-logo-official": !!linked }]}
+  class:list={["product-logo", { "product-logo-unframed-half": unframedHalf, "product-logo-unframed-third": unframedThird, "product-logo-unframed-padded": unframedPadded, "product-logo-unframed-lockup": unframedLockup, "product-logo-registered": registeredLeaf, "product-logo-official": !!linked, "product-logo-jetbrains": !!jetbrainsIcon, "product-logo-airflow": !!airflowIcon }]}
   data-product-logo={src ? "verified" : "placeholder"}
   aria-hidden={linked ? undefined : "true"}
   href={linked ? linked.href : undefined}
@@ -79,6 +86,8 @@ const src = !verified ? null : memosRegular
   }
   .product-logo-official:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   .product-logo-official img { width: 100%; height: 100%; }
+  .product-logo-official.product-logo-jetbrains img { width: 80%; height: 80%; }
+  .product-logo-official.product-logo-airflow img { width: 50%; height: 50%; }
   .product-logo-unframed-half img {
     width: 50%;
     height: 50%;
