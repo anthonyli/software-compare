@@ -8,6 +8,7 @@ import { topics, contextualGuide } from "../../lib/guides";
 import ExtLinks from "../../components/ExtLinks.astro";
 import FilterMenu from "../../components/FilterMenu.astro";
 import T from "../../components/T.astro";
+import ProductTrademark from "../../components/ProductTrademark.astro";
 import ProductLogo from "../../components/ProductLogo.astro";
 import PricingReview from "../../components/PricingReview.astro";
 import VoteButton from '../../components/VoteButton.astro';
@@ -385,7 +386,7 @@ const sortedProducts = [...category.products].sort((a, b) => {
                       <div class="min-w-0">
                         <div class="flex items-center gap-2">
                           <ProductLogo id={p.id} />
-                          <a href={p.href} class="product-name" title={p.name} data-i18n="title" data-zh={p.name} data-en={tr(p.name)}><T zh={p.name}/></a>
+                          <a href={p.href} class="product-name" title={p.name} data-i18n="title" data-zh={p.name} data-en={tr(p.name)}><T zh={p.name}/><ProductTrademark id={p.id}/></a>
                         </div>
                         <div class="mt-1 flex flex-wrap items-center gap-1">
                           {p.open_source && <span class="chip chip-oss"><T zh={ui.zh.openSource} en={ui.en.openSource} /></span>}
@@ -477,7 +478,7 @@ const sortedProducts = [...category.products].sort((a, b) => {
             <div class="flex items-start justify-between gap-3">
               <div class="flex min-w-0 items-center gap-2">
                 <ProductLogo id={p.id} size={28} />
-                <a href={p.href} class="card-title" title={p.name} data-i18n="title" data-zh={p.name} data-en={tr(p.name)}><T zh={p.name}/></a>
+                <a href={p.href} class="card-title" title={p.name} data-i18n="title" data-zh={p.name} data-en={tr(p.name)}><T zh={p.name}/><ProductTrademark id={p.id}/></a>
               </div>
               {p.github_stars != null && (
                 <span class="stars-quiet shrink-0">★ <span class="t-zh">{formatStars(p.github_stars, "zh")}</span><span class="t-en">{formatStars(p.github_stars, "en")}</span></span>
