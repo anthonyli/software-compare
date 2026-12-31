@@ -2,6 +2,7 @@
 import ConversionCommand from "../../../components/ConversionCommand.astro";
 import GuideTrail from "../../../components/GuideTrail.astro";
 import Layout from "../../../layouts/Layout.astro";
+import ProductTrademark from "../../../components/ProductTrademark.astro";
 import ProductLogo from "../../../components/ProductLogo.astro";
 import { guides } from "../../../lib/guides";
 import type { Guide } from "../../../lib/guide-types";
@@ -32,7 +33,7 @@ const picks = guide.picks.map(pick => ({
       <nav aria-label={en ? "Jump to a task" : "按任务跳转"} class="mt-5 flex flex-wrap gap-2">
         {picks.map(({ task, product }, i) => (
           <a href={`#task-${i+1}`} class="rounded-lg border border-line-strong bg-cream px-3 py-2 text-sm hover:border-ink">
-            <span class="block text-xs font-semibold text-muted">{product.name}</span>
+            <span class="block text-xs font-semibold text-muted">{product.name}<ProductTrademark id={product.id}/></span>
             {task[lang]}
           </a>
         ))}
@@ -45,7 +46,7 @@ const picks = guide.picks.map(pick => ({
             <ProductLogo id={product.id} size={28} />
             <div>
               <h2 class="text-xl font-bold leading-snug">{task[lang]}</h2>
-              <p class="text-sm font-semibold text-muted">{product.name}</p>
+              <p class="text-sm font-semibold text-muted">{product.name}<ProductTrademark id={product.id}/></p>
             </div>
           </div>
           <p class="mt-4 leading-relaxed">{how[lang]}</p>

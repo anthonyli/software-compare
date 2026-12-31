@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { id, size = 24, embedded = false } = Astro.props;
-type OfficialLogo = { href: string; name: string; wide: boolean; treatment?: "jetbrains-icon" | "airflow-clearance" | "wide-identity" };
+type OfficialLogo = { href: string; name: string; wide: boolean; treatment?: "jetbrains-icon" | "airflow-clearance" | "wide-identity" | "pulumi-icon" | "openjs-trademark" | "starlight-icon" | "brpc-navbar" | "lf-trademark" };
 const official = Object.hasOwn(officialLinks, id) ? officialLinks[id as keyof typeof officialLinks] as OfficialLogo : undefined;
 const verified = /^[a-z0-9-]+$/.test(id) && Object.hasOwn(sources, id) && !(embedded && official);
 const linked = verified && official;
@@ -22,7 +22,7 @@ const verifiedSizes = { 24: 32, 28: 40, 44: 64 } as const;
 // CodeRabbit's clear-space grid requires one full mark-height on each side.
 const unframedThird = verified && id === "coderabbit";
 // Netbird, Astro, Qdrant, Bifrost, Thunderbird, Evidence, MongoDB and Nextcloud artwork carry required clear space in the asset.
-const unframedPadded = verified && ["netbird", "astro", "qdrant", "bifrost-gateway", "thunderbird", "evidence", "mongodb", "nextcloud"].includes(id);
+const unframedPadded = verified && ["netbird", "astro", "qdrant", "bifrost-gateway", "thunderbird", "evidence", "mongodb", "nextcloud", "ag2"].includes(id);
 // Keep the full ScyllaDB lockup readable, preserving the publisher’s original asset.
 const unframedLockup = verified && id === "scylladb";
 const clearSpaceSizes = { 24: 54, 28: 60, 44: 66 } as const;
@@ -34,9 +34,14 @@ const registeredLeaf = verified && id === "mongodb";
 const jetbrainsIcon = linked && linked.treatment === "jetbrains-icon";
 const airflowIcon = linked && linked.treatment === "airflow-clearance";
 const wideIdentity = linked && linked.treatment === "wide-identity";
+const pulumiIcon = linked && linked.treatment === "pulumi-icon";
+const linkedTrademark = linked && (linked.treatment === "openjs-trademark" || linked.treatment === "lf-trademark");
+const starlightIcon = linked && linked.treatment === "starlight-icon";
+const brpcNavbar = linked && linked.treatment === "brpc-navbar";
+const vmHalf = verified && id === "victoriametrics";
 const jetbrainsSizes = { 24: 54, 28: 60, 44: 60 } as const;
 const wideIdentitySizes = { 24: 72, 28: 76, 44: 80 } as const;
-const displaySize = linked ? jetbrainsIcon ? jetbrainsSizes[size] : airflowIcon ? clearSpaceSizes[size] : wideIdentity ? wideIdentitySizes[size] : linked.wide ? clearSpaceSizes[size] : ({24:40,28:44,44:64} as const)[size] : nextcloudIcon ? nextcloudSizes[size] : unframedThird || unframedPadded || unframedLockup ? clearSpaceSizes[size] : verified ? verifiedSizes[size] : size;
+const displaySize = linked ? jetbrainsIcon ? jetbrainsSizes[size] : (airflowIcon || pulumiIcon || linkedTrademark || starlightIcon || brpcNavbar) ? clearSpaceSizes[size] : wideIdentity ? wideIdentitySizes[size] : linked.wide ? clearSpaceSizes[size] : ({24:40,28:44,44:64} as const)[size] : nextcloudIcon ? nextcloudSizes[size] : unframedThird || unframedPadded || unframedLockup || vmHalf ? clearSpaceSizes[size] : verified ? verifiedSizes[size] : size;
 // Todoist press guidelines: no added frame, 16px minimum, half-mark clear space.
 const unframedHalf = verified && id === "todoist";
 // Memos specifies its compact mark for images at 32px or smaller.
@@ -46,7 +51,7 @@ const src = !verified ? null : memosRegular
   : `/product-logos/${id}.${Object.hasOwn(originalPng, id) ? "png" : "webp"}`;
 ---
 <LogoTag
-  class:list={["product-logo", { "product-logo-unframed-half": unframedHalf, "product-logo-unframed-third": unframedThird, "product-logo-unframed-padded": unframedPadded, "product-logo-unframed-lockup": unframedLockup, "product-logo-registered": registeredLeaf, "product-logo-official": !!linked, "product-logo-jetbrains": !!jetbrainsIcon, "product-logo-airflow": !!airflowIcon }]}
+  class:list={["product-logo", { "product-logo-unframed-half": unframedHalf || vmHalf, "product-logo-unframed-third": unframedThird, "product-logo-unframed-padded": unframedPadded, "product-logo-unframed-lockup": unframedLockup, "product-logo-registered": registeredLeaf, "product-logo-official": !!linked, "product-logo-jetbrains": !!jetbrainsIcon, "product-logo-airflow": !!airflowIcon, "product-logo-pulumi": !!pulumiIcon, "product-logo-linked-trademark": !!linkedTrademark, "product-logo-starlight": !!starlightIcon, "product-logo-brpc-navbar": !!brpcNavbar }]}
   data-product-logo={src ? "verified" : "placeholder"}
   aria-hidden={linked ? undefined : "true"}
   href={linked ? linked.href : undefined}
@@ -60,6 +65,7 @@ const src = !verified ? null : memosRegular
     ? <img src={src} alt="" width={displaySize} height={displaySize} loading="eager" decoding="async" />
     : <CompareMark class="product-logo-mark" />}
   {registeredLeaf && <span class="product-logo-registration">®</span>}
+  {linkedTrademark && <span class="product-logo-trademark" aria-hidden="true">™</span>}
 </LogoTag>
 
 <style>
@@ -87,7 +93,19 @@ const src = !verified ? null : memosRegular
   .product-logo-official:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   .product-logo-official img { width: 100%; height: 100%; }
   .product-logo-official.product-logo-jetbrains img { width: 80%; height: 80%; }
-  .product-logo-official.product-logo-airflow img { width: 50%; height: 50%; }
+  .product-logo-official.product-logo-airflow img,
+  .product-logo-official.product-logo-starlight img { width: 50%; height: 50%; }
+  .product-logo-official.product-logo-pulumi img { width: 80%; height: 80%; }
+  /* The exact ASF project-site graphic contains white text; use its official navbar background only here. */
+  .product-logo-official.product-logo-brpc-navbar { background: #151f35; }
+  .product-logo-official.product-logo-brpc-navbar img { width: 80%; height: 80%; }
+  /* Keep trademark notice visibly outside the unchanged artwork. */
+  .product-logo-official.product-logo-linked-trademark {
+    grid-template-columns: minmax(0, 1fr) 12px;
+    padding: 3px;
+  }
+  .product-logo-official.product-logo-linked-trademark img { width: 100%; height: 100%; }
+  .product-logo-trademark { align-self: start; font-size: 11px; line-height: 1; color: var(--color-ink); }
   .product-logo-unframed-half img {
     width: 50%;
     height: 50%;

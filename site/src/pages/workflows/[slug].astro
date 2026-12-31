@@ -1,5 +1,6 @@
 ---
 // SPDX-License-Identifier: Apache-2.0
+import ProductTrademark from "../../components/ProductTrademark.astro";
 import ProductLogo from "../../components/ProductLogo.astro";
 import { dailyAi, otherFreeAi } from "../../lib/daily-ai";
 import Layout from "../../layouts/Layout.astro";
@@ -67,7 +68,7 @@ const aiGroups = [
                 <li class="workflow-product flex items-center gap-3">
                   <ProductLogo id={product.id} />
                   <div class="min-w-0">
-                    <a href={product.href} class="workflow-product-link font-bold"><T zh={product.name} /></a>
+                    <a href={product.href} class="workflow-product-link font-bold"><T zh={product.name} /><ProductTrademark id={product.id}/></a>
                     <p class="mt-1 text-xs text-ink-soft">
                       <T zh={product.platforms.join(" · ")} en={product.platforms.map(platformEn).join(" · ")} />
                       {product.platforms.length > 0 && product.pricing_model && <span aria-hidden="true"> · </span>}

@@ -1,0 +1,8 @@
+---
+// SPDX-License-Identifier: Apache-2.0
+import officialLinks from "../lib/product-logo-official-links.json";
+const { id } = Astro.props as { id: string };
+const notice = Object.hasOwn(officialLinks, id) && ["openjs-trademark", "lf-trademark"].includes((officialLinks[id as keyof typeof officialLinks] as { treatment?: string }).treatment ?? "");
+---
+{notice && <sup class="word-trademark" data-product-trademark={id}>™</sup>}
+<style>.word-trademark { font-size: .68em; font-weight: 500; vertical-align: super; line-height: 0; }</style>

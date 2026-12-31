@@ -6,6 +6,7 @@ import { productIntros } from "../../../lib/product-intros";
 import { topics, contextualGuide } from "../../../lib/guides";
 import ExtLinks from "../../../components/ExtLinks.astro";
 import T from "../../../components/T.astro";
+import ProductTrademark from "../../../components/ProductTrademark.astro";
 import ProductLogo from "../../../components/ProductLogo.astro";
 import PricingReview from "../../../components/PricingReview.astro";
 import VoteButton from '../../../components/VoteButton.astro';
@@ -107,13 +108,13 @@ const hostNoteZh = cleanPublicText(product.source_host_note);
       <span class="px-1.5 text-line-strong">/</span>
       <a href={category.href} class="hover:text-accent"><T zh={catNames.zh} en={catNames.en} /></a>
       <span class="px-1.5 text-line-strong">/</span>
-      <span class="text-ink"><T zh={product.name}/></span>
+      <span class="text-ink"><T zh={product.name}/><ProductTrademark id={product.id}/></span>
     </nav>
 
     <header class="detail-hero mt-6">
       <div class="flex items-center gap-3">
         <ProductLogo id={product.id} size={44} />
-        <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl"><T zh={product.name}/></h1>
+        <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl"><T zh={product.name}/><ProductTrademark id={product.id}/></h1>
       </div>
       {summaryZh && (
         <p class="mt-3 max-w-2xl text-[1.02rem] leading-relaxed text-ink-soft">

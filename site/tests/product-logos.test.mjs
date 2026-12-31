@@ -182,7 +182,7 @@ test('2026-12-28 fourth batch retains twelve exact official product assets and n
     const notice = readFileSync(new URL('site/public/licenses/product-logos/' + id + '.txt', root), 'utf8');
     assert.ok(notice.includes(source) && notice.includes(digest), id);
   }
-  for (const id of ['victoriametrics']) assert.ok(!Object.hasOwn(sources,id), id);
+  assert.ok(Object.hasOwn(sources, 'victoriametrics'), 'VictoriaMetrics logo subsequently verified in batch 21');
 });
 
 test('2026-12-28 fifth batch verifies official local assets and notices', () => {
