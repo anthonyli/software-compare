@@ -54,7 +54,7 @@ const workflows = adobeWorkflows.map(workflow => ({
             {w.choices.map(({ product, category, role }) => (
               <div class="min-w-0 rounded-lg border border-line p-3">
                 <a href={product.href} data-adobe-product class="flex items-center gap-2 font-semibold hover:underline">
-                  <ProductLogo id={product.id} size={28} /><span class="min-w-0 break-words">{product.name}</span>
+                  <ProductLogo id={product.id} size={28} embedded /><span class="min-w-0 break-words">{product.name}</span>
                 </a>
                 <p class="mt-2 text-sm leading-snug text-ink-soft">{role[lang]}</p>
                 <a href={category.href} data-adobe-category class="prose-link mt-2 inline-block text-xs">{en ? "Compare this category" : "对比该分类"} →</a>

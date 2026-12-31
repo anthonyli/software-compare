@@ -40,7 +40,7 @@ const aiGroups = [
             <li class="workflow-step" data-ai-tool={tool.id}>
               <h3 class="text-lg font-bold">
                 <a class="inline-flex items-center gap-3 underline underline-offset-4" href={tool.url}>
-                  <ProductLogo id={tool.id} />{tool.name}
+                  <ProductLogo id={tool.id} embedded />{tool.name}
                 </a>
               </h3>
               <p class="mt-2 text-sm font-semibold"><T {...tool.quota} /></p>
