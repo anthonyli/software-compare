@@ -119,5 +119,20 @@
   "GitHub Latest 正式发行。": "GitHub Latest stable release.",
   "软件免费，硬件和运维另计。": "Free software; infrastructure and operations separate.",
   "首次部署后 30 天，US$200 credit。": "30 days after first deployment, US$200 credit.",
-  "商业版本、托管和支持按配置报价。": "Commercial edition, hosting and support priced by configuration."
+  "商业版本、托管和支持按配置报价。": "Commercial edition, hosting and support priced by configuration.",
+  "自建开源轻量服务器监控；通过 Hub / Agent 管理多台主机，提供容器指标、历史图表和告警。": "Lightweight open-source self-hosted server monitoring; manage multiple hosts via hub and agents, with container metrics, historical charts and alerts.",
+  "MIT 开源自建免费，可选赞助；未发现官方付费托管方案，自备主机、存储与运维。": "MIT-licensed self-hosting is free, with optional sponsorship; no official paid hosting plan identified. Provide your own compute, storage and maintenance.",
+  "v0.22.0：Hub 基于 PocketBase，可用 Docker / Podman 或受支持的平台二进制；Agent 可通过 Linux、FreeBSD 等二进制、macOS Homebrew、Windows WinGet / Scoop 部署。容器模式需要对应 socket 与权限。30 天历史并非分钟级：1 分钟粒度仅保留 1 小时，最长 30 天为 480 分钟粒度；每用户告警历史超过 250 条后清理到 200 条。没有实测资源占用、告警时延或生产容量。": "v0.22.0: PocketBase-based hub via Docker/Podman or binaries on supported platforms; agents are available as binaries on Linux, FreeBSD and others, via Homebrew on macOS, and WinGet/Scoop on Windows. Container mode requires the correct socket and permissions. Thirty-day history is not minute-resolution: 1-minute samples are kept for one hour, and the 30-day tier uses 480-minute intervals. Per-user alert history above 250 records is pruned to 200. No resource, alert-latency or production-capacity benchmark was performed.",
+  "软件免费；主机、存储和维护成本另计。": "Software is free; compute, storage and maintenance costs are separate.",
+  "GitHub 正式版本发布于北京时间 2026-12-30 01:03（UTC 2026-12-29 17:03）。": "GitHub stable release published at 2026-12-30 01:03 China Standard Time (2026-12-29 17:03 UTC).",
+  "Agent 采集主机资源、容器和网络探测指标，Hub 汇集并存储。": "Agent collects host resources, container and network-probe metrics; the hub aggregates and stores them.",
+  "CPU、内存、磁盘、网络等主机指标；传感器和部分硬件指标受平台与权限限制。": "Host CPU, memory, disks and network; sensors and some hardware metrics depend on OS and permissions.",
+  "官方资料未确认通用 SNMP 设备采集；网络连通性探测不等于 SNMP。": "Generic SNMP device collection is not confirmed by the official documentation; network connectivity probes are not SNMP.",
+  "支持 Docker / Podman 容器指标；未核实 Kubernetes 集群服务发现。": "Docker and Podman container metrics; Kubernetes cluster service discovery is unverified.",
+  "可用通用 token 自动登记已部署的 Agent，不等于扫描发现任意目标。": "A universal token can enroll deployed agents automatically; this is not general target scanning or discovery.",
+  "提供 PocketBase API 与 v0.22 可选只读 MCP，不是 PromQL 或通用时序查询引擎。": "PocketBase API and optional read-only MCP in v0.22; not a PromQL or general-purpose time-series query engine.",
+  "Hub 提供网页仪表板和历史图表。": "The hub provides a web dashboard and historical charts.",
+  "阈值告警可由 Shoutrrr 投递到通用 Webhook、Bark、Telegram、企业微信等；具体接收端需配置。": "Threshold alerts can be sent via Shoutrrr to generic webhooks, Bark, Telegram, WeCom and other services; configure each receiver.",
+  "v0.22 按采样粒度自动清理：1 分钟 / 1 小时，10 分钟 / 12 小时，20 分钟 / 1 天，120 分钟 / 7 天，480 分钟 / 30 天（间隔 / 保留期）。": "v0.22 automatically removes historical samples: 1-minute / 1-hour, 10-minute / 12-hour, 20-minute / 1-day, 120-minute / 7-day and 480-minute / 30-day (interval / retention).",
+  "多个 Agent 可连接独立 Hub；未核实分片存储、高可用 Hub 集群或复制机制。": "Multiple agents can connect to a separate hub; sharded storage, a highly available hub cluster and replication are unverified."
 }
