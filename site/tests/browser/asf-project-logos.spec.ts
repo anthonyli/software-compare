@@ -72,3 +72,20 @@ for(const [category,id,href] of entries) test(`link-only ASF mark ${id} links so
  await expect(badge.locator('img')).toHaveAttribute('src',`/product-logos/${id}.webp`);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test('central bilingual attribution links to ASF and every official project',async({page})=>{
+ await page.goto('/terms/');
+ const notice=page.locator('[data-asf-attribution]');
+ await expect(notice).toBeVisible();
+ await expect(notice.locator('a[href="https://www.apache.org/"]')).toBeVisible();
+ for(const [,id,href] of entries) {
+  const link=notice.locator(`a[data-asf-project][href="${href}"]`);
+  await expect(link).toBeVisible();
+  await expect(link).not.toBeEmpty();
+ }
+ for(const lang of ['zh-CN','en']){
+  await page.locator(`[data-lang="${lang}"]`).click();
+  await expect(notice).toContainText(lang==='zh-CN'?'Apache 软件基金会':'The Apache Software Foundation',{useInnerText:true});
+  for(const [,id,href] of entries) await expect(notice.locator(`a[data-asf-project][href="${href}"]`)).toBeVisible();
+ }
+});

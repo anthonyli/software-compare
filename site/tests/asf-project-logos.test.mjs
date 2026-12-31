@@ -111,6 +111,7 @@ test('ASF project artwork is the verified original, with corresponding official 
  const notice=read('site/public/licenses/product-logos/asf-project-links.txt').toString();
  const terms=read('site/src/pages/terms.astro').toString();
  assert.ok(terms.includes('/licenses/product-logos/asf-project-links.txt'));
+ assert.ok(terms.includes('href={project.href} data-asf-project={project.name}') && terms.includes('href="https://www.apache.org/"') && terms.includes('data-asf-attribution'));
  for(const r of records){
   const c=JSON.parse(read('categories/'+r.category+'.json'));
   assert.ok(c.products.some(p=>p.id===r.id&&new URL(p.official_url).origin===new URL(r.officialHref).origin),r.id);
