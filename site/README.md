@@ -21,6 +21,14 @@ npm run dev
 `npm run dev:ui` 只启动 Astro（4321），`npm run preview` 只预览静态产物；
 它们没有 Worker API，点赞会明确提示不可用。验证完整功能请使用 `npm run dev`。
 
+顶栏和页脚的「联系作者」共用 Fans 对话。脚本不可用时，入口会打开邮件应用。公开纠错仍可使用页脚的 GitHub Issues 链接。
+本机联调需在 8792 端口启动 Fans，并在 `site` 目录运行以下命令。只有这两个本地地址同时匹配时才会替换正式脚本 `https://fans.sangmu.me/chat.js`。
+
+```bash
+PUBLIC_SITE_URL=http://127.0.0.1:4494 PUBLIC_FANS_CHAT_URL=http://127.0.0.1:8792/chat.js npm run build
+npm run preview -- --host 127.0.0.1 --port 4494
+```
+
 ## 首次配置 Cloudflare
 
 1. 在 Cloudflare 建立 D1 数据库（数据库名 `software-compare`），或运行

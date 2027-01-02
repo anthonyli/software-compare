@@ -32,6 +32,27 @@ function tags(page, name) {
   );
 }
 
+test("author contact uses the site's header and footer with a mail fallback in both languages", () => {
+  const local = "http://127.0.0.1:8792/chat.js";
+  const chat = origin === "http://127.0.0.1:4494" && process.env.PUBLIC_FANS_CHAT_URL === local
+    ? local : "https://fans.sangmu.me/chat.js";
+  for (const path of ["/", "/c/browsers/", "/p/screen-recorders/obs-studio/", "/privacy/", "/en" + guides[0]]) {
+    const page = html(path);
+    const scripts = tags(page, "script").filter(s => s["data-site"] === "compare");
+    assert.equal(scripts.length, 1, path);
+    assert.equal(scripts[0].src, chat, path);
+    assert.equal(scripts[0].referrerpolicy, "no-referrer", path);
+    const entries = tags(page, "a").filter(link => link["data-sangmu-open"] === "compare");
+    assert.equal(entries.length, 2, path);
+    for (const link of entries) {
+      assert.equal(link["aria-haspopup"], "dialog", path);
+      assert.equal(link.href, "mailto:anthonyli1021@gmail.com", path);
+    }
+    assert.doesNotMatch(page, /data-feedback-float/);
+    assert.match(page, /https:\/\/github\.com\/anthonyli\/software-compare\/issues/);
+  }
+});
+
 test("sitemap index covers every indexable page exactly once at its canonical address", () => {
   assert.ok(!maps.includes(origin + "/sitemap-0.xml"));
   assert.equal(read("sitemap-0.xml"), read("sitemap-index.xml"));

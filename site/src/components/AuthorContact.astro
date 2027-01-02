@@ -1,0 +1,72 @@
+---
+// SPDX-License-Identifier: Apache-2.0
+import T from "./T.astro";
+
+interface Props {
+  href: string;
+  footer?: boolean;
+}
+const { href, footer = false } = Astro.props;
+---
+
+<a class={footer ? "footer-support" : "header-contact"} href={href}
+  data-sangmu-open="compare" aria-haspopup="dialog">
+  {!footer && (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H3l1.8-4A8.5 8.5 0 1 1 21 11.5Z" />
+      <path d="M9 11.5h6" />
+    </svg>
+  )}
+  <span><T zh="联系作者" en="Contact the author" /></span>
+</a>
+
+<style>
+  a { position: relative; }
+  a[data-unread]::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    width: 9px;
+    height: 9px;
+    background: #d7442c;
+    border: 2px solid white;
+    border-radius: 50%;
+  }
+  .header-contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    min-width: 36px;
+    min-height: 36px;
+    padding-inline: .65rem;
+    white-space: nowrap;
+    border-radius: var(--radius-pill);
+    font-size: .8rem;
+    font-weight: 650;
+  }
+  .header-contact:hover { background: rgb(17 17 17 / 7%); }
+  .header-contact svg { flex: none; }
+  /* Leave room for search on tablets and for the bilingual menu on phones. */
+  @media (max-width: 920px) {
+    .header-contact { padding: 0; }
+    .header-contact > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  @media (375px <= width <= 639px) {
+    :global(html[lang="zh-CN"]) .header-contact > span {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
+    }
+    :global(html[lang="zh-CN"]) .header-contact svg { display: none; }
+  }
+</style>

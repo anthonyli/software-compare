@@ -24,6 +24,7 @@ test('policies have bilingual sections, navigation, update date and private cont
 test('privacy documents actual storage and limits, rather than promising zero collection', () => {
   for (const text of ['compare_voter', '365', 'compare-lang', 'compare-view', 'compare-votes-changed', 'HMAC', 'Cloudflare D1', 'Web Analytics', 'search-index.json', 'sponsored noopener noreferrer', 'Google AdSense', 'pagead2.googlesyndication.com']) assert.ok(privacy.includes(text), text);
   assert.match(privacy, /even before a like is clicked/);
+  for (const text of ['联系作者', 'fans.sangmu.me', '钉钉', 'DingTalk', 'conversation token', '无需提供联系方式', 'WeChat ID', 'stored with your message']) assert.ok(privacy.includes(text), text);
   assert.match(privacy, /does not automatically delete old server-side votes/);
   assert.match(privacy, /not a private channel/);
   assert.match(privacy, /not necessarily immediately at expiry/);

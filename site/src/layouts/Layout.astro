@@ -10,7 +10,7 @@ import GitHubFreshness from "../components/GitHubFreshness.astro";
 import CategoryMenu from "../components/CategoryMenu.astro";
 import LangSwitch from "../components/LangSwitch.astro";
 import T from "../components/T.astro";
-import FloatingFeedback from "../components/FloatingFeedback.astro";
+import AuthorContact from "../components/AuthorContact.astro";
 import AdSenseLoader from "../components/AdSenseLoader.astro";
 import { loadCatalog } from "../lib/load-data";
 import { ui, uiT, tr, catPair, groupPair } from "../i18n";
@@ -42,6 +42,9 @@ const {
 } = Astro.props;
 
 const contactHref = "mailto:anthonyli1021@gmail.com";
+const localChat = "http://127.0.0.1:8792/chat.js";
+const chatSrc = siteConfig.siteUrl === "http://127.0.0.1:4494" && import.meta.env.PUBLIC_FANS_CHAT_URL === localChat
+  ? localChat : "https://fans.sangmu.me/chat.js";
 const publicFeedbackHref = "https://github.com/anthonyli/software-compare/issues";
 const paths = localized ? { zh: canonicalPath, en: `/en${canonicalPath}` } : undefined;
 const english = Boolean(paths && Astro.url.pathname.startsWith("/en/"));
@@ -165,6 +168,7 @@ if (ungrouped.length) groups.push({id:"other",name:groupPair("other").zh,nameEn:
           <a class="header-github" href="https://github.com/anthonyli/software-compare" target="_blank" rel="noopener noreferrer" aria-label="GitHub 项目仓库（新标签页）" title="GitHub" data-i18n="aria-label" data-zh="GitHub 项目仓库（新标签页）" data-en="GitHub repository (opens in a new tab)"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
           <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.68 7.68 0 0 1 8 4.14c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
         </svg></a>
+          <AuthorContact href={contactHref} />
           <LangSwitch paths={paths} english={english} />
           <nav class="flex shrink-0 items-center gap-2" aria-label={ui.zh.mainNav} data-i18n="aria-label" data-zh={ui.zh.mainNav} data-en={ui.en.mainNav}>
             <a class="cat-menu-btn section-link" href="/#role-workflows"><T zh="角色" en="Roles" /></a>
@@ -190,6 +194,7 @@ if (ungrouped.length) groups.push({id:"other",name:groupPair("other").zh,nameEn:
               <T zh="Anthony Li 的个人主页" en="Anthony Li’s homepage" />
               <span>sangmu.me ↗</span>
             </a>
+            <AuthorContact href={contactHref} footer />
             <a class="footer-support" href="/support/sangmu.png" data-support-link aria-haspopup="dialog">
               <T zh="支持桑木" en="Support Sangmu" />
             </a>
@@ -213,6 +218,7 @@ if (ungrouped.length) groups.push({id:"other",name:groupPair("other").zh,nameEn:
               <a href="/terms/" class="underline"><T zh="使用条款" en="Terms of use" /></a>
               <a href="/privacy/" class="underline"><T zh="隐私说明" en="Privacy notice" /></a>
               <a href="/ai-agent/" class="underline"><T zh="AI Agent 接入" en="Connect an AI Agent" /></a>
+              <a href="https://github.com/anthonyli/software-compare" class="underline"><T zh="GitHub 仓库" en="GitHub repository" /></a>
             </nav>
           </div>
           <div>
@@ -232,7 +238,7 @@ if (ungrouped.length) groups.push({id:"other",name:groupPair("other").zh,nameEn:
         <img src="/support/sangmu.png" width="1152" height="1152" loading="lazy" alt="桑木的微信赞赏码" data-i18n="alt" data-zh="桑木的微信赞赏码" data-en="Sangmu’s WeChat appreciation code" />
       </dialog>
     </footer>
-    <FloatingFeedback href={publicFeedbackHref} />
+    <script is:inline async src={chatSrc} data-site="compare" data-theme="compare" referrerpolicy="no-referrer"></script>
     <script src="../scripts/ai-visits.ts"></script>
     <script>
       const header = document.querySelector("[data-site-header]") as HTMLElement | null;

@@ -74,8 +74,8 @@ const sections = [
     ]
   },
   {
-    "zh": "6. 推广、外链与公开反馈",
-    "en": "6. Promotions, links and public feedback",
+    "zh": "6. 推广、外链与反馈",
+    "en": "6. Promotions, links and feedback",
     "paragraphs": [
       {
         "zh": "PageOn 推广位置由本页随机选择，当前推广组件不按个人画像投放，也不包含专门的点击追踪请求。点击会在新标签页访问 pageon.cc，使用 sponsored noopener noreferrer；后续数据处理由该网站决定。普通产品外链同样会离开 Compare。",
@@ -84,6 +84,18 @@ const sections = [
       {
         "zh": "当站点配置了 Google AdSense 发布商 ID 时，Compare 会在部分页面加载 Google 广告脚本（pagead2.googlesyndication.com），并可能展示标注为「广告」的广告单元。Google 可能使用 Cookie 或其他标识符投放与衡量广告；欧洲经济区、英国与瑞士的个性化广告另受 Google 同意政策与认证同意管理平台（CMP）约束，当前站点未内置 CMP，这些地区可能只能收到有限或非个性化广告。广告请求会向 Google 暴露 IP、页面地址与浏览器请求头等信息。未配置发布商 ID 时不加载广告脚本。隐私与条款页不加载广告脚本。可在浏览器中拦截第三方 Cookie 或广告请求。",
         "en": "When a Google AdSense publisher ID is configured, Compare loads Google ad scripts (pagead2.googlesyndication.com) on some pages and may show units labeled Advertisement. Google may use cookies or other identifiers to serve and measure ads. Personalized ads in the EEA, UK and Switzerland are also subject to Google’s consent policy and a certified consent management platform (CMP); this site does not currently ship a CMP, so those regions may receive limited or non-personalized ads only. Ad requests expose information such as IP addresses, page URLs and browser headers to Google. Without a configured publisher ID, ad scripts are not loaded. Privacy and terms pages do not load ad scripts. You can block third-party cookies or ad requests in the browser."
+      },
+      {
+        "zh": "「联系作者」从 fans.sangmu.me 加载。Fans 保存消息，部分常见问题可自动回复。需要人工回复的消息会发到钉钉，由桑木和团队查看、回复。",
+        "en": "Compare loads “Contact the author” from fans.sangmu.me. Fans stores messages and may answer common questions automatically. Messages that need a personal reply go to Sangmu and the team through DingTalk."
+      },
+      {
+        "zh": "发送消息无需提供联系方式。如果你主动留下微信号、邮箱或手机号，这些信息也会随消息保存，并可能出现在通知中，供桑木和团队联系你。请勿发送密码、验证码或其他敏感信息。",
+        "en": "You can send a message without sharing contact details. Any WeChat ID, email address or phone number you include is stored with your message and may appear in notifications so Sangmu and the team can contact you. Keep passwords, verification codes and sensitive information out of messages."
+      },
+      {
+        "zh": "第一次发送时，本站会在浏览器的 localStorage 中保存随机生成的对话凭证，之后还会记录已读位置。使用同一浏览器的人也可能看到对话。清除网站数据会失去本机凭证，服务器上的消息仍会保留。如需删除，请通过下方邮箱联系维护者。",
+        "en": "On your first message, Compare saves a random conversation token in localStorage. It also records your last read message. Anyone using the same browser may see the conversation. Clearing site data removes local access and leaves the messages on the server. For deletion requests, email the maintainer below."
       },
       {
         "zh": "GitHub Issues 是外部公开反馈渠道，由 GitHub 处理账号和提交内容，内容可能被他人查看和复制。请仅提交非敏感问题；它不是私密的访问、更正或删除个人数据渠道。",
@@ -109,7 +121,7 @@ const sections = [
 >
   <article class="mx-auto max-w-3xl px-6 py-12 leading-relaxed" data-policy-page>
     <h1 class="text-3xl font-semibold"><T zh="隐私说明" en="Privacy notice" /></h1>
-    <p class="mt-4 text-sm text-muted" data-policy-date><T zh="更新日期：2026-12-11" en="Last updated: 2026-12-11" /></p>
+    <p class="mt-4 text-sm text-muted" data-policy-date><T zh="更新于 2027-01-02" en="Updated 2027-01-02" /></p>
     <p class="mt-4 text-sm text-muted"><T zh="以下说明适用于 Compare 当前提供的功能；项目源码开放不等于所有收录软件都开源。" en="This notice covers the features currently offered by Compare. Open-source project code does not mean every listed product is open-source." /></p>
     {sections.map((section) => (<section class="mt-8"><h2 class="text-xl font-semibold"><T zh={section.zh} en={section.en} /></h2>{section.paragraphs.map((p) => (<p class="mt-3"><T zh={p.zh} en={p.en} /></p>))}</section>))}
     <section class="mt-8" data-policy-contact><h2 class="text-xl font-semibold"><T zh="联系维护者" en="Contact the maintainer" /></h2><p class="mt-3"><a class="underline break-all" href="mailto:anthonyli1021@gmail.com">anthonyli1021@gmail.com</a></p><p class="mt-3"><T zh="适用于网站联系、隐私问题和数据请求。维护者会收到你的发件地址和自愿提供的邮件内容，用于回复、处理请求及必要的后续沟通。邮件不是公开 Issue；收发邮件仍由双方邮件服务提供商处理，请仅提供处理请求所必需的信息。邮箱保留设置未在本项目代码中定义，不能据此承诺固定删除期限。" en="For website enquiries, privacy questions and data requests. The maintainer receives your sender address and the email content you voluntarily provide to reply, handle the request and conduct necessary follow-up. Email is not a public Issue, but is processed by the sender's and recipient's email providers. Include only information necessary to handle the request. Mailbox retention settings are not defined in this project's code, so no fixed deletion period is promised here." /></p></section>
